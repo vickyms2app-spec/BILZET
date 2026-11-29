@@ -408,7 +408,7 @@ export default function RoleInvitationManager() {
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-slate-400">
                       <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-[var(--green-700)]" />
-                      Loading invitationsâ€¦
+                      Loading invitations…
                     </td>
                   </tr>
                 ) : filteredInvitations.length === 0 ? (
@@ -440,7 +440,7 @@ export default function RoleInvitationManager() {
                         {inv.department && (
                           <span className="block text-[11px] text-slate-500 mt-0.5">
                             {inv.department}
-                            {inv.designation && ` â€¢ ${inv.designation}`}
+                            {inv.designation && ` • ${inv.designation}`}
                           </span>
                         )}
                       </td>
@@ -474,7 +474,7 @@ export default function RoleInvitationManager() {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-slate-500 text-[11px]">
-                        {inv.expiresAt ? new Date(inv.expiresAt).toLocaleDateString() : "â€”"}
+                        {inv.expiresAt ? new Date(inv.expiresAt).toLocaleDateString() : "—"}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
@@ -544,7 +544,7 @@ export default function RoleInvitationManager() {
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-slate-400">
                       <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-[var(--green-700)]" />
-                      Loading active store membersâ€¦
+                      Loading active store members…
                     </td>
                   </tr>
                 ) : filteredMembers.length === 0 ? (
@@ -578,7 +578,7 @@ export default function RoleInvitationManager() {
                       </td>
                       <td className="py-3 px-4 text-slate-600">
                         {m.department || "General"}
-                        {m.designation && <span className="text-slate-400"> â€¢ {m.designation}</span>}
+                        {m.designation && <span className="text-slate-400"> • {m.designation}</span>}
                       </td>
                       <td className="py-3 px-4">
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">

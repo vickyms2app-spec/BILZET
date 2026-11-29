@@ -220,7 +220,7 @@ export default function Suppliers() {
           <div>
             <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Payable Balance</p>
             <p className="text-2xl font-black text-[var(--black)] font-mono">
-              â‚¹{totalBalance.toLocaleString("en-IN")}
+              ₹{totalBalance.toLocaleString("en-IN")}
             </p>
           </div>
         </div>
@@ -280,7 +280,7 @@ export default function Suppliers() {
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-[var(--text-secondary)]">
                     <RefreshCw size={18} className="animate-spin text-[var(--black)] mx-auto mb-2" />
-                    <span>Loading suppliers catalogâ€¦</span>
+                    <span>Loading suppliers catalog…</span>
                   </td>
                 </tr>
               ) : filteredSuppliers.length === 0 ? (
@@ -325,19 +325,19 @@ export default function Suppliers() {
                       </div>
                     </td>
                     <td className="py-3 px-4 font-mono text-[var(--text-secondary)]">
-                      {s.phone || "â€”"}
+                      {s.phone || "—"}
                     </td>
                     <td className="py-3 px-4 text-[var(--text-secondary)]">
-                      {s.email || "â€”"}
+                      {s.email || "—"}
                     </td>
                     <td className="py-3 px-4 font-mono text-[var(--text-secondary)]">
-                      {s.gstin || "â€”"}
+                      {s.gstin || "—"}
                     </td>
                     <td className="py-3 px-4 text-[var(--text-secondary)] max-w-xs truncate">
-                      {s.address || "â€”"}
+                      {s.address || "—"}
                     </td>
                     <td className="py-3 px-4 text-right font-mono font-bold text-[var(--black)]">
-                      â‚¹{Number(s.balance ?? s.currentBalance ?? 0).toLocaleString("en-IN")}
+                      ₹{Number(s.balance ?? s.currentBalance ?? 0).toLocaleString("en-IN")}
                     </td>
                     <td className="py-3 px-4">
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30">
@@ -466,7 +466,7 @@ export default function Suppliers() {
 
             <div>
               <label className="block font-semibold text-[var(--black)] mb-1">
-                Opening Balance (â‚¹)
+                Opening Balance (₹)
               </label>
               <input
                 type="number"

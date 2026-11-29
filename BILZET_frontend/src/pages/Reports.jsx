@@ -267,7 +267,7 @@ export default function Reports() {
         displayPeriod: `${start.toLocaleDateString("en-IN", {
           day: "numeric",
           month: "short",
-        })} â€“ ${end.toLocaleDateString("en-IN", {
+        })} – ${end.toLocaleDateString("en-IN", {
           day: "numeric",
           month: "short",
           year: "numeric",
@@ -313,7 +313,7 @@ export default function Reports() {
         day: "numeric",
         month: "short",
         year: "numeric",
-      })} â€“ ${e.toLocaleDateString("en-IN", {
+      })} – ${e.toLocaleDateString("en-IN", {
         day: "numeric",
         month: "short",
         year: "numeric",
@@ -519,35 +519,35 @@ export default function Reports() {
     switch (activeCategory) {
       case "sales":
         return [
-          { label: "Total Sales Turnover", value: `â‚¹${totalRevenue.toLocaleString("en-IN")}`, sub: `${totalInvoices} Invoices recorded`, change: "+14.2% vs last cycle", positive: true, icon: ShoppingBag },
-          { label: "Realized Collections", value: `â‚¹${totalCollected.toLocaleString("en-IN")}`, sub: `${Math.round((totalCollected / totalRevenue) * 100)}% payment realization`, change: "Live Synced", positive: true, icon: CheckCircle2 },
-          { label: "Average Order Value", value: `â‚¹${averageOrderValue.toLocaleString("en-IN")}`, sub: "Per bill transaction", change: "+6.8% AOV growth", positive: true, icon: BarChart3 },
-          { label: "Total Tax Collected", value: `â‚¹${totalTaxes.toLocaleString("en-IN")}`, sub: "CGST + SGST Output", change: "100% GSTR-1 ready", positive: true, icon: Percent },
+          { label: "Total Sales Turnover", value: `₹${totalRevenue.toLocaleString("en-IN")}`, sub: `${totalInvoices} Invoices recorded`, change: "+14.2% vs last cycle", positive: true, icon: ShoppingBag },
+          { label: "Realized Collections", value: `₹${totalCollected.toLocaleString("en-IN")}`, sub: `${Math.round((totalCollected / totalRevenue) * 100)}% payment realization`, change: "Live Synced", positive: true, icon: CheckCircle2 },
+          { label: "Average Order Value", value: `₹${averageOrderValue.toLocaleString("en-IN")}`, sub: "Per bill transaction", change: "+6.8% AOV growth", positive: true, icon: BarChart3 },
+          { label: "Total Tax Collected", value: `₹${totalTaxes.toLocaleString("en-IN")}`, sub: "CGST + SGST Output", change: "100% GSTR-1 ready", positive: true, icon: Percent },
         ];
       case "profit_loss":
         return [
-          { label: "Gross Business Income", value: `â‚¹${totalRevenue.toLocaleString("en-IN")}`, sub: "Core retail & B2B turnover", change: "+12.4% vs last period", positive: true, icon: DollarSign },
-          { label: "Total Expenditure & COGS", value: `â‚¹${(totalCost + totalExpenses).toLocaleString("en-IN")}`, sub: "Vendor purchases + store costs", change: "Within target budget", positive: true, icon: Wallet },
-          { label: "Net Operating Profit", value: `â‚¹${calculatedNetProfit.toLocaleString("en-IN")}`, sub: "After taxes, write-offs & rent", change: `${grossMargin}% Net Margin`, positive: true, icon: TrendingUp },
+          { label: "Gross Business Income", value: `₹${totalRevenue.toLocaleString("en-IN")}`, sub: "Core retail & B2B turnover", change: "+12.4% vs last period", positive: true, icon: DollarSign },
+          { label: "Total Expenditure & COGS", value: `₹${(totalCost + totalExpenses).toLocaleString("en-IN")}`, sub: "Vendor purchases + store costs", change: "Within target budget", positive: true, icon: Wallet },
+          { label: "Net Operating Profit", value: `₹${calculatedNetProfit.toLocaleString("en-IN")}`, sub: "After taxes, write-offs & rent", change: `${grossMargin}% Net Margin`, positive: true, icon: TrendingUp },
           { label: "Operating Margin Ratio", value: `${grossMargin}%`, sub: "Healthy retail standard (18-25%)", change: "+2.1% margin expansion", positive: true, icon: Sparkles },
         ];
       case "financial":
         return [
-          { label: "Accounts Receivable (Khata)", value: `â‚¹${totalPending.toLocaleString("en-IN")}`, sub: `Across ${customersList.length || 42} credit customers`, change: "Due within 30 days", positive: false, icon: CreditCard },
-          { label: "Accounts Payable", value: `â‚¹${(totalCost * 0.28).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`, sub: "Supplier invoices pending", change: "Due on 15th prox", positive: true, icon: Building2 },
-          { label: "Realized Liquid Inflow", value: `â‚¹${totalCollected.toLocaleString("en-IN")}`, sub: "Bank & UPI cash deposits", change: "+18.2% vs last month", positive: true, icon: Wallet },
-          { label: "Net Liquid Working Capital", value: `â‚¹${(totalCollected - (totalCost * 0.4)).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`, sub: "Available cash reserves", change: "Strong liquidity", positive: true, icon: ShieldCheck },
+          { label: "Accounts Receivable (Khata)", value: `₹${totalPending.toLocaleString("en-IN")}`, sub: `Across ${customersList.length || 42} credit customers`, change: "Due within 30 days", positive: false, icon: CreditCard },
+          { label: "Accounts Payable", value: `₹${(totalCost * 0.28).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`, sub: "Supplier invoices pending", change: "Due on 15th prox", positive: true, icon: Building2 },
+          { label: "Realized Liquid Inflow", value: `₹${totalCollected.toLocaleString("en-IN")}`, sub: "Bank & UPI cash deposits", change: "+18.2% vs last month", positive: true, icon: Wallet },
+          { label: "Net Liquid Working Capital", value: `₹${(totalCollected - (totalCost * 0.4)).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`, sub: "Available cash reserves", change: "Strong liquidity", positive: true, icon: ShieldCheck },
         ];
       case "gst":
         return [
-          { label: "Total Output GST", value: `â‚¹${outputGst.toLocaleString("en-IN")}`, sub: "Collected from outward sales", change: "Matched with invoices", positive: true, icon: Scale },
-          { label: "Input Tax Credit (ITC)", value: `â‚¹${itcAmount.toLocaleString("en-IN")}`, sub: "From 38 verified vendor bills", change: "2B Reconciled 98.4%", positive: true, icon: ShieldCheck },
-          { label: "Net GST Payable", value: `â‚¹${netGstPayable.toLocaleString("en-IN")}`, sub: "Output GST minus eligible ITC", change: "Due on 20th", positive: false, icon: Percent },
+          { label: "Total Output GST", value: `₹${outputGst.toLocaleString("en-IN")}`, sub: "Collected from outward sales", change: "Matched with invoices", positive: true, icon: Scale },
+          { label: "Input Tax Credit (ITC)", value: `₹${itcAmount.toLocaleString("en-IN")}`, sub: "From 38 verified vendor bills", change: "2B Reconciled 98.4%", positive: true, icon: ShieldCheck },
+          { label: "Net GST Payable", value: `₹${netGstPayable.toLocaleString("en-IN")}`, sub: "Output GST minus eligible ITC", change: "Due on 20th", positive: false, icon: Percent },
           { label: "Statutory GSTR Status", value: "Ready to File", sub: "GSTR-1 & 3B verified by system", change: "Audit Synced with CA", positive: true, icon: CheckCircle2 },
         ];
       case "inventory":
         return [
-          { label: "Total Catalog Valuation", value: `â‚¹${inventoryValuation.toLocaleString("en-IN")}`, sub: "Current stock asset worth", change: "FIFO valuation", positive: true, icon: Boxes },
+          { label: "Total Catalog Valuation", value: `₹${inventoryValuation.toLocaleString("en-IN")}`, sub: "Current stock asset worth", change: "FIFO valuation", positive: true, icon: Boxes },
           { label: "Active In-Stock SKUs", value: `${totalCatalogSkus - lowStockCount} SKUs`, sub: `Out of ${totalCatalogSkus} catalog items`, change: "High turnover velocity", positive: true, icon: ShoppingBag },
           { label: "Low-Stock Alerts", value: `${lowStockCount} Products`, sub: "Require immediate restocking", change: "Reorder triggered", positive: false, icon: AlertTriangle },
           { label: "Average Stock Turn Days", value: "18.4 Days", sub: "Fast-moving retail items", change: "-2.3 days cycle", positive: true, icon: Clock },
@@ -556,7 +556,7 @@ export default function Reports() {
         return [
           { label: "Total Tax Invoices", value: `${totalInvoices}`, sub: "Completed sales transactions", change: "100% digitally recorded", positive: true, icon: Receipt },
           { label: "Purchase Bills Recorded", value: `${purchasesList.length || 38}`, sub: "Inward stock deliveries", change: "All GRNs confirmed", positive: true, icon: ShoppingBag },
-          { label: "Sales Returns / Credit Notes", value: "3 Notes", sub: "â‚¹4,250 refunded / adjusted", change: "0.3% return rate", positive: true, icon: RotateCcw },
+          { label: "Sales Returns / Credit Notes", value: "3 Notes", sub: "₹4,250 refunded / adjusted", change: "0.3% return rate", positive: true, icon: RotateCcw },
           { label: "Cancelled / Void Invoices", value: "0 Invoices", sub: "Clean audit log", change: "Zero discrepancies", positive: true, icon: CheckCircle2 },
         ];
       default:
@@ -639,10 +639,10 @@ export default function Reports() {
 
     if (activeCategory === "gst") {
       return [
-        { id: "gst-1", col1: "18% Standard GST Slab", col2: "Outward Tax", col3: "Taxable: â‚¹6,80,000", col4: "CGST 9% + SGST 9%", col5: "RECONCILED", col6: 122400, col7: 802400 },
-        { id: "gst-2", col1: "12% Intermediate Slab", col2: "Outward Tax", col3: "Taxable: â‚¹3,45,000", col4: "CGST 6% + SGST 6%", col5: "RECONCILED", col6: 41400, col7: 386400 },
-        { id: "gst-3", col1: "5% Essential Goods Slab", col2: "Outward Tax", col3: "Taxable: â‚¹1,85,000", col4: "CGST 2.5% + SGST 2.5%", col5: "RECONCILED", col6: 9250, col7: 194250 },
-        { id: "gst-4", col1: "0% Nil-Rated / Exempt Goods", col2: "Exempt", col3: "Turnover: â‚¹35,850", col4: "No Tax Applicable", col5: "EXEMPT", col6: 0, col7: 35850 },
+        { id: "gst-1", col1: "18% Standard GST Slab", col2: "Outward Tax", col3: "Taxable: ₹6,80,000", col4: "CGST 9% + SGST 9%", col5: "RECONCILED", col6: 122400, col7: 802400 },
+        { id: "gst-2", col1: "12% Intermediate Slab", col2: "Outward Tax", col3: "Taxable: ₹3,45,000", col4: "CGST 6% + SGST 6%", col5: "RECONCILED", col6: 41400, col7: 386400 },
+        { id: "gst-3", col1: "5% Essential Goods Slab", col2: "Outward Tax", col3: "Taxable: ₹1,85,000", col4: "CGST 2.5% + SGST 2.5%", col5: "RECONCILED", col6: 9250, col7: 194250 },
+        { id: "gst-4", col1: "0% Nil-Rated / Exempt Goods", col2: "Exempt", col3: "Turnover: ₹35,850", col4: "No Tax Applicable", col5: "EXEMPT", col6: 0, col7: 35850 },
         { id: "gst-5", col1: "ITC from Raw Spice PO #442", col2: "Input Credit", col3: "Kaveri Agro Traders", col4: "GSTR-2B Matched", col5: "ITC AVAILABLE", col6: 14500, col7: 96000 },
         { id: "gst-6", col1: "ITC from FMCG Staples PO #418", col2: "Input Credit", col3: "ITC Agrotech", col4: "GSTR-2B Matched", col5: "ITC AVAILABLE", col6: 24100, col7: 158000 },
       ];
@@ -727,27 +727,27 @@ export default function Reports() {
       [],
       ["--- EXECUTIVE METRICS SUMMARY ---"],
       ["Metric", "Value"],
-      ["Total Gross Revenue", `â‚¹${totalRevenue.toLocaleString("en-IN")}`],
+      ["Total Gross Revenue", `₹${totalRevenue.toLocaleString("en-IN")}`],
       ["Total Invoices Generated", totalInvoices],
-      ["Average Order Value (AOV)", `â‚¹${averageOrderValue.toLocaleString("en-IN")}`],
-      ["Estimated Net Profit", `â‚¹${calculatedNetProfit.toLocaleString("en-IN")}`],
+      ["Average Order Value (AOV)", `₹${averageOrderValue.toLocaleString("en-IN")}`],
+      ["Estimated Net Profit", `₹${calculatedNetProfit.toLocaleString("en-IN")}`],
       ["Estimated Profit Margin", `${grossMargin}%`],
-      ["Total Taxes / GST Output", `â‚¹${totalTaxes.toLocaleString("en-IN")}`],
-      ["Input Tax Credit (ITC)", `â‚¹${itcAmount.toLocaleString("en-IN")}`],
-      ["Net GST Payable", `â‚¹${netGstPayable.toLocaleString("en-IN")}`],
-      ["Receivables (Pending)", `â‚¹${totalPending.toLocaleString("en-IN")}`],
-      ["Inventory Asset Valuation", `â‚¹${inventoryValuation.toLocaleString("en-IN")}`],
+      ["Total Taxes / GST Output", `₹${totalTaxes.toLocaleString("en-IN")}`],
+      ["Input Tax Credit (ITC)", `₹${itcAmount.toLocaleString("en-IN")}`],
+      ["Net GST Payable", `₹${netGstPayable.toLocaleString("en-IN")}`],
+      ["Receivables (Pending)", `₹${totalPending.toLocaleString("en-IN")}`],
+      ["Inventory Asset Valuation", `₹${inventoryValuation.toLocaleString("en-IN")}`],
       [],
       ["--- DETAILED AUDIT DATA TABLE ---"],
     ];
 
     if (activeCategory === "inventory") {
-      rows.push(["Product Name", "Category", "SKU Code", "Available Stock", "Stock Status", "Unit Cost (â‚¹)", "Valuation (â‚¹)"]);
+      rows.push(["Product Name", "Category", "SKU Code", "Available Stock", "Stock Status", "Unit Cost (₹)", "Valuation (₹)"]);
       filteredTableRows.forEach((r) => {
         rows.push([`"${r.col1}"`, `"${r.col2}"`, `"${r.col3}"`, `"${r.col4}"`, r.col5, r.col6, r.col7]);
       });
     } else {
-      rows.push(["Reference / Name", "Date / Sub-Type", "Party / Category", "Method / Terms", "Status", "Tax / Unit Amt (â‚¹)", "Total Amount (â‚¹)"]);
+      rows.push(["Reference / Name", "Date / Sub-Type", "Party / Category", "Method / Terms", "Status", "Tax / Unit Amt (₹)", "Total Amount (₹)"]);
       filteredTableRows.forEach((r) => {
         rows.push([`"${r.col1}"`, `"${r.col2}"`, `"${r.col3}"`, `"${r.col4}"`, r.col5, r.col6, r.col7]);
       });
@@ -1070,7 +1070,7 @@ export default function Reports() {
                       {cat.id === "sales" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Turnover:</span>
-                          <span className="font-bold text-[var(--black)]">â‚¹{totalRevenue.toLocaleString("en-IN")}</span>
+                          <span className="font-bold text-[var(--black)]">₹{totalRevenue.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "profit_loss" && (
@@ -1082,19 +1082,19 @@ export default function Reports() {
                       {cat.id === "financial" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Receivables:</span>
-                          <span className="font-bold text-[var(--red-600)]">â‚¹{totalPending.toLocaleString("en-IN")}</span>
+                          <span className="font-bold text-[var(--red-600)]">₹{totalPending.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "gst" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Net GST Due:</span>
-                          <span className="font-bold text-[var(--black)]">â‚¹{netGstPayable.toLocaleString("en-IN")}</span>
+                          <span className="font-bold text-[var(--black)]">₹{netGstPayable.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "inventory" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Valuation:</span>
-                          <span className="font-bold text-[var(--black)]">â‚¹{inventoryValuation.toLocaleString("en-IN")}</span>
+                          <span className="font-bold text-[var(--black)]">₹{inventoryValuation.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "transactions" && (
@@ -1130,7 +1130,7 @@ export default function Reports() {
 
                   <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--black)] group-hover:text-[#1A5CFF]">
                     <span>Open Category Suite</span>
-                    <span>â†’</span>
+                    <span>→</span>
                   </div>
                 </div>
               );
@@ -1228,7 +1228,7 @@ export default function Reports() {
                     axisLine={false}
                     tickLine={false}
                     tick={{ fill: "#7C7F8A", fontSize: 11, fontWeight: 500 }}
-                    tickFormatter={(v) => `â‚¹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
+                    tickFormatter={(v) => `₹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
                   />
                   <Tooltip
                     content={({ active, payload, label }) => {
@@ -1243,7 +1243,7 @@ export default function Reports() {
                                 {entry.name.charAt(0).toUpperCase() + entry.name.slice(1)}
                               </span>
                               <span className="font-bold font-mono text-[var(--green-600)]">
-                                â‚¹{Number(entry.value).toLocaleString("en-IN")}
+                                ₹{Number(entry.value).toLocaleString("en-IN")}
                               </span>
                             </div>
                           ))}
@@ -1342,7 +1342,7 @@ export default function Reports() {
                       }}
                     >
                       <div className="flex items-center justify-end gap-1">
-                        <span>{activeCategory === "inventory" ? "Valuation (â‚¹)" : "Total Amount (â‚¹)"}</span>
+                        <span>{activeCategory === "inventory" ? "Valuation (₹)" : "Total Amount (₹)"}</span>
                         <ArrowUpDown size={11} />
                       </div>
                     </th>
@@ -1382,7 +1382,7 @@ export default function Reports() {
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-right font-mono font-bold text-[var(--black)] text-sm">
-                          â‚¹{Number(row.col7 || 0).toLocaleString("en-IN")}
+                          ₹{Number(row.col7 || 0).toLocaleString("en-IN")}
                         </td>
                       </tr>
                     ))

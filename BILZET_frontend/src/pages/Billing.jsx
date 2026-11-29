@@ -109,7 +109,7 @@ export default function Billing() {
   const [mobileNumber, setMobileNumber] = useState("");
   const [customerGstin, setCustomerGstin] = useState("");
   const [customerAddress, setCustomerAddress] = useState("");
-  const [saleType, setSaleType] = useState("B2C â€” Retail Customer");
+  const [saleType, setSaleType] = useState("B2C — Retail Customer");
   const [placeOfSupply, setPlaceOfSupply] = useState("33 - Tamil Nadu");
   const [showGstOptions, setShowGstOptions] = useState(false);
   const [showCustDropdown, setShowCustDropdown] = useState(false);
@@ -274,7 +274,7 @@ export default function Billing() {
 
           if (matched) {
             handleProductScanned(matched);
-            notify("success", `[Mobile Scanner] Scanned "${matched.name}" (â‚¹${matched.sellingPrice || matched.price || 0})`);
+            notify("success", `[Mobile Scanner] Scanned "${matched.name}" (₹${matched.sellingPrice || matched.price || 0})`);
             setRecentMobileScans((prev) => [
               {
                 barcode: rawCode,
@@ -611,7 +611,7 @@ export default function Billing() {
     if (quote.customerGstin) {
       setCustomerGstin(quote.customerGstin);
       setShowGstOptions(true);
-      setSaleType("B2B â€” Registered Business");
+      setSaleType("B2B — Registered Business");
     }
     if (quote.customerAddress) {
       setCustomerAddress(quote.customerAddress);
@@ -854,7 +854,7 @@ export default function Billing() {
     if (cust.gstin) {
       setCustomerGstin(cust.gstin);
       setShowGstOptions(true);
-      setSaleType("B2B â€” Registered Business");
+      setSaleType("B2B — Registered Business");
     }
     if (cust.address) {
       setCustomerAddress(cust.address);
@@ -1008,7 +1008,7 @@ export default function Billing() {
           isTaxInclusive: Boolean(product.isTaxInclusive || product.pricingMethod === "INCLUSIVE"),
           stock: product.stock,
         };
-        notify("success", `Added "${product.name}" (â‚¹${newItem.rate}) to bill!`);
+        notify("success", `Added "${product.name}" (₹${newItem.rate}) to bill!`);
         scanResult = { success: true, qty: 1, product };
         return [...prevItems, newItem];
       }
@@ -1110,7 +1110,7 @@ export default function Billing() {
     setMobileNumber(heldBill.mobileNumber || "");
     setCustomerGstin(heldBill.customerGstin || "");
     setCustomerAddress(heldBill.customerAddress || "");
-    setSaleType(heldBill.saleType || "B2C â€” Retail Customer");
+    setSaleType(heldBill.saleType || "B2C — Retail Customer");
     setPlaceOfSupply(heldBill.placeOfSupply || "33 - Tamil Nadu");
     setItems(heldBill.items || []);
     setPaymentMode(heldBill.paymentMode || "Cash");
@@ -1346,7 +1346,7 @@ export default function Billing() {
     }
   };
 
-  // Save Quotation (Quotation Workflow â€” Never deducts stock or creates final invoice)
+  // Save Quotation (Quotation Workflow — Never deducts stock or creates final invoice)
   const handleSaveQuotation = async (action = "modal") => {
     if (!customerName.trim()) {
       notify("error", "Please enter customer name for the quotation.");
@@ -1506,7 +1506,7 @@ export default function Billing() {
   return (
     <>
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          POS SCREEN â€” MONOCHROME + NEON MINT FINTECH UI
+          POS SCREEN — MONOCHROME + NEON MINT FINTECH UI
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="pos-screen min-h-screen bg-[#E3E3E5] text-[var(--black)] p-3 sm:p-5 lg:p-7 space-y-5 fade-up font-sans antialiased">
         {/* â”€â”€ 1. POS Page Header â”€â”€ */}
@@ -1698,7 +1698,7 @@ export default function Billing() {
                 onClick={() => nav("/plans?buyPack=true")}
                 className="font-semibold text-[var(--black)] hover:underline cursor-pointer"
               >
-                + Buy 500-Bill Pack (â‚¹299)
+                + Buy 500-Bill Pack (₹299)
               </button>
               <button
                 type="button"
@@ -1854,9 +1854,9 @@ export default function Billing() {
                     }}
                     className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)]"
                   >
-                    <option value="B2C â€” Retail Customer">B2C Retail Customer</option>
-                    <option value="B2B â€” Registered Business">B2B Registered</option>
-                    <option value="SEZ â€” Zero Rated">SEZ Export (Zero Rated)</option>
+                    <option value="B2C — Retail Customer">B2C Retail Customer</option>
+                    <option value="B2B — Registered Business">B2B Registered</option>
+                    <option value="SEZ — Zero Rated">SEZ Export (Zero Rated)</option>
                   </select>
                 </div>
               </div>
@@ -2026,7 +2026,7 @@ export default function Billing() {
                               </div>
                               <div className="text-right">
                                 <span className="font-semibold text-[var(--black)]">
-                                  â‚¹{p.sellingPrice || p.price || 0}
+                                  ₹{p.sellingPrice || p.price || 0}
                                 </span>
                                 <span className="block text-[10px] text-[var(--green-800)] font-bold">
                                   + Add to Bill
@@ -2131,10 +2131,10 @@ export default function Billing() {
                         <th className="py-2.5 px-2 text-center w-20">HSN/SAC</th>
                         <th className="py-2.5 px-2 text-center w-24">Qty</th>
                         <th className="py-2.5 px-2 text-center w-16">Unit</th>
-                        <th className="py-2.5 px-2 text-right w-22">Rate (â‚¹)</th>
+                        <th className="py-2.5 px-2 text-right w-22">Rate (₹)</th>
                         <th className="py-2.5 px-2 text-center w-18">Disc. (%)</th>
                         <th className="py-2.5 px-2 text-center w-20">GST (%)</th>
-                        <th className="py-2.5 px-3 text-right w-24">Amount (â‚¹)</th>
+                        <th className="py-2.5 px-3 text-right w-24">Amount (₹)</th>
                         <th className="py-2.5 px-2 text-center w-10">Actions</th>
                       </tr>
                     </thead>
@@ -2301,7 +2301,7 @@ export default function Billing() {
                               </select>
                             </td>
 
-                            {/* 6. Rate (â‚¹) */}
+                            {/* 6. Rate (₹) */}
                             <td className="py-2.5 px-2 text-right">
                               <input
                                 type="number"
@@ -2366,9 +2366,9 @@ export default function Billing() {
                               </select>
                             </td>
 
-                            {/* 9. Amount (â‚¹) */}
+                            {/* 9. Amount (₹) */}
                             <td className="py-2.5 px-3 text-right font-bold text-[#1D1D1F] font-mono text-xs tabular-nums">
-                              â‚¹{calculated ? calculated.total.toFixed(2) : "0.00"}
+                              ₹{calculated ? calculated.total.toFixed(2) : "0.00"}
                             </td>
 
                             {/* 10. Actions */}
@@ -2413,7 +2413,7 @@ export default function Billing() {
                     <div className="flex items-center justify-between text-[#6E6E73]">
                       <span>Subtotal</span>
                       <span className="font-mono text-[#1D1D1F] tabular-nums">
-                        â‚¹{subtotal.toFixed(2)}
+                        ₹{subtotal.toFixed(2)}
                       </span>
                     </div>
 
@@ -2422,7 +2422,7 @@ export default function Billing() {
                       <div className="flex items-center justify-between text-[#248A3D]">
                         <span>Discount</span>
                         <span className="font-mono tabular-nums">
-                          -â‚¹{totalDiscount.toFixed(2)}
+                          -₹{totalDiscount.toFixed(2)}
                         </span>
                       </div>
                     )}
@@ -2431,7 +2431,7 @@ export default function Billing() {
                     <div className="flex items-center justify-between text-[#6E6E73]">
                       <span>Taxable Amount</span>
                       <span className="font-mono text-[#1D1D1F] tabular-nums">
-                        â‚¹{subtotal.toFixed(2)}
+                        ₹{subtotal.toFixed(2)}
                       </span>
                     </div>
 
@@ -2440,7 +2440,7 @@ export default function Billing() {
                       <div className="flex items-center justify-between text-[#6E6E73]">
                         <span>IGST</span>
                         <span className="font-mono text-[#1D1D1F] tabular-nums">
-                          â‚¹{igst.toFixed(2)}
+                          ₹{igst.toFixed(2)}
                         </span>
                       </div>
                     ) : (
@@ -2448,13 +2448,13 @@ export default function Billing() {
                         <div className="flex items-center justify-between text-[#6E6E73]">
                           <span>CGST</span>
                           <span className="font-mono text-[#1D1D1F] tabular-nums">
-                            â‚¹{cgst.toFixed(2)}
+                            ₹{cgst.toFixed(2)}
                           </span>
                         </div>
                         <div className="flex items-center justify-between text-[#6E6E73]">
                           <span>SGST</span>
                           <span className="font-mono text-[#1D1D1F] tabular-nums">
-                            â‚¹{sgst.toFixed(2)}
+                            ₹{sgst.toFixed(2)}
                           </span>
                         </div>
                       </>
@@ -2466,7 +2466,7 @@ export default function Billing() {
                         Grand Total
                       </span>
                       <span className="text-sm sm:text-base font-mono tabular-nums text-[var(--green-600)]">
-                        â‚¹{grandTotal.toFixed(2)}
+                        ₹{grandTotal.toFixed(2)}
                       </span>
                     </div>
                   </div>
@@ -2561,7 +2561,7 @@ export default function Billing() {
                     <FileSpreadsheet size={14} />
                   </div>
                   <div>
-                    <strong className="font-semibold block text-[var(--black)]">Quotation Notice â€” Not a Tax Invoice</strong>
+                    <strong className="font-semibold block text-[var(--black)]">Quotation Notice — Not a Tax Invoice</strong>
                     <span className="text-[11px] text-[var(--text-secondary)]">
                       Saving this quotation does not record payments, generate tax liabilities, or reduce inventory stock. Once accepted by the customer, you can convert it to an official Tax Invoice with a single click.
                     </span>
@@ -2591,7 +2591,7 @@ export default function Billing() {
                       : "bg-white text-[var(--black)] border-[var(--border)] hover:bg-[#EDEDEF]"
                       }`}
                   >
-                    <span className={paymentMode === "Cash" && paymentStatus === "Paid" ? "text-[var(--green-600)]" : ""}>âœ“</span> Cash Paid
+                    <span className={paymentMode === "Cash" && paymentStatus === "Paid" ? "text-[var(--green-600)]" : ""}>✓</span> Cash Paid
                   </button>
 
                   <button
@@ -2602,7 +2602,7 @@ export default function Billing() {
                       : "bg-white text-[var(--black)] border-[var(--border)] hover:bg-[#EDEDEF]"
                       }`}
                   >
-                    <span className={paymentMode === "UPI" && paymentStatus === "Paid" ? "text-[var(--green-600)]" : ""}>âœ“</span> UPI Paid
+                    <span className={paymentMode === "UPI" && paymentStatus === "Paid" ? "text-[var(--green-600)]" : ""}>✓</span> UPI Paid
                   </button>
 
                   <button
@@ -2667,7 +2667,7 @@ export default function Billing() {
                   {/* Amount Received */}
                   <div>
                     <label className="block text-xs font-semibold text-[var(--black)] mb-1.5">
-                      Amount Received (â‚¹)
+                      Amount Received (₹)
                     </label>
                     <input
                       type="number"
@@ -2685,16 +2685,16 @@ export default function Billing() {
                   {changeDue > 0 ? (
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] font-semibold">
                       <span>Change Due to Customer:</span>
-                      <strong className="font-mono font-bold">â‚¹{changeDue.toFixed(2)}</strong>
+                      <strong className="font-mono font-bold">₹{changeDue.toFixed(2)}</strong>
                     </div>
                   ) : balanceDue > 0 ? (
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FFF8EB] border border-[#FBE3B5] text-[#9A6700] font-medium">
                       <span>Balance Remaining Due:</span>
-                      <strong className="font-mono font-bold">â‚¹{balanceDue.toFixed(2)}</strong>
+                      <strong className="font-mono font-bold">₹{balanceDue.toFixed(2)}</strong>
                     </div>
                   ) : (
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] font-semibold">
-                      <span className="text-[var(--green-800)]">âœ“ Bill fully settled</span>
+                      <span className="text-[var(--green-800)]">✓ Bill fully settled</span>
                     </div>
                   )}
                   <span className="text-[11px] text-[var(--text-secondary)]">
@@ -2721,36 +2721,36 @@ export default function Billing() {
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between text-[var(--text-secondary)]">
                   <span>Subtotal</span>
-                  <span className="font-mono text-[var(--black)]">â‚¹{subtotal.toFixed(2)}</span>
+                  <span className="font-mono text-[var(--black)]">₹{subtotal.toFixed(2)}</span>
                 </div>
 
                 {totalDiscount > 0 && (
                   <div className="flex justify-between text-[var(--green-800)] font-semibold">
                     <span>Item Discounts</span>
-                    <span className="font-mono">-â‚¹{totalDiscount.toFixed(2)}</span>
+                    <span className="font-mono">-₹{totalDiscount.toFixed(2)}</span>
                   </div>
                 )}
 
                 <div className="flex justify-between text-[var(--text-secondary)]">
                   <span>Taxable Amount</span>
-                  <span className="font-mono text-[var(--black)]">â‚¹{subtotal.toFixed(2)}</span>
+                  <span className="font-mono text-[var(--black)]">₹{subtotal.toFixed(2)}</span>
                 </div>
 
                 {/* GST breakdown */}
                 {isInterState ? (
                   <div className="flex justify-between text-[var(--text-secondary)]">
                     <span>IGST</span>
-                    <span className="font-mono text-[var(--black)]">â‚¹{igst.toFixed(2)}</span>
+                    <span className="font-mono text-[var(--black)]">₹{igst.toFixed(2)}</span>
                   </div>
                 ) : (
                   <>
                     <div className="flex justify-between text-[var(--text-secondary)]">
                       <span>CGST</span>
-                      <span className="font-mono text-[var(--black)]">â‚¹{cgst.toFixed(2)}</span>
+                      <span className="font-mono text-[var(--black)]">₹{cgst.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-[var(--text-secondary)]">
                       <span>SGST</span>
-                      <span className="font-mono text-[var(--black)]">â‚¹{sgst.toFixed(2)}</span>
+                      <span className="font-mono text-[var(--black)]">₹{sgst.toFixed(2)}</span>
                     </div>
                   </>
                 )}
@@ -2759,7 +2759,7 @@ export default function Billing() {
                   <div className="flex justify-between text-[var(--text-secondary)]">
                     <span>Round Off</span>
                     <span className="font-mono text-[var(--black)]">
-                      {roundOff > 0 ? `+â‚¹${roundOff.toFixed(2)}` : `-â‚¹${Math.abs(roundOff).toFixed(2)}`}
+                      {roundOff > 0 ? `+₹${roundOff.toFixed(2)}` : `-₹${Math.abs(roundOff).toFixed(2)}`}
                     </span>
                   </div>
                 )}
@@ -2777,7 +2777,7 @@ export default function Billing() {
                 </div>
                 <div className="text-right">
                   <span className="text-2xl sm:text-3xl font-bold text-[var(--black)] font-mono tracking-tight">
-                    â‚¹{grandTotal.toFixed(2)}
+                    ₹{grandTotal.toFixed(2)}
                   </span>
                 </div>
               </div>
@@ -3090,7 +3090,7 @@ export default function Billing() {
                         const id = p.id || p._id;
                         return (
                           <option key={id} value={id}>
-                            {p.name} â€” â‚¹{p.sellingPrice} (Stock: {p.stock ?? 0})
+                            {p.name} — ₹{p.sellingPrice} (Stock: {p.stock ?? 0})
                           </option>
                         );
                       })}
@@ -3153,7 +3153,7 @@ export default function Billing() {
                 <div className="grid grid-cols-3 gap-3">
                   <div>
                     <label className="block font-semibold text-[var(--black)] mb-1">
-                      Unit Rate (â‚¹) <span className="text-[var(--red-600)]">*</span>
+                      Unit Rate (₹) <span className="text-[var(--red-600)]">*</span>
                     </label>
                     <input
                       type="number"
@@ -3175,7 +3175,7 @@ export default function Billing() {
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-[var(--black)] mb-1">Discount (â‚¹)</label>
+                    <label className="block font-semibold text-[var(--black)] mb-1">Discount (₹)</label>
                     <input
                       type="number"
                       min="0"
@@ -3235,7 +3235,7 @@ export default function Billing() {
                 <div className="p-3 bg-white rounded-xl border border-[var(--border)] flex items-center justify-between shadow-2xs">
                   <span className="font-semibold text-[var(--text-secondary)]">Calculated Line Total:</span>
                   <span className="font-bold text-[var(--black)] font-mono text-sm">
-                    â‚¹
+                    ₹
                     {(
                       (Math.max(0, parseFloat(itemForm.rate) || 0) * (parseFloat(itemForm.quantity) || 0) - Math.max(0, parseFloat(itemForm.discount) || 0)) *
                       (1 + Math.max(0, parseFloat(itemForm.taxRate) || 0) / 100)
@@ -3277,7 +3277,7 @@ export default function Billing() {
               setPaymentMode("UPI");
               setPaymentStatus("Paid");
               setAmountReceived(grandTotal);
-              notify("success", `Payment of â‚¹${grandTotal} confirmed via UPI! Ref: ${res.utr}`);
+              notify("success", `Payment of ₹${grandTotal} confirmed via UPI! Ref: ${res.utr}`);
             }}
           />
         )}
@@ -3368,7 +3368,7 @@ export default function Billing() {
                 </div>
                 <div className="flex justify-between text-purple-950">
                   <span className="font-medium">Quoted Total:</span>
-                  <strong className="font-mono text-sm">â‚¹{grandTotal.toFixed(2)}</strong>
+                  <strong className="font-mono text-sm">₹{grandTotal.toFixed(2)}</strong>
                 </div>
                 <div className="flex justify-between text-purple-950">
                   <span className="font-medium">Valid Until:</span>

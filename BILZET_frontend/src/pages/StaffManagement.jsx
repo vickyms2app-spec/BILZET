@@ -1016,7 +1016,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             <SearchBar
               value={search}
               onChange={setSearch}
-              placeholder="Search employee, ID, or roleâ€¦"
+              placeholder="Search employee, ID, or role…"
             />
           </div>
         )}
@@ -1096,7 +1096,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                               <span className="text-[11px] font-mono font-medium text-[#86868B]">
                                 {staff.staffId || "EMP-001"}
                               </span>
-                              <span className="text-[#C7C7CC]">â€¢</span>
+                              <span className="text-[#C7C7CC]">•</span>
                               <span className="text-[11px] font-medium text-[#6E6E73]">
                                 {staff.department || "Operations"}
                               </span>
@@ -1397,7 +1397,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         type="text"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Filter employee or IDâ€¦"
+                        placeholder="Filter employee or ID…"
                         className="w-full pl-7 pr-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                       />
                     </div>
@@ -2039,7 +2039,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               <div className="bg-white rounded-[8px] border border-slate-200 shadow-2xs overflow-hidden">
                 <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                   <div className="text-xs font-bold text-slate-800">
-                    Monthly Performance Summary â€¢ Total Standard Working Days:{" "}
+                    Monthly Performance Summary • Total Standard Working Days:{" "}
                     <strong className="text-[var(--green-800)] font-mono">
                       {monthlyReportData.totalWorkingDays}
                     </strong>
@@ -2264,7 +2264,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <div>
                   <h3 className="font-bold text-slate-800 text-sm">{historyStaff.name}</h3>
                   <div className="text-[11px] text-slate-500">
-                    ID: {historyStaff.staffId || "EMP-001"} â€¢ Dept: {historyStaff.department || "Operations"} â€¢ Role: {historyStaff.role}
+                    ID: {historyStaff.staffId || "EMP-001"} • Dept: {historyStaff.department || "Operations"} • Role: {historyStaff.role}
                   </div>
                 </div>
               </div>
@@ -2363,7 +2363,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                               </td>
                               <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">
                                 {att.notes && att.notes.includes("IN:")
-                                  ? att.notes.split("|").slice(0, 2).join(" â€¢ ")
+                                  ? att.notes.split("|").slice(0, 2).join(" • ")
                                   : "Standard Shift (09:00 - 18:00)"}
                               </td>
                               <td className="py-2 px-3 font-mono font-medium">{att.hours} hrs</td>
@@ -2373,7 +2373,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                                 </span>
                               </td>
                               <td className="py-2 px-3 text-slate-500 truncate max-w-xs">
-                                {att.notes ? att.notes.replace(/IN:[^|]*\|?\s*/i, "").replace(/OUT:[^|]*\|?\s*/i, "").trim() : "â€”"}
+                                {att.notes ? att.notes.replace(/IN:[^|]*\|?\s*/i, "").replace(/OUT:[^|]*\|?\s*/i, "").trim() : "—"}
                               </td>
                               <td className="py-2 px-3 text-right">
                                 <Button
@@ -2693,7 +2693,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                             : "bg-white text-slate-600 border-slate-200"
                         }`}
                       >
-                        {day} {isChecked ? "âœ“" : ""}
+                        {day} {isChecked ? "✓" : ""}
                       </button>
                     );
                   })}
@@ -2816,7 +2816,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Monthly Salary (â‚¹) *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Monthly Salary (₹) *</label>
                   <input
                     type="number"
                     min="0"
@@ -2905,10 +2905,10 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             <form onSubmit={handleGeneratePayroll} className="space-y-4 pt-4 text-xs">
               <p className="text-[var(--text-secondary)] leading-relaxed">
                 The ERP engine will automatically calculate:
-                <br />â€¢ <strong className="text-[var(--black)]">Paid Days &amp; Unpaid Days</strong>
-                <br />â€¢ <strong className="text-[var(--black)]">Leave Deductions</strong>
-                <br />â€¢ <strong className="text-[var(--black)]">Late Arrival Penalties</strong>
-                <br />â€¢ <strong className="text-[var(--black)]">Overtime Pay calculation</strong>
+                <br />• <strong className="text-[var(--black)]">Paid Days &amp; Unpaid Days</strong>
+                <br />• <strong className="text-[var(--black)]">Leave Deductions</strong>
+                <br />• <strong className="text-[var(--black)]">Late Arrival Penalties</strong>
+                <br />• <strong className="text-[var(--black)]">Overtime Pay calculation</strong>
               </p>
 
               <div>
@@ -2972,7 +2972,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               <div className="flex items-center gap-2">
                 <DollarSign size={18} className="text-emerald-600" />
                 <h3 className="font-bold text-slate-800 text-sm">
-                  Salary Payslip â€¢ {payslipModalData.month} {payslipModalData.year}
+                  Salary Payslip • {payslipModalData.month} {payslipModalData.year}
                 </h3>
               </div>
               <button
@@ -2989,7 +2989,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <div>
                   <div className="font-bold text-slate-900 text-sm">{payslipModalData.staff?.name}</div>
                   <div className="text-[11px] text-slate-500">
-                    ID: {payslipModalData.staff?.staffId} â€¢ {payslipModalData.staff?.role}
+                    ID: {payslipModalData.staff?.staffId} • {payslipModalData.staff?.role}
                   </div>
                 </div>
                 <span className="px-2 py-0.5 rounded-[5px] text-[10px] font-bold bg-emerald-100 text-emerald-800">
@@ -3185,7 +3185,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
 
               {canViewSalaries && (
                 <div>
-                  <label className="block text-slate-700 font-semibold mb-1">Monthly Salary (â‚¹)</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Monthly Salary (₹)</label>
                   <input
                     type="number"
                     min="0"
@@ -3232,7 +3232,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-slate-900">{detailsStaff.name}</h3>
-                  <p className="text-[11px] font-mono text-slate-500">ID: {detailsStaff.staffId || "EMP-001"} â€¢ {detailsStaff.role}</p>
+                  <p className="text-[11px] font-mono text-slate-500">ID: {detailsStaff.staffId || "EMP-001"} • {detailsStaff.role}</p>
                 </div>
               </div>
               <button
@@ -3261,16 +3261,16 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               </div>
               <div>
                 <span className="text-slate-400 block text-[10px] font-medium">Phone</span>
-                <span className="text-slate-700 font-mono">{detailsStaff.phone || "â€”"}</span>
+                <span className="text-slate-700 font-mono">{detailsStaff.phone || "—"}</span>
               </div>
               <div>
                 <span className="text-slate-400 block text-[10px] font-medium">Email</span>
-                <span className="text-slate-700 truncate block">{detailsStaff.email || "â€”"}</span>
+                <span className="text-slate-700 truncate block">{detailsStaff.email || "—"}</span>
               </div>
               <div>
                 <span className="text-slate-400 block text-[10px] font-medium">Joining Date</span>
                 <span className="text-slate-700">
-                  {detailsStaff.joiningDate ? new Date(detailsStaff.joiningDate).toLocaleDateString() : "â€”"}
+                  {detailsStaff.joiningDate ? new Date(detailsStaff.joiningDate).toLocaleDateString() : "—"}
                 </span>
               </div>
               <div>

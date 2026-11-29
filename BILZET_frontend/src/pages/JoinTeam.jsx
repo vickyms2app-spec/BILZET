@@ -222,7 +222,7 @@ export default function JoinTeam() {
       if (accepted) {
         setTokenMessage({
           type: "success",
-          text: "Invitation accepted successfully! Entering your workspaceâ€¦",
+          text: "Invitation accepted successfully! Entering your workspace…",
         });
 
         if (refreshUser) await refreshUser();
@@ -417,7 +417,7 @@ export default function JoinTeam() {
 
         {/* 5. Main Workspace Action Cards */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 items-stretch">
-          {/* CARD A â€” JOIN EXISTING WORKSPACE */}
+          {/* CARD A — JOIN EXISTING WORKSPACE */}
           <div
             className="rounded-[28px] bg-[var(--white)] border border-[var(--border)] p-6 sm:p-7 shadow-fintech flex flex-col justify-between transition-all hover:border-[#D8D9DE]"
           >
@@ -475,7 +475,7 @@ export default function JoinTeam() {
                   {tokenLoading ? (
                     <>
                       <RefreshCw size={14} className="animate-spin text-[var(--green-600)]" />
-                      <span>Joining Workspaceâ€¦</span>
+                      <span>Joining Workspace…</span>
                     </>
                   ) : (
                     <>
@@ -488,7 +488,7 @@ export default function JoinTeam() {
             </div>
           </div>
 
-          {/* CARD B â€” REGISTER NEW STORE (Keel Dark Contrast Bento Card) */}
+          {/* CARD B — REGISTER NEW STORE (Keel Dark Contrast Bento Card) */}
           <div
             className="rounded-[28px] bg-[var(--green-700)] border border-[#202530] text-white p-6 sm:p-7 shadow-fintech flex flex-col justify-between transition-all"
           >
@@ -560,7 +560,7 @@ export default function JoinTeam() {
                 size={12}
                 className={loading ? "animate-spin text-[var(--black)]" : "text-[var(--text-secondary)]"}
               />
-              <span>{loading ? "Refreshingâ€¦" : "Refresh"}</span>
+              <span>{loading ? "Refreshing…" : "Refresh"}</span>
             </button>
           </div>
 
@@ -586,7 +586,7 @@ export default function JoinTeam() {
                       </span>
                       {inv.department && (
                         <span className="text-[12px] text-[var(--text-secondary)]">
-                          â€¢ {inv.department}
+                          • {inv.department}
                         </span>
                       )}
                       {inv.designation && (
@@ -612,7 +612,7 @@ export default function JoinTeam() {
                       </span>
                       {inv.expiresAt && (
                         <span>
-                          â€¢ Expires: {new Date(inv.expiresAt).toLocaleDateString()}
+                          • Expires: {new Date(inv.expiresAt).toLocaleDateString()}
                         </span>
                       )}
                     </div>
@@ -678,7 +678,7 @@ export default function JoinTeam() {
             </a>
           </div>
           <div className="text-[11px] text-[var(--text-secondary)]">
-            BILZET Multi-Tenant Cloud ERP â€¢ Enterprise Workspace Onboarding
+            BILZET Multi-Tenant Cloud ERP • Enterprise Workspace Onboarding
           </div>
         </div>
       </footer>

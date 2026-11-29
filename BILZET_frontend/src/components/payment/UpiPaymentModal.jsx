@@ -108,7 +108,7 @@ export default function UpiPaymentModal({
             <div>
               <h4 className="text-lg font-bold text-[var(--black)] font-heading">Payment Confirmed!</h4>
               <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-                Received â‚¹{formattedAmount} from {customerName}
+                Received ₹{formattedAmount} from {customerName}
               </p>
             </div>
             <div className="p-3.5 bg-[var(--surface-soft)] rounded-[18px] border border-[var(--border)] text-xs font-mono text-[var(--text-secondary)]">
@@ -132,7 +132,7 @@ export default function UpiPaymentModal({
                 Total Payable Amount
               </span>
               <p className="text-3xl font-black text-[var(--black)] font-mono mt-0.5">
-                â‚¹{formattedAmount}
+                ₹{formattedAmount}
               </p>
               <p className="text-[11px] text-[var(--text-secondary)] mt-1 font-medium">
                 Bill Ref: <strong className="font-mono text-[var(--black)]">{invoiceNumber}</strong> Â· {customerName}

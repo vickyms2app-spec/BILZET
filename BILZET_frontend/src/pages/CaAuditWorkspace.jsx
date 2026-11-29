@@ -138,13 +138,13 @@ export default function CaAuditWorkspace({
       name: "Supplier Inward Bill Verification & Authorization",
       category: "Purchases",
       objective: "Confirm purchase bills are authorized and match received inventory quantities.",
-      sampleSize: "All purchases > â‚¹20,000",
+      sampleSize: "All purchases > ₹20,000",
       testedCount: 22,
       evidence: "Vendor Invoices, Purchase Orders",
       preparer: "Audit Senior",
       reviewer: "Chartered Accountant",
       status: "VERIFIED",
-      notes: "All purchases over â‚¹20,000 reconciled with purchase orders and goods received notes.",
+      notes: "All purchases over ₹20,000 reconciled with purchase orders and goods received notes.",
       history: [
         { date: "2026-10-14", action: "Matched POs with vendor bills", by: "Audit Senior" },
       ],
@@ -154,7 +154,7 @@ export default function CaAuditWorkspace({
       name: "Section 16(2) ITC Eligibility & Supplier GSTIN Active Status",
       category: "Purchases",
       objective: "Verify GSTIN validity of suppliers for input tax credit eligibility.",
-      sampleSize: "All purchase invoices with GST > â‚¹1,000",
+      sampleSize: "All purchase invoices with GST > ₹1,000",
       testedCount: 38,
       evidence: "GSTR-2B Inward Data, Supplier Tax Invoices",
       preparer: "Staff Auditor",
@@ -185,14 +185,14 @@ export default function CaAuditWorkspace({
       id: "BNK-02",
       name: "Section 40A(3) Cash Payment Limit Compliance",
       category: "Bank",
-      objective: "Check that no expenditure exceeds â‚¹10,000 in cash in a single day.",
+      objective: "Check that no expenditure exceeds ₹10,000 in cash in a single day.",
       sampleSize: "100% scan of cash book expense vouchers",
       testedCount: 160,
       evidence: "Day Book Cash Summary, Expense Vouchers",
       preparer: "Audit Senior",
       reviewer: "Chartered Accountant",
       status: "VERIFIED",
-      notes: "All cash payments complied with the â‚¹10,000 limit.",
+      notes: "All cash payments complied with the ₹10,000 limit.",
       history: [],
     },
     // 4. GST
@@ -350,7 +350,7 @@ export default function CaAuditWorkspace({
       responsiblePerson: "Finance Manager (Client)",
       dueDate: "2026-10-25",
       status: "OPEN",
-      description: "Vendor bill #V-4420 claimed â‚¹14,500 ITC, but supplier GSTIN was marked suspended during delivery.",
+      description: "Vendor bill #V-4420 claimed ₹14,500 ITC, but supplier GSTIN was marked suspended during delivery.",
       resolutionNotes: "Client notified to seek revised invoice or credit note from vendor.",
     },
     {
@@ -361,7 +361,7 @@ export default function CaAuditWorkspace({
       responsiblePerson: "Billing Counter Staff",
       dueDate: "2026-10-22",
       status: "IN_REVIEW",
-      description: "Invoice #INV-2049 for â‚¹48,000 issued to corporate firm without recording buyer GSTIN.",
+      description: "Invoice #INV-2049 for ₹48,000 issued to corporate firm without recording buyer GSTIN.",
       resolutionNotes: "Buyer GSTIN received via email; amendment pending in GSTR-1 Table 9A.",
     },
     {
@@ -372,7 +372,7 @@ export default function CaAuditWorkspace({
       responsiblePerson: "Accountant (Client)",
       dueDate: "2026-10-18",
       status: "RESOLVED",
-      description: "Direct NEFT credit of â‚¹25,000 received on 14th without customer reference.",
+      description: "Direct NEFT credit of ₹25,000 received on 14th without customer reference.",
       resolutionNotes: "Party identified as Sri Ram Traders; advance receipt entry created in books.",
     },
   ]);
@@ -857,7 +857,7 @@ export default function CaAuditWorkspace({
       </div>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          MAIN CONTENT â€” ONLY 3 TABS (Section 2 Requirement)
+          MAIN CONTENT — ONLY 3 TABS (Section 2 Requirement)
           1. Audit Checklist
           2. Working Papers
           3. Findings
@@ -1164,7 +1164,7 @@ export default function CaAuditWorkspace({
                         <td className="py-3 px-4 text-right font-mono font-bold">
                           {f.financialImpact > 0 ? (
                             <span className="text-rose-600">
-                              â‚¹{f.financialImpact.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              ₹{f.financialImpact.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </span>
                           ) : (
                             <span className="text-slate-400">N/A</span>
@@ -1299,7 +1299,7 @@ export default function CaAuditWorkspace({
                     : "bg-emerald-600 text-white hover:bg-emerald-700"
                 }`}
               >
-                {selectedProcedure.status === "VERIFIED" ? "Re-open Procedure" : "Mark as Verified âœ“"}
+                {selectedProcedure.status === "VERIFIED" ? "Re-open Procedure" : "Mark as Verified ✓"}
               </button>
 
               <Button variant="secondary" size="sm" onClick={() => setSelectedProcedure(null)}>
@@ -1410,7 +1410,7 @@ export default function CaAuditWorkspace({
                 <div className="flex justify-between">
                   <span className="text-slate-500">Financial Impact:</span>
                   <strong className="font-mono text-rose-600">
-                    â‚¹{Number(selectedFinding.financialImpact || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    ₹{Number(selectedFinding.financialImpact || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </strong>
                 </div>
                 <div className="flex justify-between">
@@ -1469,7 +1469,7 @@ export default function CaAuditWorkspace({
                     : "bg-emerald-600 text-white hover:bg-emerald-700"
                 }`}
               >
-                {selectedFinding.status === "RESOLVED" ? "Reopen Finding" : "Mark Resolved âœ“"}
+                {selectedFinding.status === "RESOLVED" ? "Reopen Finding" : "Mark Resolved ✓"}
               </button>
 
               <Button variant="secondary" size="sm" onClick={() => setSelectedFinding(null)}>
@@ -1592,7 +1592,7 @@ export default function CaAuditWorkspace({
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Unreconciled bank debit of â‚¹15,000"
+                  placeholder="e.g. Unreconciled bank debit of ₹15,000"
                   value={findingForm.title}
                   onChange={(e) => setFindingForm({ ...findingForm, title: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
@@ -1614,7 +1614,7 @@ export default function CaAuditWorkspace({
                   </select>
                 </div>
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Financial Impact (â‚¹)</label>
+                  <label className="font-bold text-slate-700 block mb-1">Financial Impact (₹)</label>
                   <input
                     type="number"
                     step="0.01"

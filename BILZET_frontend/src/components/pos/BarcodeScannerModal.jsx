@@ -199,7 +199,7 @@ export default function BarcodeScannerModal({
           const rate = matchedProduct.sellingPrice || matchedProduct.price || 0;
           setScanStatus({
             type: "success",
-            message: `Added "${matchedProduct.name}" Â· â‚¹${rate}${addResult.qty ? ` (Qty: ${addResult.qty})` : ""}`,
+            message: `Added "${matchedProduct.name}" Â· ₹${rate}${addResult.qty ? ` (Qty: ${addResult.qty})` : ""}`,
             product: matchedProduct,
             barcode: code,
           });
@@ -578,7 +578,7 @@ export default function BarcodeScannerModal({
                 disabled={searching || !manualCode.trim()}
                 className="px-4 py-2 bg-[var(--green-700)] hover:bg-black disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-fintech transition cursor-pointer"
               >
-                {searching ? "Searchingâ€¦" : "Add"}
+                {searching ? "Searching…" : "Add"}
               </button>
             </form>
           </div>
@@ -626,7 +626,7 @@ export default function BarcodeScannerModal({
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-[var(--text-secondary)]">{item.time}</span>
                       <span className="font-mono font-bold text-[var(--green-800)] bg-[var(--green-100)] px-1.5 py-0.5 rounded">
-                        â‚¹{item.price}
+                        ₹{item.price}
                       </span>
                     </div>
                   </div>

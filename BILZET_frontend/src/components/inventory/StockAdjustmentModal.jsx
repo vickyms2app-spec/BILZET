@@ -156,7 +156,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search by name, SKU or barcodeâ€¦"
+                placeholder="Search by name, SKU or barcode…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
@@ -165,7 +165,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
 
             <div className="max-h-36 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50/30">
               {loadingProducts ? (
-                <p className="text-xs text-slate-400 text-center py-4">Loading catalogâ€¦</p>
+                <p className="text-xs text-slate-400 text-center py-4">Loading catalog…</p>
               ) : filteredProducts.length === 0 ? (
                 <p className="text-xs text-slate-400 text-center py-4">No matching products found.</p>
               ) : (
@@ -347,7 +347,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               className="px-5 py-2 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50 transition flex items-center gap-1.5"
             >
               <Boxes className="w-4 h-4" />
-              <span>{submitting ? "Updatingâ€¦" : "Apply Adjustment"}</span>
+              <span>{submitting ? "Updating…" : "Apply Adjustment"}</span>
             </button>
           </div>
         </form>

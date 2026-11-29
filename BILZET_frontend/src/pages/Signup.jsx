@@ -185,7 +185,7 @@ export default function Signup() {
   const [success, setSuccess] = useState("");
   const [modalContent, setModalContent] = useState(null); // 'terms' | 'privacy' | null
 
-  // Redirect if already authenticated â€” honour returnUrl if present and safe
+  // Redirect if already authenticated — honour returnUrl if present and safe
   useEffect(() => {
     if (!loading && user) {
       const isAuthPath = (p) =>
@@ -330,7 +330,7 @@ export default function Signup() {
       {/* Dynamic Layered Organic Wave Gradient Background */}
       <WaveBackground />
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          LEFT MARKETING PANEL â€” ~60% Width Desktop
+          LEFT MARKETING PANEL — ~60% Width Desktop
           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="w-full lg:w-[59%] xl:w-[60%] relative z-10 flex flex-col justify-between p-6 sm:p-10 lg:pl-16 lg:pr-10 lg:py-10 shrink-0 min-h-screen">
         <div className="flex flex-col h-full justify-between max-w-xl">
@@ -447,7 +447,7 @@ export default function Signup() {
       </div>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          RIGHT SIGNUP PANEL â€” ~41% Width Desktop
+          RIGHT SIGNUP PANEL — ~41% Width Desktop
           Premium Card: Black Border & Concentric Circular Rings
           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="w-full lg:w-[41%] xl:w-[40%] relative z-10 flex flex-col justify-center items-center lg:items-end p-4 sm:p-6 lg:pr-14 lg:py-8 min-h-screen">

@@ -28,7 +28,7 @@ export default function ContactUs() {
             <span>Phone / WhatsApp</span>
           </div>
           <p className="text-sm font-semibold text-[#111318]">+91 88254 54486</p>
-          <p className="text-xs text-[#7C7F8A]">Monday â€“ Saturday, 9:30 AM â€“ 6:30 PM IST</p>
+          <p className="text-xs text-[#7C7F8A]">Monday – Saturday, 9:30 AM – 6:30 PM IST</p>
         </div>
 
         <div className="p-4 rounded-2xl border border-[var(--border)] bg-[#FAFAFB] space-y-1.5">

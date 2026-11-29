@@ -243,7 +243,7 @@ export default function SuperAdminSubscriptions() {
         if (pro) {
           const proM = pro.discountedPrice || (pro.monthlyOriginalPrice ? Math.round(pro.monthlyOriginalPrice * (1 - pro.discountValue / 100)) : 244);
           if (netM >= proM) {
-            alert(`Price Hierarchy Violation: Dealer Basic monthly price (â‚¹${netM}) must be less than Dealer Pro monthly price (â‚¹${proM}).`);
+            alert(`Price Hierarchy Violation: Dealer Basic monthly price (₹${netM}) must be less than Dealer Pro monthly price (₹${proM}).`);
             return;
           }
         }
@@ -252,7 +252,7 @@ export default function SuperAdminSubscriptions() {
         if (pro) {
           const proM = pro.discountedPrice || (pro.monthlyOriginalPrice ? Math.round(pro.monthlyOriginalPrice * (1 - pro.discountValue / 100)) : 244);
           if (netM <= proM) {
-            alert(`Price Hierarchy Violation: Dealer Premium monthly price (â‚¹${netM}) must be greater than Dealer Pro monthly price (â‚¹${proM}).`);
+            alert(`Price Hierarchy Violation: Dealer Premium monthly price (₹${netM}) must be greater than Dealer Pro monthly price (₹${proM}).`);
             return;
           }
         }
@@ -434,7 +434,7 @@ export default function SuperAdminSubscriptions() {
               <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8AAED8]" />
               <input
                 type="text"
-                placeholder="Search by subscriber name or emailâ€¦"
+                placeholder="Search by subscriber name or email…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8]"
@@ -475,7 +475,7 @@ export default function SuperAdminSubscriptions() {
                     <tr>
                       <td colSpan={6} className="py-12 text-center text-[#7188A3]">
                         <RefreshCw className="animate-spin inline-block mr-2" size={16} />
-                        Loading subscriptionsâ€¦
+                        Loading subscriptions…
                       </td>
                     </tr>
                   ) : !filtered.length ? (
@@ -519,7 +519,7 @@ export default function SuperAdminSubscriptions() {
                           </td>
 
                           <td className="py-3.5 px-4 font-mono font-bold text-[#526B87]">
-                            â‚¹{Number(s.amount || 0).toLocaleString("en-IN")} / mo
+                            ₹{Number(s.amount || 0).toLocaleString("en-IN")} / mo
                           </td>
 
                           <td className="py-3.5 px-4">
@@ -581,7 +581,7 @@ export default function SuperAdminSubscriptions() {
                     <tr>
                       <td colSpan={8} className="py-12 text-center text-[#7188A3]">
                         <RefreshCw className="animate-spin inline-block mr-2" size={16} />
-                        Loading dealer offersâ€¦
+                        Loading dealer offers…
                       </td>
                     </tr>
                   ) : !dealerOffers.length ? (
@@ -623,19 +623,19 @@ export default function SuperAdminSubscriptions() {
                           </td>
 
                           <td className="py-3.5 px-4 font-mono">
-                            <span className="text-slate-400 line-through text-[11px] mr-1.5">â‚¹{mOrig}</span>
-                            <span className="font-bold text-[#166534]">â‚¹{mFinal}/mo</span>
+                            <span className="text-slate-400 line-through text-[11px] mr-1.5">₹{mOrig}</span>
+                            <span className="font-bold text-[#166534]">₹{mFinal}/mo</span>
                           </td>
 
                           <td className="py-3.5 px-4 font-mono">
-                            <span className="text-slate-400 line-through text-[11px] mr-1.5">â‚¹{yOrig.toLocaleString("en-IN")}</span>
-                            <span className="font-bold text-[#166534]">â‚¹{yFinal.toLocaleString("en-IN")}/yr</span>
+                            <span className="text-slate-400 line-through text-[11px] mr-1.5">₹{yOrig.toLocaleString("en-IN")}</span>
+                            <span className="font-bold text-[#166534]">₹{yFinal.toLocaleString("en-IN")}/yr</span>
                           </td>
 
                           <td className="py-3.5 px-4 font-mono font-bold text-[#166534]">
                             {offer.discountType === "PERCENTAGE"
                               ? `${offer.discountValue}% OFF`
-                              : `â‚¹${Number(offer.discountValue).toLocaleString("en-IN")} FLAT OFF`}
+                              : `₹${Number(offer.discountValue).toLocaleString("en-IN")} FLAT OFF`}
                           </td>
 
                           <td className="py-3.5 px-4 text-[#7188A3] text-[11px]">
@@ -719,9 +719,9 @@ export default function SuperAdminSubscriptions() {
                   onChange={(e) => setFormTier(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] focus:outline-none focus:border-[#8AAED8]"
                 >
-                  <option value="FREE">Free Starter (â‚¹0/mo)</option>
-                  <option value="PRO">Pro Suite (â‚¹999/mo)</option>
-                  <option value="ENTERPRISE">Enterprise Business (â‚¹2,499/mo)</option>
+                  <option value="FREE">Free Starter (₹0/mo)</option>
+                  <option value="PRO">Pro Suite (₹999/mo)</option>
+                  <option value="ENTERPRISE">Enterprise Business (₹2,499/mo)</option>
                 </select>
               </div>
 
@@ -763,7 +763,7 @@ export default function SuperAdminSubscriptions() {
                   disabled={modalBusy}
                   className="px-4 py-2 rounded-xl bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                 >
-                  {modalBusy ? "Savingâ€¦" : "Update Subscription"}
+                  {modalBusy ? "Saving…" : "Update Subscription"}
                 </button>
               </div>
             </form>
@@ -797,9 +797,9 @@ export default function SuperAdminSubscriptions() {
                   onChange={(e) => handlePlanSelectionChange(e.target.value)}
                   className="w-full px-3.5 py-2 mt-1 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-xs font-bold text-[#2563EB]"
                 >
-                  <option value="Dealer Basic">Dealer Basic (Target: â‚¹159/mo | â‚¹1,910/yr)</option>
-                  <option value="Dealer Pro">Dealer Pro (Target: â‚¹244/mo | â‚¹2,932/yr)</option>
-                  <option value="Dealer Premium">Dealer Premium (Target: â‚¹299/mo | â‚¹3,593/yr)</option>
+                  <option value="Dealer Basic">Dealer Basic (Target: ₹159/mo | ₹1,910/yr)</option>
+                  <option value="Dealer Pro">Dealer Pro (Target: ₹244/mo | ₹2,932/yr)</option>
+                  <option value="Dealer Premium">Dealer Premium (Target: ₹299/mo | ₹3,593/yr)</option>
                 </select>
               </div>
 
@@ -845,7 +845,7 @@ export default function SuperAdminSubscriptions() {
                 <p className="font-bold text-slate-800 text-[11px]">Base Pricing &amp; Dealer Discount</p>
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <label className="text-[10px] text-slate-500 font-medium">Monthly Original (â‚¹)</label>
+                    <label className="text-[10px] text-slate-500 font-medium">Monthly Original (₹)</label>
                     <input
                       type="number"
                       required
@@ -856,7 +856,7 @@ export default function SuperAdminSubscriptions() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-slate-500 font-medium">Yearly Original (â‚¹)</label>
+                    <label className="text-[10px] text-slate-500 font-medium">Yearly Original (₹)</label>
                     <input
                       type="number"
                       required
@@ -885,19 +885,19 @@ export default function SuperAdminSubscriptions() {
                   <div className="bg-white p-2 rounded-lg border border-slate-200">
                     <p className="text-slate-500 text-[10px]">Monthly Payable (excl. GST):</p>
                     <p className="font-bold text-slate-900 font-mono text-xs">
-                      â‚¹{Math.round(Number(offerForm.monthlyOriginalPrice || 0) * (1 - Number(offerForm.discountValue || 0) / 100))}/mo
+                      ₹{Math.round(Number(offerForm.monthlyOriginalPrice || 0) * (1 - Number(offerForm.discountValue || 0) / 100))}/mo
                     </p>
                     <p className="text-[10px] text-emerald-700">
-                      Savings: â‚¹{Math.round(Number(offerForm.monthlyOriginalPrice || 0) * (Number(offerForm.discountValue || 0) / 100))}/mo
+                      Savings: ₹{Math.round(Number(offerForm.monthlyOriginalPrice || 0) * (Number(offerForm.discountValue || 0) / 100))}/mo
                     </p>
                   </div>
                   <div className="bg-white p-2 rounded-lg border border-slate-200">
                     <p className="text-slate-500 text-[10px]">Yearly Payable (excl. GST):</p>
                     <p className="font-bold text-slate-900 font-mono text-xs">
-                      â‚¹{Math.round(Number(offerForm.yearlyOriginalPrice || 0) * (1 - Number(offerForm.discountValue || 0) / 100))}/yr
+                      ₹{Math.round(Number(offerForm.yearlyOriginalPrice || 0) * (1 - Number(offerForm.discountValue || 0) / 100))}/yr
                     </p>
                     <p className="text-[10px] text-emerald-700">
-                      Savings: â‚¹{Math.round(Number(offerForm.yearlyOriginalPrice || 0) * (Number(offerForm.discountValue || 0) / 100))}/yr
+                      Savings: ₹{Math.round(Number(offerForm.yearlyOriginalPrice || 0) * (Number(offerForm.discountValue || 0) / 100))}/yr
                     </p>
                   </div>
                 </div>
@@ -974,7 +974,7 @@ export default function SuperAdminSubscriptions() {
                   disabled={offerModalBusy}
                   className="px-4 py-2 rounded-xl bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer shadow-xs"
                 >
-                  {offerModalBusy ? "Savingâ€¦" : editingOffer ? "Save Changes" : "Create Offer"}
+                  {offerModalBusy ? "Saving…" : editingOffer ? "Save Changes" : "Create Offer"}
                 </button>
               </div>
             </form>

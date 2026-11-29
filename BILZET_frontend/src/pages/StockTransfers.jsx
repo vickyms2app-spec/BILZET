@@ -241,7 +241,7 @@ export default function StockTransfers() {
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3 text-[var(--text-secondary)]">
           <RefreshCw size={24} className="animate-spin text-[var(--green-700)]" />
-          <p className="text-xs font-medium">Loading stock transfer recordsâ€¦</p>
+          <p className="text-xs font-medium">Loading stock transfer records…</p>
         </div>
       ) : filteredTransfers.length === 0 ? (
         <div className="p-12 text-center bg-[var(--white)] rounded-[var(--radius-panel)] border border-dashed border-[var(--border)]">
@@ -315,7 +315,7 @@ export default function StockTransfers() {
                       </span>
                     </td>
                     <td className="py-3 px-4 text-[var(--text-secondary)] text-[11px] max-w-xs truncate">
-                      {t.notes || "â€”"}
+                      {t.notes || "—"}
                     </td>
                   </tr>
                 ))}

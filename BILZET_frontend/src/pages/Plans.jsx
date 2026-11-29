@@ -36,9 +36,9 @@ export default function Plans() {
   const refreshUser = useAuth((s) => s.refreshUser);
   const refreshSubscription = useAuth((s) => s.refreshSubscription);
 
-  // Authoritative subscription state initialization â€” always default to FREE until backend confirms otherwise
+  // Authoritative subscription state initialization — always default to FREE until backend confirms otherwise
   const [subData, setSubData] = useState(() => {
-    // Always start from FREE â€” the backend is the source of truth
+    // Always start from FREE — the backend is the source of truth
     let plan = "Free";
     let status = "Active";
     let validUntil = "365 Days Validity";
@@ -69,7 +69,7 @@ export default function Plans() {
       }
     }
 
-    // 2. Check persistent bilzet_subscription_data (only if still on Free â€” backend data takes precedence)
+    // 2. Check persistent bilzet_subscription_data (only if still on Free — backend data takes precedence)
     if (plan === "Free") {
       try {
         const savedData = localStorage.getItem("bilzet_subscription_data");
@@ -95,7 +95,7 @@ export default function Plans() {
       } catch (_) {}
     }
 
-    // 3. Fallback to bilzet_subscription (secondary UI cache â€” only use if still on Free)
+    // 3. Fallback to bilzet_subscription (secondary UI cache — only use if still on Free)
     if (plan === "Free") {
       try {
         const saved = localStorage.getItem("bilzet_subscription");
@@ -180,7 +180,7 @@ export default function Plans() {
                 ? res.payments.map((p) => ({
                     id: p.id,
                     plan: p.plan,
-                    amount: p.formattedAmount || `â‚¹${Number(p.amount || 0).toLocaleString("en-IN")}`,
+                    amount: p.formattedAmount || `₹${Number(p.amount || 0).toLocaleString("en-IN")}`,
                     date: p.date
                       ? new Date(p.date).toLocaleDateString("en-GB", {
                           day: "numeric",
@@ -277,7 +277,7 @@ export default function Plans() {
     {
       name: "Free",
       tier: "FREE",
-      price: "â‚¹0",
+      price: "₹0",
       period: "/ year",
       sub: "100 included bills + optional 500-bill packs Â· 365 days",
       badge: "Starter",
@@ -298,7 +298,7 @@ export default function Plans() {
     {
       name: "Pro",
       tier: "PRO",
-      price: "â‚¹1,499.00",
+      price: "₹1,499.00",
       period: "/year",
       sub: "Unlimited bills Â· 365 days",
       badge: "Popular Business",
@@ -321,7 +321,7 @@ export default function Plans() {
     {
       name: "Premium",
       tier: "PREMIUM",
-      price: "â‚¹2,999.00",
+      price: "₹2,999.00",
       period: "/year",
       sub: "Unlimited bills Â· 365 days",
       badge: "Full Enterprise",
@@ -329,7 +329,7 @@ export default function Plans() {
         "Unlimited bills for 1 year",
         "Everything in Pro plan",
         "Unlimited Team Sub-Users",
-        "CA Connect â€” Chartered Accountant collaboration portal",
+        "CA Connect — Chartered Accountant collaboration portal",
         "Custom Roles & Permissions Studio",
         "Granular Permission Overrides per user",
         "Thermal 58mm ultra-compact mobile handheld roll",
@@ -439,7 +439,7 @@ export default function Plans() {
           {
             id: `PAY-${Date.now().toString().slice(-6)}`,
             plan: "Free Renewal",
-            amount: "â‚¹0.00",
+            amount: "₹0.00",
             date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
             status: "Completed",
           },
@@ -462,12 +462,12 @@ export default function Plans() {
   const handleExtraBillsClick = () => {
     setCheckoutModal({
       open: true,
-      plan: { name: "Extra 500 Bills Pack", tier: "EXTRA_BILLS", price: "â‚¹299.00", amount: 299 },
+      plan: { name: "Extra 500 Bills Pack", tier: "EXTRA_BILLS", price: "₹299.00", amount: 299 },
       extraBills: true,
     });
   };
 
-  // Phase 1: User clicks "Pay via UPI" â†’ open UPI QR modal
+  // Phase 1: User clicks "Pay via UPI" → open UPI QR modal
   const handleOpenUpiModal = () => {
     setPaymentError("");
     setUpiModalOpen(true);
@@ -638,7 +638,7 @@ export default function Plans() {
     }
   };
 
-  // Phase 2: UPI modal reports success with a real UTR â†’ activate subscription on backend
+  // Phase 2: UPI modal reports success with a real UTR → activate subscription on backend
   const confirmPayment = useCallback(async (utrOrRef) => {
     if (paymentProcessing) return;
     setPaymentProcessing(true);
@@ -650,7 +650,7 @@ export default function Plans() {
         : targetPlanName.toUpperCase();
 
       // Use the UTR provided by the user through the UPI modal as the authoritative reference.
-      // For extra bill packs (â‚¹0 UPI-less flow) generate a reference locally.
+      // For extra bill packs (₹0 UPI-less flow) generate a reference locally.
       const paymentRef = utrOrRef || `PAY-${Date.now().toString().slice(-6)}`;
 
       let upgradeResult = null;
@@ -717,7 +717,7 @@ export default function Plans() {
               {
                 id: paymentRef,
                 plan: "Extra 500 Bills Pack",
-                amount: "â‚¹299.00",
+                amount: "₹299.00",
                 date: new Date().toLocaleDateString("en-GB", {
                   day: "numeric",
                   month: "short",
@@ -1328,7 +1328,7 @@ export default function Plans() {
       )}
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          UPI PAYMENT MODAL â€” shown when user clicks "Pay via UPI"
+          UPI PAYMENT MODAL — shown when user clicks "Pay via UPI"
           The UTR from onSuccess is passed to confirmPayment to activate the plan.
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {upiModalOpen && checkoutModal.open && checkoutModal.plan && !checkoutModal.extraBills && (

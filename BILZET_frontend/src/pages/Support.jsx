@@ -296,7 +296,7 @@ export default function Support() {
     },
     {
       q: "How do I configure my shop's UPI QR Code for instant customer payments?",
-      a: "In 'Invoice Settings' â†’ 'Bank & UPI QR Setup', enter your Shop UPI ID (e.g. yourname@hdfcbank or phone@paytm). Every tax invoice and thermal receipt generated will dynamically encode an authentic scan-to-pay QR code with the exact bill amount.",
+      a: "In 'Invoice Settings' → 'Bank & UPI QR Setup', enter your Shop UPI ID (e.g. yourname@hdfcbank or phone@paytm). Every tax invoice and thermal receipt generated will dynamically encode an authentic scan-to-pay QR code with the exact bill amount.",
     },
     {
       q: "Can I use BILZET offline during power cuts or internet outages?",
@@ -749,10 +749,10 @@ export default function Support() {
                   onChange={(e) => setTicketPriority(e.target.value)}
                   className="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white font-semibold outline-none"
                 >
-                  <option value="Low">Low â€” General inquiry</option>
-                  <option value="Medium">Medium â€” Standard request</option>
-                  <option value="High">High â€” Store operations affected</option>
-                  <option value="Urgent">Urgent â€” Billing halted / Emergency</option>
+                  <option value="Low">Low — General inquiry</option>
+                  <option value="Medium">Medium — Standard request</option>
+                  <option value="High">High — Store operations affected</option>
+                  <option value="Urgent">Urgent — Billing halted / Emergency</option>
                 </select>
               </div>
             </div>

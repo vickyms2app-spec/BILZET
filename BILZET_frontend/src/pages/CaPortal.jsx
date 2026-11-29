@@ -353,7 +353,7 @@ export default function CaPortal() {
       id: "QRY-101",
       title: "Clarification on Vendor Advance Payment without Invoice",
       referenceNumber: "TXN-8821",
-      question: "Payment of â‚¹45,000 made on 12th Sept lacks matching supplier tax invoice. Please upload vendor bill or voucher.",
+      question: "Payment of ₹45,000 made on 12th Sept lacks matching supplier tax invoice. Please upload vendor bill or voucher.",
       status: "WAITING_FOR_CLIENT",
       priority: "HIGH",
       createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
@@ -971,11 +971,11 @@ export default function CaPortal() {
   const handleRealtimeEvent = useCallback((type, payload) => {
     let msg = "";
     if (type === "SALE_CREATED" || type === "INVOICE_CREATED") {
-      msg = `âš¡ Real-Time Sync: New Invoice #${payload.data?.invoiceNumber || ""} created (â‚¹${payload.data?.grandTotal || 0})`;
+      msg = `âš¡ Real-Time Sync: New Invoice #${payload.data?.invoiceNumber || ""} created (₹${payload.data?.grandTotal || 0})`;
       loadStoreData();
       loadActivityData();
     } else if (type === "PAYMENT_RECORDED") {
-      msg = `âš¡ Real-Time Sync: Payment recorded for #${payload.data?.invoiceNumber || ""} (â‚¹${payload.data?.amountPaid || payload.data?.paymentAmount || 0})`;
+      msg = `âš¡ Real-Time Sync: Payment recorded for #${payload.data?.invoiceNumber || ""} (₹${payload.data?.amountPaid || payload.data?.paymentAmount || 0})`;
       loadStoreData();
       loadPaymentsData();
       loadActivityData();
@@ -1098,16 +1098,16 @@ export default function CaPortal() {
       "Customer Name",
       "Customer GSTIN",
       "Supply Type",
-      "Taxable Value (â‚¹)",
-      "CGST (â‚¹)",
-      "SGST (â‚¹)",
-      "IGST (â‚¹)",
-      "Total GST (â‚¹)",
-      "Gross Invoice Total (â‚¹)",
-      "Returned Amount (â‚¹)",
-      "Net Payable (â‚¹)",
-      "Paid Amount (â‚¹)",
-      "Balance Due (â‚¹)",
+      "Taxable Value (₹)",
+      "CGST (₹)",
+      "SGST (₹)",
+      "IGST (₹)",
+      "Total GST (₹)",
+      "Gross Invoice Total (₹)",
+      "Returned Amount (₹)",
+      "Net Payable (₹)",
+      "Paid Amount (₹)",
+      "Balance Due (₹)",
       "Payment Status",
       "Return Status",
     ];
@@ -1161,12 +1161,12 @@ export default function CaPortal() {
       "Customer GSTIN",
       "Return Reason",
       "Returned Items Count",
-      "Taxable Value Reversal (â‚¹)",
-      "CGST Reversal (â‚¹)",
-      "SGST Reversal (â‚¹)",
-      "IGST Reversal (â‚¹)",
-      "Total GST Adjustment (â‚¹)",
-      "Total Credit Note Value (â‚¹)",
+      "Taxable Value Reversal (₹)",
+      "CGST Reversal (₹)",
+      "SGST Reversal (₹)",
+      "IGST Reversal (₹)",
+      "Total GST Adjustment (₹)",
+      "Total Credit Note Value (₹)",
       "Refund Status",
       "Settlement Method",
     ];
@@ -1850,7 +1850,7 @@ export default function CaPortal() {
                     <TrendingUp size={14} className="text-slate-400 shrink-0" />
                   </div>
                   <div className="text-lg sm:text-xl font-bold text-slate-900 mt-1 font-mono tracking-tight truncate">
-                    â‚¹{Number(metrics.totalSalesBeforeReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    ₹{Number(metrics.totalSalesBeforeReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-slate-500 mt-0.5 block truncate">Before Returns</span>
                 </div>
@@ -1862,7 +1862,7 @@ export default function CaPortal() {
                     <RotateCcw size={14} className="text-[var(--black)] shrink-0" />
                   </div>
                   <div className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1 font-mono tracking-tight truncate">
-                    â‚¹{Number(metrics.totalReturnsAmount || metrics.totalReturnsAndCreditNotes || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    ₹{Number(metrics.totalReturnsAmount || metrics.totalReturnsAndCreditNotes || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-[var(--black)] mt-0.5 block truncate font-medium">
                     {metrics.totalReturnsCount || creditNotes.length} Credit Notes
@@ -1876,7 +1876,7 @@ export default function CaPortal() {
                     <Scale size={14} className="text-[var(--green-700)] shrink-0" />
                   </div>
                   <div className="text-lg sm:text-xl font-bold text-[var(--green-800)] mt-1 font-mono tracking-tight truncate">
-                    â‚¹{Number(metrics.netSalesAfterReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    ₹{Number(metrics.netSalesAfterReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-[var(--green-700)] mt-0.5 block truncate font-medium">Reconciled Turnover</span>
                 </div>
@@ -1888,7 +1888,7 @@ export default function CaPortal() {
                     <Percent size={14} className="text-slate-500 shrink-0" />
                   </div>
                   <div className="text-lg sm:text-xl font-bold text-slate-900 mt-1 font-mono tracking-tight truncate">
-                    â‚¹{Number(metrics.gstCollectedOnSales || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    ₹{Number(metrics.gstCollectedOnSales || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-slate-500 mt-0.5 block truncate">Gross Output Tax</span>
                 </div>
@@ -1900,10 +1900,10 @@ export default function CaPortal() {
                     <RotateCcw size={14} className="text-amber-600 shrink-0" />
                   </div>
                   <div className="text-lg sm:text-xl font-bold text-amber-700 mt-1 font-mono tracking-tight truncate">
-                    -â‚¹{Number(metrics.gstAdjustmentsFromReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    -₹{Number(metrics.gstAdjustmentsFromReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-amber-600 mt-0.5 block truncate font-medium">
-                    Net: â‚¹{Number(metrics.netGst || (metrics.gstCollectedOnSales - metrics.gstAdjustmentsFromReturns) || 0).toFixed(0)}
+                    Net: ₹{Number(metrics.netGst || (metrics.gstCollectedOnSales - metrics.gstAdjustmentsFromReturns) || 0).toFixed(0)}
                   </span>
                 </div>
 
@@ -1914,10 +1914,10 @@ export default function CaPortal() {
                     <CreditCard size={14} className="text-emerald-600 shrink-0" />
                   </div>
                   <div className="text-base sm:text-lg font-bold text-emerald-700 mt-1 font-mono tracking-tight truncate">
-                    â‚¹{Number(metrics.paymentsReceived || metrics.totalPaid || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    ₹{Number(metrics.paymentsReceived || metrics.totalPaid || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <div className="text-[10px] text-rose-600 font-semibold mt-0.5 font-mono truncate">
-                    Due: â‚¹{Number(metrics.outstandingBalances || metrics.totalBalanceDue || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    Due: ₹{Number(metrics.outstandingBalances || metrics.totalBalanceDue || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                 </div>
               </div>
@@ -1972,7 +1972,7 @@ export default function CaPortal() {
                               <CheckCircle2 size={11} /> Authorized
                             </span>
                             <span className="text-[var(--green-700)] font-semibold">
-                              {selectedStoreId === s.id ? "Auditing Now" : "Select â†’"}
+                              {selectedStoreId === s.id ? "Auditing Now" : "Select →"}
                             </span>
                           </div>
                         </button>
@@ -2114,7 +2114,7 @@ export default function CaPortal() {
                       onClick={() => handleTabChange("deadlines")}
                       className="text-xs font-semibold text-amber-600 hover:text-amber-700"
                     >
-                      All Alerts â†’
+                      All Alerts →
                     </button>
                   </div>
                   <div className="space-y-2 text-xs">
@@ -2287,13 +2287,13 @@ export default function CaPortal() {
                       <th className="py-3 px-4">Invoice #</th>
                       <th className="py-3 px-4">Date</th>
                       <th className="py-3 px-4">Customer Details</th>
-                      <th className="py-3 px-4 text-right">Taxable (â‚¹)</th>
-                      <th className="py-3 px-4 text-right">CGST (â‚¹)</th>
-                      <th className="py-3 px-4 text-right">SGST (â‚¹)</th>
-                      <th className="py-3 px-4 text-right">IGST (â‚¹)</th>
-                      <th className="py-3 px-4 text-right">Total (â‚¹)</th>
-                      <th className="py-3 px-4 text-right">Paid (â‚¹)</th>
-                      <th className="py-3 px-4 text-right">Due (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">Taxable (₹)</th>
+                      <th className="py-3 px-4 text-right">CGST (₹)</th>
+                      <th className="py-3 px-4 text-right">SGST (₹)</th>
+                      <th className="py-3 px-4 text-right">IGST (₹)</th>
+                      <th className="py-3 px-4 text-right">Total (₹)</th>
+                      <th className="py-3 px-4 text-right">Paid (₹)</th>
+                      <th className="py-3 px-4 text-right">Due (₹)</th>
                       <th className="py-3 px-4 text-center">Payment Status</th>
                       <th className="py-3 px-4 text-center">Return Status</th>
                       <th className="py-3 px-4 text-center">Audit &amp; View</th>
@@ -2354,25 +2354,25 @@ export default function CaPortal() {
                               </div>
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-700">
-                              â‚¹{(inv.taxableAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              ₹{(inv.taxableAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              â‚¹{(inv.cgst || 0).toFixed(2)}
+                              ₹{(inv.cgst || 0).toFixed(2)}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              â‚¹{(inv.sgst || 0).toFixed(2)}
+                              ₹{(inv.sgst || 0).toFixed(2)}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              â‚¹{(inv.igst || 0).toFixed(2)}
+                              ₹{(inv.igst || 0).toFixed(2)}
                             </td>
                             <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">
-                              â‚¹{(inv.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              ₹{(inv.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-emerald-600 font-semibold">
-                              â‚¹{(inv.paidAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              ₹{(inv.paidAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-rose-600 font-semibold">
-                              â‚¹{(inv.balanceDue || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              ₹{(inv.balanceDue || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-center">
                               <span
@@ -2399,7 +2399,7 @@ export default function CaPortal() {
                                   Partial Ret.
                                 </span>
                               ) : (
-                                <span className="text-slate-400 text-[10px] font-medium">â€”</span>
+                                <span className="text-slate-400 text-[10px] font-medium">—</span>
                               )}
                             </td>
                             <td className="py-3 px-4 text-center" onClick={(e) => e.stopPropagation()}>
@@ -2463,11 +2463,11 @@ export default function CaPortal() {
                       <th className="py-3 px-4">Original Invoice #</th>
                       <th className="py-3 px-4">Customer Details</th>
                       <th className="py-3 px-4 text-center">Items Returned</th>
-                      <th className="py-3 px-4 text-right">Taxable Reversal (â‚¹)</th>
-                      <th className="py-3 px-4 text-right">CGST Rev. (â‚¹)</th>
-                      <th className="py-3 px-4 text-right">SGST Rev. (â‚¹)</th>
-                      <th className="py-3 px-4 text-right">IGST Rev. (â‚¹)</th>
-                      <th className="py-3 px-4 text-right">Total Refund (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">Taxable Reversal (₹)</th>
+                      <th className="py-3 px-4 text-right">CGST Rev. (₹)</th>
+                      <th className="py-3 px-4 text-right">SGST Rev. (₹)</th>
+                      <th className="py-3 px-4 text-right">IGST Rev. (₹)</th>
+                      <th className="py-3 px-4 text-right">Total Refund (₹)</th>
                       <th className="py-3 px-4 text-center">Settlement Info</th>
                       <th className="py-3 px-4 text-center">Inspect</th>
                     </tr>
@@ -2528,19 +2528,19 @@ export default function CaPortal() {
                               </span>
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-700 font-semibold">
-                              â‚¹{Number(cn.taxableAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              ₹{Number(cn.taxableAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              {isInter ? "â€”" : `â‚¹${Number(cn.cgstAdjustment || 0).toFixed(2)}`}
+                              {isInter ? "—" : `₹${Number(cn.cgstAdjustment || 0).toFixed(2)}`}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              {isInter ? "â€”" : `â‚¹${Number(cn.sgstAdjustment || 0).toFixed(2)}`}
+                              {isInter ? "—" : `₹${Number(cn.sgstAdjustment || 0).toFixed(2)}`}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              {isInter ? `â‚¹${Number(cn.igstAdjustment || cn.gstAdjustment || 0).toFixed(2)}` : "â€”"}
+                              {isInter ? `₹${Number(cn.igstAdjustment || cn.gstAdjustment || 0).toFixed(2)}` : "—"}
                             </td>
                             <td className="py-3 px-4 text-right font-mono font-bold text-[var(--black)]">
-                              â‚¹{Number(cn.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              ₹{Number(cn.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-center">
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -2590,13 +2590,13 @@ export default function CaPortal() {
                     <div className="flex justify-between text-slate-600">
                       <span>Total Taxable Value:</span>
                       <strong className="font-mono text-slate-900">
-                        â‚¹{(summary?.gstFiling?.b2b?.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        ₹{(summary?.gstFiling?.b2b?.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </strong>
                     </div>
                     <div className="flex justify-between text-slate-600">
                       <span>Total Output Tax (CGST + SGST + IGST):</span>
                       <strong className="font-mono text-[var(--green-700)]">
-                        â‚¹{(summary?.gstFiling?.b2b?.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        ₹{(summary?.gstFiling?.b2b?.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </strong>
                     </div>
                   </div>
@@ -2619,13 +2619,13 @@ export default function CaPortal() {
                     <div className="flex justify-between text-slate-600">
                       <span>Total Taxable Value:</span>
                       <strong className="font-mono text-slate-900">
-                        â‚¹{(summary?.gstFiling?.b2c?.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        ₹{(summary?.gstFiling?.b2c?.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </strong>
                     </div>
                     <div className="flex justify-between text-slate-600">
                       <span>Total Output Tax:</span>
                       <strong className="font-mono text-[var(--green-700)]">
-                        â‚¹{(summary?.gstFiling?.b2c?.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        ₹{(summary?.gstFiling?.b2c?.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </strong>
                     </div>
                   </div>
@@ -2650,11 +2650,11 @@ export default function CaPortal() {
                     <thead>
                       <tr className="border-b border-slate-200 bg-slate-50/70 text-slate-500 font-bold uppercase tracking-wider">
                         <th className="py-3 px-4">Rate Slab</th>
-                        <th className="py-3 px-4 text-right">Taxable Turnover (â‚¹)</th>
-                        <th className="py-3 px-4 text-right">CGST (â‚¹)</th>
-                        <th className="py-3 px-4 text-right">SGST (â‚¹)</th>
-                        <th className="py-3 px-4 text-right">IGST (â‚¹)</th>
-                        <th className="py-3 px-4 text-right">Total Tax (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">Taxable Turnover (₹)</th>
+                        <th className="py-3 px-4 text-right">CGST (₹)</th>
+                        <th className="py-3 px-4 text-right">SGST (₹)</th>
+                        <th className="py-3 px-4 text-right">IGST (₹)</th>
+                        <th className="py-3 px-4 text-right">Total Tax (₹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -2669,13 +2669,13 @@ export default function CaPortal() {
                               GST {rate}% Slab
                             </td>
                             <td className="py-3 px-4 text-right text-slate-800">
-                              â‚¹{Number(slab.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              ₹{Number(slab.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
-                            <td className="py-3 px-4 text-right text-slate-600">â‚¹{Number(cgstVal).toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right text-slate-600">â‚¹{Number(sgstVal).toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right text-slate-600">â‚¹{Number(igstVal).toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-slate-600">₹{Number(cgstVal).toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-slate-600">₹{Number(sgstVal).toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-slate-600">₹{Number(igstVal).toFixed(2)}</td>
                             <td className="py-3 px-4 text-right font-bold text-[var(--green-700)]">
-                              â‚¹{Number(slab.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              ₹{Number(slab.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                           </tr>
                         );
@@ -2719,7 +2719,7 @@ export default function CaPortal() {
                       <th className="py-3 px-4">Event Type</th>
                       <th className="py-3 px-4">Invoice # &amp; Customer</th>
                       <th className="py-3 px-4">Timestamp</th>
-                      <th className="py-3 px-4">Financial State (Before â†’ After)</th>
+                      <th className="py-3 px-4">Financial State (Before → After)</th>
                       <th className="py-3 px-4">Adjustment / Notes</th>
                       <th className="py-3 px-4">Performed By</th>
                       <th className="py-3 px-4 text-center">Inspect</th>
@@ -2776,7 +2776,7 @@ export default function CaPortal() {
 
                             <td className="py-3.5 px-4">
                               <div className="font-mono font-bold text-slate-900">
-                                {d.invoiceNumber || (log.entityType === "SALE" && log.entityId ? `#${String(log.entityId).slice(0, 8)}` : "â€”")}
+                                {d.invoiceNumber || (log.entityType === "SALE" && log.entityId ? `#${String(log.entityId).slice(0, 8)}` : "—")}
                               </div>
                               <div className="text-[11px] text-slate-500">
                                 {d.customerName || "Walk-in Customer"}
@@ -2799,31 +2799,31 @@ export default function CaPortal() {
                                 <div className="space-y-0.5">
                                   <div>
                                     <span className="text-slate-400">Total: </span>
-                                    <span className="line-through text-slate-400">â‚¹{Number(d.before.grandTotal || 0).toFixed(0)}</span>
-                                    <span className="text-slate-900 font-bold"> â†’ â‚¹{Number(d.after.grandTotal || 0).toFixed(0)}</span>
+                                    <span className="line-through text-slate-400">₹{Number(d.before.grandTotal || 0).toFixed(0)}</span>
+                                    <span className="text-slate-900 font-bold"> → ₹{Number(d.after.grandTotal || 0).toFixed(0)}</span>
                                   </div>
                                   <div>
                                     <span className="text-slate-400">Paid: </span>
-                                    <span className="line-through text-slate-400">â‚¹{Number(d.before.paidAmount || 0).toFixed(0)}</span>
-                                    <span className="text-emerald-700 font-bold"> â†’ â‚¹{Number(d.after.paidAmount || 0).toFixed(0)}</span>
+                                    <span className="line-through text-slate-400">₹{Number(d.before.paidAmount || 0).toFixed(0)}</span>
+                                    <span className="text-emerald-700 font-bold"> → ₹{Number(d.after.paidAmount || 0).toFixed(0)}</span>
                                   </div>
                                   <div>
                                     <span className="text-slate-400">Due: </span>
-                                    <span className="line-through text-slate-400">â‚¹{Number(d.before.balanceDue || 0).toFixed(0)}</span>
-                                    <span className="text-rose-600 font-bold"> â†’ â‚¹{Number(d.after.balanceDue || 0).toFixed(0)}</span>
+                                    <span className="line-through text-slate-400">₹{Number(d.before.balanceDue || 0).toFixed(0)}</span>
+                                    <span className="text-rose-600 font-bold"> → ₹{Number(d.after.balanceDue || 0).toFixed(0)}</span>
                                   </div>
                                 </div>
                               ) : (
                                 <div className="space-y-0.5">
                                   <div>
                                     <span className="text-slate-400">Total: </span>
-                                    <span className="font-bold text-slate-900">â‚¹{Number(d.grandTotal || 0).toFixed(2)}</span>
+                                    <span className="font-bold text-slate-900">₹{Number(d.grandTotal || 0).toFixed(2)}</span>
                                   </div>
                                   <div>
                                     <span className="text-slate-400">Paid: </span>
-                                    <span className="font-semibold text-emerald-700">â‚¹{Number(d.paidAmount || 0).toFixed(2)}</span>
+                                    <span className="font-semibold text-emerald-700">₹{Number(d.paidAmount || 0).toFixed(2)}</span>
                                     <span className="text-slate-400 ml-2">Due: </span>
-                                    <span className="font-semibold text-rose-600">â‚¹{Number(d.balanceDue || 0).toFixed(2)}</span>
+                                    <span className="font-semibold text-rose-600">₹{Number(d.balanceDue || 0).toFixed(2)}</span>
                                   </div>
                                 </div>
                               )}
@@ -2832,7 +2832,7 @@ export default function CaPortal() {
                             <td className="py-3.5 px-4 text-[11px]">
                               {d.creditNoteNumber && (
                                 <div className="text-[var(--black)] font-semibold">
-                                  CN #{d.creditNoteNumber} (GST Adj: â‚¹{Number(d.gstAdjustment || 0).toFixed(2)})
+                                  CN #{d.creditNoteNumber} (GST Adj: ₹{Number(d.gstAdjustment || 0).toFixed(2)})
                                 </div>
                               )}
                               {d.returnNumber && (
@@ -3016,11 +3016,11 @@ export default function CaPortal() {
                         <th className="py-3 px-4">Invoice #</th>
                         <th className="py-3 px-4">Supplier &amp; GSTIN</th>
                         <th className="py-3 px-4">Date</th>
-                        <th className="py-3 px-4 text-right">Taxable (â‚¹)</th>
-                        <th className="py-3 px-4 text-right">GST (â‚¹)</th>
-                        <th className="py-3 px-4 text-right">Grand Total (â‚¹)</th>
-                        <th className="py-3 px-4 text-right">Paid (â‚¹)</th>
-                        <th className="py-3 px-4 text-right">Balance Due (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">Taxable (₹)</th>
+                        <th className="py-3 px-4 text-right">GST (₹)</th>
+                        <th className="py-3 px-4 text-right">Grand Total (₹)</th>
+                        <th className="py-3 px-4 text-right">Paid (₹)</th>
+                        <th className="py-3 px-4 text-right">Balance Due (₹)</th>
                         <th className="py-3 px-4 text-center">Status</th>
                       </tr>
                     </thead>
@@ -3038,11 +3038,11 @@ export default function CaPortal() {
                               {p.supplierGstin && <div className="text-[10px] text-slate-400 font-mono">GSTIN: {p.supplierGstin}</div>}
                             </td>
                             <td className="py-3 px-4 font-sans text-slate-600">{new Date(p.purchaseDate).toLocaleDateString("en-IN")}</td>
-                            <td className="py-3 px-4 text-right text-slate-800">â‚¹{p.subtotal?.toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right text-[var(--green-700)]">â‚¹{p.taxTotal?.toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right font-bold text-slate-900">â‚¹{p.grandTotal?.toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right text-emerald-600">â‚¹{p.paidAmount?.toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right text-rose-600 font-bold">â‚¹{p.balanceDue?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-slate-800">₹{p.subtotal?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-[var(--green-700)]">₹{p.taxTotal?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right font-bold text-slate-900">₹{p.grandTotal?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-emerald-600">₹{p.paidAmount?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-rose-600 font-bold">₹{p.balanceDue?.toFixed(2)}</td>
                             <td className="py-3 px-4 text-center font-sans">
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                 p.paymentStatus === "PAID"
@@ -3091,7 +3091,7 @@ export default function CaPortal() {
                         <th className="py-3 px-4">Invoice # &amp; Customer</th>
                         <th className="py-3 px-4">Method</th>
                         <th className="py-3 px-4">Transaction / Ref #</th>
-                        <th className="py-3 px-4 text-right">Amount (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">Amount (₹)</th>
                         <th className="py-3 px-4 text-center">Reconciliation Status</th>
                       </tr>
                     </thead>
@@ -3113,8 +3113,8 @@ export default function CaPortal() {
                                 {p.method}
                               </span>
                             </td>
-                            <td className="py-3 px-4 font-mono text-slate-500">{p.transactionId || "â€”"}</td>
-                            <td className="py-3 px-4 text-right font-mono font-bold text-emerald-700">â‚¹{p.amount?.toFixed(2)}</td>
+                            <td className="py-3 px-4 font-mono text-slate-500">{p.transactionId || "—"}</td>
+                            <td className="py-3 px-4 text-right font-mono font-bold text-emerald-700">₹{p.amount?.toFixed(2)}</td>
                             <td className="py-3 px-4 text-center">
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                 p.reconciliationStatus === "MATCHED"
@@ -3151,7 +3151,7 @@ export default function CaPortal() {
                 </div>
                 <div className="text-right">
                   <span className="text-[10px] text-slate-400 font-bold uppercase block">Total Expenses</span>
-                  <span className="text-base font-black font-mono text-[var(--black)]">â‚¹{Number(expensesTotal || 0).toFixed(2)}</span>
+                  <span className="text-base font-black font-mono text-[var(--black)]">₹{Number(expensesTotal || 0).toFixed(2)}</span>
                 </div>
               </div>
 
@@ -3165,7 +3165,7 @@ export default function CaPortal() {
                         <th className="py-3 px-4">Category</th>
                         <th className="py-3 px-4">Payment Method</th>
                         <th className="py-3 px-4">Recorded By</th>
-                        <th className="py-3 px-4 text-right">Amount (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">Amount (₹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -3185,7 +3185,7 @@ export default function CaPortal() {
                             </td>
                             <td className="py-3 px-4 font-mono text-slate-600">{e.paymentMethod}</td>
                             <td className="py-3 px-4 text-slate-600">{e.recordedBy}</td>
-                            <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">â‚¹{e.amount?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">₹{e.amount?.toFixed(2)}</td>
                           </tr>
                         ))
                       )}
@@ -3219,7 +3219,7 @@ export default function CaPortal() {
                     </div>
                     <div>
                       <span className="text-[10px] text-slate-400 block font-sans">Stock Valuation</span>
-                      <strong className="text-amber-700 font-black">â‚¹{Number(inventorySummary.totalValuation || 0).toLocaleString("en-IN")}</strong>
+                      <strong className="text-amber-700 font-black">₹{Number(inventorySummary.totalValuation || 0).toLocaleString("en-IN")}</strong>
                     </div>
                   </div>
                 )}
@@ -3238,9 +3238,9 @@ export default function CaPortal() {
                         <th className="py-2.5 px-4 font-mono">HSN Code</th>
                         <th className="py-2.5 px-4 font-mono">GST Rate</th>
                         <th className="py-2.5 px-4 text-right">In Stock</th>
-                        <th className="py-2.5 px-4 text-right">Cost Price (â‚¹)</th>
-                        <th className="py-2.5 px-4 text-right">Selling Price (â‚¹)</th>
-                        <th className="py-2.5 px-4 text-right">Valuation (â‚¹)</th>
+                        <th className="py-2.5 px-4 text-right">Cost Price (₹)</th>
+                        <th className="py-2.5 px-4 text-right">Selling Price (₹)</th>
+                        <th className="py-2.5 px-4 text-right">Valuation (₹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -3255,9 +3255,9 @@ export default function CaPortal() {
                             <td className="py-2.5 px-4 text-slate-500">{p.hsnCode}</td>
                             <td className="py-2.5 px-4 text-[var(--green-700)] font-bold">{p.taxPercent}%</td>
                             <td className="py-2.5 px-4 text-right font-bold text-slate-900">{p.stock} {p.unit}</td>
-                            <td className="py-2.5 px-4 text-right text-slate-600">â‚¹{p.costPrice?.toFixed(2)}</td>
-                            <td className="py-2.5 px-4 text-right text-slate-800">â‚¹{p.sellingPrice?.toFixed(2)}</td>
-                            <td className="py-2.5 px-4 text-right font-bold text-amber-700">â‚¹{p.valuation?.toFixed(2)}</td>
+                            <td className="py-2.5 px-4 text-right text-slate-600">₹{p.costPrice?.toFixed(2)}</td>
+                            <td className="py-2.5 px-4 text-right text-slate-800">₹{p.sellingPrice?.toFixed(2)}</td>
+                            <td className="py-2.5 px-4 text-right font-bold text-amber-700">₹{p.valuation?.toFixed(2)}</td>
                           </tr>
                         ))
                       )}
@@ -3532,10 +3532,10 @@ export default function CaPortal() {
                             </span>
                           </div>
                           <div className="flex items-center gap-4 text-xs font-mono text-slate-700">
-                            <span>Sales: â‚¹{Number(p.totalSales || 0).toFixed(2)}</span>
-                            <span>GST Collected: â‚¹{Number(p.totalGstCollected || 0).toFixed(2)}</span>
-                            <span>GST Adjusted: â‚¹{Number(p.totalGstAdjusted || 0).toFixed(2)}</span>
-                            <span className="font-bold text-[var(--green-700)]">Net GST: â‚¹{Number(p.netGstPayable || 0).toFixed(2)}</span>
+                            <span>Sales: ₹{Number(p.totalSales || 0).toFixed(2)}</span>
+                            <span>GST Collected: ₹{Number(p.totalGstCollected || 0).toFixed(2)}</span>
+                            <span>GST Adjusted: ₹{Number(p.totalGstAdjusted || 0).toFixed(2)}</span>
+                            <span className="font-bold text-[var(--green-700)]">Net GST: ₹{Number(p.netGstPayable || 0).toFixed(2)}</span>
                           </div>
                           {p.signOffNotes && (
                             <p className="text-xs text-slate-500 italic mt-1">"{p.signOffNotes}"</p>
@@ -3604,14 +3604,14 @@ export default function CaPortal() {
                 <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Statement Deposits</span>
                   <div className="text-lg font-black text-emerald-700 mt-1 font-mono">
-                    â‚¹{Number(bankSession?.totalDeposits || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    ₹{Number(bankSession?.totalDeposits || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-slate-500 mt-0.5 block">Customer Inflows</span>
                 </div>
                 <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Statement Withdrawals</span>
                   <div className="text-lg font-black text-rose-700 mt-1 font-mono">
-                    â‚¹{Number(bankSession?.totalWithdrawals || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    ₹{Number(bankSession?.totalWithdrawals || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-slate-500 mt-0.5 block">Expense/Purchase Outflows</span>
                 </div>
@@ -3648,8 +3648,8 @@ export default function CaPortal() {
                         <th className="py-3 px-4">Date</th>
                         <th className="py-3 px-4">Description</th>
                         <th className="py-3 px-4">Reference #</th>
-                        <th className="py-3 px-4 text-right">Debit (â‚¹)</th>
-                        <th className="py-3 px-4 text-right">Credit (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">Debit (₹)</th>
+                        <th className="py-3 px-4 text-right">Credit (₹)</th>
                         <th className="py-3 px-4 text-center">Match Status</th>
                         <th className="py-3 px-4">Matched Book Entry</th>
                         <th className="py-3 px-4 text-center">Action</th>
@@ -3669,10 +3669,10 @@ export default function CaPortal() {
                             <td className="py-3 px-4 max-w-xs truncate font-medium text-slate-800">{row.description}</td>
                             <td className="py-3 px-4 font-mono text-slate-600">{row.refNumber}</td>
                             <td className="py-3 px-4 text-right font-mono text-rose-600">
-                              {row.debit > 0 ? `â‚¹${row.debit.toFixed(2)}` : "-"}
+                              {row.debit > 0 ? `₹${row.debit.toFixed(2)}` : "-"}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-emerald-600">
-                              {row.credit > 0 ? `â‚¹${row.credit.toFixed(2)}` : "-"}
+                              {row.credit > 0 ? `₹${row.credit.toFixed(2)}` : "-"}
                             </td>
                             <td className="py-3 px-4 text-center">
                               <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
@@ -3688,7 +3688,7 @@ export default function CaPortal() {
                             <td className="py-3 px-4 text-slate-600">
                               {row.matchedTransaction ? (
                                 <span className="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded-md">
-                                  {row.matchedTransaction.invoiceNumber || row.matchedTransaction.reference} (â‚¹{row.matchedTransaction.amount})
+                                  {row.matchedTransaction.invoiceNumber || row.matchedTransaction.reference} (₹{row.matchedTransaction.amount})
                                 </span>
                               ) : (
                                 <span className="text-slate-400 italic">No book match</span>
@@ -3778,19 +3778,19 @@ export default function CaPortal() {
                   <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Audited Turnover</span>
                     <div className="text-lg font-black text-[var(--black)] mt-1 font-mono">
-                      â‚¹{Number(workpapersData.reconciliationSummary.netTurnover || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                      ₹{Number(workpapersData.reconciliationSummary.netTurnover || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </div>
                   </div>
                   <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Net Output GST</span>
                     <div className="text-lg font-black text-[var(--green-800)] mt-1 font-mono">
-                      â‚¹{Number(workpapersData.reconciliationSummary.netOutputGstLiability || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                      ₹{Number(workpapersData.reconciliationSummary.netOutputGstLiability || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </div>
                   </div>
                   <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Eligible Input Tax (ITC)</span>
                     <div className="text-lg font-black text-emerald-700 mt-1 font-mono">
-                      â‚¹{Number(workpapersData.reconciliationSummary.totalEligibleITC || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                      ₹{Number(workpapersData.reconciliationSummary.totalEligibleITC || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </div>
                   </div>
                   <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
@@ -3813,11 +3813,11 @@ export default function CaPortal() {
                       <tr>
                         <th className="p-2">Invoice #</th>
                         <th className="p-2">Customer</th>
-                        <th className="p-2 text-right">Taxable (â‚¹)</th>
-                        <th className="p-2 text-right">CGST (â‚¹)</th>
-                        <th className="p-2 text-right">SGST (â‚¹)</th>
-                        <th className="p-2 text-right">IGST (â‚¹)</th>
-                        <th className="p-2 text-right">Net Payable (â‚¹)</th>
+                        <th className="p-2 text-right">Taxable (₹)</th>
+                        <th className="p-2 text-right">CGST (₹)</th>
+                        <th className="p-2 text-right">SGST (₹)</th>
+                        <th className="p-2 text-right">IGST (₹)</th>
+                        <th className="p-2 text-right">Net Payable (₹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -3825,11 +3825,11 @@ export default function CaPortal() {
                         <tr key={idx}>
                           <td className="p-2 font-bold">{s.invoiceNumber}</td>
                           <td className="p-2 font-sans">{s.customerName} ({s.supplyType})</td>
-                          <td className="p-2 text-right">â‚¹{Number(s.taxableAmount || 0).toFixed(2)}</td>
-                          <td className="p-2 text-right">â‚¹{Number(s.cgst || 0).toFixed(2)}</td>
-                          <td className="p-2 text-right">â‚¹{Number(s.sgst || 0).toFixed(2)}</td>
-                          <td className="p-2 text-right">â‚¹{Number(s.igst || 0).toFixed(2)}</td>
-                          <td className="p-2 text-right font-bold text-[var(--green-700)]">â‚¹{Number(s.netPayable || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right">₹{Number(s.taxableAmount || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right">₹{Number(s.cgst || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right">₹{Number(s.sgst || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right">₹{Number(s.igst || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right font-bold text-[var(--green-700)]">₹{Number(s.netPayable || 0).toFixed(2)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -3846,8 +3846,8 @@ export default function CaPortal() {
                         <th className="p-2">Bill #</th>
                         <th className="p-2">Supplier</th>
                         <th className="p-2">Supplier GSTIN</th>
-                        <th className="p-2 text-right">Grand Total (â‚¹)</th>
-                        <th className="p-2 text-right">Input Tax (â‚¹)</th>
+                        <th className="p-2 text-right">Grand Total (₹)</th>
+                        <th className="p-2 text-right">Input Tax (₹)</th>
                         <th className="p-2 text-center">ITC Eligible</th>
                       </tr>
                     </thead>
@@ -3857,8 +3857,8 @@ export default function CaPortal() {
                           <td className="p-2 font-bold">{p.invoiceNumber}</td>
                           <td className="p-2 font-sans">{p.supplierName}</td>
                           <td className="p-2">{p.supplierGstin}</td>
-                          <td className="p-2 text-right">â‚¹{Number(p.grandTotal || 0).toFixed(2)}</td>
-                          <td className="p-2 text-right text-emerald-600">â‚¹{Number(p.taxTotal || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right">₹{Number(p.grandTotal || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right text-emerald-600">₹{Number(p.taxTotal || 0).toFixed(2)}</td>
                           <td className="p-2 text-center font-sans">
                             <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               p.itcEligible ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
@@ -4182,7 +4182,7 @@ export default function CaPortal() {
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
                                       className="px-2 py-0.5 rounded bg-[var(--green-50)] text-[var(--green-800)] font-bold text-[10px] hover:bg-[var(--green-50)]"
                                     >
-                                      Start â†’
+                                      Start →
                                     </button>
                                   )}
                                   {col.id === "IN_PROGRESS" && (
@@ -4190,7 +4190,7 @@ export default function CaPortal() {
                                       onClick={() => handleUpdateTaskStatus(task.id, "READY_FOR_APPROVAL")}
                                       className="px-2 py-0.5 rounded bg-[var(--green-50)] text-[var(--black)] font-bold text-[10px] hover:bg-[var(--surface-soft)]"
                                     >
-                                      Review â†’
+                                      Review →
                                     </button>
                                   )}
                                   {col.id === "WAITING_FOR_CLIENT" && (
@@ -4198,7 +4198,7 @@ export default function CaPortal() {
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
                                       className="px-2 py-0.5 rounded bg-[var(--green-50)] text-[var(--green-800)] font-bold text-[10px] hover:bg-[var(--green-50)]"
                                     >
-                                      Resume â†’
+                                      Resume →
                                     </button>
                                   )}
                                   {col.id === "READY_FOR_APPROVAL" && (
@@ -4206,7 +4206,7 @@ export default function CaPortal() {
                                       onClick={() => handleUpdateTaskStatus(task.id, "COMPLETED")}
                                       className="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] hover:bg-emerald-700"
                                     >
-                                      Approve âœ“
+                                      Approve ✓
                                     </button>
                                   )}
                                   {col.id === "CORRECTION_REQUIRED" && (
@@ -4214,7 +4214,7 @@ export default function CaPortal() {
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
                                       className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-bold text-[10px] hover:bg-amber-100"
                                     >
-                                      Re-verify â†’
+                                      Re-verify →
                                     </button>
                                   )}
                                 </div>
@@ -4480,28 +4480,28 @@ export default function CaPortal() {
                     <tbody className="divide-y divide-slate-100 text-slate-700">
                       <tr>
                         <td className="py-2.5 px-3 font-medium">Inspect Invoices, Returns &amp; Workpapers</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ View Only</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ View Only</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 px-3 font-medium">Execute Automated Rules &amp; Flag Issues</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Prepare</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Prepare</td>
                         <td className="py-2.5 px-3 text-center text-rose-500">âœ• No</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 px-3 font-medium">Reconcile Bank Statements &amp; Auto-Match</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Suggest</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Suggest</td>
                         <td className="py-2.5 px-3 text-center text-rose-500">âœ• No</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 px-3 font-medium">Final Sign-off &amp; Freeze Tax Period</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Certified Sign-off</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Certified Sign-off</td>
                         <td className="py-2.5 px-3 text-center text-rose-500">âœ• No</td>
                         <td className="py-2.5 px-3 text-center text-rose-500">âœ• No</td>
                         <td className="py-2.5 px-3 text-center text-rose-500">âœ• No</td>
@@ -4553,13 +4553,13 @@ export default function CaPortal() {
                   {
                     id: "RULE_ARITHMETIC_GST",
                     name: "Arithmetic & GST Rate Verification",
-                    desc: "Validates taxable amount + calculated CGST/SGST/IGST == grandTotal within â‚¹1 rounding tolerance.",
+                    desc: "Validates taxable amount + calculated CGST/SGST/IGST == grandTotal within ₹1 rounding tolerance.",
                     severity: "CRITICAL",
                     active: automationRulesConfig.checkArithmeticGstMismatch,
                   },
                   {
                     id: "RULE_B2B_GSTIN",
-                    name: "Missing B2B Customer GSTIN (Value > â‚¹50,000)",
+                    name: "Missing B2B Customer GSTIN (Value > ₹50,000)",
                     desc: "Checks statutory requirement of customer GSTIN recording for high-value B2B invoices.",
                     severity: "HIGH",
                     active: automationRulesConfig.checkMissingB2bGstin,
@@ -4573,7 +4573,7 @@ export default function CaPortal() {
                   },
                   {
                     id: "RULE_CASH_EXPENSE_40A3",
-                    name: "High-Value Cash Payments (Sec 40A(3) > â‚¹10,000)",
+                    name: "High-Value Cash Payments (Sec 40A(3) > ₹10,000)",
                     desc: "Flags non-banking single-day expense transactions exceeding Income Tax limits.",
                     severity: "MEDIUM",
                     active: automationRulesConfig.flagCashOverLimit,
@@ -4636,7 +4636,7 @@ export default function CaPortal() {
                 <h4 className="font-bold text-slate-900 text-sm">Sensitivity Thresholds &amp; Auto-Actions</h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 block">Sec 40A(3) Cash Limit (â‚¹)</label>
+                    <label className="font-bold text-slate-700 block">Sec 40A(3) Cash Limit (₹)</label>
                     <input
                       type="number"
                       value={automationRulesConfig.cashLimitAmount}
@@ -4645,7 +4645,7 @@ export default function CaPortal() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 block">Rounding Tolerance Variance (â‚¹)</label>
+                    <label className="font-bold text-slate-700 block">Rounding Tolerance Variance (₹)</label>
                     <input
                       type="number"
                       value={automationRulesConfig.varianceThreshold}
@@ -4956,19 +4956,19 @@ export default function CaPortal() {
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-400 uppercase font-semibold">Taxable Reversal</span>
                   <div className="font-mono font-bold text-slate-800 mt-1">
-                    â‚¹{Number(selectedCreditNote.taxableAmount || 0).toFixed(2)}
+                    ₹{Number(selectedCreditNote.taxableAmount || 0).toFixed(2)}
                   </div>
                 </div>
                 <div className="bg-[var(--surface-soft)] p-3 rounded-xl border border-[var(--border)]">
                   <span className="text-[10px] text-[var(--black)] uppercase font-semibold">GST Reversal</span>
                   <div className="font-mono font-bold text-[var(--black)] mt-1">
-                    â‚¹{Number(selectedCreditNote.gstAdjustment || 0).toFixed(2)}
+                    ₹{Number(selectedCreditNote.gstAdjustment || 0).toFixed(2)}
                   </div>
                 </div>
                 <div className="bg-[var(--surface-soft)] p-3 rounded-xl border border-[var(--border)]">
                   <span className="text-[10px] text-[var(--black)] uppercase font-semibold">Total Credit Value</span>
                   <div className="font-mono font-bold text-[var(--black)] mt-1">
-                    â‚¹{Number(selectedCreditNote.totalAmount || 0).toFixed(2)}
+                    ₹{Number(selectedCreditNote.totalAmount || 0).toFixed(2)}
                   </div>
                 </div>
               </div>
@@ -5002,10 +5002,10 @@ export default function CaPortal() {
                         <th className="py-2.5 px-3">Product Name</th>
                         <th className="py-2.5 px-3 text-center">HSN</th>
                         <th className="py-2.5 px-3 text-center">Qty Ret.</th>
-                        <th className="py-2.5 px-3 text-right">Taxable (â‚¹)</th>
+                        <th className="py-2.5 px-3 text-right">Taxable (₹)</th>
                         <th className="py-2.5 px-3 text-right">GST Rate</th>
-                        <th className="py-2.5 px-3 text-right">GST Adj. (â‚¹)</th>
-                        <th className="py-2.5 px-3 text-right">Total (â‚¹)</th>
+                        <th className="py-2.5 px-3 text-right">GST Adj. (₹)</th>
+                        <th className="py-2.5 px-3 text-right">Total (₹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -5016,10 +5016,10 @@ export default function CaPortal() {
                           </td>
                           <td className="py-2.5 px-3 text-center text-slate-500">{it.hsn || it.hsnCode || "1904"}</td>
                           <td className="py-2.5 px-3 text-center font-bold text-[var(--black)]">{it.quantity}</td>
-                          <td className="py-2.5 px-3 text-right text-slate-700">â‚¹{Number(it.taxableAmount || 0).toFixed(2)}</td>
+                          <td className="py-2.5 px-3 text-right text-slate-700">₹{Number(it.taxableAmount || 0).toFixed(2)}</td>
                           <td className="py-2.5 px-3 text-right text-slate-600">{it.gstRate || 0}%</td>
-                          <td className="py-2.5 px-3 text-right text-[var(--black)]">â‚¹{Number(it.gstAdjustment || it.taxAmount || 0).toFixed(2)}</td>
-                          <td className="py-2.5 px-3 text-right font-bold text-slate-900">â‚¹{Number(it.total || 0).toFixed(2)}</td>
+                          <td className="py-2.5 px-3 text-right text-[var(--black)]">₹{Number(it.gstAdjustment || it.taxAmount || 0).toFixed(2)}</td>
+                          <td className="py-2.5 px-3 text-right font-bold text-slate-900">₹{Number(it.total || 0).toFixed(2)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -5176,7 +5176,7 @@ export default function CaPortal() {
                   required
                   value={queryForm.title}
                   onChange={(e) => setQueryForm({ ...queryForm, title: e.target.value })}
-                  placeholder="e.g. Missing supplier tax invoice for â‚¹45,000"
+                  placeholder="e.g. Missing supplier tax invoice for ₹45,000"
                   className="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-hidden"
                 />
               </div>

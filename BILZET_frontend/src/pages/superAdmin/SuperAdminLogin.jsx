@@ -59,7 +59,7 @@ export default function SuperAdminLogin() {
           href="/login"
           className="text-xs font-semibold text-[#7188A3] hover:text-[#2563EB] transition flex items-center gap-1"
         >
-          Regular Shop Login â†’
+          Regular Shop Login →
         </a>
       </div>
 
@@ -143,7 +143,7 @@ export default function SuperAdminLogin() {
               {busy ? (
                 <>
                   <span className="w-4 h-4 rounded-full border-2 border-[#2563EB]/30 border-t-[#2563EB] animate-spin" />
-                  Verifying Master Keysâ€¦
+                  Verifying Master Keys…
                 </>
               ) : (
                 <>

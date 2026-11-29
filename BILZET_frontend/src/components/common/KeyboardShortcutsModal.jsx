@@ -21,7 +21,7 @@ export default function KeyboardShortcutsModal({ isOpen, onClose }) {
         { keys: ["Shift", "Enter"], mac: ["â‡§", "Enter"], description: "Move focus to previous field / cell" },
         { keys: ["Tab"], mac: ["Tab"], description: "Standard next focusable control" },
         { keys: ["Shift", "Tab"], mac: ["â‡§", "Tab"], description: "Standard previous focusable control" },
-        { keys: ["â†‘", "â†“", "â†", "â†’"], mac: ["â†‘", "â†“", "â†", "â†’"], description: "Navigate between editable table cells" },
+        { keys: ["â†‘", "â†“", "â†", "→"], mac: ["â†‘", "â†“", "â†", "→"], description: "Navigate between editable table cells" },
       ],
     },
     {

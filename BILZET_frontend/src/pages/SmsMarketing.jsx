@@ -115,7 +115,7 @@ export default function SmsMarketing() {
     0
   );
   const deliveryRate =
-    messagesSent > 0 ? ((delivered / messagesSent) * 100).toFixed(1) + "%" : "â€”";
+    messagesSent > 0 ? ((delivered / messagesSent) * 100).toFixed(1) + "%" : "—";
 
   const isSandbox = providerInfo?.status === "SANDBOX" || !providerInfo?.configured;
 
@@ -227,7 +227,7 @@ export default function SmsMarketing() {
       const rendered = messageTemplate
         .replace(/{customer_name}/g, "John Doe")
         .replace(/{shop_name}/g, "Store")
-        .replace(/{balance}/g, "â‚¹0");
+        .replace(/{balance}/g, "₹0");
 
       const res = await smsApi.sendTest({ phone: cleanPhone, message: rendered });
       setTestFeedback({
@@ -502,7 +502,7 @@ export default function SmsMarketing() {
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search by name or contentâ€¦"
+                    placeholder="Search by name or content…"
                     className="w-full pl-7 pr-3 py-1.5 text-xs rounded-lg border border-[#E5E5EA] bg-white text-[#1D1D1F] outline-none focus:border-[var(--green-600)] transition"
                   />
                 </div>
@@ -546,7 +546,7 @@ export default function SmsMarketing() {
             {loading ? (
               <div className="py-20 flex flex-col items-center justify-center text-[var(--text-secondary)] gap-2.5">
                 <Loader2 size={24} className="animate-spin text-[var(--green-700)]" />
-                <p className="text-xs font-medium text-[var(--text-secondary)]">Loading campaignsâ€¦</p>
+                <p className="text-xs font-medium text-[var(--text-secondary)]">Loading campaigns…</p>
               </div>
             ) : filteredCampaigns.length === 0 ? (
               <div className="py-16 text-center text-[var(--text-secondary)] px-4">
@@ -773,7 +773,7 @@ export default function SmsMarketing() {
                     const cSent = Number(c.sentCount) || Number(c.recipientCount) || 0;
                     const cDelivered = Number(c.deliveredCount) || 0;
                     const cFailed = Number(c.failedCount) || 0;
-                    const rate = cSent > 0 ? ((cDelivered / cSent) * 100).toFixed(0) + "%" : "â€”";
+                    const rate = cSent > 0 ? ((cDelivered / cSent) * 100).toFixed(0) + "%" : "—";
 
                     return (
                       <tr key={c.id || c._id} className="hover:bg-[#F9F9FB] transition">
@@ -953,14 +953,14 @@ export default function SmsMarketing() {
                   <span>
                     Length: <strong>{charCount}</strong> characters ({creditsPerMessage} SMS part)
                   </span>
-                  <span>Est. total cost: ~â‚¹{estimatedCost}</span>
+                  <span>Est. total cost: ~₹{estimatedCost}</span>
                 </div>
               </div>
 
               {/* Schedule (Optional) */}
               <div>
                 <label className="block text-xs font-semibold text-[#1D1D1F] mb-1">
-                  Schedule (Optional â€” leave blank to send immediately)
+                  Schedule (Optional — leave blank to send immediately)
                 </label>
                 <input
                   type="datetime-local"
@@ -997,7 +997,7 @@ export default function SmsMarketing() {
                     className="px-3 py-1.5 rounded-lg border border-[#E5E5EA] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] font-medium text-xs flex items-center gap-1 cursor-pointer disabled:opacity-50"
                   >
                     {testSending ? <RefreshCw size={12} className="animate-spin text-[var(--green-700)]" /> : <Send size={12} />}
-                    <span>{testSending ? "Sendingâ€¦" : "Test SMS"}</span>
+                    <span>{testSending ? "Sending…" : "Test SMS"}</span>
                   </button>
                 </div>
                 {testFeedback && (
@@ -1029,7 +1029,7 @@ export default function SmsMarketing() {
                   {submitting ? (
                     <>
                       <Loader2 size={13} className="animate-spin" />
-                      <span>Dispatchingâ€¦</span>
+                      <span>Dispatching…</span>
                     </>
                   ) : (
                     <span>

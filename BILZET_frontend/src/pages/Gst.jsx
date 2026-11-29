@@ -80,7 +80,7 @@ export default function Gst() {
       });
       setExportFeedback({
         type: "success",
-        text: `GSTR-1 JSON export generated successfully (${res.metrics.totalInvoices} invoices, taxable: â‚¹${res.metrics.totalTaxable.toLocaleString("en-IN")}). Saved as ${res.filename}.`,
+        text: `GSTR-1 JSON export generated successfully (${res.metrics.totalInvoices} invoices, taxable: ₹${res.metrics.totalTaxable.toLocaleString("en-IN")}). Saved as ${res.filename}.`,
       });
     } catch (err) {
       setExportFeedback({
@@ -103,7 +103,7 @@ export default function Gst() {
       });
       setExportFeedback({
         type: "success",
-        text: `Official Form GSTR-1 Summary PDF report generated successfully (${res.metrics.totalInvoices} invoices, grand total: â‚¹${res.metrics.grandTotal.toLocaleString("en-IN")}). Saved as ${res.filename}.`,
+        text: `Official Form GSTR-1 Summary PDF report generated successfully (${res.metrics.totalInvoices} invoices, grand total: ₹${res.metrics.grandTotal.toLocaleString("en-IN")}). Saved as ${res.filename}.`,
       });
     } catch (err) {
       setExportFeedback({
@@ -239,20 +239,20 @@ export default function Gst() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="card p-5 border border-[var(--border)] bg-[var(--white)] rounded-[var(--radius-panel)]">
           <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Total Taxable Sales</p>
-          <p className="text-xl font-bold text-[var(--black)] mt-1.5 font-heading">â‚¹{Number(gstData.totalTaxable || 0).toLocaleString("en-IN")}</p>
+          <p className="text-xl font-bold text-[var(--black)] mt-1.5 font-heading">₹{Number(gstData.totalTaxable || 0).toLocaleString("en-IN")}</p>
         </div>
         <div className="card p-5 border border-[var(--border)] bg-[var(--white)] rounded-[var(--radius-panel)]">
           <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">CGST (Central Tax)</p>
-          <p className="text-xl font-bold text-[var(--black)] mt-1.5 font-heading">â‚¹{Number(gstData.totalCgst || 0).toLocaleString("en-IN")}</p>
+          <p className="text-xl font-bold text-[var(--black)] mt-1.5 font-heading">₹{Number(gstData.totalCgst || 0).toLocaleString("en-IN")}</p>
         </div>
         <div className="card p-5 border border-[var(--border)] bg-[var(--white)] rounded-[var(--radius-panel)]">
           <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">SGST (State Tax)</p>
-          <p className="text-xl font-bold text-[var(--black)] mt-1.5 font-heading">â‚¹{Number(gstData.totalSgst || 0).toLocaleString("en-IN")}</p>
+          <p className="text-xl font-bold text-[var(--black)] mt-1.5 font-heading">₹{Number(gstData.totalSgst || 0).toLocaleString("en-IN")}</p>
         </div>
         {/* Card 4: Contrast Dark Bento Card */}
         <div className="card card-dark p-5 bg-[var(--green-700)] text-[var(--white)] border border-[#202530] rounded-[var(--radius-panel)] shadow-fintech">
           <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Total GST Collected</p>
-          <p className="text-xl font-bold text-[var(--green-600)] mt-1.5 font-heading">â‚¹{Number(gstData.totalGst || 0).toLocaleString("en-IN")}</p>
+          <p className="text-xl font-bold text-[var(--green-600)] mt-1.5 font-heading">₹{Number(gstData.totalGst || 0).toLocaleString("en-IN")}</p>
         </div>
       </div>
 
@@ -399,16 +399,16 @@ export default function Gst() {
                         </span>
                       </td>
                       <td className="py-2.5 px-3 text-right text-slate-700 font-mono">
-                        â‚¹{Number(inv.subtotal || 0).toFixed(2)}
+                        ₹{Number(inv.subtotal || 0).toFixed(2)}
                       </td>
                       <td className="py-2.5 px-3 text-right text-slate-600 font-mono">
-                        â‚¹{(Number(inv.taxTotal || 0) / 2).toFixed(2)}
+                        ₹{(Number(inv.taxTotal || 0) / 2).toFixed(2)}
                       </td>
                       <td className="py-2.5 px-3 text-right text-slate-600 font-mono">
-                        â‚¹{(Number(inv.taxTotal || 0) / 2).toFixed(2)}
+                        ₹{(Number(inv.taxTotal || 0) / 2).toFixed(2)}
                       </td>
                       <td className="py-2.5 px-3 text-right font-bold text-slate-900 font-mono">
-                        â‚¹{Number(inv.grandTotal || 0).toFixed(2)}
+                        ₹{Number(inv.grandTotal || 0).toFixed(2)}
                       </td>
                     </tr>
                   ))

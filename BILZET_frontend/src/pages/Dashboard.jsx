@@ -307,7 +307,7 @@ export default function Dashboard() {
     const custPhone = (inv.customer?.phone || "").replace(/\D/g, "");
     const amount = Number(inv.grandTotal || inv.totalAmount || 0).toLocaleString("en-IN");
     const invNo = inv.invoiceNumber || "INV-001";
-    const msg = `Namaste ${inv.customer?.name || "Customer"}, your tax invoice #${invNo} from ${storeDisplayName} for â‚¹${amount} is ready. Thank you for doing business with us!`;
+    const msg = `Namaste ${inv.customer?.name || "Customer"}, your tax invoice #${invNo} from ${storeDisplayName} for ₹${amount} is ready. Thank you for doing business with us!`;
     if (custPhone && custPhone.length >= 10) {
       window.open(`https://wa.me/91${custPhone.slice(-10)}?text=${encodeURIComponent(msg)}`, "_blank");
     } else {
@@ -500,7 +500,7 @@ export default function Dashboard() {
         items.push({
           id: `sale-${sale.id || sale._id || i}`,
           title: `Invoice #${invNo} Generated`,
-          desc: `â‚¹${amt.toLocaleString("en-IN")} â€¢ ${cust}`,
+          desc: `₹${amt.toLocaleString("en-IN")} • ${cust}`,
           time: dateStr,
           icon: FileText,
           color: "bg-[var(--white)] text-[var(--black)] border-[var(--border)]",
@@ -533,7 +533,7 @@ export default function Dashboard() {
       {
         id: "act-khata",
         title: "Khata Payment Received",
-        desc: "â‚¹25,000.00 from Sri Murugan Stores via NEFT",
+        desc: "₹25,000.00 from Sri Murugan Stores via NEFT",
         time: "42 mins ago",
         icon: CheckCircle2,
         color: "bg-[var(--green-50)] text-[var(--green-700)] border-[var(--green-600)]/30",
@@ -543,7 +543,7 @@ export default function Dashboard() {
       {
         id: "act-gstr",
         title: "GSTR-2B Auto-Reconciled",
-        desc: "142 invoices matched with ITC portal, â‚¹36,400 confirmed",
+        desc: "142 invoices matched with ITC portal, ₹36,400 confirmed",
         time: "2 hours ago",
         icon: ShieldCheck,
         color: "bg-[var(--white)] text-[var(--black)] border-[var(--border)]",
@@ -553,7 +553,7 @@ export default function Dashboard() {
       {
         id: "act-purchase",
         title: "Purchase Bill PO-2026-042 Logged",
-        desc: "â‚¹18,500.00 from ITC Agrotech â€¢ Stock updated",
+        desc: "₹18,500.00 from ITC Agrotech • Stock updated",
         time: "4 hours ago",
         icon: ShoppingBag,
         color: "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)]",
@@ -754,7 +754,7 @@ export default function Dashboard() {
               onClick={() => nav("/customers")}
               className="font-semibold text-[var(--green-700)] hover:underline cursor-pointer"
             >
-              View Khata â†’
+              View Khata →
             </button>
           </div>
         </div>
@@ -783,7 +783,7 @@ export default function Dashboard() {
               onClick={() => nav("/inventory")}
               className="font-semibold text-[var(--green-700)] hover:underline cursor-pointer"
             >
-              Restock â†’
+              Restock →
             </button>
           </div>
         </div>
@@ -881,7 +881,7 @@ export default function Dashboard() {
                   axisLine={false}
                   tickLine={false}
                   tick={{ fill: "#6B7280", fontSize: 11, fontWeight: 500 }}
-                  tickFormatter={(v) => `â‚¹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
+                  tickFormatter={(v) => `₹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
                 />
                 <Tooltip
                   content={({ active, payload, label }) => {
@@ -896,7 +896,7 @@ export default function Dashboard() {
                               {entry.name === "sales" ? "Sales" : entry.name === "collections" ? "Collections" : "Expenses"}
                             </span>
                             <span className="font-semibold tabular-nums text-[var(--black)]">
-                              â‚¹{Number(entry.value).toLocaleString("en-IN")}
+                              ₹{Number(entry.value).toLocaleString("en-IN")}
                             </span>
                           </div>
                         ))}
@@ -954,7 +954,7 @@ export default function Dashboard() {
               </div>
               <div>
                 <p className="text-[11px] font-medium uppercase text-[var(--text-secondary)]">Digital Payment Ratio</p>
-                <p className="text-xs font-semibold text-[var(--black)]">68% UPI &amp; Cards â€¢ 32% Cash</p>
+                <p className="text-xs font-semibold text-[var(--black)]">68% UPI &amp; Cards • 32% Cash</p>
               </div>
             </div>
 
@@ -1097,7 +1097,7 @@ export default function Dashboard() {
           returnCount: 0,
         };
         const fmtGst = (val) =>
-          `â‚¹${Number(val || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          `₹${Number(val || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
         return (
           <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
@@ -1175,7 +1175,7 @@ export default function Dashboard() {
                   {fmtGst(gstData.cgstAmount + gstData.sgstAmount)}
                 </p>
                 <p className="text-[10px] text-[var(--text-secondary)]">
-                  CGST {fmtGst(gstData.cgstAmount)} â€¢ SGST {fmtGst(gstData.sgstAmount)}
+                  CGST {fmtGst(gstData.cgstAmount)} • SGST {fmtGst(gstData.sgstAmount)}
                 </p>
               </div>
 
@@ -1201,7 +1201,7 @@ export default function Dashboard() {
                   {fmtGst(gstData.gstTotalAdjustments)}
                 </p>
                 <p className="text-[10px] text-[var(--green-800)]/80">
-                  Returns {fmtGst(gstData.gstReturnAdjustments)} â€¢ Cancelled {fmtGst(gstData.gstCancelledAdjustments)}
+                  Returns {fmtGst(gstData.gstReturnAdjustments)} • Cancelled {fmtGst(gstData.gstCancelledAdjustments)}
                 </p>
               </div>
             </div>
@@ -1269,7 +1269,7 @@ export default function Dashboard() {
                         <div className="space-y-0.5 min-w-0">
                           <p className="font-bold text-[var(--black)] truncate">{disc.title || disc.exceptionType || "Audit Discrepancy"}</p>
                           <p className="text-[11px] text-[var(--text-secondary)]">
-                            {disc.vendor || disc.customerName || "Invoice"} â€¢ <span className="text-[var(--black)] font-medium">{disc.amount || disc.severity || "Review"}</span>
+                            {disc.vendor || disc.customerName || "Invoice"} • <span className="text-[var(--black)] font-medium">{disc.amount || disc.severity || "Review"}</span>
                           </p>
                         </div>
                         <button
@@ -1319,48 +1319,48 @@ export default function Dashboard() {
         <div className="space-y-2 p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
           <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
             <span className="font-bold text-[var(--black)]">Collection Progress Bar</span>
-            <span>Total Billed: â‚¹12,45,850.00</span>
+            <span>Total Billed: ₹12,45,850.00</span>
           </div>
 
           <div className="h-3.5 w-full rounded-full bg-[var(--border)] overflow-hidden flex">
             <div
               className="h-full bg-[var(--green-600)]"
               style={{ width: "72%" }}
-              title="Paid: 72% (â‚¹8,97,000)"
+              title="Paid: 72% (₹8,97,000)"
             />
             <div
               className="h-full bg-[var(--green-700)]"
               style={{ width: "15%" }}
-              title="Partially Paid: 15% (â‚¹1,86,850)"
+              title="Partially Paid: 15% (₹1,86,850)"
             />
             <div
               className="h-full bg-[#C3C5CE]"
               style={{ width: "10%" }}
-              title="Pending: 10% (â‚¹1,24,500)"
+              title="Pending: 10% (₹1,24,500)"
             />
             <div
               className="h-full bg-[#E5484D]"
               style={{ width: "3%" }}
-              title="Returned: 3% (â‚¹37,500)"
+              title="Returned: 3% (₹37,500)"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-[11px] pt-1">
             <span className="flex items-center gap-1.5 font-medium text-[var(--green-800)]">
               <span className="w-2 h-2 rounded-full bg-[var(--green-600)]" />
-              Paid (72% â€¢ â‚¹8.97L)
+              Paid (72% • ₹8.97L)
             </span>
             <span className="flex items-center gap-1.5 font-medium text-[var(--black)]">
               <span className="w-2 h-2 rounded-full bg-[var(--green-700)]" />
-              Partially Paid (15% â€¢ â‚¹1.86L)
+              Partially Paid (15% • ₹1.86L)
             </span>
             <span className="flex items-center gap-1.5 font-medium text-[var(--text-secondary)]">
               <span className="w-2 h-2 rounded-full bg-[#C3C5CE]" />
-              Pending (10% â€¢ â‚¹1.24L)
+              Pending (10% • ₹1.24L)
             </span>
             <span className="flex items-center gap-1.5 font-medium text-[var(--red-600)]">
               <span className="w-2 h-2 rounded-full bg-[#E5484D]" />
-              Returned (3% â€¢ â‚¹37.5k)
+              Returned (3% • ₹37.5k)
             </span>
           </div>
         </div>
@@ -1436,10 +1436,10 @@ export default function Dashboard() {
                         <p className="text-[10px] text-[var(--text-secondary)]">{inv.customer?.phone || "No mobile"}</p>
                       </td>
                       <td className="py-3.5 px-4 font-mono text-[var(--text-secondary)]">
-                        â‚¹{(Number(inv.cgst || 0) + Number(inv.sgst || 0)).toLocaleString("en-IN")}
+                        ₹{(Number(inv.cgst || 0) + Number(inv.sgst || 0)).toLocaleString("en-IN")}
                       </td>
                       <td className="py-3.5 px-4 font-mono font-bold text-[var(--black)] text-sm">
-                        â‚¹{Number(inv.grandTotal || inv.totalAmount || 0).toLocaleString("en-IN")}
+                        ₹{Number(inv.grandTotal || inv.totalAmount || 0).toLocaleString("en-IN")}
                       </td>
                       <td className="py-3.5 px-4">
                         {status === "PAID" && (
@@ -1524,12 +1524,12 @@ export default function Dashboard() {
               Your Business and Your CA. Connected Like Never Before.
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-              Every sales invoice, purchase bill, debit note, and credit return is synchronized instantly with your Chartered Accountantâ€™s workspace.
+              Every sales invoice, purchase bill, debit note, and credit return is synchronized instantly with your Chartered Accountant’s workspace.
             </p>
             <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] text-xs text-[var(--black)] space-y-1">
               <p className="font-semibold">CA Partner: R. Ramanathan &amp; Associates (FCA)</p>
               <p className="text-xs text-[var(--text-secondary)]">
-                Membership #048291 â€¢ Two-way communication &amp; return invoice live sync enabled
+                Membership #048291 • Two-way communication &amp; return invoice live sync enabled
               </p>
             </div>
           </div>
@@ -1587,11 +1587,11 @@ export default function Dashboard() {
           <div className="grid grid-cols-2 gap-3 p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
             <div>
               <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Opening Balance</span>
-              <p className="text-sm font-bold text-[var(--black)] font-mono">â‚¹2,45,000</p>
+              <p className="text-sm font-bold text-[var(--black)] font-mono">₹2,45,000</p>
             </div>
             <div>
               <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Closing Balance</span>
-              <p className="text-sm font-bold text-[var(--green-800)] font-mono">â‚¹9,05,000</p>
+              <p className="text-sm font-bold text-[var(--green-800)] font-mono">₹9,05,000</p>
             </div>
           </div>
 
@@ -1602,10 +1602,10 @@ export default function Dashboard() {
 
             <div className="space-y-2.5">
               {[
-                { label: "Vendor Purchases", amount: "â‚¹2,60,000", pct: 62, color: "bg-[var(--green-600)]" },
-                { label: "Rent & Godown Lease", amount: "â‚¹65,000", pct: 15, color: "bg-[var(--green-700)]" },
-                { label: "Staff Salaries & Attendance", amount: "â‚¹55,000", pct: 13, color: "bg-[#7C7F8A]" },
-                { label: "Utilities & Logistics", amount: "â‚¹40,000", pct: 10, color: "bg-[#C3C5CE]" },
+                { label: "Vendor Purchases", amount: "₹2,60,000", pct: 62, color: "bg-[var(--green-600)]" },
+                { label: "Rent & Godown Lease", amount: "₹65,000", pct: 15, color: "bg-[var(--green-700)]" },
+                { label: "Staff Salaries & Attendance", amount: "₹55,000", pct: 13, color: "bg-[#7C7F8A]" },
+                { label: "Utilities & Logistics", amount: "₹40,000", pct: 10, color: "bg-[#C3C5CE]" },
               ].map((item, i) => (
                 <div key={i} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
@@ -1625,7 +1625,7 @@ export default function Dashboard() {
             onClick={() => nav("/expenses")}
             className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold border border-[var(--border)] shadow-xs transition cursor-pointer"
           >
-            Manage All Expenses â†’
+            Manage All Expenses →
           </button>
         </div>
 
@@ -1659,16 +1659,16 @@ export default function Dashboard() {
               <div className="p-3 rounded-[16px] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
                 <div>
                   <p className="font-bold text-[var(--black)]">Central Godown (Madurai)</p>
-                  <p className="text-[10px] text-[var(--text-secondary)]">65% capacity â€¢ Bulk Cereals &amp; Oils</p>
+                  <p className="text-[10px] text-[var(--text-secondary)]">65% capacity • Bulk Cereals &amp; Oils</p>
                 </div>
-                <span className="font-mono font-bold text-[var(--black)]">â‚¹4.06 L</span>
+                <span className="font-mono font-bold text-[var(--black)]">₹4.06 L</span>
               </div>
               <div className="p-3 rounded-[16px] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
                 <div>
                   <p className="font-bold text-[var(--black)]">Store Front Display Godown</p>
-                  <p className="text-[10px] text-[var(--text-secondary)]">35% capacity â€¢ Packaged Fast Moving</p>
+                  <p className="text-[10px] text-[var(--text-secondary)]">35% capacity • Packaged Fast Moving</p>
                 </div>
-                <span className="font-mono font-bold text-[var(--black)]">â‚¹2.19 L</span>
+                <span className="font-mono font-bold text-[var(--black)]">₹2.19 L</span>
               </div>
             </div>
           </div>
@@ -1678,7 +1678,7 @@ export default function Dashboard() {
             onClick={() => nav("/warehouses")}
             className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold border border-[var(--border)] shadow-xs transition cursor-pointer"
           >
-            Warehouse Stock Movements â†’
+            Warehouse Stock Movements →
           </button>
         </div>
       </section>
@@ -1813,7 +1813,7 @@ export default function Dashboard() {
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="font-semibold text-[var(--black)]">Selling Price (â‚¹) *</label>
+              <label className="font-semibold text-[var(--black)]">Selling Price (₹) *</label>
               <input
                 type="number"
                 required
@@ -1824,7 +1824,7 @@ export default function Dashboard() {
               />
             </div>
             <div>
-              <label className="font-semibold text-[var(--black)]">Purchase Price (â‚¹)</label>
+              <label className="font-semibold text-[var(--black)]">Purchase Price (₹)</label>
               <input
                 type="number"
                 value={productForm.purchasePrice}
@@ -1952,7 +1952,7 @@ export default function Dashboard() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="font-semibold text-[var(--black)]">Amount (â‚¹) *</label>
+              <label className="font-semibold text-[var(--black)]">Amount (₹) *</label>
               <input
                 type="number"
                 required

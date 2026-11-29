@@ -432,7 +432,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                   disabled={switching || !newStoreName.trim()}
                   className="flex-1 py-2 px-3 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20 disabled:opacity-50 cursor-pointer"
                 >
-                  {switching ? "Creatingâ€¦" : "Create Store"}
+                  {switching ? "Creating…" : "Create Store"}
                 </button>
               </div>
             </form>

@@ -350,7 +350,7 @@ export default function Customers() {
               Total Purchases Volume
             </p>
             <p className="text-3xl font-black text-[var(--black)] font-mono mt-1">
-              â‚¹{totalPurchasesVolume.toLocaleString("en-IN")}
+              ₹{totalPurchasesVolume.toLocaleString("en-IN")}
             </p>
             <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">Cumulative billing value</p>
           </div>
@@ -369,7 +369,7 @@ export default function Customers() {
                 totalOutstanding > 0 ? "text-[var(--red-600)]" : "text-[var(--black)]"
               }`}
             >
-              â‚¹{totalOutstanding.toLocaleString("en-IN")}
+              ₹{totalOutstanding.toLocaleString("en-IN")}
             </p>
             <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">
               From {customers.filter((c) => (c.balance || 0) > 0).length} customers with dues
@@ -517,7 +517,7 @@ export default function Customers() {
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1.5 text-xs text-[#1D1D1F] font-medium">
                             <Phone size={12} className="text-[#6E6E73] shrink-0" />
-                            <span>{c.phone || "â€”"}</span>
+                            <span>{c.phone || "—"}</span>
                           </div>
                           {c.email ? (
                             <div className="flex items-center gap-1.5 text-[11px] text-[#6E6E73]">
@@ -565,7 +565,7 @@ export default function Customers() {
                       {/* Total Purchases Column */}
                       <td className="py-3 px-3.5 text-right">
                         <span className="font-semibold tabular-nums text-[#1D1D1F] font-mono">
-                          â‚¹{Number(c.totalPurchases || 0).toLocaleString("en-IN")}
+                          ₹{Number(c.totalPurchases || 0).toLocaleString("en-IN")}
                         </span>
                       </td>
 
@@ -583,7 +583,7 @@ export default function Customers() {
                             hasDue ? "text-[#D70015]" : "text-[#6E6E73]"
                           }`}
                         >
-                          â‚¹{Number(c.balance || 0).toLocaleString("en-IN")}
+                          ₹{Number(c.balance || 0).toLocaleString("en-IN")}
                         </span>
                       </td>
 
@@ -759,7 +759,7 @@ export default function Customers() {
                   Total Purchases
                 </span>
                 <p className="text-base font-bold text-[#1D1D1F] font-mono mt-1">
-                  â‚¹{Number(selectedCustomer.totalPurchases || 0).toLocaleString("en-IN")}
+                  ₹{Number(selectedCustomer.totalPurchases || 0).toLocaleString("en-IN")}
                 </p>
                 <span className="text-[10px] text-[#6E6E73]">
                   {selectedCustomer.totalOrders || 0} total invoices
@@ -775,7 +775,7 @@ export default function Customers() {
                     (selectedCustomer.balance || 0) > 0 ? "text-[#D70015]" : "text-[#1D1D1F]"
                   }`}
                 >
-                  â‚¹{Number(selectedCustomer.balance || 0).toLocaleString("en-IN")}
+                  ₹{Number(selectedCustomer.balance || 0).toLocaleString("en-IN")}
                 </p>
                 <span className="text-[10px] text-[#6E6E73]">
                   {(selectedCustomer.balance || 0) > 0 ? "Pending collection" : "Clean balance"}
@@ -787,7 +787,7 @@ export default function Customers() {
                   Credit Limit
                 </span>
                 <p className="text-base font-bold text-[#1D1D1F] font-mono mt-1">
-                  â‚¹{Number(selectedCustomer.creditLimit || 0).toLocaleString("en-IN")}
+                  ₹{Number(selectedCustomer.creditLimit || 0).toLocaleString("en-IN")}
                 </p>
                 <span className="text-[10px] text-[#6E6E73]">Max credit allowed</span>
               </div>
@@ -839,7 +839,7 @@ export default function Customers() {
                                   month: "short",
                                   year: "numeric",
                                 })
-                              : "â€”"}
+                              : "—"}
                           </td>
                           <td className="py-2.5 px-3">
                             <span className="inline-block px-2 py-0.5 rounded bg-[#F5F5F7] text-[#1D1D1F] text-[10px] font-medium border border-[#E5E5EA]">
@@ -847,7 +847,7 @@ export default function Customers() {
                             </span>
                           </td>
                           <td className="py-2.5 px-3 text-right font-bold text-[#1D1D1F] tabular-nums font-mono">
-                            â‚¹{Number(inv.totalAmount || inv.total || 0).toLocaleString("en-IN")}
+                            ₹{Number(inv.totalAmount || inv.total || 0).toLocaleString("en-IN")}
                           </td>
                           <td className="py-2.5 px-3 text-center">
                             <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EDF8F0] text-[#248A3D] border border-[#CCE8D4]">
@@ -935,7 +935,7 @@ export default function Customers() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Opening Due (â‚¹)</label>
+              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Opening Due (₹)</label>
               <input
                 type="number"
                 placeholder="0"
@@ -1095,7 +1095,7 @@ export default function Customers() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Opening Due (â‚¹)</label>
+              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Opening Due (₹)</label>
               <input
                 type="number"
                 placeholder="0"

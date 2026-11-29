@@ -313,8 +313,8 @@ export default function CaGstReview({
         variance: 0,
         status: "MATCHED",
         notes: summaryMetrics.itcCreditCarryForward > 0
-          ? `Excess ITC of â‚¹${summaryMetrics.itcCreditCarryForward.toFixed(2)} carried forward to next period.`
-          : `Cash ledger payment required: â‚¹${summaryMetrics.netGstPayable.toFixed(2)}.`,
+          ? `Excess ITC of ₹${summaryMetrics.itcCreditCarryForward.toFixed(2)} carried forward to next period.`
+          : `Cash ledger payment required: ₹${summaryMetrics.netGstPayable.toFixed(2)}.`,
       },
       {
         id: "REC-04",
@@ -561,7 +561,7 @@ export default function CaGstReview({
             <FileText size={16} className="text-slate-400" />
           </div>
           <div className="text-2xl font-black text-slate-900 mt-2 font-mono">
-            â‚¹{summaryMetrics.salesTaxableValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+            ₹{summaryMetrics.salesTaxableValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
           <span className="text-[11px] text-slate-500 mt-1 block">
             Net of {creditNotes.length} credit notes
@@ -577,7 +577,7 @@ export default function CaGstReview({
             <Percent size={16} className="text-[var(--green-700)]" />
           </div>
           <div className="text-2xl font-black text-[var(--green-800)] mt-2 font-mono">
-            â‚¹{summaryMetrics.outputGst.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+            ₹{summaryMetrics.outputGst.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
           <span className="text-[11px] text-[var(--green-700)]/80 mt-1 block">
             CGST + SGST + IGST liability
@@ -593,7 +593,7 @@ export default function CaGstReview({
             <ShoppingBag size={16} className="text-emerald-600" />
           </div>
           <div className="text-2xl font-black text-emerald-700 mt-2 font-mono">
-            â‚¹{summaryMetrics.eligibleItc.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+            ₹{summaryMetrics.eligibleItc.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
           <span className="text-[11px] text-emerald-600/80 mt-1 block">
             From {purchases.length} verified purchases
@@ -609,18 +609,18 @@ export default function CaGstReview({
             <Scale size={16} className="text-[var(--green-700)]" />
           </div>
           <div className="text-2xl font-black text-[var(--black)] mt-2 font-mono">
-            â‚¹{summaryMetrics.netGstPayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+            ₹{summaryMetrics.netGstPayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
           <span className="text-[11px] text-[var(--green-700)]/80 mt-1 block">
             {summaryMetrics.itcCreditCarryForward > 0
-              ? `Surplus ITC: â‚¹${summaryMetrics.itcCreditCarryForward.toFixed(0)} C/F`
+              ? `Surplus ITC: ₹${summaryMetrics.itcCreditCarryForward.toFixed(0)} C/F`
               : "Payable in cash ledger"}
           </span>
         </div>
       </div>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          MAIN CONTENT â€” ONLY 3 TABS (Section 1 Requirement)
+          MAIN CONTENT — ONLY 3 TABS (Section 1 Requirement)
           1. Sales
           2. Purchases & ITC
           3. Reconciliation
@@ -768,13 +768,13 @@ export default function CaGstReview({
                             </span>
                           </td>
                           <td className="py-3 px-4 text-right font-mono text-slate-800">
-                            â‚¹{taxable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            ₹{taxable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-right font-mono text-[var(--green-700)] font-bold">
-                            â‚¹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            ₹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">
-                            â‚¹{Number(inv.grandTotal).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            ₹{Number(inv.grandTotal).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-center">
                             <span
@@ -815,7 +815,7 @@ export default function CaGstReview({
                     Credit Notes &amp; Returns Adjusted ({creditNotes.length})
                   </h4>
                   <span className="text-xs text-[var(--black)] font-bold font-mono">
-                    Total Adjusted: -â‚¹
+                    Total Adjusted: -₹
                     {Number(financialSummary?.metrics?.totalReturnsAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </span>
                 </div>
@@ -834,13 +834,13 @@ export default function CaGstReview({
                       {creditNotes.map((cn) => (
                         <tr key={cn.id}>
                           <td className="py-2 px-4 font-bold text-purple-900">{cn.creditNoteNumber}</td>
-                          <td className="py-2 px-4 text-slate-600">{cn.originalInvoiceNumber || "â€”"}</td>
+                          <td className="py-2 px-4 text-slate-600">{cn.originalInvoiceNumber || "—"}</td>
                           <td className="py-2 px-4 text-slate-600 font-sans">{cn.reason || "Sales Return"}</td>
                           <td className="py-2 px-4 text-right text-slate-800">
-                            -â‚¹{Number(cn.amount || 0).toFixed(2)}
+                            -₹{Number(cn.amount || 0).toFixed(2)}
                           </td>
                           <td className="py-2 px-4 text-right text-[var(--black)] font-bold">
-                            -â‚¹{Number(cn.taxAmount || 0).toFixed(2)}
+                            -₹{Number(cn.taxAmount || 0).toFixed(2)}
                           </td>
                         </tr>
                       ))}
@@ -940,13 +940,13 @@ export default function CaGstReview({
                             )}
                           </td>
                           <td className="py-3 px-4 text-right font-mono text-slate-800">
-                            â‚¹{Number(p.subtotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            ₹{Number(p.subtotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-right font-mono font-bold text-emerald-600">
-                            â‚¹{itcAmount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            ₹{itcAmount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">
-                            â‚¹{Number(p.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            ₹{Number(p.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-center">
                             <span
@@ -1006,10 +1006,10 @@ export default function CaGstReview({
                         {rec.description}
                       </td>
                       <td className="py-3 px-4 text-right font-mono text-slate-800">
-                        â‚¹{rec.bookValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        ₹{rec.bookValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4 text-right font-mono text-slate-800">
-                        â‚¹{rec.gstValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        ₹{rec.gstValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4 text-right font-mono font-bold">
                         {rec.variance === 0 ? (
@@ -1101,10 +1101,10 @@ export default function CaGstReview({
                       <tr>
                         <th className="py-2 px-3">Item</th>
                         <th className="py-2 px-3 text-right">Qty</th>
-                        <th className="py-2 px-3 text-right">Rate (â‚¹)</th>
+                        <th className="py-2 px-3 text-right">Rate (₹)</th>
                         <th className="py-2 px-3 text-right">GST %</th>
-                        <th className="py-2 px-3 text-right">Tax (â‚¹)</th>
-                        <th className="py-2 px-3 text-right">Total (â‚¹)</th>
+                        <th className="py-2 px-3 text-right">Tax (₹)</th>
+                        <th className="py-2 px-3 text-right">Total (₹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -1129,15 +1129,15 @@ export default function CaGstReview({
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 font-mono text-xs">
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal Taxable:</span>
-                  <strong>â‚¹{Number(selectedInvoice.subtotal || 0).toFixed(2)}</strong>
+                  <strong>₹{Number(selectedInvoice.subtotal || 0).toFixed(2)}</strong>
                 </div>
                 <div className="flex justify-between text-[var(--green-700)]">
                   <span>Total GST:</span>
-                  <strong>â‚¹{Number(selectedInvoice.taxTotal || 0).toFixed(2)}</strong>
+                  <strong>₹{Number(selectedInvoice.taxTotal || 0).toFixed(2)}</strong>
                 </div>
                 <div className="flex justify-between text-slate-900 font-bold text-sm pt-1.5 border-t border-slate-200">
                   <span>Grand Total:</span>
-                  <strong>â‚¹{Number(selectedInvoice.grandTotal || 0).toFixed(2)}</strong>
+                  <strong>₹{Number(selectedInvoice.grandTotal || 0).toFixed(2)}</strong>
                 </div>
               </div>
             </div>
@@ -1196,15 +1196,15 @@ export default function CaGstReview({
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 font-mono text-xs">
                 <div className="flex justify-between text-slate-600">
                   <span>Taxable Subtotal:</span>
-                  <strong>â‚¹{Number(selectedPurchase.subtotal || 0).toFixed(2)}</strong>
+                  <strong>₹{Number(selectedPurchase.subtotal || 0).toFixed(2)}</strong>
                 </div>
                 <div className="flex justify-between text-emerald-600 font-bold">
                   <span>Input Tax Credit (ITC):</span>
-                  <strong>â‚¹{Number(selectedPurchase.taxTotal || 0).toFixed(2)}</strong>
+                  <strong>₹{Number(selectedPurchase.taxTotal || 0).toFixed(2)}</strong>
                 </div>
                 <div className="flex justify-between text-slate-900 font-bold text-sm pt-1.5 border-t border-slate-200">
                   <span>Total Bill Amount:</span>
-                  <strong>â‚¹{Number(selectedPurchase.grandTotal || 0).toFixed(2)}</strong>
+                  <strong>₹{Number(selectedPurchase.grandTotal || 0).toFixed(2)}</strong>
                 </div>
               </div>
             </div>
@@ -1239,11 +1239,11 @@ export default function CaGstReview({
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5 font-mono">
                 <div className="flex justify-between">
                   <span>Internal Books:</span>
-                  <strong>â‚¹{selectedReconcileItem.bookValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
+                  <strong>₹{selectedReconcileItem.bookValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
                 </div>
                 <div className="flex justify-between">
                   <span>Return Value:</span>
-                  <strong>â‚¹{selectedReconcileItem.gstValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
+                  <strong>₹{selectedReconcileItem.gstValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
                 </div>
                 <div className="flex justify-between text-[var(--green-700)] font-bold">
                   <span>Auditor Status:</span>
@@ -1313,7 +1313,7 @@ export default function CaGstReview({
                     <div className="text-slate-700 font-medium">{err.message}</div>
                     <div className="flex justify-between text-[11px] text-slate-500 pt-1 border-t border-amber-100">
                       <span>Party: {err.party}</span>
-                      <span className="font-mono font-bold text-slate-700">â‚¹{Number(err.amount).toFixed(2)}</span>
+                      <span className="font-mono font-bold text-slate-700">₹{Number(err.amount).toFixed(2)}</span>
                     </div>
                   </div>
                 ))

@@ -250,7 +250,7 @@ export default function AcceptCaInvitation() {
           {loading && (
             <div className="py-16 text-center">
               <div className="w-12 h-12 border-4 border-[var(--green-700)]/20 border-t-blue-500 rounded-full animate-spin mx-auto mb-4" />
-              <p className="text-sm font-semibold text-slate-300">Verifying secure invitation tokenâ€¦</p>
+              <p className="text-sm font-semibold text-slate-300">Verifying secure invitation token…</p>
               <p className="text-xs text-slate-500 mt-1">Validating single-use cryptographic signature</p>
             </div>
           )}
@@ -266,7 +266,7 @@ export default function AcceptCaInvitation() {
                 You are now connected with <strong className="text-emerald-400">{successResult.businessName || successResult.storeName}</strong>{isRoleInvite ? ` as ${successResult.role || invitationData?.role || "team member"}.` : " as their authorized Chartered Accountant."}
               </p>
               <div className="inline-flex items-center gap-2 text-xs text-[var(--green-700)] bg-[var(--green-600)]/10 px-4 py-2 rounded-xl border border-[var(--green-700)]/20 animate-pulse">
-                <span>Redirecting to your CA workspaceâ€¦</span>
+                <span>Redirecting to your CA workspace…</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>
             </div>
@@ -487,7 +487,7 @@ export default function AcceptCaInvitation() {
                             disabled={declining}
                             className="px-3 py-1.5 text-xs bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded-lg transition disabled:opacity-50"
                           >
-                            {declining ? "Decliningâ€¦" : "Confirm Decline"}
+                            {declining ? "Declining…" : "Confirm Decline"}
                           </button>
                         </div>
                       </div>
@@ -501,7 +501,7 @@ export default function AcceptCaInvitation() {
                           {accepting ? (
                             <>
                               <div className="w-4 h-4 border-2 border-white/30 border-t-[var(--green-600)] rounded-full animate-spin" />
-                              <span>Connecting Workspaceâ€¦</span>
+                              <span>Connecting Workspace…</span>
                             </>
                           ) : (
                             <>

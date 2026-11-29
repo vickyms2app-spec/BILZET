@@ -203,7 +203,7 @@ export default function OnlineOrders() {
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3">
           <RefreshCw size={24} className="animate-spin text-[var(--green-700)]" />
-          <p className="text-xs text-slate-500">Loading incoming store ordersâ€¦</p>
+          <p className="text-xs text-slate-500">Loading incoming store orders…</p>
         </div>
       ) : (
         <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden shadow-fintech">
@@ -241,7 +241,7 @@ export default function OnlineOrders() {
                         {ord.items?.length || 1} items
                       </td>
                       <td className="py-3 px-4 text-right font-bold text-[var(--black)]">
-                        â‚¹{Number(ord.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        ₹{Number(ord.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4">
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EDEDEF] text-[var(--black)]">
@@ -351,14 +351,14 @@ export default function OnlineOrders() {
                         {it.product?.name || it.name || "Item"} Ã— {it.quantity}
                       </span>
                       <span className="font-semibold text-[var(--black)]">
-                        â‚¹{Number(it.unitPrice * it.quantity || 0).toLocaleString("en-IN")}
+                        ₹{Number(it.unitPrice * it.quantity || 0).toLocaleString("en-IN")}
                       </span>
                     </div>
                   ))}
                   <div className="border-t border-[var(--border)] pt-2 flex justify-between font-bold text-[var(--black)]">
                     <span>Order Total:</span>
                     <span className="text-[var(--black)]">
-                      â‚¹{Number(selectedOrder.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                      ₹{Number(selectedOrder.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </span>
                   </div>
                 </div>
@@ -462,7 +462,7 @@ export default function OnlineOrders() {
                   <option value="">Choose item</option>
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.name} - â‚¹{p.price}
+                      {p.name} - ₹{p.price}
                     </option>
                   ))}
                 </select>

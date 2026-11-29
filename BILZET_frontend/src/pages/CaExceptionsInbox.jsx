@@ -319,12 +319,12 @@ export default function CaExceptionsInbox({
   // Format Currency
   const formatCurrency = (val) => {
     const num = Number(val || 0);
-    return `â‚¹${num.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return `₹${num.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   };
 
   // Format Date
   const formatDate = (dateVal) => {
-    if (!dateVal) return "â€”";
+    if (!dateVal) return "—";
     try {
       const d = new Date(dateVal);
       return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
@@ -704,7 +704,7 @@ export default function CaExceptionsInbox({
                 {/* 7. Issue Description */}
                 <th className="py-3 px-4 min-w-[240px]">Issue Description</th>
 
-                {/* 8. Amount (â‚¹) & GST */}
+                {/* 8. Amount (₹) & GST */}
                 <th
                   onClick={() => {
                     if (sortBy === "amount") setSortOrder(sortOrder === "asc" ? "desc" : "asc");
@@ -716,7 +716,7 @@ export default function CaExceptionsInbox({
                   className="py-3 px-3 text-right cursor-pointer hover:text-slate-800 select-none whitespace-nowrap"
                 >
                   <div className="flex items-center justify-end gap-1">
-                    <span>Amount (â‚¹)</span>
+                    <span>Amount (₹)</span>
                     <ArrowUpDown size={11} className={sortBy === "amount" ? "text-[var(--green-700)]" : "text-slate-300"} />
                   </div>
                 </th>
@@ -791,7 +791,7 @@ export default function CaExceptionsInbox({
                       <td className="py-3 px-3 whitespace-nowrap">
                         <div className="flex items-center gap-1.5 font-mono text-slate-900 font-semibold hover:text-[var(--green-700)] transition-colors">
                           <FileText size={13} className="text-slate-400 shrink-0" />
-                          <span>{exc.referenceNumber || "â€”"}</span>
+                          <span>{exc.referenceNumber || "—"}</span>
                         </div>
                       </td>
 
@@ -815,7 +815,7 @@ export default function CaExceptionsInbox({
                         </p>
                       </td>
 
-                      {/* 8. Amount (â‚¹) & GST */}
+                      {/* 8. Amount (₹) & GST */}
                       <td className="py-3 px-3 text-right whitespace-nowrap">
                         <div className="font-bold text-slate-900">{formatCurrency(exc.amount)}</div>
                         {exc.gstAmount > 0 && (
@@ -1011,7 +1011,7 @@ export default function CaExceptionsInbox({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-600">
                     <div>
                       <span className="text-slate-400 block text-[11px]">Customer / Recipient</span>
-                      <span className="font-medium text-slate-800">{selectedException.customerName || "â€”"}</span>
+                      <span className="font-medium text-slate-800">{selectedException.customerName || "—"}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[11px]">GSTIN</span>
@@ -1054,7 +1054,7 @@ export default function CaExceptionsInbox({
                     <ExternalLink size={13} />
                     <span>View Original Invoice</span>
                   </button>
-                  <span className="text-slate-300">â€¢</span>
+                  <span className="text-slate-300">•</span>
                   <button
                     onClick={() => onNavigateTab("clients")}
                     className="inline-flex items-center gap-1.5 text-xs text-[var(--green-700)] hover:text-[var(--green-800)] font-semibold"
@@ -1085,9 +1085,9 @@ export default function CaExceptionsInbox({
                     <thead>
                       <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
                         <th className="py-2.5 px-3">Tax Component</th>
-                        <th className="py-2.5 px-3 text-right">Recorded (â‚¹)</th>
-                        <th className="py-2.5 px-3 text-right">Expected / Return (â‚¹)</th>
-                        <th className="py-2.5 px-3 text-right">Variance (â‚¹)</th>
+                        <th className="py-2.5 px-3 text-right">Recorded (₹)</th>
+                        <th className="py-2.5 px-3 text-right">Expected / Return (₹)</th>
+                        <th className="py-2.5 px-3 text-right">Variance (₹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -1097,7 +1097,7 @@ export default function CaExceptionsInbox({
                         <td className="py-2.5 px-3 text-right font-mono">
                           {selectedException.portalTaxable !== null ? formatCurrency(selectedException.portalTaxable) : formatCurrency(selectedException.taxableAmount)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-slate-500">â‚¹0.00</td>
+                        <td className="py-2.5 px-3 text-right font-mono text-slate-500">₹0.00</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 px-3 font-medium text-slate-700">Central GST (CGST)</td>
@@ -1106,7 +1106,7 @@ export default function CaExceptionsInbox({
                           {selectedException.portalCgst !== null ? formatCurrency(selectedException.portalCgst) : formatCurrency(selectedException.expectedGst / 2)}
                         </td>
                         <td className="py-2.5 px-3 text-right font-mono text-rose-600">
-                          {selectedException.differenceAmount !== 0 ? formatCurrency(selectedException.differenceAmount / 2) : "â‚¹0.00"}
+                          {selectedException.differenceAmount !== 0 ? formatCurrency(selectedException.differenceAmount / 2) : "₹0.00"}
                         </td>
                       </tr>
                       <tr>
@@ -1116,16 +1116,16 @@ export default function CaExceptionsInbox({
                           {selectedException.portalSgst !== null ? formatCurrency(selectedException.portalSgst) : formatCurrency(selectedException.expectedGst / 2)}
                         </td>
                         <td className="py-2.5 px-3 text-right font-mono text-rose-600">
-                          {selectedException.differenceAmount !== 0 ? formatCurrency(selectedException.differenceAmount / 2) : "â‚¹0.00"}
+                          {selectedException.differenceAmount !== 0 ? formatCurrency(selectedException.differenceAmount / 2) : "₹0.00"}
                         </td>
                       </tr>
                       <tr>
                         <td className="py-2.5 px-3 font-medium text-slate-700">Integrated GST (IGST)</td>
                         <td className="py-2.5 px-3 text-right font-mono">{formatCurrency(selectedException.igst)}</td>
                         <td className="py-2.5 px-3 text-right font-mono">
-                          {selectedException.portalIgst !== null ? formatCurrency(selectedException.portalIgst) : "â‚¹0.00"}
+                          {selectedException.portalIgst !== null ? formatCurrency(selectedException.portalIgst) : "₹0.00"}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-slate-500">â‚¹0.00</td>
+                        <td className="py-2.5 px-3 text-right font-mono text-slate-500">₹0.00</td>
                       </tr>
                       <tr className="bg-slate-50 font-bold border-t border-slate-200">
                         <td className="py-2.5 px-3 text-slate-900">Total GST</td>
@@ -1615,9 +1615,9 @@ export default function CaExceptionsInbox({
                   onChange={(e) => setReclassifyForm({ ...reclassifyForm, customerType: e.target.value })}
                   className="w-full p-2 text-xs rounded-xl border border-slate-200 bg-slate-50 font-medium"
                 >
-                  <option value="B2B">B2B â€” Business-to-Business (Registered)</option>
-                  <option value="B2C">B2C â€” Business-to-Consumer (Retail)</option>
-                  <option value="SEZ">SEZ â€” Special Economic Zone Recipient</option>
+                  <option value="B2B">B2B — Business-to-Business (Registered)</option>
+                  <option value="B2C">B2C — Business-to-Consumer (Retail)</option>
+                  <option value="SEZ">SEZ — Special Economic Zone Recipient</option>
                   <option value="UNCLASSIFIED">Unclassified / Needs Review</option>
                 </select>
               </div>

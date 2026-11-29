@@ -113,7 +113,7 @@ export default function WhatsAppQuotationShareModal({
 
       // Professional Quotation Caption
       setCaption(
-        `Dear ${cName},\n\nPlease find attached our official Quotation #${qNum} from ${sName} for â‚¹${amountVal}.\n\nðŸ“… Valid until: ${validityStr}\n\nThank you for considering our proposal. Please feel free to reach out to us if you have any questions or wish to proceed!`
+        `Dear ${cName},\n\nPlease find attached our official Quotation #${qNum} from ${sName} for ₹${amountVal}.\n\nðŸ“… Valid until: ${validityStr}\n\nThank you for considering our proposal. Please feel free to reach out to us if you have any questions or wish to proceed!`
       );
     }
   }, [isOpen, quotation, shopSettings]);
@@ -334,7 +334,7 @@ export default function WhatsAppQuotationShareModal({
                     {normalizedQuotation.quotationNumber}
                   </span>
                   <span className="font-mono font-bold text-xs text-[var(--green-800)] bg-[var(--green-100)] px-2 py-0.5 rounded-full">
-                    â‚¹{Number(normalizedQuotation.grandTotal || normalizedQuotation.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    ₹{Number(normalizedQuotation.grandTotal || normalizedQuotation.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </span>
                 </div>
                 <div className="text-[11px] text-[var(--text-secondary)] flex items-center justify-between">

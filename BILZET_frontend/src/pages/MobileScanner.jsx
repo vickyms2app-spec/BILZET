@@ -133,7 +133,7 @@ export default function MobileScanner() {
         return;
       }
 
-      // Case B: Subsequent visit â€” Auto-reconnect using saved device credentials
+      // Case B: Subsequent visit — Auto-reconnect using saved device credentials
       const saved = deviceData || (() => {
         try {
           return JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -680,7 +680,7 @@ export default function MobileScanner() {
               disabled={sendingManual || !manualCode.trim() || connectionStatus !== "connected"}
               className="px-4 py-2 bg-[var(--green-700)] hover:bg-black disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer"
             >
-              {sendingManual ? "Sendingâ€¦" : "Send"}
+              {sendingManual ? "Sending…" : "Send"}
             </button>
           </form>
         </section>

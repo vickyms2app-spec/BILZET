@@ -181,7 +181,7 @@ export default function RolesManagement() {
   const handleOpenCreate = () => {
     if (!isPremium) {
       setLockedModal({
-        title: "Custom Roles Studio â€” Premium Feature",
+        title: "Custom Roles Studio — Premium Feature",
         requiredPlan: "PREMIUM",
         description: "Upgrade to Premium to unlock advanced team management and create tailored roles for your staff.",
       });
@@ -203,7 +203,7 @@ export default function RolesManagement() {
     }
     if (!isPremium) {
       setLockedModal({
-        title: "Custom Roles Studio â€” Premium Feature",
+        title: "Custom Roles Studio — Premium Feature",
         requiredPlan: "PREMIUM",
         description: "Upgrade to Premium to unlock advanced team management and modify custom roles.",
       });
@@ -308,7 +308,7 @@ export default function RolesManagement() {
 
     if (!isPremium) {
       setLockedModal({
-        title: "Custom Roles Studio â€” Premium Feature",
+        title: "Custom Roles Studio — Premium Feature",
         requiredPlan: "PREMIUM",
         description: "Upgrade to Premium to manage and delete custom roles.",
       });
@@ -496,7 +496,7 @@ export default function RolesManagement() {
                 ) : linkLoadingId === (role.id || role._id) ? (
                   <>
                     <RefreshCw className="w-3.5 h-3.5 animate-spin text-[var(--green-700)]" />
-                    <span>Generating Linkâ€¦</span>
+                    <span>Generating Link…</span>
                   </>
                 ) : (
                   <>
@@ -586,7 +586,7 @@ export default function RolesManagement() {
             {linkSettingsModal.loading ? (
               <div className="py-8 text-center text-slate-400">
                 <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-[var(--green-700)]" />
-                Retrieving active registration linkâ€¦
+                Retrieving active registration link…
               </div>
             ) : linkSettingsModal.linkData ? (
               <div className="space-y-4">
@@ -640,7 +640,7 @@ export default function RolesManagement() {
                     disabled={linkSettingsModal.actionLoading}
                     className="px-3 py-1.5 text-xs text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-xl font-semibold transition cursor-pointer"
                   >
-                    {linkSettingsModal.actionLoading ? "Regeneratingâ€¦" : "Revoke & Regenerate Link"}
+                    {linkSettingsModal.actionLoading ? "Regenerating…" : "Revoke & Regenerate Link"}
                   </button>
 
                   <button
@@ -805,7 +805,7 @@ export default function RolesManagement() {
                   disabled={submitting}
                   className="px-5 py-2 bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50"
                 >
-                  {submitting ? "Savingâ€¦" : editingRole ? "Update Role" : "Create Role"}
+                  {submitting ? "Saving…" : editingRole ? "Update Role" : "Create Role"}
                 </button>
               </div>
             </form>

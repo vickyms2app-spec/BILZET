@@ -218,7 +218,7 @@ export default function Inventory() {
       doc.setFont("helvetica", "bold");
       doc.setFontSize(13);
       doc.setTextColor(255, 255, 255);
-      doc.text("BILZET â€” Stock Adjustment & Inventory Audit History", margin, 14);
+      doc.text("BILZET — Stock Adjustment & Inventory Audit History", margin, 14);
 
       const generatedDate = new Date().toLocaleString("en-IN", {
         day: "2-digit",
@@ -255,8 +255,8 @@ export default function Inventory() {
           tx.product?.name || tx.productId || "Product",
           tx.type || (isPos ? "ADD" : "REMOVE"),
           isPos ? `+${tx.quantity}` : String(tx.quantity),
-          String(tx.previousStock ?? "â€”"),
-          String(tx.newStock ?? "â€”"),
+          String(tx.previousStock ?? "—"),
+          String(tx.newStock ?? "—"),
           tx.reason || "Manual adjustment",
         ];
       });
@@ -313,7 +313,7 @@ export default function Inventory() {
           doc.setFontSize(8);
           doc.setTextColor(142, 142, 147);
           doc.text(
-            `Page ${data.pageNumber} of ${pageCount} â€¢ BILZET Business Management`,
+            `Page ${data.pageNumber} of ${pageCount} • BILZET Business Management`,
             pageWidth / 2,
             pageHeight - 6,
             { align: "center" }
@@ -566,7 +566,7 @@ export default function Inventory() {
       className="space-y-4 pb-12 fade-up text-[var(--black)]"
     >
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          PAGE HEADER â€” MONOCHROME + NEON MINT FINTECH STYLE
+          PAGE HEADER — MONOCHROME + NEON MINT FINTECH STYLE
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-4 sm:p-5 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
         <div>
@@ -595,7 +595,7 @@ export default function Inventory() {
               size={13}
               className={loading ? "animate-spin text-[var(--green-600)]" : "text-[var(--text-secondary)]"}
             />
-            <span>{loading ? "Syncingâ€¦" : "Sync"}</span>
+            <span>{loading ? "Syncing…" : "Sync"}</span>
           </button>
 
           <button
@@ -700,7 +700,7 @@ export default function Inventory() {
           </p>
           <div className="mt-2">
             <p className="text-2xl font-bold text-[#1D1D1F] tracking-tight font-mono">
-              â‚¹{totalValuation.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+              ₹{totalValuation.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
             </p>
             <p className="text-xs text-[#6E6E73] font-normal mt-0.5">
               Total valuation at current rates
@@ -769,7 +769,7 @@ export default function Inventory() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 onClear={() => setSearch("")}
-                placeholder="Search by product name, SKU or barcodeâ€¦"
+                placeholder="Search by product name, SKU or barcode…"
                 className="w-full"
               />
             </div>
@@ -808,7 +808,7 @@ export default function Inventory() {
           </div>
 
           {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-              CURRENT STOCK TABLE â€” KEEL FINTECH MONOCHROME
+              CURRENT STOCK TABLE — KEEL FINTECH MONOCHROME
           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech overflow-hidden">
             <div className="overflow-x-auto">
@@ -833,7 +833,7 @@ export default function Inventory() {
                     <tr>
                       <td colSpan={11} className="py-14 text-center">
                         <RefreshCw size={22} className="animate-spin text-[var(--green-600)] mx-auto mb-2" />
-                        <p className="text-xs text-[var(--text-secondary)]">Loading inventory recordsâ€¦</p>
+                        <p className="text-xs text-[var(--text-secondary)]">Loading inventory records…</p>
                       </td>
                     </tr>
                   ) : filtered.length === 0 ? (
@@ -909,7 +909,7 @@ export default function Inventory() {
 
                           {/* 2. Product SKU / Code */}
                           <td className="py-3 px-3 font-mono text-[11px] text-[#6E6E73] font-medium">
-                            {item.sku || item.code || "â€”"}
+                            {item.sku || item.code || "—"}
                           </td>
 
                           {/* 3. Category */}
@@ -960,7 +960,7 @@ export default function Inventory() {
 
                           {/* 8. Purchase Price */}
                           <td className="py-3 px-3 text-right font-mono text-[#1D1D1F]">
-                            â‚¹{Number(item.purchasePrice || 0).toLocaleString("en-IN")}
+                            ₹{Number(item.purchasePrice || 0).toLocaleString("en-IN")}
                           </td>
 
                           {/* 9. Stock Status */}
@@ -982,7 +982,7 @@ export default function Inventory() {
 
                           {/* 10. Stock Valuation */}
                           <td className="py-3 px-3 text-right font-mono font-semibold text-[#1D1D1F] text-xs">
-                            â‚¹{Number(itemValuation || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            ₹{Number(itemValuation || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </td>
 
                           {/* 11. Actions */}
@@ -1007,7 +1007,7 @@ export default function Inventory() {
         </>
       ) : (
         /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-            ADJUSTMENT & STOCK HISTORY TAB â€” KEEL FINTECH DESIGN
+            ADJUSTMENT & STOCK HISTORY TAB — KEEL FINTECH DESIGN
         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
         <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech overflow-hidden">
           <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--white)]">
@@ -1031,7 +1031,7 @@ export default function Inventory() {
                   size={13}
                   className={pdfExporting ? "animate-spin text-[var(--green-600)]" : "text-[var(--black)]"}
                 />
-                <span>{pdfExporting ? "Exporting PDFâ€¦" : "Export PDF"}</span>
+                <span>{pdfExporting ? "Exporting PDF…" : "Export PDF"}</span>
               </button>
 
               <button
@@ -1066,7 +1066,7 @@ export default function Inventory() {
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-[var(--text-secondary)]">
                       <RefreshCw size={20} className="animate-spin text-[var(--green-600)] mx-auto mb-2" />
-                      <span>Loading stock transaction historyâ€¦</span>
+                      <span>Loading stock transaction history…</span>
                     </td>
                   </tr>
                 ) : history.length === 0 ? (
@@ -1118,8 +1118,8 @@ export default function Inventory() {
                           {isPositive ? `+${tx.quantity}` : tx.quantity}
                         </td>
                         <td className="py-3 px-4 text-right font-mono text-[#6E6E73]">
-                          {tx.previousStock ?? "â€”"} â†’{" "}
-                          <span className="font-semibold text-[#1D1D1F]">{tx.newStock ?? "â€”"}</span>
+                          {tx.previousStock ?? "—"} →{" "}
+                          <span className="font-semibold text-[#1D1D1F]">{tx.newStock ?? "—"}</span>
                         </td>
                         <td className="py-3 px-4 text-[#6E6E73] text-xs max-w-xs truncate">
                           {tx.reason || "Manual adjustment"}
@@ -1135,7 +1135,7 @@ export default function Inventory() {
       )}
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          ADJUST STOCK MODAL â€” APPLE macOS DESIGN
+          ADJUST STOCK MODAL — APPLE macOS DESIGN
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <Modal
         isOpen={openModal}
@@ -1183,7 +1183,7 @@ export default function Inventory() {
             >
               {inventory.map((prod) => (
                 <option key={prod.id || prod._id || prod.sku} value={prod.id || prod._id}>
-                  {prod.name} ({prod.sku || "No SKU"}) â€” Available: {prod.stock ?? prod.currentStock ?? 0} {prod.unit || "pcs"}
+                  {prod.name} ({prod.sku || "No SKU"}) — Available: {prod.stock ?? prod.currentStock ?? 0} {prod.unit || "pcs"}
                 </option>
               ))}
             </select>
@@ -1323,7 +1323,7 @@ export default function Inventory() {
               {reasonSelect === "Other" && (
                 <input
                   type="text"
-                  placeholder="Enter specific adjustment reasonâ€¦"
+                  placeholder="Enter specific adjustment reason…"
                   value={customReason}
                   onChange={(e) => setCustomReason(e.target.value)}
                   className="w-full px-3.5 py-2 bg-white border border-[var(--border)] rounded-xl text-xs text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"

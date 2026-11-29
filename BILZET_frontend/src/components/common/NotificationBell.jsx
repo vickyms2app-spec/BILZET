@@ -365,7 +365,7 @@ export default function NotificationBell({ theme = "light" }) {
                             </span>
                             {inv.department && (
                               <span className="text-[10px] text-slate-500 font-medium">
-                                â€¢ {inv.department}
+                                • {inv.department}
                               </span>
                             )}
                           </div>

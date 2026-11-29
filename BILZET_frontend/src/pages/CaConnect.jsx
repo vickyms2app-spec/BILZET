@@ -614,7 +614,7 @@ export default function CaConnect() {
                     <p className="text-[11px] text-slate-600">365 Days Full Access &middot; Unlimited Bills</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-base font-black text-slate-900">â‚¹2,999.00</p>
+                    <p className="text-base font-black text-slate-900">₹2,999.00</p>
                     <span className="text-[10px] text-emerald-600 font-bold">18% GST Included</span>
                   </div>
                 </div>
@@ -668,7 +668,7 @@ export default function CaConnect() {
                   onClick={handleInstantUpgrade}
                   className="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold border-amber-600"
                 >
-                  {upgradeSuccess ? "Plan Activated!" : "Pay â‚¹2,999 & Activate"}
+                  {upgradeSuccess ? "Plan Activated!" : "Pay ₹2,999 & Activate"}
                 </Button>
               </div>
             </div>
@@ -762,7 +762,7 @@ export default function CaConnect() {
               Direct Auditor Collaboration &amp; Client Access
             </h2>
             <p className="text-white/70 text-xs max-w-2xl leading-relaxed">
-              Active Store: <strong className="text-white">{businessName}</strong> â€¢ GSTIN: <strong className="text-white">{businessGstin}</strong>.
+              Active Store: <strong className="text-white">{businessName}</strong> • GSTIN: <strong className="text-white">{businessGstin}</strong>.
               Connected CAs receive instant, authorized access to audit ledgers, GSTR filing packs, and discrepancy workflows.
             </p>
           </div>
@@ -791,7 +791,7 @@ export default function CaConnect() {
               onClick={() => navigate(item.path)}
               className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white font-semibold text-center border border-white/10 transition"
             >
-              {item.label} â†’
+              {item.label} →
             </button>
           ))}
         </div>
@@ -1223,7 +1223,7 @@ export default function CaConnect() {
                   <th className="py-3 px-4">Event Type</th>
                   <th className="py-3 px-4">Invoice # &amp; Customer</th>
                   <th className="py-3 px-4">Timestamp</th>
-                  <th className="py-3 px-4">Financial State (Before â†’ After)</th>
+                  <th className="py-3 px-4">Financial State (Before → After)</th>
                   <th className="py-3 px-4">Adjustment / Notes</th>
                   <th className="py-3 px-4 text-right">Performed By</th>
                 </tr>
@@ -1276,7 +1276,7 @@ export default function CaConnect() {
 
                         <td className="py-3.5 px-4">
                           <div className="font-mono font-bold text-slate-900">
-                            {d.invoiceNumber || (log.entityType === "SALE" && log.entityId ? `#${String(log.entityId).slice(0, 8)}` : "â€”")}
+                            {d.invoiceNumber || (log.entityType === "SALE" && log.entityId ? `#${String(log.entityId).slice(0, 8)}` : "—")}
                           </div>
                           <div className="text-[11px] text-slate-500">
                             {d.customerName || "Walk-in Customer"}
@@ -1299,31 +1299,31 @@ export default function CaConnect() {
                             <div className="space-y-0.5">
                               <div>
                                 <span className="text-slate-400">Total: </span>
-                                <span className="line-through text-slate-400">â‚¹{Number(d.before.grandTotal || 0).toFixed(0)}</span>
-                                <span className="text-slate-900 font-bold"> â†’ â‚¹{Number(d.after.grandTotal || 0).toFixed(0)}</span>
+                                <span className="line-through text-slate-400">₹{Number(d.before.grandTotal || 0).toFixed(0)}</span>
+                                <span className="text-slate-900 font-bold"> → ₹{Number(d.after.grandTotal || 0).toFixed(0)}</span>
                               </div>
                               <div>
                                 <span className="text-slate-400">Paid: </span>
-                                <span className="line-through text-slate-400">â‚¹{Number(d.before.paidAmount || 0).toFixed(0)}</span>
-                                <span className="text-emerald-700 font-bold"> â†’ â‚¹{Number(d.after.paidAmount || 0).toFixed(0)}</span>
+                                <span className="line-through text-slate-400">₹{Number(d.before.paidAmount || 0).toFixed(0)}</span>
+                                <span className="text-emerald-700 font-bold"> → ₹{Number(d.after.paidAmount || 0).toFixed(0)}</span>
                               </div>
                               <div>
                                 <span className="text-slate-400">Due: </span>
-                                <span className="line-through text-slate-400">â‚¹{Number(d.before.balanceDue || 0).toFixed(0)}</span>
-                                <span className="text-rose-600 font-bold"> â†’ â‚¹{Number(d.after.balanceDue || 0).toFixed(0)}</span>
+                                <span className="line-through text-slate-400">₹{Number(d.before.balanceDue || 0).toFixed(0)}</span>
+                                <span className="text-rose-600 font-bold"> → ₹{Number(d.after.balanceDue || 0).toFixed(0)}</span>
                               </div>
                             </div>
                           ) : (
                             <div className="space-y-0.5">
                               <div>
                                 <span className="text-slate-400">Total: </span>
-                                <span className="font-bold text-slate-900">â‚¹{Number(d.grandTotal || 0).toFixed(2)}</span>
+                                <span className="font-bold text-slate-900">₹{Number(d.grandTotal || 0).toFixed(2)}</span>
                               </div>
                               <div>
                                 <span className="text-slate-400">Paid: </span>
-                                <span className="font-semibold text-emerald-700">â‚¹{Number(d.paidAmount || 0).toFixed(2)}</span>
+                                <span className="font-semibold text-emerald-700">₹{Number(d.paidAmount || 0).toFixed(2)}</span>
                                 <span className="text-slate-400 ml-2">Due: </span>
-                                <span className="font-semibold text-rose-600">â‚¹{Number(d.balanceDue || 0).toFixed(2)}</span>
+                                <span className="font-semibold text-rose-600">₹{Number(d.balanceDue || 0).toFixed(2)}</span>
                               </div>
                             </div>
                           )}
@@ -1332,7 +1332,7 @@ export default function CaConnect() {
                         <td className="py-3.5 px-4 text-[11px]">
                           {d.creditNoteNumber && (
                             <div className="text-[var(--black)] font-semibold">
-                              CN #{d.creditNoteNumber} (GST Adj: â‚¹{Number(d.gstAdjustment || 0).toFixed(2)})
+                              CN #{d.creditNoteNumber} (GST Adj: ₹{Number(d.gstAdjustment || 0).toFixed(2)})
                             </div>
                           )}
                           {d.returnNumber && (
@@ -1520,7 +1520,7 @@ export default function CaConnect() {
                   const caName = inviteSuccessData.invitation?.name || "Chartered Accountant";
                   const inviteUrl = inviteSuccessData.inviteLink || "";
                   const isDelivered = Boolean(inviteSuccessData.emailSent || inviteSuccessData.invitation?.deliveryStatus === "DELIVERED");
-                  const mailSubject = encodeURIComponent("BILZET CA Connect â€” Workspace Invitation");
+                  const mailSubject = encodeURIComponent("BILZET CA Connect — Workspace Invitation");
                   const mailBody = encodeURIComponent(
                     `Hello ${caName},\n\nYou have been invited to access the CA Connect workspace on BILZET to review invoices, audit sales/purchases, and reconcile GST.\n\nPlease click the link below to accept the invitation and connect:\n${inviteUrl}\n\nThis secure invitation link is active for 7 days.\n\nRegards,\nBILZET Business Team`
                   );
@@ -1727,7 +1727,7 @@ export default function CaConnect() {
                         >
                           Select All
                         </button>
-                        <span className="text-slate-300">â€¢</span>
+                        <span className="text-slate-300">•</span>
                         <button
                           type="button"
                           onClick={() => setSelectedPermissions(["sales", "tax"])}

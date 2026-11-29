@@ -70,7 +70,7 @@ export default function WhatsAppInvoiceModal({
       maximumFractionDigits: 2,
     });
     setCustomMessage(
-      `Hello,\n\nYour invoice from ${businessName} is ready.\n\nInvoice Number: ${invoiceNumber}\nAmount: â‚¹${formattedTotal}\n\nPlease find your invoice attached.\n\nThank you!\n\n${businessName}`
+      `Hello,\n\nYour invoice from ${businessName} is ready.\n\nInvoice Number: ${invoiceNumber}\nAmount: ₹${formattedTotal}\n\nPlease find your invoice attached.\n\nThank you!\n\n${businessName}`
     );
     setSendResult(null);
     setErrorMsg("");
@@ -380,7 +380,7 @@ export default function WhatsAppInvoiceModal({
                     <p className="text-[11px] text-slate-500 font-medium">
                       {secondsLeft > 0
                         ? `QR expires in ${secondsLeft}s`
-                        : "QR expired â€” click Regenerate QR below."}
+                        : "QR expired — click Regenerate QR below."}
                     </p>
                   )}
 
@@ -443,7 +443,7 @@ export default function WhatsAppInvoiceModal({
                 <div className="text-right">
                   <span className="text-[10px] font-semibold text-slate-500 uppercase block">Total</span>
                   <span className="font-mono font-bold text-[#0F2747]">
-                    â‚¹{grandTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    ₹{grandTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                 </div>
               </div>

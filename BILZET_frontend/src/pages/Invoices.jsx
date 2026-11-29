@@ -353,7 +353,7 @@ export default function Invoices() {
 
   const handleShareQuotation = (q, e) => {
     if (e) e.stopPropagation();
-    const text = `Quotation #${q.quotationNumber}\nCustomer: ${q.customerName || "Customer"}\nTotal Quoted: â‚¹${Number(q.grandTotal || 0).toFixed(2)}\nValidity: Valid until ${q.expiryDate ? q.expiryDate.split("T")[0] : "15 days"}`;
+    const text = `Quotation #${q.quotationNumber}\nCustomer: ${q.customerName || "Customer"}\nTotal Quoted: ₹${Number(q.grandTotal || 0).toFixed(2)}\nValidity: Valid until ${q.expiryDate ? q.expiryDate.split("T")[0] : "15 days"}`;
     if (navigator.share) {
       navigator.share({ title: `Quotation #${q.quotationNumber}`, text, url: window.location.href }).catch(() => {});
     } else {
@@ -741,21 +741,21 @@ export default function Invoices() {
                               Partial Ret.
                             </span>
                           ) : (
-                            <span className="text-[10px] text-slate-400 font-medium">â€”</span>
+                            <span className="text-[10px] text-slate-400 font-medium">—</span>
                           )}
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-mono text-slate-600">
-                          â‚¹{gstTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                          ₹{gstTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-bold text-slate-900 font-mono">
-                          â‚¹{netPayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                          ₹{netPayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-mono">
                           <span className={balanceDue > 0 ? "font-bold text-rose-600" : "text-slate-400"}>
-                            â‚¹{balanceDue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            ₹{balanceDue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </span>
                         </td>
 
@@ -864,7 +864,7 @@ export default function Invoices() {
                           month: "short",
                           year: "numeric",
                         })
-                      : "â€”";
+                      : "—";
 
                     const validDate = q.expiryDate
                       ? new Date(q.expiryDate).toLocaleDateString("en-IN", {
@@ -963,11 +963,11 @@ export default function Invoices() {
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-mono text-slate-600">
-                          â‚¹{Number(q.taxTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                          ₹{Number(q.taxTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-bold text-slate-900 font-mono">
-                          â‚¹{Number(q.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                          ₹{Number(q.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
                         {/* Linked Invoice status */}
@@ -1129,14 +1129,14 @@ export default function Invoices() {
                       {d.before && d.after && (
                         <div className="mt-2 p-2.5 bg-white border border-slate-200 rounded-lg text-[11px] font-mono space-y-1">
                           <div className="text-slate-500 font-bold uppercase text-[9px]">Financial Transition:</div>
-                          <div>Total: â‚¹{Number(d.before.grandTotal || 0).toFixed(0)} â†’ â‚¹{Number(d.after.grandTotal || 0).toFixed(0)}</div>
-                          <div>Paid: â‚¹{Number(d.before.paidAmount || 0).toFixed(0)} â†’ â‚¹{Number(d.after.paidAmount || 0).toFixed(0)}</div>
-                          <div>Due: â‚¹{Number(d.before.balanceDue || 0).toFixed(0)} â†’ â‚¹{Number(d.after.balanceDue || 0).toFixed(0)}</div>
+                          <div>Total: ₹{Number(d.before.grandTotal || 0).toFixed(0)} → ₹{Number(d.after.grandTotal || 0).toFixed(0)}</div>
+                          <div>Paid: ₹{Number(d.before.paidAmount || 0).toFixed(0)} → ₹{Number(d.after.paidAmount || 0).toFixed(0)}</div>
+                          <div>Due: ₹{Number(d.before.balanceDue || 0).toFixed(0)} → ₹{Number(d.after.balanceDue || 0).toFixed(0)}</div>
                         </div>
                       )}
                       {d.creditNoteNumber && (
                         <div className="text-[var(--black)] font-semibold text-[11px]">
-                          Issued Credit Note: #{d.creditNoteNumber} (GST Reversal: â‚¹{Number(d.gstAdjustment || 0).toFixed(2)})
+                          Issued Credit Note: #{d.creditNoteNumber} (GST Reversal: ₹{Number(d.gstAdjustment || 0).toFixed(2)})
                         </div>
                       )}
                     </div>

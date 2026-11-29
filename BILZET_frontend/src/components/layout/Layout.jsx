@@ -362,7 +362,7 @@ export default function Layout({ children }) {
         realNotes.push({
           id: `sale-${recentSale.id || recentSale.invoiceNumber}`,
           title: "Recent Sale",
-          desc: `â‚¹${Number(recentSale.grandTotal || 0).toLocaleString("en-IN")} via ${recentSale.invoiceNumber || "Invoice"}`,
+          desc: `₹${Number(recentSale.grandTotal || 0).toLocaleString("en-IN")} via ${recentSale.invoiceNumber || "Invoice"}`,
           time: "Latest",
           type: "success",
           link: "/invoices",
@@ -863,7 +863,7 @@ export default function Layout({ children }) {
           </nav>
         )}
 
-        {/* Admin Console & Vault â€” Only Bottom Item for non-CA */}
+        {/* Admin Console & Vault — Only Bottom Item for non-CA */}
         {isAuthorizedAdmin && !isCA && (
           <div className="p-2.5 border-t border-[var(--border)] shrink-0">
             {sidebarOpen ? (
@@ -1185,7 +1185,7 @@ export default function Layout({ children }) {
                     {searchLoading ? (
                       <div className="py-6 text-center text-xs text-[var(--text-secondary)] flex items-center justify-center gap-2">
                         <RefreshCw size={14} className="animate-spin text-[var(--green-700)]" />
-                        <span>Searching recordsâ€¦</span>
+                        <span>Searching records…</span>
                       </div>
                     ) : (
                       <div className="space-y-3">
@@ -1215,7 +1215,7 @@ export default function Layout({ children }) {
                                     </div>
                                   </div>
                                   <span className="text-xs font-medium tabular-nums text-[var(--black)]">
-                                    â‚¹{Number(c.balance || 0).toLocaleString("en-IN")}
+                                    ₹{Number(c.balance || 0).toLocaleString("en-IN")}
                                   </span>
                                 </div>
                               ))}
@@ -1249,7 +1249,7 @@ export default function Layout({ children }) {
                                     </div>
                                   </div>
                                   <span className="text-xs font-medium tabular-nums text-[var(--black)]">
-                                    â‚¹{p.sellingPrice}
+                                    ₹{p.sellingPrice}
                                   </span>
                                 </div>
                               ))}
@@ -1283,7 +1283,7 @@ export default function Layout({ children }) {
                                     </div>
                                   </div>
                                   <span className="text-xs font-medium tabular-nums text-[var(--black)]">
-                                    â‚¹{Number(inv.grandTotal || 0).toLocaleString("en-IN")}
+                                    ₹{Number(inv.grandTotal || 0).toLocaleString("en-IN")}
                                   </span>
                                 </div>
                               ))}

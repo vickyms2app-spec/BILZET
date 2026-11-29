@@ -46,7 +46,7 @@ const PAYMENT_METHODS = [
 
 function formatINR(amount) {
   const val = Number(amount || 0);
-  return "â‚¹" + val.toLocaleString("en-IN", {
+  return "₹" + val.toLocaleString("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
@@ -530,7 +530,7 @@ export default function Expenses() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search title, payee, or amountâ€¦"
+                placeholder="Search title, payee, or amount…"
                 className="w-full pl-9 pr-3.5 py-2 text-xs rounded-full border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-700)] transition shadow-2xs"
               />
             </div>
@@ -575,7 +575,7 @@ export default function Expenses() {
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center text-[#86868B] gap-2.5">
             <Loader2 size={24} className="animate-spin text-[var(--green-700)]" />
-            <p className="text-xs font-medium text-[#6E6E73]">Loading business expensesâ€¦</p>
+            <p className="text-xs font-medium text-[#6E6E73]">Loading business expenses…</p>
           </div>
         ) : filteredExpenses.length === 0 ? (
           <div className="py-16 text-center text-[#86868B] px-4">
@@ -627,7 +627,7 @@ export default function Expenses() {
                         month: "short",
                         year: "numeric",
                       })
-                    : "â€”";
+                    : "—";
 
                   const catObj = EXPENSE_CATEGORIES.find(
                     (c) => c.id.toLowerCase() === exp.category?.toLowerCase()
@@ -811,11 +811,11 @@ export default function Expenses() {
 
                 <div>
                   <label className="block text-xs font-semibold text-[var(--black)] mb-1.5">
-                    Amount (â‚¹) *
+                    Amount (₹) *
                   </label>
                   <div className="relative">
                     <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] font-medium">
-                      â‚¹
+                      ₹
                     </span>
                     <input
                       type="number"
@@ -878,7 +878,7 @@ export default function Expenses() {
                   rows={2}
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Additional remarks, invoice number, or voucher referenceâ€¦"
+                  placeholder="Additional remarks, invoice number, or voucher reference…"
                   className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[18px] text-[var(--black)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--green-700)] transition shadow-2xs font-medium"
                 />
               </div>
@@ -901,7 +901,7 @@ export default function Expenses() {
                   {submitting ? (
                     <>
                       <Loader2 size={13} className="animate-spin text-[var(--green-600)]" />
-                      <span>Savingâ€¦</span>
+                      <span>Saving…</span>
                     </>
                   ) : (
                     <span>{editingExpense ? "Update Expense" : "Create Expense"}</span>
@@ -935,7 +935,7 @@ export default function Expenses() {
               <div className="font-semibold text-[var(--black)]">{deleteTarget.title}</div>
               <div className="text-[var(--text-secondary)] flex items-center justify-between">
                 <span>Amount: <strong className="text-[var(--black)] font-mono">{formatINR(deleteTarget.amount)}</strong></span>
-                <span>Date: {deleteTarget.date ? new Date(deleteTarget.date).toLocaleDateString("en-IN") : "â€”"}</span>
+                <span>Date: {deleteTarget.date ? new Date(deleteTarget.date).toLocaleDateString("en-IN") : "—"}</span>
               </div>
             </div>
 
@@ -957,7 +957,7 @@ export default function Expenses() {
                 {deleting ? (
                   <>
                     <Loader2 size={13} className="animate-spin" />
-                    <span>Deletingâ€¦</span>
+                    <span>Deleting…</span>
                   </>
                 ) : (
                   <span>Delete</span>

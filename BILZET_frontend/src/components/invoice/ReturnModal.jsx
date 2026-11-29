@@ -196,7 +196,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
     }
   };
 
-  const invNumber = fullInvoice?.invoiceNumber || fullInvoice?.billNumber || "â€”";
+  const invNumber = fullInvoice?.invoiceNumber || fullInvoice?.billNumber || "—";
   const customerName = fullInvoice?.customer?.name || fullInvoice?.customerName || "Walk-in Retail Customer";
   const invDate = new Date(fullInvoice?.createdAt || Date.now()).toLocaleDateString("en-IN", {
     day: "2-digit",
@@ -310,7 +310,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                           {it.hsnCode || it.hsn || "1904"}
                         </td>
                         <td className="py-3 px-2.5 text-center font-mono text-slate-700">
-                          â‚¹{it.rate.toFixed(2)}
+                          ₹{it.rate.toFixed(2)}
                         </td>
                         <td className="py-3 px-2 text-center font-mono text-slate-600">
                           {it.gstRate}%
@@ -367,10 +367,10 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                           )}
                         </td>
                         <td className="py-3 px-3.5 text-right font-mono text-slate-700">
-                          {retQty > 0 ? `â‚¹${lineTaxableRefund.toFixed(2)}` : "â€”"}
+                          {retQty > 0 ? `₹${lineTaxableRefund.toFixed(2)}` : "—"}
                         </td>
                         <td className="py-3 px-3.5 text-right font-mono font-bold text-rose-600">
-                          {retQty > 0 ? `â‚¹${lineRefund.toFixed(2)}` : "â€”"}
+                          {retQty > 0 ? `₹${lineRefund.toFixed(2)}` : "—"}
                         </td>
                       </tr>
                     );
@@ -442,7 +442,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
               <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
                 <p className="text-[10px] text-slate-500 font-medium uppercase">Taxable Value Reversal</p>
                 <p className="font-mono font-bold text-slate-800 text-sm mt-0.5">
-                  â‚¹{returnCalculations.totalTaxableReversal.toFixed(2)}
+                  ₹{returnCalculations.totalTaxableReversal.toFixed(2)}
                 </p>
               </div>
 
@@ -451,26 +451,26 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                   {!isInterState ? "CGST & SGST Reversal" : "IGST Reversal"}
                 </p>
                 <p className="font-mono font-bold text-amber-600 text-sm mt-0.5">
-                  â‚¹{returnCalculations.totalGstReversal.toFixed(2)}
+                  ₹{returnCalculations.totalGstReversal.toFixed(2)}
                 </p>
                 <p className="text-[9px] text-slate-400 mt-0.5 font-mono">
                   {!isInterState
-                    ? `CGST â‚¹${returnCalculations.cgstReversal} + SGST â‚¹${returnCalculations.sgstReversal}`
-                    : `IGST â‚¹${returnCalculations.igstReversal}`}
+                    ? `CGST ₹${returnCalculations.cgstReversal} + SGST ₹${returnCalculations.sgstReversal}`
+                    : `IGST ₹${returnCalculations.igstReversal}`}
                 </p>
               </div>
 
               <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
                 <p className="text-[10px] text-slate-500 font-medium uppercase">Total Refund / Credit</p>
                 <p className="font-mono font-bold text-rose-600 text-sm mt-0.5">
-                  â‚¹{returnCalculations.totalRefundAmount.toFixed(2)}
+                  ₹{returnCalculations.totalRefundAmount.toFixed(2)}
                 </p>
               </div>
 
               <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
                 <p className="text-[10px] text-slate-500 font-medium uppercase">New Net Invoice Total</p>
                 <p className="font-mono font-bold text-slate-900 text-sm mt-0.5">
-                  â‚¹{returnCalculations.newNetInvoiceTotal.toFixed(2)}
+                  ₹{returnCalculations.newNetInvoiceTotal.toFixed(2)}
                 </p>
               </div>
             </div>
@@ -491,7 +491,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
             disabled={submitting || returnCalculations.totalQty <= 0}
             loading={submitting}
           >
-            Submit Return &amp; Issue Credit Note (â‚¹{returnCalculations.totalRefundAmount.toFixed(2)})
+            Submit Return &amp; Issue Credit Note (₹{returnCalculations.totalRefundAmount.toFixed(2)})
           </Button>
         </div>
       </div>

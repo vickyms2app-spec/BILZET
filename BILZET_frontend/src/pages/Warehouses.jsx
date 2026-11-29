@@ -187,7 +187,7 @@ export default function Warehouses() {
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3 text-[var(--text-secondary)]">
           <RefreshCw size={24} className="animate-spin text-[var(--green-700)]" />
-          <p className="text-xs font-medium">Loading godown network &amp; stockâ€¦</p>
+          <p className="text-xs font-medium">Loading godown network &amp; stock…</p>
         </div>
       ) : filteredWarehouses.length === 0 ? (
         <div className="p-12 text-center bg-[var(--white)] rounded-[var(--radius-panel)] border border-dashed border-[var(--border)]">

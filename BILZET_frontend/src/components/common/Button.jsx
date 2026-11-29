@@ -29,15 +29,15 @@ import {
  * [ Colored Circular Icon Container ] + [ Black/Dark Charcoal Text Label ]
  *
  * Specifications:
- * - Border radius: 18â€“24px (Soft-rounded shape)
- * - Height: 42â€“50px (md), 34â€“38px (sm), 26â€“30px (xs), 50â€“54px (lg)
+ * - Border radius: 18–24px (Soft-rounded shape)
+ * - Height: 42–50px (md), 34–38px (sm), 26–30px (xs), 50–54px (lg)
  * - Background: Light/clean white background (#ffffff)
  * - Border: Soft border (#e2e8f0 / slate-200)
  * - Shadow: Very subtle elevation (0 1px 2px rgba(15,23,42,0.04))
  * - Text color: Strictly Primary #111827 / Secondary #374151 (Dark charcoal / black)
  *   * Never white text on normal buttons
  *   * Never colored text matching the icon color
- * - Circular icon: 32â€“38px diameter with soft tinted fill & outline
+ * - Circular icon: 32–38px diameter with soft tinted fill & outline
  *   * Primary (Blue): Add, Save, Create, Generate, View, Submit
  *   * Success (Green): Present, Approve, Complete, Confirm, Paid, Verify
  *   * Danger (Red): Delete, Remove, Reject, Absent
@@ -260,7 +260,7 @@ export function NeutralIconButton(props) {
 
 /**
  * Compact circular icon button for table rows & toolbars
- * (30â€“34px circle diameter, icon-only with tooltip)
+ * (30–34px circle diameter, icon-only with tooltip)
  */
 export function CompactIconButton({
   icon: Icon,

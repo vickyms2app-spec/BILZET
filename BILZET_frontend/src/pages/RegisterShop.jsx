@@ -487,7 +487,7 @@ export default function RegisterShop() {
           </p>
           <div className="pt-4 flex items-center justify-center gap-2 text-xs font-semibold text-[var(--black)]">
             <Loader2 size={16} className="animate-spin text-[var(--green-600)]" />
-            <span>Redirecting to your Admin Consoleâ€¦</span>
+            <span>Redirecting to your Admin Console…</span>
           </div>
         </div>
       </div>
@@ -1308,7 +1308,7 @@ export default function RegisterShop() {
                       {loading ? (
                         <>
                           <Loader2 size={16} className="animate-spin text-[var(--green-800)]" />
-                          <span>Creating Your Storeâ€¦</span>
+                          <span>Creating Your Store…</span>
                         </>
                       ) : (
                         <>

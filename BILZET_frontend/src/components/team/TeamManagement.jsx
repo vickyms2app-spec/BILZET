@@ -143,7 +143,7 @@ export default function TeamManagement() {
   const [expandedModules, setExpandedModules] = useState({});
 
   // Effective Subscription Tier Evaluation
-  // Source of truth priority: (1) verified auth store subscription â†’ (2) validated localStorage â†’ (3) FREE
+  // Source of truth priority: (1) verified auth store subscription → (2) validated localStorage → (3) FREE
   // NEVER default to PREMIUM or infer from role/isOwner.
   const authUser = useAuth((s) => s.user);
   const effectiveTier = (() => {
@@ -152,7 +152,7 @@ export default function TeamManagement() {
       return "FREE";
     }
 
-    // 1. Backend-verified usage data (from /subscription/usage API) â€” highest trust
+    // 1. Backend-verified usage data (from /subscription/usage API) — highest trust
     if (usage?.planTier) {
       const t = String(usage.planTier).toUpperCase();
       const isValidPaid = ["PRO", "PREMIUM", "ENTERPRISE"].includes(t) && usage.isExpired !== true;
@@ -187,7 +187,7 @@ export default function TeamManagement() {
       }
     } catch (_) {}
 
-    // 4. Final strict default â€” FREE. NEVER infer from role or isOwner.
+    // 4. Final strict default — FREE. NEVER infer from role or isOwner.
     return "FREE";
   })();
 
@@ -271,7 +271,7 @@ export default function TeamManagement() {
       setUsers(usersRes.users || []);
       setRoles(rolesRes.roles || []);
 
-      // Always accept whatever the backend sends â€” it is the source of truth.
+      // Always accept whatever the backend sends — it is the source of truth.
       // Never discard FREE plan usage data; FREE users have 0 seats.
       if (usageRes && usageRes.planTier !== undefined) {
         setUsage(usageRes);
@@ -312,7 +312,7 @@ export default function TeamManagement() {
   const handleOpenAdd = () => {
     if (isFree) {
       setLockedModal({
-        title: "Team Management â€” Pro Feature",
+        title: "Team Management — Pro Feature",
         requiredPlan: "PRO",
         description: "Upgrade to Pro to unlock this feature and invite up to 5 team members.",
       });
@@ -940,7 +940,7 @@ export default function TeamManagement() {
 
                       {/* Contact Column */}
                       <td className="py-3 px-4 text-[#7188A3]">
-                        {u.phone || <span className="text-[#94A8BE] italic">â€”</span>}
+                        {u.phone || <span className="text-[#94A8BE] italic">—</span>}
                       </td>
 
                       {/* Role Column */}
@@ -1175,7 +1175,7 @@ export default function TeamManagement() {
                         value={r.code}
                         disabled={!isPremium}
                       >
-                        {r.name} {!isPremium ? "â€” (Premium Feature Locked)" : "(Custom Role)"}
+                        {r.name} {!isPremium ? "— (Premium Feature Locked)" : "(Custom Role)"}
                       </option>
                     ))}
                 </select>
@@ -1222,7 +1222,7 @@ export default function TeamManagement() {
                 <div className="flex flex-wrap gap-1 pt-0.5">
                   {(ROLE_PREVIEWS[formData.role]?.badges || ["View", "Create", "Print"]).map((b, i) => (
                     <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-white text-slate-700 border border-[var(--border)]/80 font-medium shadow-2xs">
-                      âœ“ {b}
+                      ✓ {b}
                     </span>
                   ))}
                 </div>
@@ -1315,7 +1315,7 @@ export default function TeamManagement() {
                   disabled={submitting}
                   className="px-5 py-2 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50"
                 >
-                  {submitting ? "Savingâ€¦" : editingUser ? "Update Member" : "Create Member"}
+                  {submitting ? "Saving…" : editingUser ? "Update Member" : "Create Member"}
                 </button>
               </div>
             </form>
@@ -1340,7 +1340,7 @@ export default function TeamManagement() {
                   </h3>
                   <div className="flex items-center gap-2 text-xs text-slate-500">
                     <span>Role: <strong className="text-slate-700">{permissionModalUser.role}</strong></span>
-                    <span>â€¢</span>
+                    <span>•</span>
                     <span className="text-slate-400">Role-Based Access Control</span>
                   </div>
                 </div>
@@ -1404,7 +1404,7 @@ export default function TeamManagement() {
                   </button>
                   <input
                     type="text"
-                    placeholder="Filter permissionsâ€¦"
+                    placeholder="Filter permissions…"
                     value={permSearch}
                     onChange={(e) => setPermSearch(e.target.value)}
                     className="px-2.5 py-1 text-xs bg-white border border-slate-200 rounded-lg w-40 focus:outline-none"
@@ -1428,7 +1428,7 @@ export default function TeamManagement() {
                     onClick={() => setFormData((p) => ({ ...p, _permTab: "overrides" }))}
                     className="px-2.5 py-1 bg-white hover:bg-[var(--green-50)] border border-[var(--green-600)]/30 rounded-lg font-bold text-[var(--green-800)] transition shrink-0 cursor-pointer"
                   >
-                    Customize Overrides â†’
+                    Customize Overrides →
                   </button>
                 </div>
 
@@ -1476,11 +1476,11 @@ export default function TeamManagement() {
                                 <td key={act} className="py-3 px-2 text-center">
                                   {allowed ? (
                                     <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs" title={`${act}: Allowed`}>
-                                      âœ“
+                                      ✓
                                     </span>
                                   ) : (
                                     <span className="inline-block text-slate-300 font-mono text-sm" title={`${act}: Denied`}>
-                                      â€”
+                                      —
                                     </span>
                                   )}
                                 </td>
@@ -1501,7 +1501,7 @@ export default function TeamManagement() {
               {loadingPerms ? (
                 <div className="py-12 text-center text-slate-400 flex flex-col items-center gap-2">
                   <RefreshCw className="w-6 h-6 animate-spin text-[var(--green-700)]" />
-                  <p className="text-xs">Loading effective permissionsâ€¦</p>
+                  <p className="text-xs">Loading effective permissions…</p>
                 </div>
               ) : !permissionBreakdown?.permissions ? (
                 <p className="text-center text-slate-400 text-xs py-8">No permissions catalog loaded.</p>
@@ -1648,7 +1648,7 @@ export default function TeamManagement() {
                   onClick={handleSavePermissions}
                   className="px-4 py-1.5 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
                 >
-                  {submitting ? "Savingâ€¦" : "Save Permissions"}
+                  {submitting ? "Saving…" : "Save Permissions"}
                 </button>
               </div>
             </div>

@@ -292,7 +292,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3">
           <RefreshCw size={24} className="animate-spin text-[var(--green-700)]" />
-          <p className="text-xs text-[var(--text-secondary)]">Loading sales operations recordsâ€¦</p>
+          <p className="text-xs text-[var(--text-secondary)]">Loading sales operations records…</p>
         </div>
       ) : activeTab === "challans" ? (
         /* Challans Table */
@@ -376,13 +376,13 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                         {ret.returnNumber}
                       </td>
                       <td className="py-3 px-4 font-mono text-[var(--black)]">
-                        {ret.sale?.invoiceNumber || "â€”"}
+                        {ret.sale?.invoiceNumber || "—"}
                       </td>
                       <td className="py-3 px-4 font-medium text-[var(--black)]">
                         {ret.sale?.customer?.name || "Direct Customer"}
                       </td>
                       <td className="py-3 px-4 font-bold text-[var(--black)]">
-                        â‚¹{Number(ret.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        ₹{Number(ret.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4 text-[var(--text-secondary)]">
                         {ret.reason || "Customer Return"}
@@ -410,7 +410,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
             <div className="bg-[var(--white)] p-4 rounded-2xl border border-[var(--border)] shadow-2xs">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Total Received</p>
               <p className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1">
-                â‚¹{payments.reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
+                ₹{payments.reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
               </p>
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">{payments.length} transactions</p>
             </div>
@@ -418,7 +418,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
             <div className="bg-[var(--white)] p-4 rounded-2xl border border-[var(--border)] shadow-2xs">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Cash Collections</p>
               <p className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1">
-                â‚¹{payments.filter(p => (p.method || "").toUpperCase() === "CASH").reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
+                ₹{payments.filter(p => (p.method || "").toUpperCase() === "CASH").reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
               </p>
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">Physical counter cash</p>
             </div>
@@ -426,7 +426,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
             <div className="bg-[var(--white)] p-4 rounded-2xl border border-[var(--border)] shadow-2xs">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">UPI &amp; Digital</p>
               <p className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1">
-                â‚¹{payments.filter(p => (p.method || "").toUpperCase() !== "CASH").reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
+                ₹{payments.filter(p => (p.method || "").toUpperCase() !== "CASH").reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
               </p>
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">UPI, NEFT &amp; Cards</p>
             </div>
@@ -434,7 +434,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
             <div className="bg-[var(--white)] p-4 rounded-2xl border border-[var(--border)] shadow-2xs">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Outstanding Dues</p>
               <p className="text-lg sm:text-xl font-bold text-[var(--red-600)] mt-1">
-                â‚¹{customers.reduce((acc, c) => acc + Number(c.balance || 0), 0).toLocaleString("en-IN")}
+                ₹{customers.reduce((acc, c) => acc + Number(c.balance || 0), 0).toLocaleString("en-IN")}
               </p>
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">Across {customers.filter(c => c.balance > 0).length} customers</p>
             </div>
@@ -520,10 +520,10 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                             </span>
                           </td>
                           <td className="py-3 px-4 text-right font-mono font-bold text-[var(--black)] text-sm">
-                            â‚¹{Number(p.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            ₹{Number(p.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-[var(--text-secondary)] truncate max-w-[180px]">
-                            {p.note || "â€”"}
+                            {p.note || "—"}
                           </td>
                         </tr>
                       ))
@@ -708,7 +708,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                 .filter((s) => s.status !== "REFUNDED")
                 .map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.invoiceNumber} - {s.customer?.name || "Cash Sale"} (â‚¹{s.grandTotal})
+                    {s.invoiceNumber} - {s.customer?.name || "Cash Sale"} (₹{s.grandTotal})
                   </option>
                 ))}
             </select>
@@ -792,9 +792,9 @@ export default function SalesOperations({ defaultTab = "challans" }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-[var(--black)] mb-1.5">Amount Received (â‚¹) *</label>
+            <label className="block font-semibold text-[var(--black)] mb-1.5">Amount Received (₹) *</label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] font-bold">â‚¹</span>
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] font-bold">₹</span>
               <input
                 type="number"
                 min="0"

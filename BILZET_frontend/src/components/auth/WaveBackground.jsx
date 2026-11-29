@@ -7,15 +7,15 @@
  *   - Predominantly white/light-grey upper section (#FAFAFB, var(--white))
  *   - Soft light-grey wave curves transitioning downward (#E9EEF0)
  *   - Pale mint/aqua-green lower layers (#E2F6F3, #CDEBE7, #A9DAD3)
- *   - Multiple overlapping organic BÃ©zier paths â€” no neon green
+ *   - Multiple overlapping organic BÃ©zier paths — no neon green
  *   - Static, subtle, low-contrast, elegant fintech appearance
  *
- * Layer order (back â†’ front):
+ * Layer order (back → front):
  *   bg    White canvas base
  *   L1    Light-grey upper sweep
  *   L2    Pale grey asymmetric horizontal wave
  *   L3    Very pale grey-mint overlap
- *   L4    Pale aqua-green mid-lower wave (middle-left â†’ lower-right)
+ *   L4    Pale aqua-green mid-lower wave (middle-left → lower-right)
  *   L5    Soft aqua-green bottom finish
  */
 export default function WaveBackground({ className = "" }) {
@@ -25,7 +25,7 @@ export default function WaveBackground({ className = "" }) {
       className={`fixed inset-0 pointer-events-none select-none overflow-hidden ${className}`}
       style={{ backgroundColor: "#FAFAFB" }}
     >
-      {/* Full-viewport SVG â€” preserveAspectRatio="none" stretches paths to fill every screen */}
+      {/* Full-viewport SVG — preserveAspectRatio="none" stretches paths to fill every screen */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
         className="absolute inset-0 w-full h-full"
@@ -36,7 +36,7 @@ export default function WaveBackground({ className = "" }) {
         <defs>
           {/* â”€â”€ Gradient definitions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
 
-          {/* L1: Soft white â†’ light grey upper sweep */}
+          {/* L1: Soft white → light grey upper sweep */}
           <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%"   stopColor="#FAFAFB" />
             <stop offset="100%" stopColor="var(--white)" />
@@ -70,20 +70,20 @@ export default function WaveBackground({ className = "" }) {
             <stop offset="100%" stopColor="#9DD3CC" />
           </linearGradient>
 
-          {/* Very soft feather blur â€” keeps edges natural */}
+          {/* Very soft feather blur — keeps edges natural */}
           <filter id="feather" x="-5%" y="-5%" width="110%" height="110%">
             <feGaussianBlur stdDeviation="2.5" />
           </filter>
         </defs>
 
         {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-            LAYER 1 â€” White canvas background (base rect)
-            Covers entire viewport with gentle topâ†’bottom grey tint
+            LAYER 1 — White canvas background (base rect)
+            Covers entire viewport with gentle top→bottom grey tint
             â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <rect width="1440" height="900" fill="url(#bgGrad)" />
 
         {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-            LAYER 2 â€” Light grey large asymmetric horizontal wave
+            LAYER 2 — Light grey large asymmetric horizontal wave
             Single broad sweep across the upper-middle section.
             Left crest high (~35% from top), right crest low (~55%).
             â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
@@ -118,7 +118,7 @@ export default function WaveBackground({ className = "" }) {
         />
 
         {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-            LAYER 3 â€” Very pale grey-mint overlap
+            LAYER 3 — Very pale grey-mint overlap
             Overlaps L2 to create smooth depth, sits a bit lower.
             â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <path
@@ -152,7 +152,7 @@ export default function WaveBackground({ className = "" }) {
         />
 
         {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-            LAYER 4 â€” Pale aqua-green mid-lower wave
+            LAYER 4 — Pale aqua-green mid-lower wave
             Starts from middle-left and flows gently toward lower-right.
             â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <path
@@ -186,7 +186,7 @@ export default function WaveBackground({ className = "" }) {
         />
 
         {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-            LAYER 5 â€” Soft aqua-green bottom finish
+            LAYER 5 — Soft aqua-green bottom finish
             Smooth lower-edge wave, slightly stronger color.
             â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <path

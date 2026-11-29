@@ -42,7 +42,7 @@ export default function SuperAdminDashboard() {
     return (
       <div className="flex items-center justify-center py-20 text-[var(--black)]">
         <RefreshCw className="animate-spin mr-2 text-[var(--green-600)]" size={20} />
-        <span className="text-sm font-semibold tracking-wider font-heading">Loading Platform Telemetryâ€¦</span>
+        <span className="text-sm font-semibold tracking-wider font-heading">Loading Platform Telemetry…</span>
       </div>
     );
   }
@@ -72,7 +72,7 @@ export default function SuperAdminDashboard() {
     },
     {
       label: "Platform MRR",
-      value: `â‚¹${(data?.mrr || 0).toLocaleString("en-IN")}`,
+      value: `₹${(data?.mrr || 0).toLocaleString("en-IN")}`,
       sub: `Across ${data?.tierCounts?.PRO || 0} Pro & ${data?.tierCounts?.ENTERPRISE || 0} Enterprise`,
       icon: TrendingUp,
       link: "/app-admin/subscriptions",
@@ -80,7 +80,7 @@ export default function SuperAdminDashboard() {
     {
       label: "Total Invoices Created",
       value: data?.totalSales || 0,
-      sub: `Gross Value: â‚¹${(data?.totalRevenue || 0).toLocaleString("en-IN")}`,
+      sub: `Gross Value: ₹${(data?.totalRevenue || 0).toLocaleString("en-IN")}`,
       icon: Receipt,
       link: "/app-admin/users",
     },
@@ -162,15 +162,15 @@ export default function SuperAdminDashboard() {
               Subscription Tiers
             </h2>
             <Link to="/app-admin/subscriptions" className="text-xs font-bold text-[var(--black)] hover:underline">
-              Manage â†’
+              Manage →
             </Link>
           </div>
 
           <div className="space-y-3">
             {[
-              { tier: "FREE", name: "Free Starter", count: data?.tierCounts?.FREE || 0, price: "â‚¹0 / mo", color: "bg-[#7C7F8A]" },
-              { tier: "PRO", name: "Pro Suite", count: data?.tierCounts?.PRO || 0, price: "â‚¹999 / mo", color: "bg-[var(--green-700)]" },
-              { tier: "ENTERPRISE", name: "Enterprise Business", count: data?.tierCounts?.ENTERPRISE || 0, price: "â‚¹2,499 / mo", color: "bg-[var(--green-600)]" },
+              { tier: "FREE", name: "Free Starter", count: data?.tierCounts?.FREE || 0, price: "₹0 / mo", color: "bg-[#7C7F8A]" },
+              { tier: "PRO", name: "Pro Suite", count: data?.tierCounts?.PRO || 0, price: "₹999 / mo", color: "bg-[var(--green-700)]" },
+              { tier: "ENTERPRISE", name: "Enterprise Business", count: data?.tierCounts?.ENTERPRISE || 0, price: "₹2,499 / mo", color: "bg-[var(--green-600)]" },
             ].map((p) => (
               <div key={p.tier} className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-between shadow-2xs">
                 <div className="flex items-center gap-3">
@@ -196,7 +196,7 @@ export default function SuperAdminDashboard() {
               Recent Registered Shops
             </h2>
             <Link to="/app-admin/users" className="text-xs font-bold text-[var(--black)] hover:underline">
-              View All ({data?.totalUsers || 0}) â†’
+              View All ({data?.totalUsers || 0}) →
             </Link>
           </div>
 

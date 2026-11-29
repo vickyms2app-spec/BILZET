@@ -681,7 +681,7 @@ export default function Products() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   onClear={() => setSearch("")}
-                  placeholder="Search name, SKU, barcode, brandâ€¦"
+                  placeholder="Search name, SKU, barcode, brand…"
                   className="w-full"
                 />
               </div>
@@ -767,7 +767,7 @@ export default function Products() {
                           </td>
                           {/* 2. Product SKU / Code */}
                           <td className="px-4 py-3 font-mono text-[11px] text-slate-700 font-medium">
-                            {p.sku || p.code || "â€”"}
+                            {p.sku || p.code || "—"}
                           </td>
                           {/* 3. Category */}
                           <td className="px-4 py-3 text-slate-600">
@@ -777,7 +777,7 @@ export default function Products() {
                           </td>
                           {/* Price */}
                           <td className="px-4 py-3 text-right font-semibold font-mono text-slate-900">
-                            â‚¹{priceVal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            ₹{priceVal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           {/* 4. Available Stock */}
                           <td className="px-4 py-3 text-right">
@@ -819,7 +819,7 @@ export default function Products() {
                           </td>
                           {/* 7. Stock Value */}
                           <td className="px-4 py-3 text-right font-mono font-semibold text-slate-900">
-                            â‚¹{itemValuation.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            ₹{itemValuation.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           {/* Actions */}
                           <td className="px-4 py-3 text-right">
@@ -866,7 +866,7 @@ export default function Products() {
                   value={categorySearch}
                   onChange={(e) => setCategorySearch(e.target.value)}
                   onClear={() => setCategorySearch("")}
-                  placeholder="Search categories by name or descriptionâ€¦"
+                  placeholder="Search categories by name or description…"
                   className="w-full"
                 />
               </div>
@@ -955,7 +955,7 @@ export default function Products() {
                             </div>
                           </td>
                           <td className="px-4 py-3 text-slate-500 max-w-xs truncate">
-                            {c.description || "â€”"}
+                            {c.description || "—"}
                           </td>
                           <td className="px-4 py-3">
                             <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] text-[11px] font-semibold">
@@ -1180,7 +1180,7 @@ export default function Products() {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Purchase Price (â‚¹) *</label>
+            <label className="block font-semibold text-slate-700 mb-1">Purchase Price (₹) *</label>
             <input
               name="purchasePrice"
               type="number"
@@ -1243,7 +1243,7 @@ export default function Products() {
           {/* â”€â”€ ROW 6: Selling Price | GST Rate (Requirements 2, 3 & 4) â”€â”€ */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block font-semibold text-slate-700">Selling Price (â‚¹) *</label>
+              <label className="block font-semibold text-slate-700">Selling Price (₹) *</label>
               <span
                 className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                   productPriceMode === "INCLUSIVE"
@@ -1346,7 +1346,7 @@ export default function Products() {
             </div>
           </div>
 
-          {/* â”€â”€ ROW 7: Selling Price Includes GST? â€” GST Inclusive / GST Exclusive (Requirement 2) â”€â”€ */}
+          {/* â”€â”€ ROW 7: Selling Price Includes GST? — GST Inclusive / GST Exclusive (Requirement 2) â”€â”€ */}
           <div className="sm:col-span-2 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-slate-900 block">

@@ -739,7 +739,7 @@ export default function Quotations() {
                               month: "short",
                               year: "numeric",
                             })
-                          : "â€”"}
+                          : "—"}
                       </td>
 
                       {/* Expiry */}
@@ -762,7 +762,7 @@ export default function Quotations() {
                             )}
                           </span>
                         ) : (
-                          <span className="text-slate-400">â€”</span>
+                          <span className="text-slate-400">—</span>
                         )}
                       </td>
 
@@ -776,13 +776,13 @@ export default function Quotations() {
                       {/* Total */}
                       <td className="py-3.5 px-4 text-right">
                         <span className="font-bold text-slate-900 text-sm">
-                          â‚¹{Number(quote.grandTotal || quote.totalAmount || 0).toLocaleString("en-IN", {
+                          ₹{Number(quote.grandTotal || quote.totalAmount || 0).toLocaleString("en-IN", {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2,
                           })}
                         </span>
                         <div className="text-[10px] text-slate-400">
-                          Tax â‚¹{Number(quote.taxAmount || 0).toFixed(2)}
+                          Tax ₹{Number(quote.taxAmount || 0).toFixed(2)}
                         </div>
                       </td>
 
@@ -1110,7 +1110,7 @@ export default function Quotations() {
                           <th className="py-2.5 px-3 min-w-[200px]">Product / Service</th>
                           <th className="py-2.5 px-3 min-w-[90px]">Unit</th>
                           <th className="py-2.5 px-3 min-w-[90px] text-center">Qty</th>
-                          <th className="py-2.5 px-3 min-w-[100px] text-right">Unit Price (â‚¹)</th>
+                          <th className="py-2.5 px-3 min-w-[100px] text-right">Unit Price (₹)</th>
                           <th className="py-2.5 px-3 min-w-[110px] text-center">Tax Mode</th>
                           <th className="py-2.5 px-3 min-w-[80px] text-center">GST %</th>
                           <th className="py-2.5 px-3 min-w-[70px] text-center">Disc %</th>
@@ -1135,7 +1135,7 @@ export default function Quotations() {
                                     <option value="">-- Choose from Catalog or Type Below --</option>
                                     {catalogProducts.map((p) => (
                                       <option key={p.id || p._id} value={p.id || p._id}>
-                                        {p.name} (â‚¹{p.sellingPrice || p.price})
+                                        {p.name} (₹{p.sellingPrice || p.price})
                                       </option>
                                     ))}
                                   </select>
@@ -1258,17 +1258,17 @@ export default function Quotations() {
 
                             {/* Taxable */}
                             <td className="py-2 px-3 text-right text-slate-700 font-medium">
-                              â‚¹{Number(item.taxableAmount || 0).toFixed(2)}
+                              ₹{Number(item.taxableAmount || 0).toFixed(2)}
                             </td>
 
                             {/* GST */}
                             <td className="py-2 px-3 text-right text-slate-700 font-medium">
-                              â‚¹{Number(item.gstAmount || 0).toFixed(2)}
+                              ₹{Number(item.gstAmount || 0).toFixed(2)}
                             </td>
 
                             {/* Line Total */}
                             <td className="py-2 px-3 text-right font-bold text-slate-900">
-                              â‚¹{Number(item.total || 0).toFixed(2)}
+                              ₹{Number(item.total || 0).toFixed(2)}
                             </td>
 
                             {/* Remove button */}
@@ -1326,33 +1326,33 @@ export default function Quotations() {
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
                   <div className="flex justify-between text-slate-600">
                     <span>Gross Subtotal</span>
-                    <span className="font-semibold text-slate-800">â‚¹{summary.subtotal.toFixed(2)}</span>
+                    <span className="font-semibold text-slate-800">₹{summary.subtotal.toFixed(2)}</span>
                   </div>
                   {summary.totalDiscount > 0 && (
                     <div className="flex justify-between text-emerald-600">
                       <span>Total Discount</span>
-                      <span className="font-semibold">- â‚¹{summary.totalDiscount.toFixed(2)}</span>
+                      <span className="font-semibold">- ₹{summary.totalDiscount.toFixed(2)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-slate-600 border-t border-slate-200 pt-2">
                     <span>Taxable Value</span>
-                    <span className="font-semibold text-slate-800">â‚¹{summary.taxableAmount.toFixed(2)}</span>
+                    <span className="font-semibold text-slate-800">₹{summary.taxableAmount.toFixed(2)}</span>
                   </div>
 
                   {summary.igst > 0 ? (
                     <div className="flex justify-between text-slate-600">
                       <span>Integrated GST (IGST)</span>
-                      <span className="font-semibold text-slate-800">â‚¹{summary.igst.toFixed(2)}</span>
+                      <span className="font-semibold text-slate-800">₹{summary.igst.toFixed(2)}</span>
                     </div>
                   ) : (
                     <>
                       <div className="flex justify-between text-slate-600">
                         <span>Central GST (CGST)</span>
-                        <span className="font-semibold text-slate-800">â‚¹{summary.cgst.toFixed(2)}</span>
+                        <span className="font-semibold text-slate-800">₹{summary.cgst.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between text-slate-600">
                         <span>State GST (SGST)</span>
-                        <span className="font-semibold text-slate-800">â‚¹{summary.sgst.toFixed(2)}</span>
+                        <span className="font-semibold text-slate-800">₹{summary.sgst.toFixed(2)}</span>
                       </div>
                     </>
                   )}
@@ -1360,13 +1360,13 @@ export default function Quotations() {
                   {summary.roundOff !== 0 && (
                     <div className="flex justify-between text-slate-500">
                       <span>Round Off</span>
-                      <span>{summary.roundOff > 0 ? `+â‚¹${summary.roundOff}` : `-â‚¹${Math.abs(summary.roundOff)}`}</span>
+                      <span>{summary.roundOff > 0 ? `+₹${summary.roundOff}` : `-₹${Math.abs(summary.roundOff)}`}</span>
                     </div>
                   )}
 
                   <div className="flex justify-between items-center text-sm font-bold text-slate-900 border-t-2 border-slate-300 pt-2">
                     <span>Grand Total (INR)</span>
-                    <span className="text-base text-[var(--green-800)]">â‚¹{summary.grandTotal.toLocaleString("en-IN")}</span>
+                    <span className="text-base text-[var(--green-800)]">₹{summary.grandTotal.toLocaleString("en-IN")}</span>
                   </div>
                 </div>
               </div>

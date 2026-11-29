@@ -440,7 +440,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
     }
   };
 
-  // â”€â”€ DATA FLOW: Purchase Order â†’ Purchase Invoice â”€â”€
+  // â”€â”€ DATA FLOW: Purchase Order → Purchase Invoice â”€â”€
   const handleConvertPO = (po) => {
     const rawItems = po.items && Array.isArray(po.items) && po.items.length > 0 ? po.items : [];
     const populatedItems = rawItems.map((i) => ({
@@ -849,10 +849,10 @@ export default function Purchases({ defaultTab = "invoices" }) {
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3">
           <RefreshCw size={24} className="animate-spin text-[var(--green-600)]" />
-          <p className="text-[13.5px] text-[var(--text-secondary)]">Loading purchase recordsâ€¦</p>
+          <p className="text-[13.5px] text-[var(--text-secondary)]">Loading purchase records…</p>
         </div>
       ) : activeTab === "invoices" ? (
-        /* Purchase Invoices Table â€” Keel Fintech Monochrome & Neon Mint */
+        /* Purchase Invoices Table — Keel Fintech Monochrome & Neon Mint */
         <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden shadow-fintech">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse bg-white">
@@ -944,7 +944,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
                         {/* Total Amount */}
                         <td className="py-3 px-4 text-right font-bold text-[var(--black)] text-[13.5px] font-mono tabular-nums">
-                          â‚¹{Number(inv.totalAmount || inv.grandTotal || 0).toLocaleString("en-IN", {
+                          ₹{Number(inv.totalAmount || inv.grandTotal || 0).toLocaleString("en-IN", {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2,
                           })}
@@ -953,7 +953,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                         {/* Balance Due */}
                         <td className="py-3 px-4 text-right font-bold text-[13.5px] font-mono tabular-nums">
                           <span className={dueAmount > 0 ? "text-[var(--red-600)]" : "text-[var(--text-secondary)]"}>
-                            â‚¹{dueAmount.toLocaleString("en-IN", {
+                            ₹{dueAmount.toLocaleString("en-IN", {
                               minimumFractionDigits: 2,
                               maximumFractionDigits: 2,
                             })}
@@ -1111,7 +1111,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                         {Array.isArray(po.items) ? po.items.length : 1} items
                       </td>
                       <td className="py-3 px-4 text-right font-bold text-slate-800 tabular-nums">
-                        â‚¹{Number(po.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        ₹{Number(po.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4">
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EDEDEF] text-[var(--black)] border border-[var(--border)]">
@@ -1181,7 +1181,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                       </td>
                       <td className="py-3 px-4 text-slate-700">{dn.reason || dn.notes || "Damaged goods return"}</td>
                       <td className="py-3 px-4 text-right font-bold text-slate-800 tabular-nums">
-                        â‚¹{Number(dn.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        ₹{Number(dn.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4 text-slate-400">
                         {new Date(dn.createdAt).toLocaleDateString()}
@@ -1297,17 +1297,17 @@ export default function Purchases({ defaultTab = "invoices" }) {
                     <div>
                       <span className="text-slate-400 block text-[10px]">Company Name</span>
                       <strong className="text-[var(--green-700)]">
-                        {selectedInvoiceSupplier.companyName || "â€”"}
+                        {selectedInvoiceSupplier.companyName || "—"}
                       </strong>
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[10px]">Phone</span>
-                      <span className="text-slate-700">{selectedInvoiceSupplier.phone || "â€”"}</span>
+                      <span className="text-slate-700">{selectedInvoiceSupplier.phone || "—"}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[10px]">GSTIN</span>
                       <span className="text-slate-700 font-mono">
-                        {selectedInvoiceSupplier.gstin || "â€”"}
+                        {selectedInvoiceSupplier.gstin || "—"}
                       </span>
                     </div>
                   </div>
@@ -1545,7 +1545,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   </div>
 
                   <div className="col-span-2">
-                    <label className="block text-[10px] text-slate-500">Cost Price (â‚¹)</label>
+                    <label className="block text-[10px] text-slate-500">Cost Price (₹)</label>
                     <input
                       type="number"
                       min="0"
@@ -1577,10 +1577,10 @@ export default function Purchases({ defaultTab = "invoices" }) {
           <div className="p-3 bg-[var(--green-50)]/70 rounded-xl border border-[var(--border)] flex items-center justify-between text-xs">
             <div className="space-y-0.5">
               <span className="text-slate-600 block text-[11px]">
-                Subtotal: <strong>â‚¹{invoiceSubtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
+                Subtotal: <strong>₹{invoiceSubtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
               </span>
               <span className="text-slate-600 block text-[11px]">
-                GST Tax: <strong>â‚¹{invoiceTaxTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
+                GST Tax: <strong>₹{invoiceTaxTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
               </span>
             </div>
             <div className="text-right">
@@ -1588,7 +1588,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 Total Bill Amount
               </span>
               <span className="text-lg font-bold text-[var(--black)] tabular-nums">
-                â‚¹{invoiceTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                ₹{invoiceTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
               </span>
             </div>
           </div>
@@ -1714,17 +1714,17 @@ export default function Purchases({ defaultTab = "invoices" }) {
                     <div>
                       <span className="text-slate-400 block text-[10px]">Company Name</span>
                       <strong className="text-[var(--green-700)]">
-                        {selectedOrderSupplier.companyName || "â€”"}
+                        {selectedOrderSupplier.companyName || "—"}
                       </strong>
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[10px]">Phone</span>
-                      <span className="text-slate-700">{selectedOrderSupplier.phone || "â€”"}</span>
+                      <span className="text-slate-700">{selectedOrderSupplier.phone || "—"}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[10px]">GSTIN</span>
                       <span className="text-slate-700 font-mono">
-                        {selectedOrderSupplier.gstin || "â€”"}
+                        {selectedOrderSupplier.gstin || "—"}
                       </span>
                     </div>
                   </div>
@@ -1945,7 +1945,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   </div>
 
                   <div className="col-span-2">
-                    <label className="block text-[10px] text-slate-500">Unit Price (â‚¹)</label>
+                    <label className="block text-[10px] text-slate-500">Unit Price (₹)</label>
                     <input
                       type="number"
                       min="0"
@@ -1977,10 +1977,10 @@ export default function Purchases({ defaultTab = "invoices" }) {
           <div className="p-3 bg-[var(--green-50)]/70 rounded-xl border border-[var(--border)] flex items-center justify-between text-xs">
             <div className="space-y-0.5">
               <span className="text-slate-600 block text-[11px]">
-                Subtotal: <strong>â‚¹{orderSubtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
+                Subtotal: <strong>₹{orderSubtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
               </span>
               <span className="text-slate-600 block text-[11px]">
-                GST Tax: <strong>â‚¹{orderTaxTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
+                GST Tax: <strong>₹{orderTaxTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
               </span>
             </div>
             <div className="text-right">
@@ -1988,7 +1988,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 Estimated Total
               </span>
               <span className="text-lg font-bold text-[var(--black)] tabular-nums">
-                â‚¹{orderTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                ₹{orderTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
               </span>
             </div>
           </div>
@@ -2052,16 +2052,16 @@ export default function Purchases({ defaultTab = "invoices" }) {
               <option value="">Select Invoice to debit</option>
               {safeInvoices.map((inv) => (
                 <option key={inv.id} value={inv.id}>
-                  {inv.invoiceNumber} - {inv.supplier?.name} {inv.supplier?.companyName ? `(${inv.supplier.companyName})` : ""} (â‚¹{Number(inv.totalAmount || inv.grandTotal || 0).toLocaleString("en-IN")})
+                  {inv.invoiceNumber} - {inv.supplier?.name} {inv.supplier?.companyName ? `(${inv.supplier.companyName})` : ""} (₹{Number(inv.totalAmount || inv.grandTotal || 0).toLocaleString("en-IN")})
                 </option>
               ))}
             </select>
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1.5">Claim Amount (â‚¹) *</label>
+            <label className="block font-semibold text-slate-700 mb-1.5">Claim Amount (₹) *</label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">â‚¹</span>
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">₹</span>
               <input
                 type="number"
                 min="0"
@@ -2122,7 +2122,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">
                   Supplier Name
                 </span>
-                <p className="font-bold text-slate-900 mt-0.5">{selectedInvoice.supplier?.name || "â€”"}</p>
+                <p className="font-bold text-slate-900 mt-0.5">{selectedInvoice.supplier?.name || "—"}</p>
                 {selectedInvoice.supplier?.companyName && (
                   <p className="text-[var(--green-700)] font-medium flex items-center gap-1 mt-0.5">
                     <Building2 size={12} />
@@ -2134,7 +2134,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">
                   Contact Phone
                 </span>
-                <p className="font-medium text-slate-800 mt-0.5">{selectedInvoice.supplier?.phone || "â€”"}</p>
+                <p className="font-medium text-slate-800 mt-0.5">{selectedInvoice.supplier?.phone || "—"}</p>
                 {selectedInvoice.supplier?.gstin && (
                   <span className="text-[11px] font-mono text-slate-500 block">
                     GSTIN: {selectedInvoice.supplier.gstin}
@@ -2170,13 +2170,13 @@ export default function Purchases({ defaultTab = "invoices" }) {
                         </td>
                         <td className="py-2.5 px-3 text-right tabular-nums">{it.quantity || 1}</td>
                         <td className="py-2.5 px-3 text-right tabular-nums">
-                          â‚¹{Number(it.purchasePrice || it.rate || 0).toLocaleString("en-IN")}
+                          ₹{Number(it.purchasePrice || it.rate || 0).toLocaleString("en-IN")}
                         </td>
                         <td className="py-2.5 px-3 text-right tabular-nums text-slate-500">
                           {it.gstRate || it.taxRate || 0}%
                         </td>
                         <td className="py-2.5 px-3 text-right font-bold text-slate-900 tabular-nums">
-                          â‚¹{Number(it.total || (it.quantity || 1) * (it.purchasePrice || 0)).toLocaleString("en-IN")}
+                          ₹{Number(it.total || (it.quantity || 1) * (it.purchasePrice || 0)).toLocaleString("en-IN")}
                         </td>
                       </tr>
                     ))}
@@ -2189,7 +2189,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between text-xs">
               <span className="font-semibold text-slate-700">Total Purchase Value:</span>
               <span className="text-base font-bold text-[var(--black)] tabular-nums">
-                â‚¹{Number(selectedInvoice.totalAmount || selectedInvoice.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                ₹{Number(selectedInvoice.totalAmount || selectedInvoice.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
               </span>
             </div>
           </div>

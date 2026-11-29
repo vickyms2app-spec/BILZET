@@ -112,7 +112,7 @@ export default function AuditLogs() {
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3">
           <RefreshCw size={24} className="animate-spin text-[var(--black)]" />
-          <p className="text-xs text-slate-500">Querying security audit logsâ€¦</p>
+          <p className="text-xs text-slate-500">Querying security audit logs…</p>
         </div>
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
@@ -158,7 +158,7 @@ export default function AuditLogs() {
                       </td>
                       <td className="py-3 px-4 font-semibold text-slate-700">{log.action}</td>
                       <td className="py-3 px-4 text-slate-500 max-w-sm truncate">
-                        {log.details || "â€”"}
+                        {log.details || "—"}
                       </td>
                       <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
                         {log.ipAddress || "127.0.0.1"}

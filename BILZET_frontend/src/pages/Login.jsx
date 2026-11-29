@@ -278,7 +278,7 @@ export default function Login({ initialMode = "login" }) {
 
             <p className="text-[15px] sm:text-[16px] text-[var(--text-secondary)] leading-relaxed font-normal mb-8 max-w-lg">
               Billing, Inventory, GST Compliance, CA Collaboration,
-              and Business Analytics â€” All in One.
+              and Business Analytics — All in One.
             </p>
 
             {/* Feature badges */}
@@ -655,7 +655,7 @@ export default function Login({ initialMode = "login" }) {
                       size={18}
                       className="animate-spin text-[var(--green-600)]"
                     />
-                    <span>Signing inâ€¦</span>
+                    <span>Signing in…</span>
                   </>
                 ) : (
                   <>

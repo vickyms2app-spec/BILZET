@@ -287,7 +287,7 @@ export default function Admin() {
               </div>
               <div>
                 <p className="text-2xl font-black text-slate-900 tracking-tight">
-                  â‚¹{Number(mrrVal).toLocaleString("en-IN")}
+                  ₹{Number(mrrVal).toLocaleString("en-IN")}
                 </p>
                 <p className="text-[11px] text-emerald-600 font-semibold mt-1">
                   Across 0 Pro &amp; 0 Enterprise
@@ -307,7 +307,7 @@ export default function Admin() {
               <div>
                 <p className="text-2xl font-black text-slate-900 tracking-tight">{totalSalesCount}</p>
                 <p className="text-[11px] text-slate-400 mt-1">
-                  Gross Value: â‚¹{Number(totalRevenueVal).toLocaleString("en-IN")}
+                  Gross Value: ₹{Number(totalRevenueVal).toLocaleString("en-IN")}
                 </p>
               </div>
             </div>
@@ -350,7 +350,7 @@ export default function Admin() {
                     <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
                     <div>
                       <p className="font-bold text-xs text-slate-900">Free Starter</p>
-                      <p className="text-[11px] text-slate-400">â‚¹0 / mo</p>
+                      <p className="text-[11px] text-slate-400">₹0 / mo</p>
                     </div>
                   </div>
                   <span className="text-xs font-bold text-slate-700">2 shops</span>
@@ -361,7 +361,7 @@ export default function Admin() {
                     <span className="w-2.5 h-2.5 rounded-full bg-[var(--green-600)]" />
                     <div>
                       <p className="font-bold text-xs text-slate-900">Pro Suite</p>
-                      <p className="text-[11px] text-slate-400">â‚¹999 / mo</p>
+                      <p className="text-[11px] text-slate-400">₹999 / mo</p>
                     </div>
                   </div>
                   <span className="text-xs font-bold text-slate-700">0 shops</span>
@@ -372,7 +372,7 @@ export default function Admin() {
                     <span className="w-2.5 h-2.5 rounded-full bg-[var(--green-700)]" />
                     <div>
                       <p className="font-bold text-xs text-slate-900">Enterprise Business</p>
-                      <p className="text-[11px] text-slate-400">â‚¹2,499 / mo</p>
+                      <p className="text-[11px] text-slate-400">₹2,499 / mo</p>
                     </div>
                   </div>
                   <span className="text-xs font-bold text-slate-700">0 shops</span>
@@ -694,7 +694,7 @@ export default function Admin() {
                 <p className="font-mono text-[11px] font-semibold text-slate-800 bg-white p-2.5 rounded-lg border border-slate-200 break-all">
                   {revealedItems.dbUri || adminRevealed
                     ? "postgresql://neondb_owner:***@ep-cool-mountain.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"
-                    : "postgresql://neondb_owner:â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢@ep-cool-mountain.neon.tech/neondb?sslmode=require"}
+                    : "postgresql://neondb_owner:••••••••@ep-cool-mountain.neon.tech/neondb?sslmode=require"}
                 </p>
                 <div className="flex items-center gap-2 text-[10px] text-slate-500">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -737,7 +737,7 @@ export default function Admin() {
             </div>
             <div className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50">
               <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Total Monthly Payroll Burden</p>
-              <p className="text-xl font-bold text-emerald-700 mt-1">â‚¹{totalMonthlyPayroll.toLocaleString("en-IN")}</p>
+              <p className="text-xl font-bold text-emerald-700 mt-1">₹{totalMonthlyPayroll.toLocaleString("en-IN")}</p>
             </div>
             <div className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50">
               <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Payroll Run Status</p>
@@ -769,7 +769,7 @@ export default function Admin() {
                       <td className="py-2.5 px-3 font-semibold text-slate-900">{st.name}</td>
                       <td className="py-2.5 px-3 text-slate-500">{st.role || "Staff"}</td>
                       <td className="py-2.5 px-3 text-right font-bold text-emerald-700 font-mono">
-                        â‚¹{Number(st.salary || 0).toLocaleString("en-IN")}/mo
+                        ₹{Number(st.salary || 0).toLocaleString("en-IN")}/mo
                       </td>
                       <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600">
                         {st.bankAccount ? st.bankAccount : "Direct Cash Payout"}
@@ -837,7 +837,7 @@ export default function Admin() {
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search by name, email, or roleâ€¦"
+                  placeholder="Search by name, email, or role…"
                   className="w-full pl-9 pr-3.5 py-2 text-xs border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)] focus:ring-2 focus:ring-blue-500/10 font-medium bg-slate-50/40"
                 />
               </div>

@@ -308,7 +308,7 @@ export default function StaffDashboard({ defaultTab }) {
                   <span className="text-sm font-bold text-slate-800 font-mono">
                     {attendanceToday?.checkIn
                       ? new Date(attendanceToday.checkIn).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-                      : "â€”"}
+                      : "—"}
                   </span>
                 </div>
 
@@ -317,7 +317,7 @@ export default function StaffDashboard({ defaultTab }) {
                   <span className="text-sm font-bold text-slate-800 font-mono">
                     {attendanceToday?.checkOut
                       ? new Date(attendanceToday.checkOut).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-                      : "â€”"}
+                      : "—"}
                   </span>
                 </div>
 
@@ -373,7 +373,7 @@ export default function StaffDashboard({ defaultTab }) {
                           {new Date(att.date || att.createdAt).toLocaleDateString()}
                         </span>
                         <div className="text-[11px] text-slate-400">
-                          In: {att.checkIn ? new Date(att.checkIn).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "â€”"} | Out: {att.checkOut ? new Date(att.checkOut).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "â€”"}
+                          In: {att.checkIn ? new Date(att.checkIn).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"} | Out: {att.checkOut ? new Date(att.checkOut).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"}
                         </div>
                       </div>
                       <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -406,7 +406,7 @@ export default function StaffDashboard({ defaultTab }) {
                 </div>
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
                   <span className="text-[11px] font-semibold text-slate-400 uppercase">Total Revenue</span>
-                  <div className="text-xl font-bold text-emerald-600">â‚¹{todaySalesTotal.toLocaleString()}</div>
+                  <div className="text-xl font-bold text-emerald-600">₹{todaySalesTotal.toLocaleString()}</div>
                 </div>
               </div>
 
@@ -460,14 +460,14 @@ export default function StaffDashboard({ defaultTab }) {
 
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
               <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Sales Value</span>
-              <div className="text-2xl font-bold text-emerald-600">â‚¹{todaySalesTotal.toLocaleString()}</div>
+              <div className="text-2xl font-bold text-emerald-600">₹{todaySalesTotal.toLocaleString()}</div>
               <div className="text-[11px] text-slate-500">Generated revenue for store</div>
             </div>
           </div>
 
           {/* Invoices Table */}
           {salesLoading ? (
-            <p className="text-center text-xs text-slate-400 py-10">Loading sales recordsâ€¦</p>
+            <p className="text-center text-xs text-slate-400 py-10">Loading sales records…</p>
           ) : mySales.length === 0 ? (
             <div className="text-center py-12 text-slate-400 bg-slate-50 rounded-2xl border border-slate-200/80">
               <Receipt className="w-10 h-10 mx-auto text-slate-300 mb-2" />
@@ -504,7 +504,7 @@ export default function StaffDashboard({ defaultTab }) {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right font-bold text-slate-900 font-mono">
-                        â‚¹{Number(s.grandTotal).toLocaleString()}
+                        ₹{Number(s.grandTotal).toLocaleString()}
                       </td>
                     </tr>
                   ))}
@@ -541,7 +541,7 @@ export default function StaffDashboard({ defaultTab }) {
               <span className="font-bold text-slate-800">Billing &amp; Invoicing</span>
               <p className="text-[11px] text-slate-500">Create, view, and print sales invoices</p>
               <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 mt-1">
-                âœ“ Allowed
+                ✓ Allowed
               </span>
             </div>
 
@@ -549,7 +549,7 @@ export default function StaffDashboard({ defaultTab }) {
               <span className="font-bold text-slate-800">Product &amp; Price Lookup</span>
               <p className="text-[11px] text-slate-500">Scan barcodes and view item prices</p>
               <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 mt-1">
-                âœ“ Allowed
+                ✓ Allowed
               </span>
             </div>
 
@@ -557,7 +557,7 @@ export default function StaffDashboard({ defaultTab }) {
               <span className="font-bold text-slate-800">Customer Directory</span>
               <p className="text-[11px] text-slate-500">Add walk-in clients during billing checkout</p>
               <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 mt-1">
-                âœ“ Allowed
+                ✓ Allowed
               </span>
             </div>
           </div>

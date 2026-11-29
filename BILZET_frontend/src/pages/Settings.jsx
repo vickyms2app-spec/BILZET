@@ -123,7 +123,7 @@ export default function Settings({ defaultTab: initialTab }) {
         return pTier;
       }
     } catch (_) {}
-    // Final fallback: FREE â€” never default to a paid plan without explicit backend confirmation
+    // Final fallback: FREE — never default to a paid plan without explicit backend confirmation
     return "FREE";
   });
 
@@ -694,7 +694,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 onClick={handleSaveAll}
                 disabled={loading || saving}
               >
-                {saving ? "Savingâ€¦" : savedSuccess ? "Saved!" : "Save Changes"}
+                {saving ? "Saving…" : savedSuccess ? "Saved!" : "Save Changes"}
               </Button>
             </>
           )}
@@ -921,7 +921,7 @@ export default function Settings({ defaultTab: initialTab }) {
               onClick={handleSaveAll}
               disabled={saving}
             >
-              {saving ? "Savingâ€¦" : "Save Business Information"}
+              {saving ? "Saving…" : "Save Business Information"}
             </Button>
           </div>
         </div>
@@ -971,7 +971,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 onClick={handleSaveAll}
                 disabled={loading || saving}
               >
-                {saving ? "Savingâ€¦" : savedSuccess ? "Saved!" : "Save Changes"}
+                {saving ? "Saving…" : savedSuccess ? "Saved!" : "Save Changes"}
               </Button>
             </div>
           </div>
@@ -1053,7 +1053,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-slate-800">
-                        {uploadingLogo ? "Uploading company logoâ€¦" : "Upload Company Logo"}
+                        {uploadingLogo ? "Uploading company logo…" : "Upload Company Logo"}
                       </p>
                       <p className="text-[11px] text-slate-400 mt-0.5">
                         PNG, JPG/JPEG or WebP up to 2MB
@@ -1246,7 +1246,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-slate-800">
-                        {uploadingSignature ? "Uploading owner signatureâ€¦" : "Upload Owner Signature"}
+                        {uploadingSignature ? "Uploading owner signature…" : "Upload Owner Signature"}
                       </p>
                       <p className="text-[11px] text-slate-400 mt-0.5">
                         PNG (transparent background recommended) or JPG up to 2MB
@@ -1494,7 +1494,7 @@ export default function Settings({ defaultTab: initialTab }) {
               onClick={handleSaveAll}
               disabled={saving}
             >
-              {saving ? "Savingâ€¦" : savedSuccess ? "Saved!" : "Save Changes"}
+              {saving ? "Saving…" : savedSuccess ? "Saved!" : "Save Changes"}
             </Button>
           </div>
         </div>
@@ -1581,7 +1581,7 @@ export default function Settings({ defaultTab: initialTab }) {
               onClick={handleSaveAll}
               disabled={saving}
             >
-              {saving ? "Savingâ€¦" : "Save Store Information"}
+              {saving ? "Saving…" : "Save Store Information"}
             </Button>
           </div>
         </div>
@@ -2194,7 +2194,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         {uploadingLogo ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                       </div>
                       <p className="text-xs font-bold text-slate-800">
-                        {uploadingLogo ? "Uploading logoâ€¦" : "Upload Business Logo"}
+                        {uploadingLogo ? "Uploading logo…" : "Upload Business Logo"}
                       </p>
                       <p className="text-[10px] text-slate-400">
                         Displays on invoice headers, print receipts, and quotations
@@ -2288,7 +2288,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         {uploadingSignature ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                       </div>
                       <p className="text-xs font-bold text-slate-800">
-                        {uploadingSignature ? "Uploading signatureâ€¦" : "Upload Authorized Signature"}
+                        {uploadingSignature ? "Uploading signature…" : "Upload Authorized Signature"}
                       </p>
                       <p className="text-[10px] text-slate-400">
                         Appears above the Authorized Signatory name
@@ -2359,7 +2359,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   onClick={handleSaveAll}
                   disabled={saving}
                 >
-                  {saving ? "Savingâ€¦" : "Save Tax & Billing"}
+                  {saving ? "Saving…" : "Save Tax & Billing"}
                 </Button>
               </div>
             </div>
@@ -2685,7 +2685,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 onClick={handleSaveAll}
                 disabled={saving}
               >
-                {saving ? "Savingâ€¦" : "Save Preferences"}
+                {saving ? "Saving…" : "Save Preferences"}
               </Button>
             </div>
           </div>

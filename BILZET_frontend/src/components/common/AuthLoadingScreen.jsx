@@ -5,7 +5,7 @@ import Logo from "./Logo";
  * Standardized High-Performance Loading Screen for Authentication & Session Sync
  * Used across ClerkProvider fallback, Route Guards, and Workspace Hydration.
  */
-export default function AuthLoadingScreen({ message = "Verifying Workspace & Permissionsâ€¦" }) {
+export default function AuthLoadingScreen({ message = "Verifying Workspace & Permissions…" }) {
   const [showRetry, setShowRetry] = useState(false);
 
   useEffect(() => {

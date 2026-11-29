@@ -101,7 +101,7 @@ export default function HeldBillsModal({
 
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-[var(--black)] font-mono">
-                          Total: â‚¹{Number(bill.grandTotal || 0).toLocaleString("en-IN")}
+                          Total: ₹{Number(bill.grandTotal || 0).toLocaleString("en-IN")}
                         </span>
                       </div>
                     </div>
