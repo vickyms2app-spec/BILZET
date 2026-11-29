@@ -220,13 +220,13 @@ export default function StoreSwitcher({ variant = "header" }) {
   if (!isAdmin || !hasMultipleStores) {
     // Single store Admin or staff: clean subtle display with GSTIN
     return (
-      <div className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white border border-[#E7E8EC] text-xs font-medium text-[#111318] shadow-xs">
-        <div className="w-6 h-6 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0">
+      <div className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] text-xs font-medium text-[var(--black)]">
+        <div className="w-6 h-6 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
           <Store size={13} />
         </div>
         <div className="flex flex-col text-left leading-tight">
-          <span className="font-bold text-[#111318] truncate max-w-[130px]">{storeDisplayName}</span>
-          <span className="text-[10px] font-mono text-[#7C7F8A] truncate">GSTIN: {currentGstin}</span>
+          <span className="font-semibold text-[var(--black)] truncate max-w-[130px]">{storeDisplayName}</span>
+          <span className="text-[10px] font-mono text-[var(--text-secondary)] truncate">GSTIN: {currentGstin}</span>
         </div>
       </div>
     );
@@ -240,29 +240,29 @@ export default function StoreSwitcher({ variant = "header" }) {
           type="button"
           onClick={() => setOpen(!open)}
           disabled={switching}
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-full hover:bg-[#F6F6F8] bg-white border border-[#E7E8EC] text-xs font-medium text-[#111318] transition cursor-pointer shadow-xs"
+          className="flex items-center gap-2.5 px-3 py-1.5 rounded-[var(--radius-control)] hover:bg-[var(--surface-soft)] bg-[var(--white)] border border-[var(--border)] text-xs font-medium text-[var(--black)] transition cursor-pointer"
           title="Switch Store / GSTIN"
         >
           {switching ? (
-            <RefreshCw size={14} className="animate-spin text-[#111318] shrink-0" />
+            <RefreshCw size={14} className="animate-spin text-[var(--green-700)] shrink-0" />
           ) : (
-            <div className="w-6 h-6 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0">
+            <div className="w-6 h-6 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
               <Store size={13} />
             </div>
           )}
 
           <div className="flex flex-col text-left leading-tight hidden sm:flex">
-            <span className="font-bold text-[#111318] truncate max-w-[130px]">
+            <span className="font-semibold text-[var(--black)] truncate max-w-[130px]">
               {storeDisplayName}
             </span>
-            <span className="text-[10px] font-mono text-[#7C7F8A] truncate">
+            <span className="text-[10px] font-mono text-[var(--text-secondary)] truncate">
               GSTIN: {currentGstin}
             </span>
           </div>
 
           <ChevronDown
             size={13}
-            className={`text-[#7C7F8A] transition-transform duration-200 ml-0.5 ${
+            className={`text-[var(--text-secondary)] transition-transform duration-200 ml-0.5 ${
               open ? "rotate-180" : ""
             }`}
           />
@@ -270,13 +270,13 @@ export default function StoreSwitcher({ variant = "header" }) {
 
         {/* Dropdown Menu */}
         {open && (
-          <div className="absolute right-0 mt-2 w-64 bg-[#F6F6F8] rounded-[24px] shadow-[0_12px_36px_rgba(0,0,0,0.08)] border border-[#E7E8EC] p-2 z-50 animate-in fade-in zoom-in-95">
-            <div className="px-3 py-2 border-b border-[#E7E8EC] flex items-center justify-between">
+          <div className="absolute right-0 mt-2 w-64 bg-[var(--white)] rounded-[var(--radius-panel)] shadow-[var(--shadow-overlay)] border border-[var(--border)] p-2 z-50 animate-in fade-in zoom-in-95">
+            <div className="px-3 py-2 border-b border-[var(--border)] flex items-center justify-between">
               <div>
-                <p className="text-[10px] font-bold text-[#7C7F8A] uppercase tracking-wider">
+                <p className="text-[10px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                   Authorized Stores
                 </p>
-                <p className="text-[11px] text-[#7C7F8A]">
+                <p className="text-[11px] text-[var(--text-secondary)]">
                   Select a store to switch application context
                 </p>
               </div>

@@ -243,29 +243,29 @@ export default function NotificationBell({ theme = "light" }) {
         type="button"
         id="notification-bell-btn"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-9 h-9 rounded-full bg-white hover:bg-[#F6F6F8] text-[#111318] border border-[#E7E8EC] transition cursor-pointer shadow-xs flex items-center justify-center relative"
+        className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] transition cursor-pointer flex items-center justify-center relative"
         title="Notifications & Invitations"
         aria-label="Notifications"
       >
         <Bell size={16} />
         {unreadCount > 0 && (
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#5BF07B] ring-2 ring-white shadow-xs animate-pulse" />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--green-600)] ring-2 ring-[var(--white)]" />
         )}
       </button>
 
       {/* Dropdown Panel */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-84 sm:w-96 bg-[#F6F6F8] rounded-[24px] shadow-[0_12px_36px_rgba(0,0,0,0.08)] border border-[#E7E8EC] z-50 animate-in fade-in zoom-in-95 overflow-hidden">
+        <div className="absolute right-0 mt-2 w-84 sm:w-96 bg-[var(--white)] rounded-[var(--radius-panel)] shadow-[var(--shadow-overlay)] border border-[var(--border)] z-50 animate-in fade-in zoom-in-95 overflow-hidden">
           {/* Header */}
-          <div className="p-3.5 border-b border-[#E7E8EC] bg-white">
+          <div className="p-3.5 border-b border-[var(--border)] bg-[var(--surface-soft)]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center font-bold">
+                <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center font-bold">
                   <Bell size={14} />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#111318]">Notification Center</h4>
-                  <p className="text-[10px] text-[#7C7F8A]">Activity and role invitations</p>
+                  <h4 className="text-xs font-semibold text-[var(--black)]">Notification Center</h4>
+                  <p className="text-[10px] text-[var(--text-secondary)]">Activity and role invitations</p>
                 </div>
               </div>
 
@@ -273,7 +273,7 @@ export default function NotificationBell({ theme = "light" }) {
                 <button
                   type="button"
                   onClick={handleMarkAllRead}
-                  className="text-[11px] font-semibold text-[#111318] hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold text-[var(--green-700)] hover:underline cursor-pointer"
                 >
                   Mark all as read
                 </button>

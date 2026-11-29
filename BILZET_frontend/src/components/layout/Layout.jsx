@@ -629,44 +629,31 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex bg-[#E3E3E5] text-[#111318] antialiased font-sans selection:bg-[#5BF07B]/30 selection:text-[#111318]">
+    <div className="h-screen w-screen overflow-hidden flex bg-[var(--surface-soft)] text-[var(--black)] antialiased font-sans">
       {/* ══════════════════════════════════════════════════
-          DESKTOP & TABLET SIDEBAR
+          DESKTOP & TABLET SIDEBAR (Light Surface + Green Accent)
       ══════════════════════════════════════════════════ */}
       <aside
-        className={`h-full shrink-0 hidden md:flex flex-col transition-all duration-300 ease-in-out z-30 select-none ${
-          sidebarOpen ? "w-[264px] border-r border-[#D8D9DE]" : "w-0 overflow-hidden border-r-0 pointer-events-none"
+        className={`h-full shrink-0 hidden md:flex flex-col transition-all duration-200 ease-in-out z-30 select-none bg-[var(--white)] border-r border-[var(--border)] ${
+          sidebarOpen ? "w-[256px]" : "w-[68px]"
         }`}
-        style={{
-          background: "#EDEDEF",
-        }}
       >
         {/* Brand Header */}
         <div
-          className={`flex items-center h-16 px-4 border-b border-[#D8D9DE] shrink-0 ${
+          className={`flex items-center h-16 px-4 border-b border-[var(--border)] shrink-0 ${
             sidebarOpen ? "justify-between" : "justify-center"
           }`}
         >
           <Logo collapsed={!sidebarOpen} theme="light" size="md" />
-          {sidebarOpen ? (
+          {sidebarOpen && (
             <button
               type="button"
               onClick={toggleSidebar}
-              className="text-[#7C7F8A] hover:text-[#111318] p-1.5 rounded-full hover:bg-white transition duration-150 cursor-pointer"
-              title="Close Sidebar"
-              aria-label="Close Sidebar"
+              className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--surface-soft)] transition duration-150 cursor-pointer"
+              title="Collapse Sidebar"
+              aria-label="Collapse Sidebar"
             >
               <ChevronLeft size={16} />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={toggleSidebar}
-              className="text-[#7C7F8A] hover:text-[#111318] p-1.5 rounded-full hover:bg-white transition duration-150 cursor-pointer"
-              title="Open Sidebar"
-              aria-label="Open Sidebar"
-            >
-              <ChevronRight size={16} />
             </button>
           )}
         </div>
@@ -678,34 +665,34 @@ export default function Layout({ children }) {
               <div className="space-y-1.5">
                 <NavLink
                   to="/ca-portal/dashboard"
-                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-full font-bold text-xs text-white bg-[#12151C] hover:bg-black border border-black/10 transition-all shadow-xs group"
+                  className="w-full flex items-center justify-between px-3.5 py-2 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--white)] bg-[var(--green-700)] hover:bg-[var(--green-800)] transition-colors group"
                 >
                   <div className="flex items-center gap-2">
-                    <ShieldCheck size={16} className="text-[#5BF07B] shrink-0" />
+                    <ShieldCheck size={16} className="text-[var(--white)] shrink-0" />
                     <span>CA Audit Suite</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-mono tracking-tight text-[#5BF07B]">
+                  <span className="px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-mono tracking-tight text-[var(--white)]">
                     AUDIT
                   </span>
                 </NavLink>
                 <NavLink
                   to="/dashboard"
-                  className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2 text-[11px] font-semibold text-[#7C7F8A] hover:text-[#111318] bg-white/60 hover:bg-white rounded-full transition border border-[#D8D9DE]"
+                  className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--black)] bg-[var(--surface-soft)] hover:bg-[var(--border)]/40 rounded-[var(--radius-control)] transition border border-[var(--border)]"
                 >
-                  <ArrowRightLeft size={12} className="text-[#7C7F8A]" />
+                  <ArrowRightLeft size={12} className="text-[var(--text-secondary)]" />
                   <span>Exit to Shop Dashboard</span>
                 </NavLink>
               </div>
             ) : (
               <NavLink
                 to="/billing"
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-full font-bold text-xs text-white bg-[#12151C] hover:bg-black border border-black/10 transition-all shadow-xs group"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--white)] bg-[var(--green-700)] hover:bg-[var(--green-800)] transition-colors group"
               >
                 <div className="flex items-center gap-2">
-                  <Plus size={16} className="text-[#5BF07B] shrink-0" />
+                  <Plus size={16} className="text-[var(--white)] shrink-0" />
                   <span>New Bill</span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-mono tracking-wide text-[#5BF07B]">
+                <span className="px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-mono tracking-wide text-[var(--white)]">
                   F2
                 </span>
               </NavLink>
@@ -718,25 +705,25 @@ export default function Layout({ children }) {
                 <NavLink
                   to="/ca-portal/dashboard"
                   title="CA Audit Suite"
-                  className="w-10 h-10 rounded-full flex items-center justify-center text-white bg-[#12151C] hover:bg-black border border-black/10 transition-colors shadow-xs"
+                  className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--white)] bg-[var(--green-700)] hover:bg-[var(--green-800)] transition-colors"
                 >
-                  <ShieldCheck size={18} className="text-[#5BF07B]" />
+                  <ShieldCheck size={18} />
                 </NavLink>
                 <NavLink
                   to="/dashboard"
                   title="Exit to Shop Dashboard"
-                  className="w-10 h-8 rounded-full flex items-center justify-center text-[#7C7F8A] hover:text-[#111318] bg-white hover:bg-[#F6F6F8] border border-[#D8D9DE] transition-colors"
+                  className="w-10 h-8 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--black)] bg-[var(--surface-soft)] hover:bg-[var(--border)]/40 border border-[var(--border)] transition-colors"
                 >
-                  <ArrowRightLeft size={14} className="text-[#7C7F8A]" />
+                  <ArrowRightLeft size={14} />
                 </NavLink>
               </>
             ) : (
               <NavLink
                 to="/billing"
                 title="New Bill (F2)"
-                className="w-10 h-10 rounded-full flex items-center justify-center text-white bg-[#12151C] hover:bg-black border border-black/10 transition-colors shadow-xs"
+                className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--white)] bg-[var(--green-700)] hover:bg-[var(--green-800)] transition-colors"
               >
-                <Plus size={18} className="text-[#5BF07B]" />
+                <Plus size={18} />
               </NavLink>
             )}
           </div>
@@ -744,7 +731,7 @@ export default function Layout({ children }) {
 
         {/* Navigation list */}
         {isCA ? (
-          <div className="flex-1 flex flex-col justify-between overflow-y-auto px-3 py-2 scrollbar-thin scrollbar-thumb-[#C3C5CE] hover:scrollbar-thumb-[#A9ABB5]">
+          <div className="flex-1 flex flex-col justify-between overflow-y-auto px-2.5 py-2">
             {/* Main navigation */}
             <nav className="space-y-1">
               {caMainNavItems.map((item) => {
@@ -756,25 +743,25 @@ export default function Layout({ children }) {
                     key={item.path}
                     to={item.path}
                     title={!sidebarOpen ? item.label : undefined}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-full text-xs font-semibold transition-all duration-150 relative group ${
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-medium transition-colors duration-150 relative group ${
                       isActive
-                        ? "bg-white text-[#111318] shadow-xs font-bold"
-                        : "text-[#7C7F8A] hover:text-[#111318] hover:bg-white/60"
+                        ? "bg-[var(--green-50)] text-[var(--green-800)] font-semibold"
+                        : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                     } ${!sidebarOpen ? "justify-center px-0 py-2.5" : ""}`}
                   >
                     <Icon
-                      size={15}
+                      size={16}
                       className={`shrink-0 transition-colors duration-150 ${
-                        isActive ? "text-[#111318]" : "text-[#7C7F8A] group-hover:text-[#111318]"
+                        isActive ? "text-[var(--green-700)]" : "text-[var(--text-secondary)] group-hover:text-[var(--black)]"
                       }`}
                       strokeWidth={isActive ? 2.2 : 1.8}
                     />
                     {sidebarOpen && <span className="truncate">{item.label}</span>}
                     {sidebarOpen && isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#5BF07B] ml-auto shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-700)] ml-auto shrink-0" />
                     )}
                     {!sidebarOpen && (
-                      <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[#111318] text-white text-[11px] font-medium rounded-lg whitespace-nowrap shadow-xl pointer-events-none items-center animate-in fade-in zoom-in-95 duration-150">
+                      <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--black)] text-[var(--white)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
                         {item.label}
                       </div>
                     )}
@@ -784,7 +771,7 @@ export default function Layout({ children }) {
             </nav>
 
             {/* Bottom navigation */}
-            <div className="pt-2.5 border-t border-[#D8D9DE] mt-auto space-y-0.5 shrink-0">
+            <div className="pt-2.5 border-t border-[var(--border)] mt-auto space-y-0.5 shrink-0">
               {caBottomNavItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = isCaItemActive(item.path);
@@ -794,25 +781,25 @@ export default function Layout({ children }) {
                     key={item.path}
                     to={item.path}
                     title={!sidebarOpen ? item.label : undefined}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-full text-xs font-semibold transition-all duration-150 relative group ${
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-medium transition-colors duration-150 relative group ${
                       isActive
-                        ? "bg-white text-[#111318] shadow-xs font-bold"
-                        : "text-[#7C7F8A] hover:text-[#111318] hover:bg-white/60"
+                        ? "bg-[var(--green-50)] text-[var(--green-800)] font-semibold"
+                        : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                     } ${!sidebarOpen ? "justify-center px-0 py-2.5" : ""}`}
                   >
                     <Icon
-                      size={15}
+                      size={16}
                       className={`shrink-0 transition-colors duration-150 ${
-                        isActive ? "text-[#111318]" : "text-[#7C7F8A] group-hover:text-[#111318]"
+                        isActive ? "text-[var(--green-700)]" : "text-[var(--text-secondary)] group-hover:text-[var(--black)]"
                       }`}
                       strokeWidth={isActive ? 2.2 : 1.8}
                     />
                     {sidebarOpen && <span className="truncate">{item.label}</span>}
                     {sidebarOpen && isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#5BF07B] ml-auto shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-700)] ml-auto shrink-0" />
                     )}
                     {!sidebarOpen && (
-                      <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[#111318] text-white text-[11px] font-medium rounded-lg whitespace-nowrap shadow-xl pointer-events-none items-center animate-in fade-in zoom-in-95 duration-150">
+                      <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--black)] text-[var(--white)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
                         {item.label}
                       </div>
                     )}
@@ -822,7 +809,7 @@ export default function Layout({ children }) {
             </div>
           </div>
         ) : (
-          <nav className="flex-1 overflow-y-auto px-2.5 py-2 space-y-1.5 scrollbar-thin scrollbar-thumb-[#C3C5CE] hover:scrollbar-thumb-[#A9ABB5]">
+          <nav className="flex-1 overflow-y-auto px-2.5 py-2 space-y-1.5">
             {displayedNavSections.map((section, sIdx) => {
               const isSectionCollapsed = !!collapsedSections[section.key];
 
@@ -831,18 +818,18 @@ export default function Layout({ children }) {
                   {sidebarOpen ? (
                     <button
                       onClick={() => toggleSection(section.key)}
-                      className="w-full flex items-center justify-between px-3 pt-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#7C7F8A] hover:text-[#111318] transition cursor-pointer"
+                      className="w-full flex items-center justify-between px-3 pt-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--black)] transition cursor-pointer"
                     >
                       <span className="truncate">{section.title}</span>
                       <ChevronDown
                         size={12}
-                        className={`text-[#7C7F8A] transition-transform duration-200 ${
+                        className={`text-[var(--text-muted)] transition-transform duration-200 ${
                           isSectionCollapsed ? "-rotate-90" : ""
                         }`}
                       />
                     </button>
                   ) : (
-                    sIdx > 0 && <div className="mx-3 my-1.5 border-t border-[#D8D9DE]" />
+                    sIdx > 0 && <div className="mx-3 my-1.5 border-t border-[var(--border)]" />
                   )}
 
                   {(!isSectionCollapsed || !sidebarOpen) && (
@@ -864,25 +851,25 @@ export default function Layout({ children }) {
                             key={item.path}
                             to={item.path}
                             title={!sidebarOpen ? item.label : undefined}
-                            className={`flex items-center gap-2.5 px-3 py-2 rounded-full text-xs font-semibold transition-all duration-150 relative group ${
+                            className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-medium transition-colors duration-150 relative group ${
                               isActive
-                                ? "bg-white text-[#111318] shadow-xs font-bold"
-                                : "text-[#7C7F8A] hover:text-[#111318] hover:bg-white/60"
+                                ? "bg-[var(--green-50)] text-[var(--green-800)] font-semibold"
+                                : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                             } ${!sidebarOpen ? "justify-center px-0 py-2.5" : ""}`}
                           >
                             <Icon
-                              size={15}
+                              size={16}
                               className={`shrink-0 transition-colors duration-150 ${
-                                isActive ? "text-[#111318]" : "text-[#7C7F8A] group-hover:text-[#111318]"
+                                isActive ? "text-[var(--green-700)]" : "text-[var(--text-secondary)] group-hover:text-[var(--black)]"
                               }`}
                               strokeWidth={isActive ? 2.2 : 1.8}
                             />
                             {sidebarOpen && <span className="truncate">{item.label}</span>}
                             {sidebarOpen && isActive && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#5BF07B] ml-auto shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-700)] ml-auto shrink-0" />
                             )}
                             {!sidebarOpen && (
-                              <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[#111318] text-white text-[11px] font-medium rounded-lg whitespace-nowrap shadow-xl pointer-events-none items-center animate-in fade-in zoom-in-95 duration-150">
+                              <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--black)] text-[var(--white)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
                                 {item.label}
                               </div>
                             )}
@@ -899,15 +886,15 @@ export default function Layout({ children }) {
 
         {/* Admin Console & Vault — Only Bottom Item for non-CA */}
         {isAuthorizedAdmin && !isCA && (
-          <div className="p-2.5 border-t border-[#D8D9DE] shrink-0">
+          <div className="p-2.5 border-t border-[var(--border)] shrink-0">
             {sidebarOpen ? (
               <NavLink
                 to="/admin"
                 className={({ isActive }) =>
-                  `flex items-center gap-2.5 px-3 py-2 rounded-full text-xs font-semibold transition-all duration-150 ${
+                  `flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-medium transition-colors duration-150 ${
                     isActive || location.pathname === "/app-admin"
-                      ? "bg-white text-[#111318] shadow-xs font-bold"
-                      : "text-[#7C7F8A] hover:text-[#111318] hover:bg-white/60"
+                      ? "bg-[var(--green-50)] text-[var(--green-800)] font-semibold"
+                      : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                   }`
                 }
               >
@@ -915,8 +902,8 @@ export default function Layout({ children }) {
                   size={16}
                   className={`shrink-0 transition-colors duration-150 ${
                     location.pathname === "/admin" || location.pathname === "/app-admin"
-                      ? "text-[#111318]"
-                      : "text-[#7C7F8A]"
+                      ? "text-[var(--green-700)]"
+                      : "text-[var(--text-secondary)]"
                   }`}
                 />
                 <span className="truncate">Admin Console &amp; Vault</span>
@@ -927,16 +914,16 @@ export default function Layout({ children }) {
                   to="/admin"
                   title="Admin Console &amp; Vault"
                   className={({ isActive }) =>
-                    `w-10 h-10 rounded-full flex items-center justify-center transition-all duration-150 ${
+                    `w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center transition-colors duration-150 ${
                       isActive || location.pathname === "/app-admin"
-                        ? "bg-white text-[#111318] shadow-xs"
-                        : "text-[#7C7F8A] hover:text-[#111318] hover:bg-white/60"
+                        ? "bg-[var(--green-50)] text-[var(--green-700)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                     }`
                   }
                 >
                   <Shield size={18} />
                 </NavLink>
-                <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[#12151C] text-white text-[11px] font-medium rounded-full whitespace-nowrap shadow-xl pointer-events-none items-center animate-in fade-in zoom-in-95 duration-150">
+                <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--black)] text-[var(--white)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
                   Admin Console &amp; Vault
                 </div>
               </div>
@@ -951,17 +938,17 @@ export default function Layout({ children }) {
       {mobileDrawer && (
         <div className="fixed inset-0 z-50 md:hidden flex">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+            className="fixed inset-0 bg-[var(--black)]/60 backdrop-blur-[2px] animate-in fade-in duration-200"
             onClick={() => setMobileDrawer(false)}
           />
           <div
-            className="relative w-72 max-w-[85vw] h-full flex flex-col z-10 p-4 overflow-y-auto animate-in slide-in-from-left duration-250 shadow-2xl bg-[#F6F6F8] border-r border-[#E7E8EC]"
+            className="relative w-72 max-w-[85vw] h-full flex flex-col z-10 p-4 overflow-y-auto animate-in slide-in-from-left duration-200 shadow-[var(--shadow-overlay)] bg-[var(--white)] border-r border-[var(--border)]"
           >
-            <div className="flex items-center justify-between pb-3.5 border-b border-[#E7E8EC]">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <Logo variant="full" theme="light" size="md" />
               <button
                 onClick={() => setMobileDrawer(false)}
-                className="p-1.5 text-[#7C7F8A] hover:text-[#111318] rounded-xl hover:bg-[#EDEDEF] transition cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--black)] rounded-[var(--radius-control)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
                 aria-label="Close Navigation"
               >
                 <X size={18} />
@@ -971,21 +958,21 @@ export default function Layout({ children }) {
             <div className="pt-3 pb-2 shrink-0">
               {isCA ? (
                 <div className="space-y-1.5">
-                  <div className="w-full flex items-center justify-between px-3 py-2.5 rounded-2xl font-bold text-xs text-[#111318] bg-[#FAFAFB] border border-[#E7E8EC] shadow-xs">
+                  <div className="w-full flex items-center justify-between px-3 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--black)] bg-[var(--surface-soft)] border border-[var(--border)]">
                     <div className="flex items-center gap-2">
-                      <ShieldCheck size={16} className="text-[#5BF07B] shrink-0" />
+                      <ShieldCheck size={16} className="text-[var(--green-700)] shrink-0" />
                       <span>CA Audit Suite</span>
                     </div>
-                    <span className="px-1.5 py-0.5 rounded-full bg-[#12151C] text-[10px] font-mono tracking-tight text-[#5BF07B]">
+                    <span className="px-1.5 py-0.5 rounded bg-[var(--green-700)] text-[10px] font-mono tracking-tight text-[var(--white)]">
                       AUDIT
                     </span>
                   </div>
                   <NavLink
                     to="/dashboard"
                     onClick={() => setMobileDrawer(false)}
-                    className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2 text-xs font-semibold text-[#7C7F8A] hover:text-[#111318] bg-white hover:bg-[#EDEDEF] rounded-xl transition border border-[#E7E8EC]"
+                    className="w-full min-h-[44px] flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--black)] bg-[var(--white)] hover:bg-[var(--surface-soft)] rounded-[var(--radius-control)] transition border border-[var(--border)]"
                   >
-                    <ArrowRightLeft size={12} className="text-[#7C7F8A]" />
+                    <ArrowRightLeft size={13} />
                     <span>Exit to Shop Dashboard</span>
                   </NavLink>
                 </div>
@@ -1012,15 +999,15 @@ export default function Layout({ children }) {
                         key={item.path}
                         to={item.path}
                         onClick={() => setMobileDrawer(false)}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-150 ${
+                        className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs font-medium transition-colors ${
                           isActive
-                            ? "bg-[#12151C] text-white shadow-xs font-bold"
-                            : "text-[#7C7F8A] hover:text-[#111318] hover:bg-white"
+                            ? "bg-[var(--green-50)] text-[var(--green-800)] font-semibold"
+                            : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                         }`}
                       >
                         <Icon
-                          size={15}
-                          className={isActive ? "text-[#5BF07B]" : "text-[#7C7F8A]"}
+                          size={16}
+                          className={isActive ? "text-[var(--green-700)]" : "text-[var(--text-secondary)]"}
                           strokeWidth={isActive ? 2.2 : 1.8}
                         />
                         <span>{item.label}</span>
@@ -1029,7 +1016,7 @@ export default function Layout({ children }) {
                   })}
                 </nav>
 
-                <div className="pt-2.5 border-t border-[#E7E8EC] mt-auto space-y-0.5">
+                <div className="pt-2.5 border-t border-[var(--border)] mt-auto space-y-0.5">
                   {caBottomNavItems.map((item) => {
                     const Icon = item.icon;
                     const isActive = isCaItemActive(item.path);
@@ -1039,15 +1026,15 @@ export default function Layout({ children }) {
                         key={item.path}
                         to={item.path}
                         onClick={() => setMobileDrawer(false)}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-150 ${
+                        className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs font-medium transition-colors ${
                           isActive
-                            ? "bg-[#12151C] text-white shadow-xs font-bold"
-                            : "text-[#7C7F8A] hover:text-[#111318] hover:bg-white"
+                            ? "bg-[var(--green-50)] text-[var(--green-800)] font-semibold"
+                            : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                         }`}
                       >
                         <Icon
-                          size={15}
-                          className={isActive ? "text-[#5BF07B]" : "text-[#7C7F8A]"}
+                          size={16}
+                          className={isActive ? "text-[var(--green-700)]" : "text-[var(--text-secondary)]"}
                           strokeWidth={isActive ? 2.2 : 1.8}
                         />
                         <span>{item.label}</span>
@@ -1057,10 +1044,10 @@ export default function Layout({ children }) {
                 </div>
               </div>
             ) : (
-              <nav className="flex-1 overflow-y-auto py-2 space-y-1.5 scrollbar-thin">
+              <nav className="flex-1 overflow-y-auto py-2 space-y-1.5">
                 {displayedNavSections.map((section) => (
                   <div key={section.title} className="space-y-0.5">
-                    <div className="px-2.5 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#7C7F8A]">
+                    <div className="px-2.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                       {section.title}
                     </div>
                     {section.items.map((item) => {
@@ -1074,15 +1061,15 @@ export default function Layout({ children }) {
                           key={item.path}
                           to={item.path}
                           onClick={() => setMobileDrawer(false)}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-150 ${
+                          className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs font-medium transition-colors ${
                             isActive
-                              ? "bg-[#12151C] text-white shadow-xs font-bold"
-                              : "text-[#7C7F8A] hover:text-[#111318] hover:bg-white"
+                              ? "bg-[var(--green-50)] text-[var(--green-800)] font-semibold"
+                              : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                           }`}
                         >
                           <Icon
-                            size={15}
-                            className={isActive ? "text-[#5BF07B]" : "text-[#7C7F8A]"}
+                            size={16}
+                            className={isActive ? "text-[var(--green-700)]" : "text-[var(--text-secondary)]"}
                             strokeWidth={isActive ? 2.2 : 1.8}
                           />
                           <span>{item.label}</span>
@@ -1095,14 +1082,14 @@ export default function Layout({ children }) {
             )}
 
             {/* User Profile Summary & Actions at bottom of Mobile Drawer */}
-            <div className="pt-2.5 border-t border-[#E7E8EC] shrink-0 space-y-2">
-              <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-2xl bg-white border border-[#E7E8EC]">
-                <div className="w-8 h-8 rounded-full bg-[#12151C] text-[#5BF07B] font-bold text-xs flex items-center justify-center shrink-0">
+            <div className="pt-2.5 border-t border-[var(--border)] shrink-0 space-y-2">
+              <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)]">
+                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--white)] font-semibold text-xs flex items-center justify-center shrink-0">
                   {userInitials}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-bold text-[#111318] truncate">{displayName}</p>
-                  <p className="text-[10px] text-[#7C7F8A] truncate">{displayRole}</p>
+                  <p className="text-xs font-semibold text-[var(--black)] truncate">{displayName}</p>
+                  <p className="text-[11px] text-[var(--text-secondary)] truncate">{displayRole}</p>
                 </div>
               </div>
 
@@ -1111,14 +1098,14 @@ export default function Layout({ children }) {
                   to="/admin"
                   onClick={() => setMobileDrawer(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-150 ${
+                    `flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs font-medium transition-colors ${
                       isActive || location.pathname === "/app-admin"
-                        ? "bg-[#12151C] text-white shadow-xs font-bold"
-                        : "text-[#7C7F8A] hover:text-[#111318] hover:bg-white"
+                        ? "bg-[var(--green-50)] text-[var(--green-800)] font-semibold"
+                        : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                     }`
                   }
                 >
-                  <Shield size={15} className={location.pathname === "/admin" || location.pathname === "/app-admin" ? "text-[#5BF07B]" : "text-[#7C7F8A]"} />
+                  <Shield size={15} className={location.pathname === "/admin" || location.pathname === "/app-admin" ? "text-[var(--green-700)]" : "text-[var(--text-secondary)]"} />
                   <span>Admin Console &amp; Vault</span>
                 </NavLink>
               )}
@@ -1129,7 +1116,7 @@ export default function Layout({ children }) {
                   setMobileDrawer(false);
                   handleLogout();
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#E5484D] hover:bg-[#FBD3D3]/40 transition cursor-pointer min-h-[40px]"
+                className="w-full min-h-[44px] flex items-center gap-2.5 px-3 rounded-[var(--radius-control)] text-xs font-semibold text-[var(--red-600)] hover:bg-[var(--red-50)] transition cursor-pointer"
               >
                 <LogOut size={15} />
                 <span>Log Out</span>
@@ -1144,18 +1131,18 @@ export default function Layout({ children }) {
       ══════════════════════════════════════════════════ */}
       <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
         {/* ── Top Header Bar ── */}
-        <header className="h-16 shrink-0 bg-[#E3E3E5] border-b border-[#D8D9DE] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 z-20 max-w-full">
+        <header className="h-16 shrink-0 bg-[var(--white)] border-b border-[var(--border)] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 z-20 max-w-full">
           {/* Left: Mobile trigger & Global Search with Ctrl+K */}
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0 md:flex-1 md:max-w-md">
-            {/* Mobile Navigation Drawer Toggle */}
+            {/* Mobile Navigation Drawer Toggle (44x44 touch target) */}
             <button
               type="button"
               onClick={() => setMobileDrawer(true)}
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-[#111318] bg-white hover:bg-[#F6F6F8] border border-[#E7E8EC] transition-all duration-200 cursor-pointer shadow-xs active:scale-95 group shrink-0 min-w-[36px] min-h-[36px]"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[var(--radius-control)] text-[var(--black)] bg-[var(--white)] hover:bg-[var(--surface-soft)] border border-[var(--border)] transition-colors cursor-pointer shrink-0"
               title="Open Navigation"
               aria-label="Open Navigation"
             >
-              <Menu size={18} className="transition-transform duration-200 group-hover:scale-110" />
+              <Menu size={18} />
             </button>
 
             {/* Mobile BILZET Logo Brand Mark */}
@@ -1167,20 +1154,17 @@ export default function Layout({ children }) {
             <button
               type="button"
               onClick={toggleSidebar}
-              className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full text-[#111318] bg-white hover:bg-[#F6F6F8] border border-[#E7E8EC] transition-all duration-200 cursor-pointer shadow-xs active:scale-95 group shrink-0"
-              title={sidebarOpen ? "Close Sidebar" : "Open Sidebar"}
-              aria-label={sidebarOpen ? "Close Sidebar" : "Open Sidebar"}
+              className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-[var(--radius-control)] text-[var(--black)] bg-[var(--white)] hover:bg-[var(--surface-soft)] border border-[var(--border)] transition-colors cursor-pointer shrink-0"
+              title={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
+              aria-label={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
             >
-              <Menu
-                size={18}
-                className="transition-transform duration-200 group-hover:scale-110"
-              />
+              <Menu size={17} />
             </button>
 
-            {/* Compact Customer Search Bar with Ctrl+K (Desktop) */}
+            {/* Compact Global Search Bar with Ctrl+K (Desktop) */}
             <div className="hidden md:block relative w-full">
-              <div className="flex items-center gap-2 px-3.5 py-1.5 bg-white border border-[#E7E8EC] rounded-full text-xs text-[#7C7F8A] w-full focus-within:border-[#111318] focus-within:ring-1 focus-within:ring-[#111318] shadow-xs transition">
-                <Search size={14} className="text-[#7C7F8A] shrink-0" />
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] w-full focus-within:bg-[var(--white)] focus-within:border-[var(--green-700)] focus-within:ring-2 focus-within:ring-[var(--green-100)] transition">
+                <Search size={14} className="text-[var(--text-muted)] shrink-0" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -1190,7 +1174,7 @@ export default function Layout({ children }) {
                     if (searchQuery.trim()) setSearchOpen(true);
                   }}
                   placeholder="Search customers, products, bills..."
-                  className="bg-transparent outline-none w-full text-[#111318] text-xs placeholder:text-[#A9ABB5] font-normal"
+                  className="bg-transparent outline-none w-full text-[var(--black)] text-xs placeholder:text-[var(--text-muted)] font-normal"
                 />
                 {searchQuery ? (
                   <button
@@ -1199,12 +1183,13 @@ export default function Layout({ children }) {
                       setSearchQuery("");
                       setSearchOpen(false);
                     }}
-                    className="text-[#7C7F8A] hover:text-[#111318] p-0.5 cursor-pointer"
+                    className="text-[var(--text-secondary)] hover:text-[var(--black)] p-0.5 cursor-pointer"
+                    aria-label="Clear search"
                   >
                     <X size={13} />
                   </button>
                 ) : (
-                  <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-[#7C7F8A] bg-[#F6F6F8] border border-[#E7E8EC] rounded-full shrink-0 select-none">
+                  <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-[var(--text-secondary)] bg-[var(--white)] border border-[var(--border)] rounded shrink-0 select-none">
                     Ctrl K
                   </kbd>
                 )}
@@ -1217,10 +1202,10 @@ export default function Layout({ children }) {
                     className="fixed inset-0 z-30"
                     onClick={() => setSearchOpen(false)}
                   />
-                  <div className="absolute left-0 right-0 mt-2 bg-[#F6F6F8] rounded-[24px] p-3 shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-[#E7E8EC] z-40 max-h-[80vh] overflow-y-auto animate-in fade-in zoom-in-95">
+                  <div className="absolute left-0 right-0 mt-2 bg-[var(--white)] rounded-[var(--radius-panel)] p-3 shadow-[var(--shadow-overlay)] border border-[var(--border)] z-40 max-h-[80vh] overflow-y-auto animate-in fade-in zoom-in-95">
                     {searchLoading ? (
-                      <div className="py-6 text-center text-xs text-[#7C7F8A] flex items-center justify-center gap-2">
-                        <RefreshCw size={14} className="animate-spin text-[#111318]" />
+                      <div className="py-6 text-center text-xs text-[var(--text-secondary)] flex items-center justify-center gap-2">
+                        <RefreshCw size={14} className="animate-spin text-[var(--green-700)]" />
                         <span>Searching records…</span>
                       </div>
                     ) : (
@@ -1228,7 +1213,7 @@ export default function Layout({ children }) {
                         {/* CUSTOMERS */}
                         {searchResults.customers.length > 0 && (
                           <div>
-                            <p className="text-[10px] font-bold text-[#7C7F8A] uppercase tracking-wider px-2 mb-1.5">
+                            <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider px-2 mb-1.5">
                               Customers ({searchResults.customers.length})
                             </p>
                             <div className="space-y-1">
@@ -1239,18 +1224,18 @@ export default function Layout({ children }) {
                                     setSearchOpen(false);
                                     nav(`/customers`);
                                   }}
-                                  className="flex items-center justify-between p-2 rounded-xl hover:bg-white cursor-pointer transition text-xs"
+                                  className="flex items-center justify-between p-2 rounded-[var(--radius-control)] hover:bg-[var(--surface-soft)] cursor-pointer transition text-xs"
                                 >
                                   <div className="flex items-center gap-2">
-                                    <div className="w-7 h-7 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center font-bold text-[11px]">
+                                    <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center font-semibold text-xs">
                                       {c.name?.[0] || "C"}
                                     </div>
                                     <div>
-                                      <p className="font-semibold text-[#111318]">{c.name}</p>
-                                      <p className="text-[10px] text-[#7C7F8A]">{c.phone || "No phone"}</p>
+                                      <p className="font-semibold text-[var(--black)]">{c.name}</p>
+                                      <p className="text-[11px] text-[var(--text-secondary)]">{c.phone || "No phone"}</p>
                                     </div>
                                   </div>
-                                  <span className="text-[11px] font-mono font-bold text-[#111318]">
+                                  <span className="text-xs font-medium tabular-nums text-[var(--black)]">
                                     ₹{Number(c.balance || 0).toLocaleString("en-IN")}
                                   </span>
                                 </div>
@@ -1262,7 +1247,7 @@ export default function Layout({ children }) {
                         {/* PRODUCTS */}
                         {searchResults.products.length > 0 && (
                           <div>
-                            <p className="text-[10px] font-bold text-[#7C7F8A] uppercase tracking-wider px-2 mb-1.5">
+                            <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider px-2 mb-1.5">
                               Products ({searchResults.products.length})
                             </p>
                             <div className="space-y-1">
@@ -1273,18 +1258,18 @@ export default function Layout({ children }) {
                                     setSearchOpen(false);
                                     nav(`/products`);
                                   }}
-                                  className="flex items-center justify-between p-2 rounded-xl hover:bg-white cursor-pointer transition text-xs"
+                                  className="flex items-center justify-between p-2 rounded-[var(--radius-control)] hover:bg-[var(--surface-soft)] cursor-pointer transition text-xs"
                                 >
                                   <div className="flex items-center gap-2">
-                                    <div className="w-7 h-7 rounded-full bg-[#DFFFE6] text-[#0E2A16] flex items-center justify-center">
+                                    <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center">
                                       <Package size={14} />
                                     </div>
                                     <div>
-                                      <p className="font-semibold text-[#111318]">{p.name}</p>
-                                      <p className="text-[10px] text-[#7C7F8A]">Stock: {p.stock ?? 0} {p.unit || ""}</p>
+                                      <p className="font-semibold text-[var(--black)]">{p.name}</p>
+                                      <p className="text-[11px] text-[var(--text-secondary)]">Stock: {p.stock ?? 0} {p.unit || ""}</p>
                                     </div>
                                   </div>
-                                  <span className="text-[11px] font-mono font-bold text-[#111318]">
+                                  <span className="text-xs font-medium tabular-nums text-[var(--black)]">
                                     ₹{p.sellingPrice}
                                   </span>
                                 </div>
@@ -1296,7 +1281,7 @@ export default function Layout({ children }) {
                         {/* INVOICES */}
                         {searchResults.invoices.length > 0 && (
                           <div>
-                            <p className="text-[10px] font-bold text-[#7C7F8A] uppercase tracking-wider px-2 mb-1.5">
+                            <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider px-2 mb-1.5">
                               Invoices ({searchResults.invoices.length})
                             </p>
                             <div className="space-y-1">
@@ -1307,18 +1292,18 @@ export default function Layout({ children }) {
                                     setSearchOpen(false);
                                     nav(`/invoices`);
                                   }}
-                                  className="flex items-center justify-between p-2 rounded-xl hover:bg-white cursor-pointer transition text-xs"
+                                  className="flex items-center justify-between p-2 rounded-[var(--radius-control)] hover:bg-[var(--surface-soft)] cursor-pointer transition text-xs"
                                 >
                                   <div className="flex items-center gap-2">
-                                    <div className="w-7 h-7 rounded-full bg-[#12151C] text-white flex items-center justify-center font-mono text-[9px] font-bold">
+                                    <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-mono text-[9px] font-bold">
                                       INV
                                     </div>
                                     <div>
-                                      <p className="font-semibold text-[#111318]">{inv.invoiceNumber}</p>
-                                      <p className="text-[10px] text-[#7C7F8A]">{inv.customer?.name || "Walk-in"}</p>
+                                      <p className="font-semibold text-[var(--black)]">{inv.invoiceNumber}</p>
+                                      <p className="text-[11px] text-[var(--text-secondary)]">{inv.customer?.name || "Walk-in"}</p>
                                     </div>
                                   </div>
-                                  <span className="text-[11px] font-mono font-bold text-[#111318]">
+                                  <span className="text-xs font-medium tabular-nums text-[var(--black)]">
                                     ₹{Number(inv.grandTotal || 0).toLocaleString("en-IN")}
                                   </span>
                                 </div>
@@ -1330,7 +1315,7 @@ export default function Layout({ children }) {
                         {searchResults.customers.length === 0 &&
                           searchResults.products.length === 0 &&
                           searchResults.invoices.length === 0 && (
-                            <div className="py-6 text-center text-xs text-[#A9ABB5] italic">
+                            <div className="py-6 text-center text-xs text-[var(--text-muted)]">
                               No matching records found for &quot;{searchQuery}&quot;
                             </div>
                           )}
@@ -1342,43 +1327,42 @@ export default function Layout({ children }) {
             </div>
           </div>
 
-          {/* Right: Notifications, Profile (Mobile) + Store, Help, Shortcuts, Upgrade (Desktop) */}
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            {/* Store Switcher (Desktop only in header; accessible on mobile inside Mobile Drawer) */}
+          {/* Right: Store, Status, Notifications, Help, Shortcuts, Plan, Profile */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            {/* Store Switcher (Desktop only in header; accessible on mobile inside Profile/Drawer) */}
             <div className="hidden md:block">
               <StoreSwitcher variant="header" />
             </div>
 
-            {/* Subtle Divider */}
-            <div className="h-5 w-px bg-[#D8D9DE] hidden md:block" />
+            <div className="h-5 w-px bg-[var(--border)] hidden md:block" />
 
-            {/* Online Status: Small neon mint dot with subtle text (Desktop only) */}
+            {/* Online Status */}
             {connStatus === "online" ? (
-              <div className="hidden lg:flex items-center gap-1.5 text-xs text-[#7C7F8A] select-none px-1">
-                <span className="w-2 h-2 rounded-full bg-[#5BF07B] shrink-0" />
-                <span className="text-[11px] font-medium text-[#111318]">Online</span>
+              <div className="hidden lg:flex items-center gap-1.5 text-xs text-[var(--text-secondary)] select-none px-1">
+                <span className="w-2 h-2 rounded-full bg-[var(--green-600)] shrink-0" />
+                <span className="text-xs font-medium text-[var(--black)]">Online</span>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={checkConnection}
-                className="hidden lg:flex items-center gap-1.5 text-xs text-[#E5484D] hover:underline px-1 cursor-pointer"
+                className="hidden lg:flex items-center gap-1.5 text-xs text-[var(--red-600)] hover:underline px-1 cursor-pointer"
                 title="Click to retry server connection"
               >
-                <span className="w-2 h-2 rounded-full bg-[#E5484D] animate-ping shrink-0" />
-                <span className="text-[11px] font-medium">Offline (Retry)</span>
+                <span className="w-2 h-2 rounded-full bg-[var(--red-600)] animate-ping shrink-0" />
+                <span className="text-xs font-medium">Offline (Retry)</span>
               </button>
             )}
 
-            {/* Notifications & Persistent Invitations Center */}
+            {/* Notifications & Invitations Center */}
             <NotificationBell />
 
-            {/* Help & Support Popover (Desktop only; on mobile inside profile menu & drawer) */}
+            {/* Help & Support Popover (Desktop only) */}
             <div className="relative hidden md:block" ref={helpDropdownRef}>
               <button
                 type="button"
                 onClick={() => setHelpOpen(!helpOpen)}
-                className="w-9 h-9 rounded-full bg-white hover:bg-[#F6F6F8] border border-[#E7E8EC] text-[#111318] flex items-center justify-center transition cursor-pointer shadow-xs active:scale-95"
+                className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)] flex items-center justify-center transition-colors cursor-pointer"
                 title="Help & Support"
                 aria-label="Help & Support"
               >
@@ -1386,22 +1370,22 @@ export default function Layout({ children }) {
               </button>
 
               {helpOpen && (
-                <div className="absolute right-0 mt-2 w-64 bg-[#F6F6F8] rounded-[24px] p-3 shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-[#E7E8EC] z-50 animate-in fade-in zoom-in-95 text-xs">
-                  <div className="px-2 py-1 border-b border-[#E7E8EC] mb-2">
-                    <p className="font-bold text-[#111318]">Help & GST Support</p>
-                    <p className="text-[10px] text-[#7C7F8A]">BILZET Business Assistance</p>
+                <div className="absolute right-0 mt-2 w-64 bg-[var(--white)] rounded-[var(--radius-panel)] p-2.5 shadow-[var(--shadow-overlay)] border border-[var(--border)] z-50 animate-in fade-in zoom-in-95 text-xs">
+                  <div className="px-2 py-1.5 border-b border-[var(--border)] mb-1.5">
+                    <p className="font-semibold text-[var(--black)]">Help & GST Support</p>
+                    <p className="text-[11px] text-[var(--text-secondary)]">BILZET Business Assistance</p>
                   </div>
                   <div className="space-y-1">
                     <a
                       href="https://wa.me/919876543210"
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[#111318] hover:bg-white transition font-medium"
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] text-[var(--black)] hover:bg-[var(--surface-soft)] transition font-medium"
                     >
-                      <MessageSquare size={14} className="text-[#5BF07B]" />
+                      <MessageSquare size={14} className="text-[var(--green-600)]" />
                       <div>
                         <p className="leading-tight font-semibold">WhatsApp GST Helpline</p>
-                        <p className="text-[10px] text-[#7C7F8A]">+91 98765 43210</p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">+91 98765 43210</p>
                       </div>
                     </a>
                     <button
@@ -1410,23 +1394,23 @@ export default function Layout({ children }) {
                         setHelpOpen(false);
                         setShowShortcutsModal(true);
                       }}
-                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[#111318] hover:bg-white transition font-medium text-left cursor-pointer"
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] text-[var(--black)] hover:bg-[var(--surface-soft)] transition font-medium text-left cursor-pointer"
                     >
-                      <Keyboard size={14} className="text-[#111318]" />
+                      <Keyboard size={14} className="text-[var(--black)]" />
                       <div>
                         <p className="leading-tight font-semibold">Keyboard Shortcuts Guide</p>
-                        <p className="text-[10px] text-[#7C7F8A]">Press Ctrl + / or ?</p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">Press Ctrl + / or ?</p>
                       </div>
                     </button>
                     <NavLink
                       to="/support"
                       onClick={() => setHelpOpen(false)}
-                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[#111318] hover:bg-white transition font-medium"
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] text-[var(--black)] hover:bg-[var(--surface-soft)] transition font-medium"
                     >
-                      <LifeBuoy size={14} className="text-[#7C7F8A]" />
+                      <LifeBuoy size={14} className="text-[var(--text-secondary)]" />
                       <div>
-                        <p className="leading-tight font-semibold">Knowledge Base & Guides</p>
-                        <p className="text-[10px] text-[#7C7F8A]">GST E-Way & E-Invoicing FAQs</p>
+                        <p className="leading-tight font-semibold">Knowledge Base &amp; Guides</p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">GST E-Way &amp; E-Invoicing FAQs</p>
                       </div>
                     </NavLink>
                   </div>
@@ -1438,76 +1422,75 @@ export default function Layout({ children }) {
             <button
               type="button"
               onClick={() => setShowShortcutsModal(true)}
-              className="hidden md:inline-flex w-9 h-9 rounded-full bg-white hover:bg-[#F6F6F8] border border-[#E7E8EC] text-[#111318] items-center justify-center transition cursor-pointer shadow-xs active:scale-95"
+              className="hidden md:inline-flex w-9 h-9 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)] items-center justify-center transition-colors cursor-pointer"
               title="Keyboard Shortcuts (Ctrl + / or ?)"
               aria-label="Keyboard Shortcuts"
             >
               <Keyboard size={16} />
             </button>
 
-            {/* Subscription Plan Badge (Desktop only; on mobile inside profile menu) */}
+            {/* Subscription Plan Badge (Desktop only) */}
             <div className="hidden md:flex items-center">
               {isPremium ? (
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold bg-[#12151C] text-[#5BF07B] border border-[#12151C] shrink-0">
-                  <Crown size={12} className="text-[#5BF07B]" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 shrink-0">
+                  <Crown size={12} className="text-[var(--green-700)]" />
                   <span>Premium</span>
                 </span>
               ) : isProOrHigher ? (
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold bg-[#12151C] text-[#5BF07B] border border-[#12151C]">
-                    <Sparkles size={11} className="text-[#5BF07B]" />
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                    <Sparkles size={11} className="text-[var(--green-700)]" />
                     <span>Pro</span>
                   </span>
                   <NavLink
                     to="/plans?tier=PREMIUM&redirect=/dashboard"
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#5BF07B] hover:brightness-105 text-[#0E2A16] text-[11px] font-bold transition shadow-xs shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[var(--green-800)] text-[var(--white)] text-xs font-semibold transition-colors shrink-0"
                     title="Upgrade to Premium"
                   >
-                    <Crown size={12} className="text-[#0E2A16]" />
+                    <Crown size={12} />
                     <span>Upgrade</span>
                   </NavLink>
                 </div>
               ) : (
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white text-[#7C7F8A] border border-[#E7E8EC]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] text-xs font-medium bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)]">
                     <span>Free</span>
                   </span>
                   <NavLink
                     to="/plans?tier=PRO&redirect=/dashboard"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#12151C] hover:bg-black text-white text-xs font-semibold transition shadow-xs shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[var(--green-800)] text-[var(--white)] text-xs font-semibold transition-colors shrink-0"
                     title="Upgrade to Pro"
                   >
-                    <Sparkles size={13} className="text-[#5BF07B]" />
+                    <Sparkles size={13} />
                     <span>Upgrade to Pro</span>
                   </NavLink>
                 </div>
               )}
             </div>
 
-            {/* Subtle Divider (Desktop) */}
-            <div className="h-5 w-px bg-[#D8D9DE] hidden sm:block" />
+            <div className="h-5 w-px bg-[var(--border)] hidden sm:block" />
 
             {/* Profile Section: Avatar, name, and dropdown */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setUserDropdown(!userDropdown)}
-                className="flex items-center gap-1.5 p-1 sm:px-2 py-1 rounded-full hover:bg-white transition cursor-pointer text-left group border border-transparent hover:border-[#E7E8EC] min-h-[36px] min-w-[36px]"
+                className="flex items-center gap-2 p-1 sm:px-2 py-1 rounded-[var(--radius-control)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer text-left group border border-transparent hover:border-[var(--border)] min-h-[44px] sm:min-h-[36px] min-w-[44px] sm:min-w-[36px]"
                 title="Account & Profile"
                 aria-label="Account & Profile"
               >
-                <div className="w-8 h-8 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--white)] flex items-center justify-center font-semibold text-xs shrink-0">
                   {userInitials}
                 </div>
                 <div className="hidden lg:flex flex-col text-left leading-tight">
-                  <span className="text-xs font-semibold text-[#111318] truncate max-w-[120px]">
+                  <span className="text-xs font-semibold text-[var(--black)] truncate max-w-[120px]">
                     {displayName}
                   </span>
-                  <span className="text-[10px] text-[#7C7F8A] capitalize">
+                  <span className="text-[11px] text-[var(--text-secondary)] capitalize">
                     {displayRole}
                   </span>
                 </div>
-                <ChevronDown size={14} className="text-[#7C7F8A] group-hover:text-[#111318] transition shrink-0 hidden sm:block" />
+                <ChevronDown size={14} className="text-[var(--text-secondary)] group-hover:text-[var(--black)] transition shrink-0 hidden sm:block" />
               </button>
 
               {userDropdown && (
@@ -1516,29 +1499,29 @@ export default function Layout({ children }) {
                     className="fixed inset-0 z-40"
                     onClick={() => setUserDropdown(false)}
                   />
-                  <div className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-[#F6F6F8] rounded-[24px] p-2.5 shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-[#E7E8EC] z-50 animate-in fade-in zoom-in-95">
-                    <div className="px-3 py-2 border-b border-[#E7E8EC] mb-1">
-                      <p className="text-xs font-bold text-[#111318] truncate">{displayName}</p>
-                      <p className="text-[11px] text-[#7C7F8A] truncate">{user?.email || "owner@bilzet.com"}</p>
-                      <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#12151C] text-[#5BF07B]">
+                  <div className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-[var(--white)] rounded-[var(--radius-panel)] p-2.5 shadow-[var(--shadow-overlay)] border border-[var(--border)] z-50 animate-in fade-in zoom-in-95">
+                    <div className="px-3 py-2 border-b border-[var(--border)] mb-1">
+                      <p className="text-xs font-semibold text-[var(--black)] truncate">{displayName}</p>
+                      <p className="text-[11px] text-[var(--text-secondary)] truncate">{user?.email || "owner@bilzet.com"}</p>
+                      <span className="inline-block mt-1 px-2 py-0.5 rounded-[var(--radius-control)] text-[10px] font-semibold bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/20">
                         {displayRole}
                       </span>
                     </div>
 
-                    {/* Secondary Action: Mobile Upgrade Banner if not on Premium */}
+                    {/* Mobile Upgrade Banner if not on Premium */}
                     {!isPremium && (
-                      <div className="p-2.5 my-1.5 rounded-2xl bg-[#12151C] text-white flex items-center justify-between gap-2 shadow-xs md:hidden">
+                      <div className="p-2.5 my-1.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-between gap-2 md:hidden">
                         <div className="flex items-center gap-2 min-w-0">
-                          <Crown size={15} className="text-[#5BF07B] shrink-0" />
+                          <Crown size={15} className="text-[var(--green-700)] shrink-0" />
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-white truncate">Upgrade to Pro</p>
-                            <p className="text-[10px] text-[#A9ABB5]">Unlimited bills & GST</p>
+                            <p className="text-xs font-semibold text-[var(--black)] truncate">Upgrade to Pro</p>
+                            <p className="text-[11px] text-[var(--text-secondary)]">Unlimited bills &amp; GST</p>
                           </div>
                         </div>
                         <NavLink
                           to="/plans?tier=PRO&redirect=/dashboard"
                           onClick={() => setUserDropdown(false)}
-                          className="px-2.5 py-1 rounded-full bg-[#5BF07B] hover:brightness-105 text-[#0E2A16] font-bold text-[10px] shrink-0"
+                          className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[var(--green-800)] text-[var(--white)] font-semibold text-[11px] shrink-0"
                         >
                           Upgrade
                         </NavLink>
@@ -1550,15 +1533,15 @@ export default function Layout({ children }) {
                       <StoreSwitcher variant="sidebar" />
                     </div>
 
-                    <div className="my-1 border-t border-[#E7E8EC] md:hidden" />
+                    <div className="my-1 border-t border-[var(--border)] md:hidden" />
 
                     {isCA && !user?.isOwner ? (
                       <NavLink
                         to="/ca-portal"
                         onClick={() => setUserDropdown(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-[#7C7F8A] hover:text-[#111318] hover:bg-white font-medium transition"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] font-medium transition"
                       >
-                        <Shield size={14} className="text-[#111318]" />
+                        <Shield size={14} className="text-[var(--black)]" />
                         <span>CA Audit Portal</span>
                       </NavLink>
                     ) : (
@@ -1566,18 +1549,18 @@ export default function Layout({ children }) {
                         <NavLink
                           to="/settings"
                           onClick={() => setUserDropdown(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-[#7C7F8A] hover:text-[#111318] hover:bg-white font-medium transition"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] font-medium transition"
                         >
-                          <Settings size={14} className="text-[#7C7F8A]" />
+                          <Settings size={14} />
                           <span>Business Settings</span>
                         </NavLink>
 
                         <NavLink
                           to="/subscription"
                           onClick={() => setUserDropdown(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-[#7C7F8A] hover:text-[#111318] hover:bg-white font-medium transition"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] font-medium transition"
                         >
-                          <CreditCard size={14} className="text-[#7C7F8A]" />
+                          <CreditCard size={14} />
                           <span>Subscription &amp; Plans</span>
                         </NavLink>
                       </>
@@ -1586,9 +1569,9 @@ export default function Layout({ children }) {
                     <NavLink
                       to="/audit-logs"
                       onClick={() => setUserDropdown(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-[#7C7F8A] hover:text-[#111318] hover:bg-white font-medium transition"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] font-medium transition"
                     >
-                      <History size={14} className="text-[#7C7F8A]" />
+                      <History size={14} />
                       <span>Security Logs</span>
                     </NavLink>
 
@@ -1597,9 +1580,9 @@ export default function Layout({ children }) {
                       <NavLink
                         to="/admin"
                         onClick={() => setUserDropdown(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-[#111318] bg-white hover:bg-[#E7E8EC] font-semibold transition mt-1 border border-[#E7E8EC]"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--black)] bg-[var(--surface-soft)] hover:bg-[var(--border)]/50 font-semibold transition mt-1 border border-[var(--border)]"
                       >
-                        <Shield size={14} className="text-[#111318]" />
+                        <Shield size={14} />
                         <span>Admin Console &amp; Vault</span>
                       </NavLink>
                     )}
@@ -1612,17 +1595,17 @@ export default function Layout({ children }) {
                           toggleAdminReveal();
                           setUserDropdown(false);
                         }}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs text-[#7C7F8A] hover:text-[#111318] hover:bg-white font-medium transition"
+                        className="w-full flex items-center justify-between px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] font-medium transition cursor-pointer"
                       >
                         <span className="flex items-center gap-2.5">
                           {adminRevealed ? (
-                            <Unlock size={14} className="text-[#5BF07B]" />
+                            <Unlock size={14} className="text-[var(--green-600)]" />
                           ) : (
-                            <Lock size={14} className="text-[#7C7F8A]" />
+                            <Lock size={14} className="text-[var(--text-secondary)]" />
                           )}
                           <span>{adminRevealed ? "Vault Unmasked" : "Secure Masked"}</span>
                         </span>
-                        <span className="text-[10px] text-[#A9ABB5] font-mono">Toggle</span>
+                        <span className="text-[10px] text-[var(--text-muted)] font-mono">Toggle</span>
                       </button>
                     )}
 
@@ -1635,15 +1618,15 @@ export default function Layout({ children }) {
                           setUserDropdown(false);
                         }}
                         disabled={headerPunching || Boolean(headerAttendance?.checkIn && headerAttendance?.checkOut)}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs text-[#7C7F8A] hover:text-[#111318] hover:bg-white font-medium transition"
+                        className="w-full flex items-center justify-between px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] font-medium transition cursor-pointer"
                       >
                         <span className="flex items-center gap-2.5">
                           <span className={`w-2 h-2 rounded-full ${
                             headerAttendance?.checkIn && !headerAttendance?.checkOut
-                              ? "bg-[#5BF07B] animate-pulse"
+                              ? "bg-[var(--green-600)] animate-pulse"
                               : headerAttendance?.checkIn && headerAttendance?.checkOut
-                              ? "bg-slate-400"
-                              : "bg-[#111318]"
+                              ? "bg-[var(--text-muted)]"
+                              : "bg-[var(--black)]"
                           }`} />
                           <span>
                             {headerPunching
@@ -1658,14 +1641,14 @@ export default function Layout({ children }) {
                       </button>
                     )}
 
-                    <div className="border-t border-[#E7E8EC] my-1" />
+                    <div className="border-t border-[var(--border)] my-1" />
 
                     <button
                       onClick={() => {
                         setUserDropdown(false);
                         handleLogout();
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-[#E5484D] hover:bg-[#FBD3D3]/40 font-semibold transition"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--red-600)] hover:bg-[var(--red-50)] font-semibold transition cursor-pointer"
                     >
                       <LogOut size={14} />
                       <span>Log Out</span>
@@ -1678,33 +1661,89 @@ export default function Layout({ children }) {
         </header>
 
         {/* ── Main Content Canvas with Independent Vertical Scroll ── */}
-        <main key={storeRevision} className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5 lg:p-8 bg-[#E3E3E5] min-w-0">
-          <div className="max-w-[1600px] w-full mx-auto pb-8 min-w-0">
+        <main key={storeRevision} className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5 lg:p-6 bg-[var(--surface-soft)] min-w-0">
+          <div className="max-w-[1440px] w-full mx-auto pb-6 min-w-0">
+            {/* Consistent Wayfinding Breadcrumb Strip */}
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] mb-3">
+              <span>{breadcrumbInfo.category}</span>
+              <ChevronRight size={13} className="text-[var(--text-muted)] shrink-0" />
+              <span className="font-medium text-[var(--black)] truncate">{breadcrumbInfo.page}</span>
+            </nav>
             {children}
           </div>
         </main>
 
-        {/* ── Fixed Clean Footer ── */}
-        <footer className="min-h-10 shrink-0 bg-[#EDEDEF] border-t border-[#D8D9DE] px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 z-10">
+        {/* ── Mobile Bottom Navigation Bar (<768px) ── */}
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden h-14 shrink-0 bg-[var(--white)] border-t border-[var(--border)] px-1 flex items-center justify-around z-20"
+        >
+          {(isCA
+            ? [
+                { label: "Home", path: "/ca-portal/dashboard", icon: LayoutGrid },
+                { label: "Clients", path: "/ca-portal/clients", icon: Building2 },
+                { label: "GST", path: "/ca-portal/gst", icon: Percent },
+                { label: "Docs", path: "/ca-portal/documents", icon: FolderCheck },
+              ]
+            : [
+                { label: "Home", path: "/dashboard", icon: LayoutGrid },
+                { label: "New Bill", path: "/billing", icon: Plus, primary: true },
+                { label: "Invoices", path: "/invoices", icon: FileText },
+                { label: "Items", path: "/products", icon: Package },
+              ]
+          ).map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) =>
+                  `min-w-[44px] min-h-[44px] px-2 flex flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] text-[11px] font-medium transition-colors ${
+                    item.primary
+                      ? "bg-[var(--green-700)] text-[var(--white)] px-3"
+                      : isActive
+                      ? "text-[var(--green-700)] font-semibold"
+                      : "text-[var(--text-secondary)]"
+                  }`
+                }
+              >
+                <Icon size={16} />
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setMobileDrawer(true)}
+            className="min-w-[44px] min-h-[44px] px-2 flex flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] text-[11px] font-medium text-[var(--text-secondary)] cursor-pointer"
+            aria-label="More navigation"
+          >
+            <Menu size={16} />
+            <span>More</span>
+          </button>
+        </nav>
+
+        {/* ── Fixed Clean Footer (Desktop/Tablet) ── */}
+        <footer className="hidden md:flex min-h-10 shrink-0 bg-[var(--white)] border-t border-[var(--border)] px-4 sm:px-6 py-2 flex-wrap items-center justify-between gap-2 z-10">
           <div className="flex items-center gap-2.5 sm:gap-3 text-xs">
-            <span className="font-bold text-[#111318] tracking-tight">{shopInfo?.shopName || "BILZET"}</span>
-            <span className="h-3.5 w-px bg-[#D8D9DE]" aria-hidden="true" />
-            <span className="text-[#7C7F8A] font-normal">© 2026 BILZET ERP. All rights reserved.</span>
+            <span className="font-semibold text-[var(--black)] tracking-tight">{shopInfo?.shopName || "BILZET"}</span>
+            <span className="h-3.5 w-px bg-[var(--border)]" aria-hidden="true" />
+            <span className="text-[var(--text-secondary)] font-normal">© 2026 BILZET ERP. All rights reserved.</span>
           </div>
-          <nav className="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] font-medium text-[#636674]">
-            <Link to="/about-us" className="hover:text-[#111318] transition">
+          <nav className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-medium text-[var(--text-secondary)]">
+            <Link to="/about-us" className="hover:text-[var(--black)] transition">
               About Us
             </Link>
-            <Link to="/contact-us" className="hover:text-[#111318] transition">
+            <Link to="/contact-us" className="hover:text-[var(--black)] transition">
               Contact Us
             </Link>
-            <Link to="/privacy-policy" className="hover:text-[#111318] transition">
+            <Link to="/privacy-policy" className="hover:text-[var(--black)] transition">
               Privacy Policy
             </Link>
-            <Link to="/terms-and-conditions" className="hover:text-[#111318] transition">
+            <Link to="/terms-and-conditions" className="hover:text-[var(--black)] transition">
               Terms &amp; Conditions
             </Link>
-            <Link to="/refund-policy" className="hover:text-[#111318] transition">
+            <Link to="/refund-policy" className="hover:text-[var(--black)] transition">
               Refund &amp; Cancellation Policy
             </Link>
           </nav>

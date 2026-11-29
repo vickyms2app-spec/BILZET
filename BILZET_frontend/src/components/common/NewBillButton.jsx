@@ -30,9 +30,9 @@ export default function NewBillButton({
   };
 
   const sizeClasses = {
-    sm: "p-2 sm:px-3.5 sm:py-1.5 text-xs gap-1.5 rounded-full min-h-[36px] min-w-[36px]",
-    md: "px-3.5 py-2 sm:px-4 sm:py-2 text-xs font-bold gap-2 rounded-full min-h-[38px]",
-    lg: "px-4 py-2 sm:px-6 sm:py-2.5 text-sm font-bold gap-2.5 rounded-full min-h-[42px]",
+    sm: "p-2 sm:px-3 sm:py-1.5 text-xs gap-1.5 rounded-[var(--radius-control)] min-h-[36px] min-w-[36px]",
+    md: "px-3.5 py-2 text-xs sm:text-sm font-semibold gap-2 rounded-[var(--radius-control)] min-h-[38px]",
+    lg: "px-4 py-2 sm:px-5 sm:py-2.5 text-sm font-semibold gap-2 rounded-[var(--radius-control)] min-h-[44px]",
   };
 
   const iconSizes = {
@@ -46,22 +46,21 @@ export default function NewBillButton({
       type="button"
       onClick={handleClick}
       aria-label={label}
-      className={`group relative inline-flex items-center justify-center font-bold tracking-tight text-white bg-[#12151C] hover:bg-black transition-all duration-200 ease-out cursor-pointer select-none border border-black/10 shadow-[0_4px_14px_rgba(0,0,0,0.15)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.25)] hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5BF07B] focus-visible:ring-offset-2 ${
+      className={`group relative inline-flex items-center justify-center font-semibold tracking-tight text-[var(--white)] bg-[var(--green-700)] hover:bg-[var(--green-800)] transition-colors duration-150 cursor-pointer select-none border border-[var(--green-700)] hover:border-[var(--green-800)] ${
         sizeClasses[size] || sizeClasses.md
       } ${fullWidth ? "w-full" : ""} ${className}`}
       {...props}
     >
-      {/* Icon with gentle movement/scale effect on hover */}
       <FilePlus
         size={iconSizes[size] || 16}
-        strokeWidth={2.4}
-        className="shrink-0 text-[#5BF07B] transition-transform duration-200 ease-out group-hover:scale-110 group-hover:rotate-3"
+        strokeWidth={2.2}
+        className="shrink-0 text-[var(--white)]"
       />
 
       <span className={fullWidth ? "truncate" : "hidden sm:inline truncate"}>{label}</span>
 
       {showShortcut && (
-        <span className="hidden md:inline ml-1 px-1.5 py-0.5 rounded-full bg-white/15 text-[10px] font-mono font-bold tracking-wider text-[#5BF07B] shadow-2xs group-hover:bg-white/20 transition-colors">
+        <span className="hidden md:inline ml-1 px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-mono font-semibold tracking-wider text-[var(--white)]">
           {shortcutText}
         </span>
       )}
