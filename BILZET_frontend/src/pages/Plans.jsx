@@ -870,7 +870,7 @@ export default function Plans() {
             <button
               type="button"
               onClick={() => navigate("/team")}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer"
             >
               <Users className="w-3.5 h-3.5 text-[var(--green-600)]" />
               <span>Manage Team &amp; Sub-Users</span>
@@ -1155,7 +1155,7 @@ export default function Plans() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           6. PRODUCTION BILLING NOTE
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--surface-soft)] border-l-4 border-[var(--green-700)] rounded-r-[20px] border-y border-r border-[var(--border)] p-5 shadow-2xs">
+      <div className="bg-[var(--surface-soft)] border-l-4 border-[var(--green-700)] rounded-r-[20px] border-y border-r border-[var(--border)] p-5">
         <h4 className="text-xs font-bold text-[var(--black)] mb-1 font-heading">
           Production billing note
         </h4>
@@ -1226,7 +1226,7 @@ export default function Plans() {
                         onClick={() => setCheckoutModal((prev) => ({ ...prev, plan: p }))}
                         className={`flex-1 py-1.5 px-3 rounded-full text-xs font-bold transition-all ${
                           isSelected
-                            ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
+                            ? "bg-[var(--green-700)] text-[var(--green-600)]"
                             : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                         }`}
                       >
@@ -1237,7 +1237,7 @@ export default function Plans() {
                 </div>
               )}
 
-              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-between shadow-2xs">
+              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-1.5">
                     <p className="font-bold text-[var(--black)]">{checkoutModal.plan.name}</p>

@@ -288,7 +288,7 @@ export default function NotificationBell({ theme = "light" }) {
                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                     : statusMessage.type === "error"
                     ? "bg-rose-50 text-rose-700 border border-rose-200"
-                    : "bg-slate-100 text-slate-700 border border-slate-200"
+                    : "bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)]"
                 }`}
               >
                 {statusMessage.type === "success" ? (
@@ -301,14 +301,14 @@ export default function NotificationBell({ theme = "light" }) {
             )}
 
             {/* Filter Tabs */}
-            <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-slate-200/60">
+            <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-[var(--border)]">
               <button
                 type="button"
                 onClick={() => setActiveTab("all")}
                 className={`flex-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition ${
                   activeTab === "all"
-                    ? "bg-white text-[var(--green-700)] shadow-xs border border-slate-200/80"
-                    : "text-slate-500 hover:text-slate-800 hover:bg-slate-100/60"
+                    ? "bg-white text-[var(--green-700)] border border-[var(--border)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                 }`}
               >
                 All Activity
@@ -318,8 +318,8 @@ export default function NotificationBell({ theme = "light" }) {
                 onClick={() => setActiveTab("invitations")}
                 className={`flex-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1.5 ${
                   activeTab === "invitations"
-                    ? "bg-white text-[var(--green-700)] shadow-xs border border-slate-200/80"
-                    : "text-slate-500 hover:text-slate-800 hover:bg-slate-100/60"
+                    ? "bg-white text-[var(--green-700)] border border-[var(--border)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)]"
                 }`}
               >
                 <span>Invitations</span>
@@ -337,10 +337,10 @@ export default function NotificationBell({ theme = "light" }) {
             {activeTab === "invitations" ? (
               // Invitations Tab
               invitations.length === 0 ? (
-                <div className="py-8 text-center text-xs text-slate-400">
+                <div className="py-8 text-center text-xs text-[var(--text-muted)]">
                   <Inbox size={26} className="mx-auto text-slate-300 mb-2" />
-                  <p className="font-semibold text-slate-700">No pending invitations</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="font-semibold text-[var(--text-secondary)]">No pending invitations</p>
+                  <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                     When an admin invites you to a store, it will appear here.
                   </p>
                 </div>
@@ -348,7 +348,7 @@ export default function NotificationBell({ theme = "light" }) {
                 invitations.map((inv) => (
                   <div
                     key={inv.id}
-                    className="p-3 my-1 rounded-xl bg-slate-50/90 border border-slate-200/90 hover:border-[var(--green-600)]/30 transition"
+                    className="p-3 my-1 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] hover:border-[var(--green-600)]/30 transition"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -356,7 +356,7 @@ export default function NotificationBell({ theme = "light" }) {
                           <Building2 size={16} />
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-slate-800">
+                          <p className="text-xs font-bold text-[var(--black)]">
                             {inv.business?.name || "Business Workspace"}
                           </p>
                           <div className="flex items-center gap-1.5 mt-0.5">
@@ -364,25 +364,25 @@ export default function NotificationBell({ theme = "light" }) {
                               {inv.role}
                             </span>
                             {inv.department && (
-                              <span className="text-[10px] text-slate-500 font-medium">
+                              <span className="text-[10px] text-[var(--text-secondary)] font-medium">
                                 • {inv.department}
                               </span>
                             )}
                           </div>
                         </div>
                       </div>
-                      <span className="text-[10px] font-mono text-slate-400">
+                      <span className="text-[10px] font-mono text-[var(--text-muted)]">
                         {new Date(inv.createdAt).toLocaleDateString()}
                       </span>
                     </div>
 
                     {inv.message && (
-                      <p className="mt-2 text-[11px] text-slate-600 bg-white p-2 rounded-lg border border-slate-100 italic">
+                      <p className="mt-2 text-[11px] text-[var(--text-secondary)] bg-white p-2 rounded-lg border border-[var(--border)] italic">
                         &quot;{inv.message}&quot;
                       </p>
                     )}
 
-                    <div className="mt-2 text-[10px] text-slate-400 flex items-center justify-between">
+                    <div className="mt-2 text-[10px] text-[var(--text-muted)] flex items-center justify-between">
                       <span>Invited by: {inv.inviter?.name || inv.inviter?.email || "Store Admin"}</span>
                       {inv.expiresAt && (
                         <span>Expires: {new Date(inv.expiresAt).toLocaleDateString()}</span>
@@ -390,12 +390,12 @@ export default function NotificationBell({ theme = "light" }) {
                     </div>
 
                     {/* Action buttons */}
-                    <div className="mt-3 flex items-center gap-2 pt-2 border-t border-slate-200/60">
+                    <div className="mt-3 flex items-center gap-2 pt-2 border-t border-[var(--border)]">
                       <button
                         type="button"
                         onClick={() => handleAcceptInvite(inv)}
                         disabled={actionLoadingId === inv.id}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs disabled:opacity-50 cursor-pointer"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                       >
                         {actionLoadingId === inv.id ? (
                           <RefreshCw size={13} className="animate-spin" />
@@ -408,7 +408,7 @@ export default function NotificationBell({ theme = "light" }) {
                         type="button"
                         onClick={() => handleDeclineInvite(inv)}
                         disabled={actionLoadingId === inv.id}
-                        className="py-1.5 px-3 rounded-lg bg-slate-200/70 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
+                        className="py-1.5 px-3 rounded-lg bg-slate-200/70 hover:bg-rose-50 hover:text-rose-600 text-[var(--text-secondary)] text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
                       >
                         <X size={13} />
                       </button>
@@ -419,18 +419,18 @@ export default function NotificationBell({ theme = "light" }) {
             ) : (
               // All Activity Tab
               notifications.length === 0 ? (
-                <div className="py-8 text-center text-xs text-slate-400">
+                <div className="py-8 text-center text-xs text-[var(--text-muted)]">
                   <CheckCircle2 size={24} className="mx-auto text-emerald-500 mb-1.5 opacity-80" />
-                  <p className="font-semibold text-slate-700">All caught up</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">No unread notifications</p>
+                  <p className="font-semibold text-[var(--text-secondary)]">All caught up</p>
+                  <p className="text-[11px] text-[var(--text-muted)] mt-0.5">No unread notifications</p>
                 </div>
               ) : (
                 notifications.map((n) => (
                   <div
                     key={n.id}
                     onClick={() => handleNotificationClick(n)}
-                    className={`py-2.5 px-2.5 rounded-xl cursor-pointer transition flex items-start gap-2.5 my-0.5 ${
-                      !n.isRead ? "bg-[var(--green-50)]/50 hover:bg-[var(--green-50)]" : "hover:bg-slate-50"
+                    className={`py-2.5 px-2.5 rounded-[var(--radius-control)] cursor-pointer transition flex items-start gap-2.5 my-0.5 ${
+                      !n.isRead ? "bg-[var(--green-50)]/50 hover:bg-[var(--green-50)]" : "hover:bg-[var(--surface-soft)]"
                     }`}
                   >
                     <div className="mt-0.5">
@@ -446,19 +446,19 @@ export default function NotificationBell({ theme = "light" }) {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <p className={`text-xs ${!n.isRead ? "font-bold text-slate-900" : "font-medium text-slate-700"}`}>
+                        <p className={`text-xs ${!n.isRead ? "font-bold text-[var(--black)]" : "font-medium text-[var(--text-secondary)]"}`}>
                           {n.title}
                         </p>
                         {!n.isRead && (
                           <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-700)] shrink-0" />
                         )}
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-snug mt-0.5">{n.message}</p>
-                      <span className="text-[10px] text-slate-400 mt-1 block font-mono">
+                      <p className="text-[11px] text-[var(--text-secondary)] leading-snug mt-0.5">{n.message}</p>
+                      <span className="text-[10px] text-[var(--text-muted)] mt-1 block font-mono">
                         {new Date(n.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </span>
                     </div>
-                    <ArrowUpRight size={13} className="text-slate-400 shrink-0 mt-1" />
+                    <ArrowUpRight size={13} className="text-[var(--text-muted)] shrink-0 mt-1" />
                   </div>
                 ))
               )
@@ -466,12 +466,12 @@ export default function NotificationBell({ theme = "light" }) {
           </div>
 
           {/* Footer */}
-          <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+          <div className="p-2.5 bg-[var(--surface-soft)] border-t border-[var(--border)] flex items-center justify-between text-[10px] text-[var(--text-muted)]">
             <span>BILZET Realtime In-App Notification Engine</span>
             <button
               type="button"
               onClick={fetchNotificationData}
-              className="hover:text-slate-700 transition flex items-center gap-1 cursor-pointer"
+              className="hover:text-[var(--text-secondary)] transition flex items-center gap-1 cursor-pointer"
             >
               <RefreshCw size={11} className={loading ? "animate-spin" : ""} />
               <span>Refresh</span>

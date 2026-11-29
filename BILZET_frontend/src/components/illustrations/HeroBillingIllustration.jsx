@@ -4,7 +4,7 @@ export default function HeroBillingIllustration({ className = "w-full max-w-md h
   return (
     <div className={`relative select-none ${className}`}>
       {/* Background radial glow */}
-      <div className="absolute -inset-4 bg-gradient-to-tr from-cyan-500/20 via-blue-600/15 to-indigo-500/20 rounded-3xl blur-2xl -z-10 animate-pulse" />
+      <div className="absolute -inset-4 bg-gradient-to-tr from-cyan-500/20 via-blue-600/15 to-indigo-500/20 rounded-[var(--radius-panel)] blur-2xl -z-10 animate-pulse" />
 
       <svg
         viewBox="0 0 540 400"

@@ -666,7 +666,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[var(--green-700)] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[var(--green-700)] flex items-center justify-center shrink-0">
             <PageIcon size={20} strokeWidth={2} />
           </div>
           <div>
@@ -682,7 +682,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
         <button
           type="button"
           onClick={pageMeta.onAction}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] font-medium bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-[13.5px] font-medium bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech self-start sm:self-auto"
         >
           <Plus size={15} strokeWidth={2.5} className="text-[var(--green-600)]" />
           <span>{pageMeta.actionLabel}</span>
@@ -690,13 +690,13 @@ export default function Purchases({ defaultTab = "invoices" }) {
       </div>
 
       {/* â”€â”€ Module Sub-Navigation Tabs â”€â”€ */}
-      <div className="flex items-center gap-1 p-1 bg-[#EDEDEF] rounded-xl border border-[var(--border)] w-full sm:w-auto overflow-x-auto shadow-2xs">
+      <div className="flex items-center gap-1 p-1 bg-[#EDEDEF] rounded-[var(--radius-control)] border border-[var(--border)] w-full sm:w-auto overflow-x-auto">
         <button
           type="button"
           onClick={() => navigate("/purchases")}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
             activeTab === "invoices"
-              ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+              ? "bg-[var(--green-700)] text-[var(--white)]"
               : "text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
@@ -718,7 +718,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           onClick={() => navigate("/purchases/orders")}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
             activeTab === "orders"
-              ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+              ? "bg-[var(--green-700)] text-[var(--white)]"
               : "text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
@@ -740,7 +740,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           onClick={() => navigate("/purchases/debit-notes")}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
             activeTab === "debitNotes"
-              ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+              ? "bg-[var(--green-700)] text-[var(--white)]"
               : "text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
@@ -761,7 +761,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
       {/* Notifications */}
       {message.text && (
         <div
-          className={`p-3.5 rounded-xl text-xs font-medium flex items-center gap-2 ${
+          className={`p-3.5 rounded-[var(--radius-control)] text-xs font-medium flex items-center gap-2 ${
             message.type === "success"
               ? "bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)]"
               : "bg-[var(--red-50)] border border-[#E5484D]/40 text-[var(--red-600)]"
@@ -793,7 +793,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 setSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-9 pr-3 py-2 text-[13.5px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)] placeholder-[#7C7F8A]/60"
+              className="w-full pl-9 pr-3 py-2 text-[13.5px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)] placeholder-[#7C7F8A]/60"
             />
           </div>
 
@@ -805,7 +805,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 setDateFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3 py-2 text-[13.5px] border border-[var(--border)] rounded-xl bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)] cursor-pointer"
+              className="px-3 py-2 text-[13.5px] border border-[var(--border)] rounded-[var(--radius-control)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)] cursor-pointer"
             >
               <option value="all">All Dates</option>
               <option value="today">Today</option>
@@ -821,7 +821,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             <button
               type="button"
               onClick={handleExportInvoices}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-[var(--radius-control)] transition cursor-pointer"
               title="Export filtered invoices as CSV"
             >
               <Download size={14} className="text-[var(--text-secondary)]" />
@@ -833,7 +833,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             type="button"
             onClick={loadData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-[var(--radius-control)] transition cursor-pointer"
             title="Refresh records"
           >
             <RefreshCw
@@ -1036,11 +1036,11 @@ export default function Purchases({ defaultTab = "invoices" }) {
         </div>
       ) : activeTab === "orders" ? (
         /* Purchase Orders Table */
-        <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
+        <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50/75 border-b border-slate-200/80 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   <th className="py-3 px-4">PO Number</th>
                   <th className="py-3 px-4">Supplier &amp; Company</th>
                   <th className="py-3 px-4">Expected Delivery</th>
@@ -1053,7 +1053,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               <tbody className="divide-y divide-slate-100">
                 {filteredOrders.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-slate-400">
+                    <td colSpan={7} className="py-12 text-center text-[var(--text-muted)]">
                       No purchase orders active. Generate a PO to dispatch to vendors.
                     </td>
                   </tr>
@@ -1065,7 +1065,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                       po.poNumber || po.id || `${supName}-${idx}`
                     );
                     return (
-                      <tr key={po.id} className="hover:bg-slate-50/60 transition">
+                      <tr key={po.id} className="hover:bg-[var(--surface-soft)] transition">
                         <td className="py-3 px-4 font-mono font-semibold text-[var(--green-700)]">
                           {po.poNumber || `PO-${po.id.slice(0, 6)}`}
                         </td>
@@ -1082,7 +1082,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                               {initial}
                             </div>
                             <div>
-                              <p className="font-semibold text-slate-800 leading-tight">
+                              <p className="font-semibold text-[var(--black)] leading-tight">
                                 {supName}
                               </p>
                               {po.supplier?.companyName ? (
@@ -1091,20 +1091,20 @@ export default function Purchases({ defaultTab = "invoices" }) {
                                   <span>{po.supplier.companyName}</span>
                                 </p>
                               ) : (
-                                <span className="text-[10px] text-slate-400">{po.supplier?.phone || ""}</span>
+                                <span className="text-[10px] text-[var(--text-muted)]">{po.supplier?.phone || ""}</span>
                               )}
                             </div>
                           </div>
                         </td>
-                      <td className="py-3 px-4 text-slate-500">
+                      <td className="py-3 px-4 text-[var(--text-secondary)]">
                         {po.expectedDelivery
                           ? new Date(po.expectedDelivery).toLocaleDateString()
                           : "Immediate"}
                       </td>
-                      <td className="py-3 px-4 text-right font-medium text-slate-700">
+                      <td className="py-3 px-4 text-right font-medium text-[var(--text-secondary)]">
                         {Array.isArray(po.items) ? po.items.length : 1} items
                       </td>
-                      <td className="py-3 px-4 text-right font-bold text-slate-800 tabular-nums">
+                      <td className="py-3 px-4 text-right font-bold text-[var(--black)] tabular-nums">
                         ₹{Number(po.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4">
@@ -1115,7 +1115,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                       <td className="py-3 px-4 text-center">
                         <button
                           onClick={() => handleConvertPO(po)}
-                          className="px-2.5 py-1 text-xs font-semibold rounded-xl bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 hover:bg-[#cbf7d4] transition inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-[var(--radius-control)] bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 hover:bg-[#cbf7d4] transition inline-flex items-center gap-1 cursor-pointer"
                           title="Convert to Purchase Invoice"
                         >
                           <span>Convert to Bill</span>
@@ -1140,7 +1140,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             </div>
             <button
               onClick={() => setShowDebitModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--green-700)] text-[var(--white)] hover:bg-black transition cursor-pointer shadow-fintech"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] text-[var(--white)] hover:bg-black transition cursor-pointer shadow-fintech"
             >
               <Plus size={13} className="text-[var(--green-600)]" />
               <span>Issue Debit Note</span>
@@ -1160,24 +1160,24 @@ export default function Purchases({ defaultTab = "invoices" }) {
               <tbody className="divide-y divide-[var(--border)]">
                 {filteredDebitNotes.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-12 text-center text-slate-400">
+                    <td colSpan={5} className="py-12 text-center text-[var(--text-muted)]">
                       No debit notes issued yet.
                     </td>
                   </tr>
                 ) : (
                   filteredDebitNotes.map((dn) => (
-                    <tr key={dn.id} className="hover:bg-slate-50/60 transition">
+                    <tr key={dn.id} className="hover:bg-[var(--surface-soft)] transition">
                       <td className="py-3 px-4 font-mono font-semibold text-rose-600">
                         {dn.debitNoteNumber || `DN-${dn.id.slice(0, 6)}`}
                       </td>
-                      <td className="py-3 px-4 font-mono text-slate-600">
+                      <td className="py-3 px-4 font-mono text-[var(--text-secondary)]">
                         {dn.referenceInvoice || "Direct Vendor Claim"}
                       </td>
-                      <td className="py-3 px-4 text-slate-700">{dn.reason || dn.notes || "Damaged goods return"}</td>
-                      <td className="py-3 px-4 text-right font-bold text-slate-800 tabular-nums">
+                      <td className="py-3 px-4 text-[var(--text-secondary)]">{dn.reason || dn.notes || "Damaged goods return"}</td>
+                      <td className="py-3 px-4 text-right font-bold text-[var(--black)] tabular-nums">
                         ₹{Number(dn.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
-                      <td className="py-3 px-4 text-slate-400">
+                      <td className="py-3 px-4 text-[var(--text-muted)]">
                         {new Date(dn.createdAt).toLocaleDateString()}
                       </td>
                     </tr>
@@ -1205,7 +1205,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             <button
               type="button"
               onClick={() => setShowInvoiceModal(false)}
-              className="px-4 py-2.5 rounded-xl border border-slate-200 font-medium text-slate-600 hover:bg-slate-100 transition text-xs"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition text-xs"
             >
               Cancel
             </button>
@@ -1213,7 +1213,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="invoice-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white font-semibold flex items-center gap-2 shadow-sm transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Save &amp; Update Inventory</span>
@@ -1233,21 +1233,21 @@ export default function Purchases({ defaultTab = "invoices" }) {
           className="space-y-4 text-xs"
         >
           {/* Supplier Section Header & Selector */}
-          <div className="bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/80 space-y-3">
+          <div className="bg-[var(--surface-soft)] p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-slate-800 flex items-center gap-1.5">
+              <span className="font-bold text-[var(--black)] flex items-center gap-1.5">
                 <Truck size={14} className="text-[var(--green-700)]" />
                 <span>Supplier Details</span>
               </span>
 
-              <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200 text-[11px] font-semibold">
+              <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-[var(--border)] text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setInvoiceSupplierMode("existing")}
                   className={`px-2.5 py-1 rounded transition ${
                     invoiceSupplierMode === "existing"
                       ? "bg-[var(--green-50)] text-[var(--black)] font-bold"
-                      : "text-slate-600 hover:text-slate-900"
+                      : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                   }`}
                 >
                   Select Existing
@@ -1258,7 +1258,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   className={`px-2.5 py-1 rounded transition ${
                     invoiceSupplierMode === "new"
                       ? "bg-[var(--green-50)] text-[var(--black)] font-bold"
-                      : "text-slate-600 hover:text-slate-900"
+                      : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                   }`}
                 >
                   + Add New Supplier
@@ -1272,7 +1272,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   required={invoiceSupplierMode === "existing"}
                   value={invoiceForm.supplierId}
                   onChange={(e) => setInvoiceForm({ ...invoiceForm, supplierId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
                 >
                   <option value="">Select Supplier from Directory</option>
                   {safeSuppliers.map((s) => (
@@ -1283,24 +1283,24 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 </select>
 
                 {selectedInvoiceSupplier && (
-                  <div className="p-2.5 bg-white rounded-lg border border-slate-200/70 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                  <div className="p-2.5 bg-white rounded-lg border border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                     <div>
-                      <span className="text-slate-400 block text-[10px]">Supplier Name</span>
-                      <strong className="text-slate-800">{selectedInvoiceSupplier.name}</strong>
+                      <span className="text-[var(--text-muted)] block text-[10px]">Supplier Name</span>
+                      <strong className="text-[var(--black)]">{selectedInvoiceSupplier.name}</strong>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px]">Company Name</span>
+                      <span className="text-[var(--text-muted)] block text-[10px]">Company Name</span>
                       <strong className="text-[var(--green-700)]">
                         {selectedInvoiceSupplier.companyName || "—"}
                       </strong>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px]">Phone</span>
-                      <span className="text-slate-700">{selectedInvoiceSupplier.phone || "—"}</span>
+                      <span className="text-[var(--text-muted)] block text-[10px]">Phone</span>
+                      <span className="text-[var(--text-secondary)]">{selectedInvoiceSupplier.phone || "—"}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px]">GSTIN</span>
-                      <span className="text-slate-700 font-mono">
+                      <span className="text-[var(--text-muted)] block text-[10px]">GSTIN</span>
+                      <span className="text-[var(--text-secondary)] font-mono">
                         {selectedInvoiceSupplier.gstin || "—"}
                       </span>
                     </div>
@@ -1308,10 +1308,10 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 )}
               </div>
             ) : (
-              <div className="space-y-2.5 bg-white p-3 rounded-lg border border-slate-200">
+              <div className="space-y-2.5 bg-white p-3 rounded-lg border border-[var(--border)]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">
                       Supplier Name (Contact Person) <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -1325,12 +1325,12 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...invoiceForm.newSupplier, name: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
+                      className="w-full px-3 py-1.5 border border-[var(--border)] rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">
                       Company Name (Business Entity)
                     </label>
                     <input
@@ -1343,14 +1343,14 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...invoiceForm.newSupplier, companyName: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
+                      className="w-full px-3 py-1.5 border border-[var(--border)] rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Phone</label>
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">Phone</label>
                     <input
                       type="tel"
                       placeholder="10-digit mobile"
@@ -1361,11 +1361,11 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...invoiceForm.newSupplier, phone: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
+                      className="w-full px-3 py-1.5 border border-[var(--border)] rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">GSTIN</label>
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">GSTIN</label>
                     <input
                       type="text"
                       placeholder="15-digit GSTIN"
@@ -1379,11 +1379,11 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs uppercase font-mono"
+                      className="w-full px-3 py-1.5 border border-[var(--border)] rounded-lg outline-none focus:border-[var(--border)] text-xs uppercase font-mono"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Address</label>
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">Address</label>
                     <input
                       type="text"
                       placeholder="City / Address"
@@ -1394,7 +1394,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...invoiceForm.newSupplier, address: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
+                      className="w-full px-3 py-1.5 border border-[var(--border)] rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                 </div>
@@ -1405,7 +1405,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           {/* Invoice Meta */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">
+              <label className="block font-semibold text-[var(--text-secondary)] mb-1">
                 Vendor Bill / Invoice # <span className="text-rose-500">*</span>
               </label>
               <input
@@ -1416,19 +1416,19 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 onChange={(e) =>
                   setInvoiceForm({ ...invoiceForm, invoiceNumber: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
+                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] font-mono text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Invoice Date</label>
+              <label className="block font-semibold text-[var(--text-secondary)] mb-1">Invoice Date</label>
               <input
                 type="date"
                 value={invoiceForm.invoiceDate}
                 onChange={(e) =>
                   setInvoiceForm({ ...invoiceForm, invoiceDate: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
+                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
               />
             </div>
           </div>
@@ -1437,8 +1437,8 @@ export default function Purchases({ defaultTab = "invoices" }) {
           <div className="space-y-2 pt-1">
             <div className="flex items-center justify-between">
               <div>
-                <span className="font-bold text-slate-800">Purchased Products &amp; Quantities</span>
-                <p className="text-[10px] text-slate-400">
+                <span className="font-bold text-[var(--black)]">Purchased Products &amp; Quantities</span>
+                <p className="text-[10px] text-[var(--text-muted)]">
                   Select existing product or enter new item details manually
                 </p>
               </div>
@@ -1455,17 +1455,17 @@ export default function Purchases({ defaultTab = "invoices" }) {
             {invoiceForm.items.map((row, idx) => (
               <div
                 key={idx}
-                className="p-3 bg-slate-50/70 border border-slate-200/80 rounded-xl space-y-2"
+                className="p-3 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] space-y-2"
               >
                 <div className="grid grid-cols-12 gap-2 items-center">
                   <div className="col-span-5">
-                    <label className="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">
+                    <label className="block text-[10px] font-bold text-[var(--text-secondary)] uppercase mb-0.5">
                       Select or Type Product
                     </label>
                     <select
                       value={row.productId}
                       onChange={(e) => updateInvoiceItem(idx, "productId", e.target.value)}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs text-[var(--black)] font-medium"
                     >
                       <option value="">Manual Entry / Custom Item</option>
                       {safeProducts.map((p) => (
@@ -1478,7 +1478,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
                   <div className="col-span-7 flex items-center gap-2">
                     <div className="flex-1">
-                      <label className="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">
+                      <label className="block text-[10px] font-bold text-[var(--text-secondary)] uppercase mb-0.5">
                         Item Name
                       </label>
                       <input
@@ -1487,14 +1487,14 @@ export default function Purchases({ defaultTab = "invoices" }) {
                         placeholder="Product Name"
                         value={row.name}
                         onChange={(e) => updateInvoiceItem(idx, "name", e.target.value)}
-                        className="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 bg-white"
+                        className="w-full px-2 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--black)] bg-white"
                       />
                     </div>
                     {invoiceForm.items.length > 1 && (
                       <button
                         type="button"
                         onClick={() => removeInvoiceItem(idx)}
-                        className="text-slate-400 hover:text-rose-600 p-1.5 rounded hover:bg-rose-50 transition mt-4"
+                        className="text-[var(--text-muted)] hover:text-rose-600 p-1.5 rounded hover:bg-rose-50 transition mt-4"
                         title="Remove row"
                       >
                         <Trash2 size={14} />
@@ -1503,43 +1503,43 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-12 gap-2 items-center pt-1 border-t border-slate-200/50">
+                <div className="grid grid-cols-12 gap-2 items-center pt-1 border-t border-[var(--border)]">
                   <div className="col-span-3">
-                    <label className="block text-[10px] text-slate-500">SKU / Code</label>
+                    <label className="block text-[10px] text-[var(--text-secondary)]">SKU / Code</label>
                     <input
                       type="text"
                       placeholder="SKU"
                       value={row.sku || ""}
                       onChange={(e) => updateInvoiceItem(idx, "sku", e.target.value)}
-                      className="w-full px-2 py-1 rounded border border-slate-200 text-xs font-mono bg-white"
+                      className="w-full px-2 py-1 rounded border border-[var(--border)] text-xs font-mono bg-white"
                     />
                   </div>
 
                   <div className="col-span-3">
-                    <label className="block text-[10px] text-slate-500">Barcode</label>
+                    <label className="block text-[10px] text-[var(--text-secondary)]">Barcode</label>
                     <input
                       type="text"
                       placeholder="Barcode"
                       value={row.barcode || ""}
                       onChange={(e) => updateInvoiceItem(idx, "barcode", e.target.value)}
-                      className="w-full px-2 py-1 rounded border border-slate-200 text-xs font-mono bg-white"
+                      className="w-full px-2 py-1 rounded border border-[var(--border)] text-xs font-mono bg-white"
                     />
                   </div>
 
                   <div className="col-span-2">
-                    <label className="block text-[10px] text-slate-500">Qty</label>
+                    <label className="block text-[10px] text-[var(--text-secondary)]">Qty</label>
                     <input
                       type="number"
                       min="1"
                       required
                       value={row.quantity}
                       onChange={(e) => updateInvoiceItem(idx, "quantity", e.target.value)}
-                      className="w-full px-2 py-1 rounded border border-slate-200 text-right text-xs bg-white font-bold"
+                      className="w-full px-2 py-1 rounded border border-[var(--border)] text-right text-xs bg-white font-bold"
                     />
                   </div>
 
                   <div className="col-span-2">
-                    <label className="block text-[10px] text-slate-500">Cost Price (₹)</label>
+                    <label className="block text-[10px] text-[var(--text-secondary)]">Cost Price (₹)</label>
                     <input
                       type="number"
                       min="0"
@@ -1547,19 +1547,19 @@ export default function Purchases({ defaultTab = "invoices" }) {
                       required
                       value={row.purchasePrice}
                       onChange={(e) => updateInvoiceItem(idx, "purchasePrice", e.target.value)}
-                      className="w-full px-2 py-1 rounded border border-slate-200 text-right text-xs bg-white font-bold"
+                      className="w-full px-2 py-1 rounded border border-[var(--border)] text-right text-xs bg-white font-bold"
                     />
                   </div>
 
                   <div className="col-span-2">
-                    <label className="block text-[10px] text-slate-500">GST %</label>
+                    <label className="block text-[10px] text-[var(--text-secondary)]">GST %</label>
                     <input
                       type="number"
                       min="0"
                       max="100"
                       value={row.taxRate}
                       onChange={(e) => updateInvoiceItem(idx, "taxRate", Number(e.target.value))}
-                      className="w-full px-2 py-1 rounded border border-slate-200 text-right text-xs bg-white font-bold"
+                      className="w-full px-2 py-1 rounded border border-[var(--border)] text-right text-xs bg-white font-bold"
                     />
                   </div>
                 </div>
@@ -1568,12 +1568,12 @@ export default function Purchases({ defaultTab = "invoices" }) {
           </div>
 
           {/* Calculated Totals Bar */}
-          <div className="p-3 bg-[var(--green-50)]/70 rounded-xl border border-[var(--border)] flex items-center justify-between text-xs">
+          <div className="p-3 bg-[var(--green-50)]/70 rounded-[var(--radius-control)] border border-[var(--border)] flex items-center justify-between text-xs">
             <div className="space-y-0.5">
-              <span className="text-slate-600 block text-[11px]">
+              <span className="text-[var(--text-secondary)] block text-[11px]">
                 Subtotal: <strong>₹{invoiceSubtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
               </span>
-              <span className="text-slate-600 block text-[11px]">
+              <span className="text-[var(--text-secondary)] block text-[11px]">
                 GST Tax: <strong>₹{invoiceTaxTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
               </span>
             </div>
@@ -1589,13 +1589,13 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Payment Status</label>
+              <label className="block font-semibold text-[var(--text-secondary)] mb-1">Payment Status</label>
               <select
                 value={invoiceForm.paymentStatus}
                 onChange={(e) =>
                   setInvoiceForm({ ...invoiceForm, paymentStatus: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
+                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
               >
                 <option value="PAID">Fully Paid</option>
                 <option value="PARTIAL">Partially Paid</option>
@@ -1603,13 +1603,13 @@ export default function Purchases({ defaultTab = "invoices" }) {
               </select>
             </div>
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Remarks / Godown</label>
+              <label className="block font-semibold text-[var(--text-secondary)] mb-1">Remarks / Godown</label>
               <input
                 type="text"
                 placeholder="e.g. Received at Central Warehouse"
                 value={invoiceForm.notes}
                 onChange={(e) => setInvoiceForm({ ...invoiceForm, notes: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
+                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
               />
             </div>
           </div>
@@ -1632,7 +1632,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             <button
               type="button"
               onClick={() => setShowOrderModal(false)}
-              className="px-4 py-2.5 rounded-xl border border-slate-200 font-medium text-slate-600 hover:bg-slate-100 transition text-xs"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition text-xs"
             >
               Cancel
             </button>
@@ -1640,7 +1640,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="order-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white font-semibold flex items-center gap-2 shadow-sm transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Generate PO</span>
@@ -1650,21 +1650,21 @@ export default function Purchases({ defaultTab = "invoices" }) {
       >
         <form id="order-form" onSubmit={handleCreateOrder} className="space-y-4 text-xs">
           {/* Supplier Section Header & Selector */}
-          <div className="bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/80 space-y-3">
+          <div className="bg-[var(--surface-soft)] p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-slate-800 flex items-center gap-1.5">
+              <span className="font-bold text-[var(--black)] flex items-center gap-1.5">
                 <Truck size={14} className="text-[var(--green-700)]" />
                 <span>Supplier Details</span>
               </span>
 
-              <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200 text-[11px] font-semibold">
+              <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-[var(--border)] text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setOrderSupplierMode("existing")}
                   className={`px-2.5 py-1 rounded transition ${
                     orderSupplierMode === "existing"
                       ? "bg-[var(--green-50)] text-[var(--black)] font-bold"
-                      : "text-slate-600 hover:text-slate-900"
+                      : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                   }`}
                 >
                   Select Existing
@@ -1675,7 +1675,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   className={`px-2.5 py-1 rounded transition ${
                     orderSupplierMode === "new"
                       ? "bg-[var(--green-50)] text-[var(--black)] font-bold"
-                      : "text-slate-600 hover:text-slate-900"
+                      : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                   }`}
                 >
                   + Add New Supplier
@@ -1689,7 +1689,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   required={orderSupplierMode === "existing"}
                   value={orderForm.supplierId}
                   onChange={(e) => setOrderForm({ ...orderForm, supplierId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
                 >
                   <option value="">Select Supplier from Directory</option>
                   {safeSuppliers.map((s) => (
@@ -1700,24 +1700,24 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 </select>
 
                 {selectedOrderSupplier && (
-                  <div className="p-2.5 bg-white rounded-lg border border-slate-200/70 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                  <div className="p-2.5 bg-white rounded-lg border border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                     <div>
-                      <span className="text-slate-400 block text-[10px]">Supplier Name</span>
-                      <strong className="text-slate-800">{selectedOrderSupplier.name}</strong>
+                      <span className="text-[var(--text-muted)] block text-[10px]">Supplier Name</span>
+                      <strong className="text-[var(--black)]">{selectedOrderSupplier.name}</strong>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px]">Company Name</span>
+                      <span className="text-[var(--text-muted)] block text-[10px]">Company Name</span>
                       <strong className="text-[var(--green-700)]">
                         {selectedOrderSupplier.companyName || "—"}
                       </strong>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px]">Phone</span>
-                      <span className="text-slate-700">{selectedOrderSupplier.phone || "—"}</span>
+                      <span className="text-[var(--text-muted)] block text-[10px]">Phone</span>
+                      <span className="text-[var(--text-secondary)]">{selectedOrderSupplier.phone || "—"}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px]">GSTIN</span>
-                      <span className="text-slate-700 font-mono">
+                      <span className="text-[var(--text-muted)] block text-[10px]">GSTIN</span>
+                      <span className="text-[var(--text-secondary)] font-mono">
                         {selectedOrderSupplier.gstin || "—"}
                       </span>
                     </div>
@@ -1725,10 +1725,10 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 )}
               </div>
             ) : (
-              <div className="space-y-2.5 bg-white p-3 rounded-lg border border-slate-200">
+              <div className="space-y-2.5 bg-white p-3 rounded-lg border border-[var(--border)]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">
                       Supplier Name (Contact Person) <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -1742,12 +1742,12 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...orderForm.newSupplier, name: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
+                      className="w-full px-3 py-1.5 border border-[var(--border)] rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">
                       Company Name (Business Entity)
                     </label>
                     <input
@@ -1760,14 +1760,14 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...orderForm.newSupplier, companyName: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
+                      className="w-full px-3 py-1.5 border border-[var(--border)] rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Phone</label>
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">Phone</label>
                     <input
                       type="tel"
                       placeholder="10-digit mobile"
@@ -1778,11 +1778,11 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...orderForm.newSupplier, phone: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
+                      className="w-full px-3 py-1.5 border border-[var(--border)] rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">GSTIN</label>
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">GSTIN</label>
                     <input
                       type="text"
                       placeholder="15-digit GSTIN"
@@ -1796,11 +1796,11 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs uppercase font-mono"
+                      className="w-full px-3 py-1.5 border border-[var(--border)] rounded-lg outline-none focus:border-[var(--border)] text-xs uppercase font-mono"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Address</label>
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">Address</label>
                     <input
                       type="text"
                       placeholder="City / Address"
@@ -1811,7 +1811,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...orderForm.newSupplier, address: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
+                      className="w-full px-3 py-1.5 border border-[var(--border)] rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                 </div>
@@ -1820,7 +1820,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">
+            <label className="block font-semibold text-[var(--text-secondary)] mb-1">
               Expected Delivery Date
             </label>
             <input
@@ -1829,7 +1829,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               onChange={(e) =>
                 setOrderForm({ ...orderForm, expectedDelivery: e.target.value })
               }
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
+              className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
             />
           </div>
 
@@ -1837,8 +1837,8 @@ export default function Purchases({ defaultTab = "invoices" }) {
           <div className="space-y-2 pt-1">
             <div className="flex items-center justify-between">
               <div>
-                <span className="font-bold text-slate-800">Order Items</span>
-                <p className="text-[10px] text-slate-400">
+                <span className="font-bold text-[var(--black)]">Order Items</span>
+                <p className="text-[10px] text-[var(--text-muted)]">
                   Select existing product or enter new item details manually
                 </p>
               </div>
@@ -1855,17 +1855,17 @@ export default function Purchases({ defaultTab = "invoices" }) {
             {orderForm.items.map((row, idx) => (
               <div
                 key={idx}
-                className="p-3 bg-slate-50/70 border border-slate-200/80 rounded-xl space-y-2"
+                className="p-3 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] space-y-2"
               >
                 <div className="grid grid-cols-12 gap-2 items-center">
                   <div className="col-span-5">
-                    <label className="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">
+                    <label className="block text-[10px] font-bold text-[var(--text-secondary)] uppercase mb-0.5">
                       Select or Type Product
                     </label>
                     <select
                       value={row.productId}
                       onChange={(e) => updateOrderItem(idx, "productId", e.target.value)}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs text-[var(--black)] font-medium"
                     >
                       <option value="">Manual Entry / Custom Item</option>
                       {safeProducts.map((p) => (
@@ -1878,7 +1878,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
                   <div className="col-span-7 flex items-center gap-2">
                     <div className="flex-1">
-                      <label className="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">
+                      <label className="block text-[10px] font-bold text-[var(--text-secondary)] uppercase mb-0.5">
                         Item Name
                       </label>
                       <input
@@ -1887,14 +1887,14 @@ export default function Purchases({ defaultTab = "invoices" }) {
                         placeholder="Product Name"
                         value={row.name}
                         onChange={(e) => updateOrderItem(idx, "name", e.target.value)}
-                        className="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 bg-white"
+                        className="w-full px-2 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--black)] bg-white"
                       />
                     </div>
                     {orderForm.items.length > 1 && (
                       <button
                         type="button"
                         onClick={() => removeOrderItem(idx)}
-                        className="text-slate-400 hover:text-rose-600 p-1.5 rounded hover:bg-rose-50 transition mt-4"
+                        className="text-[var(--text-muted)] hover:text-rose-600 p-1.5 rounded hover:bg-rose-50 transition mt-4"
                         title="Remove row"
                       >
                         <Trash2 size={14} />
@@ -1903,43 +1903,43 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-12 gap-2 items-center pt-1 border-t border-slate-200/50">
+                <div className="grid grid-cols-12 gap-2 items-center pt-1 border-t border-[var(--border)]">
                   <div className="col-span-3">
-                    <label className="block text-[10px] text-slate-500">SKU</label>
+                    <label className="block text-[10px] text-[var(--text-secondary)]">SKU</label>
                     <input
                       type="text"
                       placeholder="SKU"
                       value={row.sku || ""}
                       onChange={(e) => updateOrderItem(idx, "sku", e.target.value)}
-                      className="w-full px-2 py-1 rounded border border-slate-200 text-xs font-mono bg-white"
+                      className="w-full px-2 py-1 rounded border border-[var(--border)] text-xs font-mono bg-white"
                     />
                   </div>
 
                   <div className="col-span-3">
-                    <label className="block text-[10px] text-slate-500">Barcode</label>
+                    <label className="block text-[10px] text-[var(--text-secondary)]">Barcode</label>
                     <input
                       type="text"
                       placeholder="Barcode"
                       value={row.barcode || ""}
                       onChange={(e) => updateOrderItem(idx, "barcode", e.target.value)}
-                      className="w-full px-2 py-1 rounded border border-slate-200 text-xs font-mono bg-white"
+                      className="w-full px-2 py-1 rounded border border-[var(--border)] text-xs font-mono bg-white"
                     />
                   </div>
 
                   <div className="col-span-2">
-                    <label className="block text-[10px] text-slate-500">Qty</label>
+                    <label className="block text-[10px] text-[var(--text-secondary)]">Qty</label>
                     <input
                       type="number"
                       min="1"
                       required
                       value={row.quantity}
                       onChange={(e) => updateOrderItem(idx, "quantity", e.target.value)}
-                      className="w-full px-2 py-1 rounded border border-slate-200 text-right text-xs bg-white font-bold"
+                      className="w-full px-2 py-1 rounded border border-[var(--border)] text-right text-xs bg-white font-bold"
                     />
                   </div>
 
                   <div className="col-span-2">
-                    <label className="block text-[10px] text-slate-500">Unit Price (₹)</label>
+                    <label className="block text-[10px] text-[var(--text-secondary)]">Unit Price (₹)</label>
                     <input
                       type="number"
                       min="0"
@@ -1947,19 +1947,19 @@ export default function Purchases({ defaultTab = "invoices" }) {
                       required
                       value={row.unitPrice}
                       onChange={(e) => updateOrderItem(idx, "unitPrice", e.target.value)}
-                      className="w-full px-2 py-1 rounded border border-slate-200 text-right text-xs bg-white font-bold"
+                      className="w-full px-2 py-1 rounded border border-[var(--border)] text-right text-xs bg-white font-bold"
                     />
                   </div>
 
                   <div className="col-span-2">
-                    <label className="block text-[10px] text-slate-500">GST %</label>
+                    <label className="block text-[10px] text-[var(--text-secondary)]">GST %</label>
                     <input
                       type="number"
                       min="0"
                       max="100"
                       value={row.taxRate}
                       onChange={(e) => updateOrderItem(idx, "taxRate", Number(e.target.value))}
-                      className="w-full px-2 py-1 rounded border border-slate-200 text-right text-xs bg-white font-bold"
+                      className="w-full px-2 py-1 rounded border border-[var(--border)] text-right text-xs bg-white font-bold"
                     />
                   </div>
                 </div>
@@ -1968,12 +1968,12 @@ export default function Purchases({ defaultTab = "invoices" }) {
           </div>
 
           {/* Calculated Totals Bar */}
-          <div className="p-3 bg-[var(--green-50)]/70 rounded-xl border border-[var(--border)] flex items-center justify-between text-xs">
+          <div className="p-3 bg-[var(--green-50)]/70 rounded-[var(--radius-control)] border border-[var(--border)] flex items-center justify-between text-xs">
             <div className="space-y-0.5">
-              <span className="text-slate-600 block text-[11px]">
+              <span className="text-[var(--text-secondary)] block text-[11px]">
                 Subtotal: <strong>₹{orderSubtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
               </span>
-              <span className="text-slate-600 block text-[11px]">
+              <span className="text-[var(--text-secondary)] block text-[11px]">
                 GST Tax: <strong>₹{orderTaxTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
               </span>
             </div>
@@ -1988,13 +1988,13 @@ export default function Purchases({ defaultTab = "invoices" }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">PO Instructions / Notes</label>
+            <label className="block font-semibold text-[var(--text-secondary)] mb-1">PO Instructions / Notes</label>
             <input
               type="text"
               placeholder="e.g. Deliver before 5 PM, fragile items included"
               value={orderForm.notes}
               onChange={(e) => setOrderForm({ ...orderForm, notes: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
+              className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
             />
           </div>
         </form>
@@ -2016,7 +2016,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             <button
               type="button"
               onClick={() => setShowDebitModal(false)}
-              className="px-4 py-2.5 rounded-xl border border-slate-200 font-medium text-slate-600 hover:bg-slate-100 transition text-xs"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition text-xs"
             >
               Cancel
             </button>
@@ -2024,7 +2024,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="debit-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold flex items-center gap-2 shadow-sm transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-rose-600 hover:bg-rose-700 text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Issue Debit Note</span>
@@ -2034,14 +2034,14 @@ export default function Purchases({ defaultTab = "invoices" }) {
       >
         <form id="debit-form" onSubmit={handleCreateDebitNote} className="space-y-4 text-xs">
           <div>
-            <label className="block font-semibold text-slate-700 mb-1.5">
+            <label className="block font-semibold text-[var(--text-secondary)] mb-1.5">
               Reference Purchase Invoice <span className="text-rose-500">*</span>
             </label>
             <select
               required
               value={debitForm.purchaseId}
               onChange={(e) => setDebitForm({ ...debitForm, purchaseId: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition"
             >
               <option value="">Select Invoice to debit</option>
               {safeInvoices.map((inv) => (
@@ -2053,9 +2053,9 @@ export default function Purchases({ defaultTab = "invoices" }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1.5">Claim Amount (₹) *</label>
+            <label className="block font-semibold text-[var(--text-secondary)] mb-1.5">Claim Amount (₹) *</label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">₹</span>
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] font-bold">₹</span>
               <input
                 type="number"
                 min="0"
@@ -2064,20 +2064,20 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 placeholder="0.00"
                 value={debitForm.amount}
                 onChange={(e) => setDebitForm({ ...debitForm, amount: e.target.value })}
-                className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition"
+                className="w-full pl-8 pr-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1.5">Reason for Return *</label>
+            <label className="block font-semibold text-[var(--text-secondary)] mb-1.5">Reason for Return *</label>
             <textarea
               rows="3"
               required
               placeholder="e.g. Defective items, rate difference, or damaged in transit"
               value={debitForm.reason}
               onChange={(e) => setDebitForm({ ...debitForm, reason: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition"
             />
           </div>
         </form>
@@ -2097,9 +2097,9 @@ export default function Purchases({ defaultTab = "invoices" }) {
           maxWidth="max-w-2xl"
           footer={
             <div className="w-full flex items-center justify-between">
-              <div className="text-xs text-slate-500 font-medium">
+              <div className="text-xs text-[var(--text-secondary)] font-medium">
                 Payment Status:{" "}
-                <span className="font-bold text-slate-800 uppercase">
+                <span className="font-bold text-[var(--black)] uppercase">
                   {selectedInvoice.paymentStatus || "PAID"}
                 </span>
               </div>
@@ -2111,12 +2111,12 @@ export default function Purchases({ defaultTab = "invoices" }) {
         >
           <div className="space-y-4 text-xs">
             {/* Supplier Banner */}
-            <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/70 grid grid-cols-2 gap-3">
+            <div className="p-3.5 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)] grid grid-cols-2 gap-3">
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase block">
+                <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase block">
                   Supplier Name
                 </span>
-                <p className="font-bold text-slate-900 mt-0.5">{selectedInvoice.supplier?.name || "—"}</p>
+                <p className="font-bold text-[var(--black)] mt-0.5">{selectedInvoice.supplier?.name || "—"}</p>
                 {selectedInvoice.supplier?.companyName && (
                   <p className="text-[var(--green-700)] font-medium flex items-center gap-1 mt-0.5">
                     <Building2 size={12} />
@@ -2125,12 +2125,12 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 )}
               </div>
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase block">
+                <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase block">
                   Contact Phone
                 </span>
-                <p className="font-medium text-slate-800 mt-0.5">{selectedInvoice.supplier?.phone || "—"}</p>
+                <p className="font-medium text-[var(--black)] mt-0.5">{selectedInvoice.supplier?.phone || "—"}</p>
                 {selectedInvoice.supplier?.gstin && (
-                  <span className="text-[11px] font-mono text-slate-500 block">
+                  <span className="text-[11px] font-mono text-[var(--text-secondary)] block">
                     GSTIN: {selectedInvoice.supplier.gstin}
                   </span>
                 )}
@@ -2139,10 +2139,10 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
             {/* Line Items Table */}
             <div>
-              <h4 className="font-bold text-slate-800 mb-2">Invoice Line Items</h4>
-              <div className="border border-slate-200 rounded-xl overflow-hidden">
+              <h4 className="font-bold text-[var(--black)] mb-2">Invoice Line Items</h4>
+              <div className="border border-[var(--border)] rounded-[var(--radius-control)] overflow-hidden">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 border-b border-slate-200/80 text-[10px] font-bold text-slate-500 uppercase">
+                  <thead className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[10px] font-bold text-[var(--text-secondary)] uppercase">
                     <tr>
                       <th className="py-2.5 px-3">Item Name</th>
                       <th className="py-2.5 px-3 text-right">Quantity</th>
@@ -2154,10 +2154,10 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   <tbody className="divide-y divide-slate-100">
                     {(selectedInvoice.items || []).map((it, idx) => (
                       <tr key={idx}>
-                        <td className="py-2.5 px-3 font-semibold text-slate-800">
+                        <td className="py-2.5 px-3 font-semibold text-[var(--black)]">
                           {it.product?.name || it.name || "Item"}
                           {it.product?.sku && (
-                            <span className="text-[10px] font-mono text-slate-400 ml-1">
+                            <span className="text-[10px] font-mono text-[var(--text-muted)] ml-1">
                               [{it.product.sku}]
                             </span>
                           )}
@@ -2166,10 +2166,10 @@ export default function Purchases({ defaultTab = "invoices" }) {
                         <td className="py-2.5 px-3 text-right tabular-nums">
                           ₹{Number(it.purchasePrice || it.rate || 0).toLocaleString("en-IN")}
                         </td>
-                        <td className="py-2.5 px-3 text-right tabular-nums text-slate-500">
+                        <td className="py-2.5 px-3 text-right tabular-nums text-[var(--text-secondary)]">
                           {it.gstRate || it.taxRate || 0}%
                         </td>
-                        <td className="py-2.5 px-3 text-right font-bold text-slate-900 tabular-nums">
+                        <td className="py-2.5 px-3 text-right font-bold text-[var(--black)] tabular-nums">
                           ₹{Number(it.total || (it.quantity || 1) * (it.purchasePrice || 0)).toLocaleString("en-IN")}
                         </td>
                       </tr>
@@ -2180,8 +2180,8 @@ export default function Purchases({ defaultTab = "invoices" }) {
             </div>
 
             {/* Total Financial Summary */}
-            <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-700">Total Purchase Value:</span>
+            <div className="p-3 bg-[var(--surface-soft)] rounded-[var(--radius-control)] flex items-center justify-between text-xs">
+              <span className="font-semibold text-[var(--text-secondary)]">Total Purchase Value:</span>
               <span className="text-base font-bold text-[var(--black)] tabular-nums">
                 ₹{Number(selectedInvoice.totalAmount || selectedInvoice.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
               </span>

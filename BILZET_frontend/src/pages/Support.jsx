@@ -345,7 +345,7 @@ export default function Support() {
               href={`https://wa.me/${rawPhone}?text=${encodeURIComponent("Hello BILZET Support, I need assistance with my billing system.")}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebc57] text-white px-3.5 py-2 rounded-xl font-bold text-xs shadow transition active:scale-95"
+              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebc57] text-white px-3.5 py-2 rounded-[var(--radius-control)] font-bold text-xs shadow transition active:scale-95"
             >
               <MessageCircle size={14} />
               <span>WhatsApp Care</span>
@@ -367,8 +367,8 @@ export default function Support() {
             statusFilter === "ALL" && activeTab === "tickets" ? "ring-2 ring-blue-500" : ""
           }`}
         >
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Tickets</p>
-          <p className="text-2xl font-bold text-slate-900 mt-1 font-mono">{totalTickets}</p>
+          <p className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Total Tickets</p>
+          <p className="text-2xl font-bold text-[var(--black)] mt-1 font-mono">{totalTickets}</p>
           <span className="text-[11px] text-[var(--green-700)] font-medium mt-0.5 block">All logged inquiries</span>
         </div>
 
@@ -381,7 +381,7 @@ export default function Support() {
             statusFilter === "OPEN" && activeTab === "tickets" ? "ring-2 ring-rose-500" : ""
           }`}
         >
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Open Tickets</p>
+          <p className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Open Tickets</p>
           <p className="text-2xl font-bold text-rose-600 mt-1 font-mono">{openTickets}</p>
           <span className="text-[11px] text-rose-500 font-medium mt-0.5 block">Awaiting response</span>
         </div>
@@ -395,7 +395,7 @@ export default function Support() {
             statusFilter === "PENDING" && activeTab === "tickets" ? "ring-2 ring-amber-500" : ""
           }`}
         >
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Pending Tickets</p>
+          <p className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Pending Tickets</p>
           <p className="text-2xl font-bold text-amber-600 mt-1 font-mono">{pendingTickets}</p>
           <span className="text-[11px] text-amber-600 font-medium mt-0.5 block">Customer follow-up</span>
         </div>
@@ -409,7 +409,7 @@ export default function Support() {
             statusFilter === "RESOLVED" && activeTab === "tickets" ? "ring-2 ring-emerald-500" : ""
           }`}
         >
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Resolved Tickets</p>
+          <p className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Resolved Tickets</p>
           <p className="text-2xl font-bold text-emerald-600 mt-1 font-mono">{resolvedTickets}</p>
           <span className="text-[11px] text-emerald-600 font-medium mt-0.5 block">Solution provided</span>
         </div>
@@ -423,22 +423,22 @@ export default function Support() {
             statusFilter === "CLOSED" && activeTab === "tickets" ? "ring-2 ring-purple-500" : ""
           }`}
         >
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Closed Tickets</p>
-          <p className="text-2xl font-bold text-slate-700 mt-1 font-mono">{closedTickets}</p>
-          <span className="text-[11px] text-slate-500 font-medium mt-0.5 block">Archived / Complete</span>
+          <p className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Closed Tickets</p>
+          <p className="text-2xl font-bold text-[var(--text-secondary)] mt-1 font-mono">{closedTickets}</p>
+          <span className="text-[11px] text-[var(--text-secondary)] font-medium mt-0.5 block">Archived / Complete</span>
         </div>
       </div>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           NAVIGATION TABS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="flex border-b border-slate-200 space-x-6">
+      <div className="flex border-b border-[var(--border)] space-x-6">
         <button
           onClick={() => setActiveTab("tickets")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "tickets"
               ? "border-[var(--green-700)] text-[var(--green-700)]"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
           <LifeBuoy size={14} />
@@ -450,7 +450,7 @@ export default function Support() {
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "new_ticket"
               ? "border-[var(--green-700)] text-[var(--green-700)]"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
           <Plus size={14} />
@@ -462,7 +462,7 @@ export default function Support() {
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "faq"
               ? "border-[var(--green-700)] text-[var(--green-700)]"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
           <HelpCircle size={14} />
@@ -474,7 +474,7 @@ export default function Support() {
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "contact"
               ? "border-[var(--green-700)] text-[var(--green-700)]"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
           <Phone size={14} />
@@ -490,7 +490,7 @@ export default function Support() {
           {/* Filters Bar */}
           <div className="card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="search-field flex-1 min-w-[220px] max-w-sm">
-              <Search size={14} className="text-slate-400 shrink-0" />
+              <Search size={14} className="text-[var(--text-muted)] shrink-0" />
               <input
                 placeholder="Search ticket ID, subject, customer..."
                 value={searchQuery}
@@ -503,7 +503,7 @@ export default function Support() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-700 outline-none"
+                className="px-2.5 py-1.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] font-semibold text-[var(--text-secondary)] outline-none"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="OPEN">Open</option>
@@ -516,7 +516,7 @@ export default function Support() {
               <select
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
-                className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-700 outline-none"
+                className="px-2.5 py-1.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] font-semibold text-[var(--text-secondary)] outline-none"
               >
                 <option value="ALL">All Priorities</option>
                 <option value="Urgent">Urgent</option>
@@ -529,7 +529,7 @@ export default function Support() {
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-700 outline-none"
+                className="px-2.5 py-1.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] font-semibold text-[var(--text-secondary)] outline-none"
               >
                 <option value="ALL">All Categories</option>
                 <option value="Hardware & Printers">Hardware &amp; Printers</option>
@@ -558,7 +558,7 @@ export default function Support() {
           <div className="card p-0 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 border-b border-slate-100 text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                <thead className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   <tr>
                     <th className="py-3 px-4">Ticket ID</th>
                     <th className="py-3 px-4">Customer</th>
@@ -573,10 +573,10 @@ export default function Support() {
                 <tbody className="divide-y divide-slate-100 bg-white">
                   {filteredTickets.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="py-12 text-center text-slate-400">
+                      <td colSpan={8} className="py-12 text-center text-[var(--text-muted)]">
                         <LifeBuoy size={24} className="mx-auto mb-2 text-slate-300" />
-                        <p className="font-semibold text-slate-700">No support tickets match the selected filters</p>
-                        <p className="text-xs text-slate-400 mt-0.5">
+                        <p className="font-semibold text-[var(--text-secondary)]">No support tickets match the selected filters</p>
+                        <p className="text-xs text-[var(--text-muted)] mt-0.5">
                           Try adjusting your search criteria or create a new support ticket.
                         </p>
                       </td>
@@ -590,7 +590,7 @@ export default function Support() {
                           ? "bg-amber-50 text-amber-700 border-amber-200"
                           : ticket.priority === "Medium"
                           ? "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
-                          : "bg-slate-100 text-slate-700 border-slate-200";
+                          : "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)]";
 
                       const statusColor =
                         ticket.status === "OPEN"
@@ -599,26 +599,26 @@ export default function Support() {
                           ? "bg-amber-50 text-amber-700 border-amber-200"
                           : ticket.status === "RESOLVED"
                           ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                          : "bg-slate-100 text-slate-600 border-slate-200";
+                          : "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)]";
 
                       return (
                         <tr
                           key={ticket.id}
-                          className="hover:bg-slate-50/70 transition cursor-pointer"
+                          className="hover:bg-[var(--surface-soft)] transition cursor-pointer"
                           onClick={() => setSelectedTicket(ticket)}
                         >
                           <td className="py-3 px-4 font-mono font-bold text-[var(--green-700)]">
                             {ticket.id}
                           </td>
-                          <td className="py-3 px-4 font-semibold text-slate-900">
+                          <td className="py-3 px-4 font-semibold text-[var(--black)]">
                             {ticket.customer}
-                            <span className="block text-[10px] text-slate-400 font-normal">
+                            <span className="block text-[10px] text-[var(--text-muted)] font-normal">
                               {ticket.phone}
                             </span>
                           </td>
                           <td className="py-3 px-4 max-w-xs">
-                            <p className="font-semibold text-slate-800 truncate">{ticket.subject}</p>
-                            <span className="text-[10px] text-slate-500 font-medium">
+                            <p className="font-semibold text-[var(--black)] truncate">{ticket.subject}</p>
+                            <span className="text-[10px] text-[var(--text-secondary)] font-medium">
                               {ticket.category}
                             </span>
                           </td>
@@ -636,10 +636,10 @@ export default function Support() {
                               {ticket.status}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-slate-600 font-medium">
+                          <td className="py-3 px-4 text-[var(--text-secondary)] font-medium">
                             {ticket.assignedStaff}
                           </td>
-                          <td className="py-3 px-4 font-mono text-[11px] text-slate-500">
+                          <td className="py-3 px-4 font-mono text-[11px] text-[var(--text-secondary)]">
                             {new Date(ticket.updatedAt).toLocaleDateString("en-IN", {
                               day: "2-digit",
                               month: "short",
@@ -674,15 +674,15 @@ export default function Support() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "new_ticket" && (
         <div className="card max-w-2xl mx-auto p-6 space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="text-base font-bold text-slate-900">Create Support Ticket</h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+          <div className="border-b border-[var(--border)] pb-3">
+            <h3 className="text-base font-bold text-[var(--black)]">Create Support Ticket</h3>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Submit your issue or request directly to our customer engineering team
             </p>
           </div>
 
           {submitted && (
-            <div className="p-3.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-semibold flex items-center gap-2">
+            <div className="p-3.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2">
               <CheckCircle2 size={16} className="text-emerald-600" />
               <span>Ticket logged successfully! Our team will respond shortly.</span>
             </div>
@@ -691,49 +691,49 @@ export default function Support() {
           <form onSubmit={handleTicketSubmit} className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Customer / Store Name</label>
+                <label className="block font-bold text-[var(--text-secondary)] mb-1">Customer / Store Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Garden Greens Mart"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)]"
+                  className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-700)]"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Contact Phone Number</label>
+                <label className="block font-bold text-[var(--text-secondary)] mb-1">Contact Phone Number</label>
                 <input
                   type="tel"
                   required
                   placeholder="e.g. +91 98765 43210"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)]"
+                  className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-700)]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Ticket Subject *</label>
+              <label className="block font-bold text-[var(--text-secondary)] mb-1">Ticket Subject *</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. Need assistance with barcode scanner driver setup"
                 value={ticketSubject}
                 onChange={(e) => setTicketSubject(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)]"
+                className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-700)]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Category</label>
+                <label className="block font-bold text-[var(--text-secondary)] mb-1">Category</label>
                 <select
                   value={ticketCategory}
                   onChange={(e) => setTicketCategory(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white font-semibold outline-none"
+                  className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-white font-semibold outline-none"
                 >
                   <option value="Hardware & Printers">Hardware &amp; Thermal Printers</option>
                   <option value="Billing & Invoices">Billing &amp; Invoices</option>
@@ -743,11 +743,11 @@ export default function Support() {
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Priority Level</label>
+                <label className="block font-bold text-[var(--text-secondary)] mb-1">Priority Level</label>
                 <select
                   value={ticketPriority}
                   onChange={(e) => setTicketPriority(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white font-semibold outline-none"
+                  className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-white font-semibold outline-none"
                 >
                   <option value="Low">Low — General inquiry</option>
                   <option value="Medium">Medium — Standard request</option>
@@ -758,14 +758,14 @@ export default function Support() {
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Detailed Description *</label>
+              <label className="block font-bold text-[var(--text-secondary)] mb-1">Detailed Description *</label>
               <textarea
                 rows="4"
                 required
                 placeholder="Describe what occurred, any error messages displayed, and steps to reproduce..."
                 value={ticketMessage}
                 onChange={(e) => setTicketMessage(e.target.value)}
-                className="w-full p-3 border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)] font-sans"
+                className="w-full p-3 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-700)] font-sans"
               />
             </div>
 
@@ -795,9 +795,9 @@ export default function Support() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "faq" && (
         <div className="card max-w-3xl mx-auto p-6 space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="text-base font-bold text-slate-900">Frequently Answered Questions</h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+          <div className="border-b border-[var(--border)] pb-3">
+            <h3 className="text-base font-bold text-[var(--black)]">Frequently Answered Questions</h3>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Instant solutions for common printer, hardware, UPI, and tax configuration inquiries
             </p>
           </div>
@@ -806,21 +806,21 @@ export default function Support() {
             {faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="border border-slate-200/80 rounded-xl overflow-hidden transition"
+                className="border border-[var(--border)] rounded-[var(--radius-control)] overflow-hidden transition"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-4 text-left flex items-center justify-between font-bold text-xs text-slate-800 bg-slate-50/50 hover:bg-slate-50 transition"
+                  className="w-full p-4 text-left flex items-center justify-between font-bold text-xs text-[var(--black)] bg-[var(--surface-soft)] hover:bg-[var(--surface-soft)] transition"
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
                     size={16}
-                    className={`text-slate-400 transition-transform ${openFaq === idx ? "rotate-180" : ""}`}
+                    className={`text-[var(--text-muted)] transition-transform ${openFaq === idx ? "rotate-180" : ""}`}
                   />
                 </button>
                 {openFaq === idx && (
-                  <div className="p-4 text-xs text-slate-600 bg-white border-t border-slate-100 leading-relaxed font-normal">
+                  <div className="p-4 text-xs text-[var(--text-secondary)] bg-white border-t border-[var(--border)] leading-relaxed font-normal">
                     {faq.a}
                   </div>
                 )}
@@ -836,11 +836,11 @@ export default function Support() {
       {activeTab === "contact" && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
           <div className="card p-5 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 grid place-items-center mx-auto">
+            <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-emerald-50 text-emerald-600 border border-emerald-100 grid place-items-center mx-auto">
               <MessageCircle size={22} />
             </div>
-            <h3 className="font-bold text-slate-900 text-sm">WhatsApp Priority Chat</h3>
-            <p className="text-xs text-slate-500">
+            <h3 className="font-bold text-[var(--black)] text-sm">WhatsApp Priority Chat</h3>
+            <p className="text-xs text-[var(--text-secondary)]">
               Immediate live chat with BILZET technical specialists
             </p>
             <a
@@ -854,11 +854,11 @@ export default function Support() {
           </div>
 
           <div className="card p-5 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 grid place-items-center mx-auto">
+            <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 grid place-items-center mx-auto">
               <Phone size={22} />
             </div>
-            <h3 className="font-bold text-slate-900 text-sm">Direct Phone Hotline</h3>
-            <p className="text-xs text-slate-500 font-mono">{phone}</p>
+            <h3 className="font-bold text-[var(--black)] text-sm">Direct Phone Hotline</h3>
+            <p className="text-xs text-[var(--text-secondary)] font-mono">{phone}</p>
             <a
               href={`tel:${phone}`}
               className="btn-secondary text-xs w-full justify-center inline-flex"
@@ -868,11 +868,11 @@ export default function Support() {
           </div>
 
           <div className="card p-5 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] grid place-items-center mx-auto">
+            <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] grid place-items-center mx-auto">
               <Mail size={22} />
             </div>
-            <h3 className="font-bold text-slate-900 text-sm">Email Support Desk</h3>
-            <p className="text-xs text-slate-500 font-mono truncate">{email}</p>
+            <h3 className="font-bold text-[var(--black)] text-sm">Email Support Desk</h3>
+            <p className="text-xs text-[var(--text-secondary)] font-mono truncate">{email}</p>
             <a
               href={`mailto:${email}`}
               className="btn-secondary text-xs w-full justify-center inline-flex"
@@ -888,14 +888,14 @@ export default function Support() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedTicket && (
         <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-start sm:items-center justify-center bg-black/60 backdrop-blur-xs">
-          <div className="relative w-full max-w-4xl my-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-scaleIn">
+          <div className="relative w-full max-w-4xl my-auto bg-white rounded-[var(--radius-panel)] shadow-2xl border border-[var(--border)] overflow-hidden animate-scaleIn">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/80">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--surface-soft)]">
               <div className="flex items-center gap-3">
                 <span className="font-mono font-extrabold text-[var(--green-700)] text-sm">
                   {selectedTicket.id}
                 </span>
-                <h3 className="text-base font-bold text-slate-900 truncate max-w-md">
+                <h3 className="text-base font-bold text-[var(--black)] truncate max-w-md">
                   {selectedTicket.subject}
                 </h3>
               </div>
@@ -911,19 +911,19 @@ export default function Support() {
               {/* Left 2 Cols: Ticket History & Reply Box */}
               <div className="lg:col-span-2 p-6 space-y-5">
                 {/* Customer & Issue Summary */}
-                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-1.5">
+                <div className="bg-[var(--surface-soft)] p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-800 text-xs">{selectedTicket.customer}</span>
-                    <span className="font-mono text-slate-400 text-[11px]">
+                    <span className="font-bold text-[var(--black)] text-xs">{selectedTicket.customer}</span>
+                    <span className="font-mono text-[var(--text-muted)] text-[11px]">
                       Created: {new Date(selectedTicket.createdAt).toLocaleString("en-IN", { dateStyle: "medium" })}
                     </span>
                   </div>
-                  <p className="text-slate-600 text-xs leading-relaxed">{selectedTicket.description}</p>
+                  <p className="text-[var(--text-secondary)] text-xs leading-relaxed">{selectedTicket.description}</p>
                 </div>
 
                 {/* Conversation Thread */}
                 <div>
-                  <h4 className="font-bold text-slate-800 text-xs mb-3 flex items-center gap-1.5">
+                  <h4 className="font-bold text-[var(--black)] text-xs mb-3 flex items-center gap-1.5">
                     <MessageSquare size={13} className="text-[var(--green-700)]" />
                     <span>Conversation &amp; Activity Log</span>
                   </h4>
@@ -932,17 +932,17 @@ export default function Support() {
                     {selectedTicket.history?.map((msg, idx) => (
                       <div
                         key={idx}
-                        className={`p-3.5 rounded-xl border ${
+                        className={`p-3.5 rounded-[var(--radius-control)] border ${
                           msg.role === "agent"
-                            ? "bg-[var(--green-50)]/60 border-[var(--green-600)]/30 ml-6 text-slate-800"
-                            : "bg-white border-slate-200/80 mr-6 text-slate-700 shadow-2xs"
+                            ? "bg-[var(--green-50)]/60 border-[var(--green-600)]/30 ml-6 text-[var(--black)]"
+                            : "bg-white border-[var(--border)] mr-6 text-[var(--text-secondary)]"
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1 text-[11px]">
-                          <strong className={msg.role === "agent" ? "text-[var(--green-800)] font-bold" : "text-slate-800"}>
+                          <strong className={msg.role === "agent" ? "text-[var(--green-800)] font-bold" : "text-[var(--black)]"}>
                             {msg.sender}
                           </strong>
-                          <span className="text-slate-400 font-mono text-[10px]">{msg.time}</span>
+                          <span className="text-[var(--text-muted)] font-mono text-[10px]">{msg.time}</span>
                         </div>
                         <p className="text-xs leading-relaxed">{msg.message}</p>
                       </div>
@@ -951,15 +951,15 @@ export default function Support() {
                 </div>
 
                 {/* Reply Box */}
-                <form onSubmit={handleSendReply} className="space-y-2 pt-2 border-t border-slate-100">
-                  <label className="block font-bold text-slate-700">Reply to Customer</label>
+                <form onSubmit={handleSendReply} className="space-y-2 pt-2 border-t border-[var(--border)]">
+                  <label className="block font-bold text-[var(--text-secondary)]">Reply to Customer</label>
                   <textarea
                     rows="3"
                     required
                     placeholder="Type your response or update here..."
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
-                    className="w-full p-3 border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)] font-sans"
+                    className="w-full p-3 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-700)] font-sans"
                   />
                   <div className="flex justify-end">
                     <Button
@@ -974,22 +974,22 @@ export default function Support() {
               </div>
 
               {/* Right Col: Administrative Controls */}
-              <div className="p-6 bg-slate-50/40 space-y-5">
+              <div className="p-6 bg-[var(--surface-soft)] space-y-5">
                 <div>
-                  <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider mb-3">
+                  <h4 className="font-bold text-[var(--black)] text-xs uppercase tracking-wider mb-3">
                     Ticket Controls
                   </h4>
 
                   <div className="space-y-3">
                     {/* Status Changer */}
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
+                      <label className="block text-[11px] font-bold text-[var(--text-secondary)] uppercase mb-1">
                         Status
                       </label>
                       <select
                         value={selectedTicket.status}
                         onChange={(e) => handleUpdateStatus(e.target.value)}
-                        className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl font-bold text-slate-800 outline-none"
+                        className="w-full px-2.5 py-1.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] font-bold text-[var(--black)] outline-none"
                       >
                         <option value="OPEN">OPEN</option>
                         <option value="PENDING">PENDING</option>
@@ -1000,13 +1000,13 @@ export default function Support() {
 
                     {/* Priority Changer */}
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
+                      <label className="block text-[11px] font-bold text-[var(--text-secondary)] uppercase mb-1">
                         Priority
                       </label>
                       <select
                         value={selectedTicket.priority}
                         onChange={(e) => handleUpdatePriority(e.target.value)}
-                        className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl font-bold text-slate-800 outline-none"
+                        className="w-full px-2.5 py-1.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] font-bold text-[var(--black)] outline-none"
                       >
                         <option value="Low">Low</option>
                         <option value="Medium">Medium</option>
@@ -1016,26 +1016,26 @@ export default function Support() {
                     </div>
 
                     {/* Customer Info */}
-                    <div className="pt-2 border-t border-slate-200/80 space-y-1">
-                      <span className="text-[11px] font-bold text-slate-500 uppercase block">
+                    <div className="pt-2 border-t border-[var(--border)] space-y-1">
+                      <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase block">
                         Customer Contact
                       </span>
-                      <p className="font-semibold text-slate-800">{selectedTicket.customer}</p>
-                      <p className="font-mono text-slate-500 text-[11px]">{selectedTicket.phone}</p>
-                      <p className="font-mono text-slate-500 text-[11px] truncate">{selectedTicket.email}</p>
+                      <p className="font-semibold text-[var(--black)]">{selectedTicket.customer}</p>
+                      <p className="font-mono text-[var(--text-secondary)] text-[11px]">{selectedTicket.phone}</p>
+                      <p className="font-mono text-[var(--text-secondary)] text-[11px] truncate">{selectedTicket.email}</p>
                     </div>
 
                     {/* Assigned Staff */}
-                    <div className="pt-2 border-t border-slate-200/80 space-y-1">
-                      <span className="text-[11px] font-bold text-slate-500 uppercase block">
+                    <div className="pt-2 border-t border-[var(--border)] space-y-1">
+                      <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase block">
                         Assigned Engineer
                       </span>
-                      <p className="font-semibold text-slate-800">{selectedTicket.assignedStaff}</p>
+                      <p className="font-semibold text-[var(--black)]">{selectedTicket.assignedStaff}</p>
                     </div>
 
                     {/* Internal Staff Notes */}
-                    <div className="pt-2 border-t border-slate-200/80 space-y-2">
-                      <span className="text-[11px] font-bold text-slate-500 uppercase flex items-center gap-1">
+                    <div className="pt-2 border-t border-[var(--border)] space-y-2">
+                      <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase flex items-center gap-1">
                         <Lock size={11} />
                         <span>Internal Notes (Staff Only)</span>
                       </span>
@@ -1052,7 +1052,7 @@ export default function Support() {
                           placeholder="Add private note..."
                           value={internalNote}
                           onChange={(e) => setInternalNote(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-xl outline-none"
+                          className="w-full px-2.5 py-1.5 text-xs bg-white border border-[var(--border)] rounded-[var(--radius-control)] outline-none"
                         />
                         <Button
                           type="submit"

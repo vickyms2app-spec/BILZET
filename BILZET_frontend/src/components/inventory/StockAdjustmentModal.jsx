@@ -118,21 +118,21 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
-      <div className="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
+      <div className="bg-white rounded-[var(--radius-panel)] max-w-lg w-full border border-[var(--border)] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50/50">
+        <div className="flex items-center justify-between p-5 border-b border-[var(--border)] bg-[var(--surface-soft)]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-[var(--green-50)] border border-[var(--green-600)]/30 text-[var(--green-700)] rounded-xl">
+            <div className="p-2 bg-[var(--green-50)] border border-[var(--green-600)]/30 text-[var(--green-700)] rounded-[var(--radius-control)]">
               <Boxes className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-slate-800 text-base">Quick Stock Adjustment</h3>
-              <p className="text-xs text-slate-400">Correct inventory quantities and log audit trail</p>
+              <h3 className="font-bold text-[var(--black)] text-base">Quick Stock Adjustment</h3>
+              <p className="text-xs text-[var(--text-muted)]">Correct inventory quantities and log audit trail</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg transition"
+            className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] p-1.5 rounded-lg transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -141,7 +141,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
           {error && (
-            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 flex items-center gap-2">
+            <div className="p-3 bg-rose-50 border border-rose-200 rounded-[var(--radius-control)] text-xs text-rose-700 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -149,25 +149,25 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
 
           {/* Product Picker */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
               Select Product <span className="text-rose-500">*</span>
             </label>
             <div className="relative mb-2">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search by name, SKU or barcode…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
               />
             </div>
 
-            <div className="max-h-36 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50/30">
+            <div className="max-h-36 overflow-y-auto border border-[var(--border)] rounded-[var(--radius-control)] divide-y divide-slate-100 bg-[var(--surface-soft)]">
               {loadingProducts ? (
-                <p className="text-xs text-slate-400 text-center py-4">Loading catalog…</p>
+                <p className="text-xs text-[var(--text-muted)] text-center py-4">Loading catalog…</p>
               ) : filteredProducts.length === 0 ? (
-                <p className="text-xs text-slate-400 text-center py-4">No matching products found.</p>
+                <p className="text-xs text-[var(--text-muted)] text-center py-4">No matching products found.</p>
               ) : (
                 filteredProducts.map((p) => {
                   const isSelected =
@@ -180,12 +180,12 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                       className={`px-3 py-2 flex items-center justify-between cursor-pointer transition text-xs select-none ${
                         isSelected
                           ? "bg-[var(--green-50)]/80 border-l-4 border-l-blue-600 font-semibold"
-                          : "hover:bg-slate-100/60"
+                          : "hover:bg-[var(--surface-soft)]"
                       }`}
                     >
                       <div>
-                        <div className="text-slate-800">{p.name}</div>
-                        <div className="text-[10px] text-slate-400 font-mono">
+                        <div className="text-[var(--black)]">{p.name}</div>
+                        <div className="text-[10px] text-[var(--text-muted)] font-mono">
                           {p.sku || p.barcode || "No SKU"}
                         </div>
                       </div>
@@ -205,17 +205,17 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
 
           {/* Adjustment Mode Switcher */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
               Adjustment Type
             </label>
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => setMode("ADD")}
-                className={`py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "ADD"
-                    ? "bg-emerald-600 text-white border-emerald-700 shadow-sm"
-                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                    ? "bg-emerald-600 text-white border-emerald-700"
+                    : "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--surface-soft)]"
                 }`}
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -225,10 +225,10 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               <button
                 type="button"
                 onClick={() => setMode("REDUCE")}
-                className={`py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "REDUCE"
-                    ? "bg-rose-600 text-white border-rose-700 shadow-sm"
-                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                    ? "bg-rose-600 text-white border-rose-700"
+                    : "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--surface-soft)]"
                 }`}
               >
                 <Minus className="w-3.5 h-3.5" />
@@ -238,10 +238,10 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               <button
                 type="button"
                 onClick={() => setMode("SET")}
-                className={`py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "SET"
-                    ? "bg-[var(--green-700)] text-white border-[var(--green-700)] shadow-sm"
-                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                    ? "bg-[var(--green-700)] text-white border-[var(--green-700)]"
+                    : "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--surface-soft)]"
                 }`}
               >
                 <Equal className="w-3.5 h-3.5" />
@@ -251,13 +251,13 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
           </div>
 
           {/* Quantity Input & Real-Time Calculation */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div className="bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-bold text-[var(--text-secondary)]">
                   {mode === "SET" ? "Exact Count Quantity" : "Adjustment Quantity"}
                 </label>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-[var(--text-muted)]">
                   {mode === "ADD"
                     ? "Units to receive / add"
                     : mode === "REDUCE"
@@ -271,16 +271,16 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 required
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="w-24 px-3 py-1.5 text-base font-bold text-right bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
+                className="w-24 px-3 py-1.5 text-base font-bold text-right bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
               />
             </div>
 
             {/* Impact Preview */}
-            <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
-              <span className="text-slate-500">Current: <strong>{currentStock}</strong></span>
-              <ArrowRight className="w-4 h-4 text-slate-400" />
+            <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
+              <span className="text-[var(--text-secondary)]">Current: <strong>{currentStock}</strong></span>
+              <ArrowRight className="w-4 h-4 text-[var(--text-muted)]" />
               <div className="flex items-center gap-1.5">
-                <span className="text-slate-500">New Level:</span>
+                <span className="text-[var(--text-secondary)]">New Level:</span>
                 <span className="text-[var(--black)] font-bold text-xs">
                   {newStock}
                 </span>
@@ -297,13 +297,13 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
 
           {/* Reason & Notes */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
               Adjustment Reason
             </label>
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              className="w-full px-3.5 py-2 text-xs bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             >
               <option value="Stock Audit / Physical Count">Stock Audit / Physical Count</option>
               <option value="Damaged / Broken in Store">Damaged / Broken in Store</option>
@@ -316,7 +316,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
               Audit Notes (Optional)
             </label>
             <input
@@ -324,23 +324,23 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               placeholder="e.g. Shelf recount by cashier on shift close"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
+              className="w-full px-3.5 py-2 text-xs bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
             />
           </div>
 
           {/* Footer Actions */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--border)]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition"
+              className="px-4 py-2 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50 transition flex items-center gap-1.5"
+              className="px-5 py-2 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
             >
               <Boxes className="w-4 h-4" />
               <span>{submitting ? "Updating…" : "Apply Adjustment"}</span>

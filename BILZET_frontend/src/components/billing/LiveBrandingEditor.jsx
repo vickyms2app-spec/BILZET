@@ -38,7 +38,7 @@ export default function LiveBrandingEditor({
     <div className="bg-[#FAFAFC] border-b border-[var(--border)] p-3.5 space-y-3">
       {/* Header Tabs & Close */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[var(--border)]">
+        <div className="flex items-center gap-1.5 bg-white p-1 rounded-[var(--radius-control)] border border-[var(--border)]">
           <button
             type="button"
             onClick={() => onSelectSection("logo")}
@@ -105,7 +105,7 @@ export default function LiveBrandingEditor({
       />
 
       {isLogo ? (
-        <div className="space-y-3 bg-white p-3 rounded-xl border border-[var(--border)]">
+        <div className="space-y-3 bg-white p-3 rounded-[var(--radius-control)] border border-[var(--border)]">
           {/* Upload / Replace / Remove */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -134,7 +134,7 @@ export default function LiveBrandingEditor({
                 checked={settings.showLogoOnInvoices !== false && Boolean(settings.logoUrl)}
                 disabled={!settings.logoUrl}
                 onChange={(e) => onUpdateDraft({ showLogoOnInvoices: e.target.checked })}
-                className="rounded border-slate-300 text-[var(--green-700)]"
+                className="rounded border-[var(--border)] text-[var(--green-700)]"
               />
               <span>Show on Bill</span>
             </label>
@@ -192,7 +192,7 @@ export default function LiveBrandingEditor({
                     onClick={() => onUpdateDraft({ logoAlign: opt.value })}
                     className={`py-1 text-[11px] font-medium rounded-md transition cursor-pointer ${
                       (settings.logoAlign || "left") === opt.value
-                        ? "bg-white text-[var(--green-700)] shadow-2xs"
+                        ? "bg-white text-[var(--green-700)]"
                         : "text-[#636674] hover:text-[var(--black)]"
                     }`}
                   >
@@ -216,7 +216,7 @@ export default function LiveBrandingEditor({
                     onClick={() => onUpdateDraft({ logoLayout: opt.value })}
                     className={`py-1 text-[11px] font-medium rounded-md transition cursor-pointer ${
                       (settings.logoLayout || "side") === opt.value
-                        ? "bg-white text-[var(--green-700)] shadow-2xs"
+                        ? "bg-white text-[var(--green-700)]"
                         : "text-[#636674] hover:text-[var(--black)]"
                     }`}
                   >
@@ -228,7 +228,7 @@ export default function LiveBrandingEditor({
           </div>
         </div>
       ) : (
-        <div className="space-y-3 bg-white p-3 rounded-xl border border-[var(--border)]">
+        <div className="space-y-3 bg-white p-3 rounded-[var(--radius-control)] border border-[var(--border)]">
           {/* Upload / Replace / Remove */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -257,7 +257,7 @@ export default function LiveBrandingEditor({
                 checked={settings.showSignatureOnInvoices !== false && Boolean(settings.signatureUrl)}
                 disabled={!settings.signatureUrl}
                 onChange={(e) => onUpdateDraft({ showSignatureOnInvoices: e.target.checked })}
-                className="rounded border-slate-300 text-[var(--green-700)]"
+                className="rounded border-[var(--border)] text-[var(--green-700)]"
               />
               <span>Show on Bill</span>
             </label>
@@ -314,7 +314,7 @@ export default function LiveBrandingEditor({
                   onClick={() => onUpdateDraft({ signatureAlign: opt.value })}
                   className={`py-1 text-[11px] font-medium rounded-md transition cursor-pointer ${
                     (settings.signatureAlign || "right") === opt.value
-                      ? "bg-white text-[var(--green-700)] shadow-2xs"
+                      ? "bg-white text-[var(--green-700)]"
                       : "text-[#636674] hover:text-[var(--black)]"
                   }`}
                 >

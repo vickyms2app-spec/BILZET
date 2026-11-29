@@ -48,9 +48,9 @@ export default function AuditLogs() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto fade-up">
       {/* â”€â”€ Page Header â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center shrink-0 shadow-2xs">
+          <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center shrink-0">
             <History size={22} />
           </div>
           <div>
@@ -75,8 +75,8 @@ export default function AuditLogs() {
       </div>
 
       {/* â”€â”€ Filter & Search Bar â”€â”€ */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs">
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-slate-100/80 rounded-xl border border-slate-200/60">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
+        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)]">
           {[
             { id: "ALL", label: "All Modules" },
             { id: "SALES", label: "Billing & Sales" },
@@ -90,8 +90,8 @@ export default function AuditLogs() {
               onClick={() => setFilterModule(m.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
                 filterModule === m.id
-                  ? "bg-white text-slate-800 shadow-2xs font-bold"
-                  : "text-slate-500 hover:text-slate-800"
+                  ? "bg-white text-[var(--black)] font-bold"
+                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
               }`}
             >
               {m.label}
@@ -112,14 +112,14 @@ export default function AuditLogs() {
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3">
           <RefreshCw size={24} className="animate-spin text-[var(--black)]" />
-          <p className="text-xs text-slate-500">Querying security audit logs…</p>
+          <p className="text-xs text-[var(--text-secondary)]">Querying security audit logs…</p>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
+        <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50/75 border-b border-slate-200/80 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   <th className="py-3 px-4">Timestamp</th>
                   <th className="py-3 px-4">Operator / User</th>
                   <th className="py-3 px-4">Module</th>
@@ -131,36 +131,36 @@ export default function AuditLogs() {
               <tbody className="divide-y divide-slate-100">
                 {filteredLogs.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-slate-400">
+                    <td colSpan={6} className="py-12 text-center text-[var(--text-muted)]">
                       No security events recorded under this criteria.
                     </td>
                   </tr>
                 ) : (
                   filteredLogs.map((log) => (
-                    <tr key={log.id} className="hover:bg-slate-50/60 transition">
-                      <td className="py-3 px-4 font-mono text-slate-500 whitespace-nowrap">
+                    <tr key={log.id} className="hover:bg-[var(--surface-soft)] transition">
+                      <td className="py-3 px-4 font-mono text-[var(--text-secondary)] whitespace-nowrap">
                         {new Date(log.createdAt).toLocaleString()}
                       </td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center text-[10px]">
+                          <div className="w-6 h-6 rounded-full bg-[var(--surface-soft)] text-[var(--text-secondary)] font-bold flex items-center justify-center text-[10px]">
                             {(log.userName || "U").charAt(0).toUpperCase()}
                           </div>
-                          <span className="font-semibold text-slate-800">
+                          <span className="font-semibold text-[var(--black)]">
                             {log.userName || log.user?.name || "System"}
                           </span>
                         </div>
                       </td>
                       <td className="py-3 px-4">
-                        <span className="text-[10px] font-bold text-slate-700">
+                        <span className="text-[10px] font-bold text-[var(--text-secondary)]">
                           {log.module || "SYSTEM"}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-semibold text-slate-700">{log.action}</td>
-                      <td className="py-3 px-4 text-slate-500 max-w-sm truncate">
+                      <td className="py-3 px-4 font-semibold text-[var(--text-secondary)]">{log.action}</td>
+                      <td className="py-3 px-4 text-[var(--text-secondary)] max-w-sm truncate">
                         {log.details || "—"}
                       </td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
+                      <td className="py-3 px-4 font-mono text-[11px] text-[var(--text-muted)]">
                         {log.ipAddress || "127.0.0.1"}
                       </td>
                     </tr>

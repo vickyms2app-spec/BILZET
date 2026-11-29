@@ -209,12 +209,12 @@ export default function SuperAdminReferrals() {
         </div>
 
         {/* View Switcher Tabs */}
-        <div className="flex items-center gap-1.5 p-1 bg-white border border-[#E3EDF8] rounded-xl shadow-2xs">
+        <div className="flex items-center gap-1.5 p-1 bg-white border border-[#E3EDF8] rounded-[var(--radius-control)]">
           <button
             onClick={() => setActiveTab("redemptions")}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
               activeTab === "redemptions"
-                ? "bg-[#D8EBFF] text-[#2563EB] shadow-2xs"
+                ? "bg-[#D8EBFF] text-[#2563EB]"
                 : "text-[#7188A3] hover:text-[#526B87] hover:bg-[#F4F9FF]"
             }`}
           >
@@ -224,7 +224,7 @@ export default function SuperAdminReferrals() {
             onClick={() => setActiveTab("referrals")}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
               activeTab === "referrals"
-                ? "bg-[#D8EBFF] text-[#2563EB] shadow-2xs"
+                ? "bg-[#D8EBFF] text-[#2563EB]"
                 : "text-[#7188A3] hover:text-[#526B87] hover:bg-[#F4F9FF]"
             }`}
           >
@@ -234,7 +234,7 @@ export default function SuperAdminReferrals() {
             onClick={() => setActiveTab("config")}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
               activeTab === "config"
-                ? "bg-[#D8EBFF] text-[#2563EB] shadow-2xs"
+                ? "bg-[#D8EBFF] text-[#2563EB]"
                 : "text-[#7188A3] hover:text-[#526B87] hover:bg-[#F4F9FF]"
             }`}
           >
@@ -247,7 +247,7 @@ export default function SuperAdminReferrals() {
       {activeTab === "redemptions" && (
         <div className="space-y-4">
           {/* Filter Bar */}
-          <div className="flex items-center justify-between gap-4 flex-wrap bg-white border border-[#E3EDF8] shadow-2xs p-3 rounded-2xl">
+          <div className="flex items-center justify-between gap-4 flex-wrap bg-white border border-[#E3EDF8] p-3 rounded-[var(--radius-panel)]">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-[#7188A3] flex items-center gap-1">
                 <Filter size={14} /> Status:
@@ -272,7 +272,7 @@ export default function SuperAdminReferrals() {
 
             <button
               onClick={() => fetchRedemptions(redemptionPage)}
-              className="p-2 text-[#8AAED8] hover:text-[#526B87] bg-[#F4F9FF] rounded-xl border border-[#E3EDF8] transition cursor-pointer"
+              className="p-2 text-[#8AAED8] hover:text-[#526B87] bg-[#F4F9FF] rounded-[var(--radius-control)] border border-[#E3EDF8] transition cursor-pointer"
               title="Refresh Queue"
             >
               <RefreshCw size={14} className={loadingRedemptions ? "animate-spin text-[#2563EB]" : ""} />
@@ -280,7 +280,7 @@ export default function SuperAdminReferrals() {
           </div>
 
           {/* Redemptions Table */}
-          <div className="bg-white border border-[#E3EDF8] shadow-2xs rounded-2xl overflow-hidden">
+          <div className="bg-white border border-[#E3EDF8] rounded-[var(--radius-panel)] overflow-hidden">
             {loadingRedemptions ? (
               <div className="py-16 text-center text-xs text-[#7188A3]">Loading redemption records…</div>
             ) : redemptions.length === 0 ? (
@@ -395,7 +395,7 @@ export default function SuperAdminReferrals() {
                                   setSelectedRedemption(r);
                                   setActionType("PAYOUT");
                                 }}
-                                className="px-3 py-1 rounded-lg bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] font-bold text-[11px] transition shadow-2xs cursor-pointer"
+                                className="px-3 py-1 rounded-lg bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] font-bold text-[11px] transition cursor-pointer"
                               >
                                 Record Payment (₹{r.rupeeAmount})
                               </button>
@@ -450,7 +450,7 @@ export default function SuperAdminReferrals() {
       {activeTab === "referrals" && (
         <div className="space-y-4">
           {/* Search & Filter Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white border border-[#E3EDF8] shadow-2xs p-3 rounded-2xl">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white border border-[#E3EDF8] p-3 rounded-[var(--radius-panel)]">
             <div className="relative flex-1 max-w-md">
               <Search size={14} className="absolute left-3 top-3 text-[#8AAED8]" />
               <input
@@ -461,7 +461,7 @@ export default function SuperAdminReferrals() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter") fetchReferrals(1);
                 }}
-                className="w-full pl-9 pr-3.5 py-2 bg-[#F4F9FF] border border-[#E3EDF8] rounded-xl text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8]"
+                className="w-full pl-9 pr-3.5 py-2 bg-[#F4F9FF] border border-[#E3EDF8] rounded-[var(--radius-control)] text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8]"
               />
             </div>
 
@@ -485,7 +485,7 @@ export default function SuperAdminReferrals() {
 
               <button
                 onClick={() => fetchReferrals(1)}
-                className="p-2 text-[#8AAED8] hover:text-[#526B87] bg-[#F4F9FF] rounded-xl border border-[#E3EDF8] transition cursor-pointer"
+                className="p-2 text-[#8AAED8] hover:text-[#526B87] bg-[#F4F9FF] rounded-[var(--radius-control)] border border-[#E3EDF8] transition cursor-pointer"
                 title="Search"
               >
                 <RefreshCw size={14} className={loadingReferrals ? "animate-spin text-[#2563EB]" : ""} />
@@ -494,7 +494,7 @@ export default function SuperAdminReferrals() {
           </div>
 
           {/* Referrals Table */}
-          <div className="bg-white border border-[#E3EDF8] shadow-2xs rounded-2xl overflow-hidden">
+          <div className="bg-white border border-[#E3EDF8] rounded-[var(--radius-panel)] overflow-hidden">
             {loadingReferrals ? (
               <div className="py-16 text-center text-xs text-[#7188A3]">Loading referral directory…</div>
             ) : referrals.length === 0 ? (
@@ -586,7 +586,7 @@ export default function SuperAdminReferrals() {
 
       {/* VIEW 3: PROGRAM ECONOMICS CONFIGURATION */}
       {activeTab === "config" && (
-        <div className="max-w-2xl bg-white border border-[#E3EDF8] shadow-2xs rounded-2xl p-6 space-y-6">
+        <div className="max-w-2xl bg-white border border-[#E3EDF8] rounded-[var(--radius-panel)] p-6 space-y-6">
           <div>
             <h3 className="text-base font-bold text-[#526B87] flex items-center gap-2">
               <Sliders size={18} className="text-[#2563EB]" />
@@ -598,13 +598,13 @@ export default function SuperAdminReferrals() {
           </div>
 
           {configSuccess && (
-            <div className="p-3 bg-[#ECF9F1] border border-[#C8E6C9] rounded-xl text-xs text-[#166534] flex items-center gap-2">
+            <div className="p-3 bg-[#ECF9F1] border border-[#C8E6C9] rounded-[var(--radius-control)] text-xs text-[#166534] flex items-center gap-2">
               <CheckCircle2 size={16} /> {configSuccess}
             </div>
           )}
 
           {configError && (
-            <div className="p-3 bg-[#FFF0F2] border border-[#FECDD3] rounded-xl text-xs text-[#991B1B] flex items-center gap-2">
+            <div className="p-3 bg-[#FFF0F2] border border-[#FECDD3] rounded-[var(--radius-control)] text-xs text-[#991B1B] flex items-center gap-2">
               <AlertCircle size={16} /> {configError}
             </div>
           )}
@@ -612,7 +612,7 @@ export default function SuperAdminReferrals() {
           {config && (
             <form onSubmit={handleUpdateConfig} className="space-y-4 text-xs">
               {/* Program Enable Switch */}
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8]">
+              <div className="flex items-center justify-between p-3.5 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8]">
                 <div>
                   <span className="font-bold text-[#526B87] block">Program Active Status</span>
                   <span className="text-[11px] text-[#7188A3]">
@@ -638,7 +638,7 @@ export default function SuperAdminReferrals() {
                   step={1}
                   value={config.coinsPerReferral}
                   onChange={(e) => setConfig({ ...config, coinsPerReferral: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-xl text-[#526B87] font-bold focus:outline-none focus:border-[#8AAED8]"
+                  className="w-full px-3.5 py-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-[var(--radius-control)] text-[#526B87] font-bold focus:outline-none focus:border-[#8AAED8]"
                   required
                 />
                 <span className="text-[11px] text-[#94A8BE] mt-0.5 block">Standard rule: 100 coins per eligible first paid subscription</span>
@@ -655,7 +655,7 @@ export default function SuperAdminReferrals() {
                   step={0.1}
                   value={config.rupeesPerCoin}
                   onChange={(e) => setConfig({ ...config, rupeesPerCoin: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-xl text-[#526B87] font-bold focus:outline-none focus:border-[#8AAED8]"
+                  className="w-full px-3.5 py-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-[var(--radius-control)] text-[#526B87] font-bold focus:outline-none focus:border-[#8AAED8]"
                   required
                 />
                 <span className="text-[11px] text-[#94A8BE] mt-0.5 block">Standard rule: 1.0 (100 coins = ₹100)</span>
@@ -672,7 +672,7 @@ export default function SuperAdminReferrals() {
                   step={50}
                   value={config.minRedemptionCoins}
                   onChange={(e) => setConfig({ ...config, minRedemptionCoins: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-xl text-[#526B87] font-bold focus:outline-none focus:border-[#8AAED8]"
+                  className="w-full px-3.5 py-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-[var(--radius-control)] text-[#526B87] font-bold focus:outline-none focus:border-[#8AAED8]"
                   required
                 />
                 <span className="text-[11px] text-[#94A8BE] mt-0.5 block">Standard rule: 500 coins = ₹500</span>
@@ -682,7 +682,7 @@ export default function SuperAdminReferrals() {
                 <button
                   type="submit"
                   disabled={savingConfig}
-                  className="px-5 py-2.5 bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] font-black rounded-xl transition shadow-2xs disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2.5 bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] font-black rounded-[var(--radius-control)] transition disabled:opacity-50 cursor-pointer"
                 >
                   {savingConfig ? "Saving Changes…" : "Save Program Settings"}
                 </button>
@@ -695,7 +695,7 @@ export default function SuperAdminReferrals() {
       {/* ACTION MODAL: APPROVE / REJECT / RECORD PAYOUT */}
       {selectedRedemption && actionType && (
         <div className="fixed inset-0 z-50 bg-[#0F2747]/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E3EDF8] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl text-xs">
+          <div className="bg-white border border-[#E3EDF8] rounded-[var(--radius-panel)] max-w-lg w-full p-6 space-y-4 shadow-2xl text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-[#EDF3FA]">
               <h3 className="text-base font-bold text-[#526B87] flex items-center gap-2">
                 {actionType === "APPROVE" && <CheckCircle2 className="text-[#166534]" size={18} />}
@@ -719,19 +719,19 @@ export default function SuperAdminReferrals() {
             </div>
 
             {actionError && (
-              <div className="p-3 bg-[#FFF0F2] border border-[#FECDD3] rounded-xl text-[#991B1B] flex items-center gap-2">
+              <div className="p-3 bg-[#FFF0F2] border border-[#FECDD3] rounded-[var(--radius-control)] text-[#991B1B] flex items-center gap-2">
                 <AlertCircle size={16} /> {actionError}
               </div>
             )}
 
             {actionSuccess && (
-              <div className="p-3 bg-[#ECF9F1] border border-[#C8E6C9] rounded-xl text-[#166534] flex items-center gap-2">
+              <div className="p-3 bg-[#ECF9F1] border border-[#C8E6C9] rounded-[var(--radius-control)] text-[#166534] flex items-center gap-2">
                 <CheckCircle2 size={16} /> {actionSuccess}
               </div>
             )}
 
             {/* Request Summary Card */}
-            <div className="p-3.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-xl space-y-2 text-[#7188A3]">
+            <div className="p-3.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-[var(--radius-control)] space-y-2 text-[#7188A3]">
               <div className="flex justify-between">
                 <span className="text-[#7188A3]">Chartered Accountant:</span>
                 <span className="font-bold text-[#526B87]">{selectedRedemption.caUser?.name}</span>
@@ -782,7 +782,7 @@ export default function SuperAdminReferrals() {
                       placeholder="e.g. Invalid bank details or suspected account discrepancy"
                       value={rejectionReason}
                       onChange={(e) => setRejectionReason(e.target.value)}
-                      className="w-full p-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-xl text-[#526B87] focus:outline-none focus:border-[#EF4444]"
+                      className="w-full p-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-[var(--radius-control)] text-[#526B87] focus:outline-none focus:border-[#EF4444]"
                     />
                     <span className="text-[11px] text-[#94A8BE] mt-1 block">
                       Reserved coins will be immediately unlocked and restored to the CA&apos;s available balance.
@@ -802,7 +802,7 @@ export default function SuperAdminReferrals() {
                         placeholder="e.g. UTR123984729184 or UPI Reference"
                         value={paymentReference}
                         onChange={(e) => setPaymentReference(e.target.value)}
-                        className="w-full p-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-xl text-[#526B87] font-mono focus:outline-none focus:border-[#8AAED8]"
+                        className="w-full p-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-[var(--radius-control)] text-[#526B87] font-mono focus:outline-none focus:border-[#8AAED8]"
                       />
                     </div>
                     <div>
@@ -813,7 +813,7 @@ export default function SuperAdminReferrals() {
                         type="date"
                         value={paymentDate}
                         onChange={(e) => setPaymentDate(e.target.value)}
-                        className="w-full p-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-xl text-[#526B87] focus:outline-none focus:border-[#8AAED8]"
+                        className="w-full p-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-[var(--radius-control)] text-[#526B87] focus:outline-none focus:border-[#8AAED8]"
                       />
                     </div>
                   </div>
@@ -829,7 +829,7 @@ export default function SuperAdminReferrals() {
                       placeholder="e.g. Verified CA credentials and bank details"
                       value={actionNotes}
                       onChange={(e) => setActionNotes(e.target.value)}
-                      className="w-full p-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-xl text-[#526B87] focus:outline-none focus:border-[#8AAED8]"
+                      className="w-full p-2.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-[var(--radius-control)] text-[#526B87] focus:outline-none focus:border-[#8AAED8]"
                     />
                     <span className="text-[11px] text-[#94A8BE] mt-1 block">
                       Approval authorizes manual payment dispatch. It does not finalize coins until payment is recorded.
@@ -844,14 +844,14 @@ export default function SuperAdminReferrals() {
                       setSelectedRedemption(null);
                       setActionType(null);
                     }}
-                    className="px-4 py-2 rounded-xl border border-[#E3EDF8] text-[#7188A3] hover:text-[#526B87] hover:bg-[#F4F9FF] transition cursor-pointer"
+                    className="px-4 py-2 rounded-[var(--radius-control)] border border-[#E3EDF8] text-[#7188A3] hover:text-[#526B87] hover:bg-[#F4F9FF] transition cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={actionSubmitting}
-                    className={`px-5 py-2 rounded-xl font-bold transition cursor-pointer ${
+                    className={`px-5 py-2 rounded-[var(--radius-control)] font-bold transition cursor-pointer ${
                       actionType === "REJECT"
                         ? "bg-[#FFF0F2] text-[#991B1B] border border-[#FECDD3] hover:bg-[#FFE4E6]"
                         : actionType === "APPROVE"
@@ -877,7 +877,7 @@ export default function SuperAdminReferrals() {
                     setSelectedRedemption(null);
                     setActionType(null);
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#F0F7FF] text-[#526B87] hover:bg-[#E3EDF8] transition cursor-pointer"
+                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#F0F7FF] text-[#526B87] hover:bg-[#E3EDF8] transition cursor-pointer"
                 >
                   Close
                 </button>

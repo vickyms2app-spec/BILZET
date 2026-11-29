@@ -642,15 +642,15 @@ export default function CaAuditWorkspace({
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP SECTION: Client, Financial Year, Engagement Status & Actions
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+      <div className="bg-white p-5 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Client & FY Controls */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             {/* Client Selector */}
-            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-              <Building2 size={16} className="text-slate-500 shrink-0" />
+            <div className="flex items-center gap-2 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
+              <Building2 size={16} className="text-[var(--text-secondary)] shrink-0" />
               <div className="flex flex-col text-left">
-                <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
                   Audit Client
                 </span>
                 <select
@@ -660,7 +660,7 @@ export default function CaAuditWorkspace({
                     setSelectedStoreId(id);
                     localStorage.setItem("bilzet_active_store_id", id);
                   }}
-                  className="bg-transparent text-xs sm:text-sm font-bold text-slate-900 outline-hidden cursor-pointer"
+                  className="bg-transparent text-xs sm:text-sm font-bold text-[var(--black)] outline-hidden cursor-pointer"
                 >
                   {stores.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -672,16 +672,16 @@ export default function CaAuditWorkspace({
             </div>
 
             {/* Financial Year Selector */}
-            <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-              <Calendar size={14} className="text-slate-500 shrink-0" />
+            <div className="flex items-center gap-1.5 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
+              <Calendar size={14} className="text-[var(--text-secondary)] shrink-0" />
               <div className="flex flex-col text-left">
-                <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
                   Financial Year
                 </span>
                 <select
                   value={selectedFY}
                   onChange={(e) => setSelectedFY(e.target.value)}
-                  className="bg-transparent text-xs font-bold text-slate-900 outline-hidden cursor-pointer"
+                  className="bg-transparent text-xs font-bold text-[var(--black)] outline-hidden cursor-pointer"
                 >
                   {[
                     `${currentYear}-${currentYear + 1}`,
@@ -716,7 +716,7 @@ export default function CaAuditWorkspace({
             {/* Exceptions Inbox */}
             <button
               onClick={() => onNavigateTab("exceptions")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-[var(--green-600)]/30 bg-[var(--green-50)] text-[var(--green-800)] hover:bg-[var(--green-50)] transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--green-600)]/30 bg-[var(--green-50)] text-[var(--green-800)] hover:bg-[var(--green-50)] transition"
             >
               <ShieldAlert size={14} className="text-[var(--green-700)]" />
               <span>Exceptions Inbox</span>
@@ -725,7 +725,7 @@ export default function CaAuditWorkspace({
             {/* Add Working Paper */}
             <button
               onClick={() => setAddWpModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition"
             >
               <Plus size={14} className="text-[var(--green-700)]" />
               Add Working Paper
@@ -734,7 +734,7 @@ export default function CaAuditWorkspace({
             {/* Add Finding */}
             <button
               onClick={() => setAddFindingModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50/80 text-amber-800 hover:bg-amber-100 transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-amber-300 bg-amber-50/80 text-amber-800 hover:bg-amber-100 transition"
             >
               <AlertTriangle size={14} className="text-amber-600" />
               Add Finding
@@ -743,7 +743,7 @@ export default function CaAuditWorkspace({
             {/* Export Audit Report */}
             <button
               onClick={handleExportAuditReport}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition"
             >
               <Download size={14} />
               Export Audit Report
@@ -753,7 +753,7 @@ export default function CaAuditWorkspace({
             <button
               onClick={loadWorkspaceData}
               title="Reload Workspace"
-              className="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition"
+              className="p-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] transition"
             >
               <RefreshCw size={15} className={loading ? "animate-spin text-[var(--green-700)]" : ""} />
             </button>
@@ -762,7 +762,7 @@ export default function CaAuditWorkspace({
 
         {/* Feedback message */}
         {statusNotification && (
-          <div className="mt-3 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-between animate-in fade-in">
+          <div className="mt-3 p-2.5 rounded-[var(--radius-control)] bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-between animate-in fade-in">
             <span className="flex items-center gap-1.5">
               <Check size={15} className="text-emerald-600" /> {statusNotification}
             </span>
@@ -782,26 +782,26 @@ export default function CaAuditWorkspace({
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Procedures Pending */}
-        <div className="bg-white p-4.5 rounded-2xl border border-slate-200/90 shadow-xs">
-          <div className="flex items-center justify-between text-slate-500">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--border)]">
+          <div className="flex items-center justify-between text-[var(--text-secondary)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               1. Procedures Pending
             </span>
-            <CheckSquare size={16} className="text-slate-400" />
+            <CheckSquare size={16} className="text-[var(--text-muted)]" />
           </div>
-          <div className="text-2xl font-black text-slate-900 mt-2">
+          <div className="text-2xl font-black text-[var(--black)] mt-2">
             {summaryMetrics.proceduresPending}
-            <span className="text-xs font-medium text-slate-400 ml-1.5">
+            <span className="text-xs font-medium text-[var(--text-muted)] ml-1.5">
               / {procedures.length} total
             </span>
           </div>
-          <span className="text-[11px] text-slate-500 mt-1 block">
+          <span className="text-[11px] text-[var(--text-secondary)] mt-1 block">
             Procedures awaiting verification
           </span>
         </div>
 
         {/* Card 2: Working Papers Under Review */}
-        <div className="bg-white p-4.5 rounded-2xl border border-[var(--green-600)]/30/80 bg-[var(--green-50)]/20 shadow-xs">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--green-600)]/30/80 bg-[var(--green-50)]/20">
           <div className="flex items-center justify-between text-[var(--green-800)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               2. Working Papers Under Review
@@ -820,7 +820,7 @@ export default function CaAuditWorkspace({
         </div>
 
         {/* Card 3: Open Findings */}
-        <div className="bg-white p-4.5 rounded-2xl border border-amber-200/80 bg-amber-50/20 shadow-xs">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-amber-200/80 bg-amber-50/20">
           <div className="flex items-center justify-between text-amber-700">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               3. Open Findings
@@ -836,7 +836,7 @@ export default function CaAuditWorkspace({
         </div>
 
         {/* Card 4: Overdue Tasks */}
-        <div className="bg-white p-4.5 rounded-2xl border border-rose-200/80 bg-rose-50/20 shadow-xs">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-rose-200/80 bg-rose-50/20">
           <div className="flex items-center justify-between text-rose-700">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               4. Overdue Tasks
@@ -858,15 +858,15 @@ export default function CaAuditWorkspace({
           2. Working Papers
           3. Findings
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
         {/* Tab Navigation Header */}
-        <div className="flex items-center border-b border-slate-200 px-4 bg-slate-50/60">
+        <div className="flex items-center border-b border-[var(--border)] px-4 bg-[var(--surface-soft)]">
           <button
             onClick={() => setActiveTab("checklist")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "checklist"
                 ? "border-[var(--green-700)] text-[var(--green-800)] bg-white"
-                : "border-transparent text-slate-600 hover:text-slate-900"
+                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
             }`}
           >
             <CheckSquare size={15} />
@@ -878,7 +878,7 @@ export default function CaAuditWorkspace({
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "working_papers"
                 ? "border-[var(--green-700)] text-[var(--green-800)] bg-white"
-                : "border-transparent text-slate-600 hover:text-slate-900"
+                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
             }`}
           >
             <FileSpreadsheet size={15} />
@@ -890,7 +890,7 @@ export default function CaAuditWorkspace({
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "findings"
                 ? "border-[var(--green-700)] text-[var(--green-800)] bg-white"
-                : "border-transparent text-slate-600 hover:text-slate-900"
+                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
             }`}
           >
             <AlertTriangle size={15} />
@@ -905,7 +905,7 @@ export default function CaAuditWorkspace({
           <div className="p-4 sm:p-5 space-y-4">
             {/* Category Filter Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-              <span className="text-slate-500 font-semibold mr-1">Audit Area:</span>
+              <span className="text-[var(--text-secondary)] font-semibold mr-1">Audit Area:</span>
               {[
                 { id: "ALL", label: "All Procedures" },
                 { id: "Sales", label: "Sales & Revenue" },
@@ -921,7 +921,7 @@ export default function CaAuditWorkspace({
                   className={`px-3 py-1 rounded-lg font-semibold transition whitespace-nowrap ${
                     checklistFilter === c.id
                       ? "bg-slate-900 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      : "bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:bg-slate-200"
                   }`}
                 >
                   {c.label}
@@ -930,10 +930,10 @@ export default function CaAuditWorkspace({
             </div>
 
             {/* Checklist Table */}
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                  <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
                     <th className="py-3 px-4">Code</th>
                     <th className="py-3 px-4">Procedure Description</th>
                     <th className="py-3 px-4">Area</th>
@@ -945,20 +945,20 @@ export default function CaAuditWorkspace({
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredChecklist.map((proc) => (
-                    <tr key={proc.id} className="hover:bg-slate-50/80 transition">
-                      <td className="py-3 px-4 font-mono font-bold text-slate-900">
+                    <tr key={proc.id} className="hover:bg-[var(--surface-soft)] transition">
+                      <td className="py-3 px-4 font-mono font-bold text-[var(--black)]">
                         {proc.id}
                       </td>
-                      <td className="py-3 px-4 font-semibold text-slate-800">
+                      <td className="py-3 px-4 font-semibold text-[var(--black)]">
                         {proc.name}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="text-[10px] font-bold text-slate-700">
+                        <span className="text-[10px] font-bold text-[var(--text-secondary)]">
                           {proc.category}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-slate-600">{proc.preparer}</td>
-                      <td className="py-3 px-4 text-slate-600">{proc.reviewer}</td>
+                      <td className="py-3 px-4 text-[var(--text-secondary)]">{proc.preparer}</td>
+                      <td className="py-3 px-4 text-[var(--text-secondary)]">{proc.reviewer}</td>
                       <td className="py-3 px-4 text-center">
                         <button
                           onClick={() => handleToggleProcedureStatus(proc.id)}
@@ -967,7 +967,7 @@ export default function CaAuditWorkspace({
                               ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
                               : proc.status === "IN_PROGRESS"
                               ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30 hover:bg-[var(--green-50)]"
-                              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                              : "bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:bg-slate-200"
                           }`}
                           title="Click to toggle verification status"
                         >
@@ -978,7 +978,7 @@ export default function CaAuditWorkspace({
                       <td className="py-3 px-4 text-center">
                         <button
                           onClick={() => setSelectedProcedure(proc)}
-                          className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[var(--green-700)] transition"
+                          className="p-1 rounded-lg hover:bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:text-[var(--green-700)] transition"
                           title="Open Procedure Drawer"
                         >
                           <Eye size={15} />
@@ -1000,22 +1000,22 @@ export default function CaAuditWorkspace({
             {/* Search */}
             <div className="flex items-center justify-between gap-3">
               <div className="relative w-full sm:w-80">
-                <Search size={14} className="absolute left-3 top-3 text-slate-400" />
+                <Search size={14} className="absolute left-3 top-3 text-[var(--text-muted)]" />
                 <input
                   type="text"
                   placeholder="Search WP reference, title, area..."
                   value={wpSearch}
                   onChange={(e) => setWpSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] bg-slate-50/50"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)] bg-[var(--surface-soft)]"
                 />
               </div>
             </div>
 
             {/* Table */}
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                  <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
                     <th className="py-3 px-4">WP Reference</th>
                     <th className="py-3 px-4">Title &amp; Scope</th>
                     <th className="py-3 px-4">Audit Area</th>
@@ -1029,35 +1029,35 @@ export default function CaAuditWorkspace({
                 <tbody className="divide-y divide-slate-100">
                   {filteredWorkingPapers.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="py-8 text-center text-slate-400 italic">
+                      <td colSpan={8} className="py-8 text-center text-[var(--text-muted)] italic">
                         No working papers found.
                       </td>
                     </tr>
                   ) : (
                     filteredWorkingPapers.map((wp) => (
-                      <tr key={wp.id} className="hover:bg-slate-50/80 transition">
-                        <td className="py-3 px-4 font-mono font-bold text-slate-900">
+                      <tr key={wp.id} className="hover:bg-[var(--surface-soft)] transition">
+                        <td className="py-3 px-4 font-mono font-bold text-[var(--black)]">
                           {wp.id}
                         </td>
                         <td className="py-3 px-4">
-                          <div className="font-semibold text-slate-800">{wp.title}</div>
-                          <div className="text-[10px] text-slate-400 line-clamp-1">{wp.scope}</div>
+                          <div className="font-semibold text-[var(--black)]">{wp.title}</div>
+                          <div className="text-[10px] text-[var(--text-muted)] line-clamp-1">{wp.scope}</div>
                         </td>
                         <td className="py-3 px-4">
-                          <span className="text-[10px] font-bold text-slate-700">
+                          <span className="text-[10px] font-bold text-[var(--text-secondary)]">
                             {wp.area}
                           </span>
                         </td>
-                        <td className="py-3 px-4 text-slate-600">
-                          <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                        <td className="py-3 px-4 text-[var(--text-secondary)]">
+                          <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-secondary)]">
                             <Paperclip size={12} /> {wp.evidenceCount} attachments
                           </span>
                         </td>
-                        <td className="py-3 px-4 text-slate-600">{wp.preparer}</td>
-                        <td className="py-3 px-4 text-slate-600">{wp.reviewer}</td>
+                        <td className="py-3 px-4 text-[var(--text-secondary)]">{wp.preparer}</td>
+                        <td className="py-3 px-4 text-[var(--text-secondary)]">{wp.reviewer}</td>
                         <td className="py-3 px-4 text-center">
                           <span
-                            className={`text-[10px] font-bold ${ wp.status === "APPROVED" ? "text-[var(--black)]" : wp.status === "UNDER_REVIEW" ? "text-[var(--black)]" : "text-slate-600" }`}
+                            className={`text-[10px] font-bold ${ wp.status === "APPROVED" ? "text-[var(--black)]" : wp.status === "UNDER_REVIEW" ? "text-[var(--black)]" : "text-[var(--text-secondary)]" }`}
                           >
                             {wp.status}
                           </span>
@@ -1065,7 +1065,7 @@ export default function CaAuditWorkspace({
                         <td className="py-3 px-4 text-center">
                           <button
                             onClick={() => setSelectedWorkingPaper(wp)}
-                            className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[var(--green-700)] transition"
+                            className="p-1 rounded-lg hover:bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:text-[var(--green-700)] transition"
                             title="Open Working Paper Drawer"
                           >
                             <Eye size={15} />
@@ -1088,18 +1088,18 @@ export default function CaAuditWorkspace({
             {/* Search & Status Filter */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="relative w-full sm:w-80">
-                <Search size={14} className="absolute left-3 top-3 text-slate-400" />
+                <Search size={14} className="absolute left-3 top-3 text-[var(--text-muted)]" />
                 <input
                   type="text"
                   placeholder="Search finding #, issue, person..."
                   value={findingSearch}
                   onChange={(e) => setFindingSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] bg-slate-50/50"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)] bg-[var(--surface-soft)]"
                 />
               </div>
 
               <div className="flex items-center gap-1.5 self-stretch sm:self-auto">
-                <span className="text-xs text-slate-500 font-semibold mr-1">Status:</span>
+                <span className="text-xs text-[var(--text-secondary)] font-semibold mr-1">Status:</span>
                 {[
                   { id: "ALL", label: "All Findings" },
                   { id: "OPEN", label: "Open / In Review" },
@@ -1111,7 +1111,7 @@ export default function CaAuditWorkspace({
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
                       findingStatusFilter === s.id
                         ? "bg-slate-900 text-white"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                        : "bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:bg-slate-200"
                     }`}
                   >
                     {s.label}
@@ -1121,10 +1121,10 @@ export default function CaAuditWorkspace({
             </div>
 
             {/* Findings Table */}
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                  <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
                     <th className="py-3 px-4">Finding ID</th>
                     <th className="py-3 px-4">Discrepancy Title &amp; Details</th>
                     <th className="py-3 px-4 text-right">Financial Impact</th>
@@ -1137,19 +1137,19 @@ export default function CaAuditWorkspace({
                 <tbody className="divide-y divide-slate-100">
                   {filteredFindings.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-slate-400 italic">
+                      <td colSpan={7} className="py-8 text-center text-[var(--text-muted)] italic">
                         No audit findings recorded.
                       </td>
                     </tr>
                   ) : (
                     filteredFindings.map((f) => (
-                      <tr key={f.id} className="hover:bg-slate-50/80 transition">
-                        <td className="py-3 px-4 font-mono font-bold text-slate-900">
+                      <tr key={f.id} className="hover:bg-[var(--surface-soft)] transition">
+                        <td className="py-3 px-4 font-mono font-bold text-[var(--black)]">
                           {f.id}
                         </td>
                         <td className="py-3 px-4">
-                          <div className="font-semibold text-slate-800">{f.title}</div>
-                          <div className="text-[10px] text-slate-400 line-clamp-1">{f.description}</div>
+                          <div className="font-semibold text-[var(--black)]">{f.title}</div>
+                          <div className="text-[10px] text-[var(--text-muted)] line-clamp-1">{f.description}</div>
                         </td>
                         <td className="py-3 px-4 text-right font-mono font-bold">
                           {f.financialImpact > 0 ? (
@@ -1157,11 +1157,11 @@ export default function CaAuditWorkspace({
                               ₹{f.financialImpact.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </span>
                           ) : (
-                            <span className="text-slate-400">N/A</span>
+                            <span className="text-[var(--text-muted)]">N/A</span>
                           )}
                         </td>
-                        <td className="py-3 px-4 text-slate-600">{f.responsiblePerson}</td>
-                        <td className="py-3 px-4 text-slate-600 whitespace-nowrap">{f.dueDate}</td>
+                        <td className="py-3 px-4 text-[var(--text-secondary)]">{f.responsiblePerson}</td>
+                        <td className="py-3 px-4 text-[var(--text-secondary)] whitespace-nowrap">{f.dueDate}</td>
                         <td className="py-3 px-4 text-center">
                           <span
                             className={`text-[10px] font-bold ${ f.status === "RESOLVED" ? "text-[var(--black)]" : f.status === "IN_REVIEW" ? "text-amber-700" : "text-rose-700" }`}
@@ -1172,7 +1172,7 @@ export default function CaAuditWorkspace({
                         <td className="py-3 px-4 text-center">
                           <button
                             onClick={() => setSelectedFinding(f)}
-                            className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[var(--green-700)] transition"
+                            className="p-1 rounded-lg hover:bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:text-[var(--green-700)] transition"
                             title="Open Finding Drawer"
                           >
                             <Eye size={15} />
@@ -1193,24 +1193,24 @@ export default function CaAuditWorkspace({
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedProcedure && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+          <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--surface-soft)]">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-slate-800">
+                  <span className="font-mono text-xs font-bold text-[var(--black)]">
                     {selectedProcedure.id}
                   </span>
                   <span className="text-xs font-bold text-[var(--green-700)] uppercase">
                     {selectedProcedure.category}
                   </span>
                 </div>
-                <h3 className="font-bold text-slate-900 text-base mt-1">
+                <h3 className="font-bold text-[var(--black)] text-base mt-1">
                   {selectedProcedure.name}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedProcedure(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-200 text-slate-400 hover:text-slate-700 transition"
+                className="p-1.5 rounded-[var(--radius-control)] hover:bg-slate-200 text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition"
               >
                 <X size={18} />
               </button>
@@ -1218,40 +1218,40 @@ export default function CaAuditWorkspace({
 
             <div className="p-5 overflow-y-auto space-y-4 text-xs">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Audit Objective
                 </span>
-                <p className="text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <p className="text-[var(--text-secondary)] bg-[var(--surface-soft)] p-3 rounded-[var(--radius-control)] border border-[var(--border)]">
                   {selectedProcedure.objective}
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div className="grid grid-cols-2 gap-3 bg-[var(--surface-soft)] p-3 rounded-[var(--radius-control)] border border-[var(--border)]">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Sample Criteria</span>
-                  <strong className="text-slate-800">{selectedProcedure.sampleSize}</strong>
+                  <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block">Sample Criteria</span>
+                  <strong className="text-[var(--black)]">{selectedProcedure.sampleSize}</strong>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Transactions Tested</span>
-                  <strong className="text-slate-800">{selectedProcedure.testedCount} samples</strong>
+                  <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block">Transactions Tested</span>
+                  <strong className="text-[var(--black)]">{selectedProcedure.testedCount} samples</strong>
                 </div>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Linked Supporting Evidence
                 </span>
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2 text-slate-700">
-                  <Paperclip size={14} className="text-slate-400" />
+                <div className="p-3 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)] flex items-center gap-2 text-[var(--text-secondary)]">
+                  <Paperclip size={14} className="text-[var(--text-muted)]" />
                   <span>{selectedProcedure.evidence}</span>
                 </div>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Reviewer Notes &amp; Observations
                 </span>
-                <p className="text-slate-700 bg-[var(--green-50)]/40 p-3 rounded-xl border border-[var(--green-600)]/20">
+                <p className="text-[var(--text-secondary)] bg-[var(--green-50)]/40 p-3 rounded-[var(--radius-control)] border border-[var(--green-600)]/20">
                   {selectedProcedure.notes}
                 </p>
               </div>
@@ -1259,12 +1259,12 @@ export default function CaAuditWorkspace({
               {/* History */}
               {selectedProcedure.history && selectedProcedure.history.length > 0 && (
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                  <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                     Audit Verification History
                   </span>
                   <div className="space-y-1.5">
                     {selectedProcedure.history.map((h, i) => (
-                      <div key={i} className="flex justify-between text-slate-500 text-[11px] p-2 bg-slate-50 rounded-lg">
+                      <div key={i} className="flex justify-between text-[var(--text-secondary)] text-[11px] p-2 bg-[var(--surface-soft)] rounded-lg">
                         <span>{h.action} ({h.by})</span>
                         <span className="font-mono">{h.date}</span>
                       </div>
@@ -1274,10 +1274,10 @@ export default function CaAuditWorkspace({
               )}
             </div>
 
-            <div className="p-4 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between">
+            <div className="p-4 border-t border-[var(--border)] bg-[var(--surface-soft)] flex items-center justify-between">
               <button
                 onClick={() => handleToggleProcedureStatus(selectedProcedure.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-bold transition ${
                   selectedProcedure.status === "VERIFIED"
                     ? "bg-amber-100 text-amber-800 hover:bg-amber-200"
                     : "bg-emerald-600 text-white hover:bg-emerald-700"
@@ -1299,11 +1299,11 @@ export default function CaAuditWorkspace({
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedWorkingPaper && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+          <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--surface-soft)]">
               <div>
                 <span className="font-mono text-xs font-bold text-[var(--green-700)]">{selectedWorkingPaper.id}</span>
-                <h3 className="font-bold text-slate-900 text-base">{selectedWorkingPaper.title}</h3>
+                <h3 className="font-bold text-[var(--black)] text-base">{selectedWorkingPaper.title}</h3>
               </div>
               <button onClick={() => setSelectedWorkingPaper(null)}>
                 <X size={18} />
@@ -1311,45 +1311,45 @@ export default function CaAuditWorkspace({
             </div>
 
             <div className="p-5 overflow-y-auto space-y-4 text-xs">
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
+              <div className="bg-[var(--surface-soft)] p-3 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Audit Area:</span>
-                  <strong className="text-slate-800">{selectedWorkingPaper.area}</strong>
+                  <span className="text-[var(--text-secondary)]">Audit Area:</span>
+                  <strong className="text-[var(--black)]">{selectedWorkingPaper.area}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Preparer:</span>
-                  <strong className="text-slate-800">{selectedWorkingPaper.preparer}</strong>
+                  <span className="text-[var(--text-secondary)]">Preparer:</span>
+                  <strong className="text-[var(--black)]">{selectedWorkingPaper.preparer}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Reviewer:</span>
-                  <strong className="text-slate-800">{selectedWorkingPaper.reviewer}</strong>
+                  <span className="text-[var(--text-secondary)]">Reviewer:</span>
+                  <strong className="text-[var(--black)]">{selectedWorkingPaper.reviewer}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Current Status:</span>
+                  <span className="text-[var(--text-secondary)]">Current Status:</span>
                   <strong className="text-[var(--green-700)]">{selectedWorkingPaper.status}</strong>
                 </div>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Scope &amp; Procedures Executed
                 </span>
-                <p className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-700">
+                <p className="p-3 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)]">
                   {selectedWorkingPaper.scope}
                 </p>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Attached Evidence Files
                 </span>
                 <div className="space-y-1.5">
                   {(selectedWorkingPaper.files || []).map((file, idx) => (
                     <div
                       key={idx}
-                      className="p-2.5 rounded-xl border border-slate-200 bg-white flex items-center justify-between"
+                      className="p-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white flex items-center justify-between"
                     >
-                      <span className="flex items-center gap-2 text-slate-700">
+                      <span className="flex items-center gap-2 text-[var(--text-secondary)]">
                         <FileText size={14} className="text-[var(--green-700)]" /> {file}
                       </span>
                       <button
@@ -1364,7 +1364,7 @@ export default function CaAuditWorkspace({
               </div>
             </div>
 
-            <div className="p-4 border-t border-slate-100 bg-slate-50/50 flex justify-end">
+            <div className="p-4 border-t border-[var(--border)] bg-[var(--surface-soft)] flex justify-end">
               <Button variant="secondary" size="sm" onClick={() => setSelectedWorkingPaper(null)}>
                 Close
               </Button>
@@ -1378,11 +1378,11 @@ export default function CaAuditWorkspace({
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedFinding && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-amber-50/40">
+          <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-amber-50/40">
               <div>
                 <span className="font-mono text-xs font-bold text-amber-800">{selectedFinding.id}</span>
-                <h3 className="font-bold text-slate-900 text-base">{selectedFinding.title}</h3>
+                <h3 className="font-bold text-[var(--black)] text-base">{selectedFinding.title}</h3>
               </div>
               <button onClick={() => setSelectedFinding(null)}>
                 <X size={18} />
@@ -1390,23 +1390,23 @@ export default function CaAuditWorkspace({
             </div>
 
             <div className="p-5 overflow-y-auto space-y-4 text-xs">
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
+              <div className="bg-[var(--surface-soft)] p-3 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Financial Impact:</span>
+                  <span className="text-[var(--text-secondary)]">Financial Impact:</span>
                   <strong className="font-mono text-rose-600">
                     ₹{Number(selectedFinding.financialImpact || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Responsible Person:</span>
-                  <strong className="text-slate-800">{selectedFinding.responsiblePerson}</strong>
+                  <span className="text-[var(--text-secondary)]">Responsible Person:</span>
+                  <strong className="text-[var(--black)]">{selectedFinding.responsiblePerson}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Resolution Due Date:</span>
-                  <strong className="font-mono text-slate-800">{selectedFinding.dueDate}</strong>
+                  <span className="text-[var(--text-secondary)]">Resolution Due Date:</span>
+                  <strong className="font-mono text-[var(--black)]">{selectedFinding.dueDate}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Status:</span>
+                  <span className="text-[var(--text-secondary)]">Status:</span>
                   <strong className={selectedFinding.status === "RESOLVED" ? "text-emerald-600" : "text-rose-600"}>
                     {selectedFinding.status}
                   </strong>
@@ -1414,25 +1414,25 @@ export default function CaAuditWorkspace({
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Discrepancy Description
                 </span>
-                <p className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-700">
+                <p className="p-3 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)]">
                   {selectedFinding.description}
                 </p>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Resolution History &amp; Actions
                 </span>
-                <p className="p-3 bg-[var(--green-50)]/40 rounded-xl border border-[var(--green-600)]/20 text-blue-900 font-medium">
+                <p className="p-3 bg-[var(--green-50)]/40 rounded-[var(--radius-control)] border border-[var(--green-600)]/20 text-blue-900 font-medium">
                   {selectedFinding.resolutionNotes}
                 </p>
               </div>
             </div>
 
-            <div className="p-4 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between">
+            <div className="p-4 border-t border-[var(--border)] bg-[var(--surface-soft)] flex items-center justify-between">
               <button
                 onClick={() => {
                   setFindings((prev) =>
@@ -1447,7 +1447,7 @@ export default function CaAuditWorkspace({
                     status: prev.status === "RESOLVED" ? "OPEN" : "RESOLVED",
                   }));
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-bold transition ${
                   selectedFinding.status === "RESOLVED"
                     ? "bg-amber-100 text-amber-800 hover:bg-amber-200"
                     : "bg-emerald-600 text-white hover:bg-emerald-700"
@@ -1469,9 +1469,9 @@ export default function CaAuditWorkspace({
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {addWpModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+          <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-md p-6 space-y-4 animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+              <h3 className="font-bold text-[var(--black)] text-sm flex items-center gap-2">
                 <FileSpreadsheet size={16} className="text-[var(--green-700)]" />
                 Add Audit Working Paper
               </h3>
@@ -1482,34 +1482,34 @@ export default function CaAuditWorkspace({
 
             <form onSubmit={handleAddWorkingPaper} className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-slate-700 block mb-1">WP Reference Code (Optional)</label>
+                <label className="font-bold text-[var(--text-secondary)] block mb-1">WP Reference Code (Optional)</label>
                 <input
                   type="text"
                   placeholder="e.g. WP-REV-02"
                   value={wpForm.code}
                   onChange={(e) => setWpForm({ ...wpForm, code: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] font-mono"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)] font-mono"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Working Paper Title</label>
+                <label className="font-bold text-[var(--text-secondary)] block mb-1">Working Paper Title</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Substantive Testing of Debtor Balances"
                   value={wpForm.title}
                   onChange={(e) => setWpForm({ ...wpForm, title: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Audit Area</label>
+                <label className="font-bold text-[var(--text-secondary)] block mb-1">Audit Area</label>
                 <select
                   value={wpForm.area}
                   onChange={(e) => setWpForm({ ...wpForm, area: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)]"
                 >
                   <option value="Sales">Sales &amp; Revenue</option>
                   <option value="Purchases">Purchases &amp; Expenses</option>
@@ -1521,23 +1521,23 @@ export default function CaAuditWorkspace({
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Preparer</label>
+                <label className="font-bold text-[var(--text-secondary)] block mb-1">Preparer</label>
                 <input
                   type="text"
                   value={wpForm.preparer}
                   onChange={(e) => setWpForm({ ...wpForm, preparer: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Scope &amp; Description</label>
+                <label className="font-bold text-[var(--text-secondary)] block mb-1">Scope &amp; Description</label>
                 <textarea
                   rows={3}
                   placeholder="Enter audit testing scope, sample selection method, or observations..."
                   value={wpForm.description}
                   onChange={(e) => setWpForm({ ...wpForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)]"
                 />
               </div>
 
@@ -1559,9 +1559,9 @@ export default function CaAuditWorkspace({
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {addFindingModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+          <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-md p-6 space-y-4 animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+              <h3 className="font-bold text-[var(--black)] text-sm flex items-center gap-2">
                 <AlertTriangle size={16} className="text-amber-600" />
                 Record Audit Finding / Discrepancy
               </h3>
@@ -1572,24 +1572,24 @@ export default function CaAuditWorkspace({
 
             <form onSubmit={handleAddFinding} className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Issue / Finding Title</label>
+                <label className="font-bold text-[var(--text-secondary)] block mb-1">Issue / Finding Title</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Unreconciled bank debit of ₹15,000"
                   value={findingForm.title}
                   onChange={(e) => setFindingForm({ ...findingForm, title: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Category</label>
+                  <label className="font-bold text-[var(--text-secondary)] block mb-1">Category</label>
                   <select
                     value={findingForm.category}
                     onChange={(e) => setFindingForm({ ...findingForm, category: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)]"
                   >
                     <option value="TAX_MISMATCH">Tax Mismatch</option>
                     <option value="COMPLIANCE">Statutory Compliance</option>
@@ -1598,48 +1598,48 @@ export default function CaAuditWorkspace({
                   </select>
                 </div>
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Financial Impact (₹)</label>
+                  <label className="font-bold text-[var(--text-secondary)] block mb-1">Financial Impact (₹)</label>
                   <input
                     type="number"
                     step="0.01"
                     placeholder="0.00"
                     value={findingForm.financialImpact}
                     onChange={(e) => setFindingForm({ ...findingForm, financialImpact: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] font-mono"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)] font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Responsible Contact</label>
+                  <label className="font-bold text-[var(--text-secondary)] block mb-1">Responsible Contact</label>
                   <input
                     type="text"
                     placeholder="e.g. Finance Head"
                     value={findingForm.responsiblePerson}
                     onChange={(e) => setFindingForm({ ...findingForm, responsiblePerson: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)]"
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Resolution Due Date</label>
+                  <label className="font-bold text-[var(--text-secondary)] block mb-1">Resolution Due Date</label>
                   <input
                     type="date"
                     value={findingForm.dueDate}
                     onChange={(e) => setFindingForm({ ...findingForm, dueDate: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Observation Details</label>
+                <label className="font-bold text-[var(--text-secondary)] block mb-1">Observation Details</label>
                 <textarea
                   rows={3}
                   placeholder="Detail the audit exception, root cause, and recommendation..."
                   value={findingForm.description}
                   onChange={(e) => setFindingForm({ ...findingForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--green-700)]"
                 />
               </div>
 

@@ -113,7 +113,7 @@ export default function SuperAdminDashboard() {
 
         <button
           onClick={loadData}
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#EDEDEF] text-xs font-bold text-[var(--black)] transition w-fit border border-[var(--border)] shadow-2xs cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#EDEDEF] text-xs font-bold text-[var(--black)] transition w-fit border border-[var(--border)] cursor-pointer"
         >
           <RefreshCw size={14} className="text-[var(--black)]" />
           <span>Refresh Stats</span>
@@ -135,7 +135,7 @@ export default function SuperAdminDashboard() {
                   <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                     {kpi.label}
                   </span>
-                  <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] grid place-items-center shadow-xs">
+                  <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] grid place-items-center">
                     <Icon size={18} />
                   </div>
                 </div>
@@ -172,7 +172,7 @@ export default function SuperAdminDashboard() {
               { tier: "PRO", name: "Pro Suite", count: data?.tierCounts?.PRO || 0, price: "₹999 / mo", color: "bg-[var(--green-700)]" },
               { tier: "ENTERPRISE", name: "Enterprise Business", count: data?.tierCounts?.ENTERPRISE || 0, price: "₹2,499 / mo", color: "bg-[var(--green-600)]" },
             ].map((p) => (
-              <div key={p.tier} className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-between shadow-2xs">
+              <div key={p.tier} className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className={`w-2.5 h-2.5 rounded-full ${p.color}`} />
                   <div>
@@ -241,7 +241,7 @@ export default function SuperAdminDashboard() {
       {/* System Infrastructure Telemetry */}
       <div className="p-6 rounded-[28px] bg-[var(--green-700)] text-[var(--white)] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-fintech">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-white/10 text-[var(--green-600)] grid place-items-center shadow-xs">
+          <div className="w-12 h-12 rounded-full bg-white/10 text-[var(--green-600)] grid place-items-center">
             <Server size={22} />
           </div>
           <div>

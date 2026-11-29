@@ -588,7 +588,7 @@ export default function Inventory() {
             type="button"
             onClick={handleSyncData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-50"
             title="Sync Inventory Data"
           >
             <RefreshCw
@@ -602,7 +602,7 @@ export default function Inventory() {
             type="button"
             onClick={handleExportStockCsv}
             disabled={filtered.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-50"
             title="Export Stock Report to Excel/CSV"
           >
             <FileSpreadsheet size={13} className="text-[var(--green-800)]" />
@@ -613,7 +613,7 @@ export default function Inventory() {
             type="button"
             id="adjust-stock-btn"
             onClick={() => openAdjustModalFor(null)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech"
           >
             <Plus size={14} strokeWidth={2.5} className="text-[var(--green-600)]" />
             <span>Adjust Stock</span>
@@ -626,7 +626,7 @@ export default function Inventory() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {notification && (
         <div
-          className={`p-3 rounded-xl border text-xs font-medium flex items-center justify-between transition ${
+          className={`p-3 rounded-[var(--radius-control)] border text-xs font-medium flex items-center justify-between transition ${
             notification.type === "success"
               ? "bg-[#EDF8F0] text-[#248A3D] border-[#CCE8D4]"
               : "bg-[#FFF1F2] text-[#D70015] border-[#FECDD3]"
@@ -654,7 +654,7 @@ export default function Inventory() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         {/* Total Products */}
-        <div className="bg-white p-4 rounded-2xl border border-[#E5E5EA] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+        <div className="bg-white p-4 rounded-[var(--radius-panel)] border border-[#E5E5EA] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
           <p className="text-[11px] font-medium text-[#6E6E73] uppercase tracking-wider">
             Total Products
           </p>
@@ -669,7 +669,7 @@ export default function Inventory() {
         </div>
 
         {/* Low Stock */}
-        <div className="bg-white p-4 rounded-2xl border border-[#E5E5EA] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+        <div className="bg-white p-4 rounded-[var(--radius-panel)] border border-[#E5E5EA] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
           <p className="text-[11px] font-medium text-[#6E6E73] uppercase tracking-wider">
             Low Stock
           </p>
@@ -694,7 +694,7 @@ export default function Inventory() {
         </div>
 
         {/* Inventory Value */}
-        <div className="bg-white p-4 rounded-2xl border border-[#E5E5EA] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+        <div className="bg-white p-4 rounded-[var(--radius-panel)] border border-[#E5E5EA] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
           <p className="text-[11px] font-medium text-[#6E6E73] uppercase tracking-wider">
             Inventory Value
           </p>
@@ -763,7 +763,7 @@ export default function Inventory() {
           {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               COMPACT TOOLBAR: SEARCH & CATEGORY FILTER
           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-          <div className="bg-white p-3.5 rounded-2xl border border-[#E5E5EA] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="bg-white p-3.5 rounded-[var(--radius-panel)] border border-[#E5E5EA] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex-1 max-w-md">
               <SearchBar
                 value={search}
@@ -784,9 +784,9 @@ export default function Inventory() {
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCat(cat)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                       selectedCat === cat
-                        ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs font-semibold"
+                        ? "bg-[var(--green-700)] text-[var(--white)] font-semibold"
                         : "bg-[#EDEDEF] text-[var(--text-secondary)] hover:text-[var(--black)] border border-[var(--border)]"
                     }`}
                   >
@@ -839,7 +839,7 @@ export default function Inventory() {
                   ) : filtered.length === 0 ? (
                     <tr>
                       <td colSpan={11} className="py-14 px-4 text-center">
-                        <div className="w-11 h-11 rounded-2xl bg-[#F5F5F7] border border-[#E5E5EA] text-[#6E6E73] flex items-center justify-center mx-auto mb-2">
+                        <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[#F5F5F7] border border-[#E5E5EA] text-[#6E6E73] flex items-center justify-center mx-auto mb-2">
                           <Boxes size={20} />
                         </div>
                         <p className="text-sm font-semibold text-[#1D1D1F]">No inventory items found</p>
@@ -852,7 +852,7 @@ export default function Inventory() {
                           <button
                             type="button"
                             onClick={clearFilters}
-                            className="mt-3 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F5F5F7] hover:bg-[#E5E5EA] text-[#1D1D1F] border border-[#E5E5EA] transition cursor-pointer"
+                            className="mt-3 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[#F5F5F7] hover:bg-[#E5E5EA] text-[#1D1D1F] border border-[#E5E5EA] transition cursor-pointer"
                           >
                             Reset filters
                           </button>
@@ -1024,7 +1024,7 @@ export default function Inventory() {
                 type="button"
                 onClick={handleExportPdf}
                 disabled={history.length === 0 || pdfExporting}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 title="Export Stock Adjustment History as PDF"
               >
                 <FileText
@@ -1038,7 +1038,7 @@ export default function Inventory() {
                 type="button"
                 onClick={loadHistory}
                 disabled={historyLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-[var(--radius-control)] transition cursor-pointer"
               >
                 <RefreshCw
                   size={12}
@@ -1072,7 +1072,7 @@ export default function Inventory() {
                 ) : history.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-12 px-4 text-center">
-                      <div className="w-10 h-10 rounded-2xl bg-[#F5F5F7] border border-[#E5E5EA] text-[#6E6E73] flex items-center justify-center mx-auto mb-2">
+                      <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[#F5F5F7] border border-[#E5E5EA] text-[#6E6E73] flex items-center justify-center mx-auto mb-2">
                         <History size={18} />
                       </div>
                       <p className="text-xs font-semibold text-[#1D1D1F]">No stock history recorded yet</p>
@@ -1174,7 +1174,7 @@ export default function Inventory() {
             <select
               value={formProductId || (selectedProduct?.id || selectedProduct?._id || "")}
               onChange={(e) => setFormProductId(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-medium text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-medium text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
               required
             >
               {inventory.map((prod) => (
@@ -1186,7 +1186,7 @@ export default function Inventory() {
           </div>
 
           {/* Current Stock info display */}
-          <div className="bg-[#EDEDEF] border border-[var(--border)] rounded-xl p-3 flex items-center justify-between">
+          <div className="bg-[#EDEDEF] border border-[var(--border)] rounded-[var(--radius-control)] p-3 flex items-center justify-between">
             <span className="text-xs font-semibold text-[var(--text-secondary)]">Current Available Stock</span>
             <span className="text-sm font-bold text-[var(--black)] font-mono">
               {currentStock} {selectedProduct?.unit || "pcs"}
@@ -1201,7 +1201,7 @@ export default function Inventory() {
             <div className="grid grid-cols-2 gap-2.5">
               <label
                 onClick={() => setAdjustType("ADD")}
-                className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer transition select-none ${
+                className={`flex items-center gap-2 p-3 rounded-[var(--radius-control)] border cursor-pointer transition select-none ${
                   adjustType === "ADD"
                     ? "bg-[#EDF8F0] border-[#CCE8D4] text-[#248A3D] font-semibold"
                     : "border-[#E5E5EA] text-[#6E6E73] hover:bg-[#F5F5F7]"
@@ -1220,7 +1220,7 @@ export default function Inventory() {
 
               <label
                 onClick={() => setAdjustType("REMOVE")}
-                className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer transition select-none ${
+                className={`flex items-center gap-2 p-3 rounded-[var(--radius-control)] border cursor-pointer transition select-none ${
                   adjustType === "REMOVE"
                     ? "bg-[#FFF1F2] border-[#FECDD3] text-[#D70015] font-semibold"
                     : "border-[#E5E5EA] text-[#6E6E73] hover:bg-[#F5F5F7]"
@@ -1251,7 +1251,7 @@ export default function Inventory() {
               placeholder="10"
               value={adjustQty}
               onChange={(e) => setAdjustQty(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-semibold text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono transition"
+              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono transition"
               required
             />
             {isInvalidRemoval && (
@@ -1269,7 +1269,7 @@ export default function Inventory() {
 
           {/* Resulting Stock Preview */}
           <div
-            className={`rounded-xl p-3 border flex items-center justify-between transition ${
+            className={`rounded-[var(--radius-control)] p-3 border flex items-center justify-between transition ${
               isInvalidRemoval
                 ? "bg-[var(--red-50)] border-[#E5484D]/40 text-[var(--red-600)]"
                 : adjustType === "ADD"
@@ -1304,7 +1304,7 @@ export default function Inventory() {
                     setCustomReason("");
                   }
                 }}
-                className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-medium text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+                className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-medium text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
                 required
               >
                 <option value="New Purchase">New Purchase</option>
@@ -1322,7 +1322,7 @@ export default function Inventory() {
                   placeholder="Enter specific adjustment reason…"
                   value={customReason}
                   onChange={(e) => setCustomReason(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-white border border-[var(--border)] rounded-xl text-xs text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+                  className="w-full px-3.5 py-2 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
                   required
                 />
               )}

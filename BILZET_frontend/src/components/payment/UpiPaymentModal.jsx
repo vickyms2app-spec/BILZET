@@ -83,7 +83,7 @@ export default function UpiPaymentModal({
         {/* Header */}
         <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center">
               <QrCode size={18} />
             </div>
             <div>
@@ -102,7 +102,7 @@ export default function UpiPaymentModal({
         {status === "SUCCESS" ? (
           /* Payment Success Confirmation */
           <div className="text-center py-6 space-y-4">
-            <div className="w-16 h-16 rounded-full bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 flex items-center justify-center mx-auto shadow-sm animate-in zoom-in">
+            <div className="w-16 h-16 rounded-full bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 flex items-center justify-center mx-auto animate-in zoom-in">
               <CheckCircle2 size={36} />
             </div>
             <div>
@@ -127,7 +127,7 @@ export default function UpiPaymentModal({
           /* Active Payment Flow */
           <div className="space-y-4">
             {/* Amount Banner */}
-            <div className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] text-center shadow-2xs">
+            <div className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] text-center">
               <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 Total Payable Amount
               </span>
@@ -140,8 +140,8 @@ export default function UpiPaymentModal({
             </div>
 
             {/* QR Code Card */}
-            <div className="flex flex-col items-center justify-center p-4 rounded-[22px] bg-white border border-[var(--border)] shadow-2xs">
-              <canvas ref={canvasRef} className="rounded-xl shadow-xs" />
+            <div className="flex flex-col items-center justify-center p-4 rounded-[22px] bg-white border border-[var(--border)]">
+              <canvas ref={canvasRef} className="rounded-[var(--radius-control)]" />
               <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] px-3 py-1 rounded-full border border-[var(--green-600)]/30">
                 <span className="w-2 h-2 rounded-full bg-[var(--green-600)] animate-pulse" />
                 <span>Active Dynamic UPI QR Code</span>
@@ -159,7 +159,7 @@ export default function UpiPaymentModal({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="px-3 py-1.5 rounded-full bg-white hover:bg-[#EDEDEF] text-[var(--black)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                className="px-3 py-1.5 rounded-full bg-white hover:bg-[#EDEDEF] text-[var(--black)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5"
               >
                 {copied ? <CheckCircle2 size={13} className="text-[var(--green-800)]" /> : <Copy size={13} />}
                 <span>{copied ? "Copied!" : "Copy"}</span>

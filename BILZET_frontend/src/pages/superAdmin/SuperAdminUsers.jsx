@@ -114,7 +114,7 @@ export default function SuperAdminUsers() {
 
         <button
           onClick={loadUsers}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#F4F9FF] text-xs font-bold text-[#526B87] transition w-fit border border-[#E3EDF8] shadow-2xs"
+          className="flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[#F4F9FF] text-xs font-bold text-[#526B87] transition w-fit border border-[#E3EDF8]"
         >
           <RefreshCw size={14} className={loading ? "animate-spin text-[#2563EB]" : "text-[#8AAED8]"} />
           Refresh
@@ -124,7 +124,7 @@ export default function SuperAdminUsers() {
       {/* Notification Banner */}
       {actionMsg.text && (
         <div
-          className={`p-3.5 rounded-xl text-xs font-semibold flex items-center justify-between ${
+          className={`p-3.5 rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-between ${
             actionMsg.type === "success"
               ? "bg-[#ECF9F1] border border-[#C8E6C9] text-[#166534]"
               : "bg-[#FFF0F2] border border-[#FECDD3] text-[#991B1B]"
@@ -138,7 +138,7 @@ export default function SuperAdminUsers() {
       )}
 
       {/* Filter / Search Bar */}
-      <div className="p-4 rounded-2xl bg-white border border-[#E3EDF8] flex flex-col md:flex-row gap-4 items-center justify-between shadow-2xs">
+      <div className="p-4 rounded-[var(--radius-panel)] bg-white border border-[#E3EDF8] flex flex-col md:flex-row gap-4 items-center justify-between">
         <div className="relative w-full md:w-96">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8AAED8]" />
           <input
@@ -149,7 +149,7 @@ export default function SuperAdminUsers() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8]"
           />
         </div>
 
@@ -163,7 +163,7 @@ export default function SuperAdminUsers() {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-2 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] focus:outline-none focus:border-[#8AAED8]"
+            className="px-3 py-2 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] focus:outline-none focus:border-[#8AAED8]"
           >
             <option value="">All Accounts</option>
             <option value="active">Active Only</option>
@@ -173,7 +173,7 @@ export default function SuperAdminUsers() {
       </div>
 
       {/* Users Table */}
-      <div className="rounded-2xl bg-white border border-[#E3EDF8] shadow-2xs overflow-hidden">
+      <div className="rounded-[var(--radius-panel)] bg-white border border-[#E3EDF8] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-[#EAF4FF] text-[11px] uppercase tracking-wider text-[#526B87] font-bold border-b border-[#E3EDF8]">
@@ -210,7 +210,7 @@ export default function SuperAdminUsers() {
                     <tr key={u.id} className="hover:bg-[#F4F9FF] transition">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-xl bg-[#EEF7FF] text-[#2563EB] border border-[#D8EBFF] grid place-items-center font-bold">
+                          <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[#EEF7FF] text-[#2563EB] border border-[#D8EBFF] grid place-items-center font-bold">
                             {u.name?.charAt(0)?.toUpperCase() || "U"}
                           </div>
                           <div>
@@ -318,7 +318,7 @@ export default function SuperAdminUsers() {
       {/* Reset Password Modal */}
       {resetModalUser && (
         <div className="fixed inset-0 bg-[#0F2747]/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="max-w-md w-full rounded-2xl bg-white border border-[#E3EDF8] p-6 shadow-xl">
+          <div className="max-w-md w-full rounded-[var(--radius-panel)] bg-white border border-[#E3EDF8] p-6 shadow-xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-bold text-[#526B87] flex items-center gap-2">
                 <KeyRound size={16} className="text-[#2563EB]" />
@@ -340,21 +340,21 @@ export default function SuperAdminUsers() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Enter new password (min 6 characters)"
-                className="w-full px-4 py-3 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8] font-mono"
+                className="w-full px-4 py-3 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8] font-mono"
               />
 
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setResetModalUser(null)}
-                  className="px-4 py-2 rounded-xl bg-[#F0F7FF] text-xs font-semibold text-[#526B87] hover:bg-[#E3EDF8] transition"
+                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#F0F7FF] text-xs font-semibold text-[#526B87] hover:bg-[#E3EDF8] transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={modalBusy}
-                  className="px-4 py-2 rounded-xl bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] text-xs font-bold transition disabled:opacity-50"
+                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] text-xs font-bold transition disabled:opacity-50"
                 >
                   {modalBusy ? "Updating…" : "Set Password"}
                 </button>

@@ -65,7 +65,7 @@ export default function SuperAdminLogin() {
 
       {/* Main Form Card */}
       <div className="max-w-md w-full mx-auto my-auto z-10 py-10">
-        <div className="rounded-3xl bg-white border border-[#E3EDF8] p-8 shadow-xl shadow-blue-500/5">
+        <div className="rounded-[var(--radius-panel)] bg-white border border-[#E3EDF8] p-8 shadow-xl shadow-blue-500/5">
           <div className="mb-7 text-center">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF7FF] border border-[#D8EBFF] text-[#2563EB] text-xs font-semibold mb-3">
               <ShieldCheck size={14} />
@@ -80,7 +80,7 @@ export default function SuperAdminLogin() {
           </div>
 
           {error && (
-            <div className="mb-5 p-3.5 rounded-xl bg-[#FFF0F2] border border-[#FECDD3] text-[#991B1B] text-xs font-medium flex items-start gap-2.5">
+            <div className="mb-5 p-3.5 rounded-[var(--radius-control)] bg-[#FFF0F2] border border-[#FECDD3] text-[#991B1B] text-xs font-medium flex items-start gap-2.5">
               <ShieldAlert size={16} className="shrink-0 text-[#EF4444] mt-0.5" />
               <span>{error}</span>
             </div>
@@ -102,7 +102,7 @@ export default function SuperAdminLogin() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-[#526B87] placeholder-[#94A8BE] text-sm focus:outline-none focus:border-[#8AAED8] focus:ring-1 focus:ring-[#8AAED8] transition"
+                className="w-full px-4 py-3 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8] text-[#526B87] placeholder-[#94A8BE] text-sm focus:outline-none focus:border-[#8AAED8] focus:ring-1 focus:ring-[#8AAED8] transition"
                 placeholder="vickyms2app@gmail.com"
               />
               <p className="text-[11px] text-[#94A8BE]">
@@ -121,7 +121,7 @@ export default function SuperAdminLogin() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-[#526B87] placeholder-[#94A8BE] text-sm focus:outline-none focus:border-[#8AAED8] focus:ring-1 focus:ring-[#8AAED8] transition pr-11"
+                  className="w-full px-4 py-3 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8] text-[#526B87] placeholder-[#94A8BE] text-sm focus:outline-none focus:border-[#8AAED8] focus:ring-1 focus:ring-[#8AAED8] transition pr-11"
                   placeholder="Enter master password"
                 />
                 <button
@@ -138,7 +138,7 @@ export default function SuperAdminLogin() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-sm bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] shadow-sm hover:brightness-105 active:scale-[0.98] transition-all mt-6 disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-[var(--radius-control)] font-bold text-sm bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] hover:brightness-105 active:scale-[0.98] transition-all mt-6 disabled:opacity-50"
             >
               {busy ? (
                 <>

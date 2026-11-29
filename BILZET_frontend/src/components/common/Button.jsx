@@ -440,7 +440,7 @@ export function IconCircleDropdown({
                   setOpen(false);
                   item.onClick?.();
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-semibold text-[#111318] hover:bg-white transition cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-left text-xs font-semibold text-[#111318] hover:bg-white transition cursor-pointer"
               >
                 <span
                   className={`w-6 h-6 rounded-full shrink-0 flex items-center justify-center ${itemStyles.circle}`}

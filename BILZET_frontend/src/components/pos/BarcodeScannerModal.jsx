@@ -382,7 +382,7 @@ export default function BarcodeScannerModal({
         {/* Header */}
         <div className="bg-[var(--green-700)] text-[var(--white)] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[var(--green-600)] shadow-xs">
+            <div className="w-8 h-8 rounded-[var(--radius-control)] bg-white/10 flex items-center justify-center text-[var(--green-600)]">
               <Scan size={18} />
             </div>
             <div>
@@ -396,7 +396,7 @@ export default function BarcodeScannerModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[var(--text-muted)] hover:text-white transition cursor-pointer"
+            className="p-1.5 rounded-[var(--radius-control)] bg-white/10 hover:bg-white/20 text-[var(--text-muted)] hover:text-white transition cursor-pointer"
             title="Close scanner"
           >
             <X size={16} />
@@ -419,7 +419,7 @@ export default function BarcodeScannerModal({
               <button
                 type="button"
                 onClick={startCamera}
-                className="px-3.5 py-1.5 rounded-xl bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-fintech border border-[var(--green-600)]/30 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-fintech border border-[var(--green-600)]/30 cursor-pointer"
               >
                 <RefreshCw size={13} className="text-[var(--green-600)]" />
                 <span>Retry Camera</span>
@@ -439,7 +439,7 @@ export default function BarcodeScannerModal({
               {/* Viewfinder Overlay with Darkened Vignette */}
               <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
                 {/* Centered Barcode Scanning Frame */}
-                <div className="w-64 h-40 sm:w-72 sm:h-44 border-2 border-[var(--green-600)]/80 rounded-2xl relative shadow-[0_0_24px_rgba(91,240,123,0.35)] overflow-hidden">
+                <div className="w-64 h-40 sm:w-72 sm:h-44 border-2 border-[var(--green-600)]/80 rounded-[var(--radius-panel)] relative shadow-[0_0_24px_rgba(91,240,123,0.35)] overflow-hidden">
                   {/* Animated Laser Scanning Line */}
                   <div className="absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-[var(--green-600)] to-transparent shadow-[0_0_12px_var(--green-600)] animate-scan-laser pointer-events-none" />
 
@@ -458,7 +458,7 @@ export default function BarcodeScannerModal({
                   <button
                     type="button"
                     onClick={toggleTorch}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition shadow-md backdrop-blur-md cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition backdrop-blur-md cursor-pointer ${
                       torchOn
                         ? "bg-[var(--green-600)] text-[var(--green-800)] border border-[var(--green-600)]"
                         : "bg-black/60 text-white border border-white/20 hover:bg-black/80"
@@ -494,7 +494,7 @@ export default function BarcodeScannerModal({
               </div>
 
               {/* Bottom Status Pill */}
-              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-white/90 bg-black/65 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-white/90 bg-black/65 backdrop-blur-md px-3 py-1.5 rounded-[var(--radius-control)] border border-white/10">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-[var(--green-600)] animate-pulse" />
                   <span className="font-medium">Camera Active Â· EAN / UPC / QR / Code128</span>
@@ -541,7 +541,7 @@ export default function BarcodeScannerModal({
               <button
                 type="button"
                 onClick={() => onRegisterNewProduct(scanStatus.barcode)}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--green-700)] hover:bg-black text-white text-xs font-bold transition shadow-xs cursor-pointer active:scale-95"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--green-700)] hover:bg-black text-white text-xs font-bold transition cursor-pointer active:scale-95"
               >
                 <PackagePlus size={13} className="text-[var(--green-600)]" />
                 <span>+ Register New Product</span>
@@ -570,13 +570,13 @@ export default function BarcodeScannerModal({
                   placeholder="Type barcode (e.g. 8901030383742) or scan with USB gun..."
                   value={manualCode}
                   onChange={(e) => setManualCode(e.target.value)}
-                  className="w-full pl-8 pr-3 py-2 text-xs bg-white border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono font-medium text-[var(--black)] transition"
+                  className="w-full pl-8 pr-3 py-2 text-xs bg-white border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono font-medium text-[var(--black)] transition"
                 />
               </div>
               <button
                 type="submit"
                 disabled={searching || !manualCode.trim()}
-                className="px-4 py-2 bg-[var(--green-700)] hover:bg-black disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-fintech transition cursor-pointer"
+                className="px-4 py-2 bg-[var(--green-700)] hover:bg-black disabled:opacity-50 text-white text-xs font-bold rounded-[var(--radius-control)] shadow-fintech transition cursor-pointer"
               >
                 {searching ? "Searching…" : "Add"}
               </button>
@@ -597,7 +597,7 @@ export default function BarcodeScannerModal({
                       key={p.id || p._id}
                       type="button"
                       onClick={() => processBarcode(code)}
-                      className="px-2.5 py-1 rounded-lg bg-white hover:bg-[var(--green-100)] hover:text-[var(--green-800)] border border-[var(--border)] text-[11px] font-medium text-[var(--black)] transition cursor-pointer shadow-2xs"
+                      className="px-2.5 py-1 rounded-lg bg-white hover:bg-[var(--green-100)] hover:text-[var(--green-800)] border border-[var(--border)] text-[11px] font-medium text-[var(--black)] transition cursor-pointer"
                       title={`Add ${p.name}`}
                     >
                       {p.name} ({code})
@@ -643,7 +643,7 @@ export default function BarcodeScannerModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-white hover:bg-[#EDEDEF] border border-[var(--border)] text-[var(--black)] font-bold transition cursor-pointer shadow-xs"
+              className="px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[#EDEDEF] border border-[var(--border)] text-[var(--black)] font-bold transition cursor-pointer"
             >
               Done Scanning
             </button>

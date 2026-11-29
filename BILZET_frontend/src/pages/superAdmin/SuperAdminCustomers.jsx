@@ -54,7 +54,7 @@ export default function SuperAdminCustomers() {
 
         <button
           onClick={loadCustomers}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F0F7FF] hover:bg-[#D8EBFF] text-xs font-bold text-[#526B87] transition w-fit border border-[#E3EDF8]"
+          className="flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[#F0F7FF] hover:bg-[#D8EBFF] text-xs font-bold text-[#526B87] transition w-fit border border-[#E3EDF8]"
         >
           <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
           Refresh
@@ -62,7 +62,7 @@ export default function SuperAdminCustomers() {
       </div>
 
       {/* Search Bar */}
-      <div className="p-4 rounded-2xl bg-white border border-[#E3EDF8] shadow-2xs flex items-center justify-between">
+      <div className="p-4 rounded-[var(--radius-panel)] bg-white border border-[#E3EDF8] flex items-center justify-between">
         <div className="relative w-full max-w-md">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8AAED8]" />
           <input
@@ -73,7 +73,7 @@ export default function SuperAdminCustomers() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8]"
           />
         </div>
         <span className="text-xs text-[#7188A3] font-semibold hidden sm:inline">
@@ -82,7 +82,7 @@ export default function SuperAdminCustomers() {
       </div>
 
       {/* Customers Table */}
-      <div className="rounded-2xl bg-white border border-[#E3EDF8] shadow-2xs overflow-hidden">
+      <div className="rounded-[var(--radius-panel)] bg-white border border-[#E3EDF8] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-[#EAF4FF] text-[11px] uppercase tracking-wider text-[#526B87] font-bold border-b border-[#E3EDF8]">

@@ -421,9 +421,9 @@ export default function MobileScanner() {
   return (
     <div className="min-h-screen bg-[var(--white)] text-[var(--black)] flex flex-col font-['Inter',sans-serif]">
       {/* Mobile App Header */}
-      <header className="bg-[var(--green-700)] text-[var(--white)] px-4 py-3.5 flex items-center justify-between shadow-md sticky top-0 z-30">
+      <header className="bg-[var(--green-700)] text-[var(--white)] px-4 py-3.5 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-white/10 text-[var(--green-600)] flex items-center justify-center font-bold">
+          <div className="w-8 h-8 rounded-[var(--radius-control)] bg-white/10 text-[var(--green-600)] flex items-center justify-center font-bold">
             <Smartphone size={18} />
           </div>
           <div>
@@ -469,7 +469,7 @@ export default function MobileScanner() {
         {/* Status Banner */}
         {statusMessage && (
           <div
-            className={`p-3 rounded-2xl text-xs flex items-center gap-2.5 border shadow-2xs ${
+            className={`p-3 rounded-[var(--radius-panel)] text-xs flex items-center gap-2.5 border ${
               connectionStatus === "connected"
                 ? "bg-white text-[var(--black)] border-[var(--border)]"
                 : connectionStatus === "revoked"
@@ -489,7 +489,7 @@ export default function MobileScanner() {
         {/* Live Feedback Notification Banner */}
         {lastScanAlert && (
           <div
-            className={`p-3 rounded-2xl text-xs font-semibold flex items-center justify-between gap-2 border animate-in fade-in slide-in-from-top-2 ${
+            className={`p-3 rounded-[var(--radius-panel)] text-xs font-semibold flex items-center justify-between gap-2 border animate-in fade-in slide-in-from-top-2 ${
               lastScanAlert.type === "success"
                 ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
                 : "bg-rose-100 text-[var(--red-600)] border-rose-200"
@@ -530,7 +530,7 @@ export default function MobileScanner() {
                   <button
                     type="button"
                     onClick={startCamera}
-                    className="px-3 py-1.5 rounded-xl bg-white text-[var(--black)] text-xs font-bold"
+                    className="px-3 py-1.5 rounded-[var(--radius-control)] bg-white text-[var(--black)] text-xs font-bold"
                   >
                     Retry Camera
                   </button>
@@ -547,7 +547,7 @@ export default function MobileScanner() {
 
                   {/* Centered Reticle & Laser Beam */}
                   <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                    <div className="w-64 h-40 border-2 border-[var(--green-600)]/80 rounded-2xl relative shadow-[0_0_24px_rgba(91,240,123,0.35)] overflow-hidden">
+                    <div className="w-64 h-40 border-2 border-[var(--green-600)]/80 rounded-[var(--radius-panel)] relative shadow-[0_0_24px_rgba(91,240,123,0.35)] overflow-hidden">
                       <div className="absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-[var(--green-600)] to-transparent shadow-[0_0_12px_var(--green-600)] animate-scan-laser pointer-events-none" />
                       <span className="absolute -top-1 -left-1 w-4 h-4 border-t-3 border-l-3 border-[var(--green-600)] rounded-tl-sm" />
                       <span className="absolute -top-1 -right-1 w-4 h-4 border-t-3 border-r-3 border-[var(--green-600)] rounded-tr-sm" />
@@ -596,7 +596,7 @@ export default function MobileScanner() {
                   </div>
 
                   {/* Bottom Scan Prompt */}
-                  <div className="absolute bottom-2.5 left-3 right-3 text-center text-[11px] text-white/90 bg-black/65 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+                  <div className="absolute bottom-2.5 left-3 right-3 text-center text-[11px] text-white/90 bg-black/65 backdrop-blur-md px-3 py-1.5 rounded-[var(--radius-control)] border border-white/10">
                     Point camera at barcode Â· Auto-transmits to laptop
                   </div>
                 </>
@@ -605,7 +605,7 @@ export default function MobileScanner() {
           ) : (
             /* Idle Dashboard (Camera OFF by default) */
             <div className="p-6 text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#EDEDEF] text-[var(--black)] flex items-center justify-center mx-auto border border-[var(--border)] shadow-xs">
+              <div className="w-16 h-16 rounded-full bg-[#EDEDEF] text-[var(--black)] flex items-center justify-center mx-auto border border-[var(--border)]">
                 <Scan size={32} />
               </div>
               <div className="space-y-1">
@@ -634,7 +634,7 @@ export default function MobileScanner() {
               <button
                 type="button"
                 onClick={stopCamera}
-                className="w-full py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-[var(--red-600)] font-bold text-sm transition flex items-center justify-center gap-2 border border-rose-200 cursor-pointer shadow-xs active:scale-[0.99]"
+                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-rose-50 hover:bg-rose-100 text-[var(--red-600)] font-bold text-sm transition flex items-center justify-center gap-2 border border-rose-200 cursor-pointer active:scale-[0.99]"
               >
                 <Power size={18} />
                 <span>Stop Camera Scanning</span>
@@ -644,7 +644,7 @@ export default function MobileScanner() {
                 type="button"
                 onClick={startCamera}
                 disabled={connectionStatus !== "connected"}
-                className="w-full py-3.5 rounded-2xl bg-[var(--green-700)] hover:bg-black disabled:opacity-50 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-fintech cursor-pointer active:scale-[0.99]"
+                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--green-700)] hover:bg-black disabled:opacity-50 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-fintech cursor-pointer active:scale-[0.99]"
               >
                 <Camera size={18} className="text-[var(--green-600)]" />
                 <span>Start Scanning</span>
@@ -654,7 +654,7 @@ export default function MobileScanner() {
         </section>
 
         {/* Manual Barcode Entry Fallback */}
-        <section className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-4 space-y-2.5 shadow-2xs">
+        <section className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-4 space-y-2.5">
           <label className="block text-xs font-bold text-[var(--black)]">
             Manual Barcode Entry (Optional)
           </label>
@@ -666,13 +666,13 @@ export default function MobileScanner() {
                 placeholder="Type or paste barcode..."
                 value={manualCode}
                 onChange={(e) => setManualCode(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 text-xs bg-[var(--white)] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] font-mono text-[var(--black)]"
+                className="w-full pl-8 pr-3 py-2 text-xs bg-[var(--white)] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] font-mono text-[var(--black)]"
               />
             </div>
             <button
               type="submit"
               disabled={sendingManual || !manualCode.trim() || connectionStatus !== "connected"}
-              className="px-4 py-2 bg-[var(--green-700)] hover:bg-black disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer"
+              className="px-4 py-2 bg-[var(--green-700)] hover:bg-black disabled:opacity-50 text-white text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
             >
               {sendingManual ? "Sending…" : "Send"}
             </button>
@@ -681,7 +681,7 @@ export default function MobileScanner() {
 
         {/* Recent Transmissions Log */}
         {recentTransmissions.length > 0 && (
-          <section className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-4 space-y-2.5 shadow-2xs">
+          <section className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-4 space-y-2.5">
             <h3 className="text-xs font-bold text-[var(--black)] uppercase tracking-wider">
               Recent Transmitted Barcodes ({recentTransmissions.length})
             </h3>
@@ -689,7 +689,7 @@ export default function MobileScanner() {
               {recentTransmissions.map((scan) => (
                 <div
                   key={scan.id}
-                  className="flex items-center justify-between p-2 rounded-xl bg-[var(--white)] border border-[var(--border)] text-xs"
+                  className="flex items-center justify-between p-2 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] text-xs"
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle2 size={14} className="text-[var(--green-800)]" />

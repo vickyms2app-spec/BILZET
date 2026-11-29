@@ -635,23 +635,23 @@ export default function Settings({ defaultTab: initialTab }) {
   };
 
   const inputCls =
-    "w-full px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed";
-  const labelCls = "block text-xs font-semibold text-slate-700 mb-1.5";
+    "w-full px-3.5 py-2.5 text-xs bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition placeholder:text-[var(--text-muted)] disabled:bg-[var(--surface-soft)] disabled:text-[var(--text-secondary)] disabled:cursor-not-allowed";
+  const labelCls = "block text-xs font-semibold text-[var(--text-secondary)] mb-1.5";
 
   return (
     <div className="max-w-6xl mx-auto space-y-6 pb-12">
       {/* â”€â”€ 1. PAGE HEADER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <h1 className="text-xl font-bold text-slate-900">Business Settings</h1>
+            <h1 className="text-xl font-bold text-[var(--black)]">Business Settings</h1>
             <span
-              className={`text-[11px] font-bold ${ activePlan === "PREMIUM" ? "text-amber-800" : activePlan === "PRO" ? "text-[var(--black)]" : "text-slate-700" }`}
+              className={`text-[11px] font-bold ${ activePlan === "PREMIUM" ? "text-amber-800" : activePlan === "PRO" ? "text-[var(--black)]" : "text-[var(--text-secondary)]" }`}
             >
               {activePlan} PLAN
             </span>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--text-secondary)]">
             Manage your business details, store information, billing preferences, user access, and operational settings.
           </p>
         </div>
@@ -697,7 +697,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
       {/* â”€â”€ ALERTS: CA READ-ONLY NOTICE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       {isCAUser && (
-        <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fadeIn">
+        <div className="p-4 bg-amber-50 border border-amber-200 rounded-[var(--radius-control)] text-xs text-amber-900 font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fadeIn">
           <div className="flex items-center gap-2.5">
             <Shield size={18} className="text-amber-600 shrink-0" />
             <span>
@@ -717,7 +717,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
       {/* â”€â”€ ALERTS: SUCCESS & ERROR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       {savedSuccess && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold flex items-center justify-between animate-fadeIn">
+        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-[var(--radius-control)] text-xs text-emerald-800 font-semibold flex items-center justify-between animate-fadeIn">
           <div className="flex items-center gap-2">
             <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
             <span>Settings saved successfully. All changes are active for your business.</span>
@@ -729,7 +729,7 @@ export default function Settings({ defaultTab: initialTab }) {
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 font-semibold flex items-center justify-between animate-fadeIn">
+        <div className="p-4 bg-rose-50 border border-rose-200 rounded-[var(--radius-control)] text-xs text-rose-800 font-semibold flex items-center justify-between animate-fadeIn">
           <div className="flex items-center gap-2">
             <AlertCircle size={16} className="text-rose-600 shrink-0" />
             <span>{errorMessage}</span>
@@ -745,7 +745,7 @@ export default function Settings({ defaultTab: initialTab }) {
       )}
 
       {/* â”€â”€ 2. MAIN NAVIGATION TABS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 p-1.5 shadow-xs overflow-x-auto">
+      <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-1.5 overflow-x-auto">
         <nav className="flex gap-1 min-w-max">
           {[
             { id: "business", label: "Business Information", icon: Building2 },
@@ -762,13 +762,13 @@ export default function Settings({ defaultTab: initialTab }) {
                 key={tab.id}
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer ${
                   isCurrent
-                    ? "bg-[var(--green-50)] text-[var(--green-800)] font-bold border border-[var(--green-600)]/30/80 shadow-2xs"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-[var(--green-50)] text-[var(--green-800)] font-bold border border-[var(--green-600)]/30/80"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--black)]"
                 }`}
               >
-                <Icon size={15} className={isCurrent ? "text-[var(--green-700)]" : "text-slate-400"} />
+                <Icon size={15} className={isCurrent ? "text-[var(--green-700)]" : "text-[var(--text-muted)]"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -782,10 +782,10 @@ export default function Settings({ defaultTab: initialTab }) {
           SECTION 1: BUSINESS INFORMATION
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "business" && (
-        <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xs space-y-6">
-          <div className="border-b border-slate-100 pb-3">
-            <h2 className="text-base font-bold text-slate-900">Business Information</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+        <div className="bg-white p-6 sm:p-7 rounded-[var(--radius-panel)] border border-[var(--border)] space-y-6">
+          <div className="border-b border-[var(--border)] pb-3">
+            <h2 className="text-base font-bold text-[var(--black)]">Business Information</h2>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Legal name, owner details, contact information, and principal place of business.
             </p>
           </div>
@@ -807,7 +807,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   {formErrors.shopName}
                 </span>
               ) : (
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   The primary registered name of your company or shop.
                 </span>
               )}
@@ -829,7 +829,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   {formErrors.ownerName}
                 </span>
               ) : (
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Name of proprietor, partner, or managing director.
                 </span>
               )}
@@ -851,7 +851,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   {formErrors.phone}
                 </span>
               ) : (
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Official phone number printed on customer receipts and quotes.
                 </span>
               )}
@@ -873,7 +873,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   {formErrors.email}
                 </span>
               ) : (
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Email for billing communications and customer inquiries.
                 </span>
               )}
@@ -897,14 +897,14 @@ export default function Settings({ defaultTab: initialTab }) {
                   {formErrors.address}
                 </span>
               ) : (
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Complete physical address displayed in the bill header.
                 </span>
               )}
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-end gap-3">
             <Button variant="neutral" size="sm" onClick={handleReset} disabled={saving}>
               Cancel
             </Button>
@@ -927,15 +927,15 @@ export default function Settings({ defaultTab: initialTab }) {
       {activeTab === "branding" && (
         <div className="space-y-6">
           {/* Header Card */}
-          <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-white p-6 sm:p-7 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900">Invoice Branding</h2>
+                <h2 className="text-base font-bold text-[var(--black)]">Invoice Branding</h2>
                 <span className="text-[10px] font-bold text-[var(--black)]">
                   STORE CUSTOMIZATION
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Upload your company logo and owner's authorized signature to brand generated invoices and POS receipts.
               </p>
             </div>
@@ -972,7 +972,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
           {/* Alert for Branding Actions */}
           {brandingSuccessMsg && (
-            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold flex items-center justify-between animate-fadeIn">
+            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-[var(--radius-control)] text-xs text-emerald-800 font-semibold flex items-center justify-between animate-fadeIn">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
                 <span>{brandingSuccessMsg}</span>
@@ -983,15 +983,15 @@ export default function Settings({ defaultTab: initialTab }) {
           {/* Configuration Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* â”€â”€ CARD 1: COMPANY LOGO â”€â”€ */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-5">
+            <div className="bg-white p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between space-y-5">
               <div className="space-y-4">
-                <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+                <div className="flex items-start justify-between gap-2 border-b border-[var(--border)] pb-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <ImageIcon size={18} className="text-[var(--green-700)]" />
-                      <h3 className="text-sm font-bold text-slate-900">Company Logo</h3>
+                      <h3 className="text-sm font-bold text-[var(--black)]">Company Logo</h3>
                     </div>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-[var(--text-secondary)] mt-1">
                       Your logo will appear on generated invoices and supported invoice exports.
                     </p>
                   </div>
@@ -1008,8 +1008,8 @@ export default function Settings({ defaultTab: initialTab }) {
 
                 {/* Logo Preview or Upload Box */}
                 {form.logoUrl ? (
-                  <div className="p-4 rounded-xl border border-slate-200 bg-[#F9F9FB] flex flex-col items-center justify-center space-y-3">
-                    <div className="w-full h-32 flex items-center justify-center p-2 bg-white rounded-lg border border-slate-200/80 shadow-2xs">
+                  <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[#F9F9FB] flex flex-col items-center justify-center space-y-3">
+                    <div className="w-full h-32 flex items-center justify-center p-2 bg-white rounded-lg border border-[var(--border)]">
                       <img
                         src={resolveAssetUrl(form.logoUrl)}
                         alt="Company Logo Preview"
@@ -1021,7 +1021,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         type="button"
                         onClick={() => logoInputRef.current?.click()}
                         disabled={uploadingLogo}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer flex items-center gap-1.5"
                       >
                         {uploadingLogo ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
                         <span>Replace Logo</span>
@@ -1040,16 +1040,16 @@ export default function Settings({ defaultTab: initialTab }) {
                 ) : (
                   <div
                     onClick={() => logoInputRef.current?.click()}
-                    className="p-8 rounded-xl border-2 border-dashed border-slate-200 hover:border-[var(--green-700)] bg-[#FAFAFC] hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-2"
+                    className="p-8 rounded-[var(--radius-control)] border-2 border-dashed border-[var(--border)] hover:border-[var(--green-700)] bg-[#FAFAFC] hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-2"
                   >
                     <div className="w-10 h-10 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                       {uploadingLogo ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-slate-800">
+                      <p className="text-xs font-bold text-[var(--black)]">
                         {uploadingLogo ? "Uploading company logo…" : "Upload Company Logo"}
                       </p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
+                      <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                         PNG, JPG/JPEG or WebP up to 2MB
                       </p>
                     </div>
@@ -1058,12 +1058,12 @@ export default function Settings({ defaultTab: initialTab }) {
 
                 {/* Show on Invoices Toggle */}
                 <div className="pt-2">
-                  <label className="flex items-center justify-between p-3 rounded-xl border border-slate-200/80 bg-slate-50/60 cursor-pointer hover:bg-slate-50 transition">
+                  <label className="flex items-center justify-between p-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] cursor-pointer hover:bg-[var(--surface-soft)] transition">
                     <div>
-                      <span className="text-xs font-bold text-slate-900 block">
+                      <span className="text-xs font-bold text-[var(--black)] block">
                         Show company logo on invoices
                       </span>
-                      <span className="text-[11px] text-slate-500 block mt-0.5">
+                      <span className="text-[11px] text-[var(--text-secondary)] block mt-0.5">
                         Controls visibility in invoice headers, thermal slips, and PDFs.
                       </span>
                     </div>
@@ -1072,25 +1072,25 @@ export default function Settings({ defaultTab: initialTab }) {
                       checked={Boolean(form.showLogoOnInvoices)}
                       disabled={!form.logoUrl}
                       onChange={(e) => handleFieldChange("showLogoOnInvoices", e.target.checked)}
-                      className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300 disabled:opacity-50 cursor-pointer"
+                      className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)] disabled:opacity-50 cursor-pointer"
                     />
                   </label>
                   {!form.logoUrl && (
-                    <span className="text-[10px] text-slate-400 mt-1 block italic">
+                    <span className="text-[10px] text-[var(--text-muted)] mt-1 block italic">
                       Upload a logo above to enable on invoices.
                     </span>
                   )}
 
                   {/* Business Logo Size & Left-Area Positioning */}
-                  <div className="mt-4 pt-4 border-t border-slate-100 space-y-3">
+                  <div className="mt-4 pt-4 border-t border-[var(--border)] space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-700">Left-Side Logo Sizing &amp; Position</span>
-                      <span className="text-[10px] text-slate-400">BILZET logo stays fixed Top-Right</span>
+                      <span className="text-xs font-semibold text-[var(--text-secondary)]">Left-Side Logo Sizing &amp; Position</span>
+                      <span className="text-[10px] text-[var(--text-muted)]">BILZET logo stays fixed Top-Right</span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <div className="flex justify-between text-[11px] text-slate-600 mb-1">
+                        <div className="flex justify-between text-[11px] text-[var(--text-secondary)] mb-1">
                           <span>Width</span>
                           <span className="font-mono font-medium">{Number(form.logoWidth) || 120}px</span>
                         </div>
@@ -1105,7 +1105,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         />
                       </div>
                       <div>
-                        <div className="flex justify-between text-[11px] text-slate-600 mb-1">
+                        <div className="flex justify-between text-[11px] text-[var(--text-secondary)] mb-1">
                           <span>Height</span>
                           <span className="font-mono font-medium">{Number(form.logoHeight) || 52}px</span>
                         </div>
@@ -1123,8 +1123,8 @@ export default function Settings({ defaultTab: initialTab }) {
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] text-slate-600 mb-1">Left-Area Alignment</label>
-                        <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-lg">
+                        <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Left-Area Alignment</label>
+                        <div className="grid grid-cols-3 gap-1 bg-[var(--surface-soft)] p-1 rounded-lg">
                           {[
                             { value: "left", label: "Left" },
                             { value: "center", label: "Center" },
@@ -1136,8 +1136,8 @@ export default function Settings({ defaultTab: initialTab }) {
                               onClick={() => setForm((prev) => ({ ...prev, logoAlign: opt.value }))}
                               className={`px-2 py-1 text-[11px] font-medium rounded-md transition ${
                                 (form.logoAlign || "left") === opt.value
-                                  ? "bg-white text-[var(--green-700)] shadow-sm"
-                                  : "text-slate-600 hover:text-slate-900"
+                                  ? "bg-white text-[var(--green-700)]"
+                                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                               }`}
                             >
                               {opt.label}
@@ -1146,8 +1146,8 @@ export default function Settings({ defaultTab: initialTab }) {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-[11px] text-slate-600 mb-1">Header Arrangement</label>
-                        <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-lg">
+                        <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Header Arrangement</label>
+                        <div className="grid grid-cols-2 gap-1 bg-[var(--surface-soft)] p-1 rounded-lg">
                           {[
                             { value: "side", label: "Side-by-Side" },
                             { value: "top", label: "Stacked" },
@@ -1158,8 +1158,8 @@ export default function Settings({ defaultTab: initialTab }) {
                               onClick={() => setForm((prev) => ({ ...prev, logoLayout: opt.value }))}
                               className={`px-2 py-1 text-[11px] font-medium rounded-md transition ${
                                 (form.logoLayout || "side") === opt.value
-                                  ? "bg-white text-[var(--green-700)] shadow-sm"
-                                  : "text-slate-600 hover:text-slate-900"
+                                  ? "bg-white text-[var(--green-700)]"
+                                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                               }`}
                             >
                               {opt.label}
@@ -1174,15 +1174,15 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             {/* â”€â”€ CARD 2: OWNER SIGNATURE â”€â”€ */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-5">
+            <div className="bg-white p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between space-y-5">
               <div className="space-y-4">
-                <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+                <div className="flex items-start justify-between gap-2 border-b border-[var(--border)] pb-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <FileSignature size={18} className="text-[var(--green-700)]" />
-                      <h3 className="text-sm font-bold text-slate-900">Owner Signature</h3>
+                      <h3 className="text-sm font-bold text-[var(--black)]">Owner Signature</h3>
                     </div>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-[var(--text-secondary)] mt-1">
                       Your signature will appear in the authorized signature area of generated invoices.
                     </p>
                   </div>
@@ -1199,8 +1199,8 @@ export default function Settings({ defaultTab: initialTab }) {
 
                 {/* Signature Preview or Upload Box */}
                 {form.signatureUrl ? (
-                  <div className="p-4 rounded-xl border border-slate-200 bg-[#F9F9FB] flex flex-col items-center justify-center space-y-3">
-                    <div className="w-full h-32 flex items-center justify-center p-2 bg-white rounded-lg border border-slate-200/80 shadow-2xs relative">
+                  <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[#F9F9FB] flex flex-col items-center justify-center space-y-3">
+                    <div className="w-full h-32 flex items-center justify-center p-2 bg-white rounded-lg border border-[var(--border)] relative">
                       {/* Checkered pattern background to verify PNG transparency */}
                       <div className="absolute inset-2 opacity-15 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:8px_8px]" />
                       <img
@@ -1214,7 +1214,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         type="button"
                         onClick={() => signatureInputRef.current?.click()}
                         disabled={uploadingSignature}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer flex items-center gap-1.5"
                       >
                         {uploadingSignature ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
                         <span>Replace Signature</span>
@@ -1233,16 +1233,16 @@ export default function Settings({ defaultTab: initialTab }) {
                 ) : (
                   <div
                     onClick={() => signatureInputRef.current?.click()}
-                    className="p-8 rounded-xl border-2 border-dashed border-slate-200 hover:border-[var(--green-700)] bg-[#FAFAFC] hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-2"
+                    className="p-8 rounded-[var(--radius-control)] border-2 border-dashed border-[var(--border)] hover:border-[var(--green-700)] bg-[#FAFAFC] hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-2"
                   >
                     <div className="w-10 h-10 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                       {uploadingSignature ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-slate-800">
+                      <p className="text-xs font-bold text-[var(--black)]">
                         {uploadingSignature ? "Uploading owner signature…" : "Upload Owner Signature"}
                       </p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
+                      <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                         PNG (transparent background recommended) or JPG up to 2MB
                       </p>
                     </div>
@@ -1251,12 +1251,12 @@ export default function Settings({ defaultTab: initialTab }) {
 
                 {/* Show on Invoices Toggle */}
                 <div className="pt-2">
-                  <label className="flex items-center justify-between p-3 rounded-xl border border-slate-200/80 bg-slate-50/60 cursor-pointer hover:bg-slate-50 transition">
+                  <label className="flex items-center justify-between p-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] cursor-pointer hover:bg-[var(--surface-soft)] transition">
                     <div>
-                      <span className="text-xs font-bold text-slate-900 block">
+                      <span className="text-xs font-bold text-[var(--black)] block">
                         Show owner signature on invoices
                       </span>
-                      <span className="text-[11px] text-slate-500 block mt-0.5">
+                      <span className="text-[11px] text-[var(--text-secondary)] block mt-0.5">
                         Controls display above the Authorized Signatory stamp area.
                       </span>
                     </div>
@@ -1265,24 +1265,24 @@ export default function Settings({ defaultTab: initialTab }) {
                       checked={Boolean(form.showSignatureOnInvoices)}
                       disabled={!form.signatureUrl}
                       onChange={(e) => handleFieldChange("showSignatureOnInvoices", e.target.checked)}
-                      className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300 disabled:opacity-50 cursor-pointer"
+                      className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)] disabled:opacity-50 cursor-pointer"
                     />
                   </label>
                   {!form.signatureUrl && (
-                    <span className="text-[10px] text-slate-400 mt-1 block italic">
+                    <span className="text-[10px] text-[var(--text-muted)] mt-1 block italic">
                       Upload a signature above to enable on invoices.
                     </span>
                   )}
 
                   {/* Signature Size, Position & Signatory Details */}
-                  <div className="mt-4 pt-4 border-t border-slate-100 space-y-3">
+                  <div className="mt-4 pt-4 border-t border-[var(--border)] space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-700">Bottom-Right Signature Settings</span>
+                      <span className="text-xs font-semibold text-[var(--text-secondary)]">Bottom-Right Signature Settings</span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <div className="flex justify-between text-[11px] text-slate-600 mb-1">
+                        <div className="flex justify-between text-[11px] text-[var(--text-secondary)] mb-1">
                           <span>Width</span>
                           <span className="font-mono font-medium">{Number(form.signatureWidth) || 140}px</span>
                         </div>
@@ -1297,7 +1297,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         />
                       </div>
                       <div>
-                        <div className="flex justify-between text-[11px] text-slate-600 mb-1">
+                        <div className="flex justify-between text-[11px] text-[var(--text-secondary)] mb-1">
                           <span>Height</span>
                           <span className="font-mono font-medium">{Number(form.signatureHeight) || 48}px</span>
                         </div>
@@ -1314,8 +1314,8 @@ export default function Settings({ defaultTab: initialTab }) {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] text-slate-600 mb-1">Alignment in Bottom-Right Box</label>
-                      <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-lg">
+                      <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Alignment in Bottom-Right Box</label>
+                      <div className="grid grid-cols-3 gap-1 bg-[var(--surface-soft)] p-1 rounded-lg">
                         {[
                           { value: "left", label: "Left" },
                           { value: "center", label: "Center" },
@@ -1327,8 +1327,8 @@ export default function Settings({ defaultTab: initialTab }) {
                             onClick={() => setForm((prev) => ({ ...prev, signatureAlign: opt.value }))}
                             className={`px-2 py-1 text-[11px] font-medium rounded-md transition ${
                               (form.signatureAlign || "right") === opt.value
-                                ? "bg-white text-[var(--green-700)] shadow-sm"
-                                : "text-slate-600 hover:text-slate-900"
+                                ? "bg-white text-[var(--green-700)]"
+                                : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                             }`}
                           >
                             {opt.label}
@@ -1339,23 +1339,23 @@ export default function Settings({ defaultTab: initialTab }) {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] text-slate-600 mb-1">Authorized Signatory Name</label>
+                        <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Authorized Signatory Name</label>
                         <input
                           type="text"
                           value={form.authorizedPerson || ""}
                           onChange={(e) => setForm((prev) => ({ ...prev, authorizedPerson: e.target.value }))}
                           placeholder="e.g. Rajesh Kumar"
-                          className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)]"
+                          className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] text-slate-600 mb-1">Designation / Label</label>
+                        <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Designation / Label</label>
                         <input
                           type="text"
                           value={form.signatoryLabel ?? "Authorized Signatory"}
                           onChange={(e) => setForm((prev) => ({ ...prev, signatoryLabel: e.target.value }))}
                           placeholder="Authorized Signatory"
-                          className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)]"
+                          className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)]"
                         />
                       </div>
                     </div>
@@ -1366,15 +1366,15 @@ export default function Settings({ defaultTab: initialTab }) {
           </div>
 
           {/* â”€â”€ LIVE INVOICE PREVIEW (MASTER TAXINVOICE) â”€â”€ */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div className="bg-white p-6 rounded-[var(--radius-panel)] border border-[var(--border)] space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Live Invoice Branding Preview</h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <h3 className="text-sm font-bold text-[var(--black)]">Live Invoice Branding Preview</h3>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Instant preview of your Business Logo (Left), fixed BILZET Logo (Top-Right), and Authorized Signature (Bottom-Right).
                 </p>
               </div>
-              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg self-start sm:self-auto">
+              <div className="flex items-center gap-1 bg-[var(--surface-soft)] p-1 rounded-lg self-start sm:self-auto">
                 {[
                   { value: "A4", label: "A4" },
                   { value: "A5", label: "A5" },
@@ -1386,8 +1386,8 @@ export default function Settings({ defaultTab: initialTab }) {
                     onClick={() => setForm((prev) => ({ ...prev, paperSize: opt.value }))}
                     className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition ${
                       (form.paperSize || "A4") === opt.value
-                        ? "bg-white text-[var(--green-700)] shadow-sm"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-white text-[var(--green-700)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                     }`}
                   >
                     {opt.label}
@@ -1397,7 +1397,7 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             {/* Live Master Invoice Frame */}
-            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3 sm:p-5 overflow-x-auto">
+            <div className="bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 sm:p-5 overflow-x-auto">
               <div className="mx-auto flex justify-center">
                 <TaxInvoice
                   invoice={{
@@ -1423,7 +1423,7 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 pt-2">
-              <p className="text-[11px] text-slate-400 italic">
+              <p className="text-[11px] text-[var(--text-muted)] italic">
                 Note: Saved branding preferences apply per store across A4, A5, 80mm thermal prints, downloaded PDFs, and WhatsApp invoices.
               </p>
               <div className="flex flex-wrap items-center gap-2">
@@ -1477,7 +1477,7 @@ export default function Settings({ defaultTab: initialTab }) {
           </div>
 
           {/* Bottom Save Bar */}
-          <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-end gap-3">
             <Button variant="neutral" size="sm" onClick={handleReset} disabled={saving}>
               Cancel
             </Button>
@@ -1498,10 +1498,10 @@ export default function Settings({ defaultTab: initialTab }) {
           SECTION 3: STORE INFORMATION
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "store" && (
-        <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xs space-y-6">
-          <div className="border-b border-slate-100 pb-3">
-            <h2 className="text-base font-bold text-slate-900">Store Information</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+        <div className="bg-white p-6 sm:p-7 rounded-[var(--radius-panel)] border border-[var(--border)] space-y-6">
+          <div className="border-b border-[var(--border)] pb-3">
+            <h2 className="text-base font-bold text-[var(--black)]">Store Information</h2>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Specific outlet or branch details used for point of sale billing and branch identification.
             </p>
           </div>
@@ -1516,7 +1516,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 placeholder="e.g. Central Outlet - Store #1"
                 className={inputCls}
               />
-              <span className="text-[11px] text-slate-400 mt-1 block">
+              <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                 Branch or franchise name for this physical outlet.
               </span>
             </div>
@@ -1530,7 +1530,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 placeholder="e.g. Ground Floor, West Wing"
                 className={inputCls}
               />
-              <span className="text-[11px] text-slate-400 mt-1 block">
+              <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                 Local branch address or mall location.
               </span>
             </div>
@@ -1544,7 +1544,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 placeholder="e.g. +91 9876543210"
                 className={inputCls}
               />
-              <span className="text-[11px] text-slate-400 mt-1 block">
+              <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                 Counter or cash desk contact number.
               </span>
             </div>
@@ -1558,13 +1558,13 @@ export default function Settings({ defaultTab: initialTab }) {
                 placeholder="e.g. store1@bilzet.app"
                 className={inputCls}
               />
-              <span className="text-[11px] text-slate-400 mt-1 block">
+              <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                 Direct branch correspondence email.
               </span>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-end gap-3">
             <Button variant="neutral" size="sm" onClick={handleReset} disabled={saving}>
               Cancel
             </Button>
@@ -1587,11 +1587,11 @@ export default function Settings({ defaultTab: initialTab }) {
       {activeTab === "tax" && (
         <div className="space-y-6">
           {/* Subsection 3.1: GST Details & Preferences */}
-          <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xs space-y-5">
-            <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+          <div className="bg-white p-6 sm:p-7 rounded-[var(--radius-panel)] border border-[var(--border)] space-y-5">
+            <div className="border-b border-[var(--border)] pb-3 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-900">GST &amp; Tax Preferences</h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <h2 className="text-base font-bold text-[var(--black)]">GST &amp; Tax Preferences</h2>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Goods and Services Tax identification, place of supply, and default calculation rules.
                 </p>
               </div>
@@ -1611,7 +1611,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   placeholder="33AAAAA0000A1Z5"
                   className={`${inputCls} font-mono uppercase font-bold tracking-wider`}
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   15-digit Indian GST identification number.
                 </span>
               </div>
@@ -1635,7 +1635,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     className={`${inputCls} col-span-2`}
                   />
                 </div>
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Determines CGST + SGST vs IGST for inter-state supply.
                 </span>
               </div>
@@ -1653,7 +1653,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   <option value="18">18% (Standard General)</option>
                   <option value="28">28% (Luxury / Higher)</option>
                 </select>
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Pre-selected tax rate for new products and quick billing.
                 </span>
               </div>
@@ -1664,9 +1664,9 @@ export default function Settings({ defaultTab: initialTab }) {
                     type="checkbox"
                     checked={form.enableGst}
                     onChange={(e) => handleFieldChange("enableGst", e.target.checked)}
-                    className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300"
+                    className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)]"
                   />
-                  <span className="text-xs font-semibold text-slate-700">
+                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     Enable GST calculations on sales
                   </span>
                 </label>
@@ -1676,9 +1676,9 @@ export default function Settings({ defaultTab: initialTab }) {
                     type="checkbox"
                     checked={form.showHsnSummary}
                     onChange={(e) => handleFieldChange("showHsnSummary", e.target.checked)}
-                    className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300"
+                    className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)]"
                   />
-                  <span className="text-xs font-semibold text-slate-700">
+                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     Print HSN/SAC summary table on invoices
                   </span>
                 </label>
@@ -1687,10 +1687,10 @@ export default function Settings({ defaultTab: initialTab }) {
           </div>
 
           {/* Subsection 3.2: Invoice Settings (Numbering, Title, Paper Size) */}
-          <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xs space-y-6">
-            <div className="border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900">Invoice Settings &amp; Printing</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+          <div className="bg-white p-6 sm:p-7 rounded-[var(--radius-panel)] border border-[var(--border)] space-y-6">
+            <div className="border-b border-[var(--border)] pb-3">
+              <h2 className="text-base font-bold text-[var(--black)]">Invoice Settings &amp; Printing</h2>
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Document title, serial numbering prefix, paper layout, and watermark rules.
               </p>
             </div>
@@ -1705,7 +1705,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   placeholder="TAX INVOICE"
                   className={inputCls}
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Header printed at the top of the bill (e.g. TAX INVOICE, RETAIL BILL, CASH MEMO).
                 </span>
               </div>
@@ -1719,7 +1719,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   placeholder="INV-2026-"
                   className={`${inputCls} font-mono`}
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Prefix placed before sequential invoice numbers (e.g. INV-2026-0001).
                 </span>
               </div>
@@ -1740,17 +1740,17 @@ export default function Settings({ defaultTab: initialTab }) {
                           handleFieldChange("paperSize", paper.id);
                         }
                       }}
-                      className={`p-3.5 rounded-xl border transition relative flex items-start justify-between cursor-pointer ${
+                      className={`p-3.5 rounded-[var(--radius-control)] border transition relative flex items-start justify-between cursor-pointer ${
                         isSelected
-                          ? "border-[var(--green-700)] bg-[var(--green-50)]/50 shadow-xs"
+                          ? "border-[var(--green-700)] bg-[var(--green-50)]/50"
                           : isLocked
-                          ? "border-slate-200 bg-slate-50/60 opacity-90 cursor-default"
-                          : "border-slate-200 hover:border-slate-300 bg-white"
+                          ? "border-[var(--border)] bg-[var(--surface-soft)] opacity-90 cursor-default"
+                          : "border-[var(--border)] hover:border-[var(--border)] bg-white"
                       }`}
                     >
                       <div className="space-y-1 pr-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-slate-900">{paper.label}</span>
+                          <span className="text-xs font-bold text-[var(--black)]">{paper.label}</span>
                           <span
                             className={`text-[9px] font-bold px-1.5 py-0.2 rounded border ${
                               paper.tier === "FREE"
@@ -1763,12 +1763,12 @@ export default function Settings({ defaultTab: initialTab }) {
                             {paper.tier}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-500">{paper.desc}</p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">{paper.desc}</p>
                       </div>
 
                       {isLocked ? (
                         <div className="shrink-0 flex flex-col items-end gap-1.5">
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-600">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--text-secondary)]">
                             <Lock size={10} /> Locked
                           </span>
                           <button
@@ -1789,7 +1789,7 @@ export default function Settings({ defaultTab: initialTab }) {
                             name="paperSize"
                             checked={isSelected}
                             onChange={() => handleFieldChange("paperSize", paper.id)}
-                            className="w-4 h-4 text-[var(--green-700)] border-slate-300"
+                            className="w-4 h-4 text-[var(--green-700)] border-[var(--border)]"
                           />
                         </div>
                       )}
@@ -1800,18 +1800,18 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             {/* Watermark Removal (Pro Feature) */}
-            <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+            <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] space-y-2">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-slate-900">Remove BILZET Watermark</span>
+                    <span className="text-xs font-bold text-[var(--black)]">Remove BILZET Watermark</span>
                     {!isFeatureUnlocked("PRO") && (
                       <span className="text-[10px] font-bold text-[var(--black)] inline-flex items-center gap-1">
                         <Lock size={10} /> PRO FEATURE
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
                     Print bills with pure 100% white-label store branding without "Powered by BILZET".
                   </p>
                 </div>
@@ -1834,9 +1834,9 @@ export default function Settings({ defaultTab: initialTab }) {
                         handleFieldChange("showWatermark", !e.target.checked);
                         handleFieldChange("removeWatermark", e.target.checked);
                       }}
-                      className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300"
+                      className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)]"
                     />
-                    <span className="text-xs font-bold text-slate-700">Remove Watermark</span>
+                    <span className="text-xs font-bold text-[var(--text-secondary)]">Remove Watermark</span>
                   </label>
                 )}
               </div>
@@ -1844,11 +1844,11 @@ export default function Settings({ defaultTab: initialTab }) {
           </div>
 
           {/* Subsection 3.3: Direct Bank Settlement & Scan-to-Pay UPI QR (Pro Feature) */}
-          <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xs space-y-5">
-            <div className="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="bg-white p-6 sm:p-7 rounded-[var(--radius-panel)] border border-[var(--border)] space-y-5">
+            <div className="border-b border-[var(--border)] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-[var(--black)]">
                     Bank Settlement &amp; UPI QR Code
                   </h2>
                   {!isFeatureUnlocked("PRO") && (
@@ -1857,7 +1857,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Print bank account details and dynamic scan-and-pay UPI QR on invoices for instant customer settlement.
                 </p>
               </div>
@@ -1886,12 +1886,12 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             {!isFeatureUnlocked("PRO") ? (
-              <div className="p-5 rounded-xl border border-dashed border-[var(--green-600)]/30 bg-[var(--green-50)]/40 text-center space-y-2">
+              <div className="p-5 rounded-[var(--radius-control)] border border-dashed border-[var(--green-600)]/30 bg-[var(--green-50)]/40 text-center space-y-2">
                 <CreditCard size={28} className="mx-auto text-[var(--green-700)]" />
-                <h3 className="text-xs font-bold text-slate-900">
+                <h3 className="text-xs font-bold text-[var(--black)]">
                   Accept Direct Bank Payments &amp; UPI QR on Invoices
                 </h3>
-                <p className="text-[11px] text-slate-600 max-w-md mx-auto">
+                <p className="text-[11px] text-[var(--text-secondary)] max-w-md mx-auto">
                   Upgrade to Pro to include your bank beneficiary name, account number, IFSC code, and scan-and-pay UPI QR code automatically on all printed and PDF invoices.
                 </p>
                 <div className="pt-2">
@@ -1965,7 +1965,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     placeholder="e.g. bilzet@hdfcbank"
                     className={`${inputCls} font-mono`}
                   />
-                  <span className="text-[11px] text-slate-400 mt-1 block">
+                  <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                     Dynamic QR code generated from this UPI ID will be printed on bills.
                   </span>
                 </div>
@@ -1974,11 +1974,11 @@ export default function Settings({ defaultTab: initialTab }) {
           </div>
 
           {/* Subsection 3.4: Appearance & Brand Colors */}
-          <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xs space-y-5">
-            <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+          <div className="bg-white p-6 sm:p-7 rounded-[var(--radius-panel)] border border-[var(--border)] space-y-5">
+            <div className="border-b border-[var(--border)] pb-3 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-900">Color Palette &amp; Themes</h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <h2 className="text-base font-bold text-[var(--black)]">Color Palette &amp; Themes</h2>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Choose the invoice accent color. Free includes 3 standard themes. Custom HEX color requires Premium.
                 </p>
               </div>
@@ -1997,35 +1997,35 @@ export default function Settings({ defaultTab: initialTab }) {
                         handleFieldChange("colorTheme", theme.id);
                         handleFieldChange("customColor", "");
                       }}
-                      className={`p-3 rounded-xl border text-left transition flex items-center gap-2.5 cursor-pointer ${
+                      className={`p-3 rounded-[var(--radius-control)] border text-left transition flex items-center gap-2.5 cursor-pointer ${
                         isSel
-                          ? "border-[var(--green-700)] bg-[var(--green-50)]/40 shadow-xs"
-                          : "border-slate-200 hover:border-slate-300 bg-white"
+                          ? "border-[var(--green-700)] bg-[var(--green-50)]/40"
+                          : "border-[var(--border)] hover:border-[var(--border)] bg-white"
                       }`}
                     >
                       <span
                         className="w-5 h-5 rounded-full shrink-0 border border-black/10"
                         style={{ backgroundColor: theme.primary }}
                       />
-                      <span className="text-xs font-semibold text-slate-800">{theme.label}</span>
+                      <span className="text-xs font-semibold text-[var(--black)]">{theme.label}</span>
                     </button>
                   );
                 })}
               </div>
 
               {/* Custom HEX Color (Premium Feature) */}
-              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+              <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-900">Custom Brand HEX Color</span>
+                      <span className="text-xs font-bold text-[var(--black)]">Custom Brand HEX Color</span>
                       {!isFeatureUnlocked("PREMIUM") && (
                         <span className="text-[10px] font-bold text-amber-700 inline-flex items-center gap-1">
                           <Lock size={10} /> PREMIUM FEATURE
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
                       Use your exact company brand color on invoice headers, tables, and totals.
                     </p>
                   </div>
@@ -2045,7 +2045,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         type="color"
                         value={form.customColor || "#2563eb"}
                         onChange={(e) => handleFieldChange("customColor", e.target.value)}
-                        className="w-8 h-8 rounded-lg cursor-pointer border border-slate-200"
+                        className="w-8 h-8 rounded-lg cursor-pointer border border-[var(--border)]"
                       />
                       <input
                         type="text"
@@ -2062,10 +2062,10 @@ export default function Settings({ defaultTab: initialTab }) {
           </div>
 
           {/* Subsection 3.5: Notes, Terms & Signatory */}
-          <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xs space-y-5">
-            <div className="border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900">Terms, Greetings &amp; Signatures</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+          <div className="bg-white p-6 sm:p-7 rounded-[var(--radius-panel)] border border-[var(--border)] space-y-5">
+            <div className="border-b border-[var(--border)] pb-3">
+              <h2 className="text-base font-bold text-[var(--black)]">Terms, Greetings &amp; Signatures</h2>
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Customer notes, terms of sale, and authorized signatory line.
               </p>
             </div>
@@ -2109,28 +2109,28 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             {/* â”€â”€ Business Logo & Authorized Signature (Screenshot 2) â”€â”€ */}
-            <div className="pt-5 border-t border-slate-100">
-              <div className="border-b border-slate-100 pb-3 mb-5">
+            <div className="pt-5 border-t border-[var(--border)]">
+              <div className="border-b border-[var(--border)] pb-3 mb-5">
                 <div className="flex items-center gap-2">
                   <FileSignature size={18} className="text-[var(--green-700)]" />
-                  <h3 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-bold text-[var(--black)]">
                     Business Logo &amp; Authorized Signature
                   </h3>
                 </div>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Upload official business logo and authorized signature to display on tax invoices, quotations, print layouts, and customer receipts.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* 1. Business Logo Upload */}
-                <div className="space-y-3 bg-[#F8FAFC] p-4 rounded-xl border border-slate-200">
+                <div className="space-y-3 bg-[#F8FAFC] p-4 rounded-[var(--radius-control)] border border-[var(--border)]">
                   <div className="flex items-center justify-between">
                     <div>
-                      <label className="text-xs font-bold text-slate-900 block">
+                      <label className="text-xs font-bold text-[var(--black)] block">
                         Business Logo
                       </label>
-                      <span className="text-[11px] text-slate-500 block">
+                      <span className="text-[11px] text-[var(--text-secondary)] block">
                         PNG, JPG, JPEG, or WebP (max 2MB)
                       </span>
                     </div>
@@ -2150,8 +2150,8 @@ export default function Settings({ defaultTab: initialTab }) {
                   />
 
                   {form.logoUrl ? (
-                    <div className="p-3 rounded-lg border border-slate-200 bg-white flex flex-col items-center justify-center space-y-2.5">
-                      <div className="w-full h-24 flex items-center justify-center p-2 rounded bg-slate-50 border border-slate-100">
+                    <div className="p-3 rounded-lg border border-[var(--border)] bg-white flex flex-col items-center justify-center space-y-2.5">
+                      <div className="w-full h-24 flex items-center justify-center p-2 rounded bg-[var(--surface-soft)] border border-[var(--border)]">
                         <img
                           src={resolveAssetUrl(form.logoUrl)}
                           alt="Business Logo Preview"
@@ -2163,7 +2163,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           type="button"
                           onClick={() => logoInputRef.current?.click()}
                           disabled={uploadingLogo}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer flex items-center gap-1.5"
                         >
                           {uploadingLogo ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
                           <span>Replace Logo</span>
@@ -2182,27 +2182,27 @@ export default function Settings({ defaultTab: initialTab }) {
                   ) : (
                     <div
                       onClick={() => logoInputRef.current?.click()}
-                      className="p-6 rounded-lg border-2 border-dashed border-slate-200 hover:border-[var(--green-700)] bg-white hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-1.5"
+                      className="p-6 rounded-lg border-2 border-dashed border-[var(--border)] hover:border-[var(--green-700)] bg-white hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-1.5"
                     >
                       <div className="w-9 h-9 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                         {uploadingLogo ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                       </div>
-                      <p className="text-xs font-bold text-slate-800">
+                      <p className="text-xs font-bold text-[var(--black)]">
                         {uploadingLogo ? "Uploading logo…" : "Upload Business Logo"}
                       </p>
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-[10px] text-[var(--text-muted)]">
                         Displays on invoice headers, print receipts, and quotations
                       </p>
                     </div>
                   )}
 
                   {/* Show Logo Toggle */}
-                  <label className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 bg-white cursor-pointer hover:bg-slate-50 transition">
+                  <label className="flex items-center justify-between p-2.5 rounded-lg border border-[var(--border)] bg-white cursor-pointer hover:bg-[var(--surface-soft)] transition">
                     <div>
-                      <span className="text-xs font-semibold text-slate-800 block">
+                      <span className="text-xs font-semibold text-[var(--black)] block">
                         Display logo on invoices &amp; quotations
                       </span>
-                      <span className="text-[10px] text-slate-400 block">
+                      <span className="text-[10px] text-[var(--text-muted)] block">
                         Include in master document headers and printouts
                       </span>
                     </div>
@@ -2211,19 +2211,19 @@ export default function Settings({ defaultTab: initialTab }) {
                       checked={Boolean(form.showLogoOnInvoices)}
                       disabled={!form.logoUrl}
                       onChange={(e) => handleFieldChange("showLogoOnInvoices", e.target.checked)}
-                      className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300 disabled:opacity-50 cursor-pointer"
+                      className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)] disabled:opacity-50 cursor-pointer"
                     />
                   </label>
                 </div>
 
                 {/* 2. Authorized Signature Upload */}
-                <div className="space-y-3 bg-[#F8FAFC] p-4 rounded-xl border border-slate-200">
+                <div className="space-y-3 bg-[#F8FAFC] p-4 rounded-[var(--radius-control)] border border-[var(--border)]">
                   <div className="flex items-center justify-between">
                     <div>
-                      <label className="text-xs font-bold text-slate-900 block">
+                      <label className="text-xs font-bold text-[var(--black)] block">
                         Authorized Signature
                       </label>
-                      <span className="text-[11px] text-slate-500 block">
+                      <span className="text-[11px] text-[var(--text-secondary)] block">
                         Transparent PNG or JPG (max 2MB)
                       </span>
                     </div>
@@ -2243,8 +2243,8 @@ export default function Settings({ defaultTab: initialTab }) {
                   />
 
                   {form.signatureUrl ? (
-                    <div className="p-3 rounded-lg border border-slate-200 bg-white flex flex-col items-center justify-center space-y-2.5">
-                      <div className="w-full h-24 flex items-center justify-center p-2 rounded bg-slate-50 border border-slate-100 relative">
+                    <div className="p-3 rounded-lg border border-[var(--border)] bg-white flex flex-col items-center justify-center space-y-2.5">
+                      <div className="w-full h-24 flex items-center justify-center p-2 rounded bg-[var(--surface-soft)] border border-[var(--border)] relative">
                         <div className="absolute inset-1 opacity-15 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:6px_6px]" />
                         <img
                           src={resolveAssetUrl(form.signatureUrl)}
@@ -2257,7 +2257,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           type="button"
                           onClick={() => signatureInputRef.current?.click()}
                           disabled={uploadingSignature}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer flex items-center gap-1.5"
                         >
                           {uploadingSignature ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
                           <span>Replace Signature</span>
@@ -2276,15 +2276,15 @@ export default function Settings({ defaultTab: initialTab }) {
                   ) : (
                     <div
                       onClick={() => signatureInputRef.current?.click()}
-                      className="p-6 rounded-lg border-2 border-dashed border-slate-200 hover:border-[var(--green-700)] bg-white hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-1.5"
+                      className="p-6 rounded-lg border-2 border-dashed border-[var(--border)] hover:border-[var(--green-700)] bg-white hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-1.5"
                     >
                       <div className="w-9 h-9 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                         {uploadingSignature ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                       </div>
-                      <p className="text-xs font-bold text-slate-800">
+                      <p className="text-xs font-bold text-[var(--black)]">
                         {uploadingSignature ? "Uploading signature…" : "Upload Authorized Signature"}
                       </p>
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-[10px] text-[var(--text-muted)]">
                         Appears above the Authorized Signatory name
                       </p>
                     </div>
@@ -2292,12 +2292,12 @@ export default function Settings({ defaultTab: initialTab }) {
 
                   {/* Independent Toggles: Invoices vs Quotations */}
                   <div className="space-y-2">
-                    <label className="flex items-center justify-between p-2 rounded-lg border border-slate-200 bg-white cursor-pointer hover:bg-slate-50 transition">
+                    <label className="flex items-center justify-between p-2 rounded-lg border border-[var(--border)] bg-white cursor-pointer hover:bg-[var(--surface-soft)] transition">
                       <div>
-                        <span className="text-xs font-semibold text-slate-800 block">
+                        <span className="text-xs font-semibold text-[var(--black)] block">
                           Enable signature on Invoices
                         </span>
-                        <span className="text-[10px] text-slate-400 block">
+                        <span className="text-[10px] text-[var(--text-muted)] block">
                           Displays on Sales Invoices &amp; Printouts
                         </span>
                       </div>
@@ -2306,16 +2306,16 @@ export default function Settings({ defaultTab: initialTab }) {
                         checked={Boolean(form.showSignatureOnInvoices)}
                         disabled={!form.signatureUrl}
                         onChange={(e) => handleFieldChange("showSignatureOnInvoices", e.target.checked)}
-                        className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300 disabled:opacity-50 cursor-pointer"
+                        className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)] disabled:opacity-50 cursor-pointer"
                       />
                     </label>
 
-                    <label className="flex items-center justify-between p-2 rounded-lg border border-slate-200 bg-white cursor-pointer hover:bg-slate-50 transition">
+                    <label className="flex items-center justify-between p-2 rounded-lg border border-[var(--border)] bg-white cursor-pointer hover:bg-[var(--surface-soft)] transition">
                       <div>
-                        <span className="text-xs font-semibold text-slate-800 block">
+                        <span className="text-xs font-semibold text-[var(--black)] block">
                           Enable signature on Quotations
                         </span>
-                        <span className="text-[10px] text-slate-400 block">
+                        <span className="text-[10px] text-[var(--text-muted)] block">
                           Displays on formal Quotations &amp; Proformas
                         </span>
                       </div>
@@ -2324,7 +2324,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         checked={Boolean(form.showSignatureOnQuotations)}
                         disabled={!form.signatureUrl}
                         onChange={(e) => handleFieldChange("showSignatureOnQuotations", e.target.checked)}
-                        className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300 disabled:opacity-50 cursor-pointer"
+                        className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)] disabled:opacity-50 cursor-pointer"
                       />
                     </label>
                   </div>
@@ -2332,7 +2332,7 @@ export default function Settings({ defaultTab: initialTab }) {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
               <Button
                 variant="neutral"
                 size="sm"
@@ -2367,14 +2367,14 @@ export default function Settings({ defaultTab: initialTab }) {
       {activeTab === "users" && (
         <div className="space-y-4">
           {/* Sub-tabs for Staff Access vs Roles */}
-          <div className="bg-white p-2 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-2">
+          <div className="bg-white p-2 rounded-[var(--radius-panel)] border border-[var(--border)] flex items-center gap-2">
             <button
               type="button"
               onClick={() => setUsersSubTab("staff")}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
+              className={`px-4 py-2 rounded-[var(--radius-control)] text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
                 usersSubTab === "staff"
-                  ? "bg-[var(--green-700)] text-white shadow-xs"
-                  : "text-slate-600 hover:bg-slate-100"
+                  ? "bg-[var(--green-700)] text-white"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--surface-soft)]"
               }`}
             >
               <Users size={14} />
@@ -2384,10 +2384,10 @@ export default function Settings({ defaultTab: initialTab }) {
             <button
               type="button"
               onClick={() => setUsersSubTab("roles")}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
+              className={`px-4 py-2 rounded-[var(--radius-control)] text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
                 usersSubTab === "roles"
-                  ? "bg-[var(--green-700)] text-white shadow-xs"
-                  : "text-slate-600 hover:bg-slate-100"
+                  ? "bg-[var(--green-700)] text-white"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--surface-soft)]"
               }`}
             >
               <Shield size={14} />
@@ -2413,61 +2413,61 @@ export default function Settings({ defaultTab: initialTab }) {
       {activeTab === "preferences" && (
         <div className="space-y-6">
           {/* Subsection 5.1: Notifications */}
-          <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xs space-y-5">
-            <div className="border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900">Notification Settings</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+          <div className="bg-white p-6 sm:p-7 rounded-[var(--radius-panel)] border border-[var(--border)] space-y-5">
+            <div className="border-b border-[var(--border)] pb-3">
+              <h2 className="text-base font-bold text-[var(--black)]">Notification Settings</h2>
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Configure automated customer receipts and business alert channels.
               </p>
             </div>
 
             <div className="space-y-4">
-              <label className="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50/50 cursor-pointer">
+              <label className="flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] hover:bg-[var(--surface-soft)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.notifyWhatsApp}
                   onChange={(e) => handleFieldChange("notifyWhatsApp", e.target.checked)}
-                  className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300 mt-0.5"
+                  className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)] mt-0.5"
                 />
                 <div className="space-y-0.5">
-                  <span className="text-xs font-bold text-slate-800 block">
+                  <span className="text-xs font-bold text-[var(--black)] block">
                     WhatsApp Bill Sharing Prompt
                   </span>
-                  <span className="text-[11px] text-slate-500 block">
+                  <span className="text-[11px] text-[var(--text-secondary)] block">
                     Automatically display a one-click WhatsApp share button after generating each new invoice.
                   </span>
                 </div>
               </label>
 
-              <label className="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50/50 cursor-pointer">
+              <label className="flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] hover:bg-[var(--surface-soft)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.notifySms}
                   onChange={(e) => handleFieldChange("notifySms", e.target.checked)}
-                  className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300 mt-0.5"
+                  className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)] mt-0.5"
                 />
                 <div className="space-y-0.5">
-                  <span className="text-xs font-bold text-slate-800 block">
+                  <span className="text-xs font-bold text-[var(--black)] block">
                     SMS Order Dispatch Alerts
                   </span>
-                  <span className="text-[11px] text-slate-500 block">
+                  <span className="text-[11px] text-[var(--text-secondary)] block">
                     Send real-time SMS delivery confirmation alerts when goods are marked as dispatched.
                   </span>
                 </div>
               </label>
 
-              <label className="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50/50 cursor-pointer">
+              <label className="flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] hover:bg-[var(--surface-soft)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.notifyEmail}
                   onChange={(e) => handleFieldChange("notifyEmail", e.target.checked)}
-                  className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300 mt-0.5"
+                  className="w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)] mt-0.5"
                 />
                 <div className="space-y-0.5">
-                  <span className="text-xs font-bold text-slate-800 block">
+                  <span className="text-xs font-bold text-[var(--black)] block">
                     Email PDF Invoice Copies
                   </span>
-                  <span className="text-[11px] text-slate-500 block">
+                  <span className="text-[11px] text-[var(--text-secondary)] block">
                     Attach clean PDF copies of finalized invoices and send to the customer's email address.
                   </span>
                 </div>
@@ -2476,10 +2476,10 @@ export default function Settings({ defaultTab: initialTab }) {
           </div>
 
           {/* Subsection 5.2: Business Shift & Attendance Preferences */}
-          <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xs space-y-5">
-            <div className="border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900">Business Shift &amp; Working Hours</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+          <div className="bg-white p-6 sm:p-7 rounded-[var(--radius-panel)] border border-[var(--border)] space-y-5">
+            <div className="border-b border-[var(--border)] pb-3">
+              <h2 className="text-base font-bold text-[var(--black)]">Business Shift &amp; Working Hours</h2>
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Standard office opening and closing hours, grace periods, weekly off days, and automated attendance rules.
               </p>
             </div>
@@ -2493,7 +2493,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   onChange={(e) => setAttSettings({ ...attSettings, officeStartTime: e.target.value })}
                   className={inputCls}
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Morning start time for daily business operations (e.g. 09:00 AM).
                 </span>
               </div>
@@ -2506,7 +2506,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   onChange={(e) => setAttSettings({ ...attSettings, officeClosingTime: e.target.value })}
                   className={inputCls}
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Evening closing time for daily business operations (e.g. 06:00 PM).
                 </span>
               </div>
@@ -2523,7 +2523,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   }
                   className={`${inputCls} font-mono`}
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Allowable late arrival without penalty (e.g. 15 minutes).
                 </span>
               </div>
@@ -2536,7 +2536,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   onChange={(e) => setAttSettings({ ...attSettings, lateThreshold: e.target.value })}
                   className={inputCls}
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Check-ins after this time are marked as Late.
                 </span>
               </div>
@@ -2554,7 +2554,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   }
                   className={`${inputCls} font-mono`}
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Hours needed to qualify for a full day's attendance (e.g. 8.0 hrs).
                 </span>
               </div>
@@ -2572,7 +2572,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   }
                   className={`${inputCls} font-mono`}
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[var(--text-muted)] mt-1 block">
                   Working hours below this are recorded as half-day.
                 </span>
               </div>
@@ -2600,10 +2600,10 @@ export default function Settings({ defaultTab: initialTab }) {
                             });
                           }
                         }}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                           isChecked
-                            ? "bg-[var(--green-700)] text-white shadow-2xs"
-                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            ? "bg-[var(--green-700)] text-white"
+                            : "bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:bg-slate-200"
                         }`}
                       >
                         <span>{day}</span>
@@ -2648,7 +2648,7 @@ export default function Settings({ defaultTab: initialTab }) {
             {/* Subsection 5.3: Refer & Earn Partner Program */}
             <div className="bg-[var(--white)] border border-[var(--border)] p-5 sm:p-6 rounded-[28px] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-fintech">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-xs">
+                <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
                   <Star size={18} />
                 </div>
                 <div>
@@ -2661,14 +2661,14 @@ export default function Settings({ defaultTab: initialTab }) {
               <button
                 type="button"
                 onClick={() => navigate("/referral")}
-                className="px-5 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-bold shrink-0 transition-colors shadow-xs cursor-pointer flex items-center justify-center gap-2 self-start sm:self-center"
+                className="px-5 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-bold shrink-0 transition-colors cursor-pointer flex items-center justify-center gap-2 self-start sm:self-center"
               >
                 <span>View Refer &amp; Earn</span>
                 <ArrowRight size={13} className="text-[var(--green-600)]" />
               </button>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+            <div className="pt-4 border-t border-[var(--border)] flex items-center justify-end gap-3">
               <Button variant="neutral" size="sm" onClick={handleReset} disabled={saving}>
                 Cancel
               </Button>

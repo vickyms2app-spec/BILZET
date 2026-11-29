@@ -195,7 +195,7 @@ export default function DateNavigator({
 
   return (
     <div
-      className={`bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-2xs space-y-3 ${className}`}
+      className={`bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-3 sm:p-4 space-y-3 ${className}`}
     >
       {/* â”€â”€ Top View Mode Pills & Preset Triggers â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[var(--border)]">
@@ -205,7 +205,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("day")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "day"
-                ? "bg-[var(--green-700)] text-white shadow-xs"
+                ? "bg-[var(--green-700)] text-white"
                 : "text-[#7C7F8A] hover:text-[#111318]"
             }`}
           >
@@ -216,7 +216,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("month")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "month"
-                ? "bg-[var(--green-700)] text-white shadow-xs"
+                ? "bg-[var(--green-700)] text-white"
                 : "text-[#7C7F8A] hover:text-[#111318]"
             }`}
           >
@@ -227,7 +227,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("year")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "year"
-                ? "bg-[var(--green-700)] text-white shadow-xs"
+                ? "bg-[var(--green-700)] text-white"
                 : "text-[#7C7F8A] hover:text-[#111318]"
             }`}
           >
@@ -238,7 +238,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("range")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "range"
-                ? "bg-[var(--green-700)] text-white shadow-xs"
+                ? "bg-[var(--green-700)] text-white"
                 : "text-[#7C7F8A] hover:text-[#111318]"
             }`}
           >
@@ -301,7 +301,7 @@ export default function DateNavigator({
               <ChevronLeft size={16} />
             </button>
 
-            <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-white shadow-xs">
+            <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-white">
               <CalendarIcon size={15} className="text-[#111318] shrink-0" />
               <span className="font-bold text-[#111318] text-xs sm:text-sm tracking-tight">
                 {formatDayLabel(currentDate)}
@@ -335,7 +335,7 @@ export default function DateNavigator({
               onChange={(e) => {
                 if (e.target.value) setCurrentDate(new Date(e.target.value));
               }}
-              className="w-full sm:w-auto px-3 py-1.5 text-xs rounded-full border border-[var(--border)] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono shadow-xs"
+              className="w-full sm:w-auto px-3 py-1.5 text-xs rounded-full border border-[var(--border)] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono"
             />
           </div>
         </div>
@@ -357,7 +357,7 @@ export default function DateNavigator({
               <select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(Number(e.target.value))}
-                className="px-3 py-1.5 text-xs sm:text-sm font-bold border border-[var(--border)] rounded-full bg-white outline-none focus:border-[#111318] cursor-pointer text-[#111318] shadow-xs"
+                className="px-3 py-1.5 text-xs sm:text-sm font-bold border border-[var(--border)] rounded-full bg-white outline-none focus:border-[#111318] cursor-pointer text-[#111318]"
               >
                 {MONTH_NAMES.map((m, idx) => (
                   <option key={m} value={idx}>
@@ -369,7 +369,7 @@ export default function DateNavigator({
               <select
                 value={selectedYear}
                 onChange={(e) => setSelectedYear(Number(e.target.value))}
-                className="px-3 py-1.5 text-xs sm:text-sm font-bold border border-[var(--border)] rounded-full bg-white outline-none focus:border-[#111318] cursor-pointer text-[#111318] shadow-xs"
+                className="px-3 py-1.5 text-xs sm:text-sm font-bold border border-[var(--border)] rounded-full bg-white outline-none focus:border-[#111318] cursor-pointer text-[#111318]"
               >
                 {yearsList.map((y) => (
                   <option key={y} value={y}>
@@ -413,7 +413,7 @@ export default function DateNavigator({
             <select
               value={selectedYear}
               onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="px-4 py-1.5 text-sm font-bold border border-[var(--border)] bg-white text-[#111318] rounded-full outline-none focus:border-[#111318] cursor-pointer shadow-xs"
+              className="px-4 py-1.5 text-sm font-bold border border-[var(--border)] bg-white text-[#111318] rounded-full outline-none focus:border-[#111318] cursor-pointer"
             >
               {yearsList.map((y) => (
                 <option key={y} value={y}>
@@ -446,7 +446,7 @@ export default function DateNavigator({
               onChange={(e) =>
                 setCustomRange((prev) => ({ ...prev, start: e.target.value }))
               }
-              className="px-3 py-1.5 text-xs rounded-full border border-[var(--border)] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono w-full sm:w-auto shadow-xs"
+              className="px-3 py-1.5 text-xs rounded-full border border-[var(--border)] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono w-full sm:w-auto"
             />
           </div>
 
@@ -458,7 +458,7 @@ export default function DateNavigator({
               onChange={(e) =>
                 setCustomRange((prev) => ({ ...prev, end: e.target.value }))
               }
-              className="px-3 py-1.5 text-xs rounded-full border border-[var(--border)] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono w-full sm:w-auto shadow-xs"
+              className="px-3 py-1.5 text-xs rounded-full border border-[var(--border)] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono w-full sm:w-auto"
             />
           </div>
         </div>

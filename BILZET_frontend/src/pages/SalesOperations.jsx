@@ -224,7 +224,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
       {/* â”€â”€ Page Header (Single Responsibility) â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
             <PageIcon size={22} />
           </div>
           <div>
@@ -239,7 +239,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
 
         <button
           onClick={pageMeta.onAction}
-          className="h-10 px-4 rounded-xl bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 shadow-fintech transition cursor-pointer self-start sm:self-center"
+          className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 shadow-fintech transition cursor-pointer self-start sm:self-center"
         >
           <Plus size={15} className="text-[var(--green-600)]" />
           <span>{pageMeta.actionLabel}</span>
@@ -249,7 +249,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
       {/* Notifications */}
       {message.text && (
         <div
-          className={`p-3.5 rounded-xl text-xs font-medium flex items-center gap-2 ${
+          className={`p-3.5 rounded-[var(--radius-control)] text-xs font-medium flex items-center gap-2 ${
             message.type === "success"
               ? "bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)]"
               : "bg-rose-50 border border-rose-200 text-rose-800"
@@ -265,7 +265,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
       )}
 
       {/* â”€â”€ Search Bar â”€â”€ */}
-      <div className="p-3.5 rounded-2xl border border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--white)] shadow-xs">
+      <div className="p-3.5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--white)]">
         <div className="w-full sm:w-80">
           <SearchBar
             value={search}
@@ -407,7 +407,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         <div className="space-y-5">
           {/* Summary KPIs */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div className="bg-[var(--white)] p-4 rounded-2xl border border-[var(--border)] shadow-2xs">
+            <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Total Received</p>
               <p className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1">
                 ₹{payments.reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
@@ -415,7 +415,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">{payments.length} transactions</p>
             </div>
 
-            <div className="bg-[var(--white)] p-4 rounded-2xl border border-[var(--border)] shadow-2xs">
+            <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Cash Collections</p>
               <p className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1">
                 ₹{payments.filter(p => (p.method || "").toUpperCase() === "CASH").reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
@@ -423,7 +423,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">Physical counter cash</p>
             </div>
 
-            <div className="bg-[var(--white)] p-4 rounded-2xl border border-[var(--border)] shadow-2xs">
+            <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">UPI &amp; Digital</p>
               <p className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1">
                 ₹{payments.filter(p => (p.method || "").toUpperCase() !== "CASH").reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
@@ -431,7 +431,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">UPI, NEFT &amp; Cards</p>
             </div>
 
-            <div className="bg-[var(--white)] p-4 rounded-2xl border border-[var(--border)] shadow-2xs">
+            <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Outstanding Dues</p>
               <p className="text-lg sm:text-xl font-bold text-[var(--red-600)] mt-1">
                 ₹{customers.reduce((acc, c) => acc + Number(c.balance || 0), 0).toLocaleString("en-IN")}
@@ -549,7 +549,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
             <button
               type="button"
               onClick={() => setShowChallanModal(false)}
-              className="px-4 py-2.5 rounded-xl border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[#EDEDEF] hover:text-[var(--black)] transition text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[#EDEDEF] hover:text-[var(--black)] transition text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -557,7 +557,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="challan-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 shadow-fintech transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 shadow-fintech transition text-xs disabled:opacity-50 cursor-pointer"
             >
               {submitting && <RefreshCw size={13} className="animate-spin text-[var(--green-600)]" />}
               <span>Generate Challan</span>
@@ -574,7 +574,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               onChange={(e) =>
                 setChallanForm({ ...challanForm, customerId: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
             >
               <option value="">Select Recipient Customer</option>
               {customers.map((c) => (
@@ -594,7 +594,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               onChange={(e) =>
                 setChallanForm({ ...challanForm, deliveryAddress: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
             />
           </div>
 
@@ -607,7 +607,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               onChange={(e) =>
                 setChallanForm({ ...challanForm, vehicleNumber: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white uppercase font-mono text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white uppercase font-mono text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
             />
           </div>
 
@@ -622,7 +622,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                   items: [{ ...challanForm.items[0], productId: e.target.value }],
                 })
               }
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
             >
               <option value="">Choose item to dispatch</option>
               {products.map((p) => (
@@ -647,12 +647,12 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                     items: [{ ...challanForm.items[0], quantity: Number(e.target.value) }],
                   })
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+                className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
               />
             </div>
             <div>
               <label className="block font-semibold text-[var(--black)] mb-1.5">Challan Type</label>
-              <select className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition">
+              <select className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition">
                 <option>Outward Delivery</option>
                 <option>Job Work</option>
                 <option>Exhibition / Demo</option>
@@ -676,7 +676,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
             <button
               type="button"
               onClick={() => setShowReturnModal(false)}
-              className="px-4 py-2.5 rounded-xl border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[#EDEDEF] hover:text-[var(--black)] transition text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[#EDEDEF] hover:text-[var(--black)] transition text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -684,7 +684,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="return-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold flex items-center gap-2 shadow-fintech transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-rose-600 hover:bg-rose-700 text-white font-semibold flex items-center gap-2 shadow-fintech transition text-xs disabled:opacity-50 cursor-pointer"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Confirm Return</span>
@@ -701,7 +701,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               required
               value={returnForm.saleId}
               onChange={(e) => setReturnForm({ ...returnForm, saleId: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
             >
               <option value="">Choose invoice to refund/return</option>
               {sales
@@ -724,7 +724,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               placeholder="e.g. Defective item, customer changed mind"
               value={returnForm.reason}
               onChange={(e) => setReturnForm({ ...returnForm, reason: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
             />
           </div>
 
@@ -735,7 +735,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               placeholder="Optional remarks or courier tracking"
               value={returnForm.notes}
               onChange={(e) => setReturnForm({ ...returnForm, notes: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
             />
           </div>
         </form>
@@ -755,7 +755,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
             <button
               type="button"
               onClick={() => setShowPaymentModal(false)}
-              className="px-4 py-2.5 rounded-xl border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[#EDEDEF] hover:text-[var(--black)] transition text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[#EDEDEF] hover:text-[var(--black)] transition text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -763,7 +763,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="payment-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 shadow-fintech transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 shadow-fintech transition text-xs disabled:opacity-50 cursor-pointer"
             >
               {submitting && <RefreshCw size={13} className="animate-spin text-[var(--green-600)]" />}
               <span>Save Payment</span>
@@ -780,7 +780,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               onChange={(e) =>
                 setPaymentForm({ ...paymentForm, customerId: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
             >
               <option value="">Select Paying Customer</option>
               {customers.map((c) => (
@@ -805,7 +805,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                 onChange={(e) =>
                   setPaymentForm({ ...paymentForm, amount: e.target.value })
                 }
-                className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+                className="w-full pl-8 pr-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
               />
             </div>
           </div>
@@ -818,7 +818,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                 onChange={(e) =>
                   setPaymentForm({ ...paymentForm, paymentMode: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+                className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
               >
                 <option value="UPI">UPI / GPay / PhonePe</option>
                 <option value="CASH">Cash</option>
@@ -835,7 +835,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                 onChange={(e) =>
                   setPaymentForm({ ...paymentForm, referenceNumber: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white font-mono text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+                className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white font-mono text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
               />
             </div>
           </div>

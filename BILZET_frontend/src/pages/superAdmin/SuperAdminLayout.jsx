@@ -68,7 +68,7 @@ export default function SuperAdminLayout({ children }) {
 
           <a
             href="/dashboard"
-            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F0F7FF] hover:bg-[#D8EBFF] text-xs font-bold text-[#526B87] border border-[#E3EDF8] transition"
+            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[#F0F7FF] hover:bg-[#D8EBFF] text-xs font-bold text-[#526B87] border border-[#E3EDF8] transition"
           >
             <ExternalLink size={13} />
             Regular Shop POS
@@ -77,7 +77,7 @@ export default function SuperAdminLayout({ children }) {
           <button
             onClick={handleLogout}
             title="Log Out"
-            className="p-2 rounded-xl text-[#8AAED8] hover:text-rose-500 hover:bg-[#FFF0F2] transition"
+            className="p-2 rounded-[var(--radius-control)] text-[#8AAED8] hover:text-rose-500 hover:bg-[#FFF0F2] transition"
           >
             <LogOut size={18} />
           </button>
@@ -127,7 +127,7 @@ export default function SuperAdminLayout({ children }) {
 
           {/* User info in sidebar bottom */}
           <div className="pt-4 border-t border-[#DCEBFA] space-y-3">
-            <div className="p-3 rounded-xl bg-white/60 border border-[#DCEBFA]">
+            <div className="p-3 rounded-[var(--radius-control)] bg-white/60 border border-[#DCEBFA]">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-[#D4E9FF] grid place-items-center text-[#111827] border border-[#DCEBFA]">
                   <Shield size={14} className="text-[#3978B8]" />
@@ -141,7 +141,7 @@ export default function SuperAdminLayout({ children }) {
 
             <button
               onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-semibold text-rose-600 hover:bg-[#FFF0F2] border border-transparent transition"
+              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-[var(--radius-control)] text-xs font-semibold text-rose-600 hover:bg-[#FFF0F2] border border-transparent transition"
             >
               <LogOut size={14} />
               Sign Out Master

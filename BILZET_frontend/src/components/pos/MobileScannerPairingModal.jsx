@@ -73,7 +73,7 @@ export default function MobileScannerPairingModal({
         {/* Header */}
         <div className="bg-[var(--green-700)] text-[var(--white)] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[var(--green-600)] shadow-xs">
+            <div className="w-8 h-8 rounded-[var(--radius-control)] bg-white/10 flex items-center justify-center text-[var(--green-600)]">
               <Smartphone size={18} />
             </div>
             <div>
@@ -87,7 +87,7 @@ export default function MobileScannerPairingModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[var(--text-muted)] hover:text-white transition cursor-pointer"
+            className="p-1.5 rounded-[var(--radius-control)] bg-white/10 hover:bg-white/20 text-[var(--text-muted)] hover:text-white transition cursor-pointer"
             title="Close"
           >
             <X size={16} />
@@ -97,7 +97,7 @@ export default function MobileScannerPairingModal({
         {/* Body Content */}
         <div className="p-5 space-y-4">
           {/* Connection Status Pill Banner */}
-          <div className="flex items-center justify-between p-3 rounded-2xl bg-white border border-[var(--border)] shadow-2xs">
+          <div className="flex items-center justify-between p-3 rounded-[var(--radius-panel)] bg-white border border-[var(--border)]">
             <div className="flex items-center gap-2.5">
               <span className="relative flex h-3 w-3">
                 {connectionStatus === "connected" && (
@@ -143,10 +143,10 @@ export default function MobileScannerPairingModal({
 
           {/* Active Device Info Card (When Paired & Not in QR Mode) */}
           {!showQrView && activeDevice && (
-            <div className="p-4 rounded-2xl bg-white border border-[var(--border)] space-y-3.5 shadow-2xs">
+            <div className="p-4 rounded-[var(--radius-panel)] bg-white border border-[var(--border)] space-y-3.5">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 flex items-center justify-center font-bold">
                     <Smartphone size={20} />
                   </div>
                   <div>
@@ -171,7 +171,7 @@ export default function MobileScannerPairingModal({
               </div>
 
               {/* Status Explanation */}
-              <div className="p-2.5 rounded-xl bg-[var(--white)] border border-[var(--border)] text-xs text-[var(--text-secondary)] leading-relaxed flex items-center gap-2">
+              <div className="p-2.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] text-xs text-[var(--text-secondary)] leading-relaxed flex items-center gap-2">
                 <ShieldCheck size={16} className="text-[var(--green-600)] shrink-0" />
                 <span>
                   This device is authorized for this store. On your phone, tap{" "}
@@ -184,7 +184,7 @@ export default function MobileScannerPairingModal({
                 <button
                   type="button"
                   onClick={() => onDeviceDisconnected && onDeviceDisconnected(activeDevice.deviceId)}
-                  className="px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--white)] hover:text-[var(--black)] transition cursor-pointer"
+                  className="px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--white)] hover:text-[var(--black)] transition cursor-pointer"
                 >
                   Disconnect Session
                 </button>
@@ -192,7 +192,7 @@ export default function MobileScannerPairingModal({
                 <button
                   type="button"
                   onClick={() => onDeviceRevoked && onDeviceRevoked(activeDevice.deviceId)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-[var(--red-600)] text-xs font-bold transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-rose-50 hover:bg-rose-100 text-[var(--red-600)] text-xs font-bold transition cursor-pointer"
                   title="Revoke device credentials permanently"
                 >
                   <Trash2 size={13} />
@@ -204,7 +204,7 @@ export default function MobileScannerPairingModal({
 
           {/* QR Code First-Time Pairing View */}
           {(showQrView || pairedDevices.length === 0) && (
-            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[var(--border)] text-center space-y-4 shadow-2xs">
+            <div className="p-4 sm:p-5 rounded-[var(--radius-panel)] bg-white border border-[var(--border)] text-center space-y-4">
               <div className="space-y-1">
                 <h4 className="text-sm font-bold text-[var(--black)]">
                   Scan QR with Mobile Phone Camera
@@ -220,7 +220,7 @@ export default function MobileScannerPairingModal({
                   <p className="text-xs font-medium">Generating secure pairing token...</p>
                 </div>
               ) : error ? (
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-[var(--red-600)] space-y-2">
+                <div className="p-4 rounded-[var(--radius-control)] bg-rose-50 border border-rose-200 text-xs text-[var(--red-600)] space-y-2">
                   <AlertCircle size={20} className="mx-auto" />
                   <p>{error}</p>
                   <button
@@ -233,7 +233,7 @@ export default function MobileScannerPairingModal({
                 </div>
               ) : pairSession?.qrDataUrl ? (
                 <div className="space-y-3">
-                  <div className="inline-block p-3 rounded-2xl bg-white border-2 border-[var(--green-700)]/10 shadow-md">
+                  <div className="inline-block p-3 rounded-[var(--radius-panel)] bg-white border-2 border-[var(--green-700)]/10">
                     <img
                       src={pairSession.qrDataUrl}
                       alt="Mobile Scanner Pairing QR Code"
@@ -247,12 +247,12 @@ export default function MobileScannerPairingModal({
                       type="text"
                       readOnly
                       value={pairSession.pairingUrl || ""}
-                      className="flex-1 px-3 py-1.5 text-[11px] font-mono bg-[var(--white)] border border-[var(--border)] rounded-xl text-[var(--text-secondary)] truncate outline-none select-all"
+                      className="flex-1 px-3 py-1.5 text-[11px] font-mono bg-[var(--white)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] truncate outline-none select-all"
                     />
                     <button
                       type="button"
                       onClick={handleCopyLink}
-                      className="px-3 py-1.5 rounded-xl bg-[var(--green-700)] text-[var(--white)] text-xs font-semibold hover:bg-black transition cursor-pointer flex items-center gap-1 shrink-0"
+                      className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--white)] text-xs font-semibold hover:bg-black transition cursor-pointer flex items-center gap-1 shrink-0"
                     >
                       {copiedUrl ? <Check size={13} className="text-[var(--green-600)]" /> : <Copy size={13} />}
                       <span>{copiedUrl ? "Copied" : "Copy"}</span>
@@ -277,7 +277,7 @@ export default function MobileScannerPairingModal({
                 {recentScans.slice(0, 5).map((scan, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between p-2 rounded-xl bg-white border border-[var(--border)] text-xs"
+                    className="flex items-center justify-between p-2 rounded-[var(--radius-control)] bg-white border border-[var(--border)] text-xs"
                   >
                     <div className="flex items-center gap-2 truncate">
                       <CheckCircle2 size={14} className="text-[var(--green-800)] shrink-0" />
@@ -302,7 +302,7 @@ export default function MobileScannerPairingModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-[var(--green-700)] hover:bg-black text-white text-xs font-bold transition cursor-pointer shadow-xs"
+              className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-bold transition cursor-pointer"
             >
               Close Window
             </button>

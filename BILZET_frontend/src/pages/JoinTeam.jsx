@@ -287,7 +287,7 @@ export default function JoinTeam() {
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5">
               <div
-                className="w-8 h-8 rounded-full bg-[var(--green-700)] text-[var(--green-600)] text-xs font-bold flex items-center justify-center shrink-0 select-none shadow-xs"
+                className="w-8 h-8 rounded-full bg-[var(--green-700)] text-[var(--green-600)] text-xs font-bold flex items-center justify-center shrink-0 select-none"
                 aria-hidden="true"
               >
                 {userInitials}
@@ -308,7 +308,7 @@ export default function JoinTeam() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--white)] hover:bg-[#EDEDEF] text-xs font-semibold text-[var(--black)] transition cursor-pointer shadow-xs active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--white)] hover:bg-[#EDEDEF] text-xs font-semibold text-[var(--black)] transition cursor-pointer active:scale-95"
               title="Sign out of your account"
             >
               <LogOut size={13} className="text-[var(--text-secondary)]" />
@@ -323,7 +323,7 @@ export default function JoinTeam() {
         {/* Global Feedback Banner */}
         {statusMessage && (
           <div
-            className={`mb-6 p-4 rounded-[var(--radius-control)] text-xs sm:text-sm font-semibold flex items-center gap-2.5 border shadow-xs transition-all ${
+            className={`mb-6 p-4 rounded-[var(--radius-control)] text-xs sm:text-sm font-semibold flex items-center gap-2.5 border transition-all ${
               statusMessage.type === "success"
                 ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
                 : statusMessage.type === "error"
@@ -371,7 +371,7 @@ export default function JoinTeam() {
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#EDEDEF] border border-[#D8D9DE] flex items-center justify-center shrink-0 shadow-2xs mt-0.5 text-[var(--black)]">
+              <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[#EDEDEF] border border-[#D8D9DE] flex items-center justify-center shrink-0 mt-0.5 text-[var(--black)]">
                 <Mail size={18} />
               </div>
               <div className="min-w-0">
@@ -397,7 +397,7 @@ export default function JoinTeam() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold transition cursor-pointer shadow-xs active:scale-95 shrink-0 self-start sm:self-center border border-[var(--green-700)]"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold transition cursor-pointer active:scale-95 shrink-0 self-start sm:self-center border border-[var(--green-700)]"
               aria-label="Copy verified account email"
             >
               {copiedEmail ? (
@@ -422,7 +422,7 @@ export default function JoinTeam() {
             className="rounded-[28px] bg-[var(--white)] border border-[var(--border)] p-6 sm:p-7 shadow-fintech flex flex-col justify-between transition-all hover:border-[#D8D9DE]"
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#EDEDEF] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center mb-5 shadow-2xs">
+              <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[#EDEDEF] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center mb-5">
                 <Users size={20} />
               </div>
 
@@ -452,7 +452,7 @@ export default function JoinTeam() {
 
                 {tokenMessage && (
                   <div
-                    className={`mt-2.5 p-3 rounded-xl text-xs font-semibold border flex items-center gap-2 ${
+                    className={`mt-2.5 p-3 rounded-[var(--radius-control)] text-xs font-semibold border flex items-center gap-2 ${
                       tokenMessage.type === "success"
                         ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
                         : "bg-[var(--red-50)] text-[var(--red-600)] border-[#E5484D]/30"
@@ -493,7 +493,7 @@ export default function JoinTeam() {
             className="rounded-[28px] bg-[var(--green-700)] border border-[#202530] text-white p-6 sm:p-7 shadow-fintech flex flex-col justify-between transition-all"
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-white/10 text-[var(--green-600)] border border-white/15 flex items-center justify-center mb-5 shadow-2xs">
+              <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-white/10 text-[var(--green-600)] border border-white/15 flex items-center justify-center mb-5">
                 <Store size={20} />
               </div>
 
@@ -504,7 +504,7 @@ export default function JoinTeam() {
                 Register a brand new store and become the Business Owner with complete ERP access.
               </p>
 
-              <div className="mt-5 p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+              <div className="mt-5 p-4 rounded-[var(--radius-panel)] bg-white/5 border border-white/10 flex items-start gap-3">
                 <CheckCircle2 size={16} className="text-[var(--green-600)] shrink-0 mt-0.5" />
                 <p className="text-[13px] font-medium text-white/90 leading-snug">
                   Full control over billing, inventory, GST compliance, staff roles and multi-store setups.
@@ -532,7 +532,7 @@ export default function JoinTeam() {
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b border-[var(--border)] mb-5">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#EDEDEF] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center shadow-2xs">
+              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[#EDEDEF] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center">
                 <Mail size={16} />
               </div>
               <h2 className="text-[17px] sm:text-[19px] font-bold text-[var(--black)] font-heading">
@@ -553,7 +553,7 @@ export default function JoinTeam() {
               type="button"
               onClick={fetchInvitations}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-white hover:bg-[#EDEDEF] text-xs font-semibold text-[var(--black)] transition shadow-xs cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-white hover:bg-[#EDEDEF] text-xs font-semibold text-[var(--black)] transition cursor-pointer disabled:opacity-60"
               title="Check for new invitations"
             >
               <RefreshCw
@@ -570,7 +570,7 @@ export default function JoinTeam() {
               {invitations.map((inv) => (
                 <div
                   key={inv.id}
-                  className="p-4 sm:p-5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] hover:bg-white transition flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs"
+                  className="p-4 sm:p-5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] hover:bg-white transition flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -597,7 +597,7 @@ export default function JoinTeam() {
                     </div>
 
                     {inv.message && (
-                      <p className="text-[12px] text-[var(--text-secondary)] mt-2 italic bg-[#EDEDEF] p-2.5 rounded-xl border border-[#D8D9DE]">
+                      <p className="text-[12px] text-[var(--text-secondary)] mt-2 italic bg-[#EDEDEF] p-2.5 rounded-[var(--radius-control)] border border-[#D8D9DE]">
                         &quot;{inv.message}&quot;
                       </p>
                     )}
@@ -624,7 +624,7 @@ export default function JoinTeam() {
                       type="button"
                       onClick={() => handleAcceptInvite(inv)}
                       disabled={actionLoadingId === inv.id}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[var(--green-800)] bg-[var(--green-600)] hover:bg-[#4de66e] text-xs font-bold transition shadow-xs disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[var(--green-800)] bg-[var(--green-600)] hover:bg-[#4de66e] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                     >
                       {actionLoadingId === inv.id ? (
                         <RefreshCw size={12} className="animate-spin" />
@@ -651,7 +651,7 @@ export default function JoinTeam() {
             <div
               className="py-10 text-center px-4 rounded-[var(--radius-control)] border border-dashed border-[#D8D9DE] bg-[var(--surface-soft)]"
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#EDEDEF] border border-[#D8D9DE] flex items-center justify-center mx-auto mb-3 shadow-xs text-[var(--text-secondary)]">
+              <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[#EDEDEF] border border-[#D8D9DE] flex items-center justify-center mx-auto mb-3 text-[var(--text-secondary)]">
                 <Mail size={20} />
               </div>
               <h3 className="text-[15px] font-bold text-[var(--black)]">

@@ -164,7 +164,7 @@ export default function StockTransfers() {
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
             <ArrowRightLeft size={20} />
           </div>
           <div>
@@ -189,7 +189,7 @@ export default function StockTransfers() {
             setErrorMsg("");
             setShowModal(true);
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech self-start sm:self-auto"
         >
           <Plus size={14} className="text-[var(--green-600)]" />
           <span>New Stock Transfer</span>
@@ -198,13 +198,13 @@ export default function StockTransfers() {
 
       {/* â”€â”€ Notifications â”€â”€ */}
       {successMsg && (
-        <div className="p-3.5 rounded-2xl bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs font-semibold flex items-center gap-2">
+        <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs font-semibold flex items-center gap-2">
           <CheckCircle2 size={16} className="text-[var(--green-800)] shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
       {errorMsg && (
-        <div className="p-3.5 rounded-2xl bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs font-semibold flex items-center gap-2">
+        <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs font-semibold flex items-center gap-2">
           <AlertTriangle size={16} className="text-[var(--red-600)] shrink-0" />
           <span>{errorMsg}</span>
         </div>
@@ -229,7 +229,7 @@ export default function StockTransfers() {
             onClick={loadData}
             disabled={loading}
             title="Refresh transfer history"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
           >
             <RefreshCw size={13} className={loading ? "animate-spin text-[var(--black)]" : "text-[var(--text-secondary)]"} />
             <span>Refresh</span>
@@ -245,7 +245,7 @@ export default function StockTransfers() {
         </div>
       ) : filteredTransfers.length === 0 ? (
         <div className="p-12 text-center bg-[var(--white)] rounded-[var(--radius-panel)] border border-dashed border-[var(--border)]">
-          <div className="w-12 h-12 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mx-auto mb-3 shadow-xs">
+          <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mx-auto mb-3">
             <ArrowRightLeft size={20} />
           </div>
           <h3 className="text-sm font-bold text-[var(--black)]">No stock transfers recorded yet</h3>
@@ -256,7 +256,7 @@ export default function StockTransfers() {
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech"
             >
               <Plus size={14} className="text-[var(--green-600)]" />
               <span>Create First Transfer</span>
@@ -331,7 +331,7 @@ export default function StockTransfers() {
           <div className="bg-[var(--white)] w-full max-w-md rounded-[var(--radius-panel)] shadow-fintech border border-[var(--border)] overflow-hidden fade-up p-6">
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center">
                   <ArrowRightLeft size={16} />
                 </div>
                 <div>
@@ -342,7 +342,7 @@ export default function StockTransfers() {
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1.5 rounded-xl hover:bg-[#EDEDEF] transition cursor-pointer"
+                className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1.5 rounded-[var(--radius-control)] hover:bg-[#EDEDEF] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -356,7 +356,7 @@ export default function StockTransfers() {
                     required
                     value={form.sourceWarehouseId}
                     onChange={(e) => setForm({ ...form, sourceWarehouseId: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-medium"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-medium"
                   >
                     <option value="">Select Origin...</option>
                     {warehouses.map((w) => (
@@ -373,7 +373,7 @@ export default function StockTransfers() {
                     required
                     value={form.destinationWarehouseId}
                     onChange={(e) => setForm({ ...form, destinationWarehouseId: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-medium"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-medium"
                   >
                     <option value="">Select Destination...</option>
                     {warehouses
@@ -393,7 +393,7 @@ export default function StockTransfers() {
                   required
                   value={form.productId}
                   onChange={(e) => setForm({ ...form, productId: e.target.value })}
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-medium"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-medium"
                 >
                   <option value="">Select Product...</option>
                   {products.map((p) => (
@@ -412,7 +412,7 @@ export default function StockTransfers() {
                   required
                   value={form.quantity}
                   onChange={(e) => setForm({ ...form, quantity: Math.max(1, parseInt(e.target.value) || 1) })}
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-mono font-bold"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-mono font-bold"
                 />
               </div>
 
@@ -423,7 +423,7 @@ export default function StockTransfers() {
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
                   placeholder="e.g. Inter-branch replenishment, shelf restock"
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                 />
               </div>
 
@@ -431,14 +431,14 @@ export default function StockTransfers() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-3.5 py-1.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shadow-fintech transition cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shadow-fintech transition cursor-pointer disabled:opacity-50"
                 >
                   <ArrowRightLeft size={13} className="text-[var(--green-600)]" />
                   <span>{submitting ? "Transferring..." : "Confirm & Transfer"}</span>

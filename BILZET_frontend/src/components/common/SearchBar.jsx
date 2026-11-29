@@ -46,7 +46,7 @@ export default function SearchBar({
     <div className={`relative flex items-center w-full ${className}`}>
       <Search
         size={16}
-        className="absolute left-3.5 text-slate-400 pointer-events-none shrink-0"
+        className="absolute left-3.5 text-[var(--text-muted)] pointer-events-none shrink-0"
       />
       <input
         id={id}
@@ -56,13 +56,13 @@ export default function SearchBar({
         placeholder={placeholder}
         autoFocus={autoFocus}
         disabled={disabled}
-        className="w-full h-10 pl-10 pr-9 text-xs sm:text-sm text-[#111318] placeholder-[#A9ABB5] bg-white border border-[var(--border)] rounded-full outline-none focus:border-[#111318] focus:ring-2 focus:ring-[#111318]/10 transition-all font-medium disabled:bg-[#FAFAFB] disabled:cursor-not-allowed shadow-xs"
+        className="w-full h-10 pl-10 pr-9 text-xs sm:text-sm text-[#111318] placeholder-[#A9ABB5] bg-white border border-[var(--border)] rounded-full outline-none focus:border-[#111318] focus:ring-2 focus:ring-[#111318]/10 transition-all font-medium disabled:bg-[#FAFAFB] disabled:cursor-not-allowed"
       />
       {Boolean(displayVal) && (
         <button
           type="button"
           onClick={handleClear}
-          className="absolute right-3 p-0.5 text-slate-400 hover:text-slate-600 rounded-md transition-colors cursor-pointer"
+          className="absolute right-3 p-0.5 text-[var(--text-muted)] hover:text-[var(--text-secondary)] rounded-md transition-colors cursor-pointer"
           title="Clear search"
           aria-label="Clear search"
         >

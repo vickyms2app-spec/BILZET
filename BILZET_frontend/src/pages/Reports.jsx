@@ -845,7 +845,7 @@ export default function Reports() {
             <button
               type="button"
               onClick={handleBackToHub}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] font-bold shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] font-bold transition cursor-pointer"
             >
               <ArrowLeft size={13} />
               <span>Back to Report Categories</span>
@@ -941,7 +941,7 @@ export default function Reports() {
             <span>Date Range:</span>
           </div>
 
-          <div className="inline-flex p-1 rounded-full bg-white border border-[var(--border)] shadow-xs max-w-full overflow-x-auto scrollbar-none">
+          <div className="inline-flex p-1 rounded-full bg-white border border-[var(--border)] max-w-full overflow-x-auto scrollbar-none">
             {DATE_PRESETS.map((preset) => (
               <button
                 key={preset.key}
@@ -949,7 +949,7 @@ export default function Reports() {
                 onClick={() => setSelectedPreset(preset.key)}
                 className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   selectedPreset === preset.key
-                    ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                    ? "bg-[var(--green-700)] text-[var(--white)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--white)]"
                 }`}
               >
@@ -968,7 +968,7 @@ export default function Reports() {
                 type="date"
                 value={customStartDate}
                 onChange={(e) => setCustomStartDate(e.target.value)}
-                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--black)] focus:outline-none focus:border-[#111318] shadow-xs"
+                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--black)] focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div className="flex items-center gap-2 text-xs">
@@ -977,7 +977,7 @@ export default function Reports() {
                 type="date"
                 value={customEndDate}
                 onChange={(e) => setCustomEndDate(e.target.value)}
-                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--black)] focus:outline-none focus:border-[#111318] shadow-xs"
+                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--black)] focus:outline-none focus:border-[#111318]"
               />
             </div>
             <span className="text-[11px] text-[var(--text-secondary)] italic">
@@ -996,7 +996,7 @@ export default function Reports() {
                 value={categorySearchQuery}
                 onChange={(e) => setCategorySearchQuery(e.target.value)}
                 placeholder="Search report categories or sub-reports..."
-                className="w-full pl-9 pr-4 py-2 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)] shadow-xs"
+                className="w-full pl-9 pr-4 py-2 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
               />
             </div>
           </div>
@@ -1006,7 +1006,7 @@ export default function Reports() {
       {/* PDF Export Feedback Alert */}
       {pdfFeedback && (
         <div
-          className={`p-3.5 rounded-[18px] text-xs font-semibold flex items-center gap-2.5 shadow-xs border ${
+          className={`p-3.5 rounded-[18px] text-xs font-semibold flex items-center gap-2.5 border ${
             pdfFeedback.type === "success"
               ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
               : "bg-[var(--red-50)] text-[var(--red-600)] border-[#E5484D]/30"
@@ -1047,7 +1047,7 @@ export default function Reports() {
                   <div className="space-y-4">
                     {/* Header: Icon, Category Name, Sub-report badge */}
                     <div className="flex items-start justify-between gap-3">
-                      <div className="w-12 h-12 rounded-full bg-white text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-bold shadow-xs group-hover:bg-[var(--green-700)] group-hover:text-[var(--green-600)] transition-colors">
+                      <div className="w-12 h-12 rounded-full bg-white text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-bold group-hover:bg-[var(--green-700)] group-hover:text-[var(--green-600)] transition-colors">
                         <Icon size={22} />
                       </div>
                       <span className="text-[11px] font-bold text-[var(--black)]">
@@ -1119,7 +1119,7 @@ export default function Reports() {
                               e.stopPropagation();
                               handleOpenCategory(cat.id, sub.id);
                             }}
-                            className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white hover:bg-[var(--green-700)] hover:text-white text-[var(--text-secondary)] border border-[var(--border)] transition cursor-pointer shadow-xs"
+                            className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white hover:bg-[var(--green-700)] hover:text-white text-[var(--text-secondary)] border border-[var(--border)] transition cursor-pointer"
                           >
                             {sub.name}
                           </button>
@@ -1154,7 +1154,7 @@ export default function Reports() {
                   className="bg-[var(--white)] rounded-[var(--radius-panel)] p-5 sm:p-6 border border-[var(--border)]  hover: transition-all space-y-4 relative overflow-hidden group"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[var(--black)] flex items-center justify-center font-bold border border-[var(--border)] shadow-xs">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[var(--black)] flex items-center justify-center font-bold border border-[var(--border)]">
                       <Icon size={20} />
                     </div>
                   </div>
@@ -1184,9 +1184,9 @@ export default function Reports() {
                     setActiveSubReport(sub.id);
                     setCurrentPage(1);
                   }}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap shadow-xs ${
+                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                      ? "bg-[var(--green-700)] text-[var(--white)]"
                       : "bg-white text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] border border-[var(--border)]"
                   }`}
                 >
@@ -1302,7 +1302,7 @@ export default function Reports() {
                     setCurrentPage(1);
                   }}
                   placeholder="Filter records..."
-                  className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)] shadow-xs"
+                  className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
                 />
               </div>
             </div>
@@ -1398,7 +1398,7 @@ export default function Reports() {
                     type="button"
                     disabled={currentPage <= 1}
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    className="p-1.5 rounded-full bg-white hover:bg-[var(--surface-soft)] border border-[var(--border)] disabled:opacity-40 cursor-pointer shadow-xs"
+                    className="p-1.5 rounded-full bg-white hover:bg-[var(--surface-soft)] border border-[var(--border)] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft size={14} />
                   </button>
@@ -1409,7 +1409,7 @@ export default function Reports() {
                     type="button"
                     disabled={currentPage >= totalPages}
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                    className="p-1.5 rounded-full bg-white hover:bg-[var(--surface-soft)] border border-[var(--border)] disabled:opacity-40 cursor-pointer shadow-xs"
+                    className="p-1.5 rounded-full bg-white hover:bg-[var(--surface-soft)] border border-[var(--border)] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronRight size={14} />
                   </button>

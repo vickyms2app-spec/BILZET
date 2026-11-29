@@ -48,7 +48,7 @@ export default function KeyboardShortcutsModal({ isOpen, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="px-5 py-2 bg-[var(--green-700)] hover:bg-black text-white text-xs font-bold rounded-full transition shadow-xs cursor-pointer"
+          className="px-5 py-2 bg-[var(--green-700)] hover:bg-black text-white text-xs font-bold rounded-full transition cursor-pointer"
         >
           Got it (Esc)
         </button>
@@ -77,7 +77,7 @@ export default function KeyboardShortcutsModal({ isOpen, onClose }) {
                     {sc.keys.map((k, kIdx) => (
                       <kbd
                         key={kIdx}
-                        className="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-white border border-[var(--border)] rounded-full text-[#111318] shadow-xs"
+                        className="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-white border border-[var(--border)] rounded-full text-[#111318]"
                       >
                         {k}
                       </kbd>

@@ -110,7 +110,7 @@ export default function Warehouses() {
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
             <Warehouse size={20} />
           </div>
           <div>
@@ -135,7 +135,7 @@ export default function Warehouses() {
             setErrorMsg("");
             setShowAddModal(true);
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech self-start sm:self-auto"
         >
           <Plus size={14} className="text-[var(--green-600)]" />
           <span>Add Godown</span>
@@ -144,13 +144,13 @@ export default function Warehouses() {
 
       {/* â”€â”€ Notifications â”€â”€ */}
       {successMsg && (
-        <div className="p-3.5 rounded-2xl bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs font-semibold flex items-center gap-2">
+        <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs font-semibold flex items-center gap-2">
           <CheckCircle2 size={16} className="text-[var(--green-800)] shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
       {errorMsg && (
-        <div className="p-3.5 rounded-2xl bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs font-semibold flex items-center gap-2">
+        <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs font-semibold flex items-center gap-2">
           <AlertTriangle size={16} className="text-[var(--red-600)] shrink-0" />
           <span>{errorMsg}</span>
         </div>
@@ -175,7 +175,7 @@ export default function Warehouses() {
             disabled={loading}
             onClick={fetchData}
             title="Refresh godown list"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
           >
             <RefreshCw size={13} className={loading ? "animate-spin text-[var(--black)]" : "text-[var(--text-secondary)]"} />
             <span>Refresh</span>
@@ -191,7 +191,7 @@ export default function Warehouses() {
         </div>
       ) : filteredWarehouses.length === 0 ? (
         <div className="p-12 text-center bg-[var(--white)] rounded-[var(--radius-panel)] border border-dashed border-[var(--border)]">
-          <div className="w-12 h-12 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mx-auto mb-3 shadow-xs">
+          <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mx-auto mb-3">
             <Building2 size={22} />
           </div>
           <h3 className="text-sm font-bold text-[var(--black)]">No godowns created yet</h3>
@@ -201,7 +201,7 @@ export default function Warehouses() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--green-700)] text-[var(--white)] hover:bg-black transition cursor-pointer shadow-fintech"
+            className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] text-[var(--white)] hover:bg-black transition cursor-pointer shadow-fintech"
           >
             <Plus size={14} className="text-[var(--green-600)]" />
             <span>Add Godown</span>
@@ -275,7 +275,7 @@ export default function Warehouses() {
               </div>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1.5 rounded-xl hover:bg-[#EDEDEF] transition cursor-pointer"
+                className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1.5 rounded-[var(--radius-control)] hover:bg-[#EDEDEF] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -290,7 +290,7 @@ export default function Warehouses() {
                   placeholder="e.g. Central Distribution Hub"
                   value={newWarehouse.name}
                   onChange={(e) => setNewWarehouse({ ...newWarehouse, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                 />
               </div>
 
@@ -302,7 +302,7 @@ export default function Warehouses() {
                     placeholder="e.g. WH-NORTH-01"
                     value={newWarehouse.code}
                     onChange={(e) => setNewWarehouse({ ...newWarehouse, code: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-mono"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-mono"
                   />
                 </div>
                 <div>
@@ -312,7 +312,7 @@ export default function Warehouses() {
                     placeholder="e.g. 50000"
                     value={newWarehouse.capacity}
                     onChange={(e) => setNewWarehouse({ ...newWarehouse, capacity: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                   />
                 </div>
               </div>
@@ -324,7 +324,7 @@ export default function Warehouses() {
                   placeholder="Plot #, Industrial Estate, City"
                   value={newWarehouse.address}
                   onChange={(e) => setNewWarehouse({ ...newWarehouse, address: e.target.value })}
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                 />
               </div>
 
@@ -336,7 +336,7 @@ export default function Warehouses() {
                     placeholder="Manager Name"
                     value={newWarehouse.manager}
                     onChange={(e) => setNewWarehouse({ ...newWarehouse, manager: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                   />
                 </div>
                 <div>
@@ -346,7 +346,7 @@ export default function Warehouses() {
                     placeholder="+91 98765 43210"
                     value={newWarehouse.phone}
                     onChange={(e) => setNewWarehouse({ ...newWarehouse, phone: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                   />
                 </div>
               </div>
@@ -355,14 +355,14 @@ export default function Warehouses() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-3.5 py-1.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shadow-fintech transition cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shadow-fintech transition cursor-pointer disabled:opacity-50"
                 >
                   <CheckCircle2 size={13} className="text-[var(--green-600)]" />
                   <span>{submitting ? "Saving..." : "Save Godown"}</span>

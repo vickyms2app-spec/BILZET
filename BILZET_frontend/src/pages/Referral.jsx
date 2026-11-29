@@ -63,12 +63,12 @@ export default function Referral() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/60 grid place-items-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-amber-50 text-amber-600 border border-amber-200/60 grid place-items-center shrink-0">
             <Star size={20} />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900 tracking-tight">Refer &amp; Earn</h1>
-            <p className="text-xs text-slate-500 font-normal mt-0.5">
+            <h1 className="text-xl font-bold text-[var(--black)] tracking-tight">Refer &amp; Earn</h1>
+            <p className="text-xs text-[var(--text-secondary)] font-normal mt-0.5">
               Share BILZET with fellow merchants and earn free months of BILZET Pro
             </p>
           </div>
@@ -88,14 +88,14 @@ export default function Referral() {
       </div>
 
       {/* Main Referral Box */}
-      <div className="card p-6 border border-slate-200/80 shadow-xs">
+      <div className="card p-6 border border-[var(--border)]">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/60 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-amber-50 text-amber-600 border border-amber-200/60 flex items-center justify-center shrink-0">
             <Gift size={20} />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-slate-900">Your Merchant Referral Link</h2>
-            <p className="text-xs text-slate-400 font-normal mt-0.5">
+            <h2 className="text-sm font-bold text-[var(--black)]">Your Merchant Referral Link</h2>
+            <p className="text-xs text-[var(--text-muted)] font-normal mt-0.5">
               When your referral subscribes to BILZET, they receive 10% off and you receive 1 bonus month of Pro ERP.
             </p>
           </div>
@@ -103,11 +103,11 @@ export default function Referral() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+            <label className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Referral Code
             </label>
-            <div className="flex items-center gap-2 p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-              <span className="font-mono text-base font-bold text-slate-900 tracking-wider flex-1 px-2">
+            <div className="flex items-center gap-2 p-2.5 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)]">
+              <span className="font-mono text-base font-bold text-[var(--black)] tracking-wider flex-1 px-2">
                 {referralCode}
               </span>
               <button
@@ -121,11 +121,11 @@ export default function Referral() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+            <label className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Referral Link
             </label>
-            <div className="flex items-center gap-2 p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-              <span className="text-xs text-slate-600 truncate flex-1 px-1 font-mono">
+            <div className="flex items-center gap-2 p-2.5 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)]">
+              <span className="text-xs text-[var(--text-secondary)] truncate flex-1 px-1 font-mono">
                 {referralLink}
               </span>
               <button
@@ -139,15 +139,15 @@ export default function Referral() {
           </div>
         </div>
 
-        <div className="mt-5 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-5 pt-5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={handleShareWhatsApp}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
           >
             <MessageCircle size={15} />
             <span>Share via WhatsApp</span>
           </button>
-          <div className="flex items-center gap-4 text-[11px] text-slate-500 font-medium">
+          <div className="flex items-center gap-4 text-[11px] text-[var(--text-secondary)] font-medium">
             <span className="flex items-center gap-1">
               <Percent size={13} className="text-amber-500" /> 10% Discount for referee
             </span>
@@ -160,30 +160,30 @@ export default function Referral() {
 
       {/* Rewards Milestones */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="card p-4 border border-slate-200/80">
-          <div className="flex items-center gap-2.5 text-slate-700 font-bold text-xs mb-1">
+        <div className="card p-4 border border-[var(--border)]">
+          <div className="flex items-center gap-2.5 text-[var(--text-secondary)] font-bold text-xs mb-1">
             <Users size={16} className="text-[var(--green-700)]" />
             <span>Step 1: Invite</span>
           </div>
-          <p className="text-[11px] text-slate-500 leading-relaxed">
+          <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
             Send your unique referral code or link to shop owners, retail stores, or wholesalers.
           </p>
         </div>
-        <div className="card p-4 border border-slate-200/80">
-          <div className="flex items-center gap-2.5 text-slate-700 font-bold text-xs mb-1">
+        <div className="card p-4 border border-[var(--border)]">
+          <div className="flex items-center gap-2.5 text-[var(--text-secondary)] font-bold text-xs mb-1">
             <Award size={16} className="text-amber-600" />
             <span>Step 2: Sign Up</span>
           </div>
-          <p className="text-[11px] text-slate-500 leading-relaxed">
+          <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
             They register with your code and activate their store account on BILZET.
           </p>
         </div>
-        <div className="card p-4 border border-slate-200/80">
-          <div className="flex items-center gap-2.5 text-slate-700 font-bold text-xs mb-1">
+        <div className="card p-4 border border-[var(--border)]">
+          <div className="flex items-center gap-2.5 text-[var(--text-secondary)] font-bold text-xs mb-1">
             <Gift size={16} className="text-emerald-600" />
             <span>Step 3: Earn</span>
           </div>
-          <p className="text-[11px] text-slate-500 leading-relaxed">
+          <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
             You get 30 days added to your subscription plan instantly upon their first upgrade.
           </p>
         </div>

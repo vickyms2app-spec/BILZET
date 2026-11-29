@@ -375,7 +375,7 @@ export default function Invoices() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
           <div
-            className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] grid place-items-center shrink-0 shadow-2xs transition"
+            className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] grid place-items-center shrink-0 transition"
           >
             {activeTab === "quotations" ? (
               <FileSpreadsheet size={20} />
@@ -408,14 +408,14 @@ export default function Invoices() {
 
         <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
           {/* Top Document Tab Switcher (Sales Invoices vs Quotations) */}
-          <div className="inline-flex p-1 bg-[#EDEDEF] rounded-full border border-[#D8D9DE] shadow-2xs">
+          <div className="inline-flex p-1 bg-[#EDEDEF] rounded-full border border-[#D8D9DE]">
             <button
               type="button"
               id="invoices-tab-btn"
               onClick={() => handleSwitchTab("invoices")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                 activeTab === "invoices"
-                  ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                  ? "bg-[var(--green-700)] text-[var(--white)]"
                   : "text-[var(--text-secondary)] hover:text-[var(--black)]"
               }`}
             >
@@ -431,7 +431,7 @@ export default function Invoices() {
               onClick={() => handleSwitchTab("quotations")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                 activeTab === "quotations"
-                  ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                  ? "bg-[var(--green-700)] text-[var(--white)]"
                   : "text-[var(--text-secondary)] hover:text-[var(--black)]"
               }`}
             >
@@ -458,7 +458,7 @@ export default function Invoices() {
             <button
               type="button"
               onClick={() => nav("/billing?type=quotation")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-[var(--green-700)] hover:bg-[var(--green-700)] shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold text-white bg-[var(--green-700)] hover:bg-[var(--green-700)] transition cursor-pointer"
             >
               <Plus size={14} strokeWidth={2.5} />
               <span>Create Quotation</span>
@@ -475,7 +475,7 @@ export default function Invoices() {
 
       {/* Error state if load failed */}
       {loadError && activeTab === "invoices" && (
-        <div className="p-3.5 rounded-xl text-xs font-medium flex items-center justify-between gap-3 bg-rose-50 border border-rose-200 text-rose-800">
+        <div className="p-3.5 rounded-[var(--radius-control)] text-xs font-medium flex items-center justify-between gap-3 bg-rose-50 border border-rose-200 text-rose-800">
           <div className="flex items-center gap-2">
             <AlertCircle size={16} className="text-rose-600 shrink-0" />
             <span>{loadError}</span>
@@ -491,7 +491,7 @@ export default function Invoices() {
       )}
 
       {quotationError && activeTab === "quotations" && (
-        <div className="p-3.5 rounded-xl text-xs font-medium flex items-center justify-between gap-3 bg-rose-50 border border-rose-200 text-rose-800">
+        <div className="p-3.5 rounded-[var(--radius-control)] text-xs font-medium flex items-center justify-between gap-3 bg-rose-50 border border-rose-200 text-rose-800">
           <div className="flex items-center gap-2">
             <AlertCircle size={16} className="text-rose-600 shrink-0" />
             <span>{quotationError}</span>
@@ -553,12 +553,12 @@ export default function Invoices() {
               </div>
 
               {/* Return Status Dropdown */}
-              <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 text-xs text-slate-600">
-                <RotateCcw size={13} className="text-slate-400" />
+              <div className="flex items-center gap-1.5 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] px-2.5 py-1 text-xs text-[var(--text-secondary)]">
+                <RotateCcw size={13} className="text-[var(--text-muted)]" />
                 <select
                   value={returnFilter}
                   onChange={(e) => setReturnFilter(e.target.value)}
-                  className="bg-transparent font-medium text-slate-800 outline-hidden cursor-pointer"
+                  className="bg-transparent font-medium text-[var(--black)] outline-hidden cursor-pointer"
                 >
                   <option value="ALL">All Returns</option>
                   <option value="NONE">No Returns</option>
@@ -599,23 +599,23 @@ export default function Invoices() {
         <div className="card p-0 overflow-hidden bg-white">
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 border-b border-slate-100">
+              <thead className="bg-[var(--surface-soft)] border-b border-[var(--border)]">
                 <tr>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Invoice #</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Customer</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Date</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-center">Payment Status</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-center">Return Status</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-right">GST Output</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-right">Net Payable</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-right">Balance Due</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-center">Actions</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Invoice #</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Customer</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Date</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-center">Payment Status</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-center">Return Status</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-right">GST Output</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-right">Net Payable</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-right">Balance Due</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-center">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 bg-white">
                 {loading ? (
                   <tr>
-                    <td colSpan={9} className="py-12 text-center text-slate-400">
+                    <td colSpan={9} className="py-12 text-center text-[var(--text-muted)]">
                       Loading invoice history records...
                     </td>
                   </tr>
@@ -625,8 +625,8 @@ export default function Invoices() {
                       <div className="empty-state-icon mx-auto">
                         <FileText size={20} />
                       </div>
-                      <p className="font-semibold text-sm text-slate-800">No invoices match your search</p>
-                      <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+                      <p className="font-semibold text-sm text-[var(--black)]">No invoices match your search</p>
+                      <p className="text-xs text-[var(--text-muted)] mt-1 max-w-sm mx-auto">
                         Try clearing search filters or create a new invoice to get started.
                       </p>
                       <div className="mt-4">
@@ -659,7 +659,7 @@ export default function Invoices() {
                     return (
                       <tr
                         key={inv._id || inv.id || inv.invoiceNumber}
-                        className="hover:bg-slate-50/70 transition cursor-pointer"
+                        className="hover:bg-[var(--surface-soft)] transition cursor-pointer"
                         onClick={() => handleOpenInvoice(inv)}
                       >
                         <td className="py-3.5 px-4">
@@ -686,15 +686,15 @@ export default function Invoices() {
                               {initial}
                             </div>
                             <div>
-                              <p className="font-semibold text-slate-800 leading-tight">{custName}</p>
+                              <p className="font-semibold text-[var(--black)] leading-tight">{custName}</p>
                               {inv.customer?.phone && (
-                                <p className="text-[10px] text-slate-400 font-mono mt-0.5">{inv.customer.phone}</p>
+                                <p className="text-[10px] text-[var(--text-muted)] font-mono mt-0.5">{inv.customer.phone}</p>
                               )}
                             </div>
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4 text-slate-600">
+                        <td className="py-3.5 px-4 text-[var(--text-secondary)]">
                           {new Date(inv.createdAt || Date.now()).toLocaleDateString("en-IN", {
                             day: "2-digit",
                             month: "short",
@@ -733,20 +733,20 @@ export default function Invoices() {
                               Partial Ret.
                             </span>
                           ) : (
-                            <span className="text-[10px] text-slate-400 font-medium">—</span>
+                            <span className="text-[10px] text-[var(--text-muted)] font-medium">—</span>
                           )}
                         </td>
 
-                        <td className="py-3.5 px-4 text-right font-mono text-slate-600">
+                        <td className="py-3.5 px-4 text-right font-mono text-[var(--text-secondary)]">
                           ₹{gstTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
-                        <td className="py-3.5 px-4 text-right font-bold text-slate-900 font-mono">
+                        <td className="py-3.5 px-4 text-right font-bold text-[var(--black)] font-mono">
                           ₹{netPayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-mono">
-                          <span className={balanceDue > 0 ? "font-bold text-rose-600" : "text-slate-400"}>
+                          <span className={balanceDue > 0 ? "font-bold text-rose-600" : "text-[var(--text-muted)]"}>
                             ₹{balanceDue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </span>
                         </td>
@@ -798,23 +798,23 @@ export default function Invoices() {
         <div className="card p-0 overflow-hidden bg-white">
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 border-b border-slate-100">
+              <thead className="bg-[var(--surface-soft)] border-b border-[var(--border)]">
                 <tr>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Quotation #</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Customer</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Issue Date</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Valid Until</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-center">Status</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-right">Tax Total</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-right">Quoted Total</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-center">Linked Invoice</th>
-                  <th className="py-3 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-center">Actions</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Quotation #</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Customer</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Issue Date</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Valid Until</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-center">Status</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-right">Tax Total</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-right">Quoted Total</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-center">Linked Invoice</th>
+                  <th className="py-3 px-4 text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider text-center">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 bg-white">
                 {loadingQuotations ? (
                   <tr>
-                    <td colSpan={9} className="py-12 text-center text-slate-400">
+                    <td colSpan={9} className="py-12 text-center text-[var(--text-muted)]">
                       Loading quotation records...
                     </td>
                   </tr>
@@ -824,13 +824,13 @@ export default function Invoices() {
                       <div className="empty-state-icon mx-auto bg-[var(--surface-soft)] text-[var(--black)]">
                         <FileSpreadsheet size={20} />
                       </div>
-                      <p className="font-semibold text-sm text-slate-800">No quotations match your criteria</p>
-                      <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+                      <p className="font-semibold text-sm text-[var(--black)]">No quotations match your criteria</p>
+                      <p className="text-xs text-[var(--text-muted)] mt-1 max-w-sm mx-auto">
                         Create a formal price proposal for prospective clients from the billing screen.
                       </p>
                       <button
                         onClick={() => nav("/billing?type=quotation")}
-                        className="mt-4 px-4 py-2 rounded-xl bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white font-semibold text-xs inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+                        className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Plus size={13} strokeWidth={2.5} />
                         <span>Create Quotation</span>
@@ -892,19 +892,19 @@ export default function Invoices() {
                               {initial}
                             </div>
                             <div>
-                              <p className="font-semibold text-slate-800 leading-tight">{custName}</p>
+                              <p className="font-semibold text-[var(--black)] leading-tight">{custName}</p>
                               {q.customerPhone && (
-                                <p className="text-[10px] text-slate-400 font-mono mt-0.5">{q.customerPhone}</p>
+                                <p className="text-[10px] text-[var(--text-muted)] font-mono mt-0.5">{q.customerPhone}</p>
                               )}
                             </div>
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4 text-slate-600 font-medium">
+                        <td className="py-3.5 px-4 text-[var(--text-secondary)] font-medium">
                           {issueDate}
                         </td>
 
-                        <td className="py-3.5 px-4 text-slate-600 font-medium">
+                        <td className="py-3.5 px-4 text-[var(--text-secondary)] font-medium">
                           {validDate}
                         </td>
 
@@ -912,7 +912,7 @@ export default function Invoices() {
                         <td className="py-3.5 px-4 text-center" onClick={(e) => e.stopPropagation()}>
                           <div className="inline-flex items-center gap-1.5">
                             <span
-                              className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${ isAccepted ? "text-[var(--black)]" : isSent ? "text-[var(--black)]" : isRejected ? "text-rose-700" : isExpired ? "text-amber-700" : "text-slate-700" }`}
+                              className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${ isAccepted ? "text-[var(--black)]" : isSent ? "text-[var(--black)]" : isRejected ? "text-rose-700" : isExpired ? "text-amber-700" : "text-[var(--text-secondary)]" }`}
                             >
                               <span
                                 className={`w-1.5 h-1.5 rounded-full ${
@@ -932,7 +932,7 @@ export default function Invoices() {
                             <select
                               value={qStatus}
                               onChange={(e) => handleUpdateQuotationStatus(q.id || q._id, e.target.value, e)}
-                              className="text-[10px] text-slate-500 bg-white border border-slate-200 rounded px-1 py-0.5 outline-none cursor-pointer"
+                              className="text-[10px] text-[var(--text-secondary)] bg-white border border-[var(--border)] rounded px-1 py-0.5 outline-none cursor-pointer"
                               title="Update quotation status"
                             >
                               <option value="DRAFT">Draft</option>
@@ -944,11 +944,11 @@ export default function Invoices() {
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4 text-right font-mono text-slate-600">
+                        <td className="py-3.5 px-4 text-right font-mono text-[var(--text-secondary)]">
                           ₹{Number(q.taxTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
-                        <td className="py-3.5 px-4 text-right font-bold text-slate-900 font-mono">
+                        <td className="py-3.5 px-4 text-right font-bold text-[var(--black)] font-mono">
                           ₹{Number(q.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
@@ -1056,24 +1056,24 @@ export default function Invoices() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {auditModalInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs fade-up">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[85vh] overflow-y-auto">
-            <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+          <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-xl max-h-[85vh] overflow-y-auto">
+            <div className="p-6 border-b border-[var(--border)] flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] grid place-items-center">
+                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] grid place-items-center">
                   <History size={20} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 text-base">
+                  <h3 className="font-bold text-[var(--black)] text-base">
                     Audit Trail: {auditModalInvoice.invoiceNumber}
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--text-secondary)]">
                     Authoritative PostgreSQL ledger synchronized with CA Connect
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setAuditModalInvoice(null)}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
+                className="p-2 rounded-[var(--radius-control)] text-[var(--text-muted)] hover:text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition"
               >
                 <X size={18} />
               </button>
@@ -1081,36 +1081,36 @@ export default function Invoices() {
 
             <div className="p-6 space-y-4">
               {loadingAudit ? (
-                <div className="py-8 text-center text-slate-400 flex items-center justify-center gap-2">
+                <div className="py-8 text-center text-[var(--text-muted)] flex items-center justify-center gap-2">
                   <RefreshCw size={18} className="animate-spin text-[var(--green-700)]" />
                   <span>Loading audit trail...</span>
                 </div>
               ) : auditLogs.length === 0 ? (
-                <div className="py-8 text-center text-slate-400 text-xs">
+                <div className="py-8 text-center text-[var(--text-muted)] text-xs">
                   No subsequent modification logs found. Invoice is in original creation state.
                 </div>
               ) : (
                 auditLogs.map((log) => {
                   const d = log.details || {};
                   return (
-                    <div key={log.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5 text-xs">
+                    <div key={log.id} className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] space-y-1.5 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-slate-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                        <span className="font-bold text-[var(--black)] uppercase tracking-wider text-[11px] flex items-center gap-1.5">
                           <span className="w-2 h-2 rounded-full bg-[var(--green-600)]" />
                           {log.action || d.eventType}
                         </span>
-                        <span className="text-[11px] text-slate-400 font-mono">
+                        <span className="text-[11px] text-[var(--text-muted)] font-mono">
                           {new Date(log.timestamp || log.createdAt).toLocaleString("en-IN")}
                         </span>
                       </div>
                       {log.user && (
-                        <div className="text-[11px] text-slate-600">
+                        <div className="text-[11px] text-[var(--text-secondary)]">
                           Performed by: <strong>{log.user.name || log.user.email}</strong> ({log.user.role})
                         </div>
                       )}
                       {d.before && d.after && (
-                        <div className="mt-2 p-2.5 bg-white border border-slate-200 rounded-lg text-[11px] font-mono space-y-1">
-                          <div className="text-slate-500 font-bold uppercase text-[9px]">Financial Transition:</div>
+                        <div className="mt-2 p-2.5 bg-white border border-[var(--border)] rounded-lg text-[11px] font-mono space-y-1">
+                          <div className="text-[var(--text-secondary)] font-bold uppercase text-[9px]">Financial Transition:</div>
                           <div>Total: ₹{Number(d.before.grandTotal || 0).toFixed(0)} → ₹{Number(d.after.grandTotal || 0).toFixed(0)}</div>
                           <div>Paid: ₹{Number(d.before.paidAmount || 0).toFixed(0)} → ₹{Number(d.after.paidAmount || 0).toFixed(0)}</div>
                           <div>Due: ₹{Number(d.before.balanceDue || 0).toFixed(0)} → ₹{Number(d.after.balanceDue || 0).toFixed(0)}</div>
@@ -1127,7 +1127,7 @@ export default function Invoices() {
               )}
             </div>
 
-            <div className="p-4 border-t border-slate-100 flex justify-end bg-slate-50/50">
+            <div className="p-4 border-t border-[var(--border)] flex justify-end bg-[var(--surface-soft)]">
               <Button variant="secondary" size="sm" onClick={() => setAuditModalInvoice(null)}>
                 Close
               </Button>

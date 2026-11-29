@@ -321,7 +321,7 @@ export default function SmsMarketing() {
       className="space-y-4 max-w-7xl mx-auto px-4 sm:px-6 pb-12 fade-up text-[#1D1D1F]"
     >
       {/* â”€â”€ 1. Page Header â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-[#E5E5EA] shadow-2xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-[var(--radius-panel)] border border-[#E5E5EA]">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-lg sm:text-xl font-semibold text-[#1D1D1F] tracking-tight">
@@ -350,7 +350,7 @@ export default function SmsMarketing() {
             type="button"
             onClick={() => loadData(true)}
             disabled={refreshing}
-            className="p-2 rounded-xl border border-[#E5E5EA] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7] transition flex items-center justify-center shrink-0 cursor-pointer shadow-2xs disabled:opacity-50"
+            className="p-2 rounded-[var(--radius-control)] border border-[#E5E5EA] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
             title="Refresh campaigns and delivery status"
           >
             <RefreshCw
@@ -362,7 +362,7 @@ export default function SmsMarketing() {
           <button
             type="button"
             onClick={() => handleOpenCreateModal("ALL")}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--green-700)] hover:bg-black active:scale-98 text-white font-semibold text-xs transition cursor-pointer shadow-fintech"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black active:scale-98 text-white font-semibold text-xs transition cursor-pointer shadow-fintech"
           >
             <Plus size={14} strokeWidth={2.5} />
             <span>Create Campaign</span>
@@ -373,7 +373,7 @@ export default function SmsMarketing() {
       {/* â”€â”€ Status Notification Toast â”€â”€ */}
       {notification && (
         <div
-          className={`p-3 rounded-xl text-xs font-medium flex items-center justify-between animate-in fade-in ${
+          className={`p-3 rounded-[var(--radius-control)] text-xs font-medium flex items-center justify-between animate-in fade-in ${
             notification.type === "success"
               ? "bg-emerald-50 border border-emerald-200 text-emerald-800"
               : "bg-rose-50 border border-rose-200 text-rose-800"
@@ -399,7 +399,7 @@ export default function SmsMarketing() {
       {/* â”€â”€ 2. Summary Metrics (3 Compact Metrics) â”€â”€ */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {/* 1. Total Campaigns */}
-        <div className="bg-white p-3.5 rounded-xl border border-[#E5E5EA] shadow-2xs">
+        <div className="bg-white p-3.5 rounded-[var(--radius-control)] border border-[#E5E5EA]">
           <div className="flex items-center justify-between text-[#86868B] mb-1">
             <span className="text-[12px] font-medium">Total Campaigns</span>
             <MessageSquare size={14} className="text-[var(--green-700)]" />
@@ -411,7 +411,7 @@ export default function SmsMarketing() {
         </div>
 
         {/* 2. Messages Sent */}
-        <div className="bg-white p-3.5 rounded-xl border border-[#E5E5EA] shadow-2xs">
+        <div className="bg-white p-3.5 rounded-[var(--radius-control)] border border-[#E5E5EA]">
           <div className="flex items-center justify-between text-[#86868B] mb-1">
             <span className="text-[12px] font-medium">Messages Sent</span>
             <Send size={14} className="text-[#34C759]" />
@@ -425,7 +425,7 @@ export default function SmsMarketing() {
         </div>
 
         {/* 3. Delivery Rate */}
-        <div className="bg-white p-3.5 rounded-xl border border-[#E5E5EA] shadow-2xs">
+        <div className="bg-white p-3.5 rounded-[var(--radius-control)] border border-[#E5E5EA]">
           <div className="flex items-center justify-between text-[#86868B] mb-1">
             <span className="text-[12px] font-medium">Delivery Rate</span>
             <CheckCircle2 size={14} className="text-[#5856D6]" />
@@ -443,13 +443,13 @@ export default function SmsMarketing() {
 
       {/* â”€â”€ 3. Main Navigation (3 Simple Sections) â”€â”€ */}
       <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-1">
-        <div className="inline-flex p-1 bg-[#F2F2F7] rounded-xl gap-1 border border-[#E5E5EA]">
+        <div className="inline-flex p-1 bg-[#F2F2F7] rounded-[var(--radius-control)] gap-1 border border-[#E5E5EA]">
           <button
             type="button"
             onClick={() => setActiveTab("campaigns")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
               activeTab === "campaigns"
-                ? "bg-white text-[#1D1D1F] shadow-2xs font-semibold"
+                ? "bg-white text-[#1D1D1F] font-semibold"
                 : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
@@ -460,7 +460,7 @@ export default function SmsMarketing() {
             onClick={() => setActiveTab("segments")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
               activeTab === "segments"
-                ? "bg-white text-[#1D1D1F] shadow-2xs font-semibold"
+                ? "bg-white text-[#1D1D1F] font-semibold"
                 : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
@@ -471,7 +471,7 @@ export default function SmsMarketing() {
             onClick={() => setActiveTab("reports")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
               activeTab === "reports"
-                ? "bg-white text-[#1D1D1F] shadow-2xs font-semibold"
+                ? "bg-white text-[#1D1D1F] font-semibold"
                 : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
@@ -491,7 +491,7 @@ export default function SmsMarketing() {
       {/* â”€â”€ 4. SECTION 1: CAMPAIGNS â”€â”€ */}
       {activeTab === "campaigns" && (
         <div className="space-y-4">
-          <div className="bg-white rounded-xl border border-[#E5E5EA] shadow-2xs overflow-hidden">
+          <div className="bg-white rounded-[var(--radius-control)] border border-[#E5E5EA] overflow-hidden">
             {/* Toolbar */}
             <div className="p-3 border-b border-[#E5E5EA] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[#FAFAFC]">
               <div className="flex flex-wrap items-center gap-2 flex-1">
@@ -569,7 +569,7 @@ export default function SmsMarketing() {
                   <button
                     type="button"
                     onClick={() => handleOpenCreateModal("ALL")}
-                    className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold transition cursor-pointer shadow-fintech"
+                    className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold transition cursor-pointer shadow-fintech"
                   >
                     <Plus size={13} className="text-[var(--green-600)]" />
                     <span>Create Campaign</span>
@@ -687,7 +687,7 @@ export default function SmsMarketing() {
             {segments.map((seg) => (
               <div
                 key={seg.id}
-                className="bg-white rounded-xl border border-[#E5E5EA] p-4 shadow-2xs flex flex-col justify-between"
+                className="bg-white rounded-[var(--radius-control)] border border-[#E5E5EA] p-4 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
@@ -718,7 +718,7 @@ export default function SmsMarketing() {
 
       {/* â”€â”€ 6. SECTION 3: DELIVERY REPORTS â”€â”€ */}
       {activeTab === "reports" && (
-        <div className="bg-white rounded-xl border border-[#E5E5EA] shadow-2xs overflow-hidden">
+        <div className="bg-white rounded-[var(--radius-control)] border border-[#E5E5EA] overflow-hidden">
           <div className="p-3.5 border-b border-[#E5E5EA] bg-[#FAFAFC] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="text-xs font-semibold text-[#1D1D1F]">
@@ -816,7 +816,7 @@ export default function SmsMarketing() {
       {isCreateOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in">
           <div className="fixed inset-0" onClick={() => !submitting && setIsCreateOpen(false)} />
-          <div className="relative bg-white rounded-2xl border border-[#E5E5EA] shadow-xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4 z-10 animate-in zoom-in-95">
+          <div className="relative bg-white rounded-[var(--radius-panel)] border border-[#E5E5EA] shadow-xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4 z-10 animate-in zoom-in-95">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-[#E5E5EA]">
               <div>
@@ -838,7 +838,7 @@ export default function SmsMarketing() {
             </div>
 
             {/* Campaign Estimator Summary Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-[#F9F9FB] border border-[#E5E5EA] text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-[var(--radius-control)] bg-[#F9F9FB] border border-[#E5E5EA] text-xs">
               <div>
                 <span className="text-[10px] text-[#86868B] font-medium">RECIPIENTS</span>
                 <div className="text-sm font-semibold text-[#1D1D1F] font-mono mt-0.5">
@@ -879,7 +879,7 @@ export default function SmsMarketing() {
                     setCampaignName(e.target.value);
                     if (validationErrors.name) setValidationErrors((prev) => ({ ...prev, name: undefined }));
                   }}
-                  className={`w-full px-3 py-2 bg-white border rounded-xl text-[#1D1D1F] placeholder:text-[#86868B] outline-none focus:border-[var(--green-600)] transition ${
+                  className={`w-full px-3 py-2 bg-white border rounded-[var(--radius-control)] text-[#1D1D1F] placeholder:text-[#86868B] outline-none focus:border-[var(--green-600)] transition ${
                     validationErrors.name ? "border-rose-400 bg-rose-50/20" : "border-[#E5E5EA]"
                   }`}
                 />
@@ -896,7 +896,7 @@ export default function SmsMarketing() {
                 <select
                   value={targetAudience}
                   onChange={(e) => setTargetAudience(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-[#E5E5EA] rounded-xl text-[#1D1D1F] outline-none focus:border-[var(--green-600)] transition cursor-pointer"
+                  className="w-full px-3 py-2 bg-white border border-[#E5E5EA] rounded-[var(--radius-control)] text-[#1D1D1F] outline-none focus:border-[var(--green-600)] transition cursor-pointer"
                 >
                   {segments.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -935,7 +935,7 @@ export default function SmsMarketing() {
                     if (validationErrors.message)
                       setValidationErrors((prev) => ({ ...prev, message: undefined }));
                   }}
-                  className={`w-full p-2.5 bg-white border rounded-xl text-[#1D1D1F] outline-none focus:border-[var(--green-600)] transition ${
+                  className={`w-full p-2.5 bg-white border rounded-[var(--radius-control)] text-[#1D1D1F] outline-none focus:border-[var(--green-600)] transition ${
                     validationErrors.message ? "border-rose-400 bg-rose-50/20" : "border-[#E5E5EA]"
                   }`}
                 />
@@ -964,7 +964,7 @@ export default function SmsMarketing() {
                     if (validationErrors.date)
                       setValidationErrors((prev) => ({ ...prev, date: undefined }));
                   }}
-                  className="w-full sm:w-64 px-3 py-1.5 border border-[#E5E5EA] rounded-xl text-xs text-[#1D1D1F] outline-none focus:border-[var(--green-600)]"
+                  className="w-full sm:w-64 px-3 py-1.5 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs text-[#1D1D1F] outline-none focus:border-[var(--green-600)]"
                 />
                 {validationErrors.date && (
                   <p className="text-[11px] text-rose-600 font-medium mt-1">{validationErrors.date}</p>
@@ -972,7 +972,7 @@ export default function SmsMarketing() {
               </div>
 
               {/* Verify: Send Single Test SMS */}
-              <div className="p-3 rounded-xl border border-[#E5E5EA] bg-[#FAFAFC] space-y-1.5">
+              <div className="p-3 rounded-[var(--radius-control)] border border-[#E5E5EA] bg-[#FAFAFC] space-y-1.5">
                 <span className="text-xs font-semibold text-[#1D1D1F] block">
                   Send Sample SMS to Verify
                 </span>
@@ -1011,14 +1011,14 @@ export default function SmsMarketing() {
                   type="button"
                   disabled={submitting}
                   onClick={() => setIsCreateOpen(false)}
-                  className="px-3.5 py-2 rounded-xl border border-[#E5E5EA] text-[#1D1D1F] hover:bg-[#F5F5F7] font-medium text-xs transition cursor-pointer"
+                  className="px-3.5 py-2 rounded-[var(--radius-control)] border border-[#E5E5EA] text-[#1D1D1F] hover:bg-[#F5F5F7] font-medium text-xs transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--green-700)] hover:bg-black active:scale-98 text-white font-semibold text-xs shadow-fintech transition disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black active:scale-98 text-white font-semibold text-xs shadow-fintech transition disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? (
                     <>
@@ -1044,7 +1044,7 @@ export default function SmsMarketing() {
             className="fixed inset-0"
             onClick={() => setSelectedCampaignDetails(null)}
           />
-          <div className="relative bg-white rounded-2xl border border-[#E5E5EA] shadow-xl max-w-md w-full p-5 space-y-4 z-10 animate-in zoom-in-95">
+          <div className="relative bg-white rounded-[var(--radius-panel)] border border-[#E5E5EA] shadow-xl max-w-md w-full p-5 space-y-4 z-10 animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[#E5E5EA]">
               <div>
                 <h3 className="text-sm font-semibold text-[#1D1D1F]">
@@ -1064,7 +1064,7 @@ export default function SmsMarketing() {
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3 bg-[#F9F9FB] rounded-xl border border-[#E5E5EA] text-[#1D1D1F] leading-relaxed">
+              <div className="p-3 bg-[#F9F9FB] rounded-[var(--radius-control)] border border-[#E5E5EA] text-[#1D1D1F] leading-relaxed">
                 <span className="text-[10px] text-[#86868B] font-semibold block uppercase tracking-wider mb-1">
                   Message Text
                 </span>
@@ -1072,19 +1072,19 @@ export default function SmsMarketing() {
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="p-2.5 bg-[#F9F9FB] rounded-xl border border-[#E5E5EA]">
+                <div className="p-2.5 bg-[#F9F9FB] rounded-[var(--radius-control)] border border-[#E5E5EA]">
                   <span className="text-[10px] text-[#86868B] block">ATTEMPTED</span>
                   <strong className="text-sm font-mono text-[#1D1D1F]">
                     {selectedCampaignDetails.sentCount || selectedCampaignDetails.recipientCount || 0}
                   </strong>
                 </div>
-                <div className="p-2.5 bg-emerald-50/50 rounded-xl border border-emerald-200">
+                <div className="p-2.5 bg-emerald-50/50 rounded-[var(--radius-control)] border border-emerald-200">
                   <span className="text-[10px] text-emerald-700 block">DELIVERED</span>
                   <strong className="text-sm font-mono text-emerald-700">
                     {selectedCampaignDetails.deliveredCount || 0}
                   </strong>
                 </div>
-                <div className="p-2.5 bg-rose-50/50 rounded-xl border border-rose-200">
+                <div className="p-2.5 bg-rose-50/50 rounded-[var(--radius-control)] border border-rose-200">
                   <span className="text-[10px] text-rose-700 block">FAILED</span>
                   <strong className="text-sm font-mono text-rose-700">
                     {selectedCampaignDetails.failedCount || 0}
@@ -1102,7 +1102,7 @@ export default function SmsMarketing() {
               <button
                 type="button"
                 onClick={() => setSelectedCampaignDetails(null)}
-                className="px-3.5 py-1.5 rounded-xl border border-[#E5E5EA] text-[#1D1D1F] hover:bg-[#F5F5F7] text-xs font-medium cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[#E5E5EA] text-[#1D1D1F] hover:bg-[#F5F5F7] text-xs font-medium cursor-pointer"
               >
                 Close
               </button>

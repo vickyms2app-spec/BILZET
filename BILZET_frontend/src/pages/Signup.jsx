@@ -70,7 +70,7 @@ function IndiaFlag({ className = "w-5 h-3.5" }) {
   return (
     <svg
       viewBox="0 0 24 16"
-      className={`${className} rounded-[2px] shadow-2xs object-cover border border-slate-200/90 shrink-0 inline-block`}
+      className={`${className} rounded-[2px] object-cover border border-[var(--border)] shrink-0 inline-block`}
       aria-hidden="true"
     >
       <rect width="24" height="5.33" fill="#FF9933" />
@@ -338,7 +338,7 @@ export default function Signup() {
           <div className="mb-6 lg:mb-8">
             <BrandHeader logoHeight="h-10" />
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--surface-soft)] border border-[var(--border)] text-[12px] font-semibold tracking-tight shadow-2xs mt-4 select-none">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--surface-soft)] border border-[var(--border)] text-[12px] font-semibold tracking-tight mt-4 select-none">
               <span className="w-2 h-2 rounded-full bg-[var(--green-600)] animate-pulse" />
               <span className="text-[var(--black)]">Smart Billing</span>
               <span className="text-[var(--text-secondary)]">&middot; Inventory &middot; GST &middot; CA Connect</span>
@@ -363,7 +363,7 @@ export default function Signup() {
             <div className="space-y-3.5">
               {/* Feature 1: GST Ready Invoicing */}
               <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
                   <FileText size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
@@ -378,7 +378,7 @@ export default function Signup() {
 
               {/* Feature 2: Inventory Management */}
               <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
                   <Box size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
@@ -393,7 +393,7 @@ export default function Signup() {
 
               {/* Feature 3: CA Connect */}
               <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
                   <Users size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
@@ -408,7 +408,7 @@ export default function Signup() {
 
               {/* Feature 4: Bank-Grade Security */}
               <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
                   <ShieldCheck size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
@@ -594,7 +594,7 @@ export default function Signup() {
             <form onSubmit={handleSubmit} noValidate className="space-y-3">
               {/* Verified Team Invitation Notice (if arrived with invitation link) */}
               {verifiedInvite && (
-                <div className="p-3 rounded-2xl bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)] flex items-start gap-2.5">
+                <div className="p-3 rounded-[var(--radius-panel)] bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)] flex items-start gap-2.5">
                   <ShieldCheck size={18} className="text-[var(--green-600)] shrink-0 mt-0.5" />
                   <div className="flex-1">
                     <p className="text-[12.5px] font-bold text-[var(--black)]">
@@ -778,7 +778,7 @@ export default function Signup() {
                 type="submit"
                 id="signup-submit-btn"
                 disabled={busy}
-                className="w-full h-[54px] rounded-full font-bold text-[15px] text-white bg-[var(--green-700)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(18,21,28,0.28)] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-2 shadow-md"
+                className="w-full h-[54px] rounded-full font-bold text-[15px] text-white bg-[var(--green-700)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(18,21,28,0.28)] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-2"
               >
                 {busy ? (
                   <>
@@ -810,7 +810,7 @@ export default function Signup() {
                   onError={setError}
                   setBusy={setBusy}
                   busy={busy}
-                  className="w-full h-[50px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[13.5px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+                  className="w-full h-[50px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[13.5px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer"
                 />
               ) : (
                 <button
@@ -824,7 +824,7 @@ export default function Signup() {
                       setError("Google Sign-In is initializing. Please wait a moment or sign up with your email.");
                     }
                   }}
-                  className="w-full h-[50px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[13.5px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+                  className="w-full h-[50px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[13.5px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer"
                 >
                   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                     <path

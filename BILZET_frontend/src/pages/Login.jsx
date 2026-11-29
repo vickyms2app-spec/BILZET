@@ -283,7 +283,7 @@ export default function Login({ initialMode = "login" }) {
 
             {/* Feature badges */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] shadow-2xs hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
                 <div className="w-6 h-6 rounded-full bg-[#E2F6F3] text-[#2D7A70] border border-[#CDEBE7]/60 flex items-center justify-center shrink-0">
                   <ShieldCheck size={13} strokeWidth={2.2} />
                 </div>
@@ -292,7 +292,7 @@ export default function Login({ initialMode = "login" }) {
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] shadow-2xs hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
                 <div className="w-6 h-6 rounded-full bg-[#E2F6F3] text-[#2D7A70] border border-[#CDEBE7]/60 flex items-center justify-center shrink-0">
                   <Users size={13} strokeWidth={2.2} />
                 </div>
@@ -301,7 +301,7 @@ export default function Login({ initialMode = "login" }) {
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] shadow-2xs hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
                 <div className="w-6 h-6 rounded-full bg-[#E2F6F3] text-[#2D7A70] border border-[#CDEBE7]/60 flex items-center justify-center shrink-0">
                   <BarChart3 size={13} strokeWidth={2.2} />
                 </div>
@@ -647,7 +647,7 @@ export default function Login({ initialMode = "login" }) {
                 type="submit"
                 id="signin-submit-btn"
                 disabled={busy}
-                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-white bg-[var(--green-700)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(18,21,28,0.28)] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3 shadow-md"
+                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-white bg-[var(--green-700)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(18,21,28,0.28)] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3"
               >
                 {busy ? (
                   <>
@@ -687,7 +687,7 @@ export default function Login({ initialMode = "login" }) {
                   onError={setError}
                   setBusy={setBusy}
                   busy={busy}
-                  className="w-full h-[54px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+                  className="w-full h-[54px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer"
                 />
               ) : (
                 <button
@@ -703,7 +703,7 @@ export default function Login({ initialMode = "login" }) {
                       );
                     }
                   }}
-                  className="w-full h-[54px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+                  className="w-full h-[54px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer"
                 >
                   <svg
                     className="w-4 h-4 shrink-0"

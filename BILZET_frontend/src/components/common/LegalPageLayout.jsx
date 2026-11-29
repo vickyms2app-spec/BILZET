@@ -54,7 +54,7 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
 
       {/* Main Content */}
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="bg-white rounded-[28px] border border-[var(--border)] p-6 sm:p-10 shadow-sm space-y-6">
+        <div className="bg-white rounded-[28px] border border-[var(--border)] p-6 sm:p-10 space-y-6">
           <div className="border-b border-[var(--border)] pb-5 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--green-100)] text-[var(--green-800)] text-[11px] font-bold">
               <ShieldCheck size={13} />

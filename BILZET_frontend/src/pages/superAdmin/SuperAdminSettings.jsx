@@ -78,16 +78,16 @@ export default function SuperAdminSettings() {
       </div>
 
       {statusMsg && (
-        <div className="p-4 rounded-xl bg-[#ECF9F1] border border-[#C8E6C9] text-[#166534] text-xs font-bold flex items-center gap-2">
+        <div className="p-4 rounded-[var(--radius-control)] bg-[#ECF9F1] border border-[#C8E6C9] text-[#166534] text-xs font-bold flex items-center gap-2">
           <CheckCircle size={16} />
           {statusMsg}
         </div>
       )}
 
       {/* Broadcast Announcement Banner Settings */}
-      <div className="p-6 rounded-2xl bg-white border border-[#E3EDF8] shadow-2xs space-y-5">
+      <div className="p-6 rounded-[var(--radius-panel)] bg-white border border-[#E3EDF8] space-y-5">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#EEF7FF] border border-[#D8EBFF] grid place-items-center text-[#2563EB]">
+          <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[#EEF7FF] border border-[#D8EBFF] grid place-items-center text-[#2563EB]">
             <Bell size={18} />
           </div>
           <div>
@@ -108,7 +108,7 @@ export default function SuperAdminSettings() {
               value={config.announcementText}
               onChange={(e) => setConfig({ ...config, announcementText: e.target.value })}
               placeholder="e.g. Scheduled GST compliance server maintenance tonight from 2:00 AM to 3:00 AM IST."
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8]"
+              className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] placeholder-[#94A8BE] focus:outline-none focus:border-[#8AAED8]"
             />
           </div>
 
@@ -118,7 +118,7 @@ export default function SuperAdminSettings() {
               <select
                 value={config.announcementType}
                 onChange={(e) => setConfig({ ...config, announcementType: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] focus:outline-none focus:border-[#8AAED8]"
+                className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8] text-xs text-[#526B87] focus:outline-none focus:border-[#8AAED8]"
               >
                 <option value="info">Informational (Blue)</option>
                 <option value="warning">Important Alert (Amber)</option>
@@ -149,7 +149,7 @@ export default function SuperAdminSettings() {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2.5 rounded-xl bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] font-bold text-xs flex items-center gap-2 transition disabled:opacity-50"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] font-bold text-xs flex items-center gap-2 transition disabled:opacity-50"
             >
               <Save size={14} />
               {saving ? "Saving…" : "Save Platform Settings"}
@@ -159,9 +159,9 @@ export default function SuperAdminSettings() {
       </div>
 
       {/* Super Admin Security Information */}
-      <div className="p-6 rounded-2xl bg-white border border-[#E3EDF8] shadow-2xs space-y-4">
+      <div className="p-6 rounded-[var(--radius-panel)] bg-white border border-[#E3EDF8] space-y-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#EEF7FF] border border-[#D8EBFF] grid place-items-center text-[#2563EB]">
+          <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[#EEF7FF] border border-[#D8EBFF] grid place-items-center text-[#2563EB]">
             <ShieldCheck size={18} />
           </div>
           <div>
@@ -173,19 +173,19 @@ export default function SuperAdminSettings() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-          <div className="p-3.5 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8]">
+          <div className="p-3.5 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8]">
             <p className="text-[11px] uppercase tracking-wider text-[#94A8BE] font-bold">Username</p>
             <p className="text-sm font-mono font-bold text-[#526B87] mt-1">admin</p>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8]">
+          <div className="p-3.5 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8]">
             <p className="text-[11px] uppercase tracking-wider text-[#94A8BE] font-bold">Authorized Email</p>
             <p className="text-sm font-mono font-bold text-[#2563EB] mt-1 truncate">
               Vickyms2app@gmail.com
             </p>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#F4F9FF] border border-[#E3EDF8]">
+          <div className="p-3.5 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8]">
             <p className="text-[11px] uppercase tracking-wider text-[#94A8BE] font-bold">Contact Number</p>
             <p className="text-xs font-semibold text-[#7188A3] mt-1">Not Required</p>
           </div>

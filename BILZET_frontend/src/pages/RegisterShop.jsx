@@ -448,9 +448,9 @@ export default function RegisterShop() {
   // Staff / CA Access Restricted View
   if (isStaffOrCA) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white border border-slate-200 rounded-3xl p-8 shadow-xl text-center">
-          <div className="w-14 h-14 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 mx-auto flex items-center justify-center mb-4">
+      <div className="min-h-screen bg-[var(--surface-soft)] flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-white border border-[var(--border)] rounded-[var(--radius-panel)] p-8 shadow-xl text-center">
+          <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-rose-50 border border-rose-200 text-rose-600 mx-auto flex items-center justify-center mb-4">
             <ShieldAlert size={28} />
           </div>
           <h2 className="text-xl font-bold text-[var(--black)] font-heading">Store Registration Restricted</h2>
@@ -476,7 +476,7 @@ export default function RegisterShop() {
     return (
       <div className="min-h-screen bg-[#E3E3E5] flex items-center justify-center p-4 selection:bg-[var(--green-600)] selection:text-[var(--green-800)]">
         <div className="max-w-lg w-full bg-[var(--white)] border border-[var(--border)] rounded-[28px] p-8 sm:p-10 shadow-fintech text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-full bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] mx-auto flex items-center justify-center shadow-xs">
+          <div className="w-16 h-16 rounded-full bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] mx-auto flex items-center justify-center">
             <CheckCircle2 size={36} className="text-[var(--green-800)]" />
           </div>
           <h2 className="text-2xl font-bold text-[var(--black)] tracking-tight font-heading">
@@ -513,7 +513,7 @@ export default function RegisterShop() {
 
           <Link
             to="/onboarding"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--black)] bg-[var(--white)] border border-[var(--border)] hover:bg-[#EDEDEF] transition shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--black)] bg-[var(--white)] border border-[var(--border)] hover:bg-[#EDEDEF] transition cursor-pointer"
           >
             <ChevronLeft size={14} />
             <span>Back to Onboarding</span>
@@ -546,7 +546,7 @@ export default function RegisterShop() {
               {/* Three Compact Benefits */}
               <div className="space-y-4 pt-1">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 text-[var(--green-600)] flex items-center justify-center shrink-0 border border-white/15 shadow-2xs">
+                  <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-white/10 text-[var(--green-600)] flex items-center justify-center shrink-0 border border-white/15">
                     <Receipt size={18} />
                   </div>
                   <div>
@@ -558,7 +558,7 @@ export default function RegisterShop() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 text-[var(--green-600)] flex items-center justify-center shrink-0 border border-white/15 shadow-2xs">
+                  <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-white/10 text-[var(--green-600)] flex items-center justify-center shrink-0 border border-white/15">
                     <Package size={18} />
                   </div>
                   <div>
@@ -570,12 +570,12 @@ export default function RegisterShop() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 text-[var(--green-600)] flex items-center justify-center shrink-0 border border-white/15 shadow-2xs">
+                  <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-white/10 text-[var(--green-600)] flex items-center justify-center shrink-0 border border-white/15">
                     <BarChart3 size={18} />
                   </div>
                   <div>
-                    <h2 className="text-xs font-bold text-slate-900">Business Reports &amp; GST Tools</h2>
-                    <p className="text-[12px] text-slate-500 mt-0.5 leading-snug">
+                    <h2 className="text-xs font-bold text-[var(--black)]">Business Reports &amp; GST Tools</h2>
+                    <p className="text-[12px] text-[var(--text-secondary)] mt-0.5 leading-snug">
                       Automated GSTR-1 summaries, daily sales analytics, profit tracking, and direct CA collaboration.
                     </p>
                   </div>
@@ -584,23 +584,23 @@ export default function RegisterShop() {
 
               {/* Subtle Visual / Micro Illustration Card */}
               <div className="pt-2">
-                <div className="bg-white/90 border border-slate-200/90 rounded-2xl p-4 shadow-sm space-y-3">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                <div className="bg-white/90 border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-3">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border)]">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                         POS Cash Register
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono text-slate-400">Ready</span>
+                    <span className="text-[10px] font-mono text-[var(--text-muted)]">Ready</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400 font-medium">Recent Invoice</span>
-                      <p className="text-xs font-bold text-slate-800">INV-2026-0001</p>
+                      <span className="text-[10px] text-[var(--text-muted)] font-medium">Recent Invoice</span>
+                      <p className="text-xs font-bold text-[var(--black)]">INV-2026-0001</p>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 font-medium">Status</span>
+                      <span className="text-[10px] text-[var(--text-muted)] font-medium">Status</span>
                       <p className="text-xs font-extrabold text-emerald-600">PAID</p>
                     </div>
                   </div>
@@ -609,7 +609,7 @@ export default function RegisterShop() {
             </div>
 
             {/* Footer Security Badge */}
-            <div className="pt-6 border-t border-slate-200/70 flex items-center gap-2 text-[11px] text-slate-500 font-medium">
+            <div className="pt-6 border-t border-[var(--border)] flex items-center gap-2 text-[11px] text-[var(--text-secondary)] font-medium">
               <ShieldCheck size={14} className="text-[var(--green-700)] shrink-0" />
               <span>Tenant-Isolated Cloud Architecture</span>
             </div>
@@ -633,9 +633,9 @@ export default function RegisterShop() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 ${
                         completedSteps.has(1) && currentStep !== 1
-                          ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)]"
                           : currentStep === 1
-                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[var(--green-700)]/15 shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[var(--green-700)]/15"
                           : "bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
@@ -676,9 +676,9 @@ export default function RegisterShop() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 ${
                         completedSteps.has(2) && currentStep !== 2
-                          ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)]"
                           : currentStep === 2
-                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[var(--green-700)]/15 shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[var(--green-700)]/15"
                           : "bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
@@ -712,9 +712,9 @@ export default function RegisterShop() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 ${
                         completedSteps.has(3)
-                          ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)]"
                           : currentStep === 3
-                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[var(--green-700)]/15 shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[var(--green-700)]/15"
                           : "bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
@@ -736,7 +736,7 @@ export default function RegisterShop() {
 
               {/* Global Server Error Alert */}
               {serverError && (
-                <div className="mb-6 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2.5">
+                <div className="mb-6 p-3.5 rounded-[var(--radius-control)] bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2.5">
                   <AlertCircle size={16} className="text-rose-600 shrink-0" />
                   <span>{serverError}</span>
                 </div>
@@ -747,28 +747,28 @@ export default function RegisterShop() {
               â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
               {currentStep === 1 && (
                 <form onSubmit={handleProceedToStep2} className="space-y-4">
-                  <div className="pb-2 border-b border-slate-100">
-                    <h2 className="text-xl font-bold text-slate-900 tracking-tight">Shop Details</h2>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                  <div className="pb-2 border-b border-[var(--border)]">
+                    <h2 className="text-xl font-bold text-[var(--black)] tracking-tight">Shop Details</h2>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                       Enter the basic business outlet and owner information.
                     </p>
                   </div>
 
                   {/* Shop Name */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-shopName">
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-shopName">
                       Shop / Business Name <span className="text-rose-500">*</span>
                     </label>
                     <div className="relative">
-                      <Store className="absolute left-3.5 top-2.5 text-slate-400" size={16} />
+                      <Store className="absolute left-3.5 top-2.5 text-[var(--text-muted)]" size={16} />
                       <input
                         id="field-shopName"
                         type="text"
                         value={formData.shopName}
                         onChange={(e) => handleChange("shopName", e.target.value)}
                         placeholder="e.g. Apollo Supermarket or Apex Retail"
-                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                          errors.shopName ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
+                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
+                          errors.shopName ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-[var(--border)] focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                     </div>
@@ -783,16 +783,16 @@ export default function RegisterShop() {
                   {/* Business Type & State */}
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-businessType">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-businessType">
                         Business Type <span className="text-rose-500">*</span>
                       </label>
                       <div className="relative">
-                        <Building2 className="absolute left-3.5 top-2.5 text-slate-400 pointer-events-none" size={16} />
+                        <Building2 className="absolute left-3.5 top-2.5 text-[var(--text-muted)] pointer-events-none" size={16} />
                         <select
                           id="field-businessType"
                           value={formData.businessType}
                           onChange={(e) => handleChange("businessType", e.target.value)}
-                          className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition appearance-none cursor-pointer"
+                          className="w-full pl-10 pr-8 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition appearance-none cursor-pointer"
                         >
                           {BUSINESS_TYPES.map((bt) => (
                             <option key={bt.value} value={bt.value}>
@@ -804,16 +804,16 @@ export default function RegisterShop() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-state">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-state">
                         State / Jurisdiction <span className="text-rose-500">*</span>
                       </label>
                       <div className="relative">
-                        <MapPin className="absolute left-3.5 top-2.5 text-slate-400 pointer-events-none" size={16} />
+                        <MapPin className="absolute left-3.5 top-2.5 text-[var(--text-muted)] pointer-events-none" size={16} />
                         <select
                           id="field-state"
                           value={formData.state}
                           onChange={(e) => handleStateChange(e.target.value)}
-                          className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition appearance-none cursor-pointer"
+                          className="w-full pl-10 pr-8 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs text-[var(--black)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition appearance-none cursor-pointer"
                         >
                           {INDIAN_STATES.map((st) => (
                             <option key={st.code} value={st.name}>
@@ -828,19 +828,19 @@ export default function RegisterShop() {
                   {/* Owner Name & Phone */}
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-ownerName">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-ownerName">
                         Owner Legal Name <span className="text-rose-500">*</span>
                       </label>
                       <div className="relative">
-                        <User className="absolute left-3.5 top-2.5 text-slate-400" size={16} />
+                        <User className="absolute left-3.5 top-2.5 text-[var(--text-muted)]" size={16} />
                         <input
                           id="field-ownerName"
                           type="text"
                           value={formData.ownerName}
                           onChange={(e) => handleChange("ownerName", e.target.value)}
                           placeholder="e.g. Karthi Kevan"
-                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                            errors.ownerName ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
+                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
+                            errors.ownerName ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-[var(--border)] focus:border-[var(--green-700)] bg-white"
                           }`}
                         />
                       </div>
@@ -853,19 +853,19 @@ export default function RegisterShop() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-phone">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-phone">
                         Phone Number <span className="text-rose-500">*</span>
                       </label>
                       <div className="relative">
-                        <Phone className="absolute left-3.5 top-2.5 text-slate-400" size={16} />
+                        <Phone className="absolute left-3.5 top-2.5 text-[var(--text-muted)]" size={16} />
                         <input
                           id="field-phone"
                           type="tel"
                           value={formData.phone}
                           onChange={(e) => handleChange("phone", e.target.value)}
                           placeholder="9876543210"
-                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                            errors.phone ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
+                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
+                            errors.phone ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-[var(--border)] focus:border-[var(--green-700)] bg-white"
                           }`}
                         />
                       </div>
@@ -880,19 +880,19 @@ export default function RegisterShop() {
 
                   {/* Store Email */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-email">
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-email">
                       Store Email Address <span className="text-rose-500">*</span>
                     </label>
                     <div className="relative">
-                      <Mail className="absolute left-3.5 top-2.5 text-slate-400" size={16} />
+                      <Mail className="absolute left-3.5 top-2.5 text-[var(--text-muted)]" size={16} />
                       <input
                         id="field-email"
                         type="email"
                         value={formData.email}
                         onChange={(e) => handleChange("email", e.target.value)}
                         placeholder="store@business.com"
-                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                          errors.email ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
+                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
+                          errors.email ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-[var(--border)] focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                     </div>
@@ -922,25 +922,25 @@ export default function RegisterShop() {
               â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
               {currentStep === 2 && (
                 <form onSubmit={handleProceedToStep3} className="space-y-4">
-                  <div className="pb-2 border-b border-slate-100">
-                    <h2 className="text-xl font-bold text-slate-900 tracking-tight">Business Information</h2>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                  <div className="pb-2 border-b border-[var(--border)]">
+                    <h2 className="text-xl font-bold text-[var(--black)] tracking-tight">Business Information</h2>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                       Configure GST compliance and registered physical store address.
                     </p>
                   </div>
 
                   {/* GST Registration Status Card */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-2">
                       GST Registration Status
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div
                         onClick={() => handleChange("isGstRegistered", true)}
-                        className={`p-3.5 rounded-xl border text-left transition cursor-pointer flex items-start gap-3 ${
+                        className={`p-3.5 rounded-[var(--radius-control)] border text-left transition cursor-pointer flex items-start gap-3 ${
                           formData.isGstRegistered
-                            ? "border-[var(--green-700)] bg-[var(--green-50)]/40 shadow-2xs"
-                            : "border-slate-200 hover:border-slate-300 bg-white"
+                            ? "border-[var(--green-700)] bg-[var(--green-50)]/40"
+                            : "border-[var(--border)] hover:border-[var(--border)] bg-white"
                         }`}
                       >
                         <input
@@ -948,11 +948,11 @@ export default function RegisterShop() {
                           name="isGstRegistered"
                           checked={formData.isGstRegistered}
                           onChange={() => handleChange("isGstRegistered", true)}
-                          className="mt-0.5 text-[var(--green-700)] border-slate-300"
+                          className="mt-0.5 text-[var(--green-700)] border-[var(--border)]"
                         />
                         <div>
-                          <p className="text-xs font-bold text-slate-900">GST Registered</p>
-                          <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                          <p className="text-xs font-bold text-[var(--black)]">GST Registered</p>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 leading-snug">
                             I have a 15-digit GSTIN for tax invoices and ITC.
                           </p>
                         </div>
@@ -963,10 +963,10 @@ export default function RegisterShop() {
                           handleChange("isGstRegistered", false);
                           handleChange("gstin", "");
                         }}
-                        className={`p-3.5 rounded-xl border text-left transition cursor-pointer flex items-start gap-3 ${
+                        className={`p-3.5 rounded-[var(--radius-control)] border text-left transition cursor-pointer flex items-start gap-3 ${
                           !formData.isGstRegistered
-                            ? "border-[var(--green-700)] bg-[var(--green-50)]/40 shadow-2xs"
-                            : "border-slate-200 hover:border-slate-300 bg-white"
+                            ? "border-[var(--green-700)] bg-[var(--green-50)]/40"
+                            : "border-[var(--border)] hover:border-[var(--border)] bg-white"
                         }`}
                       >
                         <input
@@ -977,11 +977,11 @@ export default function RegisterShop() {
                             handleChange("isGstRegistered", false);
                             handleChange("gstin", "");
                           }}
-                          className="mt-0.5 text-[var(--green-700)] border-slate-300"
+                          className="mt-0.5 text-[var(--green-700)] border-[var(--border)]"
                         />
                         <div>
-                          <p className="text-xs font-bold text-slate-900">Not Registered</p>
-                          <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                          <p className="text-xs font-bold text-[var(--black)]">Not Registered</p>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 leading-snug">
                             Turnover exempt / composition. Standard bills.
                           </p>
                         </div>
@@ -991,11 +991,11 @@ export default function RegisterShop() {
 
                   {/* GSTIN (Conditional or Optional) */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-gstin">
-                      GSTIN {formData.isGstRegistered ? <span className="text-rose-500">*</span> : <span className="text-slate-400 font-normal">(Optional)</span>}
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-gstin">
+                      GSTIN {formData.isGstRegistered ? <span className="text-rose-500">*</span> : <span className="text-[var(--text-muted)] font-normal">(Optional)</span>}
                     </label>
                     <div className="relative">
-                      <FileText className="absolute left-3.5 top-2.5 text-slate-400" size={16} />
+                      <FileText className="absolute left-3.5 top-2.5 text-[var(--text-muted)]" size={16} />
                       <input
                         id="field-gstin"
                         type="text"
@@ -1003,8 +1003,8 @@ export default function RegisterShop() {
                         value={formData.gstin}
                         onChange={(e) => handleChange("gstin", e.target.value.toUpperCase())}
                         placeholder={`e.g. ${formData.stateCode}AAAAA0000A1Z5`}
-                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs font-mono tracking-wider text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 uppercase transition ${
-                          errors.gstin ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
+                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs font-mono tracking-wider text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 uppercase transition ${
+                          errors.gstin ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-[var(--border)] focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                     </div>
@@ -1014,26 +1014,26 @@ export default function RegisterShop() {
                         <span>{errors.gstin}</span>
                       </p>
                     )}
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-[11px] text-[var(--text-muted)] mt-1">
                       15-digit alphanumeric Indian GST number starting with state code ({formData.stateCode}).
                     </p>
                   </div>
 
                   {/* Business Address */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-address">
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-address">
                       Business Street Address <span className="text-rose-500">*</span>
                     </label>
                     <div className="relative">
-                      <MapPin className="absolute left-3.5 top-2.5 text-slate-400" size={16} />
+                      <MapPin className="absolute left-3.5 top-2.5 text-[var(--text-muted)]" size={16} />
                       <input
                         id="field-address"
                         type="text"
                         value={formData.address}
                         onChange={(e) => handleChange("address", e.target.value)}
                         placeholder="Shop No., Street Name, Commercial Complex / Area"
-                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                          errors.address ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
+                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
+                          errors.address ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-[var(--border)] focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                     </div>
@@ -1048,7 +1048,7 @@ export default function RegisterShop() {
                   {/* City, District, PIN Code */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-city">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-city">
                         City / Town <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -1057,8 +1057,8 @@ export default function RegisterShop() {
                         value={formData.city}
                         onChange={(e) => handleChange("city", e.target.value)}
                         placeholder="e.g. Coimbatore"
-                        className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                          errors.city ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
+                        className={`w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
+                          errors.city ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-[var(--border)] focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                       {errors.city && (
@@ -1069,8 +1069,8 @@ export default function RegisterShop() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-district">
-                        District <span className="text-slate-400 font-normal">(Optional)</span>
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-district">
+                        District <span className="text-[var(--text-muted)] font-normal">(Optional)</span>
                       </label>
                       <input
                         id="field-district"
@@ -1078,12 +1078,12 @@ export default function RegisterShop() {
                         value={formData.district}
                         onChange={(e) => handleChange("district", e.target.value)}
                         placeholder="e.g. Coimbatore"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition"
+                        className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="field-pinCode">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5" htmlFor="field-pinCode">
                         PIN Code <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -1093,8 +1093,8 @@ export default function RegisterShop() {
                         value={formData.pinCode}
                         onChange={(e) => handleChange("pinCode", e.target.value.replace(/\D/g, ""))}
                         placeholder="641001"
-                        className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                          errors.pinCode ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
+                        className={`w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs font-mono text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
+                          errors.pinCode ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-[var(--border)] focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                       {errors.pinCode && (
@@ -1131,9 +1131,9 @@ export default function RegisterShop() {
               â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
               {currentStep === 3 && (
                 <form onSubmit={handleFinalSubmit} className="space-y-5">
-                  <div className="pb-2 border-b border-slate-100">
-                    <h2 className="text-xl font-bold text-slate-900 tracking-tight">Review &amp; Complete</h2>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                  <div className="pb-2 border-b border-[var(--border)]">
+                    <h2 className="text-xl font-bold text-[var(--black)] tracking-tight">Review &amp; Complete</h2>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                       Verify all details before finalizing your store workspace.
                     </p>
                   </div>
@@ -1141,11 +1141,11 @@ export default function RegisterShop() {
                   {/* Summary Cards */}
                   <div className="space-y-3.5">
                     {/* Block A: Shop Details */}
-                    <div className="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/50 space-y-2">
-                      <div className="flex items-center justify-between pb-2 border-b border-slate-200/70">
+                    <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--surface-soft)] space-y-2">
+                      <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
                         <div className="flex items-center gap-2">
                           <Store size={15} className="text-[var(--green-700)]" />
-                          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                          <h3 className="text-xs font-bold text-[var(--black)] uppercase tracking-wider">
                             Shop Details
                           </h3>
                         </div>
@@ -1160,26 +1160,26 @@ export default function RegisterShop() {
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-xs">
                         <div>
-                          <span className="text-[11px] text-slate-400 block">Business Name</span>
-                          <span className="font-bold text-slate-900">{formData.shopName}</span>
+                          <span className="text-[11px] text-[var(--text-muted)] block">Business Name</span>
+                          <span className="font-bold text-[var(--black)]">{formData.shopName}</span>
                         </div>
                         <div>
-                          <span className="text-[11px] text-slate-400 block">Business Type</span>
-                          <span className="font-semibold text-slate-800">{selectedBusinessLabel}</span>
+                          <span className="text-[11px] text-[var(--text-muted)] block">Business Type</span>
+                          <span className="font-semibold text-[var(--black)]">{selectedBusinessLabel}</span>
                         </div>
                         <div className="col-span-2">
-                          <span className="text-[11px] text-slate-400 block">Jurisdiction &amp; State</span>
-                          <span className="font-semibold text-slate-800">{selectedStateLabel}</span>
+                          <span className="text-[11px] text-[var(--text-muted)] block">Jurisdiction &amp; State</span>
+                          <span className="font-semibold text-[var(--black)]">{selectedStateLabel}</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Block B: Owner & Contact Details */}
-                    <div className="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/50 space-y-2">
-                      <div className="flex items-center justify-between pb-2 border-b border-slate-200/70">
+                    <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--surface-soft)] space-y-2">
+                      <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
                         <div className="flex items-center gap-2">
                           <User size={15} className="text-[var(--green-700)]" />
-                          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                          <h3 className="text-xs font-bold text-[var(--black)] uppercase tracking-wider">
                             Owner &amp; Contact
                           </h3>
                         </div>
@@ -1194,26 +1194,26 @@ export default function RegisterShop() {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                         <div>
-                          <span className="text-[11px] text-slate-400 block">Owner Name</span>
-                          <span className="font-bold text-slate-900">{formData.ownerName}</span>
+                          <span className="text-[11px] text-[var(--text-muted)] block">Owner Name</span>
+                          <span className="font-bold text-[var(--black)]">{formData.ownerName}</span>
                         </div>
                         <div>
-                          <span className="text-[11px] text-slate-400 block">Phone</span>
-                          <span className="font-mono font-semibold text-slate-800">{formData.phone}</span>
+                          <span className="text-[11px] text-[var(--text-muted)] block">Phone</span>
+                          <span className="font-mono font-semibold text-[var(--black)]">{formData.phone}</span>
                         </div>
                         <div>
-                          <span className="text-[11px] text-slate-400 block">Store Email</span>
-                          <span className="font-medium text-slate-800 truncate block">{formData.email}</span>
+                          <span className="text-[11px] text-[var(--text-muted)] block">Store Email</span>
+                          <span className="font-medium text-[var(--black)] truncate block">{formData.email}</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Block C: Business & Tax Information */}
-                    <div className="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/50 space-y-2">
-                      <div className="flex items-center justify-between pb-2 border-b border-slate-200/70">
+                    <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--surface-soft)] space-y-2">
+                      <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
                         <div className="flex items-center gap-2">
                           <MapPin size={15} className="text-[var(--green-700)]" />
-                          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                          <h3 className="text-xs font-bold text-[var(--black)] uppercase tracking-wider">
                             Address &amp; GST Compliance
                           </h3>
                         </div>
@@ -1228,22 +1228,22 @@ export default function RegisterShop() {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                         <div>
-                          <span className="text-[11px] text-slate-400 block">GST Status</span>
+                          <span className="text-[11px] text-[var(--text-muted)] block">GST Status</span>
                           <span
-                            className={`inline-block text-[11px] font-bold ${ formData.isGstRegistered ? "text-[var(--black)]" : "text-slate-700" }`}
+                            className={`inline-block text-[11px] font-bold ${ formData.isGstRegistered ? "text-[var(--black)]" : "text-[var(--text-secondary)]" }`}
                           >
                             {formData.isGstRegistered ? "GST Registered" : "Not Registered"}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[11px] text-slate-400 block">GSTIN</span>
-                          <span className="font-mono font-bold text-slate-900">
+                          <span className="text-[11px] text-[var(--text-muted)] block">GSTIN</span>
+                          <span className="font-mono font-bold text-[var(--black)]">
                             {formData.gstin ? formData.gstin.toUpperCase() : "N/A"}
                           </span>
                         </div>
                         <div className="sm:col-span-2">
-                          <span className="text-[11px] text-slate-400 block">Registered Address</span>
-                          <p className="text-xs text-slate-800 leading-snug">
+                          <span className="text-[11px] text-[var(--text-muted)] block">Registered Address</span>
+                          <p className="text-xs text-[var(--black)] leading-snug">
                             {formData.address}, {formData.city}
                             {formData.district ? `, ${formData.district}` : ""}, {formData.state} - {formData.pinCode}
                           </p>
@@ -1256,12 +1256,12 @@ export default function RegisterShop() {
                   <div className="pt-2">
                     <label
                       htmlFor="field-termsAccepted"
-                      className={`flex items-start gap-3 p-3.5 rounded-xl border transition cursor-pointer ${
+                      className={`flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border transition cursor-pointer ${
                         errors.termsAccepted
                           ? "border-rose-300 bg-rose-50/30"
                           : formData.termsAccepted
                           ? "border-[var(--green-600)]/30 bg-[var(--green-50)]/20"
-                          : "border-slate-200 hover:border-slate-300 bg-white"
+                          : "border-[var(--border)] hover:border-[var(--border)] bg-white"
                       }`}
                     >
                       <input
@@ -1269,12 +1269,12 @@ export default function RegisterShop() {
                         type="checkbox"
                         checked={formData.termsAccepted}
                         onChange={(e) => handleChange("termsAccepted", e.target.checked)}
-                        className="mt-0.5 w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300 cursor-pointer"
+                        className="mt-0.5 w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-[var(--border)] cursor-pointer"
                       />
-                      <span className="text-xs text-slate-600 leading-relaxed">
+                      <span className="text-xs text-[var(--text-secondary)] leading-relaxed">
                         I confirm these store and business details are accurate and agree to BILZET's{" "}
-                        <span className="font-semibold text-slate-900">Terms of Service</span> and{" "}
-                        <span className="font-semibold text-slate-900">Privacy Policy</span> for store administration.
+                        <span className="font-semibold text-[var(--black)]">Terms of Service</span> and{" "}
+                        <span className="font-semibold text-[var(--black)]">Privacy Policy</span> for store administration.
                       </span>
                     </label>
                     {errors.termsAccepted && (
@@ -1286,7 +1286,7 @@ export default function RegisterShop() {
                   </div>
 
                   {/* Actions: Back & Final Submit */}
-                  <div className="pt-4 flex items-center justify-between gap-3 border-t border-slate-100">
+                  <div className="pt-4 flex items-center justify-between gap-3 border-t border-[var(--border)]">
                     <button
                       type="button"
                       disabled={loading}
@@ -1319,8 +1319,8 @@ export default function RegisterShop() {
             </div>
 
             {/* Bottom Form Footer note */}
-            <div className="mt-8 pt-4 border-t border-slate-100 text-center">
-              <p className="text-[11px] text-slate-400 font-medium">
+            <div className="mt-8 pt-4 border-t border-[var(--border)] text-center">
+              <p className="text-[11px] text-[var(--text-muted)] font-medium">
                 BILZET Multi-Tenant Cloud ERP &middot; Bank-grade security with isolated merchant tenancies.
               </p>
             </div>
@@ -1329,7 +1329,7 @@ export default function RegisterShop() {
       </main>
 
       {/* â”€â”€ 3. CLEAN FOOTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <footer className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 text-center text-[11px] text-slate-400 border-t border-slate-200/60">
+      <footer className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 text-center text-[11px] text-[var(--text-muted)] border-t border-[var(--border)]">
         &copy; {new Date().getFullYear()} BILZET Technologies. All rights reserved. &middot; Secure Store Onboarding
       </footer>
     </div>

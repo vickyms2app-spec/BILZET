@@ -30,8 +30,8 @@ export default function SuperAdminRoute({ children }) {
   if (!isSuperAdmin) {
     return (
       <div className="min-h-screen grid place-items-center bg-[#F7FBFF] p-6 text-[#526B87]">
-        <div className="max-w-md w-full rounded-2xl bg-white border border-[#E3EDF8] p-8 text-center shadow-xl">
-          <div className="w-14 h-14 rounded-2xl bg-[#FFF0F2] border border-[#FECDD3] grid place-items-center text-[#EF4444] mx-auto mb-5">
+        <div className="max-w-md w-full rounded-[var(--radius-panel)] bg-white border border-[#E3EDF8] p-8 text-center shadow-xl">
+          <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[#FFF0F2] border border-[#FECDD3] grid place-items-center text-[#EF4444] mx-auto mb-5">
             <ShieldAlert size={28} />
           </div>
           <h2 className="text-xl font-bold mb-2 text-[#526B87]">Restricted Platform Control</h2>
@@ -46,7 +46,7 @@ export default function SuperAdminRoute({ children }) {
                 logout();
                 window.location.href = "/app-admin/login";
               }}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] transition-all"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-[var(--radius-control)] font-bold text-sm bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] transition-all"
             >
               <Lock size={15} />
               Sign in as Platform Admin

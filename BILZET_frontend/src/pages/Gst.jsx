@@ -174,7 +174,7 @@ export default function Gst() {
       {/* â”€â”€ Page Header Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] grid place-items-center shrink-0 shadow-2xs">
+          <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] grid place-items-center shrink-0">
             <Percent size={20} />
           </div>
           <div>
@@ -191,7 +191,7 @@ export default function Gst() {
           <button
             onClick={loadData}
             disabled={loading}
-            className="p-2.5 border border-[var(--border)] rounded-full bg-white hover:bg-[#EDEDEF] text-[var(--black)] transition-colors shadow-2xs cursor-pointer"
+            className="p-2.5 border border-[var(--border)] rounded-full bg-white hover:bg-[#EDEDEF] text-[var(--black)] transition-colors cursor-pointer"
             title="Refresh Tax Data"
           >
             <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
@@ -257,7 +257,7 @@ export default function Gst() {
         {/* GSTR-1 */}
         <div className="card p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] bg-[var(--white)] rounded-[28px] shadow-fintech">
           <div>
-            <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] flex items-center justify-center mb-4 shadow-2xs">
+            <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] flex items-center justify-center mb-4">
               <FileText size={18} />
             </div>
             <h3 className="font-bold text-[var(--black)] font-heading text-base">GSTR-1 Draft Pack</h3>
@@ -288,11 +288,11 @@ export default function Gst() {
         {/* GSTR-3B */}
         <div className="card p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] bg-[var(--white)] rounded-[28px] shadow-fintech">
           <div>
-            <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] flex items-center justify-center mb-4 shadow-2xs">
+            <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] flex items-center justify-center mb-4">
               <CheckCircle size={18} />
             </div>
-            <h3 className="font-bold text-slate-900">GSTR-3B Summary</h3>
-            <p className="text-xs text-slate-500 font-normal mt-1.5 leading-relaxed">
+            <h3 className="font-bold text-[var(--black)]">GSTR-3B Summary</h3>
+            <p className="text-xs text-[var(--text-secondary)] font-normal mt-1.5 leading-relaxed">
               Net outward tax payable, CGST &amp; SGST breakdown, and monthly filing figures.
             </p>
           </div>
@@ -308,7 +308,7 @@ export default function Gst() {
         {/* HSN Summary */}
         <div className="bg-[var(--white)] rounded-[28px] p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] shadow-fintech">
           <div>
-            <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mb-4 shadow-xs">
+            <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mb-4">
               <FileText size={18} />
             </div>
             <h3 className="font-bold text-[var(--black)] font-heading">HSN / SAC Summary</h3>
@@ -318,7 +318,7 @@ export default function Gst() {
           </div>
           <button
             onClick={handleExportHsnCsv}
-            className="mt-5 px-4 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold w-full flex items-center justify-between transition cursor-pointer shadow-xs"
+            className="mt-5 px-4 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold w-full flex items-center justify-between transition cursor-pointer"
           >
             <span>Export HSN CSV</span>
             <Download size={13} className="text-[var(--green-600)]" />
@@ -328,24 +328,24 @@ export default function Gst() {
 
       {/* Expandable Summary Table */}
       {showTable && (
-        <div className="card p-6 border border-slate-200/80 shadow-xs space-y-4">
+        <div className="card p-6 border border-[var(--border)] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h3 className="text-sm font-bold text-slate-900">GST Invoice Reconciliation</h3>
+            <h3 className="text-sm font-bold text-[var(--black)]">GST Invoice Reconciliation</h3>
             <div className="flex items-center gap-2">
               <div className="relative">
-                <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
+                <Search size={14} className="absolute left-3 top-2.5 text-[var(--text-muted)]" />
                 <input
                   type="text"
                   placeholder="Search invoice or customer..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)]"
+                  className="pl-8 pr-3 py-1.5 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-700)]"
                 />
               </div>
               <select
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value)}
-                className="px-3 py-1.5 text-xs border border-slate-200 rounded-xl bg-white outline-none font-medium"
+                className="px-3 py-1.5 text-xs border border-[var(--border)] rounded-[var(--radius-control)] bg-white outline-none font-medium"
               >
                 <option value="ALL">All Invoices</option>
                 <option value="B2B">B2B (With GSTIN)</option>
@@ -354,9 +354,9 @@ export default function Gst() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-100">
+          <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200">
+              <thead className="bg-[var(--surface-soft)] text-[var(--text-secondary)] font-bold uppercase tracking-wider text-[10px] border-b border-[var(--border)]">
                 <tr>
                   <th className="py-2.5 px-3">Invoice #</th>
                   <th className="py-2.5 px-3">Date</th>
@@ -371,35 +371,35 @@ export default function Gst() {
               <tbody className="divide-y divide-slate-100">
                 {filteredInvoices.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-6 text-center text-slate-400">
+                    <td colSpan={8} className="py-6 text-center text-[var(--text-muted)]">
                       No invoices found matching criteria
                     </td>
                   </tr>
                 ) : (
                   filteredInvoices.map((inv) => (
-                    <tr key={inv.id || inv.invoiceNumber} className="hover:bg-slate-50/60 transition-colors">
-                      <td className="py-2.5 px-3 font-semibold text-slate-900">{inv.invoiceNumber}</td>
-                      <td className="py-2.5 px-3 text-slate-500">{new Date(inv.createdAt).toLocaleDateString()}</td>
-                      <td className="py-2.5 px-3 text-slate-700 font-medium">
+                    <tr key={inv.id || inv.invoiceNumber} className="hover:bg-[var(--surface-soft)] transition-colors">
+                      <td className="py-2.5 px-3 font-semibold text-[var(--black)]">{inv.invoiceNumber}</td>
+                      <td className="py-2.5 px-3 text-[var(--text-secondary)]">{new Date(inv.createdAt).toLocaleDateString()}</td>
+                      <td className="py-2.5 px-3 text-[var(--text-secondary)] font-medium">
                         {inv.customer?.name || "Retail Walk-in"}
                       </td>
                       <td className="py-2.5 px-3">
                         <span
-                          className={`text-[10px] font-bold ${ inv.customer?.gstin ? "text-[var(--black)]" : "text-slate-600" }`}
+                          className={`text-[10px] font-bold ${ inv.customer?.gstin ? "text-[var(--black)]" : "text-[var(--text-secondary)]" }`}
                         >
                           {inv.customer?.gstin ? "B2B" : "B2C"}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-right text-slate-700 font-mono">
+                      <td className="py-2.5 px-3 text-right text-[var(--text-secondary)] font-mono">
                         ₹{Number(inv.subtotal || 0).toFixed(2)}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-slate-600 font-mono">
+                      <td className="py-2.5 px-3 text-right text-[var(--text-secondary)] font-mono">
                         ₹{(Number(inv.taxTotal || 0) / 2).toFixed(2)}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-slate-600 font-mono">
+                      <td className="py-2.5 px-3 text-right text-[var(--text-secondary)] font-mono">
                         ₹{(Number(inv.taxTotal || 0) / 2).toFixed(2)}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-bold text-slate-900 font-mono">
+                      <td className="py-2.5 px-3 text-right font-bold text-[var(--black)] font-mono">
                         ₹{Number(inv.grandTotal || 0).toFixed(2)}
                       </td>
                     </tr>

@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ResponsiveContainer,
@@ -1113,7 +1113,7 @@ export default function Dashboard() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex rounded-full bg-white border border-[var(--border)] p-0.5 shadow-2xs">
+                <div className="inline-flex rounded-full bg-white border border-[var(--border)] p-0.5">
                   <button
                     type="button"
                     onClick={() => setGstPeriod("daily")}
@@ -1139,7 +1139,7 @@ export default function Dashboard() {
                 <button
                   type="button"
                   onClick={() => nav("/gst")}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] font-bold text-xs transition cursor-pointer border border-[var(--border)] shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] font-bold text-xs transition cursor-pointer border border-[var(--border)]"
                 >
                   <FileSpreadsheet size={14} />
                   <span>GSTR Reports Suite</span>
@@ -1303,7 +1303,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => nav("/invoices")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] font-semibold text-xs border border-[var(--border)] shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] font-semibold text-xs border border-[var(--border)] transition cursor-pointer"
             >
               <span>View All Invoices</span>
               <ArrowRight size={13} />
@@ -1370,7 +1370,7 @@ export default function Dashboard() {
                 key={st}
                 type="button"
                 onClick={() => setInvoiceFilter(st)}
-                className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer shrink-0 ${invoiceFilter === st ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs" : "text-[var(--text-secondary)] hover:text-[var(--black)]"
+                className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer shrink-0 ${invoiceFilter === st ? "bg-[var(--green-700)] text-[var(--white)]" : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                   }`}
               >
                 {st === "ALL" ? "All Bills" : st === "PARTIAL" ? "Partially Paid" : st.charAt(0) + st.slice(1).toLowerCase()}
@@ -1386,7 +1386,7 @@ export default function Dashboard() {
               value={invoiceSearch}
               onChange={(e) => setInvoiceSearch(e.target.value)}
               placeholder="Search invoice # or customer..."
-              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)] shadow-xs"
+              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
             />
           </div>
         </div>
@@ -1475,7 +1475,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => setSelectedInvoice(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer shadow-xs"
+                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
                             title="View Tax Invoice"
                           >
                             <Eye size={14} />
@@ -1483,7 +1483,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => setUpiModalInvoice(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer shadow-xs"
+                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
                             title="Generate UPI QR"
                           >
                             <QrCode size={14} />
@@ -1491,7 +1491,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => handleWhatsAppShare(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--green-800)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer shadow-xs"
+                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--green-800)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
                             title="Share on WhatsApp"
                           >
                             <Share2 size={14} />
@@ -1619,7 +1619,7 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => nav("/expenses")}
-            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold border border-[var(--border)] shadow-xs transition cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer"
           >
             Manage All Expenses →
           </button>
@@ -1672,7 +1672,7 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => nav("/warehouses")}
-            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold border border-[var(--border)] shadow-xs transition cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer"
           >
             Warehouse Stock Movements →
           </button>
@@ -1693,14 +1693,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddCustomerModal(false)}
-              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-slate-50 transition cursor-pointer"
+              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateCustomer}
-              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition shadow-xs cursor-pointer"
+              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
             >
               Save Customer
             </button>
@@ -1716,7 +1716,7 @@ export default function Dashboard() {
               value={customerForm.name}
               onChange={(e) => setCustomerForm({ ...customerForm, name: e.target.value })}
               placeholder="e.g. Anand Textiles"
-              className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
             />
           </div>
           <div className="grid grid-cols-2 gap-2.5">
@@ -1727,7 +1727,7 @@ export default function Dashboard() {
                 value={customerForm.phone}
                 onChange={(e) => setCustomerForm({ ...customerForm, phone: e.target.value })}
                 placeholder="9876543210"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div>
@@ -1737,7 +1737,7 @@ export default function Dashboard() {
                 value={customerForm.gstin}
                 onChange={(e) => setCustomerForm({ ...customerForm, gstin: e.target.value.toUpperCase() })}
                 placeholder="33ABCDE1234F1Z5"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono uppercase focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono uppercase focus:outline-none focus:border-[#111318]"
               />
             </div>
           </div>
@@ -1748,7 +1748,7 @@ export default function Dashboard() {
               value={customerForm.address}
               onChange={(e) => setCustomerForm({ ...customerForm, address: e.target.value })}
               placeholder="e.g. 42 Bazaar St, Madurai"
-              className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
             />
           </div>
         </form>
@@ -1768,14 +1768,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddProductModal(false)}
-              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-slate-50 transition cursor-pointer"
+              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateProduct}
-              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition shadow-xs cursor-pointer"
+              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
             >
               Save Product
             </button>
@@ -1792,7 +1792,7 @@ export default function Dashboard() {
                 value={productForm.name}
                 onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
                 placeholder="e.g. Basmati Rice 5kg"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div>
@@ -1802,7 +1802,7 @@ export default function Dashboard() {
                 value={productForm.code}
                 onChange={(e) => setProductForm({ ...productForm, code: e.target.value })}
                 placeholder="e.g. PRD-042"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono focus:outline-none focus:border-[#111318]"
               />
             </div>
           </div>
@@ -1816,7 +1816,7 @@ export default function Dashboard() {
                 value={productForm.sellingPrice}
                 onChange={(e) => setProductForm({ ...productForm, sellingPrice: e.target.value })}
                 placeholder="480.00"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono font-bold focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono font-bold focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div>
@@ -1826,7 +1826,7 @@ export default function Dashboard() {
                 value={productForm.purchasePrice}
                 onChange={(e) => setProductForm({ ...productForm, purchasePrice: e.target.value })}
                 placeholder="380.00"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div>
@@ -1834,7 +1834,7 @@ export default function Dashboard() {
               <select
                 value={productForm.gstRate}
                 onChange={(e) => setProductForm({ ...productForm, gstRate: Number(e.target.value) })}
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-semibold focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs font-semibold focus:outline-none focus:border-[#111318]"
               >
                 <option value="0">0% (Exempt)</option>
                 <option value="5">5% GST</option>
@@ -1850,7 +1850,7 @@ export default function Dashboard() {
             <label className="font-semibold text-[var(--black)] block mb-1">Tax Pricing Method</label>
             <div className="grid grid-cols-2 gap-2">
               <label
-                className={`flex items-center gap-2 p-2 rounded-xl border cursor-pointer ${productForm.pricingMethod === "INCLUSIVE"
+                className={`flex items-center gap-2 p-2 rounded-[var(--radius-control)] border cursor-pointer ${productForm.pricingMethod === "INCLUSIVE"
                   ? "bg-[var(--green-100)] border-[var(--green-600)] text-[var(--green-800)] font-bold"
                   : "bg-white border-[var(--border)] text-[var(--text-secondary)]"
                   }`}
@@ -1865,7 +1865,7 @@ export default function Dashboard() {
               </label>
 
               <label
-                className={`flex items-center gap-2 p-2 rounded-xl border cursor-pointer ${productForm.pricingMethod === "EXCLUSIVE"
+                className={`flex items-center gap-2 p-2 rounded-[var(--radius-control)] border cursor-pointer ${productForm.pricingMethod === "EXCLUSIVE"
                   ? "bg-[var(--green-100)] border-[var(--green-600)] text-[var(--green-800)] font-bold"
                   : "bg-white border-[var(--border)] text-[var(--text-secondary)]"
                   }`}
@@ -1919,14 +1919,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddExpenseModal(false)}
-              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-slate-50 transition cursor-pointer"
+              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateExpense}
-              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition shadow-xs cursor-pointer"
+              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
             >
               Save Expense
             </button>
@@ -1942,7 +1942,7 @@ export default function Dashboard() {
               value={expenseForm.title}
               onChange={(e) => setExpenseForm({ ...expenseForm, title: e.target.value })}
               placeholder="e.g. Shop Electricity Bill Nov 2026"
-              className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
             />
           </div>
 
@@ -1955,7 +1955,7 @@ export default function Dashboard() {
                 value={expenseForm.amount}
                 onChange={(e) => setExpenseForm({ ...expenseForm, amount: e.target.value })}
                 placeholder="4500.00"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono font-bold focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono font-bold focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div>
@@ -1963,7 +1963,7 @@ export default function Dashboard() {
               <select
                 value={expenseForm.paymentMode}
                 onChange={(e) => setExpenseForm({ ...expenseForm, paymentMode: e.target.value })}
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-semibold focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs font-semibold focus:outline-none focus:border-[#111318]"
               >
                 <option value="UPI">UPI / QR</option>
                 <option value="Cash">Cash Drawer</option>
@@ -1978,7 +1978,7 @@ export default function Dashboard() {
             <select
               value={expenseForm.category}
               onChange={(e) => setExpenseForm({ ...expenseForm, category: e.target.value })}
-              className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-semibold focus:outline-none focus:border-[#111318]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs font-semibold focus:outline-none focus:border-[#111318]"
             >
               <option value="Vendor Purchases">Vendor Purchases</option>
               <option value="Rent & Godown Lease">Rent &amp; Godown Lease</option>
@@ -1996,7 +1996,7 @@ export default function Dashboard() {
               value={expenseForm.notes}
               onChange={(e) => setExpenseForm({ ...expenseForm, notes: e.target.value })}
               placeholder="e.g. Transaction Ref #99281"
-              className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
             />
           </div>
         </form>
@@ -2017,7 +2017,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => setSelectedDiscrepancy(null)}
-                className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-slate-50 transition cursor-pointer"
+                className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
               >
                 Close
               </button>
@@ -2025,7 +2025,7 @@ export default function Dashboard() {
                 type="button"
                 disabled={resolvingDiscrepancy}
                 onClick={() => handleResolveDiscrepancy(selectedDiscrepancy)}
-                className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-[var(--green-600)] font-bold text-xs transition shadow-xs cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-[var(--green-600)] font-bold text-xs transition cursor-pointer disabled:opacity-50"
               >
                 {resolvingDiscrepancy ? "Resolving..." : "Accept CA Adjustment"}
               </button>

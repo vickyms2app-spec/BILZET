@@ -5,9 +5,9 @@ export default function NotFound() {
   const nav = useNavigate();
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 antialiased">
-      <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-slate-200/90 shadow-xl text-center space-y-6">
-        <div className="w-16 h-16 rounded-2xl bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center mx-auto shadow-xs">
+    <div className="min-h-screen bg-[var(--surface-soft)] flex items-center justify-center p-6 antialiased">
+      <div className="max-w-md w-full bg-white rounded-[var(--radius-panel)] p-8 border border-[var(--border)] shadow-xl text-center space-y-6">
+        <div className="w-16 h-16 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center mx-auto">
           <AlertCircle size={32} />
         </div>
 
@@ -15,10 +15,10 @@ export default function NotFound() {
           <span className="text-xs font-mono font-bold tracking-widest text-[var(--black)] uppercase">
             Error 404
           </span>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight mt-3">
+          <h1 className="text-2xl font-bold text-[var(--black)] tracking-tight mt-3">
             Page Not Found
           </h1>
-          <p className="text-xs text-slate-500 font-normal mt-2 leading-relaxed">
+          <p className="text-xs text-[var(--text-secondary)] font-normal mt-2 leading-relaxed">
             The requested screen or module does not exist, has been moved, or you might not have permission to view it.
           </p>
         </div>
