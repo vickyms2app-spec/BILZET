@@ -363,7 +363,7 @@ export default function Login({ initialMode = "login" }) {
         <div
           className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[var(--radius-panel)] sm:rounded-[32px] animate-card-enter relative overflow-hidden bg-white"
           style={{
-            border: "2.5px solid #12151C",
+            border: "2.5px solid var(--green-700)",
             boxShadow: "0 18px 45px rgba(17,19,24,0.13)",
             padding: "clamp(24px, 5vw, 40px)",
           }}
@@ -383,7 +383,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="200"
                 cy="0"
                 r="170"
-                stroke="#12151C"
+                stroke="var(--green-700)"
                 strokeWidth="1.8"
                 strokeOpacity="0.25"
               />
@@ -401,7 +401,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="200"
                 cy="0"
                 r="82"
-                stroke="#5BF07B"
+                stroke="var(--green-600)"
                 strokeWidth="2"
                 strokeOpacity="0.95"
               />
@@ -410,9 +410,9 @@ export default function Login({ initialMode = "login" }) {
                 cx="200"
                 cy="0"
                 r="42"
-                stroke="#12151C"
+                stroke="var(--green-700)"
                 strokeWidth="1.8"
-                fill="#DFFFE6"
+                fill="var(--green-100)"
                 fillOpacity="0.85"
               />
             </svg>
@@ -438,17 +438,17 @@ export default function Login({ initialMode = "login" }) {
                 >
                   <stop
                     offset="0%"
-                    stopColor="#5BF07B"
+                    stopColor="var(--green-600)"
                     stopOpacity="0.45"
                   />
                   <stop
                     offset="65%"
-                    stopColor="#DFFFE6"
+                    stopColor="var(--green-100)"
                     stopOpacity="0.75"
                   />
                   <stop
                     offset="100%"
-                    stopColor="#DFFFE6"
+                    stopColor="var(--green-100)"
                     stopOpacity="0.25"
                   />
                 </radialGradient>
@@ -467,7 +467,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="0"
                 cy="200"
                 r="122"
-                stroke="#12151C"
+                stroke="var(--green-700)"
                 strokeWidth="1.8"
                 strokeOpacity="0.25"
               />
@@ -476,7 +476,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="0"
                 cy="200"
                 r="80"
-                stroke="#5BF07B"
+                stroke="var(--green-600)"
                 strokeWidth="2"
                 strokeOpacity="0.95"
               />
@@ -485,7 +485,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="0"
                 cy="200"
                 r="40"
-                stroke="#12151C"
+                stroke="var(--green-700)"
                 strokeWidth="1.8"
                 fill="url(#blMintGradient)"
               />
@@ -505,7 +505,7 @@ export default function Login({ initialMode = "login" }) {
                 Welcome Back to BILZET
               </h2>
 
-              <div className="w-[150px] h-[5px] rounded-full mb-3 bg-gradient-to-r from-[#16C957] to-[#5BF07B]" />
+              <div className="w-[150px] h-[5px] rounded-full mb-3 bg-gradient-to-r from-[#16C957] to-[var(--green-600)]" />
 
               <p className="text-[15px] text-[var(--text-secondary)] leading-normal font-normal">
                 Sign in to manage your business.
@@ -531,7 +531,7 @@ export default function Login({ initialMode = "login" }) {
             {success && (
               <div
                 role="alert"
-                className="mb-5 p-3.5 rounded-[16px] bg-[var(--green-100)] border border-[#5BF07B]/50 text-[var(--green-800)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-5 p-3.5 rounded-[16px] bg-[var(--green-100)] border border-[var(--green-600)]/50 text-[var(--green-800)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
                 <Check
                   size={16}
@@ -566,7 +566,7 @@ export default function Login({ initialMode = "login" }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="w-full h-[54px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
+                    className="w-full h-[54px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
                   />
                 </div>
               </div>
@@ -592,7 +592,7 @@ export default function Login({ initialMode = "login" }) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full h-[54px] pl-11 pr-12 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
+                    className="w-full h-[54px] pl-11 pr-12 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
                   />
 
                   <button

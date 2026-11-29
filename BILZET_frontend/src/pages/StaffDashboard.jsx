@@ -323,7 +323,7 @@ export default function StaffDashboard({ defaultTab }) {
 
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
                   <span className="text-[11px] font-medium text-slate-400 block">Duration</span>
-                  <span className="text-sm font-bold text-indigo-700 font-mono">
+                  <span className="text-sm font-bold text-[var(--black)] font-mono">
                     {isCheckedIn
                       ? `${Math.floor(elapsedMinutes / 60)}h ${elapsedMinutes % 60}m`
                       : attendanceToday?.workingHours

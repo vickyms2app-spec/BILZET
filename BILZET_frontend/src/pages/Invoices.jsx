@@ -38,7 +38,7 @@ import useRealtimeSync from "../hooks/useRealtimeSync";
 
 // Predefined palette of soft, professional colors for deterministic avatar assignment
 const AVATAR_PALETTES = [
-  { bg: "#DFFFE6", text: "#0E2A16", border: "#5BF07B" }, // Mint
+  { bg: "var(--green-100)", text: "#0E2A16", border: "var(--green-600)" }, // Mint
   { bg: "#F3E8FF", text: "#7C3AED", border: "#E9D5FF" }, // Purple
   { bg: "#E6FFFA", text: "#0D9488", border: "#B2F5EA" }, // Teal
   { bg: "#EDF8F0", text: "#248A3D", border: "#CCE8D4" }, // Green
@@ -458,7 +458,7 @@ export default function Invoices() {
             <button
               type="button"
               onClick={() => nav("/billing?type=quotation")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-[var(--green-700)] hover:bg-[var(--green-700)] shadow-xs transition cursor-pointer"
             >
               <Plus size={14} strokeWidth={2.5} />
               <span>Create Quotation</span>
@@ -720,7 +720,7 @@ export default function Invoices() {
                                 isPaid
                                   ? "bg-emerald-500"
                                   : isPartial
-                                  ? "bg-[var(--green-50)]0"
+                                  ? "bg-[var(--green-600)]"
                                   : isPending
                                   ? "bg-amber-500"
                                   : "bg-rose-500"
@@ -733,7 +733,7 @@ export default function Invoices() {
                         {/* Return Status Badge */}
                         <td className="py-3.5 px-4 text-center">
                           {retStatus === "RETURNED" ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
                               Returned
                             </span>
                           ) : retStatus === "PARTIALLY_RETURNED" ? (
@@ -829,7 +829,7 @@ export default function Invoices() {
                 ) : filteredQuotations.length === 0 ? (
                   <tr>
                     <td colSpan={9} className="py-14 px-4 text-center">
-                      <div className="empty-state-icon mx-auto bg-purple-50 text-purple-600">
+                      <div className="empty-state-icon mx-auto bg-[var(--surface-soft)] text-[var(--black)]">
                         <FileSpreadsheet size={20} />
                       </div>
                       <p className="font-semibold text-sm text-slate-800">No quotations match your criteria</p>
@@ -838,7 +838,7 @@ export default function Invoices() {
                       </p>
                       <button
                         onClick={() => nav("/billing?type=quotation")}
-                        className="mt-4 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+                        className="mt-4 px-4 py-2 rounded-xl bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white font-semibold text-xs inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
                       >
                         <Plus size={13} strokeWidth={2.5} />
                         <span>Create Quotation</span>
@@ -880,10 +880,10 @@ export default function Invoices() {
                     return (
                       <tr
                         key={q._id || q.id || q.quotationNumber}
-                        className="hover:bg-purple-50/30 transition cursor-pointer"
+                        className="hover:bg-[var(--surface-soft)]/30 transition cursor-pointer"
                         onClick={() => handleOpenQuotation(q)}
                       >
-                        <td className="py-3.5 px-4 font-mono font-semibold text-purple-700">
+                        <td className="py-3.5 px-4 font-mono font-semibold text-[var(--black)]">
                           {q.quotationNumber}
                         </td>
 
@@ -937,7 +937,7 @@ export default function Invoices() {
                                   isAccepted
                                     ? "bg-emerald-500"
                                     : isSent
-                                    ? "bg-[var(--green-50)]0"
+                                    ? "bg-[var(--green-600)]"
                                     : isRejected
                                     ? "bg-rose-500"
                                     : isExpired
@@ -989,7 +989,7 @@ export default function Invoices() {
                             <button
                               type="button"
                               onClick={(e) => handleConvertQuotation(q, e)}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--green-50)] hover:bg-blue-100 text-[var(--green-800)] font-semibold text-[11px] border border-[var(--green-600)]/30 transition cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--green-50)] hover:bg-[var(--green-50)] text-[var(--green-800)] font-semibold text-[11px] border border-[var(--green-600)]/30 transition cursor-pointer"
                               title="Convert this quotation into an official Tax Invoice"
                             >
                               <ArrowRight size={12} />
@@ -1114,7 +1114,7 @@ export default function Invoices() {
                     <div key={log.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-[var(--green-50)]0" />
+                          <span className="w-2 h-2 rounded-full bg-[var(--green-600)]" />
                           {log.action || d.eventType}
                         </span>
                         <span className="text-[11px] text-slate-400 font-mono">
@@ -1135,7 +1135,7 @@ export default function Invoices() {
                         </div>
                       )}
                       {d.creditNoteNumber && (
-                        <div className="text-purple-700 font-semibold text-[11px]">
+                        <div className="text-[var(--black)] font-semibold text-[11px]">
                           Issued Credit Note: #{d.creditNoteNumber} (GST Reversal: â‚¹{Number(d.gstAdjustment || 0).toFixed(2)})
                         </div>
                       )}

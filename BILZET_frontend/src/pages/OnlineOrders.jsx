@@ -202,7 +202,7 @@ export default function OnlineOrders() {
       {/* â”€â”€ Orders Table â”€â”€ */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3">
-          <RefreshCw size={24} className="animate-spin text-[#12151C]" />
+          <RefreshCw size={24} className="animate-spin text-[var(--green-700)]" />
           <p className="text-xs text-slate-500">Loading incoming store ordersâ€¦</p>
         </div>
       ) : (
@@ -220,7 +220,7 @@ export default function OnlineOrders() {
                   <th className="py-3 px-4 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E7E8EC] bg-white">
+              <tbody className="divide-y divide-[var(--border)] bg-white">
                 {filteredOrders.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-12 text-center text-[var(--text-secondary)]">
@@ -330,7 +330,7 @@ export default function OnlineOrders() {
                 <select
                   value={selectedOrder.status}
                   onChange={(e) => handleStatusUpdate(selectedOrder.id, e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15"
                 >
                   <option value="PENDING">Pending Acceptance</option>
                   <option value="CONFIRMED">Confirmed</option>
@@ -406,7 +406,7 @@ export default function OnlineOrders() {
                     onChange={(e) =>
                       setOrderForm({ ...orderForm, customerName: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15"
                   />
                 </div>
                 <div>
@@ -419,7 +419,7 @@ export default function OnlineOrders() {
                     onChange={(e) =>
                       setOrderForm({ ...orderForm, customerPhone: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15"
                   />
                 </div>
               </div>
@@ -434,7 +434,7 @@ export default function OnlineOrders() {
                   onChange={(e) =>
                     setOrderForm({ ...orderForm, deliveryAddress: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15"
                 />
               </div>
 
@@ -457,7 +457,7 @@ export default function OnlineOrders() {
                       ],
                     });
                   }}
-                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15"
                 >
                   <option value="">Choose item</option>
                   {products.map((p) => (
@@ -482,7 +482,7 @@ export default function OnlineOrders() {
                         items: [{ ...orderForm.items[0], quantity: Number(e.target.value) }],
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15"
                   />
                 </div>
                 <div>
@@ -492,7 +492,7 @@ export default function OnlineOrders() {
                     onChange={(e) =>
                       setOrderForm({ ...orderForm, paymentMethod: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15"
                   >
                     <option value="ONLINE_UPI">UPI / NetBanking</option>
                     <option value="COD">Cash on Delivery (COD)</option>

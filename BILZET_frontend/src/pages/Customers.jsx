@@ -271,7 +271,7 @@ export default function Customers() {
 
   // Predefined palette of soft, professional colors for deterministic avatar assignment
   const AVATAR_PALETTES = [
-    { bg: "#DFFFE6", text: "#0E2A16", border: "#5BF07B" }, // Mint
+    { bg: "var(--green-100)", text: "#0E2A16", border: "var(--green-600)" }, // Mint
     { bg: "#F3E8FF", text: "#7C3AED", border: "#E9D5FF" }, // Purple
     { bg: "#E6FFFA", text: "#0D9488", border: "#B2F5EA" }, // Teal
     { bg: "#EDF8F0", text: "#248A3D", border: "#CCE8D4" }, // Green
@@ -502,7 +502,7 @@ export default function Customers() {
                             {initial}
                           </div>
                           <div>
-                            <p className="font-semibold text-[var(--black)] group-hover:text-[#12151C] transition leading-snug">
+                            <p className="font-semibold text-[var(--black)] group-hover:text-[var(--green-700)] transition leading-snug">
                               {c.name}
                             </p>
                             <span className="text-[11px] text-[#6E6E73] font-mono leading-none block mt-0.5">
@@ -631,7 +631,7 @@ export default function Customers() {
           title={selectedCustomer.name}
           subtitle={`Customer ID: ${getDisplayId(selectedCustomer)}`}
           icon={Users}
-          iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[#12151C]"
+          iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[var(--green-700)]"
           maxWidth="max-w-2xl"
           footer={
             <div className="w-full flex items-center justify-between">
@@ -661,7 +661,7 @@ export default function Customers() {
                   onClick={() => handleOpenEdit(selectedCustomer)}
                   className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-[#E5E5EA] text-[#1D1D1F] font-semibold text-xs transition inline-flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
-                  <Pencil size={13} className="text-[#12151C]" />
+                  <Pencil size={13} className="text-[var(--green-700)]" />
                   <span>Edit</span>
                 </button>
                 <Button
@@ -874,7 +874,7 @@ export default function Customers() {
         title="Add New Customer"
         subtitle="For automatic invoice lookup and credit tracking"
         icon={Users}
-        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[#12151C]"
+        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[var(--green-700)]"
         maxWidth="max-w-md"
         footer={
           <>
@@ -920,7 +920,7 @@ export default function Customers() {
               placeholder="e.g. Ramesh Hardware"
               value={newCust.name}
               onChange={(e) => setNewCust({ ...newCust, name: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
             />
           </div>
 
@@ -931,7 +931,7 @@ export default function Customers() {
                 placeholder="10-digit mobile"
                 value={newCust.phone}
                 onChange={(e) => setNewCust({ ...newCust, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
               />
             </div>
             <div>
@@ -941,7 +941,7 @@ export default function Customers() {
                 placeholder="0"
                 value={newCust.balance}
                 onChange={(e) => setNewCust({ ...newCust, balance: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition tabular-nums text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition tabular-nums text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
               />
             </div>
           </div>
@@ -953,7 +953,7 @@ export default function Customers() {
               placeholder="customer@domain.com"
               value={newCust.email}
               onChange={(e) => setNewCust({ ...newCust, email: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
             />
           </div>
 
@@ -966,7 +966,7 @@ export default function Customers() {
                   id="customer-country"
                   value={newCust.country}
                   onChange={(e) => handleNewCustCountryChange(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
+                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
                 >
                   {getCountries().map((c) => (
                     <option key={c.name} value={c.name}>
@@ -987,7 +987,7 @@ export default function Customers() {
                   id="customer-state"
                   value={newCust.state}
                   onChange={(e) => setNewCust({ ...newCust, state: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
+                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
                 >
                   <option value="" disabled>
                     {getStatesForCountry(newCust.country).length > 0 ? "Select State / Region" : "No regions available"}
@@ -1011,7 +1011,7 @@ export default function Customers() {
               placeholder="Shop/Street, City, Pin Code"
               value={newCust.address}
               onChange={(e) => setNewCust({ ...newCust, address: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
             />
           </div>
 
@@ -1021,7 +1021,7 @@ export default function Customers() {
               placeholder="33AAAAA0000A1Z5"
               value={newCust.gstin}
               onChange={(e) => setNewCust({ ...newCust, gstin: e.target.value.toUpperCase() })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono transition text-[#1D1D1F] bg-white uppercase placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono transition text-[#1D1D1F] bg-white uppercase placeholder-[#6E6E73]/60"
             />
           </div>
         </form>
@@ -1036,7 +1036,7 @@ export default function Customers() {
         title="Edit Customer"
         subtitle="Update customer profile, address, and state/region"
         icon={Users}
-        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[#12151C]"
+        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[var(--green-700)]"
         maxWidth="max-w-md"
         footer={
           <>
@@ -1080,7 +1080,7 @@ export default function Customers() {
               placeholder="e.g. Ramesh Hardware"
               value={editCust.name}
               onChange={(e) => setEditCust({ ...editCust, name: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
             />
           </div>
 
@@ -1091,7 +1091,7 @@ export default function Customers() {
                 placeholder="10-digit mobile"
                 value={editCust.phone}
                 onChange={(e) => setEditCust({ ...editCust, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
               />
             </div>
             <div>
@@ -1101,7 +1101,7 @@ export default function Customers() {
                 placeholder="0"
                 value={editCust.balance}
                 onChange={(e) => setEditCust({ ...editCust, balance: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition tabular-nums text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition tabular-nums text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
               />
             </div>
           </div>
@@ -1113,7 +1113,7 @@ export default function Customers() {
               placeholder="customer@domain.com"
               value={editCust.email}
               onChange={(e) => setEditCust({ ...editCust, email: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
             />
           </div>
 
@@ -1126,7 +1126,7 @@ export default function Customers() {
                   id="edit-customer-country"
                   value={editCust.country}
                   onChange={(e) => handleEditCustCountryChange(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
+                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
                 >
                   {getCountries().map((c) => (
                     <option key={c.name} value={c.name}>
@@ -1147,7 +1147,7 @@ export default function Customers() {
                   id="edit-customer-state"
                   value={editCust.state}
                   onChange={(e) => setEditCust({ ...editCust, state: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
+                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
                 >
                   <option value="" disabled>
                     {getStatesForCountry(editCust.country).length > 0 ? "Select State / Region" : "No regions available"}
@@ -1171,7 +1171,7 @@ export default function Customers() {
               placeholder="Shop/Street, City, Pin Code"
               value={editCust.address}
               onChange={(e) => setEditCust({ ...editCust, address: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
             />
           </div>
 
@@ -1181,7 +1181,7 @@ export default function Customers() {
               placeholder="33AAAAA0000A1Z5"
               value={editCust.gstin}
               onChange={(e) => setEditCust({ ...editCust, gstin: e.target.value.toUpperCase() })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono transition text-[#1D1D1F] bg-white uppercase placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-xl text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono transition text-[#1D1D1F] bg-white uppercase placeholder-[#6E6E73]/60"
             />
           </div>
         </form>

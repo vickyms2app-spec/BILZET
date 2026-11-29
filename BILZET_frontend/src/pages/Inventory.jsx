@@ -26,7 +26,7 @@ import Button from "../components/common/Button";
 
 // Predefined palette of soft, professional colors for deterministic avatar assignment
 const PRODUCT_AVATAR_PALETTES = [
-  { bg: "#DFFFE6", text: "#0E2A16", border: "#5BF07B" }, // Mint
+  { bg: "var(--green-100)", text: "#0E2A16", border: "var(--green-600)" }, // Mint
   { bg: "#F3E8FF", text: "#7C3AED", border: "#E9D5FF" }, // Purple
   { bg: "#E6FFFA", text: "#0D9488", border: "#B2F5EA" }, // Teal
   { bg: "#EDF8F0", text: "#248A3D", border: "#CCE8D4" }, // Green
@@ -718,11 +718,11 @@ export default function Inventory() {
           onClick={() => setActiveTab("overview")}
           className={`pb-2.5 text-xs font-semibold border-b-2 transition flex items-center gap-1.5 cursor-pointer ${
             activeTab === "overview"
-              ? "border-[#12151C] text-[var(--black)]"
+              ? "border-[var(--green-700)] text-[var(--black)]"
               : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
-          <Boxes size={14} className={activeTab === "overview" ? "text-[#12151C]" : ""} />
+          <Boxes size={14} className={activeTab === "overview" ? "text-[var(--green-700)]" : ""} />
           <span>Current Stock Overview</span>
           <span
             className={`text-[11px] px-2 py-0.2 rounded-full font-mono font-bold ${
@@ -740,11 +740,11 @@ export default function Inventory() {
           onClick={() => setActiveTab("history")}
           className={`pb-2.5 text-xs font-semibold border-b-2 transition flex items-center gap-1.5 cursor-pointer ${
             activeTab === "history"
-              ? "border-[#12151C] text-[var(--black)]"
+              ? "border-[var(--green-700)] text-[var(--black)]"
               : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
-          <History size={14} className={activeTab === "history" ? "text-[#12151C]" : ""} />
+          <History size={14} className={activeTab === "history" ? "text-[var(--green-700)]" : ""} />
           <span>Adjustment &amp; Stock History</span>
           <span
             className={`text-[11px] px-2 py-0.2 rounded-full font-mono font-bold ${
@@ -828,7 +828,7 @@ export default function Inventory() {
                     <th className="py-2.5 px-3 text-center min-w-[80px]">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E7E8EC] bg-white">
+                <tbody className="divide-y divide-[var(--border)] bg-white">
                   {loading ? (
                     <tr>
                       <td colSpan={11} className="py-14 text-center">
@@ -1061,7 +1061,7 @@ export default function Inventory() {
                   <th className="py-2.5 px-4 min-w-[200px]">Reason / Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E7E8EC] bg-white">
+              <tbody className="divide-y divide-[var(--border)] bg-white">
                 {historyLoading ? (
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-[var(--text-secondary)]">
@@ -1143,7 +1143,7 @@ export default function Inventory() {
         title="Adjust Stock Level"
         subtitle="Record inventory additions, deductions or physical count reconciliation"
         icon={Boxes}
-        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[#12151C]"
+        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[var(--green-700)]"
         maxWidth="max-w-lg"
         footer={
           <div className="w-full flex items-center justify-end gap-2">
@@ -1178,7 +1178,7 @@ export default function Inventory() {
             <select
               value={formProductId || (selectedProduct?.id || selectedProduct?._id || "")}
               onChange={(e) => setFormProductId(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-medium text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition"
+              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-medium text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
               required
             >
               {inventory.map((prod) => (
@@ -1255,7 +1255,7 @@ export default function Inventory() {
               placeholder="10"
               value={adjustQty}
               onChange={(e) => setAdjustQty(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-semibold text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono transition"
+              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-semibold text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono transition"
               required
             />
             {isInvalidRemoval && (
@@ -1308,7 +1308,7 @@ export default function Inventory() {
                     setCustomReason("");
                   }
                 }}
-                className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-medium text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition"
+                className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-medium text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
                 required
               >
                 <option value="New Purchase">New Purchase</option>
@@ -1326,7 +1326,7 @@ export default function Inventory() {
                   placeholder="Enter specific adjustment reasonâ€¦"
                   value={customReason}
                   onChange={(e) => setCustomReason(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-white border border-[var(--border)] rounded-xl text-xs text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition"
+                  className="w-full px-3.5 py-2 bg-white border border-[var(--border)] rounded-xl text-xs text-[var(--black)] outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
                   required
                 />
               )}

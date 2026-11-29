@@ -68,7 +68,7 @@ const DEFAULT_ATTENDANCE_SETTINGS = {
 
 // Predefined palette of soft, professional colors for deterministic avatar assignment
 const STAFF_AVATAR_PALETTES = [
-  { bg: "#DFFFE6", text: "#0E2A16", border: "#5BF07B" }, // Mint
+  { bg: "var(--green-100)", text: "#0E2A16", border: "var(--green-600)" }, // Mint
   { bg: "#F3E8FF", text: "#7C3AED", border: "#E9D5FF" }, // Purple
   { bg: "#E6FFFA", text: "#0D9488", border: "#B2F5EA" }, // Teal
   { bg: "#EDF8F0", text: "#248A3D", border: "#CCE8D4" }, // Green
@@ -819,7 +819,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
       case "LEAVE":
         return {
           bg: "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30",
-          dot: "bg-[var(--green-50)]0",
+          dot: "bg-[var(--green-600)]",
           label: "On Leave",
         };
       default:
@@ -1043,7 +1043,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <select
                   value={staffStatusFilter}
                   onChange={(e) => setStaffStatusFilter(e.target.value)}
-                  className="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--black)] bg-white text-xs outline-none cursor-pointer focus:border-[#5BF07B]"
+                  className="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--black)] bg-white text-xs outline-none cursor-pointer focus:border-[var(--green-600)]"
                 >
                   <option value="ALL">All ({staffList.length})</option>
                   <option value="ACTIVE">Active ({staffList.filter((s) => (s.status || "ACTIVE") === "ACTIVE").length})</option>
@@ -1274,7 +1274,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     type="date"
                     value={selectedDate}
                     onChange={(e) => setSelectedDate(e.target.value)}
-                    className="px-2.5 py-1 text-xs font-medium rounded-lg border border-[var(--border)] bg-white text-[var(--black)] cursor-pointer outline-none focus:border-[#5BF07B]"
+                    className="px-2.5 py-1 text-xs font-medium rounded-lg border border-[var(--border)] bg-white text-[var(--black)] cursor-pointer outline-none focus:border-[var(--green-600)]"
                   />
                   <button
                     type="button"
@@ -1296,7 +1296,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     Today
                   </button>
 
-                  <div className="h-4 w-px bg-[#E7E8EC] mx-1" />
+                  <div className="h-4 w-px bg-[var(--border)] mx-1" />
 
                   <button
                     type="button"
@@ -1318,7 +1318,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <div className="bg-white rounded-xl border border-[var(--border)] p-3.5 shadow-2xs">
                   <div className="flex items-center justify-between text-[var(--text-secondary)] mb-1">
                     <span className="text-[12px] font-semibold">Total Staff</span>
-                    <Users size={15} className="text-[#12151C]" />
+                    <Users size={15} className="text-[var(--green-700)]" />
                   </div>
                   <div className="text-2xl font-semibold text-[#1D1D1F] font-mono tracking-tight">
                     {dashboardKpis.totalStaff}
@@ -1398,7 +1398,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Filter employee or IDâ€¦"
-                        className="w-full pl-7 pr-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                        className="w-full pl-7 pr-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                       />
                     </div>
 
@@ -1406,7 +1406,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     <select
                       value={filterDepartment}
                       onChange={(e) => setFilterDepartment(e.target.value)}
-                      className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs font-semibold text-[var(--black)] cursor-pointer outline-none focus:border-[#5BF07B]"
+                      className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs font-semibold text-[var(--black)] cursor-pointer outline-none focus:border-[var(--green-600)]"
                     >
                       <option value="ALL">All Departments</option>
                       {departmentsList.map((d) => (
@@ -1420,7 +1420,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     <select
                       value={filterStatus}
                       onChange={(e) => setFilterStatus(e.target.value)}
-                      className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs font-semibold text-[var(--black)] cursor-pointer outline-none focus:border-[#5BF07B]"
+                      className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs font-semibold text-[var(--black)] cursor-pointer outline-none focus:border-[var(--green-600)]"
                     >
                       <option value="ALL">All Statuses</option>
                       <option value="PRESENT">Present</option>
@@ -1553,7 +1553,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                                   onChange={(e) =>
                                     handleDraftFieldChange(staff.id, "checkIn", e.target.value)
                                   }
-                                  className="w-20 px-2 py-1 text-xs rounded-md border border-[var(--border)] bg-white text-[var(--black)] disabled:bg-[#EDEDEF] disabled:text-[var(--text-secondary)] outline-none focus:border-[#5BF07B]"
+                                  className="w-20 px-2 py-1 text-xs rounded-md border border-[var(--border)] bg-white text-[var(--black)] disabled:bg-[#EDEDEF] disabled:text-[var(--text-secondary)] outline-none focus:border-[var(--green-600)]"
                                 />
                               </td>
 
@@ -1566,7 +1566,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                                   onChange={(e) =>
                                     handleDraftFieldChange(staff.id, "checkOut", e.target.value)
                                   }
-                                  className="w-20 px-2 py-1 text-xs rounded-md border border-[var(--border)] bg-white text-[var(--black)] disabled:bg-[#EDEDEF] disabled:text-[var(--text-secondary)] outline-none focus:border-[#5BF07B]"
+                                  className="w-20 px-2 py-1 text-xs rounded-md border border-[var(--border)] bg-white text-[var(--black)] disabled:bg-[#EDEDEF] disabled:text-[var(--text-secondary)] outline-none focus:border-[var(--green-600)]"
                                 />
                               </td>
 
@@ -1582,7 +1582,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                                   onChange={(e) =>
                                     handleDraftFieldChange(staff.id, "hours", e.target.value)
                                   }
-                                  className="w-16 px-2 py-1 text-xs font-mono rounded-md border border-[var(--border)] bg-white text-[var(--black)] disabled:bg-[#EDEDEF] disabled:text-[var(--text-secondary)] outline-none focus:border-[#5BF07B]"
+                                  className="w-16 px-2 py-1 text-xs font-mono rounded-md border border-[var(--border)] bg-white text-[var(--black)] disabled:bg-[#EDEDEF] disabled:text-[var(--text-secondary)] outline-none focus:border-[var(--green-600)]"
                                 />
                               </td>
 
@@ -1826,11 +1826,11 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                             setSelectedDate(dateStr);
                             setAttendanceView("dashboard");
                           }}
-                          className={`min-h-24 p-2 rounded-[6px] border transition cursor-pointer flex flex-col justify-between hover:border-blue-400 hover:shadow-xs ${
+                          className={`min-h-24 p-2 rounded-[6px] border transition cursor-pointer flex flex-col justify-between hover:border-[var(--green-700)] hover:shadow-xs ${
                             isSelected
-                              ? "border-blue-600 bg-[var(--green-50)]/20"
+                              ? "border-[var(--green-700)] bg-[var(--green-50)]/20"
                               : isToday
-                              ? "border-blue-300 bg-[var(--green-50)]/10"
+                              ? "border-[var(--green-600)]/30 bg-[var(--green-50)]/10"
                               : "border-slate-200 bg-white"
                           }`}
                         >
@@ -2323,9 +2323,9 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                       <div className="text-[10px] text-yellow-800 font-semibold">Half Day</div>
                       <div className="text-base font-bold text-yellow-800 font-mono">{h}</div>
                     </div>
-                    <div className="p-2.5 bg-[var(--green-50)] rounded-[6px] border border-indigo-200 text-center">
-                      <div className="text-[10px] text-indigo-700 font-semibold">Attendance %</div>
-                      <div className="text-base font-bold text-indigo-700 font-mono">{attRate}%</div>
+                    <div className="p-2.5 bg-[var(--green-50)] rounded-[6px] border border-[var(--border)] text-center">
+                      <div className="text-[10px] text-[var(--black)] font-semibold">Attendance %</div>
+                      <div className="text-base font-bold text-[var(--black)] font-mono">{attRate}%</div>
                     </div>
                   </div>
                 );
@@ -2689,7 +2689,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         }}
                         className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold border cursor-pointer ${
                           isChecked
-                            ? "bg-[var(--green-50)] text-[var(--green-800)] border-blue-300"
+                            ? "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
                             : "bg-white text-slate-600 border-slate-200"
                         }`}
                       >
@@ -2916,7 +2916,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <select
                   value={payrollForm.month}
                   onChange={(e) => setPayrollForm({ ...payrollForm, month: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white font-semibold text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white font-semibold text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                 >
                   {[
                     "January", "February", "March", "April", "May", "June",
@@ -2935,7 +2935,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   type="number"
                   value={payrollForm.year}
                   onChange={(e) => setPayrollForm({ ...payrollForm, year: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white font-mono text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white font-mono text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                 />
               </div>
 
@@ -3120,7 +3120,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     required
                     value={editForm.name}
                     onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-[var(--green-700)] outline-none"
                   />
                 </div>
                 <div>
@@ -3128,7 +3128,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   <select
                     value={editForm.role}
                     onChange={(e) => setEditForm({ ...editForm, role: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-[var(--green-700)] outline-none"
                   >
                     <option value="Manager">Manager</option>
                     <option value="Cashier">Cashier</option>
@@ -3146,7 +3146,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     type="text"
                     value={editForm.department}
                     onChange={(e) => setEditForm({ ...editForm, department: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-[var(--green-700)] outline-none"
                   />
                 </div>
                 <div>
@@ -3154,7 +3154,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   <select
                     value={editForm.status}
                     onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-[var(--green-700)] outline-none"
                   >
                     <option value="ACTIVE">Active</option>
                     <option value="INACTIVE">Inactive / Deactivated</option>
@@ -3169,7 +3169,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     type="tel"
                     value={editForm.phone}
                     onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-[var(--green-700)] outline-none"
                   />
                 </div>
                 <div>
@@ -3178,7 +3178,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     type="email"
                     value={editForm.email}
                     onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-[var(--green-700)] outline-none"
                   />
                 </div>
               </div>
@@ -3191,7 +3191,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     min="0"
                     value={editForm.salary}
                     onChange={(e) => setEditForm({ ...editForm, salary: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 outline-none font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-[var(--green-700)] outline-none font-mono"
                   />
                 </div>
               )}

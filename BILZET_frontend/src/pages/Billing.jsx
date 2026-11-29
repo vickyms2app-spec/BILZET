@@ -1513,7 +1513,7 @@ export default function Billing() {
         <header className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] px-5 py-4 shadow-fintech flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div
-              className="w-10 h-10 rounded-2xl border border-[#12151C] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 transition shadow-xs"
+              className="w-10 h-10 rounded-2xl border border-[var(--green-700)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 transition shadow-xs"
             >
               {documentType === "quotation" ? (
                 <FileSpreadsheet size={20} strokeWidth={2} />
@@ -1614,7 +1614,7 @@ export default function Billing() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer shadow-xs"
               title="Scan product barcode with device camera"
             >
-              <Scan size={14} className="text-[#12151C]" />
+              <Scan size={14} className="text-[var(--green-700)]" />
               <span>Scan Barcode</span>
             </button>
 
@@ -1786,7 +1786,7 @@ export default function Billing() {
                       onFocus={() => {
                         if (availableCustomers.length > 0) setShowCustDropdown(true);
                       }}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition bg-white text-[var(--black)] placeholder-[#7C7F8A]/60"
+                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)] placeholder-[#7C7F8A]/60"
                     />
 
                     {/* Autocomplete Dropdown */}
@@ -1796,7 +1796,7 @@ export default function Billing() {
                           className="fixed inset-0 z-20"
                           onClick={() => setShowCustDropdown(false)}
                         />
-                        <div className="absolute left-0 right-0 mt-1 bg-white rounded-xl shadow-fintech border border-[var(--border)] z-30 max-h-52 overflow-y-auto divide-y divide-[#E7E8EC]">
+                        <div className="absolute left-0 right-0 mt-1 bg-white rounded-xl shadow-fintech border border-[var(--border)] z-30 max-h-52 overflow-y-auto divide-y divide-[var(--border)]">
                           {availableCustomers
                             .filter((c) =>
                               c.name?.toLowerCase().includes(customerName.toLowerCase())
@@ -1836,7 +1836,7 @@ export default function Billing() {
                     placeholder="e.g. 9876543210"
                     value={mobileNumber}
                     onChange={(e) => setMobileNumber(e.target.value)}
-                    className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition bg-white text-[var(--black)] placeholder-[#7C7F8A]/60"
+                    className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)] placeholder-[#7C7F8A]/60"
                   />
                 </div>
 
@@ -1852,7 +1852,7 @@ export default function Billing() {
                       setSaleType(val);
                       if (val.includes("B2B")) setShowGstOptions(true);
                     }}
-                    className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition bg-white text-[var(--black)]"
+                    className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)]"
                   >
                     <option value="B2C â€” Retail Customer">B2C Retail Customer</option>
                     <option value="B2B â€” Registered Business">B2B Registered</option>
@@ -1868,7 +1868,7 @@ export default function Billing() {
                   <select
                     value={placeOfSupply}
                     onChange={(e) => setPlaceOfSupply(e.target.value)}
-                    className="px-2.5 py-1 text-xs border border-[var(--border)] rounded-lg bg-white text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                    className="px-2.5 py-1 text-xs border border-[var(--border)] rounded-lg bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                   >
                     {INDIAN_STATES.map((st) => (
                       <option key={st} value={st}>
@@ -1914,7 +1914,7 @@ export default function Billing() {
                       placeholder="e.g. 33AAAAA0000A1Z5"
                       value={customerGstin}
                       onChange={(e) => setCustomerGstin(e.target.value.toUpperCase())}
-                      className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-xl font-mono uppercase bg-white outline-none focus:border-[#5BF07B] text-[var(--black)]"
+                      className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-xl font-mono uppercase bg-white outline-none focus:border-[var(--green-600)] text-[var(--black)]"
                     />
                   </div>
                   <div>
@@ -1926,7 +1926,7 @@ export default function Billing() {
                       placeholder="Street, City, State, Pincode"
                       value={customerAddress}
                       onChange={(e) => setCustomerAddress(e.target.value)}
-                      className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-xl bg-white outline-none focus:border-[#5BF07B] text-[var(--black)]"
+                      className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-xl bg-white outline-none focus:border-[var(--green-600)] text-[var(--black)]"
                     />
                   </div>
                 </div>
@@ -1966,7 +1966,7 @@ export default function Billing() {
                       onFocus={() => {
                         if (productSearchQuery.trim()) setShowProductSearchResults(true);
                       }}
-                      className="w-full h-10 pl-9 pr-16 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition bg-white text-[var(--black)] placeholder-[#7C7F8A]/60 shadow-2xs"
+                      className="w-full h-10 pl-9 pr-16 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)] placeholder-[#7C7F8A]/60 shadow-2xs"
                     />
                     <div className="absolute right-2 flex items-center gap-1">
                       {productSearchQuery && (
@@ -2000,7 +2000,7 @@ export default function Billing() {
                         className="fixed inset-0 z-20"
                         onClick={() => setShowProductSearchResults(false)}
                       />
-                      <div className="absolute left-0 right-0 mt-1.5 bg-white rounded-xl shadow-fintech border border-[var(--border)] z-30 max-h-64 overflow-y-auto divide-y divide-[#E7E8EC]">
+                      <div className="absolute left-0 right-0 mt-1.5 bg-white rounded-xl shadow-fintech border border-[var(--border)] z-30 max-h-64 overflow-y-auto divide-y divide-[var(--border)]">
                         {filteredProducts.length === 0 ? (
                           <div className="p-3 text-center text-xs text-[var(--text-secondary)]">
                             No matching catalog products found.
@@ -2082,7 +2082,7 @@ export default function Billing() {
               {/* 2. Product Table or Empty State */}
               {items.length === 0 ? (
                 <div className="py-12 px-4 text-center border border-dashed border-[var(--border)] rounded-2xl bg-[var(--surface-soft)] space-y-3">
-                  <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] border border-[#12151C] text-[var(--green-600)] flex items-center justify-center mx-auto shadow-xs">
+                  <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] border border-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mx-auto shadow-xs">
                     <ShoppingBag size={20} />
                   </div>
                   <div>
@@ -2201,7 +2201,7 @@ export default function Billing() {
                                   updated[idx].hsn = e.target.value;
                                   setItems(updated);
                                 }}
-                                className="w-16 h-7 text-center font-mono text-[11px] border border-[var(--border)] rounded-lg outline-none focus:border-[#5BF07B] bg-white text-[var(--black)] placeholder-[#7C7F8A]/60"
+                                className="w-16 h-7 text-center font-mono text-[11px] border border-[var(--border)] rounded-lg outline-none focus:border-[var(--green-600)] bg-white text-[var(--black)] placeholder-[#7C7F8A]/60"
                               />
                             </td>
 
@@ -2287,7 +2287,7 @@ export default function Billing() {
                                   updated[idx].unit = e.target.value;
                                   setItems(updated);
                                 }}
-                                className="h-7 px-1.5 text-[11px] font-medium border border-[var(--border)] rounded-lg bg-white outline-none focus:border-[#5BF07B] text-[var(--black)] text-center capitalize cursor-pointer"
+                                className="h-7 px-1.5 text-[11px] font-medium border border-[var(--border)] rounded-lg bg-white outline-none focus:border-[var(--green-600)] text-[var(--black)] text-center capitalize cursor-pointer"
                               >
                                 <option value="piece">Pcs</option>
                                 <option value="kg">kg</option>
@@ -2315,7 +2315,7 @@ export default function Billing() {
                                   updated[idx].rate = Math.max(0, Number(e.target.value));
                                   setItems(updated);
                                 }}
-                                className="w-20 h-7 px-2 border border-[var(--border)] rounded-lg text-right font-mono font-medium text-[var(--black)] outline-none focus:border-[#5BF07B] bg-white text-xs"
+                                className="w-20 h-7 px-2 border border-[var(--border)] rounded-lg text-right font-mono font-medium text-[var(--black)] outline-none focus:border-[var(--green-600)] bg-white text-xs"
                               />
                             </td>
 
@@ -2338,7 +2338,7 @@ export default function Billing() {
                                   updated[idx].discount = Number(((gross * pct) / 100).toFixed(2));
                                   setItems(updated);
                                 }}
-                                className="w-14 h-7 px-1 border border-[var(--border)] rounded-lg text-center font-mono text-[var(--black)] outline-none focus:border-[#5BF07B] bg-white text-xs"
+                                className="w-14 h-7 px-1 border border-[var(--border)] rounded-lg text-center font-mono text-[var(--black)] outline-none focus:border-[var(--green-600)] bg-white text-xs"
                               />
                             </td>
 
@@ -2355,7 +2355,7 @@ export default function Billing() {
                                   updated[idx].gstRate = r;
                                   setItems(updated);
                                 }}
-                                className="h-7 px-1.5 border border-[var(--border)] rounded-lg text-center font-mono font-medium text-[var(--black)] outline-none focus:border-[#5BF07B] bg-white text-xs cursor-pointer"
+                                className="h-7 px-1.5 border border-[var(--border)] rounded-lg text-center font-mono font-medium text-[var(--black)] outline-none focus:border-[var(--green-600)] bg-white text-xs cursor-pointer"
                               >
                                 <option value="0">0%</option>
                                 <option value="3">3%</option>
@@ -2504,7 +2504,7 @@ export default function Billing() {
                       type="date"
                       value={quotationValidityDate}
                       onChange={(e) => setQuotationValidityDate(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition bg-white text-[var(--black)]"
+                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)]"
                     />
                   </div>
 
@@ -2516,7 +2516,7 @@ export default function Billing() {
                     <select
                       value={quotationStatus}
                       onChange={(e) => setQuotationStatus(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition bg-white text-[var(--black)]"
+                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)]"
                     >
                       <option value="DRAFT">Draft</option>
                       <option value="SENT">Sent to Customer</option>
@@ -2536,7 +2536,7 @@ export default function Billing() {
                       placeholder="e.g. Quotation valid for 15 days from date of issue."
                       value={quotationNotes}
                       onChange={(e) => setQuotationNotes(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition bg-white text-[var(--black)]"
+                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)]"
                     />
                   </div>
 
@@ -2550,7 +2550,7 @@ export default function Billing() {
                       placeholder="Commercial terms, payment requirements, delivery timeline..."
                       value={quotationTerms}
                       onChange={(e) => setQuotationTerms(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition bg-white text-[var(--black)] resize-none"
+                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)] resize-none"
                     />
                   </div>
                 </div>
@@ -2587,7 +2587,7 @@ export default function Billing() {
                     type="button"
                     onClick={() => handleQuickPayment("Cash", "Paid")}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer border ${paymentMode === "Cash" && paymentStatus === "Paid"
-                      ? "bg-[var(--green-700)] text-[var(--white)] border-[#12151C] shadow-fintech"
+                      ? "bg-[var(--green-700)] text-[var(--white)] border-[var(--green-700)] shadow-fintech"
                       : "bg-white text-[var(--black)] border-[var(--border)] hover:bg-[#EDEDEF]"
                       }`}
                   >
@@ -2598,7 +2598,7 @@ export default function Billing() {
                     type="button"
                     onClick={() => handleQuickPayment("UPI", "Paid")}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer border ${paymentMode === "UPI" && paymentStatus === "Paid"
-                      ? "bg-[var(--green-700)] text-[var(--white)] border-[#12151C] shadow-fintech"
+                      ? "bg-[var(--green-700)] text-[var(--white)] border-[var(--green-700)] shadow-fintech"
                       : "bg-white text-[var(--black)] border-[var(--border)] hover:bg-[#EDEDEF]"
                       }`}
                   >
@@ -2610,7 +2610,7 @@ export default function Billing() {
                     onClick={() => setShowUpiModal(true)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer shadow-xs"
                   >
-                    <QrCode size={14} className="text-[#12151C]" />
+                    <QrCode size={14} className="text-[var(--green-700)]" />
                     <span>Request UPI (QR)</span>
                   </button>
 
@@ -2639,7 +2639,7 @@ export default function Billing() {
                         if (val === "Paid") setAmountReceived(grandTotal);
                         else if (val === "Unpaid") setAmountReceived(0);
                       }}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl bg-white outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)]"
+                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl bg-white outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                     >
                       <option value="Paid">Fully Paid</option>
                       <option value="Partially Paid">Partially Paid</option>
@@ -2655,7 +2655,7 @@ export default function Billing() {
                     <select
                       value={paymentMode}
                       onChange={(e) => setPaymentMode(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl bg-white outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)]"
+                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl bg-white outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                     >
                       <option value="Cash">Cash</option>
                       <option value="UPI">UPI / QR</option>
@@ -2675,7 +2675,7 @@ export default function Billing() {
                       step="0.01"
                       value={amountReceived}
                       onChange={(e) => setAmountReceived(Number(e.target.value))}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl font-mono font-medium outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 bg-white text-[var(--black)]"
+                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-xl font-mono font-medium outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 bg-white text-[var(--black)]"
                     />
                   </div>
                 </div>
@@ -3083,7 +3083,7 @@ export default function Billing() {
                     <select
                       value={itemForm.productId}
                       onChange={(e) => handleProductSelectChange(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                     >
                       <option value="">-- Custom line item --</option>
                       {availableProducts.map((p) => {
@@ -3108,7 +3108,7 @@ export default function Billing() {
                     placeholder="e.g. Basmati Rice 5kg or Service Fee"
                     value={itemForm.name}
                     onChange={(e) => setItemForm({ ...itemForm, name: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                   />
                 </div>
 
@@ -3120,7 +3120,7 @@ export default function Billing() {
                       placeholder="e.g. 1904"
                       value={itemForm.hsn}
                       onChange={(e) => setItemForm({ ...itemForm, hsn: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] font-mono bg-white text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] font-mono bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                     />
                   </div>
                   <div>
@@ -3145,7 +3145,7 @@ export default function Billing() {
                           setItemForm({ ...itemForm, quantity: 1 });
                         }
                       }}
-                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] font-semibold bg-white text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] font-semibold bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                     />
                   </div>
                 </div>
@@ -3170,7 +3170,7 @@ export default function Billing() {
                           setItemForm({ ...itemForm, rate: 0 });
                         }
                       }}
-                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] font-mono bg-white text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] font-mono bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                     />
                   </div>
 
@@ -3190,7 +3190,7 @@ export default function Billing() {
                           setItemForm({ ...itemForm, discount: 0 });
                         }
                       }}
-                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] font-mono bg-white text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] font-mono bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                     />
                   </div>
 
@@ -3211,7 +3211,7 @@ export default function Billing() {
                           setItemForm({ ...itemForm, taxRate: 0 });
                         }
                       }}
-                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] font-mono font-semibold bg-white text-[var(--black)] outline-none focus:border-[#5BF07B]"
+                      className="w-full px-3 py-2 rounded-xl border border-[var(--border)] font-mono font-semibold bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)]"
                     />
                     <div className="flex flex-wrap gap-1 mt-1.5">
                       {[0, 5, 12, 18, 28].map((rate) => (
@@ -3335,7 +3335,7 @@ export default function Billing() {
             <div className="relative w-full max-w-lg bg-white rounded-2xl p-6 shadow-2xl border border-[#E5E5EA] space-y-5 animate-in zoom-in-95">
               <div className="flex items-start justify-between pb-3.5 border-b border-[#E5E5EA]">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center">
                     <CheckCircle2 size={22} />
                   </div>
                   <div>
@@ -3357,7 +3357,7 @@ export default function Billing() {
               </div>
 
               {/* Quotation Quick Details Card */}
-              <div className="p-4 bg-purple-50/60 rounded-xl border border-purple-100 text-xs space-y-1.5">
+              <div className="p-4 bg-[var(--surface-soft)]/60 rounded-xl border border-[var(--border)] text-xs space-y-1.5">
                 <div className="flex justify-between text-purple-950">
                   <span className="font-medium">Quotation Number:</span>
                   <strong className="font-mono">{savedQuotationRecord.quotationNumber}</strong>
@@ -3376,7 +3376,7 @@ export default function Billing() {
                 </div>
                 <div className="flex justify-between text-purple-950">
                   <span className="font-medium">Current Status:</span>
-                  <span className="font-semibold px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px]">
+                  <span className="font-semibold px-2 py-0.5 rounded bg-[var(--surface-soft)] text-[var(--black)] text-[10px]">
                     {quotationStatus}
                   </span>
                 </div>
@@ -3391,7 +3391,7 @@ export default function Billing() {
                     setShowQuotationActionsModal(false);
                     setShowInvoiceModal(true);
                   }}
-                  className="p-3 rounded-xl border border-[var(--border)] hover:border-[#12151C] bg-white hover:bg-[#EDEDEF] transition cursor-pointer text-left flex items-center gap-3 group"
+                  className="p-3 rounded-xl border border-[var(--border)] hover:border-[var(--green-700)] bg-white hover:bg-[#EDEDEF] transition cursor-pointer text-left flex items-center gap-3 group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-[var(--green-700)] text-[var(--green-600)] transition flex items-center justify-center shrink-0">
                     <Eye size={16} />
@@ -3409,9 +3409,9 @@ export default function Billing() {
                     setShowQuotationActionsModal(false);
                     setShowInvoiceModal(true);
                   }}
-                  className="p-3 rounded-xl border border-[#E5E5EA] hover:border-purple-600 bg-white hover:bg-[#F5F5F7] transition cursor-pointer text-left flex items-center gap-3 group"
+                  className="p-3 rounded-xl border border-[#E5E5EA] hover:border-[var(--border)] bg-white hover:bg-[#F5F5F7] transition cursor-pointer text-left flex items-center gap-3 group"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-700 group-hover:bg-purple-600 group-hover:text-white transition flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--surface-soft)] text-[var(--black)] group-hover:bg-[var(--green-700)] group-hover:text-white transition flex items-center justify-center shrink-0">
                     <Printer size={16} />
                   </div>
                   <div>

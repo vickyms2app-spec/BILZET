@@ -397,7 +397,7 @@ export default function JoinTeam() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold transition cursor-pointer shadow-xs active:scale-95 shrink-0 self-start sm:self-center border border-[#12151C]"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold transition cursor-pointer shadow-xs active:scale-95 shrink-0 self-start sm:self-center border border-[var(--green-700)]"
               aria-label="Copy verified account email"
             >
               {copiedEmail ? (

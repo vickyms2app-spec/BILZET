@@ -142,7 +142,7 @@ export default function UpiPaymentModal({
             {/* QR Code Card */}
             <div className="flex flex-col items-center justify-center p-4 rounded-[22px] bg-white border border-[var(--border)] shadow-2xs">
               <canvas ref={canvasRef} className="rounded-xl shadow-xs" />
-              <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] px-3 py-1 rounded-full border border-[#5BF07B]/30">
+              <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] px-3 py-1 rounded-full border border-[var(--green-600)]/30">
                 <span className="w-2 h-2 rounded-full bg-[var(--green-600)] animate-pulse" />
                 <span>Active Dynamic UPI QR Code</span>
               </div>
@@ -176,7 +176,7 @@ export default function UpiPaymentModal({
                 placeholder="e.g. 427819827361"
                 value={utrNumber}
                 onChange={(e) => setUtrNumber(e.target.value)}
-                className="w-full px-4 py-2.5 text-xs rounded-full border border-[var(--border)] bg-white text-[var(--black)] font-mono outline-none focus:border-[#12151C]"
+                className="w-full px-4 py-2.5 text-xs rounded-full border border-[var(--border)] bg-white text-[var(--black)] font-mono outline-none focus:border-[var(--green-700)]"
               />
             </div>
 

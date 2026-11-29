@@ -635,7 +635,7 @@ export default function RegisterShop() {
                         completedSteps.has(1) && currentStep !== 1
                           ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
                           : currentStep === 1
-                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[#12151C]/15 shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[var(--green-700)]/15 shadow-xs"
                           : "bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
@@ -660,7 +660,7 @@ export default function RegisterShop() {
                   {/* Connecting Line 1 */}
                   <div
                     className={`flex-1 h-0.5 mx-3 sm:mx-4 transition-colors duration-300 ${
-                      completedSteps.has(1) ? "bg-[var(--green-700)]" : "bg-[#E7E8EC]"
+                      completedSteps.has(1) ? "bg-[var(--green-700)]" : "bg-[var(--border)]"
                     }`}
                   />
 
@@ -678,7 +678,7 @@ export default function RegisterShop() {
                         completedSteps.has(2) && currentStep !== 2
                           ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
                           : currentStep === 2
-                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[#12151C]/15 shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[var(--green-700)]/15 shadow-xs"
                           : "bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
@@ -703,7 +703,7 @@ export default function RegisterShop() {
                   {/* Connecting Line 2 */}
                   <div
                     className={`flex-1 h-0.5 mx-3 sm:mx-4 transition-colors duration-300 ${
-                      completedSteps.has(2) ? "bg-[var(--green-700)]" : "bg-[#E7E8EC]"
+                      completedSteps.has(2) ? "bg-[var(--green-700)]" : "bg-[var(--border)]"
                     }`}
                   />
 
@@ -714,7 +714,7 @@ export default function RegisterShop() {
                         completedSteps.has(3)
                           ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
                           : currentStep === 3
-                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[#12151C]/15 shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[var(--green-700)]/15 shadow-xs"
                           : "bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
@@ -768,7 +768,7 @@ export default function RegisterShop() {
                         onChange={(e) => handleChange("shopName", e.target.value)}
                         placeholder="e.g. Apollo Supermarket or Apex Retail"
                         className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                          errors.shopName ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-blue-600 bg-white"
+                          errors.shopName ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                     </div>
@@ -792,7 +792,7 @@ export default function RegisterShop() {
                           id="field-businessType"
                           value={formData.businessType}
                           onChange={(e) => handleChange("businessType", e.target.value)}
-                          className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition appearance-none cursor-pointer"
+                          className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition appearance-none cursor-pointer"
                         >
                           {BUSINESS_TYPES.map((bt) => (
                             <option key={bt.value} value={bt.value}>
@@ -813,7 +813,7 @@ export default function RegisterShop() {
                           id="field-state"
                           value={formData.state}
                           onChange={(e) => handleStateChange(e.target.value)}
-                          className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition appearance-none cursor-pointer"
+                          className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition appearance-none cursor-pointer"
                         >
                           {INDIAN_STATES.map((st) => (
                             <option key={st.code} value={st.name}>
@@ -840,7 +840,7 @@ export default function RegisterShop() {
                           onChange={(e) => handleChange("ownerName", e.target.value)}
                           placeholder="e.g. Karthi Kevan"
                           className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                            errors.ownerName ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-blue-600 bg-white"
+                            errors.ownerName ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
                           }`}
                         />
                       </div>
@@ -865,7 +865,7 @@ export default function RegisterShop() {
                           onChange={(e) => handleChange("phone", e.target.value)}
                           placeholder="9876543210"
                           className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                            errors.phone ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-blue-600 bg-white"
+                            errors.phone ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
                           }`}
                         />
                       </div>
@@ -892,7 +892,7 @@ export default function RegisterShop() {
                         onChange={(e) => handleChange("email", e.target.value)}
                         placeholder="store@business.com"
                         className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                          errors.email ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-blue-600 bg-white"
+                          errors.email ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                     </div>
@@ -939,7 +939,7 @@ export default function RegisterShop() {
                         onClick={() => handleChange("isGstRegistered", true)}
                         className={`p-3.5 rounded-xl border text-left transition cursor-pointer flex items-start gap-3 ${
                           formData.isGstRegistered
-                            ? "border-blue-600 bg-[var(--green-50)]/40 shadow-2xs"
+                            ? "border-[var(--green-700)] bg-[var(--green-50)]/40 shadow-2xs"
                             : "border-slate-200 hover:border-slate-300 bg-white"
                         }`}
                       >
@@ -965,7 +965,7 @@ export default function RegisterShop() {
                         }}
                         className={`p-3.5 rounded-xl border text-left transition cursor-pointer flex items-start gap-3 ${
                           !formData.isGstRegistered
-                            ? "border-blue-600 bg-[var(--green-50)]/40 shadow-2xs"
+                            ? "border-[var(--green-700)] bg-[var(--green-50)]/40 shadow-2xs"
                             : "border-slate-200 hover:border-slate-300 bg-white"
                         }`}
                       >
@@ -1004,7 +1004,7 @@ export default function RegisterShop() {
                         onChange={(e) => handleChange("gstin", e.target.value.toUpperCase())}
                         placeholder={`e.g. ${formData.stateCode}AAAAA0000A1Z5`}
                         className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs font-mono tracking-wider text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 uppercase transition ${
-                          errors.gstin ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-blue-600 bg-white"
+                          errors.gstin ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                     </div>
@@ -1033,7 +1033,7 @@ export default function RegisterShop() {
                         onChange={(e) => handleChange("address", e.target.value)}
                         placeholder="Shop No., Street Name, Commercial Complex / Area"
                         className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                          errors.address ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-blue-600 bg-white"
+                          errors.address ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                     </div>
@@ -1058,7 +1058,7 @@ export default function RegisterShop() {
                         onChange={(e) => handleChange("city", e.target.value)}
                         placeholder="e.g. Coimbatore"
                         className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                          errors.city ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-blue-600 bg-white"
+                          errors.city ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                       {errors.city && (
@@ -1078,7 +1078,7 @@ export default function RegisterShop() {
                         value={formData.district}
                         onChange={(e) => handleChange("district", e.target.value)}
                         placeholder="e.g. Coimbatore"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition"
                       />
                     </div>
 
@@ -1094,7 +1094,7 @@ export default function RegisterShop() {
                         onChange={(e) => handleChange("pinCode", e.target.value.replace(/\D/g, ""))}
                         placeholder="641001"
                         className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition ${
-                          errors.pinCode ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-blue-600 bg-white"
+                          errors.pinCode ? "border-rose-300 bg-rose-50/20 focus:border-rose-500" : "border-slate-200 focus:border-[var(--green-700)] bg-white"
                         }`}
                       />
                       {errors.pinCode && (
@@ -1264,7 +1264,7 @@ export default function RegisterShop() {
                         errors.termsAccepted
                           ? "border-rose-300 bg-rose-50/30"
                           : formData.termsAccepted
-                          ? "border-blue-300 bg-[var(--green-50)]/20"
+                          ? "border-[var(--green-600)]/30 bg-[var(--green-50)]/20"
                           : "border-slate-200 hover:border-slate-300 bg-white"
                       }`}
                     >

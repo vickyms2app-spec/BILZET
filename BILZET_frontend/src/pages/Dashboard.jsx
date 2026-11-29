@@ -1322,7 +1322,7 @@ export default function Dashboard() {
             <span>Total Billed: â‚¹12,45,850.00</span>
           </div>
 
-          <div className="h-3.5 w-full rounded-full bg-[#E7E8EC] overflow-hidden flex">
+          <div className="h-3.5 w-full rounded-full bg-[var(--border)] overflow-hidden flex">
             <div
               className="h-full bg-[var(--green-600)]"
               style={{ width: "72%" }}
@@ -1409,7 +1409,7 @@ export default function Dashboard() {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E7E8EC]">
+            <tbody className="divide-y divide-[var(--border)]">
               {filteredInvoices.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-10 text-center text-xs text-[var(--text-secondary)]">
@@ -1612,7 +1612,7 @@ export default function Dashboard() {
                     <span className="font-medium text-[var(--black)]">{item.label}</span>
                     <span className="font-bold font-mono text-[var(--black)]">{item.amount}</span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-[#E7E8EC] overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden">
                     <div className={`h-full ${item.color} rounded-full`} style={{ width: `${item.pct}%` }} />
                   </div>
                 </div>
@@ -1855,7 +1855,7 @@ export default function Dashboard() {
             <div className="grid grid-cols-2 gap-2">
               <label
                 className={`flex items-center gap-2 p-2 rounded-xl border cursor-pointer ${productForm.pricingMethod === "INCLUSIVE"
-                  ? "bg-[var(--green-100)] border-[#5BF07B] text-[var(--green-800)] font-bold"
+                  ? "bg-[var(--green-100)] border-[var(--green-600)] text-[var(--green-800)] font-bold"
                   : "bg-white border-[var(--border)] text-[var(--text-secondary)]"
                   }`}
               >
@@ -1870,7 +1870,7 @@ export default function Dashboard() {
 
               <label
                 className={`flex items-center gap-2 p-2 rounded-xl border cursor-pointer ${productForm.pricingMethod === "EXCLUSIVE"
-                  ? "bg-[var(--green-100)] border-[#5BF07B] text-[var(--green-800)] font-bold"
+                  ? "bg-[var(--green-100)] border-[var(--green-600)] text-[var(--green-800)] font-bold"
                   : "bg-white border-[var(--border)] text-[var(--text-secondary)]"
                   }`}
               >

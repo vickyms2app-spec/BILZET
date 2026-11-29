@@ -439,15 +439,15 @@ export default function BarcodeScannerModal({
               {/* Viewfinder Overlay with Darkened Vignette */}
               <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
                 {/* Centered Barcode Scanning Frame */}
-                <div className="w-64 h-40 sm:w-72 sm:h-44 border-2 border-[#5BF07B]/80 rounded-2xl relative shadow-[0_0_24px_rgba(91,240,123,0.35)] overflow-hidden">
+                <div className="w-64 h-40 sm:w-72 sm:h-44 border-2 border-[var(--green-600)]/80 rounded-2xl relative shadow-[0_0_24px_rgba(91,240,123,0.35)] overflow-hidden">
                   {/* Animated Laser Scanning Line */}
-                  <div className="absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-[#5BF07B] to-transparent shadow-[0_0_12px_#5BF07B] animate-scan-laser pointer-events-none" />
+                  <div className="absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-[var(--green-600)] to-transparent shadow-[0_0_12px_var(--green-600)] animate-scan-laser pointer-events-none" />
 
                   {/* Corner Target Accents */}
-                  <span className="absolute -top-1 -left-1 w-4 h-4 border-t-3 border-l-3 border-[#5BF07B] rounded-tl-sm" />
-                  <span className="absolute -top-1 -right-1 w-4 h-4 border-t-3 border-r-3 border-[#5BF07B] rounded-tr-sm" />
-                  <span className="absolute -bottom-1 -left-1 w-4 h-4 border-b-3 border-l-3 border-[#5BF07B] rounded-bl-sm" />
-                  <span className="absolute -bottom-1 -right-1 w-4 h-4 border-b-3 border-r-3 border-[#5BF07B] rounded-br-sm" />
+                  <span className="absolute -top-1 -left-1 w-4 h-4 border-t-3 border-l-3 border-[var(--green-600)] rounded-tl-sm" />
+                  <span className="absolute -top-1 -right-1 w-4 h-4 border-t-3 border-r-3 border-[var(--green-600)] rounded-tr-sm" />
+                  <span className="absolute -bottom-1 -left-1 w-4 h-4 border-b-3 border-l-3 border-[var(--green-600)] rounded-bl-sm" />
+                  <span className="absolute -bottom-1 -right-1 w-4 h-4 border-b-3 border-r-3 border-[var(--green-600)] rounded-br-sm" />
                 </div>
               </div>
 
@@ -460,7 +460,7 @@ export default function BarcodeScannerModal({
                     onClick={toggleTorch}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition shadow-md backdrop-blur-md cursor-pointer ${
                       torchOn
-                        ? "bg-[var(--green-600)] text-[var(--green-800)] border border-[#5BF07B]"
+                        ? "bg-[var(--green-600)] text-[var(--green-800)] border border-[var(--green-600)]"
                         : "bg-black/60 text-white border border-white/20 hover:bg-black/80"
                     }`}
                     title={torchOn ? "Turn Flashlight OFF" : "Turn Flashlight ON"}
@@ -570,7 +570,7 @@ export default function BarcodeScannerModal({
                   placeholder="Type barcode (e.g. 8901030383742) or scan with USB gun..."
                   value={manualCode}
                   onChange={(e) => setManualCode(e.target.value)}
-                  className="w-full pl-8 pr-3 py-2 text-xs bg-white border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono font-medium text-[var(--black)] transition"
+                  className="w-full pl-8 pr-3 py-2 text-xs bg-white border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono font-medium text-[var(--black)] transition"
                 />
               </div>
               <button

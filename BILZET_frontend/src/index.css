@@ -707,14 +707,10 @@ main,
 
 .dark,
 .dark body,
-.dark #root,
-.dark [class*="dark:bg-"] {
-  background-color: var(--surface-soft) !important;
-  color: var(--black) !important;
+.dark #root {
+  background-color: var(--surface-soft);
+  color: var(--black);
 }
-
-[class*="dark:text-"] { color: var(--black) !important; }
-[class*="dark:border-"] { border-color: var(--border) !important; }
 
 /* Redirect legacy blue/indigo classes to Black + White + Green */
 .text-blue-600, .text-blue-700, .text-blue-800,

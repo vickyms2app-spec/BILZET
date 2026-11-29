@@ -926,7 +926,7 @@ export default function CaConnect() {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] border border-indigo-200 text-indigo-700 grid place-items-center font-black text-sm shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] border border-[var(--border)] text-[var(--black)] grid place-items-center font-black text-sm shrink-0">
                             {(caUser.name || "CA").slice(0, 2).toUpperCase()}
                           </div>
                           <div>
@@ -986,7 +986,7 @@ export default function CaConnect() {
                             perms.map((p) => (
                               <span
                                 key={p}
-                                className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--green-50)] border border-indigo-100 text-indigo-700 font-medium capitalize"
+                                className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--green-50)] border border-[var(--border)] text-[var(--black)] font-medium capitalize"
                               >
                                 {p}
                               </span>
@@ -1073,7 +1073,7 @@ export default function CaConnect() {
                         );
                       } else if (isDeclined) {
                         statusBadge = (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-800 border border-purple-200">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
                             Declined
                           </span>
                         );
@@ -1211,7 +1211,7 @@ export default function CaConnect() {
                 Every bill movement, partial payment, product return, credit note, and GST adjustment is permanently logged and visible to your authorized CA.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--green-50)] text-indigo-700 border border-indigo-200">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--green-50)] text-[var(--black)] border border-[var(--border)]">
               <ShieldCheck size={13} /> PostgreSQL Immutable Ledger
             </span>
           </div>
@@ -1260,7 +1260,7 @@ export default function CaConnect() {
                                 : isPay
                                 ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                 : isRet
-                                ? "bg-purple-50 text-purple-700 border border-purple-200"
+                                ? "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]"
                                 : isVoid
                                 ? "bg-rose-50 text-rose-700 border border-rose-200"
                                 : "bg-slate-100 text-slate-700 border border-slate-200"
@@ -1331,7 +1331,7 @@ export default function CaConnect() {
 
                         <td className="py-3.5 px-4 text-[11px]">
                           {d.creditNoteNumber && (
-                            <div className="text-purple-700 font-semibold">
+                            <div className="text-[var(--black)] font-semibold">
                               CN #{d.creditNoteNumber} (GST Adj: â‚¹{Number(d.gstAdjustment || 0).toFixed(2)})
                             </div>
                           )}
@@ -1553,7 +1553,7 @@ export default function CaConnect() {
                             <CheckCircle2 size={20} className="text-[var(--green-700)] shrink-0" />
                             <h4 className="font-bold text-sm">Invitation Created with Secure Token</h4>
                           </div>
-                          <p className="text-xs text-blue-800 leading-relaxed">
+                          <p className="text-xs text-[var(--green-800)] leading-relaxed">
                             The invitation has been successfully created for <strong>{targetEmail}</strong>.
                             You can share the secure single-use access link directly via Email, WhatsApp, or by copying the link below.
                           </p>
@@ -1664,7 +1664,7 @@ export default function CaConnect() {
                         placeholder="auditor@cafirm.in"
                         value={inviteEmail}
                         onChange={(e) => setInviteEmail(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 font-medium"
+                        className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-[var(--border)] focus:ring-2 focus:ring-indigo-500/10 font-medium"
                       />
                     </div>
                     <div>
@@ -1676,7 +1676,7 @@ export default function CaConnect() {
                         placeholder="e.g. Ramesh &amp; Associates, CA"
                         value={inviteName}
                         onChange={(e) => setInviteName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 font-medium"
+                        className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-[var(--border)] focus:ring-2 focus:ring-indigo-500/10 font-medium"
                       />
                     </div>
                   </div>
@@ -1692,7 +1692,7 @@ export default function CaConnect() {
                         placeholder="e.g. Please audit Q3 sales and GSTR-1 filings."
                         value={inviteMessage}
                         onChange={(e) => setInviteMessage(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 font-medium"
+                        className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-[var(--border)] focus:ring-2 focus:ring-indigo-500/10 font-medium"
                       />
                     </div>
                     <div>
@@ -1702,7 +1702,7 @@ export default function CaConnect() {
                       <select
                         value={inviteExpiryHours}
                         onChange={(e) => setInviteExpiryHours(Number(e.target.value))}
-                        className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-indigo-500 font-medium bg-white"
+                        className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-[var(--border)] font-medium bg-white"
                       >
                         <option value={24}>24 Hours (1 Day)</option>
                         <option value={72}>72 Hours (3 Days)</option>
@@ -1747,7 +1747,7 @@ export default function CaConnect() {
                             onClick={() => togglePermission(p.id)}
                             className={`p-2.5 rounded-xl border cursor-pointer transition flex items-start gap-2.5 select-none ${
                               isChecked
-                                ? "bg-white border-indigo-200 shadow-2xs"
+                                ? "bg-white border-[var(--border)] shadow-2xs"
                                 : "bg-transparent border-transparent hover:bg-slate-100"
                             }`}
                           >

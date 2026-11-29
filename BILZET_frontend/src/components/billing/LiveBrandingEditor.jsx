@@ -112,7 +112,7 @@ export default function LiveBrandingEditor({
               <button
                 type="button"
                 onClick={() => logoInputRef.current?.click()}
-                className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[var(--green-50)] text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer flex items-center gap-1.5"
+                className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[var(--green-50)] text-[var(--black)] hover:bg-[var(--surface-soft)] border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5"
               >
                 <Upload size={12} />
                 <span>{hasLogo ? "Replace Logo" : "Upload Logo"}</span>
@@ -235,7 +235,7 @@ export default function LiveBrandingEditor({
               <button
                 type="button"
                 onClick={() => signatureInputRef.current?.click()}
-                className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[var(--green-50)] text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer flex items-center gap-1.5"
+                className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[var(--green-50)] text-[var(--black)] hover:bg-[var(--surface-soft)] border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5"
               >
                 <Upload size={12} />
                 <span>{hasSignature ? "Replace Signature" : "Upload Signature"}</span>
@@ -334,7 +334,7 @@ export default function LiveBrandingEditor({
                 value={settings.authorizedPerson || ""}
                 onChange={(e) => onUpdateDraft({ authorizedPerson: e.target.value })}
                 placeholder="e.g. Rajesh Kumar"
-                className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)]"
               />
             </div>
             <div>
@@ -346,7 +346,7 @@ export default function LiveBrandingEditor({
                 value={settings.signatoryLabel ?? "Authorized Signatory"}
                 onChange={(e) => onUpdateDraft({ signatoryLabel: e.target.value })}
                 placeholder="Authorized Signatory"
-                className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)]"
               />
             </div>
           </div>

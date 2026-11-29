@@ -355,7 +355,7 @@ export default function SmsMarketing() {
           >
             <RefreshCw
               size={14}
-              className={refreshing ? "animate-spin text-[#12151C]" : "text-[var(--text-secondary)]"}
+              className={refreshing ? "animate-spin text-[var(--green-700)]" : "text-[var(--text-secondary)]"}
             />
           </button>
 
@@ -402,7 +402,7 @@ export default function SmsMarketing() {
         <div className="bg-white p-3.5 rounded-xl border border-[#E5E5EA] shadow-2xs">
           <div className="flex items-center justify-between text-[#86868B] mb-1">
             <span className="text-[12px] font-medium">Total Campaigns</span>
-            <MessageSquare size={14} className="text-[#12151C]" />
+            <MessageSquare size={14} className="text-[var(--green-700)]" />
           </div>
           <div className="text-2xl font-semibold text-[#1D1D1F] font-mono tracking-tight">
             {totalCampaigns}
@@ -503,7 +503,7 @@ export default function SmsMarketing() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by name or contentâ€¦"
-                    className="w-full pl-7 pr-3 py-1.5 text-xs rounded-lg border border-[#E5E5EA] bg-white text-[#1D1D1F] outline-none focus:border-[#5BF07B] transition"
+                    className="w-full pl-7 pr-3 py-1.5 text-xs rounded-lg border border-[#E5E5EA] bg-white text-[#1D1D1F] outline-none focus:border-[var(--green-600)] transition"
                   />
                 </div>
 
@@ -513,7 +513,7 @@ export default function SmsMarketing() {
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="px-2.5 py-1.5 rounded-lg border border-[#E5E5EA] bg-white text-xs font-medium text-[#1D1D1F] cursor-pointer outline-none focus:border-[#5BF07B] transition"
+                    className="px-2.5 py-1.5 rounded-lg border border-[#E5E5EA] bg-white text-xs font-medium text-[#1D1D1F] cursor-pointer outline-none focus:border-[var(--green-600)] transition"
                   >
                     <option value="ALL">All Statuses</option>
                     <option value="SENT">Sent</option>
@@ -545,7 +545,7 @@ export default function SmsMarketing() {
             {/* Table */}
             {loading ? (
               <div className="py-20 flex flex-col items-center justify-center text-[var(--text-secondary)] gap-2.5">
-                <Loader2 size={24} className="animate-spin text-[#12151C]" />
+                <Loader2 size={24} className="animate-spin text-[var(--green-700)]" />
                 <p className="text-xs font-medium text-[var(--text-secondary)]">Loading campaignsâ€¦</p>
               </div>
             ) : filteredCampaigns.length === 0 ? (
@@ -742,7 +742,7 @@ export default function SmsMarketing() {
               disabled={refreshing}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5EA] bg-white hover:bg-[#F5F5F7] text-xs font-medium text-[#1D1D1F] transition cursor-pointer self-start sm:self-center"
             >
-              <RefreshCw size={12} className={refreshing ? "animate-spin text-[#12151C]" : ""} />
+              <RefreshCw size={12} className={refreshing ? "animate-spin text-[var(--green-700)]" : ""} />
               <span>Refresh Log</span>
             </button>
           </div>
@@ -885,7 +885,7 @@ export default function SmsMarketing() {
                     setCampaignName(e.target.value);
                     if (validationErrors.name) setValidationErrors((prev) => ({ ...prev, name: undefined }));
                   }}
-                  className={`w-full px-3 py-2 bg-white border rounded-xl text-[#1D1D1F] placeholder:text-[#86868B] outline-none focus:border-[#5BF07B] transition ${
+                  className={`w-full px-3 py-2 bg-white border rounded-xl text-[#1D1D1F] placeholder:text-[#86868B] outline-none focus:border-[var(--green-600)] transition ${
                     validationErrors.name ? "border-rose-400 bg-rose-50/20" : "border-[#E5E5EA]"
                   }`}
                 />
@@ -902,7 +902,7 @@ export default function SmsMarketing() {
                 <select
                   value={targetAudience}
                   onChange={(e) => setTargetAudience(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-[#E5E5EA] rounded-xl text-[#1D1D1F] outline-none focus:border-[#5BF07B] transition cursor-pointer"
+                  className="w-full px-3 py-2 bg-white border border-[#E5E5EA] rounded-xl text-[#1D1D1F] outline-none focus:border-[var(--green-600)] transition cursor-pointer"
                 >
                   {segments.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -941,7 +941,7 @@ export default function SmsMarketing() {
                     if (validationErrors.message)
                       setValidationErrors((prev) => ({ ...prev, message: undefined }));
                   }}
-                  className={`w-full p-2.5 bg-white border rounded-xl text-[#1D1D1F] outline-none focus:border-[#5BF07B] transition ${
+                  className={`w-full p-2.5 bg-white border rounded-xl text-[#1D1D1F] outline-none focus:border-[var(--green-600)] transition ${
                     validationErrors.message ? "border-rose-400 bg-rose-50/20" : "border-[#E5E5EA]"
                   }`}
                 />
@@ -970,7 +970,7 @@ export default function SmsMarketing() {
                     if (validationErrors.date)
                       setValidationErrors((prev) => ({ ...prev, date: undefined }));
                   }}
-                  className="w-full sm:w-64 px-3 py-1.5 border border-[#E5E5EA] rounded-xl text-xs text-[#1D1D1F] outline-none focus:border-[#5BF07B]"
+                  className="w-full sm:w-64 px-3 py-1.5 border border-[#E5E5EA] rounded-xl text-xs text-[#1D1D1F] outline-none focus:border-[var(--green-600)]"
                 />
                 {validationErrors.date && (
                   <p className="text-[11px] text-rose-600 font-medium mt-1">{validationErrors.date}</p>
@@ -988,7 +988,7 @@ export default function SmsMarketing() {
                     placeholder="Enter 10-digit mobile number"
                     value={testPhone}
                     onChange={(e) => setTestPhone(e.target.value)}
-                    className="flex-1 px-3 py-1.5 rounded-lg border border-[#E5E5EA] text-xs bg-white text-[#1D1D1F] outline-none focus:border-[#5BF07B]"
+                    className="flex-1 px-3 py-1.5 rounded-lg border border-[#E5E5EA] text-xs bg-white text-[#1D1D1F] outline-none focus:border-[var(--green-600)]"
                   />
                   <button
                     type="button"
@@ -996,7 +996,7 @@ export default function SmsMarketing() {
                     disabled={testSending}
                     className="px-3 py-1.5 rounded-lg border border-[#E5E5EA] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] font-medium text-xs flex items-center gap-1 cursor-pointer disabled:opacity-50"
                   >
-                    {testSending ? <RefreshCw size={12} className="animate-spin text-[#12151C]" /> : <Send size={12} />}
+                    {testSending ? <RefreshCw size={12} className="animate-spin text-[var(--green-700)]" /> : <Send size={12} />}
                     <span>{testSending ? "Sendingâ€¦" : "Test SMS"}</span>
                   </button>
                 </div>

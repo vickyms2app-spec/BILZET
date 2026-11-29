@@ -908,9 +908,9 @@ export default function Plans() {
                 key={p.name}
                 className={`rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-all bg-[var(--white)] relative border ${
                   isTarget
-                    ? "border-2 border-[#12151C] shadow-fintech ring-4 ring-[#5BF07B]/20"
+                    ? "border-2 border-[var(--green-700)] shadow-fintech ring-4 ring-[var(--green-600)]/20"
                     : isCurrent
-                    ? "border-2 border-[#12151C] shadow-fintech ring-2 ring-[#12151C]/10"
+                    ? "border-2 border-[var(--green-700)] shadow-fintech ring-2 ring-[var(--green-700)]/10"
                     : "border-[var(--border)] hover:border-[#C3C5CE] shadow-fintech"
                 }`}
               >
@@ -1068,7 +1068,7 @@ export default function Plans() {
                       {/* Free Column */}
                       <td className="py-3.5 px-6 text-center text-[var(--text-secondary)]">
                         {row.free === "Included" ? (
-                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[#5BF07B]/30">
+                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[var(--green-600)]/30">
                             <Check size={12} className="text-[var(--green-800)]" /> Included
                           </span>
                         ) : row.free === "Locked" ? (
@@ -1083,7 +1083,7 @@ export default function Plans() {
                       {/* Pro Column */}
                       <td className="py-3.5 px-6 text-center text-[var(--black)] bg-[#EDEDEF]/20">
                         {row.pro === "Included" ? (
-                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[#5BF07B]/30">
+                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[var(--green-600)]/30">
                             <Check size={12} className="text-[var(--green-800)]" /> Included
                           </span>
                         ) : row.pro === "Locked" ? (
@@ -1098,7 +1098,7 @@ export default function Plans() {
                       {/* Premium Column */}
                       <td className="py-3.5 px-6 text-center text-[var(--black)] bg-[#EDEDEF]/40">
                         {row.premium.includes("Included") ? (
-                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[#5BF07B]/30">
+                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[var(--green-600)]/30">
                             <Check size={12} className="text-[var(--green-800)]" /> {row.premium}
                           </span>
                         ) : (
@@ -1138,7 +1138,7 @@ export default function Plans() {
                   <th className="py-2.5 px-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E7E8EC]">
+              <tbody className="divide-y divide-[var(--border)]">
                 {subData.payments.map((p, idx) => (
                   <tr key={idx} className="hover:bg-[var(--surface-soft)]">
                     <td className="py-2.5 px-4 font-mono font-medium text-[var(--black)]">{p.id}</td>
@@ -1161,7 +1161,7 @@ export default function Plans() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           6. PRODUCTION BILLING NOTE
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--surface-soft)] border-l-4 border-[#12151C] rounded-r-[20px] border-y border-r border-[var(--border)] p-5 shadow-2xs">
+      <div className="bg-[var(--surface-soft)] border-l-4 border-[var(--green-700)] rounded-r-[20px] border-y border-r border-[var(--border)] p-5 shadow-2xs">
         <h4 className="text-xs font-bold text-[var(--black)] mb-1 font-heading">
           Production billing note
         </h4>

@@ -210,7 +210,7 @@ export default function SuperAdminDashboard() {
                   <th className="py-2.5 px-3">Registered</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E7E8EC]">
+              <tbody className="divide-y divide-[var(--border)]">
                 {data?.recentUsers?.map((u) => (
                   <tr key={u.id} className="hover:bg-[var(--surface-soft)] transition">
                     <td className="py-3 px-3">

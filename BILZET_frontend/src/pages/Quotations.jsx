@@ -71,7 +71,7 @@ const STATUS_CONFIG = {
   SENT: {
     label: "Sent",
     bg: "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30",
-    badge: "bg-blue-100 text-[var(--green-800)]",
+    badge: "bg-[var(--green-50)] text-[var(--green-800)]",
     icon: Send,
   },
   ACCEPTED: {
@@ -645,7 +645,7 @@ export default function Quotations() {
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-slate-400">
-            <RefreshCw className="w-8 h-8 animate-spin mx-auto mb-3 text-blue-500" />
+            <RefreshCw className="w-8 h-8 animate-spin mx-auto mb-3 text-[var(--green-700)]" />
             <p className="text-sm font-medium">Loading quotations & proposals...</p>
           </div>
         ) : filteredQuotations.length === 0 ? (
@@ -810,7 +810,7 @@ export default function Quotations() {
                           <button
                             onClick={(e) => handleConvertToInvoice(quote, e)}
                             disabled={convertingId === (quote.id || quote._id)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--green-50)] hover:bg-blue-100 text-[var(--green-800)] text-xs font-semibold border border-[var(--green-600)]/30 transition-colors shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--green-50)] hover:bg-[var(--green-50)] text-[var(--green-800)] text-xs font-semibold border border-[var(--green-600)]/30 transition-colors shadow-2xs"
                             title="Convert to Sales Tax Invoice"
                           >
                             <span>Convert to Invoice</span>
@@ -921,7 +921,7 @@ export default function Quotations() {
                     required
                     value={form.quotationNumber}
                     onChange={(e) => setForm({ ...form, quotationNumber: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                   />
                 </div>
 
@@ -934,7 +934,7 @@ export default function Quotations() {
                     required
                     value={form.quotationDate}
                     onChange={(e) => setForm({ ...form, quotationDate: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                   />
                 </div>
 
@@ -946,7 +946,7 @@ export default function Quotations() {
                     type="date"
                     value={form.expiryDate}
                     onChange={(e) => setForm({ ...form, expiryDate: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                   />
                 </div>
 
@@ -957,7 +957,7 @@ export default function Quotations() {
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                   >
                     <option value="DRAFT">Draft</option>
                     <option value="SENT">Sent to Client</option>
@@ -1014,7 +1014,7 @@ export default function Quotations() {
                       placeholder="e.g. Acme Corporation"
                       value={form.customerName}
                       onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                     />
                   </div>
 
@@ -1027,7 +1027,7 @@ export default function Quotations() {
                       placeholder="e.g. 9876543210"
                       value={form.customerPhone}
                       onChange={(e) => setForm({ ...form, customerPhone: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                     />
                   </div>
 
@@ -1040,7 +1040,7 @@ export default function Quotations() {
                       placeholder="e.g. 33AAAAA0000A1Z5"
                       value={form.customerGstin}
                       onChange={(e) => setForm({ ...form, customerGstin: e.target.value.toUpperCase() })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                     />
                   </div>
 
@@ -1053,7 +1053,7 @@ export default function Quotations() {
                       placeholder="Street, City, State, PIN"
                       value={form.billingAddress}
                       onChange={(e) => setForm({ ...form, billingAddress: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                     />
                   </div>
 
@@ -1071,7 +1071,7 @@ export default function Quotations() {
                           items: prev.items.map((it) => recalculateItem(it, newPos)),
                         }));
                       }}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                     >
                       <option value="33-TN">33-Tamil Nadu (Intra-State CGST+SGST)</option>
                       <option value="29-KA">29-Karnataka (Inter-State IGST)</option>
@@ -1095,7 +1095,7 @@ export default function Quotations() {
                   <button
                     type="button"
                     onClick={handleAddItem}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--green-50)] text-[var(--green-700)] hover:bg-blue-100 font-semibold text-xs transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--green-50)] text-[var(--green-700)] hover:bg-[var(--green-50)] font-semibold text-xs transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Add Another Item
@@ -1146,7 +1146,7 @@ export default function Quotations() {
                                   placeholder="Item Name / Description"
                                   value={item.name}
                                   onChange={(e) => handleItemChange(idx, "name", e.target.value)}
-                                  className="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-blue-500"
+                                  className="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[var(--green-700)]"
                                 />
                               </div>
                             </td>
@@ -1304,7 +1304,7 @@ export default function Quotations() {
                       value={form.notes}
                       onChange={(e) => setForm({ ...form, notes: e.target.value })}
                       placeholder="Special offer, delivery timeframe, etc."
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                     />
                   </div>
 
@@ -1317,7 +1317,7 @@ export default function Quotations() {
                       value={form.termsAndConditions}
                       onChange={(e) => setForm({ ...form, termsAndConditions: e.target.value })}
                       placeholder="Payment terms, validity, warranty..."
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                     />
                   </div>
                 </div>
@@ -1402,7 +1402,7 @@ export default function Quotations() {
             {/* Modal Sub-Header with Status & Conversion Option */}
             <div className="flex items-center justify-between px-6 py-3.5 border-b border-slate-200 bg-slate-50">
               <div className="flex items-center gap-3">
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800 border border-[var(--green-600)]/30">
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30">
                   Quotation Preview
                 </span>
                 <span className="text-xs text-slate-500 font-medium">

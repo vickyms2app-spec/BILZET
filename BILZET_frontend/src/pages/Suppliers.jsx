@@ -21,7 +21,7 @@ import Button from "../components/common/Button";
 
 // Predefined palette of soft, professional colors for deterministic avatar assignment
 const SUPPLIER_AVATAR_PALETTES = [
-  { bg: "#DFFFE6", text: "#0E2A16", border: "#5BF07B" }, // Mint
+  { bg: "var(--green-100)", text: "#0E2A16", border: "var(--green-600)" }, // Mint
   { bg: "#F3E8FF", text: "#7C3AED", border: "#E9D5FF" }, // Purple
   { bg: "#E6FFFA", text: "#0D9488", border: "#B2F5EA" }, // Teal
   { bg: "#EDF8F0", text: "#248A3D", border: "#CCE8D4" }, // Green
@@ -362,7 +362,7 @@ export default function Suppliers() {
         title="Add New Supplier"
         subtitle="Record vendor details, company name, GSTIN, and opening balances"
         icon={Truck}
-        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[#12151C]"
+        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[var(--green-700)]"
         maxWidth="max-w-lg"
         footer={
           <>
@@ -403,7 +403,7 @@ export default function Suppliers() {
                 placeholder="e.g. Raj Kumar"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[var(--black)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-medium text-[var(--black)]"
               />
             </div>
 
@@ -416,7 +416,7 @@ export default function Suppliers() {
                 placeholder="e.g. ABC Furniture Pvt Ltd"
                 value={form.companyName}
                 onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[var(--black)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-medium text-[var(--black)]"
               />
             </div>
           </div>
@@ -432,7 +432,7 @@ export default function Suppliers() {
                 placeholder="10-digit mobile"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono text-[var(--black)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono text-[var(--black)]"
               />
             </div>
 
@@ -445,7 +445,7 @@ export default function Suppliers() {
                 placeholder="orders@vendor.com"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[var(--black)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-medium text-[var(--black)]"
               />
             </div>
           </div>
@@ -460,7 +460,7 @@ export default function Suppliers() {
                 placeholder="33AAAAA0000A1Z5"
                 value={form.gstin}
                 onChange={(e) => setForm({ ...form, gstin: e.target.value.toUpperCase() })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono uppercase text-[var(--black)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono uppercase text-[var(--black)]"
               />
             </div>
 
@@ -474,7 +474,7 @@ export default function Suppliers() {
                 placeholder="0.00"
                 value={form.openingBalance}
                 onChange={(e) => setForm({ ...form, openingBalance: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono text-[var(--black)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono text-[var(--black)]"
               />
             </div>
           </div>
@@ -488,7 +488,7 @@ export default function Suppliers() {
               placeholder="Shop / Unit address, City, State"
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
-              className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[var(--black)]"
+              className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-medium text-[var(--black)]"
             />
           </div>
         </form>

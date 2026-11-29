@@ -1379,7 +1379,7 @@ export default function CaPortal() {
       {realtimeNotification && (
         <div className="bg-slate-900 text-white px-4 py-2.5 rounded-xl border border-slate-800 shadow-sm flex items-center justify-between text-xs font-medium animate-in fade-in slide-in-from-top duration-300">
           <div className="flex items-center gap-2">
-            <span className="p-1 rounded-md bg-[var(--green-50)]0/20 text-blue-300">
+            <span className="p-1 rounded-md bg-[var(--green-50)] text-[var(--green-700)]">
               <Sparkles size={14} />
             </span>
             <span>{realtimeNotification}</span>
@@ -1753,7 +1753,7 @@ export default function CaPortal() {
               <div className="bg-slate-900 text-white p-4 sm:p-5 rounded-xl border border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700/80 text-[11px] font-medium">
-                    <Sparkles size={12} className="text-blue-400" /> Professional CA Audit Automation Suite Active
+                    <Sparkles size={12} className="text-[var(--green-700)]" /> Professional CA Audit Automation Suite Active
                   </div>
                   <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white">
                     Welcome back, {user?.name || "Chartered Accountant"}
@@ -1769,7 +1769,7 @@ export default function CaPortal() {
                     icon={SlidersHorizontal}
                     loading={loadingRules}
                     onClick={handleExecuteAuditRules}
-                    className="bg-[var(--green-700)] hover:bg-[var(--green-50)]0 text-white font-medium shadow-2xs text-xs px-3.5 py-2 rounded-lg"
+                    className="bg-[var(--green-700)] hover:bg-[var(--green-600)] text-white font-medium shadow-2xs text-xs px-3.5 py-2 rounded-lg"
                   >
                     Execute Rules Engine
                   </Button>
@@ -1856,21 +1856,21 @@ export default function CaPortal() {
                 </div>
 
                 {/* Metric 3: Total Returns and Credit Notes */}
-                <div className="bg-white p-3.5 rounded-xl border border-purple-200/80 bg-purple-50/20 shadow-2xs flex flex-col justify-between hover:border-purple-300 transition-colors">
-                  <div className="flex items-center justify-between text-purple-600">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-purple-700 truncate">Returns &amp; CN</span>
-                    <RotateCcw size={14} className="text-purple-600 shrink-0" />
+                <div className="bg-white p-3.5 rounded-xl border border-[var(--border)]/80 bg-[var(--surface-soft)]/20 shadow-2xs flex flex-col justify-between hover:border-[var(--border)] transition-colors">
+                  <div className="flex items-center justify-between text-[var(--black)]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--black)] truncate">Returns &amp; CN</span>
+                    <RotateCcw size={14} className="text-[var(--black)] shrink-0" />
                   </div>
-                  <div className="text-lg sm:text-xl font-bold text-purple-700 mt-1 font-mono tracking-tight truncate">
+                  <div className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1 font-mono tracking-tight truncate">
                     â‚¹{Number(metrics.totalReturnsAmount || metrics.totalReturnsAndCreditNotes || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
-                  <span className="text-[10px] text-purple-600 mt-0.5 block truncate font-medium">
+                  <span className="text-[10px] text-[var(--black)] mt-0.5 block truncate font-medium">
                     {metrics.totalReturnsCount || creditNotes.length} Credit Notes
                   </span>
                 </div>
 
                 {/* Metric 4: Net Sales After Returns */}
-                <div className="bg-white p-3.5 rounded-xl border border-[var(--green-600)]/30/80 bg-[var(--green-50)]/20 shadow-2xs flex flex-col justify-between hover:border-blue-300 transition-colors">
+                <div className="bg-white p-3.5 rounded-xl border border-[var(--green-600)]/30/80 bg-[var(--green-50)]/20 shadow-2xs flex flex-col justify-between hover:border-[var(--green-600)]/30 transition-colors">
                   <div className="flex items-center justify-between text-[var(--green-700)]">
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--green-800)] truncate">Net Sales</span>
                     <Scale size={14} className="text-[var(--green-700)] shrink-0" />
@@ -1952,7 +1952,7 @@ export default function CaPortal() {
                           }}
                           className={`p-3 rounded-lg border text-left transition flex flex-col justify-between ${
                             selectedStoreId === s.id
-                              ? "border-blue-500 bg-[var(--green-50)]/40 shadow-2xs"
+                              ? "border-[var(--green-700)] bg-[var(--green-50)]/40 shadow-2xs"
                               : "border-slate-200/80 bg-slate-50/50 hover:bg-slate-100/70"
                           }`}
                         >
@@ -2051,7 +2051,7 @@ export default function CaPortal() {
                     </div>
                     <div className="p-2.5 bg-[var(--green-50)]/50 rounded-lg border border-[var(--green-600)]/30/70">
                       <span className="text-[9px] text-[var(--green-800)] font-semibold uppercase tracking-wider block">In Progress</span>
-                      <span className="text-lg font-bold text-blue-800 mt-0.5 block font-mono">
+                      <span className="text-lg font-bold text-[var(--green-800)] mt-0.5 block font-mono">
                         {tasksList.filter((t) => t.status === "IN_PROGRESS").length}
                       </span>
                     </div>
@@ -2095,7 +2095,7 @@ export default function CaPortal() {
                       </button>
                       <button
                         onClick={() => setNewQueryModalOpen(true)}
-                        className="px-2.5 py-1.5 bg-[var(--green-50)] hover:bg-blue-100 text-[var(--green-800)] border border-[var(--green-600)]/30 rounded-lg font-medium flex items-center gap-1.5 transition shadow-2xs text-xs"
+                        className="px-2.5 py-1.5 bg-[var(--green-50)] hover:bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30 rounded-lg font-medium flex items-center gap-1.5 transition shadow-2xs text-xs"
                       >
                         <MessageSquare size={13} /> Raise Query to Client
                       </button>
@@ -2139,7 +2139,7 @@ export default function CaPortal() {
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                         getNextDeadline(20).isUrgent
                           ? "bg-rose-100 text-rose-800"
-                          : "bg-blue-100 text-blue-800"
+                          : "bg-[var(--green-50)] text-[var(--green-800)]"
                       }`}>
                         {getNextDeadline(20).label}
                       </span>
@@ -2190,7 +2190,7 @@ export default function CaPortal() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by Invoice #, Customer, GSTIN, Phone..."
-                    className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-white rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500 shadow-2xs"
+                    className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-white rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] shadow-2xs"
                   />
                 </div>
 
@@ -2391,7 +2391,7 @@ export default function CaPortal() {
                             </td>
                             <td className="py-3 px-4 text-center">
                               {retStatus === "RETURNED" ? (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200">
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
                                   Returned
                                 </span>
                               ) : retStatus === "PARTIALLY_RETURNED" ? (
@@ -2444,7 +2444,7 @@ export default function CaPortal() {
                     value={creditNoteSearch}
                     onChange={(e) => setCreditNoteSearch(e.target.value)}
                     placeholder="Search by Credit Note #, Return #, Invoice #, Reason..."
-                    className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-white rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500 shadow-2xs"
+                    className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-white rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] shadow-2xs"
                   />
                 </div>
 
@@ -2477,7 +2477,7 @@ export default function CaPortal() {
                       <tr>
                         <td colSpan="12" className="py-12 text-center text-slate-400">
                           <div className="flex items-center justify-center gap-2">
-                            <RefreshCw size={18} className="animate-spin text-purple-600" />
+                            <RefreshCw size={18} className="animate-spin text-[var(--black)]" />
                             <span>Loading credit notes and GST adjustments...</span>
                           </div>
                         </td>
@@ -2499,7 +2499,7 @@ export default function CaPortal() {
                             className="hover:bg-slate-50/80 transition cursor-pointer"
                             onClick={() => setSelectedCreditNote(cn)}
                           >
-                            <td className="py-3 px-4 font-mono font-bold text-purple-700">
+                            <td className="py-3 px-4 font-mono font-bold text-[var(--black)]">
                               {cn.creditNoteNumber || cn.returnNumber}
                             </td>
                             <td className="py-3 px-4 text-slate-600 whitespace-nowrap">
@@ -2523,7 +2523,7 @@ export default function CaPortal() {
                               )}
                             </td>
                             <td className="py-3 px-4 text-center">
-                              <span className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 font-bold border border-purple-200">
+                              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-soft)] text-[var(--black)] font-bold border border-[var(--border)]">
                                 {itemsCount} units ({cn.items?.length || 0} items)
                               </span>
                             </td>
@@ -2539,7 +2539,7 @@ export default function CaPortal() {
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
                               {isInter ? `â‚¹${Number(cn.igstAdjustment || cn.gstAdjustment || 0).toFixed(2)}` : "â€”"}
                             </td>
-                            <td className="py-3 px-4 text-right font-mono font-bold text-purple-700">
+                            <td className="py-3 px-4 text-right font-mono font-bold text-[var(--black)]">
                               â‚¹{Number(cn.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-center">
@@ -2578,7 +2578,7 @@ export default function CaPortal() {
                     <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
                       <Building2 size={16} className="text-[var(--green-700)]" /> B2B Supplies (Registered)
                     </h3>
-                    <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--green-50)] text-indigo-700">
+                    <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--green-50)] text-[var(--black)]">
                       GSTR-1 Table 4A, 4B, 4C
                     </span>
                   </div>
@@ -2703,7 +2703,7 @@ export default function CaPortal() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--green-50)] text-indigo-700 border border-indigo-200">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--green-50)] text-[var(--black)] border border-[var(--border)]">
                     <ShieldCheck size={13} /> Authoritative PostgreSQL Ledger
                   </span>
                   <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-mono">
@@ -2760,7 +2760,7 @@ export default function CaPortal() {
                                     : isPay
                                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                     : isRet
-                                    ? "bg-purple-50 text-purple-700 border border-purple-200"
+                                    ? "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]"
                                     : isVoid
                                     ? "bg-rose-50 text-rose-700 border border-rose-200"
                                     : "bg-slate-100 text-slate-700 border border-slate-200"
@@ -2831,7 +2831,7 @@ export default function CaPortal() {
 
                             <td className="py-3.5 px-4 text-[11px]">
                               {d.creditNoteNumber && (
-                                <div className="text-purple-700 font-semibold">
+                                <div className="text-[var(--black)] font-semibold">
                                   CN #{d.creditNoteNumber} (GST Adj: â‚¹{Number(d.gstAdjustment || 0).toFixed(2)})
                                 </div>
                               )}
@@ -2911,7 +2911,7 @@ export default function CaPortal() {
                   { label: "Pending", count: tasksCounts.PENDING || 0, bg: "bg-amber-50 text-amber-700 border-amber-200" },
                   { label: "In Review", count: tasksCounts.IN_REVIEW || 0, bg: "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30" },
                   { label: "Flagged", count: tasksCounts.FLAGGED || 0, bg: "bg-rose-50 text-rose-700 border-rose-200" },
-                  { label: "Correction Req", count: tasksCounts.CORRECTION_REQUESTED || 0, bg: "bg-purple-50 text-purple-700 border-purple-200" },
+                  { label: "Correction Req", count: tasksCounts.CORRECTION_REQUESTED || 0, bg: "bg-[var(--surface-soft)] text-[var(--black)] border-[var(--border)]" },
                   { label: "Resolved", count: tasksCounts.RESOLVED || 0, bg: "bg-teal-50 text-teal-700 border-teal-200" },
                   { label: "Completed", count: tasksCounts.COMPLETED || 0, bg: "bg-emerald-50 text-emerald-700 border-emerald-200" },
                 ].map((s) => (
@@ -2941,7 +2941,7 @@ export default function CaPortal() {
                               t.priority === "URGENT" || t.priority === "HIGH"
                                 ? "bg-rose-100 text-rose-800"
                                 : t.priority === "MEDIUM"
-                                ? "bg-blue-100 text-blue-800"
+                                ? "bg-[var(--green-50)] text-[var(--green-800)]"
                                 : "bg-slate-100 text-slate-700"
                             }`}>
                               {t.priority}
@@ -3142,7 +3142,7 @@ export default function CaPortal() {
               <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <Layers size={16} className="text-purple-600" />
+                    <Layers size={16} className="text-[var(--black)]" />
                     Business Expenses &amp; Outflow Review
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -3151,7 +3151,7 @@ export default function CaPortal() {
                 </div>
                 <div className="text-right">
                   <span className="text-[10px] text-slate-400 font-bold uppercase block">Total Expenses</span>
-                  <span className="text-base font-black font-mono text-purple-700">â‚¹{Number(expensesTotal || 0).toFixed(2)}</span>
+                  <span className="text-base font-black font-mono text-[var(--black)]">â‚¹{Number(expensesTotal || 0).toFixed(2)}</span>
                 </div>
               </div>
 
@@ -3179,7 +3179,7 @@ export default function CaPortal() {
                             <td className="py-3 px-4 font-mono text-slate-600">{new Date(e.date).toLocaleDateString("en-IN")}</td>
                             <td className="py-3 px-4 font-bold text-slate-900">{e.title}</td>
                             <td className="py-3 px-4">
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+                              <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
                                 {e.category}
                               </span>
                             </td>
@@ -3297,7 +3297,7 @@ export default function CaPortal() {
                             <td className="py-2 px-4">
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                 m.type === "RETURN"
-                                  ? "bg-purple-50 text-purple-700"
+                                  ? "bg-[var(--surface-soft)] text-[var(--black)]"
                                   : m.type === "SALE"
                                   ? "bg-[var(--green-50)] text-[var(--green-800)]"
                                   : "bg-slate-100 text-slate-700"
@@ -3463,7 +3463,7 @@ export default function CaPortal() {
                     <div key={doc.id} className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 text-xs">{doc.title}</span>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--green-50)] text-indigo-700">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--green-50)] text-[var(--black)]">
                           {doc.fileType}
                         </span>
                       </div>
@@ -3777,7 +3777,7 @@ export default function CaPortal() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Audited Turnover</span>
-                    <div className="text-lg font-black text-indigo-700 mt-1 font-mono">
+                    <div className="text-lg font-black text-[var(--black)] mt-1 font-mono">
                       â‚¹{Number(workpapersData.reconciliationSummary.netTurnover || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </div>
                   </div>
@@ -3795,7 +3795,7 @@ export default function CaPortal() {
                   </div>
                   <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Exceptions Logged</span>
-                    <div className="text-lg font-black text-purple-700 mt-1 font-mono">
+                    <div className="text-lg font-black text-[var(--black)] mt-1 font-mono">
                       {workpapersData.reconciliationSummary.openDiscrepanciesCount || 0} Open
                     </div>
                   </div>
@@ -3958,7 +3958,7 @@ export default function CaPortal() {
                     size="sm"
                     loading={loadingRules}
                     onClick={handleExecuteAuditRules}
-                    className="bg-[var(--green-700)] hover:bg-indigo-700 border-indigo-600"
+                    className="bg-[var(--green-700)] hover:bg-[var(--green-700)] border-[var(--border)]"
                   >
                     Execute All Rules
                   </Button>
@@ -4036,7 +4036,7 @@ export default function CaPortal() {
                   <div
                     key={s.id}
                     className={`bg-white rounded-2xl border p-5 space-y-4 shadow-xs transition ${
-                      selectedStoreId === s.id ? "border-blue-600 ring-2 ring-blue-50" : "border-slate-200"
+                      selectedStoreId === s.id ? "border-[var(--green-700)] ring-2 ring-blue-50" : "border-slate-200"
                     }`}
                   >
                     <div className="flex items-start justify-between">
@@ -4120,10 +4120,10 @@ export default function CaPortal() {
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
                 {[
                   { id: "PENDING", label: "To Review", color: "border-slate-300 bg-slate-50/70" },
-                  { id: "IN_PROGRESS", label: "In Progress", color: "border-blue-300 bg-[var(--green-50)]/40" },
+                  { id: "IN_PROGRESS", label: "In Progress", color: "border-[var(--green-600)]/30 bg-[var(--green-50)]/40" },
                   { id: "WAITING_FOR_CLIENT", label: "Waiting Client", color: "border-amber-300 bg-amber-50/40" },
                   { id: "CORRECTION_REQUIRED", label: "Correction Req.", color: "border-rose-300 bg-rose-50/40" },
-                  { id: "READY_FOR_APPROVAL", label: "Ready Approval", color: "border-indigo-300 bg-[var(--green-50)]/40" },
+                  { id: "READY_FOR_APPROVAL", label: "Ready Approval", color: "border-[var(--border)] bg-[var(--green-50)]/40" },
                   { id: "COMPLETED", label: "Completed", color: "border-emerald-300 bg-emerald-50/40" },
                 ].map((col) => {
                   const colTasks = tasksList.filter((t) => {
@@ -4157,7 +4157,7 @@ export default function CaPortal() {
                                 <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
                                   task.priority === "URGENT" || task.priority === "HIGH"
                                     ? "bg-rose-100 text-rose-700"
-                                    : "bg-blue-100 text-[var(--green-800)]"
+                                    : "bg-[var(--green-50)] text-[var(--green-800)]"
                                 }`}>
                                   {task.priority || "MEDIUM"}
                                 </span>
@@ -4180,7 +4180,7 @@ export default function CaPortal() {
                                   {col.id === "PENDING" && (
                                     <button
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
-                                      className="px-2 py-0.5 rounded bg-[var(--green-50)] text-[var(--green-800)] font-bold text-[10px] hover:bg-blue-100"
+                                      className="px-2 py-0.5 rounded bg-[var(--green-50)] text-[var(--green-800)] font-bold text-[10px] hover:bg-[var(--green-50)]"
                                     >
                                       Start â†’
                                     </button>
@@ -4188,7 +4188,7 @@ export default function CaPortal() {
                                   {col.id === "IN_PROGRESS" && (
                                     <button
                                       onClick={() => handleUpdateTaskStatus(task.id, "READY_FOR_APPROVAL")}
-                                      className="px-2 py-0.5 rounded bg-[var(--green-50)] text-indigo-700 font-bold text-[10px] hover:bg-indigo-100"
+                                      className="px-2 py-0.5 rounded bg-[var(--green-50)] text-[var(--black)] font-bold text-[10px] hover:bg-[var(--surface-soft)]"
                                     >
                                       Review â†’
                                     </button>
@@ -4196,7 +4196,7 @@ export default function CaPortal() {
                                   {col.id === "WAITING_FOR_CLIENT" && (
                                     <button
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
-                                      className="px-2 py-0.5 rounded bg-[var(--green-50)] text-[var(--green-800)] font-bold text-[10px] hover:bg-blue-100"
+                                      className="px-2 py-0.5 rounded bg-[var(--green-50)] text-[var(--green-800)] font-bold text-[10px] hover:bg-[var(--green-50)]"
                                     >
                                       Resume â†’
                                     </button>
@@ -4263,7 +4263,7 @@ export default function CaPortal() {
                     daysLeft: "12 days remaining",
                     status: "UPCOMING",
                     form: "Form GSTR-3B",
-                    color: "border-[var(--green-600)]/30 bg-[var(--green-50)]/30 text-blue-800",
+                    color: "border-[var(--green-600)]/30 bg-[var(--green-50)]/30 text-[var(--green-800)]",
                   },
                   {
                     title: "Tax Audit U/S 44AB",
@@ -4281,7 +4281,7 @@ export default function CaPortal() {
                     daysLeft: "Due end of year",
                     status: "ON_TRACK",
                     form: "Form GSTR-9C",
-                    color: "border-purple-200 bg-purple-50/30 text-purple-800",
+                    color: "border-[var(--border)] bg-[var(--surface-soft)]/30 text-[var(--black)]",
                   },
                   {
                     title: "Advance Tax Q3 Instalment",
@@ -4299,7 +4299,7 @@ export default function CaPortal() {
                     daysLeft: "Requires CA Sign-off",
                     status: "PENDING",
                     form: "Audit Sign-off",
-                    color: "border-indigo-200 bg-[var(--green-50)]/30 text-indigo-800",
+                    color: "border-[var(--border)] bg-[var(--green-50)]/30 text-[var(--black)]",
                   },
                 ].map((dl, idx) => (
                   <div key={idx} className={`p-5 rounded-2xl border space-y-3 ${dl.color}`}>
@@ -4317,7 +4317,7 @@ export default function CaPortal() {
                     </div>
                     <div className="pt-2 border-t border-slate-200/50 flex items-center justify-between text-xs">
                       <span className="font-semibold text-slate-700">{dl.dueDate}</span>
-                      <span className="font-bold text-indigo-700">{dl.daysLeft}</span>
+                      <span className="font-bold text-[var(--black)]">{dl.daysLeft}</span>
                     </div>
                   </div>
                 ))}
@@ -4345,7 +4345,7 @@ export default function CaPortal() {
                   size="sm"
                   icon={Send}
                   onClick={() => setNewQueryModalOpen(true)}
-                  className="bg-[var(--green-700)] hover:bg-indigo-700"
+                  className="bg-[var(--green-700)] hover:bg-[var(--green-700)]"
                 >
                   Raise Query to Client
                 </Button>
@@ -4383,7 +4383,7 @@ export default function CaPortal() {
 
                     {q.clientReply && (
                       <div className="p-3 bg-[var(--green-50)]/60 rounded-xl text-xs text-blue-900 border border-[var(--green-600)]/20 space-y-1">
-                        <span className="text-[10px] font-bold text-blue-500 uppercase tracking-wider block">Client Response:</span>
+                        <span className="text-[10px] font-bold text-[var(--green-700)] uppercase tracking-wider block">Client Response:</span>
                         <p>{q.clientReply}</p>
                       </div>
                     )}
@@ -4534,7 +4534,7 @@ export default function CaPortal() {
                   icon={SlidersHorizontal}
                   loading={loadingRules}
                   onClick={handleExecuteAuditRules}
-                  className="bg-[var(--green-700)] hover:bg-indigo-700"
+                  className="bg-[var(--green-700)] hover:bg-[var(--green-700)]"
                 >
                   Run All 8 Rules Now
                 </Button>
@@ -4608,7 +4608,7 @@ export default function CaPortal() {
                           ? "bg-rose-100 text-rose-700"
                           : r.severity === "HIGH"
                           ? "bg-amber-100 text-amber-700"
-                          : "bg-blue-100 text-[var(--green-800)]"
+                          : "bg-[var(--green-50)] text-[var(--green-800)]"
                       }`}>
                         {r.severity}
                       </span>
@@ -4921,9 +4921,9 @@ export default function CaPortal() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs fade-up">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-purple-50/50">
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-[var(--surface-soft)]/50">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 grid place-items-center">
+                <div className="w-10 h-10 rounded-xl bg-[var(--surface-soft)] text-[var(--black)] grid place-items-center">
                   <RotateCcw size={20} />
                 </div>
                 <div>
@@ -4959,15 +4959,15 @@ export default function CaPortal() {
                     â‚¹{Number(selectedCreditNote.taxableAmount || 0).toFixed(2)}
                   </div>
                 </div>
-                <div className="bg-purple-50 p-3 rounded-xl border border-purple-200">
-                  <span className="text-[10px] text-purple-700 uppercase font-semibold">GST Reversal</span>
-                  <div className="font-mono font-bold text-purple-700 mt-1">
+                <div className="bg-[var(--surface-soft)] p-3 rounded-xl border border-[var(--border)]">
+                  <span className="text-[10px] text-[var(--black)] uppercase font-semibold">GST Reversal</span>
+                  <div className="font-mono font-bold text-[var(--black)] mt-1">
                     â‚¹{Number(selectedCreditNote.gstAdjustment || 0).toFixed(2)}
                   </div>
                 </div>
-                <div className="bg-purple-50 p-3 rounded-xl border border-purple-200">
-                  <span className="text-[10px] text-purple-700 uppercase font-semibold">Total Credit Value</span>
-                  <div className="font-mono font-bold text-purple-700 mt-1">
+                <div className="bg-[var(--surface-soft)] p-3 rounded-xl border border-[var(--border)]">
+                  <span className="text-[10px] text-[var(--black)] uppercase font-semibold">Total Credit Value</span>
+                  <div className="font-mono font-bold text-[var(--black)] mt-1">
                     â‚¹{Number(selectedCreditNote.totalAmount || 0).toFixed(2)}
                   </div>
                 </div>
@@ -5015,10 +5015,10 @@ export default function CaPortal() {
                             {it.name || "Returned Item"}
                           </td>
                           <td className="py-2.5 px-3 text-center text-slate-500">{it.hsn || it.hsnCode || "1904"}</td>
-                          <td className="py-2.5 px-3 text-center font-bold text-purple-700">{it.quantity}</td>
+                          <td className="py-2.5 px-3 text-center font-bold text-[var(--black)]">{it.quantity}</td>
                           <td className="py-2.5 px-3 text-right text-slate-700">â‚¹{Number(it.taxableAmount || 0).toFixed(2)}</td>
                           <td className="py-2.5 px-3 text-right text-slate-600">{it.gstRate || 0}%</td>
-                          <td className="py-2.5 px-3 text-right text-purple-600">â‚¹{Number(it.gstAdjustment || it.taxAmount || 0).toFixed(2)}</td>
+                          <td className="py-2.5 px-3 text-right text-[var(--black)]">â‚¹{Number(it.gstAdjustment || it.taxAmount || 0).toFixed(2)}</td>
                           <td className="py-2.5 px-3 text-right font-bold text-slate-900">â‚¹{Number(it.total || 0).toFixed(2)}</td>
                         </tr>
                       ))}
@@ -5139,7 +5139,7 @@ export default function CaPortal() {
                 value={bankRowsInput}
                 onChange={(e) => setBankRowsInput(e.target.value)}
                 placeholder={"2026-10-11, NEFT Inflow Customer Payment, TXN-9988, 0, 5250, 105250\n2026-10-11, Chq Generator Repair Outflow, CHQ-8822, 35000, 0, 70250"}
-                className="w-full p-3 font-mono text-[11px] rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
+                className="w-full p-3 font-mono text-[11px] rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
               />
               <div className="flex justify-end gap-2 pt-2">
                 <Button variant="secondary" size="sm" type="button" onClick={() => setImportBankModalOpen(false)}>
@@ -5217,7 +5217,7 @@ export default function CaPortal() {
                 <Button variant="secondary" size="sm" type="button" onClick={() => setNewQueryModalOpen(false)}>
                   Cancel
                 </Button>
-                <Button variant="primary" size="sm" type="submit" className="bg-[var(--green-700)] hover:bg-indigo-700">
+                <Button variant="primary" size="sm" type="submit" className="bg-[var(--green-700)] hover:bg-[var(--green-700)]">
                   Transmit Query
                 </Button>
               </div>

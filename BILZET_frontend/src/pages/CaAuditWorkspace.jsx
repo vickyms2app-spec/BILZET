@@ -707,7 +707,7 @@ export default function CaAuditWorkspace({
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    engagementStatus === "COMPLETED" ? "bg-emerald-500" : "bg-[var(--green-50)]0"
+                    engagementStatus === "COMPLETED" ? "bg-emerald-500" : "bg-[var(--green-600)]"
                   }`}
                 />
                 {engagementStatus === "COMPLETED" ? "Audit Signed Off" : "Fieldwork In Progress"}
@@ -720,7 +720,7 @@ export default function CaAuditWorkspace({
             {/* Exceptions Inbox */}
             <button
               onClick={() => onNavigateTab("exceptions")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-[var(--green-600)]/30 bg-[var(--green-50)] text-[var(--green-800)] hover:bg-blue-100 transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-[var(--green-600)]/30 bg-[var(--green-50)] text-[var(--green-800)] hover:bg-[var(--green-50)] transition shadow-2xs"
             >
               <ShieldAlert size={14} className="text-[var(--green-700)]" />
               <span>Exceptions Inbox</span>
@@ -814,7 +814,7 @@ export default function CaAuditWorkspace({
           </div>
           <div className="text-2xl font-black text-[var(--green-800)] mt-2">
             {summaryMetrics.wpUnderReview}
-            <span className="text-xs font-medium text-blue-500 ml-1.5">
+            <span className="text-xs font-medium text-[var(--green-700)] ml-1.5">
               / {workingPapers.length} active
             </span>
           </div>
@@ -869,7 +869,7 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("checklist")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "checklist"
-                ? "border-blue-600 text-[var(--green-800)] bg-white"
+                ? "border-[var(--green-700)] text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -881,7 +881,7 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("working_papers")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "working_papers"
-                ? "border-blue-600 text-[var(--green-800)] bg-white"
+                ? "border-[var(--green-700)] text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -893,7 +893,7 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("findings")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "findings"
-                ? "border-blue-600 text-[var(--green-800)] bg-white"
+                ? "border-[var(--green-700)] text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -970,7 +970,7 @@ export default function CaAuditWorkspace({
                             proc.status === "VERIFIED"
                               ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
                               : proc.status === "IN_PROGRESS"
-                              ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30 hover:bg-blue-100"
+                              ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30 hover:bg-[var(--green-50)]"
                               : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                           }`}
                           title="Click to toggle verification status"
@@ -1010,7 +1010,7 @@ export default function CaAuditWorkspace({
                   placeholder="Search WP reference, title, area..."
                   value={wpSearch}
                   onChange={(e) => setWpSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500 bg-slate-50/50"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] bg-slate-50/50"
                 />
               </div>
             </div>
@@ -1104,7 +1104,7 @@ export default function CaAuditWorkspace({
                   placeholder="Search finding #, issue, person..."
                   value={findingSearch}
                   onChange={(e) => setFindingSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500 bg-slate-50/50"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] bg-slate-50/50"
                 />
               </div>
 
@@ -1504,7 +1504,7 @@ export default function CaAuditWorkspace({
                   placeholder="e.g. WP-REV-02"
                   value={wpForm.code}
                   onChange={(e) => setWpForm({ ...wpForm, code: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500 font-mono"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] font-mono"
                 />
               </div>
 
@@ -1516,7 +1516,7 @@ export default function CaAuditWorkspace({
                   placeholder="e.g. Substantive Testing of Debtor Balances"
                   value={wpForm.title}
                   onChange={(e) => setWpForm({ ...wpForm, title: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
                 />
               </div>
 
@@ -1525,7 +1525,7 @@ export default function CaAuditWorkspace({
                 <select
                   value={wpForm.area}
                   onChange={(e) => setWpForm({ ...wpForm, area: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
                 >
                   <option value="Sales">Sales &amp; Revenue</option>
                   <option value="Purchases">Purchases &amp; Expenses</option>
@@ -1542,7 +1542,7 @@ export default function CaAuditWorkspace({
                   type="text"
                   value={wpForm.preparer}
                   onChange={(e) => setWpForm({ ...wpForm, preparer: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
                 />
               </div>
 
@@ -1553,7 +1553,7 @@ export default function CaAuditWorkspace({
                   placeholder="Enter audit testing scope, sample selection method, or observations..."
                   value={wpForm.description}
                   onChange={(e) => setWpForm({ ...wpForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
                 />
               </div>
 
@@ -1595,7 +1595,7 @@ export default function CaAuditWorkspace({
                   placeholder="e.g. Unreconciled bank debit of â‚¹15,000"
                   value={findingForm.title}
                   onChange={(e) => setFindingForm({ ...findingForm, title: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
                 />
               </div>
 
@@ -1605,7 +1605,7 @@ export default function CaAuditWorkspace({
                   <select
                     value={findingForm.category}
                     onChange={(e) => setFindingForm({ ...findingForm, category: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
                   >
                     <option value="TAX_MISMATCH">Tax Mismatch</option>
                     <option value="COMPLIANCE">Statutory Compliance</option>
@@ -1621,7 +1621,7 @@ export default function CaAuditWorkspace({
                     placeholder="0.00"
                     value={findingForm.financialImpact}
                     onChange={(e) => setFindingForm({ ...findingForm, financialImpact: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] font-mono"
                   />
                 </div>
               </div>
@@ -1634,7 +1634,7 @@ export default function CaAuditWorkspace({
                     placeholder="e.g. Finance Head"
                     value={findingForm.responsiblePerson}
                     onChange={(e) => setFindingForm({ ...findingForm, responsiblePerson: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
                   />
                 </div>
                 <div>
@@ -1643,7 +1643,7 @@ export default function CaAuditWorkspace({
                     type="date"
                     value={findingForm.dueDate}
                     onChange={(e) => setFindingForm({ ...findingForm, dueDate: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
                   />
                 </div>
               </div>
@@ -1655,7 +1655,7 @@ export default function CaAuditWorkspace({
                   placeholder="Detail the audit exception, root cause, and recommendation..."
                   value={findingForm.description}
                   onChange={(e) => setFindingForm({ ...findingForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)]"
                 />
               </div>
 

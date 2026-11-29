@@ -541,7 +541,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
   // Predefined palette of soft, professional colors for deterministic avatar assignment
   const SUPPLIER_AVATAR_PALETTES = [
-    { bg: "#DFFFE6", text: "#0E2A16", border: "#5BF07B" }, // Mint
+    { bg: "var(--green-100)", text: "#0E2A16", border: "var(--green-600)" }, // Mint
     { bg: "#F3E8FF", text: "#7C3AED", border: "#E9D5FF" }, // Purple
     { bg: "#E6FFFA", text: "#0D9488", border: "#B2F5EA" }, // Teal
     { bg: "#EDF8F0", text: "#248A3D", border: "#CCE8D4" }, // Green
@@ -666,7 +666,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[#12151C] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[var(--green-700)] flex items-center justify-center shrink-0 shadow-xs">
             <PageIcon size={20} strokeWidth={2} />
           </div>
           <div>
@@ -793,7 +793,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 setSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-9 pr-3 py-2 text-[13.5px] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition bg-white text-[var(--black)] placeholder-[#7C7F8A]/60"
+              className="w-full pl-9 pr-3 py-2 text-[13.5px] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition bg-white text-[var(--black)] placeholder-[#7C7F8A]/60"
             />
           </div>
 
@@ -805,7 +805,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 setDateFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3 py-2 text-[13.5px] border border-[var(--border)] rounded-xl bg-white text-[var(--black)] outline-none focus:border-[#5BF07B] cursor-pointer"
+              className="px-3 py-2 text-[13.5px] border border-[var(--border)] rounded-xl bg-white text-[var(--black)] outline-none focus:border-[var(--green-600)] cursor-pointer"
             >
               <option value="all">All Dates</option>
               <option value="today">Today</option>
@@ -867,7 +867,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   <th className="py-3 px-4 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E7E8EC]">
+              <tbody className="divide-y divide-[var(--border)]">
                 {filteredInvoices.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-12 text-center text-[13.5px] text-[var(--text-secondary)]">
@@ -1093,7 +1093,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                               </p>
                               {po.supplier?.companyName ? (
                                 <p className="text-[11px] text-[var(--green-700)] font-medium flex items-center gap-1 mt-0.5">
-                                  <Building2 size={11} className="shrink-0 text-indigo-500" />
+                                  <Building2 size={11} className="shrink-0 text-[var(--black)]" />
                                   <span>{po.supplier.companyName}</span>
                                 </p>
                               ) : (
@@ -1163,7 +1163,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   <th className="py-3 px-4">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E7E8EC]">
+              <tbody className="divide-y divide-[var(--border)]">
                 {filteredDebitNotes.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="py-12 text-center text-slate-400">
@@ -1204,7 +1204,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
         title="Record Purchase Invoice (Vendor Bill)"
         subtitle="Record incoming goods, vendor liabilities, and update inventory"
         icon={FileText}
-        iconColor="text-[var(--green-700)] bg-[var(--green-50)] border-indigo-100"
+        iconColor="text-[var(--green-700)] bg-[var(--green-50)] border-[var(--border)]"
         maxWidth="max-w-3xl"
         footer={
           <>
@@ -1219,7 +1219,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="invoice-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-[var(--green-700)] hover:bg-indigo-700 text-white font-semibold flex items-center gap-2 shadow-sm transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white font-semibold flex items-center gap-2 shadow-sm transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Save &amp; Update Inventory</span>
@@ -1252,7 +1252,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   onClick={() => setInvoiceSupplierMode("existing")}
                   className={`px-2.5 py-1 rounded transition ${
                     invoiceSupplierMode === "existing"
-                      ? "bg-[var(--green-50)] text-indigo-700 font-bold"
+                      ? "bg-[var(--green-50)] text-[var(--black)] font-bold"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -1263,7 +1263,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   onClick={() => setInvoiceSupplierMode("new")}
                   className={`px-2.5 py-1 rounded transition ${
                     invoiceSupplierMode === "new"
-                      ? "bg-[var(--green-50)] text-indigo-700 font-bold"
+                      ? "bg-[var(--green-50)] text-[var(--black)] font-bold"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -1278,7 +1278,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   required={invoiceSupplierMode === "existing"}
                   value={invoiceForm.supplierId}
                   onChange={(e) => setInvoiceForm({ ...invoiceForm, supplierId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
                 >
                   <option value="">Select Supplier from Directory</option>
                   {safeSuppliers.map((s) => (
@@ -1331,7 +1331,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...invoiceForm.newSupplier, name: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-xs"
+                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
 
@@ -1349,7 +1349,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...invoiceForm.newSupplier, companyName: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-xs"
+                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                 </div>
@@ -1367,7 +1367,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...invoiceForm.newSupplier, phone: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-xs"
+                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                   <div>
@@ -1385,7 +1385,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-xs uppercase font-mono"
+                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs uppercase font-mono"
                     />
                   </div>
                   <div>
@@ -1400,7 +1400,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...invoiceForm.newSupplier, address: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-xs"
+                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                 </div>
@@ -1422,7 +1422,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 onChange={(e) =>
                   setInvoiceForm({ ...invoiceForm, invoiceNumber: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
               />
             </div>
 
@@ -1434,7 +1434,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 onChange={(e) =>
                   setInvoiceForm({ ...invoiceForm, invoiceDate: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
               />
             </div>
           </div>
@@ -1574,7 +1574,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           </div>
 
           {/* Calculated Totals Bar */}
-          <div className="p-3 bg-[var(--green-50)]/70 rounded-xl border border-indigo-100 flex items-center justify-between text-xs">
+          <div className="p-3 bg-[var(--green-50)]/70 rounded-xl border border-[var(--border)] flex items-center justify-between text-xs">
             <div className="space-y-0.5">
               <span className="text-slate-600 block text-[11px]">
                 Subtotal: <strong>â‚¹{invoiceSubtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
@@ -1587,7 +1587,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               <span className="text-[10px] text-[var(--green-700)] font-bold uppercase tracking-wider block">
                 Total Bill Amount
               </span>
-              <span className="text-lg font-bold text-indigo-700 tabular-nums">
+              <span className="text-lg font-bold text-[var(--black)] tabular-nums">
                 â‚¹{invoiceTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
               </span>
             </div>
@@ -1601,7 +1601,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 onChange={(e) =>
                   setInvoiceForm({ ...invoiceForm, paymentStatus: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
               >
                 <option value="PAID">Fully Paid</option>
                 <option value="PARTIAL">Partially Paid</option>
@@ -1615,7 +1615,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 placeholder="e.g. Received at Central Warehouse"
                 value={invoiceForm.notes}
                 onChange={(e) => setInvoiceForm({ ...invoiceForm, notes: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
               />
             </div>
           </div>
@@ -1631,7 +1631,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
         title="Issue Purchase Order (PO)"
         subtitle="Official stock procurement order dispatched to suppliers"
         icon={ShoppingBag}
-        iconColor="text-[var(--green-700)] bg-[var(--green-50)] border-indigo-100"
+        iconColor="text-[var(--green-700)] bg-[var(--green-50)] border-[var(--border)]"
         maxWidth="max-w-3xl"
         footer={
           <>
@@ -1646,7 +1646,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="order-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-[var(--green-700)] hover:bg-indigo-700 text-white font-semibold flex items-center gap-2 shadow-sm transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white font-semibold flex items-center gap-2 shadow-sm transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Generate PO</span>
@@ -1669,7 +1669,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   onClick={() => setOrderSupplierMode("existing")}
                   className={`px-2.5 py-1 rounded transition ${
                     orderSupplierMode === "existing"
-                      ? "bg-[var(--green-50)] text-indigo-700 font-bold"
+                      ? "bg-[var(--green-50)] text-[var(--black)] font-bold"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -1680,7 +1680,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   onClick={() => setOrderSupplierMode("new")}
                   className={`px-2.5 py-1 rounded transition ${
                     orderSupplierMode === "new"
-                      ? "bg-[var(--green-50)] text-indigo-700 font-bold"
+                      ? "bg-[var(--green-50)] text-[var(--black)] font-bold"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -1695,7 +1695,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   required={orderSupplierMode === "existing"}
                   value={orderForm.supplierId}
                   onChange={(e) => setOrderForm({ ...orderForm, supplierId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
                 >
                   <option value="">Select Supplier from Directory</option>
                   {safeSuppliers.map((s) => (
@@ -1748,7 +1748,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...orderForm.newSupplier, name: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-xs"
+                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
 
@@ -1766,7 +1766,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...orderForm.newSupplier, companyName: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-xs"
+                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                 </div>
@@ -1784,7 +1784,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...orderForm.newSupplier, phone: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-xs"
+                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                   <div>
@@ -1802,7 +1802,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-xs uppercase font-mono"
+                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs uppercase font-mono"
                     />
                   </div>
                   <div>
@@ -1817,7 +1817,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           newSupplier: { ...orderForm.newSupplier, address: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-xs"
+                      className="w-full px-3 py-1.5 border border-slate-200 rounded-lg outline-none focus:border-[var(--border)] text-xs"
                     />
                   </div>
                 </div>
@@ -1835,7 +1835,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               onChange={(e) =>
                 setOrderForm({ ...orderForm, expectedDelivery: e.target.value })
               }
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
             />
           </div>
 
@@ -1974,7 +1974,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           </div>
 
           {/* Calculated Totals Bar */}
-          <div className="p-3 bg-[var(--green-50)]/70 rounded-xl border border-indigo-100 flex items-center justify-between text-xs">
+          <div className="p-3 bg-[var(--green-50)]/70 rounded-xl border border-[var(--border)] flex items-center justify-between text-xs">
             <div className="space-y-0.5">
               <span className="text-slate-600 block text-[11px]">
                 Subtotal: <strong>â‚¹{orderSubtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
@@ -1987,7 +1987,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               <span className="text-[10px] text-[var(--green-700)] font-bold uppercase tracking-wider block">
                 Estimated Total
               </span>
-              <span className="text-lg font-bold text-indigo-700 tabular-nums">
+              <span className="text-lg font-bold text-[var(--black)] tabular-nums">
                 â‚¹{orderTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
               </span>
             </div>
@@ -2000,7 +2000,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               placeholder="e.g. Deliver before 5 PM, fragile items included"
               value={orderForm.notes}
               onChange={(e) => setOrderForm({ ...orderForm, notes: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)] transition"
             />
           </div>
         </form>
@@ -2099,7 +2099,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           title={`Invoice ${selectedInvoice.invoiceNumber || selectedInvoice.id}`}
           subtitle={`Recorded on ${new Date(selectedInvoice.createdAt || selectedInvoice.invoiceDate).toLocaleDateString()}`}
           icon={FileText}
-          iconColor="text-[var(--green-700)] bg-[var(--green-50)] border-indigo-100"
+          iconColor="text-[var(--green-700)] bg-[var(--green-50)] border-[var(--border)]"
           maxWidth="max-w-2xl"
           footer={
             <div className="w-full flex items-center justify-between">
@@ -2188,7 +2188,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             {/* Total Financial Summary */}
             <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between text-xs">
               <span className="font-semibold text-slate-700">Total Purchase Value:</span>
-              <span className="text-base font-bold text-indigo-700 tabular-nums">
+              <span className="text-base font-bold text-[var(--black)] tabular-nums">
                 â‚¹{Number(selectedInvoice.totalAmount || selectedInvoice.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
               </span>
             </div>

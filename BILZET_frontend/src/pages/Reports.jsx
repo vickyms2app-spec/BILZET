@@ -85,7 +85,7 @@ const REPORT_CATEGORIES = [
     description:
       "Comprehensive revenue analysis, daily/weekly turnover velocity, customer purchasing patterns, and product sales.",
     badge: "6 Sub-Reports",
-    accentColor: "#5BF07B",
+    accentColor: "var(--green-600)",
     subReports: [
       { id: "daily", name: "Daily Sales", desc: "Day-to-day revenue and invoice volume breakdowns" },
       { id: "weekly", name: "Weekly Sales", desc: "Weekly revenue performance and order cadence" },
@@ -1348,7 +1348,7 @@ export default function Reports() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E7E8EC]">
+                <tbody className="divide-y divide-[var(--border)]">
                   {paginatedRows.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="py-10 text-center text-xs text-[var(--text-secondary)]">

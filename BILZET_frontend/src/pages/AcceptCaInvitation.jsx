@@ -228,7 +228,7 @@ export default function AcceptCaInvitation() {
       <div className="w-full max-w-xl z-10">
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--green-50)]0/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--green-600)]/10 border border-[var(--green-700)]/20 text-[var(--green-700)] text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             {isRoleInvite ? "BILZET \u2022 Team Onboarding" : "BILZET \u2022 CA Connect"}
           </div>
@@ -249,7 +249,7 @@ export default function AcceptCaInvitation() {
           {/* Loading State */}
           {loading && (
             <div className="py-16 text-center">
-              <div className="w-12 h-12 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin mx-auto mb-4" />
+              <div className="w-12 h-12 border-4 border-[var(--green-700)]/20 border-t-blue-500 rounded-full animate-spin mx-auto mb-4" />
               <p className="text-sm font-semibold text-slate-300">Verifying secure invitation tokenâ€¦</p>
               <p className="text-xs text-slate-500 mt-1">Validating single-use cryptographic signature</p>
             </div>
@@ -265,7 +265,7 @@ export default function AcceptCaInvitation() {
               <p className="text-sm text-slate-300 mb-6">
                 You are now connected with <strong className="text-emerald-400">{successResult.businessName || successResult.storeName}</strong>{isRoleInvite ? ` as ${successResult.role || invitationData?.role || "team member"}.` : " as their authorized Chartered Accountant."}
               </p>
-              <div className="inline-flex items-center gap-2 text-xs text-blue-400 bg-[var(--green-50)]0/10 px-4 py-2 rounded-xl border border-blue-500/20 animate-pulse">
+              <div className="inline-flex items-center gap-2 text-xs text-[var(--green-700)] bg-[var(--green-600)]/10 px-4 py-2 rounded-xl border border-[var(--green-700)]/20 animate-pulse">
                 <span>Redirecting to your CA workspaceâ€¦</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>
@@ -279,7 +279,7 @@ export default function AcceptCaInvitation() {
                 {errorStatus.code === "EXPIRED" ? (
                   <Clock className="w-8 h-8" />
                 ) : errorStatus.code === "ALREADY_ACCEPTED" ? (
-                  <CheckCircle2 className="w-8 h-8 text-blue-400" />
+                  <CheckCircle2 className="w-8 h-8 text-[var(--green-700)]" />
                 ) : (
                   <XCircle className="w-8 h-8" />
                 )}
@@ -299,7 +299,7 @@ export default function AcceptCaInvitation() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   to="/sign-in"
-                  className="w-full sm:w-auto px-5 py-2.5 bg-[var(--green-700)] hover:bg-[var(--green-50)]0 text-white rounded-xl text-xs font-semibold transition"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-[var(--green-700)] hover:bg-[var(--green-600)] text-white rounded-xl text-xs font-semibold transition"
                 >
                   Go to Sign In
                 </Link>
@@ -320,7 +320,7 @@ export default function AcceptCaInvitation() {
             <div className="space-y-6 animate-in fade-in">
               {/* Business Details Card */}
               <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[var(--green-700)]/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[var(--green-700)]/20 border border-[var(--green-700)]/30 flex items-center justify-center text-[var(--green-700)] shrink-0">
                   <Building2 className="w-6 h-6" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -345,7 +345,7 @@ export default function AcceptCaInvitation() {
 
               {/* Message from inviter (if any) */}
               {invitationData.message && (
-                <div className="p-3.5 rounded-xl bg-blue-950/30 border border-blue-800/40 text-xs text-blue-200 leading-relaxed italic">
+                <div className="p-3.5 rounded-xl bg-blue-950/30 border border-[var(--green-700)]/40 text-xs text-[var(--green-800)] leading-relaxed italic">
                   "{invitationData.message}"
                 </div>
               )}
@@ -364,7 +364,7 @@ export default function AcceptCaInvitation() {
                         key={perm}
                         className="flex items-center gap-2 p-2 rounded-lg bg-slate-900/40 border border-slate-700/60 text-xs text-slate-300"
                       >
-                        <Icon className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                        <Icon className="w-3.5 h-3.5 text-[var(--green-700)] shrink-0" />
                         <span className="truncate">{info.label}</span>
                       </div>
                     );
@@ -385,19 +385,19 @@ export default function AcceptCaInvitation() {
               <div className="pt-2 border-t border-slate-700">
                 {!user ? (
                   /* Case 1: Not logged in */
-                  <div className="bg-blue-950/40 border border-blue-500/30 rounded-xl p-4 text-center">
-                    <div className="w-10 h-10 rounded-full bg-[var(--green-50)]0/20 text-blue-400 flex items-center justify-center mx-auto mb-2">
+                  <div className="bg-blue-950/40 border border-[var(--green-700)]/30 rounded-xl p-4 text-center">
+                    <div className="w-10 h-10 rounded-full bg-[var(--green-50)] text-[var(--green-700)] flex items-center justify-center mx-auto mb-2">
                       <LogIn className="w-5 h-5" />
                     </div>
                     <h4 className="text-sm font-bold text-white mb-1">Authentication Required</h4>
                     <p className="text-xs text-slate-300 mb-4 max-w-sm mx-auto leading-relaxed">
-                      This invitation is intended for <strong className="text-blue-300 underline">{invitationData.recipientEmail || invitationData.email}</strong>.
+                      This invitation is intended for <strong className="text-[var(--green-700)] underline">{invitationData.recipientEmail || invitationData.email}</strong>.
                       Please sign in or register to verify your identity.
                     </p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
                       <Link
                         to={`/sign-in?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}&email=${encodeURIComponent(invitedEmail)}`}
-                        className="w-full sm:w-auto px-5 py-2 bg-[var(--green-700)] hover:bg-[var(--green-50)]0 text-white rounded-xl text-xs font-semibold transition"
+                        className="w-full sm:w-auto px-5 py-2 bg-[var(--green-700)] hover:bg-[var(--green-600)] text-white rounded-xl text-xs font-semibold transition"
                       >
                         Sign In as {invitationData.recipientEmail || invitationData.email}
                       </Link>
@@ -500,7 +500,7 @@ export default function AcceptCaInvitation() {
                         >
                           {accepting ? (
                             <>
-                              <div className="w-4 h-4 border-2 border-white/30 border-t-[#5BF07B] rounded-full animate-spin" />
+                              <div className="w-4 h-4 border-2 border-white/30 border-t-[var(--green-600)] rounded-full animate-spin" />
                               <span>Connecting Workspaceâ€¦</span>
                             </>
                           ) : (

@@ -195,7 +195,7 @@ export default function Admin() {
           onClick={() => setActiveTab("overview")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "overview"
-              ? "border-blue-600 text-[var(--green-800)]"
+              ? "border-[var(--green-700)] text-[var(--green-800)]"
               : "border-transparent hover:text-slate-800"
           }`}
         >
@@ -207,7 +207,7 @@ export default function Admin() {
           onClick={() => setActiveTab("vault")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "vault"
-              ? "border-blue-600 text-[var(--green-800)]"
+              ? "border-[var(--green-700)] text-[var(--green-800)]"
               : "border-transparent hover:text-slate-800"
           }`}
         >
@@ -219,7 +219,7 @@ export default function Admin() {
           onClick={() => setActiveTab("payroll")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "payroll"
-              ? "border-blue-600 text-[var(--green-800)]"
+              ? "border-[var(--green-700)] text-[var(--green-800)]"
               : "border-transparent hover:text-slate-800"
           }`}
         >
@@ -231,7 +231,7 @@ export default function Admin() {
           onClick={() => setActiveTab("users")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "users"
-              ? "border-blue-600 text-[var(--green-800)]"
+              ? "border-[var(--green-700)] text-[var(--green-800)]"
               : "border-transparent hover:text-slate-800"
           }`}
         >
@@ -243,7 +243,7 @@ export default function Admin() {
           onClick={() => setActiveTab("referrals")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap cursor-pointer ${
             activeTab === "referrals"
-              ? "border-blue-600 text-[var(--green-800)] font-bold"
+              ? "border-[var(--green-700)] text-[var(--green-800)] font-bold"
               : "border-transparent hover:text-slate-800"
           }`}
         >
@@ -317,7 +317,7 @@ export default function Admin() {
                 <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   Global Customers Directory
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center">
                   <Contact size={18} />
                 </div>
               </div>
@@ -358,7 +358,7 @@ export default function Admin() {
 
                 <div className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--green-50)]0" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--green-600)]" />
                     <div>
                       <p className="font-bold text-xs text-slate-900">Pro Suite</p>
                       <p className="text-[11px] text-slate-400">â‚¹999 / mo</p>
@@ -369,7 +369,7 @@ export default function Admin() {
 
                 <div className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-purple-500" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--green-700)]" />
                     <div>
                       <p className="font-bold text-xs text-slate-900">Enterprise Business</p>
                       <p className="text-[11px] text-slate-400">â‚¹2,499 / mo</p>
@@ -433,13 +433,13 @@ export default function Admin() {
           {/* CA Connect & Auditor Governance Bridge */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] border border-indigo-100 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <FileText size={20} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h4 className="text-sm font-bold text-slate-900">CA Connect &amp; Auditor Governance</h4>
-                  <span className="text-[10px] font-bold text-indigo-700 bg-[var(--green-50)] border border-indigo-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[var(--black)] bg-[var(--green-50)] border border-[var(--border)] px-2 py-0.5 rounded-full">
                     Compliance Active
                   </span>
                 </div>
@@ -450,7 +450,7 @@ export default function Admin() {
             </div>
             <Link
               to="/ca-connect"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--green-700)] hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--green-700)] hover:bg-[var(--green-700)] text-white text-xs font-bold transition shadow-xs shrink-0 self-start sm:self-auto"
             >
               <span>Manage CA Access &amp; Audit Logs</span>
               <ArrowUpRight size={14} />
@@ -815,12 +815,12 @@ export default function Admin() {
             </div>
 
             <div className="card p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <Shield size={18} />
               </div>
               <div>
                 <p className="text-[11px] font-medium text-slate-500">Administrators</p>
-                <p className="text-lg font-bold text-purple-700">
+                <p className="text-lg font-bold text-[var(--black)]">
                   {usersList.filter((u) => u.role === "ADMIN").length}
                 </p>
               </div>
@@ -838,7 +838,7 @@ export default function Admin() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search by name, email, or roleâ€¦"
-                  className="w-full pl-9 pr-3.5 py-2 text-xs border border-slate-200 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 font-medium bg-slate-50/40"
+                  className="w-full pl-9 pr-3.5 py-2 text-xs border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)] focus:ring-2 focus:ring-blue-500/10 font-medium bg-slate-50/40"
                 />
               </div>
               <span className="text-xs text-slate-400 font-medium">
@@ -848,7 +848,7 @@ export default function Admin() {
 
             {loading ? (
               <div className="py-16 flex flex-col items-center justify-center text-slate-400 gap-2">
-                <div className="w-7 h-7 rounded-full border-2 border-blue-500 border-t-transparent animate-spin" />
+                <div className="w-7 h-7 rounded-full border-2 border-[var(--green-700)] border-t-transparent animate-spin" />
                 <p className="text-xs font-medium">Loading user accounts...</p>
               </div>
             ) : !usersList.length ? (
@@ -886,7 +886,7 @@ export default function Admin() {
                           <span
                             className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                               u.role === "ADMIN"
-                                ? "bg-purple-50 text-purple-700 border border-purple-200"
+                                ? "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]"
                                 : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                             }`}
                           >

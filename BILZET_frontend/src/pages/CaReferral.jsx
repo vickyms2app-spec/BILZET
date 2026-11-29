@@ -229,7 +229,7 @@ export default function CaReferral() {
   if (loading) {
     return (
       <div className="min-h-[500px] flex flex-col items-center justify-center p-8 text-center">
-        <div className="w-10 h-10 border-4 border-blue-600/20 border-t-blue-600 rounded-full animate-spin mb-4" />
+        <div className="w-10 h-10 border-4 border-[var(--green-700)]/20 border-t-blue-600 rounded-full animate-spin mb-4" />
         <p className="text-sm font-semibold text-slate-700">Loading Refer & Earn Workspaceâ€¦</p>
         <p className="text-xs text-slate-400 mt-1">Verifying Chartered Accountant credentials</p>
       </div>
@@ -329,9 +329,9 @@ export default function CaReferral() {
           <span className="text-xs font-semibold text-slate-500 block mb-1">Pending Review</span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-2xl font-black text-[var(--green-700)]">{profile.reservedCoins || 0}</span>
-            <span className="text-xs font-bold text-indigo-400">coins</span>
+            <span className="text-xs font-bold text-[var(--black)]">coins</span>
           </div>
-          <span className="text-[11px] text-indigo-500 block mt-1">Reserved for payout</span>
+          <span className="text-[11px] text-[var(--black)] block mt-1">Reserved for payout</span>
         </div>
 
         {/* Total Redeemed */}
@@ -438,7 +438,7 @@ export default function CaReferral() {
               onClick={() => setActiveTab("referrals")}
               className={`pb-3 text-xs font-bold transition flex items-center gap-2 border-b-2 cursor-pointer ${
                 activeTab === "referrals"
-                  ? "border-blue-600 text-[var(--green-700)]"
+                  ? "border-[var(--green-700)] text-[var(--green-700)]"
                   : "border-transparent text-slate-500 hover:text-slate-800"
               }`}
             >
@@ -454,7 +454,7 @@ export default function CaReferral() {
               onClick={() => setActiveTab("payouts")}
               className={`pb-3 text-xs font-bold transition flex items-center gap-2 border-b-2 cursor-pointer ${
                 activeTab === "payouts"
-                  ? "border-blue-600 text-[var(--green-700)]"
+                  ? "border-[var(--green-700)] text-[var(--green-700)]"
                   : "border-transparent text-slate-500 hover:text-slate-800"
               }`}
             >
@@ -800,7 +800,7 @@ export default function CaReferral() {
                     onClick={() => setPayoutMethod("UPI")}
                     className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       payoutMethod === "UPI"
-                        ? "bg-[var(--green-50)] border-blue-600 text-[var(--green-800)]"
+                        ? "bg-[var(--green-50)] border-[var(--green-700)] text-[var(--green-800)]"
                         : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
                     }`}
                   >
@@ -811,7 +811,7 @@ export default function CaReferral() {
                     onClick={() => setPayoutMethod("BANK_TRANSFER")}
                     className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       payoutMethod === "BANK_TRANSFER"
-                        ? "bg-[var(--green-50)] border-blue-600 text-[var(--green-800)]"
+                        ? "bg-[var(--green-50)] border-[var(--green-700)] text-[var(--green-800)]"
                         : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
                     }`}
                   >

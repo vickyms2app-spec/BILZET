@@ -635,7 +635,7 @@ export default function Settings({ defaultTab: initialTab }) {
   };
 
   const inputCls =
-    "w-full px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed";
+    "w-full px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] transition placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed";
   const labelCls = "block text-xs font-semibold text-slate-700 mb-1.5";
 
   return (
@@ -650,7 +650,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 activePlan === "PREMIUM"
                   ? "bg-amber-50 text-amber-800 border-amber-300"
                   : activePlan === "PRO"
-                  ? "bg-[var(--green-50)] text-blue-800 border-blue-300"
+                  ? "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
                   : "bg-slate-100 text-slate-700 border-slate-300"
               }`}
             >
@@ -1046,7 +1046,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 ) : (
                   <div
                     onClick={() => logoInputRef.current?.click()}
-                    className="p-8 rounded-xl border-2 border-dashed border-slate-200 hover:border-blue-400 bg-[#FAFAFC] hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-2"
+                    className="p-8 rounded-xl border-2 border-dashed border-slate-200 hover:border-[var(--green-700)] bg-[#FAFAFC] hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-2"
                   >
                     <div className="w-10 h-10 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                       {uploadingLogo ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
@@ -1239,7 +1239,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 ) : (
                   <div
                     onClick={() => signatureInputRef.current?.click()}
-                    className="p-8 rounded-xl border-2 border-dashed border-slate-200 hover:border-blue-400 bg-[#FAFAFC] hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-2"
+                    className="p-8 rounded-xl border-2 border-dashed border-slate-200 hover:border-[var(--green-700)] bg-[#FAFAFC] hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-2"
                   >
                     <div className="w-10 h-10 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                       {uploadingSignature ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
@@ -1351,7 +1351,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           value={form.authorizedPerson || ""}
                           onChange={(e) => setForm((prev) => ({ ...prev, authorizedPerson: e.target.value }))}
                           placeholder="e.g. Rajesh Kumar"
-                          className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                          className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)]"
                         />
                       </div>
                       <div>
@@ -1361,7 +1361,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           value={form.signatoryLabel ?? "Authorized Signatory"}
                           onChange={(e) => setForm((prev) => ({ ...prev, signatoryLabel: e.target.value }))}
                           placeholder="Authorized Signatory"
-                          className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                          className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[var(--border)]"
                         />
                       </div>
                     </div>
@@ -1748,7 +1748,7 @@ export default function Settings({ defaultTab: initialTab }) {
                       }}
                       className={`p-3.5 rounded-xl border transition relative flex items-start justify-between cursor-pointer ${
                         isSelected
-                          ? "border-blue-600 bg-[var(--green-50)]/50 shadow-xs"
+                          ? "border-[var(--green-700)] bg-[var(--green-50)]/50 shadow-xs"
                           : isLocked
                           ? "border-slate-200 bg-slate-50/60 opacity-90 cursor-default"
                           : "border-slate-200 hover:border-slate-300 bg-white"
@@ -1893,7 +1893,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
             {!isFeatureUnlocked("PRO") ? (
               <div className="p-5 rounded-xl border border-dashed border-[var(--green-600)]/30 bg-[var(--green-50)]/40 text-center space-y-2">
-                <CreditCard size={28} className="mx-auto text-blue-500" />
+                <CreditCard size={28} className="mx-auto text-[var(--green-700)]" />
                 <h3 className="text-xs font-bold text-slate-900">
                   Accept Direct Bank Payments &amp; UPI QR on Invoices
                 </h3>
@@ -2005,7 +2005,7 @@ export default function Settings({ defaultTab: initialTab }) {
                       }}
                       className={`p-3 rounded-xl border text-left transition flex items-center gap-2.5 cursor-pointer ${
                         isSel
-                          ? "border-blue-600 bg-[var(--green-50)]/40 shadow-xs"
+                          ? "border-[var(--green-700)] bg-[var(--green-50)]/40 shadow-xs"
                           : "border-slate-200 hover:border-slate-300 bg-white"
                       }`}
                     >
@@ -2188,7 +2188,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   ) : (
                     <div
                       onClick={() => logoInputRef.current?.click()}
-                      className="p-6 rounded-lg border-2 border-dashed border-slate-200 hover:border-blue-400 bg-white hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-1.5"
+                      className="p-6 rounded-lg border-2 border-dashed border-slate-200 hover:border-[var(--green-700)] bg-white hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-1.5"
                     >
                       <div className="w-9 h-9 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                         {uploadingLogo ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
@@ -2282,7 +2282,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   ) : (
                     <div
                       onClick={() => signatureInputRef.current?.click()}
-                      className="p-6 rounded-lg border-2 border-dashed border-slate-200 hover:border-blue-400 bg-white hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-1.5"
+                      className="p-6 rounded-lg border-2 border-dashed border-slate-200 hover:border-[var(--green-700)] bg-white hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-1.5"
                     >
                       <div className="w-9 h-9 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                         {uploadingSignature ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}

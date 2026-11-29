@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import {
   Calendar as CalendarIcon,
   ChevronLeft,
@@ -58,10 +58,10 @@ export default function DateNavigator({
       year: "numeric",
     });
 
-    if (diffDays === 0) return `Today · ${formatted}`;
-    if (diffDays === -1) return `Yesterday · ${formatted}`;
-    if (diffDays === 1) return `Tomorrow · ${formatted}`;
-    return `${dayName} · ${formatted}`;
+    if (diffDays === 0) return `Today Â· ${formatted}`;
+    if (diffDays === -1) return `Yesterday Â· ${formatted}`;
+    if (diffDays === 1) return `Tomorrow Â· ${formatted}`;
+    return `${dayName} Â· ${formatted}`;
   };
 
   // Emit changes to parent
@@ -197,15 +197,15 @@ export default function DateNavigator({
     <div
       className={`bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-2xs space-y-3 ${className}`}
     >
-      {/* ── Top View Mode Pills & Preset Triggers ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[#E7E8EC]">
-        <div className="flex items-center gap-1 p-1 bg-white border border-[#E7E8EC] rounded-full text-xs font-semibold text-[#7C7F8A]">
+      {/* â”€â”€ Top View Mode Pills & Preset Triggers â”€â”€ */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[var(--border)]">
+        <div className="flex items-center gap-1 p-1 bg-white border border-[var(--border)] rounded-full text-xs font-semibold text-[#7C7F8A]">
           <button
             type="button"
             onClick={() => setViewMode("day")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "day"
-                ? "bg-[#12151C] text-white shadow-xs"
+                ? "bg-[var(--green-700)] text-white shadow-xs"
                 : "text-[#7C7F8A] hover:text-[#111318]"
             }`}
           >
@@ -216,7 +216,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("month")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "month"
-                ? "bg-[#12151C] text-white shadow-xs"
+                ? "bg-[var(--green-700)] text-white shadow-xs"
                 : "text-[#7C7F8A] hover:text-[#111318]"
             }`}
           >
@@ -227,7 +227,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("year")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "year"
-                ? "bg-[#12151C] text-white shadow-xs"
+                ? "bg-[var(--green-700)] text-white shadow-xs"
                 : "text-[#7C7F8A] hover:text-[#111318]"
             }`}
           >
@@ -238,7 +238,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("range")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "range"
-                ? "bg-[#12151C] text-white shadow-xs"
+                ? "bg-[var(--green-700)] text-white shadow-xs"
                 : "text-[#7C7F8A] hover:text-[#111318]"
             }`}
           >
@@ -252,35 +252,35 @@ export default function DateNavigator({
             <button
               type="button"
               onClick={() => applyPreset("today")}
-              className="px-2.5 py-1 rounded-full bg-white hover:bg-[#F6F6F8] text-[#111318] border border-[#E7E8EC] transition"
+              className="px-2.5 py-1 rounded-full bg-white hover:bg-[var(--white)] text-[#111318] border border-[var(--border)] transition"
             >
               Today
             </button>
             <button
               type="button"
               onClick={() => applyPreset("yesterday")}
-              className="px-2.5 py-1 rounded-full bg-white hover:bg-[#F6F6F8] text-[#111318] border border-[#E7E8EC] transition"
+              className="px-2.5 py-1 rounded-full bg-white hover:bg-[var(--white)] text-[#111318] border border-[var(--border)] transition"
             >
               Yesterday
             </button>
             <button
               type="button"
               onClick={() => applyPreset("thisWeek")}
-              className="px-2.5 py-1 rounded-full bg-white hover:bg-[#F6F6F8] text-[#111318] border border-[#E7E8EC] transition"
+              className="px-2.5 py-1 rounded-full bg-white hover:bg-[var(--white)] text-[#111318] border border-[var(--border)] transition"
             >
               This Week
             </button>
             <button
               type="button"
               onClick={() => applyPreset("thisMonth")}
-              className="px-2.5 py-1 rounded-full bg-white hover:bg-[#F6F6F8] text-[#111318] border border-[#E7E8EC] transition"
+              className="px-2.5 py-1 rounded-full bg-white hover:bg-[var(--white)] text-[#111318] border border-[var(--border)] transition"
             >
               This Month
             </button>
             <button
               type="button"
               onClick={() => applyPreset("thisYear")}
-              className="px-2.5 py-1 rounded-full bg-white hover:bg-[#F6F6F8] text-[#111318] border border-[#E7E8EC] transition"
+              className="px-2.5 py-1 rounded-full bg-white hover:bg-[var(--white)] text-[#111318] border border-[var(--border)] transition"
             >
               This Year
             </button>
@@ -288,20 +288,20 @@ export default function DateNavigator({
         )}
       </div>
 
-      {/* ── Active Date Controls ── */}
+      {/* â”€â”€ Active Date Controls â”€â”€ */}
       {viewMode === "day" && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handlePrevDay}
-              className="w-8 h-8 rounded-full border border-[#E7E8EC] bg-white hover:bg-[#F6F6F8] text-[#111318] flex items-center justify-center transition"
+              className="w-8 h-8 rounded-full border border-[var(--border)] bg-white hover:bg-[var(--white)] text-[#111318] flex items-center justify-center transition"
               title="Previous Day"
             >
               <ChevronLeft size={16} />
             </button>
 
-            <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#E7E8EC] bg-white shadow-xs">
+            <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-white shadow-xs">
               <CalendarIcon size={15} className="text-[#111318] shrink-0" />
               <span className="font-bold text-[#111318] text-xs sm:text-sm tracking-tight">
                 {formatDayLabel(currentDate)}
@@ -311,7 +311,7 @@ export default function DateNavigator({
             <button
               type="button"
               onClick={handleNextDay}
-              className="w-8 h-8 rounded-full border border-[#E7E8EC] bg-white hover:bg-[#F6F6F8] text-[#111318] flex items-center justify-center transition"
+              className="w-8 h-8 rounded-full border border-[var(--border)] bg-white hover:bg-[var(--white)] text-[#111318] flex items-center justify-center transition"
               title="Next Day"
             >
               <ChevronRight size={16} />
@@ -335,7 +335,7 @@ export default function DateNavigator({
               onChange={(e) => {
                 if (e.target.value) setCurrentDate(new Date(e.target.value));
               }}
-              className="w-full sm:w-auto px-3 py-1.5 text-xs rounded-full border border-[#E7E8EC] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono shadow-xs"
+              className="w-full sm:w-auto px-3 py-1.5 text-xs rounded-full border border-[var(--border)] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono shadow-xs"
             />
           </div>
         </div>
@@ -347,7 +347,7 @@ export default function DateNavigator({
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="w-8 h-8 rounded-full border border-[#E7E8EC] bg-white hover:bg-[#F6F6F8] text-[#111318] flex items-center justify-center transition"
+              className="w-8 h-8 rounded-full border border-[var(--border)] bg-white hover:bg-[var(--white)] text-[#111318] flex items-center justify-center transition"
               title="Previous Month"
             >
               <ChevronLeft size={16} />
@@ -357,7 +357,7 @@ export default function DateNavigator({
               <select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(Number(e.target.value))}
-                className="px-3 py-1.5 text-xs sm:text-sm font-bold border border-[#E7E8EC] rounded-full bg-white outline-none focus:border-[#111318] cursor-pointer text-[#111318] shadow-xs"
+                className="px-3 py-1.5 text-xs sm:text-sm font-bold border border-[var(--border)] rounded-full bg-white outline-none focus:border-[#111318] cursor-pointer text-[#111318] shadow-xs"
               >
                 {MONTH_NAMES.map((m, idx) => (
                   <option key={m} value={idx}>
@@ -369,7 +369,7 @@ export default function DateNavigator({
               <select
                 value={selectedYear}
                 onChange={(e) => setSelectedYear(Number(e.target.value))}
-                className="px-3 py-1.5 text-xs sm:text-sm font-bold border border-[#E7E8EC] rounded-full bg-white outline-none focus:border-[#111318] cursor-pointer text-[#111318] shadow-xs"
+                className="px-3 py-1.5 text-xs sm:text-sm font-bold border border-[var(--border)] rounded-full bg-white outline-none focus:border-[#111318] cursor-pointer text-[#111318] shadow-xs"
               >
                 {yearsList.map((y) => (
                   <option key={y} value={y}>
@@ -382,14 +382,14 @@ export default function DateNavigator({
             <button
               type="button"
               onClick={handleNextMonth}
-              className="w-8 h-8 rounded-full border border-[#E7E8EC] bg-white hover:bg-[#F6F6F8] text-[#111318] flex items-center justify-center transition"
+              className="w-8 h-8 rounded-full border border-[var(--border)] bg-white hover:bg-[var(--white)] text-[#111318] flex items-center justify-center transition"
               title="Next Month"
             >
               <ChevronRight size={16} />
             </button>
           </div>
 
-          <span className="text-xs text-[#7C7F8A] bg-white px-3 py-1 rounded-full border border-[#E7E8EC] shadow-xs">
+          <span className="text-xs text-[#7C7F8A] bg-white px-3 py-1 rounded-full border border-[var(--border)] shadow-xs">
             Total Days:{" "}
             <strong className="text-[#111318]">
               {getDaysInMonth(selectedYear, selectedMonth)} days
@@ -404,7 +404,7 @@ export default function DateNavigator({
             <button
               type="button"
               onClick={handlePrevYear}
-              className="w-8 h-8 rounded-full border border-[#E7E8EC] bg-white hover:bg-[#F6F6F8] text-[#111318] flex items-center justify-center transition"
+              className="w-8 h-8 rounded-full border border-[var(--border)] bg-white hover:bg-[var(--white)] text-[#111318] flex items-center justify-center transition"
               title="Previous Year"
             >
               <ChevronLeft size={16} />
@@ -413,7 +413,7 @@ export default function DateNavigator({
             <select
               value={selectedYear}
               onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="px-4 py-1.5 text-sm font-bold border border-[#E7E8EC] bg-white text-[#111318] rounded-full outline-none focus:border-[#111318] cursor-pointer shadow-xs"
+              className="px-4 py-1.5 text-sm font-bold border border-[var(--border)] bg-white text-[#111318] rounded-full outline-none focus:border-[#111318] cursor-pointer shadow-xs"
             >
               {yearsList.map((y) => (
                 <option key={y} value={y}>
@@ -425,14 +425,14 @@ export default function DateNavigator({
             <button
               type="button"
               onClick={handleNextYear}
-              className="w-8 h-8 rounded-full border border-[#E7E8EC] bg-white hover:bg-[#F6F6F8] text-[#111318] flex items-center justify-center transition"
+              className="w-8 h-8 rounded-full border border-[var(--border)] bg-white hover:bg-[var(--white)] text-[#111318] flex items-center justify-center transition"
               title="Next Year"
             >
               <ChevronRight size={16} />
             </button>
           </div>
 
-          <span className="text-xs text-[#7C7F8A]">12 Months · 4 Quarters</span>
+          <span className="text-xs text-[#7C7F8A]">12 Months Â· 4 Quarters</span>
         </div>
       )}
 
@@ -446,7 +446,7 @@ export default function DateNavigator({
               onChange={(e) =>
                 setCustomRange((prev) => ({ ...prev, start: e.target.value }))
               }
-              className="px-3 py-1.5 text-xs rounded-full border border-[#E7E8EC] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono w-full sm:w-auto shadow-xs"
+              className="px-3 py-1.5 text-xs rounded-full border border-[var(--border)] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono w-full sm:w-auto shadow-xs"
             />
           </div>
 
@@ -458,7 +458,7 @@ export default function DateNavigator({
               onChange={(e) =>
                 setCustomRange((prev) => ({ ...prev, end: e.target.value }))
               }
-              className="px-3 py-1.5 text-xs rounded-full border border-[#E7E8EC] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono w-full sm:w-auto shadow-xs"
+              className="px-3 py-1.5 text-xs rounded-full border border-[var(--border)] bg-white outline-none focus:border-[#111318] text-[#111318] font-mono w-full sm:w-auto shadow-xs"
             />
           </div>
         </div>

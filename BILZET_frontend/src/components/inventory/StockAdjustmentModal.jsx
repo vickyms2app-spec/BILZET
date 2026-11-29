@@ -159,7 +159,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 placeholder="Search by name, SKU or barcodeâ€¦"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
               />
             </div>
 
@@ -244,7 +244,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("SET")}
                 className={`py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "SET"
-                    ? "bg-[var(--green-700)] text-white border-blue-700 shadow-sm"
+                    ? "bg-[var(--green-700)] text-white border-[var(--green-700)] shadow-sm"
                     : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                 }`}
               >
@@ -275,7 +275,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 required
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="w-24 px-3 py-1.5 text-base font-bold text-right bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-24 px-3 py-1.5 text-base font-bold text-right bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
               />
             </div>
 
@@ -285,7 +285,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               <ArrowRight className="w-4 h-4 text-slate-400" />
               <div className="flex items-center gap-1.5">
                 <span className="text-slate-500">New Level:</span>
-                <span className="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-xs">
+                <span className="px-2 py-0.5 bg-[var(--green-50)] text-[var(--green-800)] rounded font-bold text-xs">
                   {newStock}
                 </span>
                 <span
@@ -328,7 +328,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               placeholder="e.g. Shelf recount by cashier on shift close"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+              className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
             />
           </div>
 

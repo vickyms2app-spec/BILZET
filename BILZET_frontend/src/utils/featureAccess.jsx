@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Lock, Crown, Sparkles, ArrowRight, ShieldCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/common/Button";
@@ -34,7 +34,7 @@ export const PLAN_BILL_LIMITS = {
 export const EXTRA_BILL_PACK_SIZE = 500;
 
 export const FEATURE_CATALOG = {
-  // ─── FREE FEATURES ───
+  // â”€â”€â”€ FREE FEATURES â”€â”€â”€
   "billing.create": {
     minPlan: "FREE",
     name: "Sales Invoicing & Billing",
@@ -79,7 +79,7 @@ export const FEATURE_CATALOG = {
     benefit: "Standard professional tax invoice layout for laser and inkjet printers.",
   },
 
-  // ─── PRO FEATURES ───
+  // â”€â”€â”€ PRO FEATURES â”€â”€â”€
   "users.sub_users": {
     minPlan: "PRO",
     name: "Team & Cashier Sub-Users",
@@ -180,7 +180,7 @@ export const FEATURE_CATALOG = {
     benefit: "Reduce counter checkout time by 80% with instant barcode lookups.",
   },
 
-  // ─── PREMIUM FEATURES ───
+  // â”€â”€â”€ PREMIUM FEATURES â”€â”€â”€
   "ca.connect": {
     minPlan: "PREMIUM",
     name: "CA Connect",
@@ -309,7 +309,7 @@ export const FEATURE_CATALOG = {
   },
 };
 
-// ─── BACKWARD COMPATIBILITY ALIASES (snake_case -> dot notation) ───
+// â”€â”€â”€ BACKWARD COMPATIBILITY ALIASES (snake_case -> dot notation) â”€â”€â”€
 const FEATURE_ALIASES = {
   ca_connect: "ca.connect",
   custom_roles: "users.custom_roles",
@@ -437,7 +437,7 @@ export function PlanLockBadge({ requiredTier = "PRO", className = "" }) {
       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
         isPremium
           ? "bg-amber-50 text-amber-700 border-amber-200"
-          : "bg-blue-50 text-blue-700 border-blue-200"
+          : "bg-[var(--green-50)] text-[var(--green-700)] border-[var(--green-600)]/30"
       } ${className}`}
     >
       <Lock size={10} />
@@ -483,7 +483,7 @@ export function LockedFeatureGate({
         className={`w-12 h-12 rounded-2xl mx-auto flex items-center justify-center ${
           isPremium
             ? "bg-amber-50 text-amber-600 border border-amber-200"
-            : "bg-blue-50 text-blue-600 border border-blue-200"
+            : "bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/30"
         }`}
       >
         <Lock size={22} />

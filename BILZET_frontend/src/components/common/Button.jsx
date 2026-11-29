@@ -1,4 +1,4 @@
-import { forwardRef, useState, useRef, useEffect } from "react";
+﻿import { forwardRef, useState, useRef, useEffect } from "react";
 import {
   Loader2,
   Plus,
@@ -29,15 +29,15 @@ import {
  * [ Colored Circular Icon Container ] + [ Black/Dark Charcoal Text Label ]
  *
  * Specifications:
- * - Border radius: 18–24px (Soft-rounded shape)
- * - Height: 42–50px (md), 34–38px (sm), 26–30px (xs), 50–54px (lg)
+ * - Border radius: 18â€“24px (Soft-rounded shape)
+ * - Height: 42â€“50px (md), 34â€“38px (sm), 26â€“30px (xs), 50â€“54px (lg)
  * - Background: Light/clean white background (#ffffff)
  * - Border: Soft border (#e2e8f0 / slate-200)
  * - Shadow: Very subtle elevation (0 1px 2px rgba(15,23,42,0.04))
  * - Text color: Strictly Primary #111827 / Secondary #374151 (Dark charcoal / black)
  *   * Never white text on normal buttons
  *   * Never colored text matching the icon color
- * - Circular icon: 32–38px diameter with soft tinted fill & outline
+ * - Circular icon: 32â€“38px diameter with soft tinted fill & outline
  *   * Primary (Blue): Add, Save, Create, Generate, View, Submit
  *   * Success (Green): Present, Approve, Complete, Confirm, Paid, Verify
  *   * Danger (Red): Delete, Remove, Reject, Absent
@@ -186,7 +186,7 @@ const Button = forwardRef(function Button(
       } shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-[0_2px_6px_rgba(15,23,42,0.08)] active:translate-y-[0.5px] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318]/30 ${className}`}
       {...props}
     >
-      {/* ── Circular Colored Icon Container ── */}
+      {/* â”€â”€ Circular Colored Icon Container â”€â”€ */}
       <span
         className={`shrink-0 rounded-full flex items-center justify-center transition-all duration-150 ${
           currentSize.circle
@@ -204,7 +204,7 @@ const Button = forwardRef(function Button(
         )}
       </span>
 
-      {/* ── Dark Charcoal Button Text Label ── */}
+      {/* â”€â”€ Dark Charcoal Button Text Label â”€â”€ */}
       {children && (
         <span className="flex flex-col text-left leading-tight truncate">
           <span className="text-[#111318] font-semibold tracking-[-0.01em] group-hover:text-black">
@@ -218,7 +218,7 @@ const Button = forwardRef(function Button(
         </span>
       )}
 
-      {/* ── Dropdown Caret ── */}
+      {/* â”€â”€ Dropdown Caret â”€â”€ */}
       {dropdown && (
         <ChevronDown
           size={13}
@@ -260,7 +260,7 @@ export function NeutralIconButton(props) {
 
 /**
  * Compact circular icon button for table rows & toolbars
- * (30–34px circle diameter, icon-only with tooltip)
+ * (30â€“34px circle diameter, icon-only with tooltip)
  */
 export function CompactIconButton({
   icon: Icon,
@@ -340,10 +340,10 @@ export function IconCircleAction({
           onClick?.();
         }
       }}
-      className={`group relative rounded-[24px] p-4 bg-[#F6F6F8] border border-[#E7E8EC] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-[#111318] transition-all duration-150 cursor-pointer select-none text-left flex items-start gap-3.5 ${className}`}
+      className={`group relative rounded-[24px] p-4 bg-[var(--white)] border border-[var(--border)] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-[#111318] transition-all duration-150 cursor-pointer select-none text-left flex items-start gap-3.5 ${className}`}
       {...props}
     >
-      {/* ── Large Circular Colored Icon Container ── */}
+      {/* â”€â”€ Large Circular Colored Icon Container â”€â”€ */}
       <div
         className={`w-11 h-11 rounded-full shrink-0 flex items-center justify-center transition-all duration-150 ${styles.circle}`}
       >
@@ -357,14 +357,14 @@ export function IconCircleAction({
         )}
       </div>
 
-      {/* ── Title & Description (Dark / Neutral) ── */}
+      {/* â”€â”€ Title & Description (Dark / Neutral) â”€â”€ */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2">
           <h4 className="text-sm font-bold text-[#111318] tracking-tight group-hover:text-black">
             {title}
           </h4>
           {badge && (
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E7E8EC] text-[#111318]">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--border)] text-[#111318]">
               {badge}
             </span>
           )}
@@ -381,7 +381,7 @@ export function IconCircleAction({
 
 /**
  * Dropdown Button Component
- * [ Circular Icon ] Action Name ▾
+ * [ Circular Icon ] Action Name â–¾
  * Contains dropdown menu items with circular icons
  */
 export function IconCircleDropdown({
@@ -425,7 +425,7 @@ export function IconCircleDropdown({
       </Button>
 
       {open && items.length > 0 && (
-        <div className="absolute right-0 mt-2 w-56 rounded-[24px] bg-[#F6F6F8] shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-[#E7E8EC] z-50 p-2 animate-in fade-in zoom-in-95 duration-100">
+        <div className="absolute right-0 mt-2 w-56 rounded-[24px] bg-[var(--white)] shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-[var(--border)] z-50 p-2 animate-in fade-in zoom-in-95 duration-100">
           {items.map((item, idx) => {
             const ItemIcon = item.icon || User;
             const itemVariant = item.variant || "neutral";

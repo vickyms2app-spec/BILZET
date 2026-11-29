@@ -240,7 +240,7 @@ export default function StockTransfers() {
       {/* â”€â”€ Transfer Records View â”€â”€ */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3 text-[var(--text-secondary)]">
-          <RefreshCw size={24} className="animate-spin text-[#12151C]" />
+          <RefreshCw size={24} className="animate-spin text-[var(--green-700)]" />
           <p className="text-xs font-medium">Loading stock transfer recordsâ€¦</p>
         </div>
       ) : filteredTransfers.length === 0 ? (
@@ -278,7 +278,7 @@ export default function StockTransfers() {
                   <th className="py-3 px-4">Notes</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E7E8EC] text-xs bg-white">
+              <tbody className="divide-y divide-[var(--border)] text-xs bg-white">
                 {filteredTransfers.map((t) => (
                   <tr key={t.id || t._id} className="hover:bg-[#EDEDEF]/60 transition">
                     <td className="py-3 px-4 font-mono text-[var(--text-secondary)] text-[11px]">
@@ -356,7 +356,7 @@ export default function StockTransfers() {
                     required
                     value={form.sourceWarehouseId}
                     onChange={(e) => setForm({ ...form, sourceWarehouseId: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)] font-medium"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-medium"
                   >
                     <option value="">Select Origin...</option>
                     {warehouses.map((w) => (
@@ -373,7 +373,7 @@ export default function StockTransfers() {
                     required
                     value={form.destinationWarehouseId}
                     onChange={(e) => setForm({ ...form, destinationWarehouseId: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)] font-medium"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-medium"
                   >
                     <option value="">Select Destination...</option>
                     {warehouses
@@ -393,7 +393,7 @@ export default function StockTransfers() {
                   required
                   value={form.productId}
                   onChange={(e) => setForm({ ...form, productId: e.target.value })}
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)] font-medium"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-medium"
                 >
                   <option value="">Select Product...</option>
                   {products.map((p) => (
@@ -412,7 +412,7 @@ export default function StockTransfers() {
                   required
                   value={form.quantity}
                   onChange={(e) => setForm({ ...form, quantity: Math.max(1, parseInt(e.target.value) || 1) })}
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)] font-mono font-bold"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-mono font-bold"
                 />
               </div>
 
@@ -423,7 +423,7 @@ export default function StockTransfers() {
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
                   placeholder="e.g. Inter-branch replenishment, shelf restock"
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)]"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                 />
               </div>
 

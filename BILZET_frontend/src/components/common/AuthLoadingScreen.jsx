@@ -41,8 +41,8 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
           textAlign: "center",
           maxWidth: "360px",
           width: "100%",
-          background: "#F6F6F8",
-          border: "1px solid #E7E8EC",
+          background: "var(--white)",
+          border: "1px solid var(--border)",
           borderRadius: "28px",
           padding: "32px 24px",
           boxShadow: "0 8px 30px rgba(0,0,0,0.06)",
@@ -56,8 +56,8 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
             width: "36px",
             height: "36px",
             borderRadius: "50%",
-            border: "3px solid #E7E8EC",
-            borderTopColor: "#5BF07B",
+            border: "3px solid var(--border)",
+            borderTopColor: "var(--green-600)",
             animation: "spin 0.8s linear infinite",
           }}
         />
@@ -84,7 +84,7 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
               onClick={handleReload}
               style={{
                 padding: "8px 16px",
-                background: "#12151C",
+                background: "var(--green-700)",
                 color: "#ffffff",
                 border: "none",
                 borderRadius: "999px",

@@ -216,7 +216,7 @@ export default function MobileScannerPairingModal({
 
               {loading ? (
                 <div className="py-12 text-center text-[var(--text-secondary)] space-y-2">
-                  <RefreshCw size={26} className="animate-spin text-[#12151C] mx-auto" />
+                  <RefreshCw size={26} className="animate-spin text-[var(--green-700)] mx-auto" />
                   <p className="text-xs font-medium">Generating secure pairing token...</p>
                 </div>
               ) : error ? (
@@ -233,7 +233,7 @@ export default function MobileScannerPairingModal({
                 </div>
               ) : pairSession?.qrDataUrl ? (
                 <div className="space-y-3">
-                  <div className="inline-block p-3 rounded-2xl bg-white border-2 border-[#12151C]/10 shadow-md">
+                  <div className="inline-block p-3 rounded-2xl bg-white border-2 border-[var(--green-700)]/10 shadow-md">
                     <img
                       src={pairSession.qrDataUrl}
                       alt="Mobile Scanner Pairing QR Code"

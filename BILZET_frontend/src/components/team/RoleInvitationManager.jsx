@@ -332,7 +332,7 @@ export default function RoleInvitationManager() {
               ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
               : feedback.type === "error"
               ? "bg-rose-50 text-rose-800 border border-rose-200"
-              : "bg-[var(--green-50)] text-blue-800 border border-[var(--green-600)]/30"
+              : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -383,7 +383,7 @@ export default function RoleInvitationManager() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={subTab === "invitations" ? "Search email, role..." : "Search members..."}
-            className="w-full pl-8 pr-3 py-1.5 text-xs bg-white rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            className="w-full pl-8 pr-3 py-1.5 text-xs bg-white rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
           />
         </div>
       </div>
@@ -407,7 +407,7 @@ export default function RoleInvitationManager() {
                 {loading && invitations.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-slate-400">
-                      <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-blue-500" />
+                      <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-[var(--green-700)]" />
                       Loading invitationsâ€¦
                     </td>
                   </tr>
@@ -429,7 +429,7 @@ export default function RoleInvitationManager() {
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold border ${
                             inv.role === "MANAGER"
-                              ? "bg-purple-50 text-purple-700 border-purple-200"
+                              ? "bg-[var(--surface-soft)] text-[var(--black)] border-[var(--border)]"
                               : inv.role === "CA"
                               ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                               : "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
@@ -543,7 +543,7 @@ export default function RoleInvitationManager() {
                 {loading && members.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-slate-400">
-                      <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-blue-500" />
+                      <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-[var(--green-700)]" />
                       Loading active store membersâ€¦
                     </td>
                   </tr>
@@ -567,7 +567,7 @@ export default function RoleInvitationManager() {
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold border ${
                             m.role === "MANAGER"
-                              ? "bg-purple-50 text-purple-700 border-purple-200"
+                              ? "bg-[var(--surface-soft)] text-[var(--black)] border-[var(--border)]"
                               : m.role === "CA"
                               ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                               : "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
@@ -631,7 +631,7 @@ export default function RoleInvitationManager() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-100 text-[var(--green-700)] flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-[var(--green-50)] text-[var(--green-700)] flex items-center justify-center font-bold">
                   <Mail size={16} />
                 </div>
                 <div>
@@ -661,7 +661,7 @@ export default function RoleInvitationManager() {
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="colleague@example.com"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                 />
                 <p className="text-[10px] text-slate-400 mt-1">
                   If they already have an account or register later, the invitation will be linked
@@ -677,7 +677,7 @@ export default function RoleInvitationManager() {
                     value={inviteName}
                     onChange={(e) => setInviteName(e.target.value)}
                     placeholder="e.g. Ramesh Kumar"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                   />
                 </div>
                 <div>
@@ -687,7 +687,7 @@ export default function RoleInvitationManager() {
                   <select
                     value={inviteRole}
                     onChange={(e) => setInviteRole(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-bold"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] font-bold"
                   >
                     <option value="CASHIER">Cashier (Billing & POS Counter)</option>
                     <option value="STAFF">Staff (Operations & Inventory)</option>
@@ -715,7 +715,7 @@ export default function RoleInvitationManager() {
                     value={inviteDept}
                     onChange={(e) => setInviteDept(e.target.value)}
                     placeholder="e.g. Billing Counter"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                   />
                 </div>
                 <div>
@@ -725,7 +725,7 @@ export default function RoleInvitationManager() {
                     value={inviteDesignation}
                     onChange={(e) => setInviteDesignation(e.target.value)}
                     placeholder="e.g. Senior Cashier"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                   />
                 </div>
               </div>
@@ -737,7 +737,7 @@ export default function RoleInvitationManager() {
                   value={inviteMessage}
                   onChange={(e) => setInviteMessage(e.target.value)}
                   placeholder="Welcome to our Bilzet store team! Please accept your role."
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] resize-none"
                 />
               </div>
 
@@ -794,7 +794,7 @@ export default function RoleInvitationManager() {
                 <select
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                 >
                   <option value="CASHIER">Cashier (Billing & POS Counter)</option>
                   <option value="STAFF">Staff (Operations & Inventory)</option>
@@ -811,7 +811,7 @@ export default function RoleInvitationManager() {
                   value={newDept}
                   onChange={(e) => setNewDept(e.target.value)}
                   placeholder="e.g. Inventory Management"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                 />
               </div>
 

@@ -350,7 +350,7 @@ export default function Signup() {
             <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-[1.15] text-[var(--black)] mb-4 font-heading">
               Manage Billing,<br />
               Inventory and GST<br />
-              <span className="text-[var(--black)] underline decoration-[#5BF07B] decoration-4 underline-offset-4">
+              <span className="text-[var(--black)] underline decoration-[var(--green-600)] decoration-4 underline-offset-4">
                 in One Place.
               </span>
             </h1>
@@ -454,7 +454,7 @@ export default function Signup() {
         <div
           className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[var(--radius-panel)] sm:rounded-[32px] animate-card-enter relative overflow-hidden bg-white"
           style={{
-            border: "2.5px solid #12151C",
+            border: "2.5px solid var(--green-700)",
             boxShadow: "0 18px 45px rgba(17,19,24,0.13)",
             padding: "clamp(24px, 4vw, 36px)",
           }}
@@ -471,13 +471,13 @@ export default function Signup() {
               xmlns="http://www.w3.org/2000/svg"
             >
               {/* Ring 1 (outermost): Thin charcoal outline */}
-              <circle cx="200" cy="0" r="170" stroke="#12151C" strokeWidth="1.8" strokeOpacity="0.25" />
+              <circle cx="200" cy="0" r="170" stroke="var(--green-700)" strokeWidth="1.8" strokeOpacity="0.25" />
               {/* Ring 2: Intermediate light-grey outline */}
               <circle cx="200" cy="0" r="126" stroke="#DDE1E6" strokeWidth="1.6" strokeOpacity="0.85" />
               {/* Ring 3: Mint-green accent outline */}
-              <circle cx="200" cy="0" r="82" stroke="#5BF07B" strokeWidth="2" strokeOpacity="0.95" />
+              <circle cx="200" cy="0" r="82" stroke="var(--green-600)" strokeWidth="2" strokeOpacity="0.95" />
               {/* Ring 4 (innermost): Thin charcoal outline with soft pale-mint circular fill */}
-              <circle cx="200" cy="0" r="42" stroke="#12151C" strokeWidth="1.8" fill="#DFFFE6" fillOpacity="0.85" />
+              <circle cx="200" cy="0" r="42" stroke="var(--green-700)" strokeWidth="1.8" fill="var(--green-100)" fillOpacity="0.85" />
             </svg>
           </div>
 
@@ -494,19 +494,19 @@ export default function Signup() {
             >
               <defs>
                 <radialGradient id="blSignupMintGradient" cx="20%" cy="80%" r="70%">
-                  <stop offset="0%" stopColor="#5BF07B" stopOpacity="0.45" />
-                  <stop offset="65%" stopColor="#DFFFE6" stopOpacity="0.75" />
-                  <stop offset="100%" stopColor="#DFFFE6" stopOpacity="0.25" />
+                  <stop offset="0%" stopColor="var(--green-600)" stopOpacity="0.45" />
+                  <stop offset="65%" stopColor="var(--green-100)" stopOpacity="0.75" />
+                  <stop offset="100%" stopColor="var(--green-100)" stopOpacity="0.25" />
                 </radialGradient>
               </defs>
               {/* Ring 1 (outermost): Light-grey outline */}
               <circle cx="0" cy="200" r="165" stroke="#DDE1E6" strokeWidth="1.6" strokeOpacity="0.8" />
               {/* Ring 2: Thin charcoal outline */}
-              <circle cx="0" cy="200" r="122" stroke="#12151C" strokeWidth="1.8" strokeOpacity="0.25" />
+              <circle cx="0" cy="200" r="122" stroke="var(--green-700)" strokeWidth="1.8" strokeOpacity="0.25" />
               {/* Ring 3: Mint-green accent outline */}
-              <circle cx="0" cy="200" r="80" stroke="#5BF07B" strokeWidth="2" strokeOpacity="0.95" />
+              <circle cx="0" cy="200" r="80" stroke="var(--green-600)" strokeWidth="2" strokeOpacity="0.95" />
               {/* Ring 4 (innermost): Black outline with subtle mint-green circular gradient */}
-              <circle cx="0" cy="200" r="40" stroke="#12151C" strokeWidth="1.8" fill="url(#blSignupMintGradient)" />
+              <circle cx="0" cy="200" r="40" stroke="var(--green-700)" strokeWidth="1.8" fill="url(#blSignupMintGradient)" />
             </svg>
           </div>
 
@@ -538,7 +538,7 @@ export default function Signup() {
               </h1>
               {/* Mint-Green Gradient Underline */}
               <div
-                className="w-[140px] h-[5px] rounded-full mb-3 bg-gradient-to-r from-[#16C957] to-[#5BF07B]"
+                className="w-[140px] h-[5px] rounded-full mb-3 bg-gradient-to-r from-[#16C957] to-[var(--green-600)]"
               />
               <p className="text-[13.5px] text-[var(--text-secondary)] leading-normal font-normal">
                 Get started with BILZET and manage your business smarter.
@@ -618,7 +618,7 @@ export default function Signup() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Full Name"
-                  className="w-full h-[50px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
+                  className="w-full h-[50px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
                 />
               </div>
 
@@ -633,12 +633,12 @@ export default function Signup() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
-                  className="w-full h-[50px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
+                  className="w-full h-[50px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
                 />
               </div>
 
               {/* â”€â”€â”€ Field 3: Combined Mobile Number with Country Code â”€â”€â”€ */}
-              <div className="flex h-[50px] rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] overflow-hidden focus-within:border-[#5BF07B] focus-within:ring-2 focus-within:ring-[#5BF07B]/30 transition-all">
+              <div className="flex h-[50px] rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] overflow-hidden focus-within:border-[var(--green-600)] focus-within:ring-2 focus-within:ring-[var(--green-600)]/30 transition-all">
                 <div className="relative flex items-center pl-3.5 pr-2.5 shrink-0 border-r border-[#E1E3E8] text-[var(--text-secondary)] gap-2">
                   <Phone size={15} strokeWidth={1.8} />
                   <IndiaFlag />
@@ -678,7 +678,7 @@ export default function Signup() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
-                  className="w-full h-[50px] pl-11 pr-12 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
+                  className="w-full h-[50px] pl-11 pr-12 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
                 />
                 <button
                   type="button"
@@ -702,7 +702,7 @@ export default function Signup() {
                     id="signup-country"
                     value={country}
                     onChange={(e) => handleCountryChange(e.target.value)}
-                    className="w-full h-[50px] pl-9 pr-7 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[var(--black)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all appearance-none cursor-pointer"
+                    className="w-full h-[50px] pl-9 pr-7 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all appearance-none cursor-pointer"
                   >
                     {getCountries().map((c) => (
                       <option key={c.name} value={c.name}>
@@ -724,7 +724,7 @@ export default function Signup() {
                     id="signup-state"
                     value={state}
                     onChange={(e) => setState(e.target.value)}
-                    className="w-full h-[50px] pl-9 pr-7 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[var(--black)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all appearance-none cursor-pointer"
+                    className="w-full h-[50px] pl-9 pr-7 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all appearance-none cursor-pointer"
                   >
                     <option value="" disabled>
                       {getStatesForCountry(country).length > 0 ? "Select State / Region" : "No regions available"}

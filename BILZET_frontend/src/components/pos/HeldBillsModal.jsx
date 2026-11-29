@@ -86,7 +86,7 @@ export default function HeldBillsModal({
                 return (
                   <div
                     key={bill.id}
-                    className="p-4 rounded-2xl border border-[var(--border)] bg-white hover:border-[#12151C] shadow-fintech transition-all duration-200 space-y-3"
+                    className="p-4 rounded-2xl border border-[var(--border)] bg-white hover:border-[var(--green-700)] shadow-fintech transition-all duration-200 space-y-3"
                   >
                     {/* Top Row: Bill No & Timestamp */}
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">

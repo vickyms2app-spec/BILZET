@@ -325,7 +325,7 @@ export default function Support() {
                 <Sparkles size={11} className="text-[var(--green-600)]" />
                 24/7 ERP Support Desk
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--green-600)] font-semibold bg-[var(--green-100)]/10 px-3 py-0.5 rounded-full border border-[#5BF07B]/30">
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--green-600)] font-semibold bg-[var(--green-100)]/10 px-3 py-0.5 rounded-full border border-[var(--green-600)]/30">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-600)] animate-pulse" />
                 Support Engineers Online
               </span>
@@ -437,7 +437,7 @@ export default function Support() {
           onClick={() => setActiveTab("tickets")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "tickets"
-              ? "border-blue-600 text-[var(--green-700)]"
+              ? "border-[var(--green-700)] text-[var(--green-700)]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -449,7 +449,7 @@ export default function Support() {
           onClick={() => setActiveTab("new_ticket")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "new_ticket"
-              ? "border-blue-600 text-[var(--green-700)]"
+              ? "border-[var(--green-700)] text-[var(--green-700)]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -461,7 +461,7 @@ export default function Support() {
           onClick={() => setActiveTab("faq")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "faq"
-              ? "border-blue-600 text-[var(--green-700)]"
+              ? "border-[var(--green-700)] text-[var(--green-700)]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -473,7 +473,7 @@ export default function Support() {
           onClick={() => setActiveTab("contact")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "contact"
-              ? "border-blue-600 text-[var(--green-700)]"
+              ? "border-[var(--green-700)] text-[var(--green-700)]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -698,7 +698,7 @@ export default function Support() {
                   placeholder="e.g. Garden Greens Mart"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)]"
                 />
               </div>
 
@@ -710,7 +710,7 @@ export default function Support() {
                   placeholder="e.g. +91 98765 43210"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)]"
                 />
               </div>
             </div>
@@ -723,7 +723,7 @@ export default function Support() {
                 placeholder="e.g. Need assistance with barcode scanner driver setup"
                 value={ticketSubject}
                 onChange={(e) => setTicketSubject(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-blue-500"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)]"
               />
             </div>
 
@@ -765,7 +765,7 @@ export default function Support() {
                 placeholder="Describe what occurred, any error messages displayed, and steps to reproduce..."
                 value={ticketMessage}
                 onChange={(e) => setTicketMessage(e.target.value)}
-                className="w-full p-3 border border-slate-200 rounded-xl outline-none focus:border-blue-500 font-sans"
+                className="w-full p-3 border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)] font-sans"
               />
             </div>
 
@@ -868,7 +868,7 @@ export default function Support() {
           </div>
 
           <div className="card p-5 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 border border-purple-100 grid place-items-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] grid place-items-center mx-auto">
               <Mail size={22} />
             </div>
             <h3 className="font-bold text-slate-900 text-sm">Email Support Desk</h3>
@@ -959,7 +959,7 @@ export default function Support() {
                     placeholder="Type your response or update here..."
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
-                    className="w-full p-3 border border-slate-200 rounded-xl outline-none focus:border-blue-500 font-sans"
+                    className="w-full p-3 border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)] font-sans"
                   />
                   <div className="flex justify-end">
                     <Button

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import {
   History,
   Filter,
@@ -47,10 +47,10 @@ export default function AuditLogs() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto fade-up">
-      {/* ── Page Header ── */}
+      {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center shrink-0 shadow-2xs">
+          <div className="w-11 h-11 rounded-xl bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center shrink-0 shadow-2xs">
             <History size={22} />
           </div>
           <div>
@@ -74,7 +74,7 @@ export default function AuditLogs() {
         </Button>
       </div>
 
-      {/* ── Filter & Search Bar ── */}
+      {/* â”€â”€ Filter & Search Bar â”€â”€ */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs">
         <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-slate-100/80 rounded-xl border border-slate-200/60">
           {[
@@ -108,11 +108,11 @@ export default function AuditLogs() {
         </div>
       </div>
 
-      {/* ── Audit Logs Feed ── */}
+      {/* â”€â”€ Audit Logs Feed â”€â”€ */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3">
-          <RefreshCw size={24} className="animate-spin text-purple-600" />
-          <p className="text-xs text-slate-500">Querying security audit logs…</p>
+          <RefreshCw size={24} className="animate-spin text-[var(--black)]" />
+          <p className="text-xs text-slate-500">Querying security audit logsâ€¦</p>
         </div>
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
@@ -158,7 +158,7 @@ export default function AuditLogs() {
                       </td>
                       <td className="py-3 px-4 font-semibold text-slate-700">{log.action}</td>
                       <td className="py-3 px-4 text-slate-500 max-w-sm truncate">
-                        {log.details || "—"}
+                        {log.details || "â€”"}
                       </td>
                       <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
                         {log.ipAddress || "127.0.0.1"}

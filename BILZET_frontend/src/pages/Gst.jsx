@@ -343,7 +343,7 @@ export default function Gst() {
                   placeholder="Search invoice or customer..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-blue-500"
+                  className="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-xl outline-none focus:border-[var(--green-700)]"
                 />
               </div>
               <select

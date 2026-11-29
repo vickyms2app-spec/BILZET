@@ -358,7 +358,7 @@ export default function WhatsAppQuotationShareModal({
                     placeholder="Enter 10-digit mobile number"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full pl-11 pr-3 py-2 text-xs bg-[var(--white)] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] font-mono font-medium text-[var(--black)] transition"
+                    className="w-full pl-11 pr-3 py-2 text-xs bg-[var(--white)] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] font-mono font-medium text-[var(--black)] transition"
                   />
                 </div>
                 <p className="text-[10px] text-[var(--text-secondary)] mt-1">
@@ -387,7 +387,7 @@ export default function WhatsAppQuotationShareModal({
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
                   placeholder="Enter message caption to accompany the quotation PDF..."
-                  className="w-full p-3 text-xs bg-[var(--white)] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] text-[var(--black)] leading-relaxed resize-none font-medium transition"
+                  className="w-full p-3 text-xs bg-[var(--white)] border border-[var(--border)] rounded-xl outline-none focus:border-[var(--green-600)] text-[var(--black)] leading-relaxed resize-none font-medium transition"
                 />
               </div>
 

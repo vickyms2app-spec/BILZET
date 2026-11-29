@@ -531,7 +531,7 @@ export default function Expenses() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search title, payee, or amountâ€¦"
-                className="w-full pl-9 pr-3.5 py-2 text-xs rounded-full border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#12151C] transition shadow-2xs"
+                className="w-full pl-9 pr-3.5 py-2 text-xs rounded-full border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-700)] transition shadow-2xs"
               />
             </div>
 
@@ -541,7 +541,7 @@ export default function Expenses() {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-3.5 py-2 rounded-full border border-[var(--border)] bg-white text-xs font-semibold text-[var(--black)] cursor-pointer outline-none focus:border-[#12151C] transition shadow-2xs"
+                className="px-3.5 py-2 rounded-full border border-[var(--border)] bg-white text-xs font-semibold text-[var(--black)] cursor-pointer outline-none focus:border-[var(--green-700)] transition shadow-2xs"
               >
                 <option value="ALL">All Categories</option>
                 {EXPENSE_CATEGORIES.map((cat) => (
@@ -574,7 +574,7 @@ export default function Expenses() {
         {/* Expenses Table */}
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center text-[#86868B] gap-2.5">
-            <Loader2 size={24} className="animate-spin text-[#12151C]" />
+            <Loader2 size={24} className="animate-spin text-[var(--green-700)]" />
             <p className="text-xs font-medium text-[#6E6E73]">Loading business expensesâ€¦</p>
           </div>
         ) : filteredExpenses.length === 0 ? (
@@ -781,7 +781,7 @@ export default function Expenses() {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. Shop Rent October, Electricity Bill, Staff Salary"
-                  className={`w-full px-4 py-2.5 bg-white border rounded-full text-[var(--black)] placeholder:text-[var(--text-muted)] outline-none focus:border-[#12151C] transition shadow-2xs ${
+                  className={`w-full px-4 py-2.5 bg-white border rounded-full text-[var(--black)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--green-700)] transition shadow-2xs ${
                     formErrors.title ? "border-[#E5484D] bg-[var(--red-50)]/20" : "border-[var(--border)]"
                   }`}
                 />
@@ -799,7 +799,7 @@ export default function Expenses() {
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-full text-[var(--black)] outline-none focus:border-[#12151C] transition cursor-pointer shadow-2xs font-medium"
+                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-full text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer shadow-2xs font-medium"
                   >
                     {EXPENSE_CATEGORIES.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -825,7 +825,7 @@ export default function Expenses() {
                       value={formData.amount}
                       onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
                       placeholder="0.00"
-                      className={`w-full pl-8 pr-4 py-2.5 bg-white border rounded-full text-[var(--black)] font-semibold outline-none focus:border-[#12151C] transition shadow-2xs ${
+                      className={`w-full pl-8 pr-4 py-2.5 bg-white border rounded-full text-[var(--black)] font-semibold outline-none focus:border-[var(--green-700)] transition shadow-2xs ${
                         formErrors.amount ? "border-[#E5484D] bg-[var(--red-50)]/20" : "border-[var(--border)]"
                       }`}
                     />
@@ -845,7 +845,7 @@ export default function Expenses() {
                   <select
                     value={formData.paymentMethod}
                     onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-full text-[var(--black)] outline-none focus:border-[#12151C] transition cursor-pointer shadow-2xs font-medium"
+                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-full text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer shadow-2xs font-medium"
                   >
                     {PAYMENT_METHODS.map((pm) => (
                       <option key={pm.id} value={pm.id}>
@@ -864,7 +864,7 @@ export default function Expenses() {
                     required
                     value={formData.date}
                     onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-full text-[var(--black)] outline-none focus:border-[#12151C] transition cursor-pointer shadow-2xs font-medium"
+                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-full text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer shadow-2xs font-medium"
                   />
                 </div>
               </div>
@@ -879,7 +879,7 @@ export default function Expenses() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Additional remarks, invoice number, or voucher referenceâ€¦"
-                  className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[18px] text-[var(--black)] placeholder:text-[var(--text-muted)] outline-none focus:border-[#12151C] transition shadow-2xs font-medium"
+                  className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[18px] text-[var(--black)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--green-700)] transition shadow-2xs font-medium"
                 />
               </div>
 

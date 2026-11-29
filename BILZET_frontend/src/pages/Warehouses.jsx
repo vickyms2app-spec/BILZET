@@ -186,7 +186,7 @@ export default function Warehouses() {
       {/* â”€â”€ Content View â”€â”€ */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3 text-[var(--text-secondary)]">
-          <RefreshCw size={24} className="animate-spin text-[#12151C]" />
+          <RefreshCw size={24} className="animate-spin text-[var(--green-700)]" />
           <p className="text-xs font-medium">Loading godown network &amp; stockâ€¦</p>
         </div>
       ) : filteredWarehouses.length === 0 ? (
@@ -212,7 +212,7 @@ export default function Warehouses() {
           {filteredWarehouses.map((wh) => (
             <div
               key={wh.id}
-              className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 shadow-fintech hover:border-[#12151C] transition flex flex-col justify-between"
+              className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 shadow-fintech hover:border-[var(--green-700)] transition flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between gap-3 mb-3">
@@ -246,7 +246,7 @@ export default function Warehouses() {
 
                 <div className="mt-3.5 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-1.5 text-[var(--text-secondary)]">
-                    <Boxes size={14} className="text-[#12151C]" />
+                    <Boxes size={14} className="text-[var(--green-700)]" />
                     <span>Managed Items:</span>
                   </div>
                   <span className="font-bold font-mono text-[var(--black)]">
@@ -290,7 +290,7 @@ export default function Warehouses() {
                   placeholder="e.g. Central Distribution Hub"
                   value={newWarehouse.name}
                   onChange={(e) => setNewWarehouse({ ...newWarehouse, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)]"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                 />
               </div>
 
@@ -302,7 +302,7 @@ export default function Warehouses() {
                     placeholder="e.g. WH-NORTH-01"
                     value={newWarehouse.code}
                     onChange={(e) => setNewWarehouse({ ...newWarehouse, code: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)] font-mono"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)] font-mono"
                   />
                 </div>
                 <div>
@@ -312,7 +312,7 @@ export default function Warehouses() {
                     placeholder="e.g. 50000"
                     value={newWarehouse.capacity}
                     onChange={(e) => setNewWarehouse({ ...newWarehouse, capacity: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)]"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                   />
                 </div>
               </div>
@@ -324,7 +324,7 @@ export default function Warehouses() {
                   placeholder="Plot #, Industrial Estate, City"
                   value={newWarehouse.address}
                   onChange={(e) => setNewWarehouse({ ...newWarehouse, address: e.target.value })}
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)]"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                 />
               </div>
 
@@ -336,7 +336,7 @@ export default function Warehouses() {
                     placeholder="Manager Name"
                     value={newWarehouse.manager}
                     onChange={(e) => setNewWarehouse({ ...newWarehouse, manager: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)]"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                   />
                 </div>
                 <div>
@@ -346,7 +346,7 @@ export default function Warehouses() {
                     placeholder="+91 98765 43210"
                     value={newWarehouse.phone}
                     onChange={(e) => setNewWarehouse({ ...newWarehouse, phone: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 text-[var(--black)]"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 text-[var(--black)]"
                   />
                 </div>
               </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+﻿import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Bell,
@@ -307,7 +307,7 @@ export default function NotificationBell({ theme = "light" }) {
                 onClick={() => setActiveTab("all")}
                 className={`flex-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition ${
                   activeTab === "all"
-                    ? "bg-white text-blue-600 shadow-xs border border-slate-200/80"
+                    ? "bg-white text-[var(--green-700)] shadow-xs border border-slate-200/80"
                     : "text-slate-500 hover:text-slate-800 hover:bg-slate-100/60"
                 }`}
               >
@@ -318,7 +318,7 @@ export default function NotificationBell({ theme = "light" }) {
                 onClick={() => setActiveTab("invitations")}
                 className={`flex-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1.5 ${
                   activeTab === "invitations"
-                    ? "bg-white text-blue-600 shadow-xs border border-slate-200/80"
+                    ? "bg-white text-[var(--green-700)] shadow-xs border border-slate-200/80"
                     : "text-slate-500 hover:text-slate-800 hover:bg-slate-100/60"
                 }`}
               >
@@ -348,11 +348,11 @@ export default function NotificationBell({ theme = "light" }) {
                 invitations.map((inv) => (
                   <div
                     key={inv.id}
-                    className="p-3 my-1 rounded-xl bg-slate-50/90 border border-slate-200/90 hover:border-blue-200 transition"
+                    className="p-3 my-1 rounded-xl bg-slate-50/90 border border-slate-200/90 hover:border-[var(--green-600)]/30 transition"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-blue-100/80 text-blue-700 flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[var(--green-50)]/80 text-[var(--green-800)] flex items-center justify-center shrink-0">
                           <Building2 size={16} />
                         </div>
                         <div>
@@ -360,12 +360,12 @@ export default function NotificationBell({ theme = "light" }) {
                             {inv.business?.name || "Business Workspace"}
                           </p>
                           <div className="flex items-center gap-1.5 mt-0.5">
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30">
                               {inv.role}
                             </span>
                             {inv.department && (
                               <span className="text-[10px] text-slate-500 font-medium">
-                                • {inv.department}
+                                â€¢ {inv.department}
                               </span>
                             )}
                           </div>
@@ -430,7 +430,7 @@ export default function NotificationBell({ theme = "light" }) {
                     key={n.id}
                     onClick={() => handleNotificationClick(n)}
                     className={`py-2.5 px-2.5 rounded-xl cursor-pointer transition flex items-start gap-2.5 my-0.5 ${
-                      !n.isRead ? "bg-blue-50/50 hover:bg-blue-50" : "hover:bg-slate-50"
+                      !n.isRead ? "bg-[var(--green-50)]/50 hover:bg-[var(--green-50)]" : "hover:bg-slate-50"
                     }`}
                   >
                     <div className="mt-0.5">
@@ -441,7 +441,7 @@ export default function NotificationBell({ theme = "light" }) {
                       ) : n.type === "INVITATION_REJECTED" ? (
                         <XCircle size={16} className="text-rose-500" />
                       ) : (
-                        <Sparkles size={16} className="text-blue-500" />
+                        <Sparkles size={16} className="text-[var(--green-700)]" />
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -450,7 +450,7 @@ export default function NotificationBell({ theme = "light" }) {
                           {n.title}
                         </p>
                         {!n.isRead && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-700)] shrink-0" />
                         )}
                       </div>
                       <p className="text-[11px] text-slate-500 leading-snug mt-0.5">{n.message}</p>

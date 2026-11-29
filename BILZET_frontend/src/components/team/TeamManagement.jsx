@@ -38,7 +38,7 @@ import Button from "../common/Button";
 const ROLE_PREVIEWS = {
   MANAGER: {
     title: "Manager",
-    badgeColor: "bg-blue-100 text-blue-800 border-[var(--green-600)]/30",
+    badgeColor: "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30",
     description: "Operational supervisor with authority over Billing, Inventory, Purchases, Customers, Staff Attendance, and Business Reports.",
     badges: ["Full POS Billing", "Inventory & Stock", "Purchases & PO", "Customer Details", "Staff Attendance", "Sales Reports"],
     matrix: [
@@ -83,7 +83,7 @@ const ROLE_PREVIEWS = {
   },
   ADMIN: {
     title: "Administrator",
-    badgeColor: "bg-purple-100 text-purple-800 border-purple-200",
+    badgeColor: "bg-[var(--surface-soft)] text-[var(--black)] border-[var(--border)]",
     description: "Complete unrestricted business administrative authority across all modules, sensitive financial settings, and user management.",
     badges: ["Full Unrestricted Access", "Store Settings", "Sub-User Control", "Audit Trail"],
     matrix: [
@@ -98,7 +98,7 @@ const ROLE_PREVIEWS = {
   },
   CA: {
     title: "Chartered Accountant (CA)",
-    badgeColor: "bg-indigo-100 text-indigo-800 border-indigo-200",
+    badgeColor: "bg-[var(--surface-soft)] text-[var(--black)] border-[var(--border)]",
     description: "External auditor and tax consultant. Review sales ledgers, purchase registers, GST computations, bank reconciliations, and compliance workpapers in the CA Workspace.",
     badges: ["CA Workspace", "Sales & Invoices Audit", "GST & Tax Review", "Bank Reconciliation", "Audit Reports"],
     matrix: [
@@ -1118,7 +1118,7 @@ export default function TeamManagement() {
                   placeholder="e.g. Suresh Kumar"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                 />
               </div>
 
@@ -1134,7 +1134,7 @@ export default function TeamManagement() {
                     placeholder="user@bilzet.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 disabled:opacity-60"
+                    className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] disabled:opacity-60"
                   />
                 </div>
 
@@ -1147,7 +1147,7 @@ export default function TeamManagement() {
                     placeholder="+91 98765 43210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)]"
                   />
                 </div>
               </div>
@@ -1180,7 +1180,7 @@ export default function TeamManagement() {
                     ))}
                 </select>
                 {!isPremium && roles.some((r) => !["ADMIN", "MANAGER", "STAFF", "CASHIER"].includes(r.code)) && (
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-[var(--green-50)]/80 border border-indigo-200 mt-1.5 text-[11px] text-indigo-900">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-[var(--green-50)]/80 border border-[var(--border)] mt-1.5 text-[11px] text-indigo-900">
                     <span className="flex items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5 text-[var(--green-700)] shrink-0" />
                       <span>Custom role assignment requires Premium plan.</span>
@@ -1191,7 +1191,7 @@ export default function TeamManagement() {
                         setShowAddModal(false);
                         navigate("/plans?tier=PREMIUM&redirect=/team");
                       }}
-                      className="font-bold text-indigo-700 hover:text-indigo-900 underline ml-2 shrink-0 cursor-pointer"
+                      className="font-bold text-[var(--black)] hover:text-indigo-900 underline ml-2 shrink-0 cursor-pointer"
                     >
                       Upgrade to Premium
                     </button>
@@ -1206,13 +1206,13 @@ export default function TeamManagement() {
               </div>
 
               {/* Live Role Capability Preview */}
-              <div className="p-3 bg-[var(--green-50)]/70 border border-indigo-100 rounded-xl space-y-1.5 text-xs">
+              <div className="p-3 bg-[var(--green-50)]/70 border border-[var(--border)] rounded-xl space-y-1.5 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-indigo-950 flex items-center gap-1.5">
                     <Shield className="w-3.5 h-3.5 text-[var(--green-700)]" />
                     {ROLE_PREVIEWS[formData.role]?.title || formData.role} Role Permissions
                   </span>
-                  <span className="text-[10px] font-bold text-indigo-700 uppercase bg-indigo-100/80 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[var(--black)] uppercase bg-[var(--surface-soft)]/80 px-2 py-0.5 rounded-full">
                     Default Profile
                   </span>
                 </div>
@@ -1221,7 +1221,7 @@ export default function TeamManagement() {
                 </p>
                 <div className="flex flex-wrap gap-1 pt-0.5">
                   {(ROLE_PREVIEWS[formData.role]?.badges || ["View", "Create", "Print"]).map((b, i) => (
-                    <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-white text-slate-700 border border-indigo-200/80 font-medium shadow-2xs">
+                    <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-white text-slate-700 border border-[var(--border)]/80 font-medium shadow-2xs">
                       âœ“ {b}
                     </span>
                   ))}
@@ -1270,9 +1270,9 @@ export default function TeamManagement() {
                     <button
                       type="button"
                       onClick={generateSecurePassword}
-                      className="text-[11px] font-semibold text-[var(--green-700)] hover:text-blue-800 flex items-center gap-1 cursor-pointer"
+                      className="text-[11px] font-semibold text-[var(--green-700)] hover:text-[var(--green-800)] flex items-center gap-1 cursor-pointer"
                     >
-                      <Sparkles className="w-3 h-3 text-blue-500" />
+                      <Sparkles className="w-3 h-3 text-[var(--green-700)]" />
                       Generate Secure Password
                     </button>
                   )}
@@ -1287,7 +1287,7 @@ export default function TeamManagement() {
                     }
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    className="w-full pl-3.5 pr-10 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
+                    className="w-full pl-3.5 pr-10 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-[var(--green-700)] font-mono"
                   />
                   <button
                     type="button"
@@ -1331,7 +1331,7 @@ export default function TeamManagement() {
             {/* Modal Header */}
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-[var(--green-50)] border border-indigo-200 rounded-xl text-[var(--green-700)]">
+                <div className="p-2 bg-[var(--green-50)] border border-[var(--border)] rounded-xl text-[var(--green-700)]">
                   <Key className="w-5 h-5" />
                 </div>
                 <div>
@@ -1360,7 +1360,7 @@ export default function TeamManagement() {
                 onClick={() => setPermSearch("") || setExpandedModules({}) || setFormData((p) => ({ ...p, _permTab: "matrix" }))}
                 className={`px-4 py-2 text-xs font-bold border-b-2 transition cursor-pointer ${
                   (formData._permTab || "matrix") === "matrix"
-                    ? "border-blue-600 text-[var(--green-700)] bg-white rounded-t-lg"
+                    ? "border-[var(--green-700)] text-[var(--green-700)] bg-white rounded-t-lg"
                     : "border-transparent text-slate-500 hover:text-slate-700"
                 }`}
               >
@@ -1371,7 +1371,7 @@ export default function TeamManagement() {
                 onClick={() => setFormData((p) => ({ ...p, _permTab: "overrides" }))}
                 className={`px-4 py-2 text-xs font-bold border-b-2 transition cursor-pointer ${
                   formData._permTab === "overrides"
-                    ? "border-blue-600 text-[var(--green-700)] bg-white rounded-t-lg"
+                    ? "border-[var(--green-700)] text-[var(--green-700)] bg-white rounded-t-lg"
                     : "border-transparent text-slate-500 hover:text-slate-700"
                 }`}
               >
@@ -1426,7 +1426,7 @@ export default function TeamManagement() {
                   <button
                     type="button"
                     onClick={() => setFormData((p) => ({ ...p, _permTab: "overrides" }))}
-                    className="px-2.5 py-1 bg-white hover:bg-blue-100 border border-blue-300 rounded-lg font-bold text-[var(--green-800)] transition shrink-0 cursor-pointer"
+                    className="px-2.5 py-1 bg-white hover:bg-[var(--green-50)] border border-[var(--green-600)]/30 rounded-lg font-bold text-[var(--green-800)] transition shrink-0 cursor-pointer"
                   >
                     Customize Overrides â†’
                   </button>
@@ -1500,7 +1500,7 @@ export default function TeamManagement() {
             <div className="p-5 overflow-y-auto space-y-4 flex-1">
               {loadingPerms ? (
                 <div className="py-12 text-center text-slate-400 flex flex-col items-center gap-2">
-                  <RefreshCw className="w-6 h-6 animate-spin text-blue-500" />
+                  <RefreshCw className="w-6 h-6 animate-spin text-[var(--green-700)]" />
                   <p className="text-xs">Loading effective permissionsâ€¦</p>
                 </div>
               ) : !permissionBreakdown?.permissions ? (
@@ -1580,7 +1580,7 @@ export default function TeamManagement() {
                                     <span
                                       className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${
                                         perm.overrideAllowed
-                                          ? "bg-blue-100 text-blue-800 border border-[var(--green-600)]/30"
+                                          ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                                           : "bg-rose-100 text-rose-800 border border-rose-200"
                                       }`}
                                     >
@@ -1599,7 +1599,7 @@ export default function TeamManagement() {
                                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition border flex items-center gap-1.5 ${
                                   perm.effective
                                     ? perm.hasOverride
-                                      ? "bg-[var(--green-700)] text-white border-blue-700 shadow-xs"
+                                      ? "bg-[var(--green-700)] text-white border-[var(--green-700)] shadow-xs"
                                       : "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100"
                                     : perm.hasOverride
                                     ? "bg-rose-600 text-white border-rose-700 shadow-xs"
@@ -1681,7 +1681,7 @@ export default function TeamManagement() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-slate-500 font-medium">Assigned Role:</span>
-                <span className="font-bold text-indigo-700">{createdCredentials.role}</span>
+                <span className="font-bold text-[var(--black)]">{createdCredentials.role}</span>
               </div>
               <div className="flex items-center justify-between pt-1 border-t border-slate-200">
                 <span className="text-slate-500 font-medium">Login Password:</span>
@@ -1708,7 +1708,7 @@ export default function TeamManagement() {
                     </button>
                   </div>
                   <div className="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
-                    <ExternalLink size={13} className="text-blue-500 shrink-0" />
+                    <ExternalLink size={13} className="text-[var(--green-700)] shrink-0" />
                     <span className="font-mono text-[11px] text-slate-700 truncate select-all flex-1">
                       {createdCredentials.inviteLink}
                     </span>

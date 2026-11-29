@@ -466,7 +466,7 @@ export default function CaGstReview({
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    returnStatus === "READY_FOR_REVIEW" ? "bg-emerald-500" : "bg-[var(--green-50)]0"
+                    returnStatus === "READY_FOR_REVIEW" ? "bg-emerald-500" : "bg-[var(--green-600)]"
                   }`}
                 />
                 {returnStatus === "READY_FOR_REVIEW" ? "Ready for Review" : "Draft Return"}
@@ -479,7 +479,7 @@ export default function CaGstReview({
             {/* Exceptions Inbox */}
             <button
               onClick={() => onNavigateTab("exceptions")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-[var(--green-600)]/30 bg-[var(--green-50)] text-[var(--green-800)] hover:bg-blue-100 transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-[var(--green-600)]/30 bg-[var(--green-50)] text-[var(--green-800)] hover:bg-[var(--green-50)] transition shadow-2xs"
               title="Open CA Exceptions Inbox"
             >
               <AlertTriangle size={14} className="text-[var(--green-700)]" />
@@ -601,14 +601,14 @@ export default function CaGstReview({
         </div>
 
         {/* Card 4: Net GST Payable */}
-        <div className="bg-white p-4.5 rounded-2xl border border-indigo-200/80 bg-[var(--green-50)]/20 shadow-xs">
-          <div className="flex items-center justify-between text-indigo-700">
+        <div className="bg-white p-4.5 rounded-2xl border border-[var(--border)]/80 bg-[var(--green-50)]/20 shadow-xs">
+          <div className="flex items-center justify-between text-[var(--black)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               4. Net GST Payable
             </span>
             <Scale size={16} className="text-[var(--green-700)]" />
           </div>
-          <div className="text-2xl font-black text-indigo-700 mt-2 font-mono">
+          <div className="text-2xl font-black text-[var(--black)] mt-2 font-mono">
             â‚¹{summaryMetrics.netGstPayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
           <span className="text-[11px] text-[var(--green-700)]/80 mt-1 block">
@@ -632,7 +632,7 @@ export default function CaGstReview({
             onClick={() => setActiveTab("sales")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "sales"
-                ? "border-blue-600 text-[var(--green-800)] bg-white"
+                ? "border-[var(--green-700)] text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -644,7 +644,7 @@ export default function CaGstReview({
             onClick={() => setActiveTab("purchases")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "purchases"
-                ? "border-blue-600 text-[var(--green-800)] bg-white"
+                ? "border-[var(--green-700)] text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -656,7 +656,7 @@ export default function CaGstReview({
             onClick={() => setActiveTab("reconciliation")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "reconciliation"
-                ? "border-blue-600 text-[var(--green-800)] bg-white"
+                ? "border-[var(--green-700)] text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -679,7 +679,7 @@ export default function CaGstReview({
                   placeholder="Search invoice #, customer, GSTIN..."
                   value={salesSearch}
                   onChange={(e) => setSalesSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500 bg-slate-50/50"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] bg-slate-50/50"
                 />
               </div>
 
@@ -760,7 +760,7 @@ export default function CaGstReview({
                             <span
                               className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                 isB2B
-                                  ? "bg-blue-100 text-[var(--green-800)]"
+                                  ? "bg-[var(--green-50)] text-[var(--green-800)]"
                                   : "bg-slate-100 text-slate-700"
                               }`}
                             >
@@ -811,18 +811,18 @@ export default function CaGstReview({
               <div className="pt-3 border-t border-slate-100">
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <RotateCcw size={14} className="text-purple-600" />
+                    <RotateCcw size={14} className="text-[var(--black)]" />
                     Credit Notes &amp; Returns Adjusted ({creditNotes.length})
                   </h4>
-                  <span className="text-xs text-purple-700 font-bold font-mono">
+                  <span className="text-xs text-[var(--black)] font-bold font-mono">
                     Total Adjusted: -â‚¹
                     {Number(financialSummary?.metrics?.totalReturnsAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </span>
                 </div>
-                <div className="overflow-x-auto rounded-xl border border-purple-100 bg-purple-50/20">
+                <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface-soft)]/20">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-purple-100 text-purple-900 font-bold text-[11px]">
+                      <tr className="border-b border-[var(--border)] text-purple-900 font-bold text-[11px]">
                         <th className="py-2.5 px-4">CN Number</th>
                         <th className="py-2.5 px-4">Original Invoice</th>
                         <th className="py-2.5 px-4">Reason</th>
@@ -839,7 +839,7 @@ export default function CaGstReview({
                           <td className="py-2 px-4 text-right text-slate-800">
                             -â‚¹{Number(cn.amount || 0).toFixed(2)}
                           </td>
-                          <td className="py-2 px-4 text-right text-purple-700 font-bold">
+                          <td className="py-2 px-4 text-right text-[var(--black)] font-bold">
                             -â‚¹{Number(cn.taxAmount || 0).toFixed(2)}
                           </td>
                         </tr>
@@ -866,7 +866,7 @@ export default function CaGstReview({
                   placeholder="Search bill #, supplier, GSTIN..."
                   value={purchasesSearch}
                   onChange={(e) => setPurchasesSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500 bg-slate-50/50"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[var(--green-700)] bg-slate-50/50"
                 />
               </div>
 

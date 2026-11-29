@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+﻿import React, { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   useUser,
@@ -463,7 +463,7 @@ export function ClerkGoogleButton({
       onClick={handleGoogleClick}
       className={
         className ||
-        "w-full h-[48px] rounded-full border border-[#E7E8EC] bg-white hover:bg-[#F6F6F8] text-[#111318] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+        "w-full h-[48px] rounded-full border border-[var(--border)] bg-white hover:bg-[var(--white)] text-[#111318] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
       }
     >
       {busy ? (
@@ -476,7 +476,7 @@ export function ClerkGoogleButton({
             }}
           />
 
-          <span>Connecting to Google…</span>
+          <span>Connecting to Googleâ€¦</span>
         </>
       ) : (
         <>
@@ -577,7 +577,7 @@ export function ClerkSsoCallback() {
 
         <p className="text-sm font-semibold text-[#1E293B]">
           {callbackError ||
-            "Authenticating with Google…"}
+            "Authenticating with Googleâ€¦"}
         </p>
 
         {!callbackError && (

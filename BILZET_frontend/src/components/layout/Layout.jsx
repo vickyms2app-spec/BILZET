@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+﻿import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import {
   LayoutGrid,
@@ -362,7 +362,7 @@ export default function Layout({ children }) {
         realNotes.push({
           id: `sale-${recentSale.id || recentSale.invoiceNumber}`,
           title: "Recent Sale",
-          desc: `₹${Number(recentSale.grandTotal || 0).toLocaleString("en-IN")} via ${recentSale.invoiceNumber || "Invoice"}`,
+          desc: `â‚¹${Number(recentSale.grandTotal || 0).toLocaleString("en-IN")} via ${recentSale.invoiceNumber || "Invoice"}`,
           time: "Latest",
           type: "success",
           link: "/invoices",
@@ -588,12 +588,6 @@ export default function Layout({ children }) {
               { label: "CA Portal (Auditor View)", path: "/ca-portal", icon: ShieldCheck },
             ];
           }
-          if (!items.some((i) => i.path === "/admin")) {
-            items = [
-              ...items,
-              { label: "Admin Console & Vault", path: "/admin", icon: Shield, highlight: true },
-            ];
-          }
         }
 
         return { ...sec, items };
@@ -630,9 +624,9 @@ export default function Layout({ children }) {
 
   return (
     <div className="h-screen w-screen overflow-hidden flex bg-[var(--surface-soft)] text-[var(--black)] antialiased font-sans">
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DESKTOP & TABLET SIDEBAR (Light Surface + Green Accent)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <aside
         className={`h-full shrink-0 hidden md:flex flex-col transition-all duration-200 ease-in-out z-30 select-none bg-[var(--white)] border-r border-[var(--border)] ${
           sidebarOpen ? "w-[256px]" : "w-[68px]"
@@ -760,11 +754,6 @@ export default function Layout({ children }) {
                     {sidebarOpen && isActive && (
                       <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-700)] ml-auto shrink-0" />
                     )}
-                    {!sidebarOpen && (
-                      <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--black)] text-[var(--white)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
-                        {item.label}
-                      </div>
-                    )}
                   </NavLink>
                 );
               })}
@@ -797,11 +786,6 @@ export default function Layout({ children }) {
                     {sidebarOpen && <span className="truncate">{item.label}</span>}
                     {sidebarOpen && isActive && (
                       <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-700)] ml-auto shrink-0" />
-                    )}
-                    {!sidebarOpen && (
-                      <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--black)] text-[var(--white)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
-                        {item.label}
-                      </div>
                     )}
                   </NavLink>
                 );
@@ -868,11 +852,6 @@ export default function Layout({ children }) {
                             {sidebarOpen && isActive && (
                               <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-700)] ml-auto shrink-0" />
                             )}
-                            {!sidebarOpen && (
-                              <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--black)] text-[var(--white)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
-                                {item.label}
-                              </div>
-                            )}
                           </NavLink>
                         );
                       })}
@@ -884,7 +863,7 @@ export default function Layout({ children }) {
           </nav>
         )}
 
-        {/* Admin Console & Vault — Only Bottom Item for non-CA */}
+        {/* Admin Console & Vault â€” Only Bottom Item for non-CA */}
         {isAuthorizedAdmin && !isCA && (
           <div className="p-2.5 border-t border-[var(--border)] shrink-0">
             {sidebarOpen ? (
@@ -932,9 +911,9 @@ export default function Layout({ children }) {
         )}
       </aside>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MOBILE DRAWER (FOR SCREENS < 768px)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {mobileDrawer && (
         <div className="fixed inset-0 z-50 md:hidden flex">
           <div
@@ -1126,11 +1105,11 @@ export default function Layout({ children }) {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MAIN VIEWPORT (FLEX COLUMN WITH INDEPENDENT SCROLL)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
-        {/* ── Top Header Bar ── */}
+        {/* â”€â”€ Top Header Bar â”€â”€ */}
         <header className="h-16 shrink-0 bg-[var(--white)] border-b border-[var(--border)] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 z-20 max-w-full">
           {/* Left: Mobile trigger & Global Search with Ctrl+K */}
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0 md:flex-1 md:max-w-md">
@@ -1206,7 +1185,7 @@ export default function Layout({ children }) {
                     {searchLoading ? (
                       <div className="py-6 text-center text-xs text-[var(--text-secondary)] flex items-center justify-center gap-2">
                         <RefreshCw size={14} className="animate-spin text-[var(--green-700)]" />
-                        <span>Searching records…</span>
+                        <span>Searching recordsâ€¦</span>
                       </div>
                     ) : (
                       <div className="space-y-3">
@@ -1236,7 +1215,7 @@ export default function Layout({ children }) {
                                     </div>
                                   </div>
                                   <span className="text-xs font-medium tabular-nums text-[var(--black)]">
-                                    ₹{Number(c.balance || 0).toLocaleString("en-IN")}
+                                    â‚¹{Number(c.balance || 0).toLocaleString("en-IN")}
                                   </span>
                                 </div>
                               ))}
@@ -1270,7 +1249,7 @@ export default function Layout({ children }) {
                                     </div>
                                   </div>
                                   <span className="text-xs font-medium tabular-nums text-[var(--black)]">
-                                    ₹{p.sellingPrice}
+                                    â‚¹{p.sellingPrice}
                                   </span>
                                 </div>
                               ))}
@@ -1304,7 +1283,7 @@ export default function Layout({ children }) {
                                     </div>
                                   </div>
                                   <span className="text-xs font-medium tabular-nums text-[var(--black)]">
-                                    ₹{Number(inv.grandTotal || 0).toLocaleString("en-IN")}
+                                    â‚¹{Number(inv.grandTotal || 0).toLocaleString("en-IN")}
                                   </span>
                                 </div>
                               ))}
@@ -1357,8 +1336,8 @@ export default function Layout({ children }) {
             {/* Notifications & Invitations Center */}
             <NotificationBell />
 
-            {/* Help & Support Popover (Desktop only) */}
-            <div className="relative hidden md:block" ref={helpDropdownRef}>
+            {/* Help & Support Popover (Large screens only; accessible in mobile drawer & profile) */}
+            <div className="relative hidden lg:block" ref={helpDropdownRef}>
               <button
                 type="button"
                 onClick={() => setHelpOpen(!helpOpen)}
@@ -1418,11 +1397,11 @@ export default function Layout({ children }) {
               )}
             </div>
 
-            {/* Keyboard Shortcuts Guide Trigger (Desktop only) */}
+            {/* Keyboard Shortcuts Guide Trigger (Large screens only) */}
             <button
               type="button"
               onClick={() => setShowShortcutsModal(true)}
-              className="hidden md:inline-flex w-9 h-9 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)] items-center justify-center transition-colors cursor-pointer"
+              className="hidden lg:inline-flex w-9 h-9 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)] items-center justify-center transition-colors cursor-pointer"
               title="Keyboard Shortcuts (Ctrl + / or ?)"
               aria-label="Keyboard Shortcuts"
             >
@@ -1660,9 +1639,9 @@ export default function Layout({ children }) {
           </div>
         </header>
 
-        {/* ── Main Content Canvas with Independent Vertical Scroll ── */}
+        {/* â”€â”€ Main Content Canvas with Independent Vertical Scroll â”€â”€ */}
         <main key={storeRevision} className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5 lg:p-6 bg-[var(--surface-soft)] min-w-0">
-          <div className="max-w-[1440px] w-full mx-auto pb-6 min-w-0">
+          <div className="max-w-[1440px] w-full mx-auto pb-4 md:pb-6 min-w-0">
             {/* Consistent Wayfinding Breadcrumb Strip */}
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] mb-3">
               <span>{currentBreadcrumb.category}</span>
@@ -1673,7 +1652,7 @@ export default function Layout({ children }) {
           </div>
         </main>
 
-        {/* ── Mobile Bottom Navigation Bar (<768px) ── */}
+        {/* â”€â”€ Mobile Bottom Navigation Bar (<768px) â”€â”€ */}
         <nav
           aria-label="Mobile navigation"
           className="md:hidden h-14 shrink-0 bg-[var(--white)] border-t border-[var(--border)] px-1 flex items-center justify-around z-20"
@@ -1723,12 +1702,12 @@ export default function Layout({ children }) {
           </button>
         </nav>
 
-        {/* ── Fixed Clean Footer (Desktop/Tablet) ── */}
+        {/* â”€â”€ Fixed Clean Footer (Desktop/Tablet) â”€â”€ */}
         <footer className="hidden md:flex min-h-10 shrink-0 bg-[var(--white)] border-t border-[var(--border)] px-4 sm:px-6 py-2 flex-wrap items-center justify-between gap-2 z-10">
           <div className="flex items-center gap-2.5 sm:gap-3 text-xs">
             <span className="font-semibold text-[var(--black)] tracking-tight">{shopInfo?.shopName || "BILZET"}</span>
             <span className="h-3.5 w-px bg-[var(--border)]" aria-hidden="true" />
-            <span className="text-[var(--text-secondary)] font-normal">© 2026 BILZET ERP. All rights reserved.</span>
+            <span className="text-[var(--text-secondary)] font-normal">Â© 2026 BILZET ERP. All rights reserved.</span>
           </div>
           <nav className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-medium text-[var(--text-secondary)]">
             <Link to="/about-us" className="hover:text-[var(--black)] transition">
