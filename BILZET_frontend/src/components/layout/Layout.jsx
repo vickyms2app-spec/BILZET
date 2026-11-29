@@ -1665,9 +1665,9 @@ export default function Layout({ children }) {
           <div className="max-w-[1440px] w-full mx-auto pb-6 min-w-0">
             {/* Consistent Wayfinding Breadcrumb Strip */}
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] mb-3">
-              <span>{breadcrumbInfo.category}</span>
+              <span>{currentBreadcrumb.category}</span>
               <ChevronRight size={13} className="text-[var(--text-muted)] shrink-0" />
-              <span className="font-medium text-[var(--black)] truncate">{breadcrumbInfo.page}</span>
+              <span className="font-medium text-[var(--black)] truncate">{currentBreadcrumb.page}</span>
             </nav>
             {children}
           </div>
