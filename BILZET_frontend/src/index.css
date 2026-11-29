@@ -3,124 +3,135 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================
-   BILZET DESIGN SYSTEM — "INK AND PAPER" (STRICT MONOCHROME)
-   Only black, white, and neutral greys. Zero hue anywhere.
+   BILZET DESIGN SYSTEM — INDIGO + NAVY + WHITE
    ============================================================ */
 
 :root {
-  /* Core Ink & Paper Tokens (Single Source of Truth) */
-  --ink: #0A0A0A;
-  --hover-ink: #27272A;
-  --paper: #FFFFFF;
-  --canvas: #FAFAFA;
-  --panel: #F4F4F5;
-  --border: #E4E4E7;
-  --border-strong: #A1A1AA;
-  --text: #18181B;
-  --text-secondary: #52525B;
-  --text-muted: #71717A;
+  /* Surfaces */
+  --bg-app: #B9BFEA;
+  --bg-page: #F4F5FB;
+  --surface: #FFFFFF;
+  --surface-soft: #F8F9FE;
 
-  /* Radii & Overlay Elevation */
-  --radius-control: 6px;
-  --radius-panel: 10px;
-  --shadow-overlay: 0 10px 25px -5px rgba(10, 10, 10, 0.1), 0 8px 10px -6px rgba(10, 10, 10, 0.06);
+  /* Navy (Sidebar) */
+  --navy-900: #232A73;
+  --navy-800: #2B3283;
+  --navy-700: #3A429A;
+  --on-navy: #FFFFFF;
+  --on-navy-muted: #B4B9E6;
+
+  /* Indigo (Accent) */
+  --indigo-700: #3340B0;
+  --indigo-600: #3F4BC4;
+  --indigo-500: #5566DD;
+  --indigo-100: #E3E6FA;
+  --indigo-50: #EEF0FC;
+
+  /* Featured Stat Card Gradient (only 2-3 cards max per screen) */
+  --gradient-featured: linear-gradient(135deg, #2F3DBB 0%, #5566DD 100%);
+
+  /* Text & Borders */
+  --text-heading: #1F2340;
+  --text-body: #2D3150;
+  --text-secondary: #6B7094;
+  --text-muted: #8A8FB0;
+  --border: #E6E8F4;
+  --border-strong: #C9CDE8;
+
+  /* Radii & Elevation */
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --shadow-card: 0 1px 2px rgba(35, 42, 115, 0.06);
+  --shadow-overlay: 0 10px 25px -5px rgba(35, 42, 115, 0.12), 0 8px 10px -6px rgba(35, 42, 115, 0.08);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-inter: var(--font-sans);
   --font-heading: var(--font-sans);
 
-  /* Monochrome Compatibility Aliases (mapped strictly to the 10 tokens above) */
-  --black: var(--ink);
-  --white: var(--paper);
-  --surface-soft: var(--canvas);
-  --green-50: var(--panel);
-  --green-100: var(--panel);
-  --green-600: var(--ink);
-  --green-700: var(--ink);
-  --green-800: var(--hover-ink);
-  --red-50: var(--paper);
-  --red-200: var(--ink);
-  --red-600: var(--ink);
-  --red-700: var(--hover-ink);
-  --amber-50: var(--paper);
-  --amber-200: var(--border-strong);
-  --amber-700: var(--ink);
+  /* Compatibility Aliases mapped to Indigo + Navy + White tokens */
+  --ink: var(--indigo-600);
+  --hover-ink: var(--indigo-700);
+  --paper: var(--surface);
+  --canvas: var(--bg-page);
+  --panel: var(--surface-soft);
+  --text: var(--text-body);
+  --black: var(--text-heading);
+  --white: var(--surface);
 
-  --background: var(--canvas);
-  --surface: var(--paper);
-  --surface-inner: var(--panel);
-  --primary: var(--ink);
-  --primary-dark: var(--hover-ink);
-  --text-primary: var(--text);
-  --accent: var(--ink);
-  --accent-soft: var(--panel);
-  --accent-text: var(--ink);
+  --background: var(--bg-page);
+  --surface-inner: var(--surface-soft);
+  --primary: var(--indigo-600);
+  --primary-dark: var(--indigo-700);
+  --text-primary: var(--text-body);
+  --accent: var(--indigo-600);
+  --accent-soft: var(--indigo-50);
+  --accent-text: var(--indigo-600);
   --inactive: var(--text-muted);
-  --success: var(--ink);
-  --danger: var(--ink);
-  --danger-soft: var(--panel);
+  --success: var(--indigo-600);
+  --danger: var(--text-heading);
+  --danger-soft: var(--surface-soft);
   --card-radius: var(--radius-panel);
   --inner-radius: var(--radius-panel);
   --button-radius: var(--radius-control);
 
-  --color-page-bg: var(--canvas);
-  --color-surface: var(--paper);
-  --color-surface-secondary: var(--panel);
-  --color-surface-blue: var(--panel);
-  --color-nav-selected: var(--panel);
-  --color-table-header: var(--panel);
-  --color-table-selected: var(--panel);
-  --color-btn-light: var(--paper);
-  --color-btn-hover: var(--panel);
-  --color-btn-secondary: var(--paper);
+  --color-page-bg: var(--bg-page);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-soft);
+  --color-surface-blue: var(--indigo-50);
+  --color-nav-selected: var(--navy-700);
+  --color-table-header: var(--surface-soft);
+  --color-table-selected: var(--indigo-100);
+  --color-btn-light: var(--surface);
+  --color-btn-hover: var(--indigo-50);
+  --color-btn-secondary: var(--surface);
   --color-border: var(--border);
   --color-divider: var(--border);
-  --color-heading: var(--ink);
-  --color-body: var(--text);
+  --color-heading: var(--text-heading);
+  --color-body: var(--text-body);
   --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);
   --color-icon: var(--text-secondary);
-  --color-chart-sales: var(--ink);
-  --color-chart-purchase: var(--text-secondary);
-  --color-status-success: var(--ink);
-  --color-status-warning: var(--ink);
-  --color-status-error: var(--ink);
-  --color-status-info: var(--ink);
+  --color-chart-sales: var(--indigo-600);
+  --color-chart-purchase: var(--indigo-500);
+  --color-status-success: var(--indigo-600);
+  --color-status-warning: var(--text-heading);
+  --color-status-error: var(--text-heading);
+  --color-status-info: var(--indigo-600);
 
   /* Sidebar Tokens */
-  --sidebar-gradient: var(--paper);
-  --sidebar-border: var(--border);
-  --sidebar-text: var(--text);
-  --sidebar-icon: var(--text-secondary);
-  --sidebar-icon-active: var(--ink);
-  --sidebar-active-bg: var(--panel);
-  --sidebar-hover-bg: var(--panel);
-  --sidebar-section-label: var(--text-muted);
+  --sidebar-bg: var(--navy-800);
+  --sidebar-border: var(--navy-900);
+  --sidebar-text: var(--on-navy-muted);
+  --sidebar-icon: var(--on-navy-muted);
+  --sidebar-icon-active: var(--on-navy);
+  --sidebar-active-bg: var(--navy-700);
+  --sidebar-hover-bg: var(--navy-700);
+  --sidebar-section-label: var(--on-navy-muted);
 }
 
 @theme {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --color-page-bg: var(--canvas);
-  --color-surface: var(--paper);
-  --color-surface-secondary: var(--panel);
+  --color-page-bg: var(--bg-page);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-soft);
   --color-border: var(--border);
-  --color-heading: var(--ink);
-  --color-body: var(--text);
+  --color-heading: var(--text-heading);
+  --color-body: var(--text-body);
   --color-muted: var(--text-muted);
-  --color-primary: var(--ink);
-  --color-primary-dark: var(--hover-ink);
-  --color-accent: var(--ink);
-  --color-chart-sales: var(--ink);
-  --color-chart-purchase: var(--text-secondary);
+  --color-primary: var(--indigo-600);
+  --color-primary-dark: var(--indigo-700);
+  --color-accent: var(--indigo-600);
+  --color-chart-sales: var(--indigo-600);
+  --color-chart-purchase: var(--indigo-500);
 }
 
 /* ── Global Reset & Typography ────────────────────────────── */
 :root, html, body {
   font-family: var(--font-sans);
-  color: var(--text);
-  background-color: var(--canvas);
+  color: var(--text-body);
+  background-color: var(--bg-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -142,8 +153,8 @@
 body {
   margin: 0;
   min-width: 320px;
-  background-color: var(--canvas);
-  color: var(--text);
+  background-color: var(--bg-page);
+  color: var(--text-body);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
@@ -160,10 +171,19 @@ select {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Accessible Focus Ring (2px --ink outline, 2px offset) */
+/* Accessible Focus Ring (2px --indigo-600 outline, 2px offset) */
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--indigo-600);
   outline-offset: 2px;
+}
+
+/* Links */
+a.link-indigo {
+  color: var(--indigo-600);
+  text-decoration: none;
+}
+a.link-indigo:hover {
+  text-decoration: underline;
 }
 
 /* Numeric Tabular Alignment */
@@ -171,10 +191,10 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
-/* Native Checkboxes & Radios: --ink when checked */
+/* Native Checkboxes & Radios: --indigo-600 when checked */
 input[type="checkbox"],
 input[type="radio"] {
-  accent-color: var(--ink);
+  accent-color: var(--indigo-600);
 }
 
 /* Custom Sleek Scrollbar */
@@ -185,7 +205,7 @@ input[type="radio"] {
 
 /* ── Headings & Typography Scale ──────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
-  color: var(--ink);
+  color: var(--text-heading);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -197,7 +217,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: var(--text-heading);
 }
 
 .page-desc,
@@ -214,25 +234,25 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--ink);
+  color: var(--text-heading);
 }
 
 .card-title {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text-heading);
 }
 
 .body-text {
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.5;
-  color: var(--text);
+  color: var(--text-body);
 }
 
 label {
   font-weight: 500;
-  color: var(--ink);
+  color: var(--text-heading);
   font-size: 0.75rem;
 }
 
@@ -253,19 +273,20 @@ th {
 .kpi-amount {
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text-heading);
   font-variant-numeric: tabular-nums;
 }
 
-.text-h1 { font-size: 1.5rem; font-weight: 600; color: var(--ink); }
+.text-h1 { font-size: 1.5rem; font-weight: 600; color: var(--text-heading); }
 
 /* ── Surfaces, Cards & Overlays ───────────────────────────── */
 .card-premium,
 .card-interactive,
 .kpi-card {
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -279,9 +300,27 @@ th {
   padding: 1.25rem;
 }
 
+/* Featured Stat Card (used on at most 2-3 KPI cards per dashboard screen) */
+.card-featured {
+  background: var(--gradient-featured);
+  color: var(--on-navy);
+  border: 1px solid transparent;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+.card-featured h1,
+.card-featured h2,
+.card-featured h3,
+.card-featured h4,
+.card-featured .stat-value,
+.card-featured .kpi-number,
+.card-featured .kpi-amount {
+  color: var(--on-navy);
+}
+
 .card-inner,
 .inner-card {
-  background: var(--panel);
+  background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
 }
@@ -289,19 +328,19 @@ th {
 .card-dark,
 .kpi-card.dark,
 .kpi-card-dark {
-  background: var(--ink) !important;
-  color: var(--paper) !important;
-  border: 1px solid var(--ink) !important;
+  background: var(--navy-800);
+  color: var(--on-navy);
+  border: 1px solid var(--navy-800);
   border-radius: var(--radius-panel);
 }
 
 .shadow-fintech,
 .shadow-fintech-sm,
 .shadow-fintech-hover {
-  box-shadow: none;
+  box-shadow: var(--shadow-card);
 }
 
-/* ── Buttons System (Ink Primary, White+Border Secondary/Destructive) ── */
+/* ── Buttons System (Indigo Primary, White+Border Secondary/Destructive) ── */
 .btn,
 .btn-primary,
 .btn-secondary,
@@ -317,8 +356,8 @@ th {
   height: 38px;
   min-height: 38px;
   padding: 0 14px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text-heading);
   font-size: 0.875rem;
   font-weight: 500;
   border-radius: var(--radius-control);
@@ -337,25 +376,25 @@ th {
 .btn-warning:hover:not(:disabled),
 .btn-success:hover:not(:disabled),
 .btn-info:hover:not(:disabled) {
-  background: var(--panel);
-  border-color: var(--ink);
-  color: var(--ink);
+  background: var(--indigo-50);
+  border-color: var(--border-strong);
+  color: var(--text-heading);
 }
 
 .btn-primary,
 .btn-accent,
 .btn-mint {
-  background: var(--ink) !important;
-  border-color: var(--ink) !important;
-  color: var(--paper) !important;
+  background: var(--indigo-600);
+  border-color: var(--indigo-600);
+  color: var(--on-navy);
   font-weight: 600;
 }
 .btn-primary:hover:not(:disabled),
 .btn-accent:hover:not(:disabled),
 .btn-mint:hover:not(:disabled) {
-  background: var(--hover-ink) !important;
-  border-color: var(--hover-ink) !important;
-  color: var(--paper) !important;
+  background: var(--indigo-700);
+  border-color: var(--indigo-700);
+  color: var(--on-navy);
 }
 
 .btn-secondary,
@@ -363,18 +402,18 @@ th {
 .btn-warning,
 .btn-success,
 .btn-info {
-  background: var(--paper) !important;
-  border-color: var(--border-strong) !important;
-  color: var(--ink) !important;
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text-heading);
 }
 
 .btn:disabled,
 .btn-primary:disabled,
 .btn-secondary:disabled,
 .btn-danger:disabled {
-  background: var(--panel) !important;
-  border-color: var(--border) !important;
-  color: var(--text-muted) !important;
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--text-muted);
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -387,19 +426,23 @@ th {
   border-radius: var(--radius-control);
   padding: 0 12px;
   font-size: 0.875rem;
-  background: var(--paper);
+  background: var(--surface);
   outline: none;
-  transition: border-color 0.15s ease;
-  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  color: var(--text-body);
 }
 .input-premium::placeholder {
   color: var(--text-muted);
 }
 .input-premium:focus {
-  border: 2px solid var(--ink);
+  border: 2px solid var(--indigo-600);
+  box-shadow: 0 0 0 3px var(--indigo-100);
+}
+.input-premium.input-error {
+  border: 2px solid var(--text-heading);
 }
 .input-premium:disabled {
-  background: var(--panel);
+  background: var(--surface-soft);
   color: var(--text-muted);
   border-color: var(--border);
   cursor: not-allowed;
@@ -410,7 +453,8 @@ th {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
-  background: var(--paper);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   overflow-x: auto;
 }
 
@@ -421,14 +465,14 @@ th {
   border-collapse: collapse;
 }
 .data-table thead tr {
-  background: var(--panel);
+  background: var(--surface-soft);
   border-bottom: 1px solid var(--border);
 }
 .data-table thead th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--panel);
+  background: var(--surface-soft);
   padding: 10px 14px;
   font-size: 0.75rem;
   font-weight: 600;
@@ -445,46 +489,46 @@ th {
   border-bottom: none;
 }
 .data-table tbody tr:hover {
-  background: var(--panel);
+  background: var(--indigo-50);
 }
 .data-table tbody tr.selected {
-  background: var(--panel);
-  box-shadow: inset 2px 0 0 var(--ink);
+  background: var(--indigo-100);
+  box-shadow: inset 3px 0 0 var(--indigo-600);
 }
 .data-table td {
   padding: 12px 14px;
-  color: var(--text);
+  color: var(--text-body);
   font-size: 0.875rem;
   font-weight: 400;
 }
 
-/* ── Segment Tabs ─────────────────────────────────────────── */
+/* ── Tabs (2px Indigo Underline on Active) ────────────────── */
 .seg-tabs {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px;
-  background: var(--panel);
-  border-radius: var(--radius-control);
-  border: 1px solid var(--border);
+  padding: 0 4px;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
 }
 .seg-tab {
-  padding: 6px 12px;
-  border-radius: 4px;
+  padding: 8px 12px;
+  border-radius: 0;
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease;
   white-space: nowrap;
   border: none;
+  border-bottom: 2px solid transparent;
   background: transparent;
   cursor: pointer;
 }
-.seg-tab:hover { color: var(--ink); }
+.seg-tab:hover { color: var(--text-heading); }
 .seg-tab.active {
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--indigo-600);
+  border-bottom: 2px solid var(--indigo-600);
   font-weight: 600;
 }
 
@@ -521,7 +565,7 @@ th {
 .badge-overdue,
 .badge-outofstock {
   background: transparent;
-  color: var(--ink);
+  color: var(--text-heading);
   border: none;
   font-weight: 600;
 }
@@ -539,8 +583,8 @@ th {
   width: 3rem;
   height: 3rem;
   border-radius: var(--radius-panel);
-  background: var(--panel);
-  color: var(--text-secondary);
+  background: var(--indigo-50);
+  color: var(--indigo-600);
   border: 1px solid var(--border);
   display: grid;
   place-items: center;
@@ -549,7 +593,7 @@ th {
 .empty-state-title {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text-heading);
 }
 .empty-state-desc {
   font-size: 0.875rem;
@@ -564,10 +608,11 @@ th {
   flex-direction: column;
   justify-content: space-between;
   gap: 1rem;
-  background: var(--paper);
+  background: var(--surface);
   padding: 1rem 1.25rem;
   border-radius: var(--radius-panel);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
 }
 @media (min-width: 640px) {
   .page-header-card {
@@ -578,17 +623,16 @@ th {
 
 /* ── Standardized Skeleton Loader ─────────────────────────── */
 .skeleton {
-  background: linear-gradient(90deg, var(--panel) 25%, var(--border) 50%, var(--panel) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+  background: var(--surface-soft);
+  animation: pulseSoft 1.6s ease-in-out infinite;
   border-radius: var(--radius-control);
 }
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 
-/* ── Colourless Alert Boxes (Ink & Paper) ─────────────────── */
+/* ── Alert Boxes (White + 3px Navy Left Bar) ──────────────── */
 .alert-box {
   display: flex;
   align-items: flex-start;
@@ -597,14 +641,16 @@ th {
   border-radius: var(--radius-panel);
   font-size: 0.875rem;
   line-height: 1.45;
-  background: var(--paper);
-  color: var(--text);
+  background: var(--surface);
+  color: var(--text-body);
   border: 1px solid var(--border);
+  border-left: 3px solid var(--navy-800);
+  box-shadow: var(--shadow-card);
 }
-.alert-info    { border: 1px solid var(--border); }
-.alert-success { border: 1px solid var(--border); color: var(--ink); }
-.alert-warning { border: 1px solid var(--ink); color: var(--ink); }
-.alert-danger  { border: 1px solid var(--border); border-left: 2px solid var(--ink); color: var(--ink); }
+.alert-info    { border-left: 3px solid var(--indigo-600); }
+.alert-success { border-left: 3px solid var(--indigo-600); color: var(--text-heading); }
+.alert-warning { border-left: 3px solid var(--navy-800); color: var(--text-heading); }
+.alert-danger  { border-left: 3px solid var(--navy-800); color: var(--text-heading); }
 
 /* ── Reduced Motion ───────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -616,7 +662,7 @@ th {
   }
 }
 
-/* ── Print Styles ─────────────────────────────────────────── */
+/* ── Print Styles (Readable Black & White) ────────────────── */
 @media print {
   aside,
   header,
@@ -630,7 +676,7 @@ th {
   }
   body, html {
     background: #FFFFFF !important;
-    color: #0A0A0A !important;
+    color: #1F2340 !important;
     height: auto !important;
     min-height: auto !important;
     overflow: visible !important;
@@ -688,26 +734,26 @@ html, body {
 html,
 body,
 #root {
-  background: var(--canvas) !important;
-  color: var(--text);
+  background: var(--bg-page);
+  color: var(--text-body);
 }
 
 main,
 .app-main,
 .page-content {
-  background: var(--canvas) !important;
+  background: var(--bg-page);
 }
 
 .dark,
 .dark body,
 .dark #root {
-  background-color: var(--canvas);
-  color: var(--text);
+  background-color: var(--bg-page);
+  color: var(--text-body);
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--indigo-600);
+  color: var(--on-navy);
 }
 
 @keyframes scanLaser {

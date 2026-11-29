@@ -51,7 +51,7 @@ export function convertToRgbColor(colorStr) {
   try {
     const ctx = getCanvasContext();
     if (!ctx) return colorStr;
-    ctx.fillStyle = "#000000"; // Reset fallback
+    ctx.fillStyle = "#1F2340"; // Reset fallback
     ctx.fillStyle = trimmed;
     const computed = ctx.fillStyle;
     colorCache.set(trimmed, computed);

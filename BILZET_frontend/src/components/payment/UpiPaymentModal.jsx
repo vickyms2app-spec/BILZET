@@ -42,7 +42,7 @@ export default function UpiPaymentModal({
           width: 220,
           margin: 1,
           color: {
-            dark: "#0A0A0A",
+            dark: "#1F2340",
             light: "#FFFFFF",
           },
         },
@@ -78,16 +78,16 @@ export default function UpiPaymentModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-start sm:items-center justify-center bg-[var(--ink)]/75 backdrop-blur-xs animate-in fade-in">
-      <div className="relative w-full max-w-md my-auto bg-[var(--paper)] rounded-[var(--radius-panel)] shadow-2xl border border-[var(--border)] p-6 sm:p-7 space-y-5">
+    <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-start sm:items-center justify-center bg-[var(--indigo-600)]/75 backdrop-blur-xs animate-in fade-in">
+      <div className="relative w-full max-w-md my-auto bg-[var(--surface)] rounded-[var(--radius-panel)] shadow-2xl border border-[var(--border)] p-6 sm:p-7 space-y-5">
         {/* Header */}
         <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center">
               <QrCode size={18} />
             </div>
             <div>
-              <h3 className="font-bold text-[var(--ink)] text-sm font-heading">UPI Payment Request</h3>
+              <h3 className="font-bold text-[var(--text-heading)] text-sm font-heading">UPI Payment Request</h3>
               <p className="text-[11px] text-[var(--text-secondary)]">Scan &amp; Pay via GPay, PhonePe, Paytm</p>
             </div>
           </div>
@@ -102,22 +102,22 @@ export default function UpiPaymentModal({
         {status === "SUCCESS" ? (
           /* Payment Success Confirmation */
           <div className="text-center py-6 space-y-4">
-            <div className="w-16 h-16 rounded-full bg-[var(--panel)] text-[var(--hover-ink)] border border-[var(--ink)]/30 flex items-center justify-center mx-auto animate-in zoom-in">
+            <div className="w-16 h-16 rounded-full bg-[var(--surface-soft)] text-[var(--indigo-700)] border border-[var(--indigo-600)]/30 flex items-center justify-center mx-auto animate-in zoom-in">
               <CheckCircle2 size={36} />
             </div>
             <div>
-              <h4 className="text-lg font-bold text-[var(--ink)] font-heading">Payment Confirmed!</h4>
+              <h4 className="text-lg font-bold text-[var(--text-heading)] font-heading">Payment Confirmed!</h4>
               <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Received ₹{formattedAmount} from {customerName}
               </p>
             </div>
-            <div className="p-3.5 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-mono text-[var(--text-secondary)]">
-              Reference: <strong className="text-[var(--ink)]">{utrNumber || "UPI-VERIFIED-TXN"}</strong>
+            <div className="p-3.5 bg-[var(--bg-page)] rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-mono text-[var(--text-secondary)]">
+              Reference: <strong className="text-[var(--text-heading)]">{utrNumber || "UPI-VERIFIED-TXN"}</strong>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-3 rounded-full bg-[var(--ink)] hover:bg-[#0A0A0A] text-[var(--ink)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-full bg-[var(--indigo-600)] hover:bg-[#1F2340] text-[var(--text-heading)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2"
             >
               <CheckCircle2 size={16} />
               <span>Continue to Print Invoice</span>
@@ -127,48 +127,48 @@ export default function UpiPaymentModal({
           /* Active Payment Flow */
           <div className="space-y-4">
             {/* Amount Banner */}
-            <div className="p-4 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-center">
+            <div className="p-4 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] text-center">
               <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 Total Payable Amount
               </span>
-              <p className="text-3xl font-black text-[var(--ink)] font-mono mt-0.5">
+              <p className="text-3xl font-black text-[var(--text-heading)] font-mono mt-0.5">
                 ₹{formattedAmount}
               </p>
               <p className="text-[11px] text-[var(--text-secondary)] mt-1 font-medium">
-                Bill Ref: <strong className="font-mono text-[var(--ink)]">{invoiceNumber}</strong> · {customerName}
+                Bill Ref: <strong className="font-mono text-[var(--text-heading)]">{invoiceNumber}</strong> · {customerName}
               </p>
             </div>
 
             {/* QR Code Card */}
             <div className="flex flex-col items-center justify-center p-4 rounded-[var(--radius-panel)] bg-white border border-[var(--border)]">
               <canvas ref={canvasRef} className="rounded-[var(--radius-control)]" />
-              <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--hover-ink)] bg-[var(--panel)] px-3 py-1 rounded-full border border-[var(--ink)]/30">
-                <span className="w-2 h-2 rounded-full bg-[var(--ink)] animate-pulse" />
+              <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--indigo-700)] bg-[var(--surface-soft)] px-3 py-1 rounded-full border border-[var(--indigo-600)]/30">
+                <span className="w-2 h-2 rounded-full bg-[var(--indigo-600)] animate-pulse" />
                 <span>Active Dynamic UPI QR Code</span>
               </div>
             </div>
 
             {/* UPI Details */}
-            <div className="p-3.5 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] flex items-center justify-between text-xs">
+            <div className="p-3.5 bg-[var(--bg-page)] rounded-[var(--radius-control)] border border-[var(--border)] flex items-center justify-between text-xs">
               <div>
                 <span className="text-[10px] text-[var(--text-muted)] font-semibold uppercase tracking-wider block">
                   Merchant UPI ID / VPA
                 </span>
-                <span className="font-mono font-bold text-[var(--ink)]">{upiId}</span>
+                <span className="font-mono font-bold text-[var(--text-heading)]">{upiId}</span>
               </div>
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="px-3 py-1.5 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-full bg-white hover:bg-[var(--bg-page)] text-[var(--text-heading)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5"
               >
-                {copied ? <CheckCircle2 size={13} className="text-[var(--hover-ink)]" /> : <Copy size={13} />}
+                {copied ? <CheckCircle2 size={13} className="text-[var(--indigo-700)]" /> : <Copy size={13} />}
                 <span>{copied ? "Copied!" : "Copy"}</span>
               </button>
             </div>
 
             {/* Manual UTR Reference Input */}
             <div>
-              <label className="block text-[11px] font-semibold text-[var(--ink)] mb-1.5">
+              <label className="block text-[11px] font-semibold text-[var(--text-heading)] mb-1.5">
                 Customer UTR / Transaction Reference (Optional)
               </label>
               <input
@@ -176,7 +176,7 @@ export default function UpiPaymentModal({
                 placeholder="e.g. 427819827361"
                 value={utrNumber}
                 onChange={(e) => setUtrNumber(e.target.value)}
-                className="w-full px-4 py-2.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] font-mono outline-none focus:border-[var(--ink)]"
+                className="w-full px-4 py-2.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] font-mono outline-none focus:border-[var(--indigo-600)]"
               />
             </div>
 
@@ -186,7 +186,7 @@ export default function UpiPaymentModal({
                 href={upiUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="sm:hidden flex-1 py-2.5 px-3 bg-[var(--canvas)] hover:bg-[#F4F4F5] text-[var(--ink)] rounded-full text-xs font-semibold text-center flex items-center justify-center gap-1.5 border border-[var(--border)]"
+                className="sm:hidden flex-1 py-2.5 px-3 bg-[var(--bg-page)] hover:bg-[#F8F9FE] text-[var(--text-heading)] rounded-full text-xs font-semibold text-center flex items-center justify-center gap-1.5 border border-[var(--border)]"
               >
                 <Smartphone size={14} />
                 <span>Open UPI App</span>
@@ -196,9 +196,9 @@ export default function UpiPaymentModal({
                 type="button"
                 disabled={status === "VERIFYING"}
                 onClick={handleConfirmPayment}
-                className="flex-1 py-3 px-4 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#0A0A0A] text-[var(--ink)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 py-3 px-4 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[#1F2340] text-[var(--text-heading)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                {status === "VERIFYING" ? <RefreshCw size={14} className="animate-spin text-[var(--ink)]" /> : <CheckCircle2 size={14} />}
+                {status === "VERIFYING" ? <RefreshCw size={14} className="animate-spin text-[var(--text-heading)]" /> : <CheckCircle2 size={14} />}
                 <span>{status === "VERIFYING" ? "Verifying..." : "Confirm Payment Received"}</span>
               </button>
             </div>

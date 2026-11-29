@@ -18,7 +18,7 @@ export default function Modal({
   title,
   subtitle,
   icon: Icon,
-  iconColor = "text-[var(--ink)] bg-[var(--panel)] border-[var(--ink)]/30",
+  iconColor = "text-[var(--text-heading)] bg-[var(--surface-soft)] border-[var(--indigo-600)]/30",
   children,
   footer,
   maxWidth = "max-w-lg", // max-w-md | max-w-lg | max-w-xl | max-w-2xl | max-w-3xl
@@ -45,7 +45,7 @@ export default function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[var(--ink)]/60 backdrop-blur-[2px] animate-in fade-in duration-150"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[var(--indigo-600)]/60 backdrop-blur-[2px] animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -53,11 +53,11 @@ export default function Modal({
       aria-modal="true"
     >
       <div
-        className={`relative w-full ${maxWidth} bg-[var(--paper)] rounded-[var(--radius-panel)] shadow-[var(--shadow-overlay)] border border-[var(--border)] flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-150`}
+        className={`relative w-full ${maxWidth} bg-[var(--surface)] rounded-[var(--radius-panel)] shadow-[var(--shadow-overlay)] border border-[var(--border)] flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-150`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Pinned Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--canvas)] flex-shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--bg-page)] flex-shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             {Icon && (
               <div className={`p-2 rounded-[var(--radius-control)] border flex items-center justify-center shrink-0 ${iconColor}`}>
@@ -65,7 +65,7 @@ export default function Modal({
               </div>
             )}
             <div className="min-w-0">
-              <h3 className="font-semibold text-[var(--ink)] text-sm sm:text-base leading-snug truncate">
+              <h3 className="font-semibold text-[var(--text-heading)] text-sm sm:text-base leading-snug truncate">
                 {title}
               </h3>
               {subtitle && (
@@ -78,7 +78,7 @@ export default function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:text-[var(--ink)] flex items-center justify-center transition duration-150 shrink-0 ml-2 cursor-pointer"
+            className="w-8 h-8 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] flex items-center justify-center transition duration-150 shrink-0 ml-2 cursor-pointer"
             aria-label="Close dialog"
           >
             <X size={15} />
@@ -86,13 +86,13 @@ export default function Modal({
         </div>
 
         {/* Scrollable Form / Content Body */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 text-sm text-[var(--ink)]">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 text-sm text-[var(--text-heading)]">
           {children}
         </div>
 
         {/* Pinned Action Footer */}
         {footer && (
-          <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[var(--border)] bg-[var(--canvas)] flex-shrink-0">
+          <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[var(--border)] bg-[var(--bg-page)] flex-shrink-0">
             {footer}
           </div>
         )}

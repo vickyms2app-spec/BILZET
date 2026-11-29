@@ -63,12 +63,12 @@ export function generateExpensePdf({
   let cursorY = 16;
 
   // Brand Palette (Apple SaaS & BILZET Blue)
-  const primaryNavy = [15, 23, 42]; // #0A0A0A
-  const accentBlue = [0, 122, 255]; // #0A0A0A
-  const textDark = [29, 29, 31]; // #52525B
-  const textMuted = [110, 110, 115]; // #71717A
-  const bgLight = [245, 245, 247]; // #FAFAFA
-  const borderLight = [229, 229, 234]; // #F4F4F5
+  const primaryNavy = [15, 23, 42]; // #1F2340
+  const accentBlue = [0, 122, 255]; // #1F2340
+  const textDark = [29, 29, 31]; // #6B7094
+  const textMuted = [110, 110, 115]; // #8A8FB0
+  const bgLight = [245, 245, 247]; // #F4F5FB
+  const borderLight = [229, 229, 234]; // #F8F9FE
 
   const shopName = shopSettings?.shopName || shopSettings?.name || "BILZET RETAIL STORE";
   const shopAddress = shopSettings?.address || "";

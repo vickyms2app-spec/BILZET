@@ -255,7 +255,7 @@ export default function Login({ initialMode = "login" }) {
   }
 
   return (
-    <div className="min-h-screen w-full relative overflow-x-hidden font-sans antialiased text-[var(--ink)] bg-[var(--canvas)] flex flex-col lg:flex-row selection:bg-[#F4F4F5] selection:text-[#0A0A0A]">
+    <div className="min-h-screen w-full relative overflow-x-hidden font-sans antialiased text-[var(--text-heading)] bg-[var(--bg-page)] flex flex-col lg:flex-row selection:bg-[#F8F9FE] selection:text-[#1F2340]">
       <WaveBackground />
 
       {/* LEFT SECTION */}
@@ -268,10 +268,10 @@ export default function Login({ initialMode = "login" }) {
 
           {/* Headline */}
           <div className="my-auto py-4">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[58px] font-semibold text-[var(--ink)] tracking-tight leading-[1.12] mb-5">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[58px] font-semibold text-[var(--text-heading)] tracking-tight leading-[1.12] mb-5">
               One Platform for
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A] to-[#E4E4E7]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F2340] via-[#1F2340] to-[#E6E8F4]">
                 Your Business Finance.
               </span>
             </h1>
@@ -283,29 +283,29 @@ export default function Login({ initialMode = "login" }) {
 
             {/* Feature badges */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-[var(--radius-control)] bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#E4E4E7]/80 transition-all cursor-default select-none">
-                <div className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#0A0A0A] border border-[#F4F4F5]/60 flex items-center justify-center shrink-0">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-[var(--radius-control)] bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#E6E8F4]/80 transition-all cursor-default select-none">
+                <div className="w-6 h-6 rounded-full bg-[#F8F9FE] text-[#1F2340] border border-[#F8F9FE]/60 flex items-center justify-center shrink-0">
                   <ShieldCheck size={13} strokeWidth={2.2} />
                 </div>
-                <span className="text-xs font-semibold text-[var(--ink)]">
+                <span className="text-xs font-semibold text-[var(--text-heading)]">
                   GST Compliant
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-[var(--radius-control)] bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#E4E4E7]/80 transition-all cursor-default select-none">
-                <div className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#0A0A0A] border border-[#F4F4F5]/60 flex items-center justify-center shrink-0">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-[var(--radius-control)] bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#E6E8F4]/80 transition-all cursor-default select-none">
+                <div className="w-6 h-6 rounded-full bg-[#F8F9FE] text-[#1F2340] border border-[#F8F9FE]/60 flex items-center justify-center shrink-0">
                   <Users size={13} strokeWidth={2.2} />
                 </div>
-                <span className="text-xs font-semibold text-[var(--ink)]">
+                <span className="text-xs font-semibold text-[var(--text-heading)]">
                   CA Connect
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-[var(--radius-control)] bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#E4E4E7]/80 transition-all cursor-default select-none">
-                <div className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#0A0A0A] border border-[#F4F4F5]/60 flex items-center justify-center shrink-0">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-[var(--radius-control)] bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#E6E8F4]/80 transition-all cursor-default select-none">
+                <div className="w-6 h-6 rounded-full bg-[#F8F9FE] text-[#1F2340] border border-[#F8F9FE]/60 flex items-center justify-center shrink-0">
                   <BarChart3 size={13} strokeWidth={2.2} />
                 </div>
-                <span className="text-xs font-semibold text-[var(--ink)]">
+                <span className="text-xs font-semibold text-[var(--text-heading)]">
                   Business Analytics
                 </span>
               </div>
@@ -313,7 +313,7 @@ export default function Login({ initialMode = "login" }) {
           </div>
 
           {/* Footer */}
-          <div className="pt-8 border-t border-[#F4F4F5]/60 hidden lg:flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+          <div className="pt-8 border-t border-[#F8F9FE]/60 hidden lg:flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
             <span>
               &copy; {new Date().getFullYear()} BILZET. All rights reserved.
             </span>
@@ -321,35 +321,35 @@ export default function Login({ initialMode = "login" }) {
             <div className="flex flex-wrap items-center gap-3 font-medium">
               <Link
                 to="/about-us"
-                className="hover:text-[var(--ink)] transition"
+                className="hover:text-[var(--indigo-600)] transition"
               >
                 About Us
               </Link>
 
               <Link
                 to="/contact-us"
-                className="hover:text-[var(--ink)] transition"
+                className="hover:text-[var(--indigo-600)] transition"
               >
                 Contact Us
               </Link>
 
               <Link
                 to="/privacy-policy"
-                className="hover:text-[var(--ink)] transition"
+                className="hover:text-[var(--indigo-600)] transition"
               >
                 Privacy Policy
               </Link>
 
               <Link
                 to="/terms-and-conditions"
-                className="hover:text-[var(--ink)] transition"
+                className="hover:text-[var(--indigo-600)] transition"
               >
                 Terms &amp; Conditions
               </Link>
 
               <Link
                 to="/refund-policy"
-                className="hover:text-[var(--ink)] transition"
+                className="hover:text-[var(--indigo-600)] transition"
               >
                 Refund &amp; Cancellation Policy
               </Link>
@@ -363,7 +363,7 @@ export default function Login({ initialMode = "login" }) {
         <div
           className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[var(--radius-panel)] sm:rounded-[var(--radius-panel)] animate-card-enter relative overflow-hidden bg-white"
           style={{
-            border: "2.5px solid var(--ink)",
+            border: "2.5px solid var(--indigo-600)",
             boxShadow: "0 18px 45px rgba(17,19,24,0.13)",
             padding: "clamp(24px, 5vw, 40px)",
           }}
@@ -383,7 +383,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="200"
                 cy="0"
                 r="170"
-                stroke="var(--ink)"
+                stroke="var(--indigo-600)"
                 strokeWidth="1.8"
                 strokeOpacity="0.25"
               />
@@ -392,7 +392,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="200"
                 cy="0"
                 r="126"
-                stroke="#F4F4F5"
+                stroke="#F8F9FE"
                 strokeWidth="1.6"
                 strokeOpacity="0.85"
               />
@@ -401,7 +401,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="200"
                 cy="0"
                 r="82"
-                stroke="var(--ink)"
+                stroke="var(--indigo-600)"
                 strokeWidth="2"
                 strokeOpacity="0.95"
               />
@@ -410,9 +410,9 @@ export default function Login({ initialMode = "login" }) {
                 cx="200"
                 cy="0"
                 r="42"
-                stroke="var(--ink)"
+                stroke="var(--indigo-600)"
                 strokeWidth="1.8"
-                fill="var(--panel)"
+                fill="var(--surface-soft)"
                 fillOpacity="0.85"
               />
             </svg>
@@ -438,17 +438,17 @@ export default function Login({ initialMode = "login" }) {
                 >
                   <stop
                     offset="0%"
-                    stopColor="var(--ink)"
+                    stopColor="var(--indigo-600)"
                     stopOpacity="0.45"
                   />
                   <stop
                     offset="65%"
-                    stopColor="var(--panel)"
+                    stopColor="var(--surface-soft)"
                     stopOpacity="0.75"
                   />
                   <stop
                     offset="100%"
-                    stopColor="var(--panel)"
+                    stopColor="var(--surface-soft)"
                     stopOpacity="0.25"
                   />
                 </radialGradient>
@@ -458,7 +458,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="0"
                 cy="200"
                 r="165"
-                stroke="#F4F4F5"
+                stroke="#F8F9FE"
                 strokeWidth="1.6"
                 strokeOpacity="0.8"
               />
@@ -467,7 +467,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="0"
                 cy="200"
                 r="122"
-                stroke="var(--ink)"
+                stroke="var(--indigo-600)"
                 strokeWidth="1.8"
                 strokeOpacity="0.25"
               />
@@ -476,7 +476,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="0"
                 cy="200"
                 r="80"
-                stroke="var(--ink)"
+                stroke="var(--indigo-600)"
                 strokeWidth="2"
                 strokeOpacity="0.95"
               />
@@ -485,7 +485,7 @@ export default function Login({ initialMode = "login" }) {
                 cx="0"
                 cy="200"
                 r="40"
-                stroke="var(--ink)"
+                stroke="var(--indigo-600)"
                 strokeWidth="1.8"
                 fill="url(#blMintGradient)"
               />
@@ -497,7 +497,7 @@ export default function Login({ initialMode = "login" }) {
             {/* Heading */}
             <div className="mb-6">
               <h2
-                className="font-bold text-[var(--ink)] leading-[1.15] mb-2 font-sans"
+                className="font-bold text-[var(--text-heading)] leading-[1.15] mb-2 font-sans"
                 style={{
                   fontSize: "clamp(24px, 4.2vw, 34px)",
                 }}
@@ -505,7 +505,7 @@ export default function Login({ initialMode = "login" }) {
                 Welcome Back to BILZET
               </h2>
 
-              <div className="w-[150px] h-[5px] rounded-full mb-3 bg-gradient-to-r from-[#0A0A0A] to-[var(--ink)]" />
+              <div className="w-[150px] h-[5px] rounded-full mb-3 bg-gradient-to-r from-[#1F2340] to-[var(--indigo-600)]" />
 
               <p className="text-[15px] text-[var(--text-secondary)] leading-normal font-normal">
                 Sign in to manage your business.
@@ -516,11 +516,11 @@ export default function Login({ initialMode = "login" }) {
             {error && (
               <div
                 role="alert"
-                className="mb-5 p-3.5 rounded-[var(--radius-control)] bg-[var(--paper)] border border-[#0A0A0A]/30 text-[var(--ink)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-5 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[#1F2340]/30 text-[var(--text-heading)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
                 <AlertCircle
                   size={16}
-                  className="shrink-0 text-[var(--ink)] mt-0.5"
+                  className="shrink-0 text-[var(--text-heading)] mt-0.5"
                 />
 
                 <div className="flex-1 font-semibold">{error}</div>
@@ -531,11 +531,11 @@ export default function Login({ initialMode = "login" }) {
             {success && (
               <div
                 role="alert"
-                className="mb-5 p-3.5 rounded-[var(--radius-control)] bg-[var(--panel)] border border-[var(--ink)]/50 text-[var(--hover-ink)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-5 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--indigo-600)]/50 text-[var(--indigo-700)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
                 <Check
                   size={16}
-                  className="shrink-0 text-[var(--hover-ink)] mt-0.5"
+                  className="shrink-0 text-[var(--indigo-700)] mt-0.5"
                 />
 
                 <div className="flex-1 font-semibold">{success}</div>
@@ -548,7 +548,7 @@ export default function Login({ initialMode = "login" }) {
               <div>
                 <label
                   htmlFor="signin-email"
-                  className="block text-[13px] font-semibold text-[var(--ink)] mb-1.5"
+                  className="block text-[13px] font-semibold text-[var(--text-heading)] mb-1.5"
                 >
                   Email Address
                 </label>
@@ -566,7 +566,7 @@ export default function Login({ initialMode = "login" }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="w-full h-[54px] pl-11 pr-4 rounded-[var(--radius-control)] border border-[#F4F4F5] bg-[#F4F4F5] text-[14px] text-[var(--ink)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/30 transition-all font-sans"
+                    className="w-full h-[54px] pl-11 pr-4 rounded-[var(--radius-control)] border border-[#F8F9FE] bg-[#F8F9FE] text-[14px] text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/30 transition-all font-sans"
                   />
                 </div>
               </div>
@@ -575,7 +575,7 @@ export default function Login({ initialMode = "login" }) {
               <div>
                 <label
                   htmlFor="signin-password"
-                  className="block text-[13px] font-semibold text-[var(--ink)] mb-1.5"
+                  className="block text-[13px] font-semibold text-[var(--text-heading)] mb-1.5"
                 >
                   Password
                 </label>
@@ -592,7 +592,7 @@ export default function Login({ initialMode = "login" }) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full h-[54px] pl-11 pr-12 rounded-[var(--radius-control)] border border-[#F4F4F5] bg-[#F4F4F5] text-[14px] text-[var(--ink)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/30 transition-all font-sans"
+                    className="w-full h-[54px] pl-11 pr-12 rounded-[var(--radius-control)] border border-[#F8F9FE] bg-[#F8F9FE] text-[14px] text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/30 transition-all font-sans"
                   />
 
                   <button
@@ -602,7 +602,7 @@ export default function Login({ initialMode = "login" }) {
                       showPassword ? "Hide password" : "Show password"
                     }
                     onClick={() => setShowPassword((value) => !value)}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-[var(--text-secondary)] hover:text-[var(--ink)] transition-colors focus:outline-none cursor-pointer"
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition-colors focus:outline-none cursor-pointer"
                   >
                     {showPassword ? (
                       <Eye size={17} />
@@ -621,7 +621,7 @@ export default function Login({ initialMode = "login" }) {
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-[#F4F4F5] text-[#0A0A0A] accent-[#0A0A0A] cursor-pointer"
+                    className="w-4 h-4 rounded border-[#F8F9FE] text-[#1F2340] accent-[#1F2340] cursor-pointer"
                   />
 
                   <span className="text-[13px] text-[var(--text-secondary)] font-medium">
@@ -636,7 +636,7 @@ export default function Login({ initialMode = "login" }) {
                       "Please contact your Store Administrator or support@bilzet.app to reset your credentials."
                     )
                   }
-                  className="text-[13px] font-semibold text-[#0A0A0A] hover:text-[#0A0A0A] hover:underline focus:outline-none cursor-pointer transition-colors"
+                  className="text-[13px] font-semibold text-[#1F2340] hover:text-[#1F2340] hover:underline focus:outline-none cursor-pointer transition-colors"
                 >
                   Forgot password?
                 </button>
@@ -647,13 +647,13 @@ export default function Login({ initialMode = "login" }) {
                 type="submit"
                 id="signin-submit-btn"
                 disabled={busy}
-                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-white bg-[var(--ink)] hover:-translate-y-0.5 hover: active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3"
+                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-white bg-[var(--indigo-600)] hover:-translate-y-0.5 hover: active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3"
               >
                 {busy ? (
                   <>
                     <Loader2
                       size={18}
-                      className="animate-spin text-[var(--ink)]"
+                      className="animate-spin text-[var(--text-heading)]"
                     />
                     <span>Signing in…</span>
                   </>
@@ -663,7 +663,7 @@ export default function Login({ initialMode = "login" }) {
                     <ArrowRight
                       size={17}
                       strokeWidth={2.4}
-                      className="text-[var(--ink)]"
+                      className="text-[var(--text-heading)]"
                     />
                   </>
                 )}
@@ -672,7 +672,7 @@ export default function Login({ initialMode = "login" }) {
               {/* Divider */}
               <div className="relative flex items-center justify-center my-3">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-[#F4F4F5]" />
+                  <div className="w-full border-t border-[#F8F9FE]" />
                 </div>
 
                 <span className="relative px-3 bg-white text-[12px] text-[var(--text-muted)] font-medium">
@@ -687,7 +687,7 @@ export default function Login({ initialMode = "login" }) {
                   onError={setError}
                   setBusy={setBusy}
                   busy={busy}
-                  className="w-full h-[54px] rounded-full border border-[#F4F4F5] bg-white hover:bg-[var(--paper)] text-[var(--ink)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+                  className="w-full h-[54px] rounded-full border border-[#F8F9FE] bg-white hover:bg-[var(--surface)] text-[var(--text-heading)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer"
                 />
               ) : (
                 <button
@@ -703,7 +703,7 @@ export default function Login({ initialMode = "login" }) {
                       );
                     }
                   }}
-                  className="w-full h-[54px] rounded-full border border-[#F4F4F5] bg-white hover:bg-[var(--paper)] text-[var(--ink)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+                  className="w-full h-[54px] rounded-full border border-[#F8F9FE] bg-white hover:bg-[var(--surface)] text-[var(--text-heading)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer"
                 >
                   <svg
                     className="w-4 h-4 shrink-0"
@@ -711,27 +711,27 @@ export default function Login({ initialMode = "login" }) {
                     aria-hidden="true"
                   >
                     <path
-                      fill="#0A0A0A"
+                      fill="#1F2340"
                       d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3h3.88c2.27-2.09 3.665-5.17 3.665-9.09z"
                     />
 
                     <path
-                      fill="#0A0A0A"
+                      fill="#1F2340"
                       d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.26v3.09C3.29 21.43 7.37 24 12 24z"
                     />
 
                     <path
-                      fill="#E4E4E7"
+                      fill="#E6E8F4"
                       d="M5.28 14.32c-.25-.72-.38-1.49-.38-2.32s.13-1.6.38-2.32V6.59H1.26C.46 8.19 0 9.99 0 12s.46 3.81 1.26 5.41l4.02-3.09z"
                     />
 
                     <path
-                      fill="#0A0A0A"
+                      fill="#1F2340"
                       d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.29 2.57 1.26 6.59l4.02 3.09c.95-2.83 3.6-4.93 6.72-4.93z"
                     />
                   </svg>
 
-                  <span className="text-[var(--ink)]">
+                  <span className="text-[var(--text-heading)]">
                     Continue with Google
                   </span>
                 </button>
@@ -743,7 +743,7 @@ export default function Login({ initialMode = "login" }) {
 
                 <Link
                   to="/sign-up"
-                  className="text-[#0A0A0A] font-bold hover:underline transition-colors ml-1"
+                  className="text-[#1F2340] font-bold hover:underline transition-colors ml-1"
                 >
                   Create a new account
                 </Link>

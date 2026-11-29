@@ -56,7 +56,7 @@ export default function SearchBar({
         placeholder={placeholder}
         autoFocus={autoFocus}
         disabled={disabled}
-        className="w-full h-10 pl-10 pr-9 text-xs sm:text-sm text-[#18181B] placeholder-[#A1A1AA] bg-white border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[#18181B] focus:ring-2 focus:ring-[#18181B]/10 transition-all font-medium disabled:bg-[#FAFAFA] disabled:cursor-not-allowed"
+        className="w-full h-10 pl-10 pr-9 text-xs sm:text-sm text-[#2D3150] placeholder-[#C9CDE8] bg-white border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[#2D3150] focus:ring-2 focus:ring-[#2D3150]/10 transition-all font-medium disabled:bg-[#F4F5FB] disabled:cursor-not-allowed"
       />
       {Boolean(displayVal) && (
         <button

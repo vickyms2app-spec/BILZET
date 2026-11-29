@@ -377,11 +377,11 @@ export function generateGstr1Pdf({ invoices = [], creditNotes = [], shopSettings
   let cursorY = 16;
 
   // Colors
-  const primaryNavy = [15, 39, 71]; // #0A0A0A
-  const accentBlue = [37, 99, 235]; // #0A0A0A
-  const textDark = [15, 23, 42]; // #0A0A0A
-  const textMuted = [100, 116, 139]; // #71717A
-  const borderLight = [226, 232, 240]; // #F4F4F5
+  const primaryNavy = [15, 39, 71]; // #1F2340
+  const accentBlue = [37, 99, 235]; // #1F2340
+  const textDark = [15, 23, 42]; // #1F2340
+  const textMuted = [100, 116, 139]; // #8A8FB0
+  const borderLight = [226, 232, 240]; // #F8F9FE
 
   const shopName = shopSettings?.shopName || "BILZET RETAIL STORE";
   const tradeName = shopSettings?.ownerName || shopName;

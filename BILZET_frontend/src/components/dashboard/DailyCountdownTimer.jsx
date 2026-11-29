@@ -160,11 +160,11 @@ export default function DailyCountdownTimer({
   if (newDayAnnounced) {
     return (
       <div
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--panel)] border border-[var(--ink)]/30 text-[var(--hover-ink)] text-xs font-semibold"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--indigo-600)]/30 text-[var(--indigo-700)] text-xs font-semibold"
         title="Midnight boundary reached. Daily counters successfully recalculated from zero."
       >
-        <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
-        <Sparkles size={13} className="text-[var(--ink)]" />
+        <span className="w-2 h-2 rounded-full bg-[var(--indigo-600)]" />
+        <Sparkles size={13} className="text-[var(--text-heading)]" />
         <span>New Business Day Started</span>
       </div>
     );
@@ -172,10 +172,10 @@ export default function DailyCountdownTimer({
 
   return (
     <div
-      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--paper)] border border-[var(--border)] select-none"
+      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] select-none"
       title={`Business Timezone: ${timezone} (IST). Counters recalculate from zero at 00:00:00.`}
     >
-      <div className="w-5 h-5 rounded-[4px] bg-[var(--panel)] text-[var(--ink)] flex items-center justify-center shrink-0">
+      <div className="w-5 h-5 rounded-[4px] bg-[var(--surface-soft)] text-[var(--text-heading)] flex items-center justify-center shrink-0">
         <Clock size={12} strokeWidth={2.2} />
       </div>
 
@@ -187,7 +187,7 @@ export default function DailyCountdownTimer({
           Closing:
         </span>
 
-        <span className="font-mono font-semibold text-[var(--ink)] tabular-nums tracking-tight text-xs flex items-center gap-0.5">
+        <span className="font-mono font-semibold text-[var(--text-heading)] tabular-nums tracking-tight text-xs flex items-center gap-0.5">
           <span className="text-[11px]">{pad(hours)}</span>
           <span className="text-[var(--text-muted)] text-[10px]">:</span>
           <span className="text-[11px]">{pad(minutes)}</span>

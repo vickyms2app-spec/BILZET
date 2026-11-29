@@ -46,7 +46,7 @@ export default function NewBillButton({
       type="button"
       onClick={handleClick}
       aria-label={label}
-      className={`group relative inline-flex items-center justify-center font-semibold tracking-tight text-[var(--paper)] bg-[var(--ink)] hover:bg-[var(--hover-ink)] transition-colors duration-150 cursor-pointer select-none border border-[var(--ink)] hover:border-[var(--hover-ink)] ${
+      className={`group relative inline-flex items-center justify-center font-semibold tracking-tight text-[var(--surface)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] transition-colors duration-150 cursor-pointer select-none border border-[var(--indigo-600)] hover:border-[var(--indigo-700)] ${
         sizeClasses[size] || sizeClasses.md
       } ${fullWidth ? "w-full" : ""} ${className}`}
       {...props}
@@ -54,13 +54,13 @@ export default function NewBillButton({
       <FilePlus
         size={iconSizes[size] || 16}
         strokeWidth={2.2}
-        className="shrink-0 text-[var(--paper)]"
+        className="shrink-0 text-[var(--surface)]"
       />
 
       <span className={fullWidth ? "truncate" : "hidden sm:inline truncate"}>{label}</span>
 
       {showShortcut && (
-        <span className="hidden md:inline ml-1 text-[10px] font-mono font-semibold tracking-wider text-[var(--paper)]/85">
+        <span className="hidden md:inline ml-1 text-[10px] font-mono font-semibold tracking-wider text-[var(--surface)]/85">
           {shortcutText}
         </span>
       )}

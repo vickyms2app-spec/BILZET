@@ -63,11 +63,11 @@ export default function Referral() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--ink)] border border-[var(--ink)] grid place-items-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--indigo-600)] grid place-items-center shrink-0">
             <Star size={20} />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-[var(--ink)] tracking-tight">Refer &amp; Earn</h1>
+            <h1 className="text-xl font-bold text-[var(--text-heading)] tracking-tight">Refer &amp; Earn</h1>
             <p className="text-xs text-[var(--text-secondary)] font-normal mt-0.5">
               Share BILZET with fellow merchants and earn free months of BILZET Pro
             </p>
@@ -75,12 +75,12 @@ export default function Referral() {
         </div>
         <div className="flex items-center gap-2 self-start sm:self-center">
           {serverInfo?.stats?.bonusMonthsEarned > 0 && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-heading)]">
               <Gift size={14} className="text-[var(--text-secondary)]" />
               <span>{serverInfo.stats.bonusMonthsEarned} Mo Free Earned</span>
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-heading)]">
             <Award size={14} />
             <span>BILZET Partner Rewards</span>
           </span>
@@ -90,11 +90,11 @@ export default function Referral() {
       {/* Main Referral Box */}
       <div className="card p-6 border border-[var(--border)]">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--ink)] border border-[var(--ink)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--indigo-600)] flex items-center justify-center shrink-0">
             <Gift size={20} />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-[var(--ink)]">Your Merchant Referral Link</h2>
+            <h2 className="text-sm font-bold text-[var(--text-heading)]">Your Merchant Referral Link</h2>
             <p className="text-xs text-[var(--text-muted)] font-normal mt-0.5">
               When your referral subscribes to BILZET, they receive 10% off and you receive 1 bonus month of Pro ERP.
             </p>
@@ -106,8 +106,8 @@ export default function Referral() {
             <label className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Referral Code
             </label>
-            <div className="flex items-center gap-2 p-2.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)]">
-              <span className="font-mono text-base font-bold text-[var(--ink)] tracking-wider flex-1 px-2">
+            <div className="flex items-center gap-2 p-2.5 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)]">
+              <span className="font-mono text-base font-bold text-[var(--text-heading)] tracking-wider flex-1 px-2">
                 {referralCode}
               </span>
               <button
@@ -124,7 +124,7 @@ export default function Referral() {
             <label className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Referral Link
             </label>
-            <div className="flex items-center gap-2 p-2.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)]">
+            <div className="flex items-center gap-2 p-2.5 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)]">
               <span className="text-xs text-[var(--text-secondary)] truncate flex-1 px-1 font-mono">
                 {referralLink}
               </span>
@@ -142,17 +142,17 @@ export default function Referral() {
         <div className="mt-5 pt-5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={handleShareWhatsApp}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--ink)] hover:bg-[var(--ink)] text-white transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white transition-colors"
           >
             <MessageCircle size={15} />
             <span>Share via WhatsApp</span>
           </button>
           <div className="flex items-center gap-4 text-[11px] text-[var(--text-secondary)] font-medium">
             <span className="flex items-center gap-1">
-              <Percent size={13} className="text-[var(--ink)]" /> 10% Discount for referee
+              <Percent size={13} className="text-[var(--text-heading)]" /> 10% Discount for referee
             </span>
             <span className="flex items-center gap-1">
-              <Gift size={13} className="text-[var(--ink)]" /> 1 Month Free for you
+              <Gift size={13} className="text-[var(--text-heading)]" /> 1 Month Free for you
             </span>
           </div>
         </div>
@@ -162,7 +162,7 @@ export default function Referral() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="card p-4 border border-[var(--border)]">
           <div className="flex items-center gap-2.5 text-[var(--text-secondary)] font-bold text-xs mb-1">
-            <Users size={16} className="text-[var(--ink)]" />
+            <Users size={16} className="text-[var(--text-heading)]" />
             <span>Step 1: Invite</span>
           </div>
           <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
@@ -171,7 +171,7 @@ export default function Referral() {
         </div>
         <div className="card p-4 border border-[var(--border)]">
           <div className="flex items-center gap-2.5 text-[var(--text-secondary)] font-bold text-xs mb-1">
-            <Award size={16} className="text-[var(--ink)]" />
+            <Award size={16} className="text-[var(--text-heading)]" />
             <span>Step 2: Sign Up</span>
           </div>
           <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">

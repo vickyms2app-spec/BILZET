@@ -434,7 +434,7 @@ export function PlanLockBadge({ requiredTier = "PRO", className = "" }) {
   const isPremium = requiredTier.toUpperCase() === "PREMIUM";
   return (
     <span
-      className={`inline-flex items-center gap-1 text-[10px] font-bold ${ isPremium ? "text-[var(--ink)]" : "text-[var(--ink)]" } ${className}`}
+      className={`inline-flex items-center gap-1 text-[10px] font-bold ${ isPremium ? "text-[var(--text-heading)]" : "text-[var(--text-heading)]" } ${className}`}
     >
       <Lock size={10} />
       <span>{requiredTier.toUpperCase()}</span>
@@ -474,12 +474,12 @@ export function LockedFeatureGate({
   const displayDescription = description || feat.description;
 
   return (
-    <div className="p-6 sm:p-8 rounded-2xl border border-slate-200/90 bg-white shadow-xs text-center space-y-4 max-w-xl mx-auto my-6">
+    <div className="p-6 sm:p-8 rounded-2xl border border-[var(--border)]/90 bg-white shadow-xs text-center space-y-4 max-w-xl mx-auto my-6">
       <div
         className={`w-12 h-12 rounded-2xl mx-auto flex items-center justify-center ${
           isPremium
-            ? "bg-[var(--paper)] text-[var(--ink)] border border-[var(--ink)]"
-            : "bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/30"
+            ? "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--indigo-600)]"
+            : "bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/30"
         }`}
       >
         <Lock size={22} />
@@ -488,21 +488,21 @@ export function LockedFeatureGate({
       <div className="space-y-1.5">
         <div className="flex items-center justify-center gap-2">
           <PlanLockBadge requiredTier={requiredPlan} />
-          <span className="text-xs font-semibold text-slate-500">Feature Locked</span>
+          <span className="text-xs font-semibold text-[var(--text-secondary)]">Feature Locked</span>
         </div>
-        <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+        <h3 className="text-base sm:text-lg font-bold text-[var(--text-heading)] tracking-tight">
           {displayTitle}
         </h3>
-        <p className="text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
+        <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-md mx-auto">
           {displayDescription}
         </p>
       </div>
 
-      <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl text-left max-w-md mx-auto space-y-1 text-xs">
-        <span className="font-bold text-slate-800 text-[11px] uppercase tracking-wider block">
+      <div className="p-3.5 bg-[var(--surface-soft)] border border-[var(--border)]/80 rounded-xl text-left max-w-md mx-auto space-y-1 text-xs">
+        <span className="font-bold text-[var(--text-heading)] text-[11px] uppercase tracking-wider block">
           Benefit of {requiredPlan}:
         </span>
-        <p className="text-[11px] text-slate-600 leading-normal">{feat.benefit}</p>
+        <p className="text-[11px] text-[var(--text-secondary)] leading-normal">{feat.benefit}</p>
       </div>
 
       <div className="pt-2">

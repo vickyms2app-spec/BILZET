@@ -23,20 +23,20 @@ export default function HeldBillsModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[var(--indigo-600)]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
       <div className="bg-white rounded-[var(--radius-panel)] max-w-2xl w-full overflow-hidden shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95 my-auto flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="bg-slate-900 text-white px-5 sm:px-6 py-4 flex items-center justify-between shrink-0">
+        <div className="bg-[var(--navy-800)] text-white px-5 sm:px-6 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--panel)] border border-[var(--ink)] flex items-center justify-center text-[var(--ink)]">
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--indigo-600)] flex items-center justify-center text-[var(--text-heading)]">
               <Clock size={20} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm sm:text-base font-bold text-slate-100">
+                <h3 className="text-sm sm:text-base font-bold text-[var(--on-navy-muted)]">
                   Held Bills Manager
                 </h3>
-                <span className="text-[11px] font-bold text-[var(--ink)]">
+                <span className="text-[11px] font-bold text-[var(--text-heading)]">
                   {heldBills.length} {heldBills.length === 1 ? "Bill" : "Bills"} on Hold
                 </span>
               </div>
@@ -49,7 +49,7 @@ export default function HeldBillsModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-[var(--radius-control)] bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition"
+            className="p-1.5 rounded-[var(--radius-control)] bg-[var(--navy-700)] hover:bg-[var(--navy-700)] text-[var(--text-muted)] hover:text-white transition"
           >
             <X size={16} />
           </button>
@@ -59,11 +59,11 @@ export default function HeldBillsModal({
         <div className="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
           {heldBills.length === 0 ? (
             <div className="py-14 text-center space-y-3">
-              <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[var(--paper)] border border-[var(--ink)] text-[var(--ink)] flex items-center justify-center mx-auto">
+              <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--indigo-600)] text-[var(--text-heading)] flex items-center justify-center mx-auto">
                 <Clock size={28} />
               </div>
               <div className="max-w-sm mx-auto">
-                <p className="font-bold text-[var(--ink)] text-sm">No Bills Currently on Hold</p>
+                <p className="font-bold text-[var(--text-heading)] text-sm">No Bills Currently on Hold</p>
                 <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
                   When a customer steps away or needs more items, click{" "}
                   <strong className="text-[var(--text-secondary)]">"Hold Bill"</strong> in POS to park their
@@ -86,12 +86,12 @@ export default function HeldBillsModal({
                 return (
                   <div
                     key={bill.id}
-                    className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-white hover:border-[var(--ink)] transition-all duration-200 space-y-3"
+                    className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-white hover:border-[var(--indigo-600)] transition-all duration-200 space-y-3"
                   >
                     {/* Top Row: Bill No & Timestamp */}
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-xs text-[var(--ink)]">
+                        <span className="font-bold text-xs text-[var(--text-heading)]">
                           #{bill.billNumber}
                         </span>
                         <span className="text-[11px] text-[var(--text-secondary)]">
@@ -100,7 +100,7 @@ export default function HeldBillsModal({
                       </div>
 
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-[var(--ink)] font-mono">
+                        <span className="text-xs font-bold text-[var(--text-heading)] font-mono">
                           Total: ₹{Number(bill.grandTotal || 0).toLocaleString("en-IN")}
                         </span>
                       </div>
@@ -109,7 +109,7 @@ export default function HeldBillsModal({
                     {/* Middle Row: Customer & Items summary */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                       <div className="space-y-1">
-                        <div className="flex items-center gap-1.5 font-semibold text-[var(--ink)]">
+                        <div className="flex items-center gap-1.5 font-semibold text-[var(--text-heading)]">
                           <User size={13} className="text-[var(--text-secondary)]" />
                           <span>{bill.customerName || "Walk-in Retail Customer"}</span>
                         </div>
@@ -122,7 +122,7 @@ export default function HeldBillsModal({
                       </div>
 
                       <div className="space-y-1 sm:text-right">
-                        <div className="flex items-center sm:justify-end gap-1.5 text-[var(--ink)] font-medium">
+                        <div className="flex items-center sm:justify-end gap-1.5 text-[var(--text-heading)] font-medium">
                           <ShoppingBag size={13} className="text-[var(--text-secondary)]" />
                           <span>
                             {bill.items?.length || 0} line {bill.items?.length === 1 ? "item" : "items"}
@@ -139,7 +139,7 @@ export default function HeldBillsModal({
                       <button
                         type="button"
                         onClick={() => onDeleteHeldBill(bill.id)}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--ink)] hover:text-[var(--ink)] hover:bg-[var(--paper)] px-2.5 py-1 rounded-lg transition cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-heading)] hover:text-[var(--indigo-600)] hover:bg-[var(--surface)] px-2.5 py-1 rounded-lg transition cursor-pointer"
                       >
                         <Trash2 size={13} />
                         <span>Discard Bill</span>
@@ -148,9 +148,9 @@ export default function HeldBillsModal({
                       <button
                         type="button"
                         onClick={() => onResumeBill(bill)}
-                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[var(--ink)] hover:bg-black text-white rounded-[var(--radius-control)] text-xs font-bold transition active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white rounded-[var(--radius-control)] text-xs font-bold transition active:scale-95 cursor-pointer"
                       >
-                        <Play size={13} fill="currentColor" className="text-[var(--ink)]" />
+                        <Play size={13} fill="currentColor" className="text-[var(--text-heading)]" />
                         <span>Resume &amp; Settle</span>
                         <ArrowRight size={13} />
                       </button>
@@ -163,7 +163,7 @@ export default function HeldBillsModal({
         </div>
 
         {/* Footer */}
-        <div className="bg-[var(--canvas)] px-5 sm:px-6 py-3 border-t border-[var(--border)] flex items-center justify-between text-xs shrink-0">
+        <div className="bg-[var(--bg-page)] px-5 sm:px-6 py-3 border-t border-[var(--border)] flex items-center justify-between text-xs shrink-0">
           <span className="text-[var(--text-secondary)] text-[11px]">
             Held bills are stored securely in browser cache until resumed or discarded.
           </span>
@@ -172,7 +172,7 @@ export default function HeldBillsModal({
               <button
                 type="button"
                 onClick={onClearAllHeld}
-                className="text-[var(--text-secondary)] hover:text-[var(--ink)] font-semibold text-xs px-2 py-1"
+                className="text-[var(--text-secondary)] hover:text-[var(--indigo-600)] font-semibold text-xs px-2 py-1"
               >
                 Clear All
               </button>

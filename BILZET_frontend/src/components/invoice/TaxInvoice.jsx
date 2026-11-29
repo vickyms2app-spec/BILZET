@@ -66,18 +66,18 @@ export function numberToWordsINR(num) {
 }
 
 export const COLOR_THEMES = [
-  { id: "trust_blue", label: "Trust Blue", plan: "FREE", isFree: true, primary: "#0A0A0A", secondary: "#0A0A0A", light: "#FAFAFA", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#F4F4F5" },
-  { id: "growth_green", label: "Growth Green", plan: "FREE", isFree: true, primary: "#0A0A0A", secondary: "#0A0A0A", light: "#F4F4F5", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#F4F4F5" },
-  { id: "professional_slate", label: "Professional Slate", plan: "FREE", isFree: true, primary: "#0A0A0A", secondary: "#71717A", light: "#F4F4F5", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#F4F4F5" },
-  { id: "indigo_focus", label: "Indigo Focus", plan: "PRO", isFree: false, primary: "#0A0A0A", secondary: "#0A0A0A", light: "#F4F4F5", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#E4E4E7" },
-  { id: "calm_teal", label: "Calm Teal", plan: "PRO", isFree: false, primary: "#0A0A0A", secondary: "#0A0A0A", light: "#F4F4F5", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#F4F4F5" },
-  { id: "retail_orange", label: "Retail Orange", plan: "PRO", isFree: false, primary: "#0A0A0A", secondary: "#0A0A0A", light: "#F4F4F5", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#F4F4F5" },
-  { id: "bold_ruby", label: "Bold Ruby", plan: "PRO", isFree: false, primary: "#0A0A0A", secondary: "#0A0A0A", light: "#F4F4F5", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#E4E4E7" },
-  { id: "premium_purple", plan: "PRO", isFree: false, primary: "#0A0A0A", secondary: "#0A0A0A", light: "#F4F4F5", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#F4F4F5" },
-  { id: "fresh_cyan", label: "Fresh Cyan", plan: "PRO", isFree: false, primary: "#0A0A0A", secondary: "#0A0A0A", light: "#F4F4F5", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#F4F4F5" },
-  { id: "luxury_gold", label: "Luxury Gold", plan: "PREMIUM", isFree: false, primary: "#0A0A0A", secondary: "#0A0A0A", light: "#F4F4F5", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#F4F4F5" },
-  { id: "executive_navy", label: "Executive Navy", plan: "PREMIUM", isFree: false, primary: "#0A0A0A", secondary: "#0A0A0A", light: "#FAFAFA", dark: "#0A0A0A", border: "#E4E4E7", tableBorder: "#E4E4E7" },
-  { id: "mono_premium", label: "Mono Premium", plan: "PREMIUM", isFree: false, primary: "#18181B", secondary: "#27272A", light: "#F4F4F5", dark: "#18181B", border: "#D4D4D8", tableBorder: "#E4E4E7" },
+  { id: "trust_blue", label: "Trust Blue", plan: "FREE", isFree: true, primary: "#1F2340", secondary: "#1F2340", light: "#F4F5FB", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#F8F9FE" },
+  { id: "growth_green", label: "Growth Green", plan: "FREE", isFree: true, primary: "#1F2340", secondary: "#1F2340", light: "#F8F9FE", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#F8F9FE" },
+  { id: "professional_slate", label: "Professional Slate", plan: "FREE", isFree: true, primary: "#1F2340", secondary: "#8A8FB0", light: "#F8F9FE", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#F8F9FE" },
+  { id: "indigo_focus", label: "Indigo Focus", plan: "PRO", isFree: false, primary: "#1F2340", secondary: "#1F2340", light: "#F8F9FE", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#E6E8F4" },
+  { id: "calm_teal", label: "Calm Teal", plan: "PRO", isFree: false, primary: "#1F2340", secondary: "#1F2340", light: "#F8F9FE", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#F8F9FE" },
+  { id: "retail_orange", label: "Retail Orange", plan: "PRO", isFree: false, primary: "#1F2340", secondary: "#1F2340", light: "#F8F9FE", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#F8F9FE" },
+  { id: "bold_ruby", label: "Bold Ruby", plan: "PRO", isFree: false, primary: "#1F2340", secondary: "#1F2340", light: "#F8F9FE", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#E6E8F4" },
+  { id: "premium_purple", plan: "PRO", isFree: false, primary: "#1F2340", secondary: "#1F2340", light: "#F8F9FE", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#F8F9FE" },
+  { id: "fresh_cyan", label: "Fresh Cyan", plan: "PRO", isFree: false, primary: "#1F2340", secondary: "#1F2340", light: "#F8F9FE", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#F8F9FE" },
+  { id: "luxury_gold", label: "Luxury Gold", plan: "PREMIUM", isFree: false, primary: "#1F2340", secondary: "#1F2340", light: "#F8F9FE", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#F8F9FE" },
+  { id: "executive_navy", label: "Executive Navy", plan: "PREMIUM", isFree: false, primary: "#1F2340", secondary: "#1F2340", light: "#F4F5FB", dark: "#1F2340", border: "#E6E8F4", tableBorder: "#E6E8F4" },
+  { id: "mono_premium", label: "Mono Premium", plan: "PREMIUM", isFree: false, primary: "#2D3150", secondary: "#3340B0", light: "#F8F9FE", dark: "#2D3150", border: "#E3E6FA", tableBorder: "#E6E8F4" },
 ];
 
 export const FONT_OPTIONS = [
@@ -104,10 +104,10 @@ export const BORDER_STYLES = [
 ];
 
 export const INVOICE_TEMPLATES = [
-  { id: "modern", name: "BILZET Professional Navy", isFree: true, accent: "#0A0A0A", tag: "FREE" },
-  { id: "minimal", name: "Minimal Clean", isFree: false, accent: "#0A0A0A", tag: "PRO" },
-  { id: "bold_banner", name: "Bold Accent Banner", isFree: false, accent: "#0A0A0A", tag: "PREMIUM" },
-  { id: "executive", name: "Executive Dual Split", isFree: false, accent: "#0A0A0A", tag: "PREMIUM" },
+  { id: "modern", name: "BILZET Professional Navy", isFree: true, accent: "#1F2340", tag: "FREE" },
+  { id: "minimal", name: "Minimal Clean", isFree: false, accent: "#1F2340", tag: "PRO" },
+  { id: "bold_banner", name: "Bold Accent Banner", isFree: false, accent: "#1F2340", tag: "PREMIUM" },
+  { id: "executive", name: "Executive Dual Split", isFree: false, accent: "#1F2340", tag: "PREMIUM" },
 ];
 
 export const DEFAULT_INVOICE_SETTINGS = {
@@ -779,24 +779,24 @@ export default function TaxInvoice({
   return (
     <div
       className={`${isModal
-        ? "fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 print:p-0 print:bg-white print:static"
+        ? "fixed inset-0 z-50 overflow-y-auto bg-[var(--indigo-600)]/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 print:p-0 print:bg-white print:static"
         : "w-full"
         }`}
     >
       <div
         className={`bg-white max-w-[850px] w-full overflow-hidden relative flex flex-col my-auto border transition-all ${isModal
-          ? "rounded-2xl shadow-2xl border-slate-300 print:border-none print:shadow-none print:rounded-none max-h-[94vh]"
-          : "rounded-xl shadow-md border-slate-200"
+          ? "rounded-2xl shadow-2xl border-[var(--border-strong)] print:border-none print:shadow-none print:rounded-none max-h-[94vh]"
+          : "rounded-xl shadow-md border-[var(--border)]"
           }`}
       >
         {/* ══════════════════════════════════════════════════
             TOP ACTION BAR (Hidden in print)
         ══════════════════════════════════════════════════ */}
         {showActions && (
-          <div className="bg-[#FAFAFA] text-[#0A0A0A] px-5 sm:px-6 py-2.5 flex items-center justify-between print:hidden shrink-0 border-b border-[#F4F4F5] select-none">
+          <div className="bg-[#F4F5FB] text-[#1F2340] px-5 sm:px-6 py-2.5 flex items-center justify-between print:hidden shrink-0 border-b border-[#F8F9FE] select-none">
             <div className="flex items-center gap-2.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#1F2340]">
                 {settings.invoiceTitle || "TAX INVOICE"} &middot; {invNumber}
               </span>
             </div>
@@ -805,7 +805,7 @@ export default function TaxInvoice({
               <button
                 type="button"
                 onClick={handlePrint}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#F4F4F5] hover:bg-[#F4F4F5] text-[#0A0A0A] border border-[#F4F4F5] shadow-2xs transition active:scale-95 cursor-pointer"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#F8F9FE] hover:bg-[#F8F9FE] text-[#1F2340] border border-[#F8F9FE] shadow-2xs transition active:scale-95 cursor-pointer"
                 title="Print Invoice"
               >
                 <Printer size={13} />
@@ -816,12 +816,12 @@ export default function TaxInvoice({
                 type="button"
                 onClick={handleDownloadPdf}
                 disabled={downloadingPdf || sharingWhatsApp}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-[#FAFAFA] text-[#0A0A0A] border border-[#F4F4F5] transition active:scale-95 cursor-pointer disabled:opacity-60 shadow-2xs"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-[#F4F5FB] text-[#1F2340] border border-[#F8F9FE] transition active:scale-95 cursor-pointer disabled:opacity-60 shadow-2xs"
                 title="Download official PDF file"
               >
                 {downloadingPdf ? (
                   <>
-                    <Loader2 size={13} className="animate-spin text-[#0A0A0A]" />
+                    <Loader2 size={13} className="animate-spin text-[#1F2340]" />
                     <span>Generating...</span>
                   </>
                 ) : (
@@ -836,7 +836,7 @@ export default function TaxInvoice({
                 type="button"
                 onClick={!isQuotationDoc ? () => setShowDirectWhatsAppModal(true) : handleShareWhatsApp}
                 disabled={sharingWhatsApp || downloadingPdf}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0A0A0A] hover:bg-[#0A0A0A] text-white shadow-2xs transition active:scale-95 cursor-pointer disabled:opacity-60"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#1F2340] hover:bg-[#1F2340] text-white shadow-2xs transition active:scale-95 cursor-pointer disabled:opacity-60"
                 title={customerPhone ? `Send official ${isQuotationDoc ? "Quotation" : "Invoice"} PDF to ${customerPhone} via WhatsApp` : "Share PDF via WhatsApp"}
               >
                 {sharingWhatsApp ? (
@@ -856,7 +856,7 @@ export default function TaxInvoice({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-1.5 rounded-lg text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#FAFAFA] transition ml-1 cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#1F2340] hover:text-[#1F2340] hover:bg-[#F4F5FB] transition ml-1 cursor-pointer"
                   title="Close Preview"
                 >
                   <X size={17} />
@@ -868,15 +868,15 @@ export default function TaxInvoice({
 
         {/* WhatsApp Real-time User Feedback Banner */}
         {whatsappFeedback && (
-          <div className="bg-[#FAFAFA] text-[#0A0A0A] px-5 py-2 text-xs font-semibold flex items-center justify-between border-b border-[#E4E4E7]/40 print:hidden select-none animate-in fade-in">
+          <div className="bg-[#F4F5FB] text-[#1F2340] px-5 py-2 text-xs font-semibold flex items-center justify-between border-b border-[#E6E8F4]/40 print:hidden select-none animate-in fade-in">
             <div className="flex items-center gap-2">
-              <CheckCircle2 size={14} className="text-[#0A0A0A] shrink-0" />
+              <CheckCircle2 size={14} className="text-[#1F2340] shrink-0" />
               <span>{whatsappFeedback}</span>
             </div>
             <button
               type="button"
               onClick={() => setWhatsappFeedback(null)}
-              className="p-1 rounded-md text-[#0A0A0A] hover:bg-black/5 transition cursor-pointer"
+              className="p-1 rounded-md text-[#1F2340] hover:bg-[var(--indigo-600)]/5 transition cursor-pointer"
               title="Dismiss"
             >
               <X size={13} />
@@ -891,7 +891,7 @@ export default function TaxInvoice({
           <div
             ref={printRef}
             id="printable-tax-invoice"
-            className={`@container relative bg-white text-slate-800 text-xs p-5 sm:p-8 space-y-4 print:p-6 print:m-0 print:border-none ${settings.paperSize === "Thermal 80mm"
+            className={`@container relative bg-white text-[var(--text-heading)] text-xs p-5 sm:p-8 space-y-4 print:p-6 print:m-0 print:border-none ${settings.paperSize === "Thermal 80mm"
               ? "max-w-[340px] mx-auto text-[11px]"
               : settings.paperSize === "Thermal 58mm"
                 ? "max-w-[260px] mx-auto text-[10px]"
@@ -899,7 +899,7 @@ export default function TaxInvoice({
               }`}
             style={{
               fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-              color: "#0A0A0A",
+              color: "#1F2340",
             }}
           >
             {/* ── 1. Store Information & Business Logo (Left) + Fixed BILZET Logo (Top Right) ── */}
@@ -916,7 +916,7 @@ export default function TaxInvoice({
               const isTopLogoLayout = settings.logoLayout === "top" || isThermal;
 
               return (
-                <div className="flex flex-row items-start justify-between gap-3 pb-3 border-b border-slate-200">
+                <div className="flex flex-row items-start justify-between gap-3 pb-3 border-b border-[var(--border)]">
                   {/* Left Side: Customizable Business Logo + Store Information */}
                   <div
                     className={`min-w-0 flex-1 flex ${isTopLogoLayout ? "flex-col gap-2" : "flex-col sm:flex-row sm:items-center gap-3"
@@ -964,17 +964,17 @@ export default function TaxInvoice({
                     )}
 
                     <div
-                      className={`min-w-0 flex-1 space-y-0.5 ${shouldDisplayLogo && !isTopLogoLayout ? "sm:border-l sm:border-slate-200 sm:pl-3" : ""
+                      className={`min-w-0 flex-1 space-y-0.5 ${shouldDisplayLogo && !isTopLogoLayout ? "sm:border-l sm:border-[var(--border)] sm:pl-3" : ""
                         }`}
                     >
-                      <h2 className="text-sm sm:text-base font-extrabold text-[#0A0A0A] tracking-tight uppercase leading-snug">
+                      <h2 className="text-sm sm:text-base font-extrabold text-[#1F2340] tracking-tight uppercase leading-snug">
                         {storeName}
                       </h2>
-                      <p className="text-[11px] text-slate-600 leading-tight">
+                      <p className="text-[11px] text-[var(--text-secondary)] leading-tight">
                         {storeAddress}
                       </p>
                       {cityStatePin && (
-                        <p className="text-[11px] text-slate-600 leading-tight">
+                        <p className="text-[11px] text-[var(--text-secondary)] leading-tight">
                           {cityStatePin}
                         </p>
                       )}
@@ -999,22 +999,22 @@ export default function TaxInvoice({
             })()}
 
             {/* ── 2. Horizontal Information Strip (GSTIN, FSSAI, State) ── */}
-            <div className="bg-[#FAFAFA] border border-[#F4F4F5] rounded-lg px-4 py-2 flex flex-wrap items-center justify-between gap-2.5 text-[11px]">
+            <div className="bg-[#F4F5FB] border border-[#F8F9FE] rounded-lg px-4 py-2 flex flex-wrap items-center justify-between gap-2.5 text-[11px]">
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">GSTIN:</span>
-                <span className="font-mono font-bold text-[#0A0A0A]">{gstin}</span>
+                <span className="font-bold text-[var(--text-secondary)] uppercase tracking-wider text-[10px]">GSTIN:</span>
+                <span className="font-mono font-bold text-[#1F2340]">{gstin}</span>
               </div>
 
               {fssai && (
                 <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">FSSAI:</span>
-                  <span className="font-mono font-semibold text-slate-800">{fssai}</span>
+                  <span className="font-bold text-[var(--text-secondary)] uppercase tracking-wider text-[10px]">FSSAI:</span>
+                  <span className="font-mono font-semibold text-[var(--text-heading)]">{fssai}</span>
                 </div>
               )}
 
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">State &amp; Code:</span>
-                <span className="font-semibold text-slate-800">
+                <span className="font-bold text-[var(--text-secondary)] uppercase tracking-wider text-[10px]">State &amp; Code:</span>
+                <span className="font-semibold text-[var(--text-heading)]">
                   {storeState} {storeStateCode ? `(Code: ${storeStateCode})` : ""}
                 </span>
               </div>
@@ -1024,7 +1024,7 @@ export default function TaxInvoice({
             <div className="flex items-center justify-between gap-3 pt-1">
               {/* Left: Document Title & Notice Badge */}
               <div className="min-w-0">
-                <h1 className="text-xl sm:text-2xl font-black text-[#0A0A0A] tracking-tight uppercase leading-tight truncate">
+                <h1 className="text-xl sm:text-2xl font-black text-[#1F2340] tracking-tight uppercase leading-tight truncate">
                   {isQuotationDoc ? "QUOTATION" : displayTitle}
                 </h1>
                 {isQuotationDoc ? (
@@ -1032,7 +1032,7 @@ export default function TaxInvoice({
                     QUOTATION — NOT A TAX INVOICE
                   </span>
                 ) : (
-                  <span className="inline-block px-2.5 py-0.5 mt-1 rounded bg-[#FAFAFA] text-[#0A0A0A] text-[10px] font-bold uppercase tracking-wider border border-[#E4E4E7]">
+                  <span className="inline-block px-2.5 py-0.5 mt-1 rounded bg-[#F4F5FB] text-[#1F2340] text-[10px] font-bold uppercase tracking-wider border border-[#E6E8F4]">
                     Original for Recipient
                   </span>
                 )}
@@ -1042,31 +1042,31 @@ export default function TaxInvoice({
               {isQuotationDoc ? (
                 <div
                   className={`px-3 py-1.5 rounded-xl border text-center shrink-0 shadow-2xs whitespace-nowrap ${quotationStatus === "ACCEPTED"
-                    ? "bg-[#FAFAFA] border-[#F4F4F5] text-[#0A0A0A]"
+                    ? "bg-[#F4F5FB] border-[#F8F9FE] text-[#1F2340]"
                     : quotationStatus === "SENT"
-                      ? "bg-[#FAFAFA] border-[#E4E4E7] text-[#0A0A0A]"
+                      ? "bg-[#F4F5FB] border-[#E6E8F4] text-[#1F2340]"
                       : quotationStatus === "REJECTED"
-                        ? "bg-[#F4F4F5] border-[#E4E4E7] text-[#0A0A0A]"
+                        ? "bg-[#F8F9FE] border-[#E6E8F4] text-[#1F2340]"
                         : quotationStatus === "EXPIRED"
-                          ? "bg-[#FAFAFA] border-[#F4F4F5] text-[#0A0A0A]"
-                          : "bg-slate-50 border-slate-200 text-slate-700"
+                          ? "bg-[#F4F5FB] border-[#F8F9FE] text-[#1F2340]"
+                          : "bg-[var(--surface-soft)] border-[var(--border)] text-[var(--text-body)]"
                     }`}
                 >
                   <div className="flex items-center justify-center gap-1.5 font-black text-xs uppercase tracking-wider">
                     <FileText size={13} />
                     <span>STATUS: {quotationStatus}</span>
                   </div>
-                  <div className="text-[9px] font-mono text-slate-500 mt-0.5">
+                  <div className="text-[9px] font-mono text-[var(--text-secondary)] mt-0.5">
                     Valid Until: {quotationValidityFormatted()}
                   </div>
                 </div>
               ) : (
                 <div
                   className={`px-3 py-1.5 rounded-xl border text-center shrink-0 shadow-2xs whitespace-nowrap ${paymentStatus === "PAID"
-                    ? "bg-[#FAFAFA] border-[#F4F4F5] text-[#0A0A0A]"
+                    ? "bg-[#F4F5FB] border-[#F8F9FE] text-[#1F2340]"
                     : paymentStatus === "PARTIALLY PAID"
-                      ? "bg-[#FAFAFA] border-[#F4F4F5] text-[#0A0A0A]"
-                      : "bg-[#F4F4F5] border-[#E4E4E7] text-[#0A0A0A]"
+                      ? "bg-[#F4F5FB] border-[#F8F9FE] text-[#1F2340]"
+                      : "bg-[#F8F9FE] border-[#E6E8F4] text-[#1F2340]"
                     }`}
                 >
                   <div className="flex items-center justify-center gap-1.5 font-black text-xs uppercase tracking-wider">
@@ -1075,7 +1075,7 @@ export default function TaxInvoice({
                     <span>{paymentStatus}</span>
                   </div>
                   {paymentRef && (
-                    <div className="text-[9px] font-mono text-slate-500 mt-0.5 truncate max-w-[110px]">
+                    <div className="text-[9px] font-mono text-[var(--text-secondary)] mt-0.5 truncate max-w-[110px]">
                       Ref: {paymentRef}
                     </div>
                   )}
@@ -1084,22 +1084,22 @@ export default function TaxInvoice({
             </div>
 
             {/* ── 3B. Aligned Document Metadata Card ── */}
-            <div className="bg-[#FAFAFA] border border-[#F4F4F5] rounded-xl px-4 py-2.5 text-xs shadow-2xs">
+            <div className="bg-[#F4F5FB] border border-[#F8F9FE] rounded-xl px-4 py-2.5 text-xs shadow-2xs">
               <div className="grid grid-cols-2 @2xl:grid-cols-4 print:grid-cols-4 gap-x-4 gap-y-2">
                 <div className="flex items-center gap-1.5 whitespace-nowrap min-w-0">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider shrink-0">
+                  <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider shrink-0">
                     {isQuotationDoc ? "Quotation No:" : "Invoice No:"}
                   </span>
-                  <span className="font-mono font-extrabold text-[#0A0A0A] text-xs truncate">
+                  <span className="font-mono font-extrabold text-[#1F2340] text-xs truncate">
                     {invNumber}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-1.5 whitespace-nowrap min-w-0">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider shrink-0">
+                  <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider shrink-0">
                     {isQuotationDoc ? "Quotation Date:" : "Date:"}
                   </span>
-                  <span className="font-mono text-slate-800 text-[11px] truncate">
+                  <span className="font-mono text-[var(--text-heading)] text-[11px] truncate">
                     {formattedDateTime()}
                   </span>
                 </div>
@@ -1107,7 +1107,7 @@ export default function TaxInvoice({
                 {isQuotationDoc ? (
                   <>
                     <div className="flex items-center gap-1.5 whitespace-nowrap min-w-0">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider shrink-0">
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider shrink-0">
                         Valid Until:
                       </span>
                       <span className="font-bold text-amber-700 text-[11px] truncate">
@@ -1116,10 +1116,10 @@ export default function TaxInvoice({
                     </div>
 
                     <div className="flex items-center gap-1.5 whitespace-nowrap min-w-0">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider shrink-0">
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider shrink-0">
                         Doc Type:
                       </span>
-                      <span className="text-slate-800 font-bold uppercase text-[11px] truncate">
+                      <span className="text-[var(--text-heading)] font-bold uppercase text-[11px] truncate">
                         Official Quotation
                       </span>
                     </div>
@@ -1127,19 +1127,19 @@ export default function TaxInvoice({
                 ) : (
                   <>
                     <div className="flex items-center gap-1.5 whitespace-nowrap min-w-0">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider shrink-0">
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider shrink-0">
                         Payment:
                       </span>
-                      <span className="font-bold text-slate-900 uppercase text-[11px] truncate">
+                      <span className="font-bold text-[var(--text-heading)] uppercase text-[11px] truncate">
                         {paymentMode}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1.5 whitespace-nowrap min-w-0">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider shrink-0">
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider shrink-0">
                         Order Type:
                       </span>
-                      <span className="text-slate-800 text-[11px] truncate">
+                      <span className="text-[var(--text-heading)] text-[11px] truncate">
                         {orderType || "Retail Sale / POS"}
                       </span>
                     </div>
@@ -1149,37 +1149,37 @@ export default function TaxInvoice({
             </div>
 
             {/* ── 4. Customer Details Section (Name, Contact, GSTIN, Address) ── */}
-            <div className="bg-[#FAFAFA] border border-[#F4F4F5] rounded-xl px-4 py-2.5 text-xs shadow-2xs space-y-1.5">
+            <div className="bg-[#F4F5FB] border border-[#F8F9FE] rounded-xl px-4 py-2.5 text-xs shadow-2xs space-y-1.5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider shrink-0 whitespace-nowrap">
+                  <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider shrink-0 whitespace-nowrap">
                     Customer Name:
                   </span>
-                  <span className="font-bold text-slate-900 truncate">
+                  <span className="font-bold text-[var(--text-heading)] truncate">
                     {customerName && customerName.trim() ? customerName : "Walk-in Retail Customer"}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider shrink-0 whitespace-nowrap">
+                  <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider shrink-0 whitespace-nowrap">
                     Contact Number:
                   </span>
-                  <span className="font-mono font-bold text-slate-900 tracking-wide whitespace-nowrap">
+                  <span className="font-mono font-bold text-[var(--text-heading)] tracking-wide whitespace-nowrap">
                     {customerPhone && customerPhone.trim() ? customerPhone : "+91 98000 00000"}
                   </span>
                 </div>
               </div>
               {(customerGstin || customerAddress) && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-slate-200/70 text-[11px]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-[var(--border)]/70 text-[11px]">
                   {customerGstin && (
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Customer GSTIN:</span>
-                      <span className="font-mono font-bold text-[#0A0A0A]">{customerGstin}</span>
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Customer GSTIN:</span>
+                      <span className="font-mono font-bold text-[#1F2340]">{customerGstin}</span>
                     </div>
                   )}
                   {customerAddress && (
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider shrink-0">Billing Address:</span>
-                      <span className="text-slate-700 truncate">{customerAddress}</span>
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider shrink-0">Billing Address:</span>
+                      <span className="text-[var(--text-body)] truncate">{customerAddress}</span>
                     </div>
                   )}
                 </div>
@@ -1187,12 +1187,12 @@ export default function TaxInvoice({
             </div>
 
             {/* ── 5. Itemized Invoice Table with Navy Header & BILZET Watermark ── */}
-            <div className="relative border border-[#F4F4F5] rounded-xl overflow-hidden shadow-2xs">
+            <div className="relative border border-[#F8F9FE] rounded-xl overflow-hidden shadow-2xs">
               {/* Subtle BILZET Watermark Centered Behind Table Content */}
               {isWatermarkVisible && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
                   <span
-                    className="text-7xl sm:text-9xl font-black uppercase tracking-[0.25em] text-[#0A0A0A] transform -rotate-15 select-none"
+                    className="text-7xl sm:text-9xl font-black uppercase tracking-[0.25em] text-[#1F2340] transform -rotate-15 select-none"
                     style={{ opacity: 0.045 }}
                   >
                     {settings.watermarkText || "BILZET"}
@@ -1203,63 +1203,63 @@ export default function TaxInvoice({
               <div className="overflow-x-auto relative z-10">
                 <table className="w-full text-xs text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#0A0A0A] text-white font-bold text-[11px] uppercase tracking-wider">
-                      <th className="py-2.5 px-2 text-center w-[5%] border-r border-[#0A0A0A]/50">#</th>
-                      <th className="py-2.5 px-3 text-left w-[33%] border-r border-[#0A0A0A]/50">Item Name</th>
-                      <th className="py-2.5 px-2 text-center w-[11%] border-r border-[#0A0A0A]/50">HSN Code</th>
-                      <th className="py-2.5 px-2 text-center w-[8%] border-r border-[#0A0A0A]/50">Qty</th>
-                      <th className="py-2.5 px-2.5 text-right w-[12%] border-r border-[#0A0A0A]/50">Unit Price (₹)</th>
-                      <th className="py-2.5 px-2 text-right w-[10%] border-r border-[#0A0A0A]/50">Discount (₹)</th>
-                      <th className="py-2.5 px-2 text-center w-[9%] border-r border-[#0A0A0A]/50">Tax Rate</th>
+                    <tr className="bg-[#1F2340] text-white font-bold text-[11px] uppercase tracking-wider">
+                      <th className="py-2.5 px-2 text-center w-[5%] border-r border-[#1F2340]/50">#</th>
+                      <th className="py-2.5 px-3 text-left w-[33%] border-r border-[#1F2340]/50">Item Name</th>
+                      <th className="py-2.5 px-2 text-center w-[11%] border-r border-[#1F2340]/50">HSN Code</th>
+                      <th className="py-2.5 px-2 text-center w-[8%] border-r border-[#1F2340]/50">Qty</th>
+                      <th className="py-2.5 px-2.5 text-right w-[12%] border-r border-[#1F2340]/50">Unit Price (₹)</th>
+                      <th className="py-2.5 px-2 text-right w-[10%] border-r border-[#1F2340]/50">Discount (₹)</th>
+                      <th className="py-2.5 px-2 text-center w-[9%] border-r border-[#1F2340]/50">Tax Rate</th>
                       <th className="py-2.5 px-3 text-right w-[12%]">Amount (₹)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 bg-white/95 text-slate-800">
+                  <tbody className="divide-y divide-[var(--border)] bg-white/95 text-[var(--text-heading)]">
                     {items.map((item, idx) => (
                       <tr
                         key={item.id || idx}
-                        className={idx % 2 === 0 ? "bg-white" : "bg-[#FAFAFA]/60"}
+                        className={idx % 2 === 0 ? "bg-white" : "bg-[#F4F5FB]/60"}
                       >
-                        <td className="py-2 px-2 text-center border-r border-slate-100 text-slate-500 font-mono text-[11px]">
+                        <td className="py-2 px-2 text-center border-r border-[var(--border)] text-[var(--text-secondary)] font-mono text-[11px]">
                           {idx + 1}
                         </td>
-                        <td className="py-2 px-3 border-r border-slate-100 font-medium text-slate-900">
+                        <td className="py-2 px-3 border-r border-[var(--border)] font-medium text-[var(--text-heading)]">
                           <div className="flex items-center gap-2">
                             {item.image && (
                               <img
                                 src={item.image}
                                 alt={item.name}
-                                className="w-7 h-7 object-cover rounded-md shrink-0 border border-slate-200"
+                                className="w-7 h-7 object-cover rounded-md shrink-0 border border-[var(--border)]"
                               />
                             )}
                             <div className="min-w-0">
-                              <p className="font-bold text-slate-900 leading-snug truncate">
+                              <p className="font-bold text-[var(--text-heading)] leading-snug truncate">
                                 {item.name}
                               </p>
                               {item.code && (
-                                <p className="text-[10px] font-mono text-slate-400">
+                                <p className="text-[10px] font-mono text-[var(--text-muted)]">
                                   {item.code}
                                 </p>
                               )}
                             </div>
                           </div>
                         </td>
-                        <td className="py-2 px-2 text-center border-r border-slate-100 font-mono text-slate-600 text-[11px]">
+                        <td className="py-2 px-2 text-center border-r border-[var(--border)] font-mono text-[var(--text-secondary)] text-[11px]">
                           {item.hsn || "—"}
                         </td>
-                        <td className="py-2 px-2 text-center border-r border-slate-100 font-bold text-slate-900 font-mono">
-                          {item.qty} {item.unit ? <span className="text-[10px] font-normal text-slate-500">{item.unit}</span> : ""}
+                        <td className="py-2 px-2 text-center border-r border-[var(--border)] font-bold text-[var(--text-heading)] font-mono">
+                          {item.qty} {item.unit ? <span className="text-[10px] font-normal text-[var(--text-secondary)]">{item.unit}</span> : ""}
                         </td>
-                        <td className="py-2 px-2.5 text-right border-r border-slate-100 font-mono text-slate-700">
+                        <td className="py-2 px-2.5 text-right border-r border-[var(--border)] font-mono text-[var(--text-body)]">
                           {Number(item.rate).toFixed(2)}
                         </td>
-                        <td className="py-2 px-2 text-right border-r border-slate-100 font-mono text-emerald-700 font-medium">
+                        <td className="py-2 px-2 text-right border-r border-[var(--border)] font-mono text-emerald-700 font-medium">
                           {item.discount > 0 ? `-${Number(item.discount).toFixed(2)}` : "0.00"}
                         </td>
-                        <td className="py-2 px-2 text-center border-r border-slate-100 font-mono text-slate-700 text-[11px]">
+                        <td className="py-2 px-2 text-center border-r border-[var(--border)] font-mono text-[var(--text-body)] text-[11px]">
                           {item.gst}%
                         </td>
-                        <td className="py-2 px-3 text-right font-mono font-bold text-[#0A0A0A]">
+                        <td className="py-2 px-3 text-right font-mono font-bold text-[#1F2340]">
                           {Number(item.total).toFixed(2)}
                         </td>
                       </tr>
@@ -1274,22 +1274,22 @@ export default function TaxInvoice({
               {/* Left Column: Notes & Settlement Panel */}
               <div className="space-y-3">
                 {/* Notes Panel */}
-                <div className="bg-[#FAFAFA] border border-[#F4F4F5] rounded-xl p-3 text-xs space-y-1">
-                  <p className="font-bold uppercase tracking-wider text-[10px] text-slate-500">
+                <div className="bg-[#F4F5FB] border border-[#F8F9FE] rounded-xl p-3 text-xs space-y-1">
+                  <p className="font-bold uppercase tracking-wider text-[10px] text-[var(--text-secondary)]">
                     {isQuotationDoc ? "Quotation Notes & Remarks:" : "Notes & Remarks:"}
                   </p>
-                  <p className="text-[11px] text-slate-700 leading-relaxed whitespace-pre-line">
+                  <p className="text-[11px] text-[var(--text-body)] leading-relaxed whitespace-pre-line">
                     {invoice?.notes ||
                       (isQuotationDoc
                         ? "Thank you for considering our proposal. Valid for 15 days from date of issue."
                         : settings.notes || settings.thankYouMessage || "Thank you for your business. Please visit us again.")}
                   </p>
                   {(invoice?.terms || settings.terms) && (
-                    <div className="pt-1.5 border-t border-slate-200 mt-1.5">
-                      <p className="font-bold uppercase tracking-wider text-[9px] text-slate-500">
+                    <div className="pt-1.5 border-t border-[var(--border)] mt-1.5">
+                      <p className="font-bold uppercase tracking-wider text-[9px] text-[var(--text-secondary)]">
                         Terms &amp; Conditions:
                       </p>
-                      <p className="text-[10px] text-slate-500 leading-relaxed whitespace-pre-line">
+                      <p className="text-[10px] text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
                         {invoice?.terms ||
                           (isQuotationDoc
                             ? "1. Prices are valid until quotation expiry date.\n2. Payment terms as agreed upon invoice creation.\n3. Taxes as applicable at time of invoicing."
@@ -1301,29 +1301,29 @@ export default function TaxInvoice({
 
                 {/* Settlement Panel (Bank Details for Invoices with UPI QR; Bank Info only for Quotations) */}
                 {settings.showBankDetails !== false && (
-                  <div className="bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl p-3 flex items-center justify-between text-xs text-slate-700 shadow-2xs">
+                  <div className="bg-[#F4F5FB] border border-[#E6E8F4] rounded-xl p-3 flex items-center justify-between text-xs text-[var(--text-body)] shadow-2xs">
                     <div className="space-y-1 pr-2 min-w-0">
-                      <p className="font-bold uppercase tracking-wider text-[#0A0A0A] text-[10px] flex items-center gap-1.5">
-                        <Building2 size={12} className="text-[#0A0A0A]" />
+                      <p className="font-bold uppercase tracking-wider text-[#1F2340] text-[10px] flex items-center gap-1.5">
+                        <Building2 size={12} className="text-[#1F2340]" />
                         <span>{isQuotationDoc ? "Settlement Account Details" : "Bank & UPI Settlement"}</span>
                       </p>
                       <div className="space-y-0.5 text-[11px]">
                         <p className="truncate">
-                          <span className="font-semibold text-slate-700">Bank:</span>{" "}
-                          <span className="text-slate-900 font-medium">{settings.bankName || "HDFC Bank Ltd"}</span>
+                          <span className="font-semibold text-[var(--text-body)]">Bank:</span>{" "}
+                          <span className="text-[var(--text-heading)] font-medium">{settings.bankName || "HDFC Bank Ltd"}</span>
                         </p>
                         <p>
-                          <span className="font-semibold text-slate-700">A/C No:</span>{" "}
-                          <span className="font-mono font-bold text-slate-900">{settings.accountNumber || "50200012345678"}</span>
+                          <span className="font-semibold text-[var(--text-body)]">A/C No:</span>{" "}
+                          <span className="font-mono font-bold text-[var(--text-heading)]">{settings.accountNumber || "50200012345678"}</span>
                         </p>
                         <p>
-                          <span className="font-semibold text-slate-700">IFSC:</span>{" "}
-                          <span className="font-mono text-slate-900">{settings.ifsc || "HDFC0001234"}</span>
+                          <span className="font-semibold text-[var(--text-body)]">IFSC:</span>{" "}
+                          <span className="font-mono text-[var(--text-heading)]">{settings.ifsc || "HDFC0001234"}</span>
                         </p>
                         {!isQuotationDoc && (
                           <p className="truncate">
-                            <span className="font-semibold text-slate-700">UPI ID:</span>{" "}
-                            <span className="font-mono font-bold text-[#0A0A0A]">{settings.upiId || "bilzet@hdfcbank"}</span>
+                            <span className="font-semibold text-[var(--text-body)]">UPI ID:</span>{" "}
+                            <span className="font-mono font-bold text-[#1F2340]">{settings.upiId || "bilzet@hdfcbank"}</span>
                           </p>
                         )}
                       </div>
@@ -1336,7 +1336,7 @@ export default function TaxInvoice({
                           alt="UPI QR Code"
                           className="w-16 h-16 rounded-lg border border-white bg-white p-0.5 shadow-xs mx-auto"
                         />
-                        <span className="text-[9px] font-extrabold text-[#0A0A0A] uppercase tracking-wider block mt-1">
+                        <span className="text-[9px] font-extrabold text-[#1F2340] uppercase tracking-wider block mt-1">
                           Scan to Pay
                         </span>
                       </div>
@@ -1347,15 +1347,15 @@ export default function TaxInvoice({
 
               {/* Right Column: Bill Summary Panel */}
               <div className="space-y-2">
-                <div className="bg-[#FAFAFA] border border-[#F4F4F5] rounded-xl p-3.5 space-y-1.5 text-xs text-slate-700">
-                  <p className="font-bold uppercase tracking-wider text-[10px] text-slate-500 pb-1 border-b border-slate-200">
+                <div className="bg-[#F4F5FB] border border-[#F8F9FE] rounded-xl p-3.5 space-y-1.5 text-xs text-[var(--text-body)]">
+                  <p className="font-bold uppercase tracking-wider text-[10px] text-[var(--text-secondary)] pb-1 border-b border-[var(--border)]">
                     Bill Summary
                   </p>
 
                   {/* Subtotal */}
-                  <div className="flex justify-between py-0.5 text-slate-700">
+                  <div className="flex justify-between py-0.5 text-[var(--text-body)]">
                     <span className="font-medium">Subtotal</span>
-                    <span className="font-mono font-semibold text-slate-900">
+                    <span className="font-mono font-semibold text-[var(--text-heading)]">
                       ₹{subtotalVal.toFixed(2)}
                     </span>
                   </div>
@@ -1371,9 +1371,9 @@ export default function TaxInvoice({
                   )}
 
                   {/* Taxable Amount */}
-                  <div className="flex justify-between py-0.5 text-slate-700">
+                  <div className="flex justify-between py-0.5 text-[var(--text-body)]">
                     <span className="font-medium">Taxable Amount</span>
-                    <span className="font-mono font-semibold text-slate-900">
+                    <span className="font-mono font-semibold text-[var(--text-heading)]">
                       ₹{taxableVal.toFixed(2)}
                     </span>
                   </div>
@@ -1382,13 +1382,13 @@ export default function TaxInvoice({
                   {!isInterState ? (
                     <>
                       {cgstVal > 0 && (
-                        <div className="flex justify-between py-0.5 text-slate-600 text-[11px]">
+                        <div className="flex justify-between py-0.5 text-[var(--text-secondary)] text-[11px]">
                           <span>CGST</span>
                           <span className="font-mono">₹{cgstVal.toFixed(2)}</span>
                         </div>
                       )}
                       {sgstVal > 0 && (
-                        <div className="flex justify-between py-0.5 text-slate-600 text-[11px]">
+                        <div className="flex justify-between py-0.5 text-[var(--text-secondary)] text-[11px]">
                           <span>SGST</span>
                           <span className="font-mono">₹{sgstVal.toFixed(2)}</span>
                         </div>
@@ -1396,7 +1396,7 @@ export default function TaxInvoice({
                     </>
                   ) : (
                     igstVal > 0 && (
-                      <div className="flex justify-between py-0.5 text-slate-600 text-[11px]">
+                      <div className="flex justify-between py-0.5 text-[var(--text-secondary)] text-[11px]">
                         <span>IGST</span>
                         <span className="font-mono">₹{igstVal.toFixed(2)}</span>
                       </div>
@@ -1405,7 +1405,7 @@ export default function TaxInvoice({
 
                   {/* Round Off */}
                   {roundOffVal !== 0 && (
-                    <div className="flex justify-between py-0.5 text-slate-600 text-[11px] font-mono">
+                    <div className="flex justify-between py-0.5 text-[var(--text-secondary)] text-[11px] font-mono">
                       <span className="font-sans">Round-off</span>
                       <span>{roundOffVal > 0 ? "+" : ""}₹{Number(roundOffVal).toFixed(2)}</span>
                     </div>
@@ -1420,25 +1420,25 @@ export default function TaxInvoice({
                   )}
 
                   {/* Visually Prominent Final Total Amount */}
-                  <div className="bg-[#FAFAFA] border border-[#E4E4E7] p-2.5 rounded-lg flex items-center justify-between text-slate-900 mt-2">
-                    <span className="font-black text-xs uppercase tracking-wider text-[#0A0A0A]">
+                  <div className="bg-[#F4F5FB] border border-[#E6E8F4] p-2.5 rounded-lg flex items-center justify-between text-[var(--text-heading)] mt-2">
+                    <span className="font-black text-xs uppercase tracking-wider text-[#1F2340]">
                       Total Amount
                     </span>
-                    <span className="font-mono text-base sm:text-lg font-black text-[#0A0A0A]">
+                    <span className="font-mono text-base sm:text-lg font-black text-[#1F2340]">
                       ₹{netPayableVal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   </div>
 
                   {/* Amount in Words */}
-                  <div className="pt-1 text-[10px] text-slate-600 italic">
-                    <span className="font-bold text-slate-700 not-italic">In Words: </span>
+                  <div className="pt-1 text-[10px] text-[var(--text-secondary)] italic">
+                    <span className="font-bold text-[var(--text-body)] not-italic">In Words: </span>
                     {numberToWordsINR(netPayableVal)}
                   </div>
 
                   {/* Payments & Balance (Invoices Only) */}
                   {!isQuotationDoc && (
-                    <div className="pt-2 border-t border-slate-200 space-y-1">
-                      <div className="flex justify-between text-slate-700 text-[11px]">
+                    <div className="pt-2 border-t border-[var(--border)] space-y-1">
+                      <div className="flex justify-between text-[var(--text-body)] text-[11px]">
                         <span className="font-medium">Amount Paid</span>
                         <span className="font-mono font-bold text-emerald-700">
                           ₹{receivedVal.toFixed(2)}
@@ -1460,9 +1460,9 @@ export default function TaxInvoice({
             </div>
 
             {/* ── 7. Clean Footer with Authorized Signature ── */}
-            <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-end justify-between gap-4 text-xs">
+            <div className="pt-4 border-t border-[var(--border)] flex flex-col sm:flex-row items-end justify-between gap-4 text-xs">
               {/* Left: Computer-generated invoice notice */}
-              <div className="pb-1 self-start sm:self-end text-[10px] text-slate-400">
+              <div className="pb-1 self-start sm:self-end text-[10px] text-[var(--text-muted)]">
                 This is a computer-generated document.
               </div>
 
@@ -1521,16 +1521,16 @@ export default function TaxInvoice({
                         </div>
                       ) : (
                         <div className="h-10 sm:h-12 flex items-end justify-center w-full pb-1">
-                          <span className="text-[9px] font-medium text-slate-300 select-none tracking-wider italic">
+                          <span className="text-[9px] font-medium text-[var(--text-muted)] select-none tracking-wider italic">
                             (Signature / Seal)
                           </span>
                         </div>
                       )}
-                      <div className={`border-t border-slate-400 pt-1 w-full ${sigTextAlign}`}>
-                        <p className="text-[11px] font-bold text-[#0A0A0A] leading-tight">
+                      <div className={`border-t border-[var(--border-strong)] pt-1 w-full ${sigTextAlign}`}>
+                        <p className="text-[11px] font-bold text-[#1F2340] leading-tight">
                           {settings.authorizedPerson || storeName}
                         </p>
-                        <p className="text-[9px] font-semibold text-slate-500 uppercase tracking-wider">
+                        <p className="text-[9px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
                           {settings.signatoryLabel || "Authorized Signatory"}
                         </p>
                       </div>

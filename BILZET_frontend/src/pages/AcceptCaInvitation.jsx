@@ -219,16 +219,16 @@ export default function AcceptCaInvitation() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[var(--navy-800)] text-[var(--on-navy-muted)] flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden">
       {/* Background glow decoration */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--ink)]/10 blur-[140px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[var(--ink)]/10 blur-[120px] pointer-events-none rounded-full" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--indigo-600)]/10 blur-[140px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[var(--indigo-600)]/10 blur-[120px] pointer-events-none rounded-full" />
 
       {/* Main Container */}
       <div className="w-full max-w-xl z-10">
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--ink)]/10 border border-[var(--ink)]/20 text-[var(--ink)] text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--indigo-600)]/10 border border-[var(--indigo-600)]/20 text-[var(--text-heading)] text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             {isRoleInvite ? "BILZET \u2022 Team Onboarding" : "BILZET \u2022 CA Connect"}
           </div>
@@ -245,12 +245,12 @@ export default function AcceptCaInvitation() {
         </div>
 
         {/* Card Content */}
-        <div className="bg-slate-800/80 backdrop-blur-md border border-slate-700/80 rounded-[var(--radius-panel)] p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div className="bg-[var(--navy-700)]/80 backdrop-blur-md border border-[var(--navy-700)]/80 rounded-[var(--radius-panel)] p-6 sm:p-8 shadow-2xl relative overflow-hidden">
           {/* Loading State */}
           {loading && (
             <div className="py-16 text-center">
-              <div className="w-12 h-12 border-4 border-[var(--ink)]/20 border-t-blue-500 rounded-[var(--radius-control)] animate-spin mx-auto mb-4" />
-              <p className="text-sm font-semibold text-slate-300">Verifying secure invitation token…</p>
+              <div className="w-12 h-12 border-4 border-[var(--indigo-600)]/20 border-t-blue-500 rounded-[var(--radius-control)] animate-spin mx-auto mb-4" />
+              <p className="text-sm font-semibold text-[var(--text-muted)]">Verifying secure invitation token…</p>
               <p className="text-xs text-[var(--text-secondary)] mt-1">Validating single-use cryptographic signature</p>
             </div>
           )}
@@ -258,14 +258,14 @@ export default function AcceptCaInvitation() {
           {/* Success State */}
           {!loading && successResult && (
             <div className="py-8 text-center animate-in fade-in zoom-in-95 duration-300">
-              <div className="w-16 h-16 bg-[var(--panel)] border border-[var(--ink)] rounded-[var(--radius-panel)] flex items-center justify-center mx-auto mb-4 text-[var(--text-secondary)] shadow-lg shadow-emerald-500/10">
+              <div className="w-16 h-16 bg-[var(--surface-soft)] border border-[var(--indigo-600)] rounded-[var(--radius-panel)] flex items-center justify-center mx-auto mb-4 text-[var(--text-secondary)] shadow-lg shadow-emerald-500/10">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
               <h2 className="text-xl font-bold text-white mb-2">Connection Established!</h2>
-              <p className="text-sm text-slate-300 mb-6">
+              <p className="text-sm text-[var(--text-muted)] mb-6">
                 You are now connected with <strong className="text-[var(--text-secondary)]">{successResult.businessName || successResult.storeName}</strong>{isRoleInvite ? ` as ${successResult.role || invitationData?.role || "team member"}.` : " as their authorized Chartered Accountant."}
               </p>
-              <div className="inline-flex items-center gap-2 text-xs text-[var(--ink)] bg-[var(--ink)]/10 px-4 py-2 rounded-[var(--radius-control)] border border-[var(--ink)]/20 animate-pulse">
+              <div className="inline-flex items-center gap-2 text-xs text-[var(--text-heading)] bg-[var(--indigo-600)]/10 px-4 py-2 rounded-[var(--radius-control)] border border-[var(--indigo-600)]/20 animate-pulse">
                 <span>Redirecting to your CA workspace…</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>
@@ -275,11 +275,11 @@ export default function AcceptCaInvitation() {
           {/* Error / Inactive States */}
           {!loading && !successResult && errorStatus && (
             <div className="py-6 text-center animate-in fade-in">
-              <div className="w-14 h-14 bg-[var(--panel)] border border-[var(--ink)] rounded-[var(--radius-panel)] flex items-center justify-center mx-auto mb-4 text-[var(--ink)]">
+              <div className="w-14 h-14 bg-[var(--surface-soft)] border border-[var(--indigo-600)] rounded-[var(--radius-panel)] flex items-center justify-center mx-auto mb-4 text-[var(--text-heading)]">
                 {errorStatus.code === "EXPIRED" ? (
                   <Clock className="w-8 h-8" />
                 ) : errorStatus.code === "ALREADY_ACCEPTED" ? (
-                  <CheckCircle2 className="w-8 h-8 text-[var(--ink)]" />
+                  <CheckCircle2 className="w-8 h-8 text-[var(--text-heading)]" />
                 ) : (
                   <XCircle className="w-8 h-8" />
                 )}
@@ -299,14 +299,14 @@ export default function AcceptCaInvitation() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   to="/sign-in"
-                  className="w-full sm:w-auto px-5 py-2.5 bg-[var(--ink)] hover:bg-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-semibold transition"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white rounded-[var(--radius-control)] text-xs font-semibold transition"
                 >
                   Go to Sign In
                 </Link>
                 {user && (
                   <Link
                     to={getWorkspaceRedirectPath(user)}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-[var(--radius-control)] text-xs font-semibold transition"
+                    className="w-full sm:w-auto px-5 py-2.5 bg-[var(--navy-700)] hover:bg-slate-600 text-[var(--on-navy-muted)] rounded-[var(--radius-control)] text-xs font-semibold transition"
                   >
                     Open Dashboard
                   </Link>
@@ -319,8 +319,8 @@ export default function AcceptCaInvitation() {
           {!loading && !successResult && !errorStatus && invitationData && (
             <div className="space-y-6 animate-in fade-in">
               {/* Business Details Card */}
-              <div className="p-4 rounded-[var(--radius-control)] bg-slate-900/60 border border-slate-700 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-[var(--radius-control)] bg-[var(--ink)]/20 border border-[var(--ink)]/30 flex items-center justify-center text-[var(--ink)] shrink-0">
+              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--navy-800)]/60 border border-[var(--navy-700)] flex items-start gap-4">
+                <div className="w-12 h-12 rounded-[var(--radius-control)] bg-[var(--indigo-600)]/20 border border-[var(--indigo-600)]/30 flex items-center justify-center text-[var(--text-heading)] shrink-0">
                   <Building2 className="w-6 h-6" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -332,20 +332,20 @@ export default function AcceptCaInvitation() {
                   </h3>
                   {invitationData.business?.gstin && (
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[11px] font-mono text-slate-300">
+                      <span className="text-[11px] font-mono text-[var(--text-muted)]">
                         GSTIN: {invitationData.business.gstin}
                       </span>
                     </div>
                   )}
                   <div className="text-xs text-[var(--text-muted)] mt-2">
-                    Invited by: <span className="text-slate-200 font-medium">{invitationData.inviterName}</span>
+                    Invited by: <span className="text-[var(--on-navy-muted)] font-medium">{invitationData.inviterName}</span>
                   </div>
                 </div>
               </div>
 
               {/* Message from inviter (if any) */}
               {invitationData.message && (
-                <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--ink)] border border-[var(--ink)]/40 text-xs text-[var(--hover-ink)] leading-relaxed italic">
+                <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--indigo-600)] border border-[var(--indigo-600)]/40 text-xs text-[var(--indigo-700)] leading-relaxed italic">
                   "{invitationData.message}"
                 </div>
               )}
@@ -362,9 +362,9 @@ export default function AcceptCaInvitation() {
                     return (
                       <div
                         key={perm}
-                        className="flex items-center gap-2 p-2 rounded-lg bg-slate-900/40 border border-slate-700/60 text-xs text-slate-300"
+                        className="flex items-center gap-2 p-2 rounded-lg bg-[var(--navy-800)]/40 border border-[var(--navy-700)]/60 text-xs text-[var(--text-muted)]"
                       >
-                        <Icon className="w-3.5 h-3.5 text-[var(--ink)] shrink-0" />
+                        <Icon className="w-3.5 h-3.5 text-[var(--text-heading)] shrink-0" />
                         <span className="truncate">{info.label}</span>
                       </div>
                     );
@@ -373,37 +373,37 @@ export default function AcceptCaInvitation() {
               </div>
 
               {/* Expiry Notice */}
-              <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] bg-slate-900/30 p-2.5 rounded-[var(--radius-control)] border border-slate-800">
-                <Clock className="w-4 h-4 text-[var(--ink)] shrink-0" />
+              <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] bg-[var(--navy-800)]/30 p-2.5 rounded-[var(--radius-control)] border border-[var(--navy-700)]">
+                <Clock className="w-4 h-4 text-[var(--text-heading)] shrink-0" />
                 <span>
-                  Expires on: <strong className="text-slate-300">{new Date(invitationData.expiresAt).toLocaleDateString()}</strong> at{" "}
+                  Expires on: <strong className="text-[var(--text-muted)]">{new Date(invitationData.expiresAt).toLocaleDateString()}</strong> at{" "}
                   {new Date(invitationData.expiresAt).toLocaleTimeString()}
                 </span>
               </div>
 
               {/* Authentication & Email Identity Status Section */}
-              <div className="pt-2 border-t border-slate-700">
+              <div className="pt-2 border-t border-[var(--navy-700)]">
                 {!user ? (
                   /* Case 1: Not logged in */
-                  <div className="bg-[var(--ink)] border border-[var(--ink)]/30 rounded-[var(--radius-control)] p-4 text-center">
-                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--ink)] flex items-center justify-center mx-auto mb-2">
+                  <div className="bg-[var(--indigo-600)] border border-[var(--indigo-600)]/30 rounded-[var(--radius-control)] p-4 text-center">
+                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] flex items-center justify-center mx-auto mb-2">
                       <LogIn className="w-5 h-5" />
                     </div>
                     <h4 className="text-sm font-bold text-white mb-1">Authentication Required</h4>
-                    <p className="text-xs text-slate-300 mb-4 max-w-sm mx-auto leading-relaxed">
-                      This invitation is intended for <strong className="text-[var(--ink)] underline">{invitationData.recipientEmail || invitationData.email}</strong>.
+                    <p className="text-xs text-[var(--text-muted)] mb-4 max-w-sm mx-auto leading-relaxed">
+                      This invitation is intended for <strong className="text-[var(--text-heading)] underline">{invitationData.recipientEmail || invitationData.email}</strong>.
                       Please sign in or register to verify your identity.
                     </p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
                       <Link
                         to={`/sign-in?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}&email=${encodeURIComponent(invitedEmail)}`}
-                        className="w-full sm:w-auto px-5 py-2 bg-[var(--ink)] hover:bg-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-semibold transition"
+                        className="w-full sm:w-auto px-5 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white rounded-[var(--radius-control)] text-xs font-semibold transition"
                       >
                         Sign In as {invitationData.recipientEmail || invitationData.email}
                       </Link>
                       <Link
                         to={`/sign-up?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}&email=${encodeURIComponent(invitedEmail)}`}
-                        className="w-full sm:w-auto px-5 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-[var(--radius-control)] text-xs font-semibold transition"
+                        className="w-full sm:w-auto px-5 py-2 bg-[var(--navy-700)] hover:bg-slate-600 text-[var(--on-navy-muted)] rounded-[var(--radius-control)] text-xs font-semibold transition"
                       >
                         Create New Account
                       </Link>
@@ -411,22 +411,22 @@ export default function AcceptCaInvitation() {
                   </div>
                 ) : isEmailMismatch ? (
                   /* Case 2: Logged in with different email */
-                  <div className="bg-[var(--ink)] border border-[var(--ink)] rounded-[var(--radius-control)] p-4">
+                  <div className="bg-[var(--indigo-600)] border border-[var(--indigo-600)] rounded-[var(--radius-control)] p-4">
                     <div className="flex items-start gap-3">
-                      <AlertTriangle className="w-5 h-5 text-[var(--ink)] shrink-0 mt-0.5" />
+                      <AlertTriangle className="w-5 h-5 text-[var(--text-heading)] shrink-0 mt-0.5" />
                       <div>
-                        <h4 className="text-sm font-bold text-[var(--ink)] mb-1">Account Email Mismatch</h4>
-                        <p className="text-xs text-slate-300 leading-relaxed mb-2">
+                        <h4 className="text-sm font-bold text-[var(--text-heading)] mb-1">Account Email Mismatch</h4>
+                        <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-2">
                           This invitation is reserved exclusively for:
                           <br />
-                          <strong className="text-white font-mono text-[11px] bg-slate-900 px-2 py-0.5 rounded border border-slate-700 inline-block mt-1">
+                          <strong className="text-white font-mono text-[11px] bg-[var(--navy-800)] px-2 py-0.5 rounded border border-[var(--navy-700)] inline-block mt-1">
                             {invitationData.recipientEmail || invitationData.email}
                           </strong>
                         </p>
                         <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-3">
                           You are currently signed in as:
                           <br />
-                          <strong className="text-[var(--paper)] font-mono text-[11px] bg-slate-900 px-2 py-0.5 rounded border border-slate-700 inline-block mt-1">
+                          <strong className="text-[var(--surface)] font-mono text-[11px] bg-[var(--navy-800)] px-2 py-0.5 rounded border border-[var(--navy-700)] inline-block mt-1">
                             {user.email}
                           </strong>
                         </p>
@@ -435,7 +435,7 @@ export default function AcceptCaInvitation() {
                             if (logout) await logout();
                             navigate(`/sign-in?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--ink)] hover:bg-[var(--panel)] text-white rounded-lg text-xs font-semibold transition"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--indigo-600)] hover:bg-[var(--surface-soft)] text-white rounded-lg text-xs font-semibold transition"
                         >
                           <LogOut className="w-3.5 h-3.5" />
                           Sign Out & Switch Account
@@ -446,7 +446,7 @@ export default function AcceptCaInvitation() {
                 ) : (
                   /* Case 3: Logged in with matching email */
                   <div className="space-y-4">
-                    <div className="flex items-center gap-2 p-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] border border-[var(--ink)] text-xs text-[var(--text-secondary)]">
+                    <div className="flex items-center gap-2 p-2.5 rounded-[var(--radius-control)] bg-[var(--indigo-600)] border border-[var(--indigo-600)] text-xs text-[var(--text-secondary)]">
                       <UserCheck className="w-4 h-4 text-[var(--text-secondary)] shrink-0" />
                       <span>
                         Verified Account: <strong className="text-white">{user.email}</strong>
@@ -454,15 +454,15 @@ export default function AcceptCaInvitation() {
                     </div>
 
                     {inlineError && (
-                      <div className="p-3 rounded-[var(--radius-control)] bg-[var(--ink)] border border-[var(--ink)] text-[var(--ink)] text-xs flex items-center gap-2">
-                        <AlertTriangle className="w-4 h-4 text-[var(--ink)] shrink-0" />
+                      <div className="p-3 rounded-[var(--radius-control)] bg-[var(--indigo-600)] border border-[var(--indigo-600)] text-[var(--text-heading)] text-xs flex items-center gap-2">
+                        <AlertTriangle className="w-4 h-4 text-[var(--text-heading)] shrink-0" />
                         <span>{inlineError}</span>
                       </div>
                     )}
 
                     {showDeclineConfirm ? (
-                      <div className="p-4 rounded-[var(--radius-control)] bg-slate-900/90 border border-slate-700 space-y-3">
-                        <h4 className="text-xs font-bold text-slate-200">Decline Invitation Confirmation</h4>
+                      <div className="p-4 rounded-[var(--radius-control)] bg-[var(--navy-800)]/90 border border-[var(--navy-700)] space-y-3">
+                        <h4 className="text-xs font-bold text-[var(--on-navy-muted)]">Decline Invitation Confirmation</h4>
                         <p className="text-[11px] text-[var(--text-muted)]">
                           Are you sure you want to decline this invitation? You will not be granted access to this client store.
                         </p>
@@ -471,13 +471,13 @@ export default function AcceptCaInvitation() {
                           value={declineReason}
                           onChange={(e) => setDeclineReason(e.target.value)}
                           placeholder="Optional reason (e.g. not my client, wrong email)"
-                          className="w-full px-3 py-2 text-xs rounded-lg bg-slate-800 border border-slate-700 text-slate-200 placeholder-slate-500 focus:outline-hidden"
+                          className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--navy-700)] border border-[var(--navy-700)] text-[var(--on-navy-muted)] placeholder-slate-500 focus:outline-hidden"
                         />
                         <div className="flex items-center justify-end gap-2 pt-1">
                           <button
                             type="button"
                             onClick={() => setShowDeclineConfirm(false)}
-                            className="px-3 py-1.5 text-xs text-[var(--text-muted)] hover:text-slate-200"
+                            className="px-3 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--on-navy-muted)]"
                           >
                             Cancel
                           </button>
@@ -485,7 +485,7 @@ export default function AcceptCaInvitation() {
                             type="button"
                             onClick={handleConfirmDecline}
                             disabled={declining}
-                            className="px-3 py-1.5 text-xs bg-[var(--ink)] hover:bg-[var(--panel)] text-white font-semibold rounded-lg transition disabled:opacity-50"
+                            className="px-3 py-1.5 text-xs bg-[var(--indigo-600)] hover:bg-[var(--surface-soft)] text-white font-semibold rounded-lg transition disabled:opacity-50"
                           >
                             {declining ? "Declining…" : "Confirm Decline"}
                           </button>
@@ -496,16 +496,16 @@ export default function AcceptCaInvitation() {
                         <button
                           onClick={handleAccept}
                           disabled={accepting || declining}
-                          className="w-full sm:flex-1 py-3 px-6 bg-[var(--ink)] hover:bg-[#0A0A0A] text-white text-sm font-bold rounded-[var(--radius-control)] transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                          className="w-full sm:flex-1 py-3 px-6 bg-[var(--indigo-600)] hover:bg-[#1F2340] text-white text-sm font-bold rounded-[var(--radius-control)] transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                         >
                           {accepting ? (
                             <>
-                              <div className="w-4 h-4 border-2 border-white/30 border-t-[var(--ink)] rounded-full animate-spin" />
+                              <div className="w-4 h-4 border-2 border-white/30 border-t-[var(--indigo-600)] rounded-full animate-spin" />
                               <span>Connecting Workspace…</span>
                             </>
                           ) : (
                             <>
-                              <ShieldCheck className="w-4 h-4 text-[var(--ink)]" />
+                              <ShieldCheck className="w-4 h-4 text-[var(--text-heading)]" />
                               <span>Accept Invitation & Connect</span>
                             </>
                           )}
@@ -514,7 +514,7 @@ export default function AcceptCaInvitation() {
                         <button
                           onClick={() => setShowDeclineConfirm(true)}
                           disabled={accepting || declining}
-                          className="w-full sm:w-auto py-3 px-5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-[var(--radius-control)] border border-slate-700 transition cursor-pointer"
+                          className="w-full sm:w-auto py-3 px-5 bg-[var(--navy-700)] hover:bg-[var(--navy-700)] text-[var(--text-muted)] text-xs font-semibold rounded-[var(--radius-control)] border border-[var(--navy-700)] transition cursor-pointer"
                         >
                           Decline
                         </button>

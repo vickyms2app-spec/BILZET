@@ -338,34 +338,34 @@ export default function CaExceptionsInbox({
     switch (type) {
       case "B2B":
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink)]"></span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-heading)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--indigo-600)]"></span>
             B2B
           </span>
         );
       case "B2C":
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink)]"></span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-heading)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--indigo-600)]"></span>
             B2C
           </span>
         );
       case "SEZ":
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]" title={sezTreatment === "WITHOUT_PAYMENT_UNDER_LUT" ? "SEZ under LUT" : "SEZ with IGST"}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink)]"></span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-heading)]" title={sezTreatment === "WITHOUT_PAYMENT_UNDER_LUT" ? "SEZ under LUT" : "SEZ with IGST"}>
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--indigo-600)]"></span>
             SEZ
             {sezTreatment === "WITHOUT_PAYMENT_UNDER_LUT" ? (
-              <span className="text-[10px] uppercase font-bold text-[var(--ink)]">(LUT)</span>
+              <span className="text-[10px] uppercase font-bold text-[var(--text-heading)]">(LUT)</span>
             ) : (
-              <span className="text-[10px] uppercase font-bold text-[var(--ink)]">(IGST)</span>
+              <span className="text-[10px] uppercase font-bold text-[var(--text-heading)]">(IGST)</span>
             )}
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--panel)]"></span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-heading)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--surface-soft)]"></span>
             Unclassified
           </span>
         );
@@ -377,25 +377,25 @@ export default function CaExceptionsInbox({
     switch (status) {
       case "RESOLVED":
         return (
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)]">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-heading)]">
             <CheckCircle2 size={12} /> Resolved
           </span>
         );
       case "IN_REVIEW":
         return (
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)]">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-heading)]">
             <Clock size={12} /> In Review
           </span>
         );
       case "REOPENED":
         return (
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)]">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-heading)]">
             <RotateCcw size={12} /> Reopened
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)]">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-heading)]">
             <AlertTriangle size={12} /> Open
           </span>
         );
@@ -410,12 +410,12 @@ export default function CaExceptionsInbox({
       <div className="bg-white p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-1">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--panel)] border border-[var(--ink)]/20 text-[var(--ink)] grid place-items-center shrink-0">
+            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--indigo-600)]/20 text-[var(--text-heading)] grid place-items-center shrink-0">
               <ShieldAlert size={22} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold text-[var(--ink)] tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight">
                   Exceptions Inbox
                 </h1>
                 <span className="text-xs font-medium text-[var(--text-secondary)]">
@@ -442,7 +442,7 @@ export default function CaExceptionsInbox({
                 setSearchQuery(e.target.value);
                 setPage(1);
               }}
-              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] hover:bg-white focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)] transition-all placeholder:text-[var(--text-muted)]"
+              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] hover:bg-white focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] transition-all placeholder:text-[var(--text-muted)]"
             />
             {searchQuery && (
               <button
@@ -462,7 +462,7 @@ export default function CaExceptionsInbox({
                 setSelectedStoreId(e.target.value);
                 setPage(1);
               }}
-              className="appearance-none bg-[var(--canvas)] hover:bg-white border border-[var(--border)] text-[var(--ink)] text-xs sm:text-sm font-medium rounded-[var(--radius-control)] pl-3.5 pr-8 py-2 focus:outline-hidden focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)] transition-all cursor-pointer"
+              className="appearance-none bg-[var(--bg-page)] hover:bg-white border border-[var(--border)] text-[var(--text-heading)] text-xs sm:text-sm font-medium rounded-[var(--radius-control)] pl-3.5 pr-8 py-2 focus:outline-hidden focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] transition-all cursor-pointer"
             >
               {stores.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -478,7 +478,7 @@ export default function CaExceptionsInbox({
             <select
               value={selectedFY}
               onChange={(e) => setSelectedFY(e.target.value)}
-              className="appearance-none bg-[var(--canvas)] hover:bg-white border border-[var(--border)] text-[var(--ink)] text-xs sm:text-sm font-medium rounded-[var(--radius-control)] pl-3 pr-7 py-2 focus:outline-hidden focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)] transition-all cursor-pointer"
+              className="appearance-none bg-[var(--bg-page)] hover:bg-white border border-[var(--border)] text-[var(--text-heading)] text-xs sm:text-sm font-medium rounded-[var(--radius-control)] pl-3 pr-7 py-2 focus:outline-hidden focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] transition-all cursor-pointer"
             >
               <option value="2026-2027">FY 2026-27</option>
               <option value="2025-2026">FY 2025-26</option>
@@ -491,7 +491,7 @@ export default function CaExceptionsInbox({
           <div className="flex items-center gap-2 border-l border-[var(--border)] pl-3">
             <div className="text-right hidden sm:block">
               <div className="flex items-center justify-end gap-1.5 text-[11px] font-medium text-[var(--text-secondary)]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--panel)] animate-pulse"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--surface-soft)] animate-pulse"></span>
                 <span>Live Billing</span>
               </div>
               <p className="text-[10px] text-[var(--text-muted)] font-normal">
@@ -503,7 +503,7 @@ export default function CaExceptionsInbox({
               id="sync-now-button"
               onClick={handleSyncNow}
               disabled={syncing}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-semibold bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white hover: transition-all disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-semibold bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white hover: transition-all disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
             >
               <RefreshCw size={14} className={syncing ? "animate-spin" : ""} />
               <span>{syncing ? "Syncing..." : "Sync Now"}</span>
@@ -517,10 +517,10 @@ export default function CaExceptionsInbox({
         <div
           className={`p-3 rounded-[var(--radius-control)] border text-xs sm:text-sm font-medium flex items-center justify-between transition-all ${
             notification.type === "error"
-              ? "bg-[var(--paper)] border-[var(--ink)] text-[var(--ink)]"
+              ? "bg-[var(--surface)] border-[var(--indigo-600)] text-[var(--text-heading)]"
               : notification.type === "info"
-              ? "bg-[var(--panel)] border-[var(--ink)]/30 text-[var(--hover-ink)]"
-              : "bg-[var(--panel)] border-[var(--border)] text-[var(--ink)]"
+              ? "bg-[var(--surface-soft)] border-[var(--indigo-600)]/30 text-[var(--indigo-700)]"
+              : "bg-[var(--surface-soft)] border-[var(--border)] text-[var(--text-heading)]"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -560,14 +560,14 @@ export default function CaExceptionsInbox({
                 }}
                 className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                   isActive
-                    ? "bg-[var(--panel)] text-[var(--hover-ink)] border border-[var(--ink)]/30/80"
-                    : "text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] border border-transparent"
+                    ? "bg-[var(--surface-soft)] text-[var(--indigo-700)] border border-[var(--indigo-600)]/30/80"
+                    : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)] border border-transparent"
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`px-1.5 py-0.2 rounded-full text-[11px] font-bold ${
-                    isActive ? "bg-[var(--ink)] text-white" : "bg-[var(--canvas)] text-[var(--text-secondary)]"
+                    isActive ? "bg-[var(--indigo-600)] text-white" : "bg-[var(--bg-page)] text-[var(--text-secondary)]"
                   }`}
                 >
                   {tab.count}
@@ -584,14 +584,14 @@ export default function CaExceptionsInbox({
             onClick={() => setFilterDrawerOpen(true)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
               customerTypeFilters.length < 4 || statusFilter !== "ALL" || dateRange.start || amountRange.min
-                ? "bg-[var(--panel)] border-[var(--border)] text-[var(--ink)] font-bold"
-                : "bg-white border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
+                ? "bg-[var(--surface-soft)] border-[var(--border)] text-[var(--text-heading)] font-bold"
+                : "bg-white border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-page)]"
             }`}
           >
             <Filter size={13} />
             <span>Filters</span>
             {customerTypeFilters.length < 4 || statusFilter !== "ALL" ? (
-              <span className="w-2 h-2 rounded-full bg-[var(--ink)]"></span>
+              <span className="w-2 h-2 rounded-full bg-[var(--indigo-600)]"></span>
             ) : null}
           </button>
         </div>
@@ -599,12 +599,12 @@ export default function CaExceptionsInbox({
 
       {/* Selected Items Bulk Actions Bar */}
       {selectedCheckboxes.size > 0 && (
-        <div className="bg-slate-900 text-white px-4 py-2.5 rounded-[var(--radius-control)] flex items-center justify-between text-xs font-medium animate-fadeIn">
+        <div className="bg-[var(--navy-800)] text-white px-4 py-2.5 rounded-[var(--radius-control)] flex items-center justify-between text-xs font-medium animate-fadeIn">
           <div className="flex items-center gap-3">
-            <span className="font-bold text-[var(--ink)]">
+            <span className="font-bold text-[var(--text-heading)]">
               {selectedCheckboxes.size} Selected
             </span>
-            <span className="text-slate-300">Choose action for selected transactions:</span>
+            <span className="text-[var(--text-muted)]">Choose action for selected transactions:</span>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -612,7 +612,7 @@ export default function CaExceptionsInbox({
                 showNotification(`Bulk action applied to ${selectedCheckboxes.size} exceptions`, "success");
                 setSelectedCheckboxes(new Set());
               }}
-              className="px-2.5 py-1 bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white rounded-lg font-semibold text-xs transition-colors"
+              className="px-2.5 py-1 bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white rounded-lg font-semibold text-xs transition-colors"
             >
               Mark In Review
             </button>
@@ -633,14 +633,14 @@ export default function CaExceptionsInbox({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] font-semibold uppercase tracking-wider text-[11px]">
+              <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[var(--text-secondary)] font-semibold uppercase tracking-wider text-[11px]">
                 {/* 1. Selection Checkbox */}
                 <th className="py-3 px-3.5 w-10 text-center">
                   <input
                     type="checkbox"
                     checked={selectedCheckboxes.size === exceptions.length && exceptions.length > 0}
                     onChange={toggleSelectAll}
-                    className="w-3.5 h-3.5 rounded-sm border-[var(--border)] text-[var(--ink)] focus:ring-[var(--ink)] cursor-pointer"
+                    className="w-3.5 h-3.5 rounded-sm border-[var(--border)] text-[var(--text-heading)] focus:ring-[var(--indigo-600)] cursor-pointer"
                   />
                 </th>
 
@@ -653,11 +653,11 @@ export default function CaExceptionsInbox({
                       setSortOrder("desc");
                     }
                   }}
-                  className="py-3 px-3 cursor-pointer hover:text-[var(--ink)] select-none whitespace-nowrap"
+                  className="py-3 px-3 cursor-pointer hover:text-[var(--indigo-600)] select-none whitespace-nowrap"
                 >
                   <div className="flex items-center gap-1">
                     <span>Date</span>
-                    <ArrowUpDown size={11} className={sortBy === "createdAt" ? "text-[var(--ink)]" : "text-slate-300"} />
+                    <ArrowUpDown size={11} className={sortBy === "createdAt" ? "text-[var(--text-heading)]" : "text-[var(--text-muted)]"} />
                   </div>
                 </th>
 
@@ -673,11 +673,11 @@ export default function CaExceptionsInbox({
                       setSortOrder("asc");
                     }
                   }}
-                  className="py-3 px-3 cursor-pointer hover:text-[var(--ink)] select-none whitespace-nowrap"
+                  className="py-3 px-3 cursor-pointer hover:text-[var(--indigo-600)] select-none whitespace-nowrap"
                 >
                   <div className="flex items-center gap-1">
                     <span>Reference / Invoice</span>
-                    <ArrowUpDown size={11} className={sortBy === "referenceNumber" ? "text-[var(--ink)]" : "text-slate-300"} />
+                    <ArrowUpDown size={11} className={sortBy === "referenceNumber" ? "text-[var(--text-heading)]" : "text-[var(--text-muted)]"} />
                   </div>
                 </th>
 
@@ -693,11 +693,11 @@ export default function CaExceptionsInbox({
                       setSortOrder("asc");
                     }
                   }}
-                  className="py-3 px-3 cursor-pointer hover:text-[var(--ink)] select-none whitespace-nowrap"
+                  className="py-3 px-3 cursor-pointer hover:text-[var(--indigo-600)] select-none whitespace-nowrap"
                 >
                   <div className="flex items-center gap-1">
                     <span className="font-bold text-[var(--text-secondary)]">Customer Type</span>
-                    <ArrowUpDown size={11} className={sortBy === "customerType" ? "text-[var(--ink)]" : "text-slate-300"} />
+                    <ArrowUpDown size={11} className={sortBy === "customerType" ? "text-[var(--text-heading)]" : "text-[var(--text-muted)]"} />
                   </div>
                 </th>
 
@@ -713,11 +713,11 @@ export default function CaExceptionsInbox({
                       setSortOrder("desc");
                     }
                   }}
-                  className="py-3 px-3 text-right cursor-pointer hover:text-[var(--ink)] select-none whitespace-nowrap"
+                  className="py-3 px-3 text-right cursor-pointer hover:text-[var(--indigo-600)] select-none whitespace-nowrap"
                 >
                   <div className="flex items-center justify-end gap-1">
                     <span>Amount (₹)</span>
-                    <ArrowUpDown size={11} className={sortBy === "amount" ? "text-[var(--ink)]" : "text-slate-300"} />
+                    <ArrowUpDown size={11} className={sortBy === "amount" ? "text-[var(--text-heading)]" : "text-[var(--text-muted)]"} />
                   </div>
                 </th>
 
@@ -726,12 +726,12 @@ export default function CaExceptionsInbox({
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-slate-100 font-normal">
+            <tbody className="divide-y divide-[var(--border)] font-normal">
               {loading ? (
                 <tr>
                   <td colSpan={9} className="py-12 text-center text-[var(--text-muted)]">
                     <div className="inline-flex items-center gap-2">
-                      <RefreshCw size={16} className="animate-spin text-[var(--ink)]" />
+                      <RefreshCw size={16} className="animate-spin text-[var(--text-heading)]" />
                       <span>Loading exceptions...</span>
                     </div>
                   </td>
@@ -740,10 +740,10 @@ export default function CaExceptionsInbox({
                 <tr>
                   <td colSpan={9} className="py-14 text-center">
                     <div className="max-w-xs mx-auto space-y-2">
-                      <div className="w-12 h-12 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--text-secondary)] grid place-items-center mx-auto">
+                      <div className="w-12 h-12 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-secondary)] grid place-items-center mx-auto">
                         <CheckCircle2 size={24} />
                       </div>
-                      <p className="text-sm font-semibold text-[var(--ink)]">No Exceptions Found</p>
+                      <p className="text-sm font-semibold text-[var(--text-heading)]">No Exceptions Found</p>
                       <p className="text-xs text-[var(--text-secondary)]">
                         {searchQuery || activeCategory !== "ALL"
                           ? "Try adjusting your category or customer type filters."
@@ -761,8 +761,8 @@ export default function CaExceptionsInbox({
                     <tr
                       key={exc.id}
                       onClick={() => handleRowClick(exc)}
-                      className={`cursor-pointer transition-colors hover:bg-[var(--canvas)] ${
-                        isSelected ? "bg-[var(--panel)] ring-1 ring-[var(--ink)]" : isChecked ? "bg-[var(--canvas)]" : ""
+                      className={`cursor-pointer transition-colors hover:bg-[var(--bg-page)] ${
+                        isSelected ? "bg-[var(--surface-soft)] ring-1 ring-[var(--indigo-600)]" : isChecked ? "bg-[var(--bg-page)]" : ""
                       }`}
                     >
                       {/* 1. Checkbox */}
@@ -771,7 +771,7 @@ export default function CaExceptionsInbox({
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => {}}
-                          className="w-3.5 h-3.5 rounded-sm border-[var(--border)] text-[var(--ink)] focus:ring-[var(--ink)] cursor-pointer"
+                          className="w-3.5 h-3.5 rounded-sm border-[var(--border)] text-[var(--text-heading)] focus:ring-[var(--indigo-600)] cursor-pointer"
                         />
                       </td>
 
@@ -782,14 +782,14 @@ export default function CaExceptionsInbox({
 
                       {/* 3. Exception Type */}
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <span className="font-semibold text-[var(--ink)]">
+                        <span className="font-semibold text-[var(--text-heading)]">
                           {exc.exceptionType.replace(/_/g, " ")}
                         </span>
                       </td>
 
                       {/* 4. Reference Number */}
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <div className="flex items-center gap-1.5 font-mono text-[var(--ink)] font-semibold hover:text-[var(--ink)] transition-colors">
+                        <div className="flex items-center gap-1.5 font-mono text-[var(--text-heading)] font-semibold hover:text-[var(--indigo-600)] transition-colors">
                           <FileText size={13} className="text-[var(--text-muted)] shrink-0" />
                           <span>{exc.referenceNumber || "—"}</span>
                         </div>
@@ -817,7 +817,7 @@ export default function CaExceptionsInbox({
 
                       {/* 8. Amount (₹) & GST */}
                       <td className="py-3 px-3 text-right whitespace-nowrap">
-                        <div className="font-bold text-[var(--ink)]">{formatCurrency(exc.amount)}</div>
+                        <div className="font-bold text-[var(--text-heading)]">{formatCurrency(exc.amount)}</div>
                         {exc.gstAmount > 0 && (
                           <div className="text-[10px] text-[var(--text-muted)] font-medium">
                             GST: {formatCurrency(exc.gstAmount)}
@@ -838,7 +838,7 @@ export default function CaExceptionsInbox({
         </div>
 
         {/* Pagination & Footer */}
-        <div className="py-3 px-4 border-t border-[var(--border)] bg-[var(--canvas)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+        <div className="py-3 px-4 border-t border-[var(--border)] bg-[var(--bg-page)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
           <div className="flex items-center gap-2">
             <span>
               Showing {meta.total > 0 ? (page - 1) * limit + 1 : 0} to{" "}
@@ -865,7 +865,7 @@ export default function CaExceptionsInbox({
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 disabled:cursor-not-allowed font-medium text-[var(--text-secondary)] transition-colors flex items-center gap-1"
+              className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--bg-page)] disabled:opacity-40 disabled:cursor-not-allowed font-medium text-[var(--text-secondary)] transition-colors flex items-center gap-1"
             >
               <ChevronLeft size={13} />
               <span>Previous</span>
@@ -876,7 +876,7 @@ export default function CaExceptionsInbox({
             <button
               onClick={() => setPage((p) => Math.min(meta.totalPages, p + 1))}
               disabled={page >= meta.totalPages}
-              className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 disabled:cursor-not-allowed font-medium text-[var(--text-secondary)] transition-colors flex items-center gap-1"
+              className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--bg-page)] disabled:opacity-40 disabled:cursor-not-allowed font-medium text-[var(--text-secondary)] transition-colors flex items-center gap-1"
             >
               <span>Next</span>
               <ChevronRight size={13} />
@@ -891,16 +891,16 @@ export default function CaExceptionsInbox({
       {drawerOpen && selectedException && (
         <div className="fixed inset-y-0 right-0 z-50 w-full sm:max-w-xl md:max-w-2xl bg-white shadow-2xl border-l border-[var(--border)] flex flex-col animate-slideLeft">
           {/* Drawer Top Header */}
-          <div className="p-5 border-b border-[var(--border)] bg-[var(--canvas)] flex items-start justify-between gap-4">
+          <div className="p-5 border-b border-[var(--border)] bg-[var(--bg-page)] flex items-start justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-sm font-bold text-[var(--ink)]">
+                <span className="font-mono text-sm font-bold text-[var(--text-heading)]">
                   {selectedException.referenceNumber}
                 </span>
                 {renderCustomerTypeBadge(selectedException.customerType, selectedException.sezTaxTreatment)}
                 {renderStatusBadge(selectedException.status)}
               </div>
-              <h2 className="text-base font-bold text-[var(--ink)] tracking-tight leading-snug">
+              <h2 className="text-base font-bold text-[var(--text-heading)] tracking-tight leading-snug">
                 {selectedException.title}
               </h2>
               <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
@@ -913,7 +913,7 @@ export default function CaExceptionsInbox({
 
             <button
               onClick={() => setDrawerOpen(false)}
-              className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-secondary)] hover:bg-slate-200/60 transition-colors shrink-0"
+              className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-secondary)] hover:bg-[var(--indigo-100)]/60 transition-colors shrink-0"
             >
               <X size={18} />
             </button>
@@ -932,8 +932,8 @@ export default function CaExceptionsInbox({
                 onClick={() => setDrawerTab(t.id)}
                 className={`py-3 px-3.5 text-xs font-semibold border-b-2 transition-all ${
                   drawerTab === t.id
-                    ? "border-[var(--ink)] text-[var(--ink)]"
-                    : "border-transparent text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                    ? "border-[var(--indigo-600)] text-[var(--text-heading)]"
+                    : "border-transparent text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
                 }`}
               >
                 {t.label}
@@ -947,9 +947,9 @@ export default function CaExceptionsInbox({
             {drawerTab === "details" && (
               <div className="space-y-4 text-xs">
                 {/* Issue Description Card */}
-                <div className="p-4 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] space-y-2">
+                <div className="p-4 bg-[var(--bg-page)] rounded-[var(--radius-control)] border border-[var(--border)] space-y-2">
                   <div className="flex items-center gap-1.5 text-[var(--text-secondary)] font-bold">
-                    <Info size={14} className="text-[var(--ink)]" />
+                    <Info size={14} className="text-[var(--text-heading)]" />
                     <span>Issue Description</span>
                   </div>
                   <p className="text-[var(--text-secondary)] leading-relaxed font-normal">
@@ -961,19 +961,19 @@ export default function CaExceptionsInbox({
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="p-3 bg-white border border-[var(--border)] rounded-[var(--radius-control)]">
                     <span className="text-[11px] text-[var(--text-muted)] font-medium">Invoice Total</span>
-                    <p className="text-sm font-bold text-[var(--ink)] mt-0.5">
+                    <p className="text-sm font-bold text-[var(--text-heading)] mt-0.5">
                       {formatCurrency(selectedException.amount)}
                     </p>
                   </div>
                   <div className="p-3 bg-white border border-[var(--border)] rounded-[var(--radius-control)]">
                     <span className="text-[11px] text-[var(--text-muted)] font-medium">Billed GST</span>
-                    <p className="text-sm font-bold text-[var(--ink)] mt-0.5">
+                    <p className="text-sm font-bold text-[var(--text-heading)] mt-0.5">
                       {formatCurrency(selectedException.gstAmount)}
                     </p>
                   </div>
                   <div className="p-3 bg-white border border-[var(--border)] rounded-[var(--radius-control)]">
                     <span className="text-[11px] text-[var(--text-muted)] font-medium">Taxable Value</span>
-                    <p className="text-sm font-bold text-[var(--ink)] mt-0.5">
+                    <p className="text-sm font-bold text-[var(--text-heading)] mt-0.5">
                       {formatCurrency(selectedException.taxableAmount)}
                     </p>
                   </div>
@@ -981,7 +981,7 @@ export default function CaExceptionsInbox({
                     <span className="text-[11px] text-[var(--text-muted)] font-medium">Difference</span>
                     <p
                       className={`text-sm font-bold mt-0.5 ${
-                        selectedException.differenceAmount !== 0 ? "text-[var(--ink)]" : "text-[var(--text-secondary)]"
+                        selectedException.differenceAmount !== 0 ? "text-[var(--text-heading)]" : "text-[var(--text-secondary)]"
                       }`}
                     >
                       {formatCurrency(selectedException.differenceAmount)}
@@ -992,7 +992,7 @@ export default function CaExceptionsInbox({
                 {/* Customer & Supply Profile */}
                 <div className="p-4 bg-white border border-[var(--border)] rounded-[var(--radius-control)] space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[var(--ink)]">Customer & Supply Profile</span>
+                    <span className="font-bold text-[var(--text-heading)]">Customer & Supply Profile</span>
                     <button
                       onClick={() => {
                         setReclassifyForm({
@@ -1002,7 +1002,7 @@ export default function CaExceptionsInbox({
                         });
                         setReclassifyModalOpen(true);
                       }}
-                      className="text-xs text-[var(--ink)] hover:text-[var(--hover-ink)] font-semibold"
+                      className="text-xs text-[var(--text-heading)] hover:text-[var(--indigo-700)] font-semibold"
                     >
                       Re-classify Customer Type
                     </button>
@@ -1011,21 +1011,21 @@ export default function CaExceptionsInbox({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[var(--text-secondary)]">
                     <div>
                       <span className="text-[var(--text-muted)] block text-[11px]">Customer / Recipient</span>
-                      <span className="font-medium text-[var(--ink)]">{selectedException.customerName || "—"}</span>
+                      <span className="font-medium text-[var(--text-heading)]">{selectedException.customerName || "—"}</span>
                     </div>
                     <div>
                       <span className="text-[var(--text-muted)] block text-[11px]">GSTIN</span>
-                      <span className="font-mono font-medium text-[var(--ink)]">
+                      <span className="font-mono font-medium text-[var(--text-heading)]">
                         {selectedException.customerGstin || "Unregistered (None)"}
                       </span>
                     </div>
                     <div>
                       <span className="text-[var(--text-muted)] block text-[11px]">Place of Supply</span>
-                      <span className="font-medium text-[var(--ink)]">{selectedException.placeOfSupply || "Tamil Nadu (33)"}</span>
+                      <span className="font-medium text-[var(--text-heading)]">{selectedException.placeOfSupply || "Tamil Nadu (33)"}</span>
                     </div>
                     <div>
                       <span className="text-[var(--text-muted)] block text-[11px]">Customer Classification</span>
-                      <span className="font-semibold text-[var(--ink)]">
+                      <span className="font-semibold text-[var(--text-heading)]">
                         {selectedException.customerType}
                         {selectedException.sezTaxTreatment
                           ? ` (${selectedException.sezTaxTreatment === "WITHOUT_PAYMENT_UNDER_LUT" ? "LUT Zero-Rated" : "With IGST"})`
@@ -1035,7 +1035,7 @@ export default function CaExceptionsInbox({
                   </div>
 
                   {selectedException.customerType === "SEZ" && (
-                    <div className="p-3 bg-[var(--canvas)]/70 border border-[var(--border)] rounded-lg text-[var(--ink)] text-xs space-y-1">
+                    <div className="p-3 bg-[var(--bg-page)]/70 border border-[var(--border)] rounded-lg text-[var(--text-heading)] text-xs space-y-1">
                       <span className="font-bold block">Special Economic Zone (SEZ) Classification</span>
                       <p className="text-[11px] leading-relaxed">
                         Supplies to SEZ Units/Developers are governed by Section 7(5)(b) of the IGST Act, 2017.
@@ -1049,15 +1049,15 @@ export default function CaExceptionsInbox({
                 <div className="flex items-center gap-3 pt-2">
                   <button
                     onClick={() => onNavigateTab("invoices")}
-                    className="inline-flex items-center gap-1.5 text-xs text-[var(--ink)] hover:text-[var(--hover-ink)] font-semibold"
+                    className="inline-flex items-center gap-1.5 text-xs text-[var(--text-heading)] hover:text-[var(--indigo-700)] font-semibold"
                   >
                     <ExternalLink size={13} />
                     <span>View Original Invoice</span>
                   </button>
-                  <span className="text-slate-300">•</span>
+                  <span className="text-[var(--text-muted)]">•</span>
                   <button
                     onClick={() => onNavigateTab("clients")}
-                    className="inline-flex items-center gap-1.5 text-xs text-[var(--ink)] hover:text-[var(--hover-ink)] font-semibold"
+                    className="inline-flex items-center gap-1.5 text-xs text-[var(--text-heading)] hover:text-[var(--indigo-700)] font-semibold"
                   >
                     <ExternalLink size={13} />
                     <span>View Client</span>
@@ -1069,11 +1069,11 @@ export default function CaExceptionsInbox({
             {/* â”€â”€ Tab 2: GST Impact â”€â”€ */}
             {drawerTab === "gst_impact" && (
               <div className="space-y-4 text-xs">
-                <div className="p-3.5 bg-[var(--panel)]/60 border border-[var(--ink)]/30/80 rounded-[var(--radius-control)] space-y-1">
-                  <span className="font-bold text-[var(--ink)] flex items-center gap-1.5">
+                <div className="p-3.5 bg-[var(--surface-soft)]/60 border border-[var(--indigo-600)]/30/80 rounded-[var(--radius-control)] space-y-1">
+                  <span className="font-bold text-[var(--text-heading)] flex items-center gap-1.5">
                     <FileCheck2 size={14} /> GST Return vs BILZET Recorded Variance
                   </span>
-                  <p className="text-[11px] text-[var(--hover-ink)] leading-relaxed font-normal">
+                  <p className="text-[11px] text-[var(--indigo-700)] leading-relaxed font-normal">
                     Compares actual recorded invoice figures against statutory GST schedules and integrated return filings.
                     Figures are derived strictly from authoritative database records.
                   </p>
@@ -1083,14 +1083,14 @@ export default function CaExceptionsInbox({
                 <div className="border border-[var(--border)] rounded-[var(--radius-control)] overflow-hidden bg-white">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase text-[10px]">
+                      <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase text-[10px]">
                         <th className="py-2.5 px-3">Tax Component</th>
                         <th className="py-2.5 px-3 text-right">Recorded (₹)</th>
                         <th className="py-2.5 px-3 text-right">Expected / Return (₹)</th>
                         <th className="py-2.5 px-3 text-right">Variance (₹)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-[var(--border)]">
                       <tr>
                         <td className="py-2.5 px-3 font-medium text-[var(--text-secondary)]">Taxable Value</td>
                         <td className="py-2.5 px-3 text-right font-mono">{formatCurrency(selectedException.taxableAmount)}</td>
@@ -1105,7 +1105,7 @@ export default function CaExceptionsInbox({
                         <td className="py-2.5 px-3 text-right font-mono">
                           {selectedException.portalCgst !== null ? formatCurrency(selectedException.portalCgst) : formatCurrency(selectedException.expectedGst / 2)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[var(--ink)]">
+                        <td className="py-2.5 px-3 text-right font-mono text-[var(--text-heading)]">
                           {selectedException.differenceAmount !== 0 ? formatCurrency(selectedException.differenceAmount / 2) : "₹0.00"}
                         </td>
                       </tr>
@@ -1115,7 +1115,7 @@ export default function CaExceptionsInbox({
                         <td className="py-2.5 px-3 text-right font-mono">
                           {selectedException.portalSgst !== null ? formatCurrency(selectedException.portalSgst) : formatCurrency(selectedException.expectedGst / 2)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[var(--ink)]">
+                        <td className="py-2.5 px-3 text-right font-mono text-[var(--text-heading)]">
                           {selectedException.differenceAmount !== 0 ? formatCurrency(selectedException.differenceAmount / 2) : "₹0.00"}
                         </td>
                       </tr>
@@ -1127,27 +1127,27 @@ export default function CaExceptionsInbox({
                         </td>
                         <td className="py-2.5 px-3 text-right font-mono text-[var(--text-secondary)]">₹0.00</td>
                       </tr>
-                      <tr className="bg-[var(--canvas)] font-bold border-t border-[var(--border)]">
-                        <td className="py-2.5 px-3 text-[var(--ink)]">Total GST</td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[var(--ink)]">{formatCurrency(selectedException.gstAmount)}</td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[var(--ink)]">{formatCurrency(selectedException.expectedGst)}</td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[var(--ink)]">{formatCurrency(selectedException.differenceAmount)}</td>
+                      <tr className="bg-[var(--bg-page)] font-bold border-t border-[var(--border)]">
+                        <td className="py-2.5 px-3 text-[var(--text-heading)]">Total GST</td>
+                        <td className="py-2.5 px-3 text-right font-mono text-[var(--text-heading)]">{formatCurrency(selectedException.gstAmount)}</td>
+                        <td className="py-2.5 px-3 text-right font-mono text-[var(--text-heading)]">{formatCurrency(selectedException.expectedGst)}</td>
+                        <td className="py-2.5 px-3 text-right font-mono text-[var(--text-heading)]">{formatCurrency(selectedException.differenceAmount)}</td>
                       </tr>
-                      <tr className="bg-[var(--panel)]/40 font-bold">
-                        <td className="py-2.5 px-3 text-[var(--ink)]">Invoice Grand Total</td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[var(--ink)]">{formatCurrency(selectedException.amount)}</td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[var(--ink)]">
+                      <tr className="bg-[var(--surface-soft)]/40 font-bold">
+                        <td className="py-2.5 px-3 text-[var(--text-heading)]">Invoice Grand Total</td>
+                        <td className="py-2.5 px-3 text-right font-mono text-[var(--text-heading)]">{formatCurrency(selectedException.amount)}</td>
+                        <td className="py-2.5 px-3 text-right font-mono text-[var(--text-heading)]">
                           {formatCurrency(Number(selectedException.taxableAmount || 0) + Number(selectedException.expectedGst || 0))}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[var(--ink)]">{formatCurrency(selectedException.differenceAmount)}</td>
+                        <td className="py-2.5 px-3 text-right font-mono text-[var(--text-heading)]">{formatCurrency(selectedException.differenceAmount)}</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
 
                 {/* Calculation Basis Explanation */}
-                <div className="p-4 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5">
-                  <span className="font-bold text-[var(--ink)] text-xs">Difference Calculation Basis</span>
+                <div className="p-4 bg-[var(--bg-page)] rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5">
+                  <span className="font-bold text-[var(--text-heading)] text-xs">Difference Calculation Basis</span>
                   <p className="text-[var(--text-secondary)] text-xs leading-relaxed font-normal">
                     Variance is computed as <strong>Recorded GST ({formatCurrency(selectedException.gstAmount)}) - Expected GST ({formatCurrency(selectedException.expectedGst)}) = {formatCurrency(selectedException.differenceAmount)}</strong>.
                     {selectedException.customerType === "SEZ"
@@ -1162,10 +1162,10 @@ export default function CaExceptionsInbox({
             {drawerTab === "documents" && (
               <div className="space-y-4 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[var(--ink)]">Attached Documents & Evidence</span>
+                  <span className="font-bold text-[var(--text-heading)]">Attached Documents & Evidence</span>
                   <button
                     onClick={() => setDocRequestModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--panel)] text-[var(--hover-ink)] hover:bg-[var(--panel)] border border-[var(--ink)]/30 font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-soft)] text-[var(--indigo-700)] hover:bg-[var(--surface-soft)] border border-[var(--indigo-600)]/30 font-semibold transition-colors"
                   >
                     <Plus size={13} />
                     <span>Request Document</span>
@@ -1173,8 +1173,8 @@ export default function CaExceptionsInbox({
                 </div>
 
                 {(!selectedException.documents || selectedException.documents.length === 0) ? (
-                  <div className="p-8 text-center bg-[var(--canvas)] border border-dashed border-[var(--border)] rounded-[var(--radius-control)] space-y-2">
-                    <FileText size={24} className="text-slate-300 mx-auto" />
+                  <div className="p-8 text-center bg-[var(--bg-page)] border border-dashed border-[var(--border)] rounded-[var(--radius-control)] space-y-2">
+                    <FileText size={24} className="text-[var(--text-muted)] mx-auto" />
                     <p className="text-sm font-semibold text-[var(--text-secondary)]">No Documents Attached</p>
                     <p className="text-xs text-[var(--text-muted)]">
                       Request vouchers, bills, or LUT declarations from the client store.
@@ -1188,11 +1188,11 @@ export default function CaExceptionsInbox({
                         className="p-3 bg-white border border-[var(--border)] rounded-[var(--radius-control)] flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-[var(--panel)] text-[var(--ink)] grid place-items-center shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-[var(--surface-soft)] text-[var(--text-heading)] grid place-items-center shrink-0">
                             <FileText size={16} />
                           </div>
                           <div>
-                            <p className="font-semibold text-[var(--ink)]">{doc.name || doc.documentType}</p>
+                            <p className="font-semibold text-[var(--text-heading)]">{doc.name || doc.documentType}</p>
                             <p className="text-[10px] text-[var(--text-muted)]">
                               {doc.status === "REQUESTED" ? "Requested from Client Store" : "Attached Voucher"}
                             </p>
@@ -1204,12 +1204,12 @@ export default function CaExceptionsInbox({
                             href={doc.fileUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="px-2.5 py-1 text-xs font-semibold text-[var(--ink)] hover:text-[var(--hover-ink)] bg-[var(--panel)] hover:bg-[var(--panel)] rounded-lg transition-colors"
+                            className="px-2.5 py-1 text-xs font-semibold text-[var(--text-heading)] hover:text-[var(--indigo-700)] bg-[var(--surface-soft)] hover:bg-[var(--surface-soft)] rounded-lg transition-colors"
                           >
                             Download
                           </a>
                         ) : (
-                          <span className="text-[10px] font-semibold text-[var(--ink)]">
+                          <span className="text-[10px] font-semibold text-[var(--text-heading)]">
                             Pending Upload
                           </span>
                         )}
@@ -1225,19 +1225,19 @@ export default function CaExceptionsInbox({
               <div className="space-y-5 text-xs">
                 {/* Add Review Note Form */}
                 <form onSubmit={handleAddNote} className="space-y-2">
-                  <label className="font-bold text-[var(--ink)] block">Add Review Note</label>
+                  <label className="font-bold text-[var(--text-heading)] block">Add Review Note</label>
                   <div className="flex gap-2">
                     <textarea
                       rows={2}
                       placeholder="Type review observations, reconciliation comments, or adjustments..."
                       value={noteInput}
                       onChange={(e) => setNoteInput(e.target.value)}
-                      className="flex-1 p-2.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)] placeholder:text-[var(--text-muted)] resize-none"
+                      className="flex-1 p-2.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] placeholder:text-[var(--text-muted)] resize-none"
                     />
                     <button
                       type="submit"
                       disabled={savingNote || !noteInput.trim()}
-                      className="px-4 py-2 bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white rounded-[var(--radius-control)] font-semibold self-end disabled:opacity-50 transition-colors shrink-0"
+                      className="px-4 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white rounded-[var(--radius-control)] font-semibold self-end disabled:opacity-50 transition-colors shrink-0"
                     >
                       {savingNote ? "Saving..." : "Add"}
                     </button>
@@ -1246,18 +1246,18 @@ export default function CaExceptionsInbox({
 
                 {/* Audit Timeline */}
                 <div className="space-y-3">
-                  <span className="font-bold text-[var(--ink)] block">Audit Trail & Timeline</span>
+                  <span className="font-bold text-[var(--text-heading)] block">Audit Trail & Timeline</span>
 
                   {(!selectedException.history || selectedException.history.length === 0) ? (
                     <p className="text-[var(--text-muted)] text-xs italic">No history logged yet.</p>
                   ) : (
-                    <div className="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+                    <div className="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[var(--indigo-100)]">
                       {selectedException.history.map((hist, idx) => (
                         <div key={idx} className="relative">
-                          <span className="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-[var(--ink)] ring-4 ring-white"></span>
-                          <div className="p-3 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] space-y-1">
+                          <span className="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-[var(--indigo-600)] ring-4 ring-white"></span>
+                          <div className="p-3 bg-[var(--bg-page)] rounded-[var(--radius-control)] border border-[var(--border)] space-y-1">
                             <div className="flex items-center justify-between text-[11px]">
-                              <span className="font-bold text-[var(--ink)]">{hist.actor || "System Audit"}</span>
+                              <span className="font-bold text-[var(--text-heading)]">{hist.actor || "System Audit"}</span>
                               <span className="text-[var(--text-muted)]">{formatDate(hist.timestamp)}</span>
                             </div>
                             <p className="text-[var(--text-secondary)] text-xs leading-relaxed">{hist.note}</p>
@@ -1277,11 +1277,11 @@ export default function CaExceptionsInbox({
           </div>
 
           {/* Drawer Actions Footer */}
-          <div className="p-4 border-t border-[var(--border)] bg-[var(--canvas)] flex items-center justify-between gap-3">
+          <div className="p-4 border-t border-[var(--border)] bg-[var(--bg-page)] flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setDocRequestModalOpen(true)}
-                className="px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--text-secondary)] font-semibold text-xs transition-colors"
+                className="px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--bg-page)] text-[var(--text-secondary)] font-semibold text-xs transition-colors"
               >
                 Request Document
               </button>
@@ -1291,7 +1291,7 @@ export default function CaExceptionsInbox({
               {selectedException.status === "RESOLVED" ? (
                 <button
                   onClick={() => setReopenModalOpen(true)}
-                  className="px-3.5 py-2 rounded-[var(--radius-control)] border border-[var(--ink)]/30 bg-[var(--panel)] hover:bg-[var(--panel)] text-[var(--hover-ink)] font-semibold text-xs transition-colors flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-[var(--radius-control)] border border-[var(--indigo-600)]/30 bg-[var(--surface-soft)] hover:bg-[var(--surface-soft)] text-[var(--indigo-700)] font-semibold text-xs transition-colors flex items-center gap-1.5"
                 >
                   <RotateCcw size={13} />
                   <span>Reopen Exception</span>
@@ -1299,7 +1299,7 @@ export default function CaExceptionsInbox({
               ) : (
                 <button
                   onClick={() => setResolveModalOpen(true)}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-semibold text-xs transition-all flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white font-semibold text-xs transition-all flex items-center gap-1.5"
                 >
                   <CheckCircle2 size={14} />
                   <span>Mark as Resolved</span>
@@ -1314,13 +1314,13 @@ export default function CaExceptionsInbox({
           FILTER DRAWER / MODAL (Req 3 Customer Type Filters)
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {filterDrawerOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex justify-end animate-fadeIn">
+        <div className="fixed inset-0 z-50 bg-[var(--navy-800)]/40 backdrop-blur-xs flex justify-end animate-fadeIn">
           <div className="w-full max-w-sm bg-white h-full shadow-2xl p-6 flex flex-col justify-between animate-slideLeft">
             <div className="space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-[var(--border)]">
                 <div className="flex items-center gap-2">
-                  <Filter size={18} className="text-[var(--ink)]" />
-                  <h3 className="font-bold text-[var(--ink)] text-base">Filter Exceptions</h3>
+                  <Filter size={18} className="text-[var(--text-heading)]" />
+                  <h3 className="font-bold text-[var(--text-heading)] text-base">Filter Exceptions</h3>
                 </div>
                 <button onClick={() => setFilterDrawerOpen(false)} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)]">
                   <X size={18} />
@@ -1329,7 +1329,7 @@ export default function CaExceptionsInbox({
 
               {/* Customer Type Multi-Select (Req 3) */}
               <div className="space-y-2.5">
-                <label className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
+                <label className="text-xs font-bold text-[var(--text-heading)] uppercase tracking-wider">
                   Customer Type
                 </label>
                 <div className="space-y-2">
@@ -1343,7 +1343,7 @@ export default function CaExceptionsInbox({
                     return (
                       <label
                         key={ct.id}
-                        className="flex items-center justify-between p-2 rounded-lg hover:bg-[var(--canvas)] cursor-pointer border border-transparent hover:border-[var(--border)] transition-colors"
+                        className="flex items-center justify-between p-2 rounded-lg hover:bg-[var(--bg-page)] cursor-pointer border border-transparent hover:border-[var(--border)] transition-colors"
                       >
                         <div className="flex items-center gap-2.5">
                           <input
@@ -1358,9 +1358,9 @@ export default function CaExceptionsInbox({
                                 setCustomerTypeFilters([...customerTypeFilters, ct.id]);
                               }
                             }}
-                            className="w-4 h-4 rounded-sm border-[var(--border)] text-[var(--ink)] focus:ring-[var(--ink)] cursor-pointer"
+                            className="w-4 h-4 rounded-sm border-[var(--border)] text-[var(--text-heading)] focus:ring-[var(--indigo-600)] cursor-pointer"
                           />
-                          <span className="text-xs font-semibold text-[var(--ink)]">{ct.label}</span>
+                          <span className="text-xs font-semibold text-[var(--text-heading)]">{ct.label}</span>
                         </div>
                         <span className="text-xs font-bold text-[var(--text-muted)]">
                           {ct.count}
@@ -1373,11 +1373,11 @@ export default function CaExceptionsInbox({
 
               {/* Status Filter */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">Status</label>
+                <label className="text-xs font-bold text-[var(--text-heading)] uppercase tracking-wider">Status</label>
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="w-full text-xs font-medium bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] p-2.5 focus:outline-hidden focus:ring-2 focus:ring-[var(--ink)]"
+                  className="w-full text-xs font-medium bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] p-2.5 focus:outline-hidden focus:ring-2 focus:ring-[var(--indigo-600)]"
                 >
                   <option value="ALL">All Statuses</option>
                   <option value="OPEN">Open</option>
@@ -1389,19 +1389,19 @@ export default function CaExceptionsInbox({
 
               {/* Date Range */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">Date Range</label>
+                <label className="text-xs font-bold text-[var(--text-heading)] uppercase tracking-wider">Date Range</label>
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     type="date"
                     value={dateRange.start}
                     onChange={(e) => setDateRange({ ...dateRange, start: e.target.value })}
-                    className="p-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                    className="p-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--bg-page)]"
                   />
                   <input
                     type="date"
                     value={dateRange.end}
                     onChange={(e) => setDateRange({ ...dateRange, end: e.target.value })}
-                    className="p-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                    className="p-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--bg-page)]"
                   />
                 </div>
               </div>
@@ -1417,7 +1417,7 @@ export default function CaExceptionsInbox({
                   setAmountRange({ min: "", max: "" });
                   setFilterDrawerOpen(false);
                 }}
-                className="text-xs text-[var(--text-secondary)] hover:text-[var(--ink)] font-semibold"
+                className="text-xs text-[var(--text-secondary)] hover:text-[var(--indigo-600)] font-semibold"
               >
                 Reset All
               </button>
@@ -1427,7 +1427,7 @@ export default function CaExceptionsInbox({
                   setPage(1);
                   loadExceptions();
                 }}
-                className="px-4 py-2 bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors"
+                className="px-4 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors"
               >
                 Apply Filters
               </button>
@@ -1440,14 +1440,14 @@ export default function CaExceptionsInbox({
           MODAL: MARK AS RESOLVED
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {resolveModalOpen && selectedException && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[var(--navy-800)]/40 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white max-w-md w-full rounded-[var(--radius-panel)] shadow-2xl p-6 space-y-4 animate-scaleUp">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--text-secondary)] grid place-items-center">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-secondary)] grid place-items-center">
                 <CheckCircle2 size={22} />
               </div>
               <div>
-                <h3 className="font-bold text-[var(--ink)] text-base">Mark as Resolved</h3>
+                <h3 className="font-bold text-[var(--text-heading)] text-base">Mark as Resolved</h3>
                 <p className="text-xs text-[var(--text-secondary)]">Record resolution for {selectedException.referenceNumber}</p>
               </div>
             </div>
@@ -1459,21 +1459,21 @@ export default function CaExceptionsInbox({
                 placeholder="Explain how the variance was addressed (e.g. Rate adjustment in October return, credit note issued, etc.)..."
                 value={resolveReason}
                 onChange={(e) => setResolveReason(e.target.value)}
-                className="w-full p-2.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)] resize-none"
+                className="w-full p-2.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] resize-none"
               />
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 onClick={() => setResolveModalOpen(false)}
-                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition-colors"
+                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleMarkResolved}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
               >
                 {actionLoading ? "Resolving..." : "Confirm Resolution"}
               </button>
@@ -1486,14 +1486,14 @@ export default function CaExceptionsInbox({
           MODAL: REOPEN EXCEPTION
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {reopenModalOpen && selectedException && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[var(--navy-800)]/40 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white max-w-md w-full rounded-[var(--radius-panel)] shadow-2xl p-6 space-y-4 animate-scaleUp">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--ink)] grid place-items-center">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] grid place-items-center">
                 <RotateCcw size={22} />
               </div>
               <div>
-                <h3 className="font-bold text-[var(--ink)] text-base">Reopen Exception</h3>
+                <h3 className="font-bold text-[var(--text-heading)] text-base">Reopen Exception</h3>
                 <p className="text-xs text-[var(--text-secondary)]">Reopen {selectedException.referenceNumber} for review</p>
               </div>
             </div>
@@ -1505,21 +1505,21 @@ export default function CaExceptionsInbox({
                 placeholder="State why this exception requires reopened scrutiny..."
                 value={reopenReason}
                 onChange={(e) => setReopenReason(e.target.value)}
-                className="w-full p-2.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)] resize-none"
+                className="w-full p-2.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] resize-none"
               />
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 onClick={() => setReopenModalOpen(false)}
-                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition-colors"
+                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleReopen}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
               >
                 {actionLoading ? "Reopening..." : "Reopen Exception"}
               </button>
@@ -1532,14 +1532,14 @@ export default function CaExceptionsInbox({
           MODAL: REQUEST DOCUMENT
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {docRequestModalOpen && selectedException && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[var(--navy-800)]/40 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white max-w-md w-full rounded-[var(--radius-panel)] shadow-2xl p-6 space-y-4 animate-scaleUp">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--ink)] grid place-items-center">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] grid place-items-center">
                 <FileText size={22} />
               </div>
               <div>
-                <h3 className="font-bold text-[var(--ink)] text-base">Request Supporting Document</h3>
+                <h3 className="font-bold text-[var(--text-heading)] text-base">Request Supporting Document</h3>
                 <p className="text-xs text-[var(--text-secondary)]">Request missing voucher for {selectedException.referenceNumber}</p>
               </div>
             </div>
@@ -1550,7 +1550,7 @@ export default function CaExceptionsInbox({
                 <select
                   value={docRequestForm.documentType}
                   onChange={(e) => setDocRequestForm({ ...docRequestForm, documentType: e.target.value })}
-                  className="w-full p-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)]"
+                  className="w-full p-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)]"
                 >
                   <option value="Tax Invoice Voucher">Tax Invoice Voucher</option>
                   <option value="Letter of Undertaking (LUT)">Letter of Undertaking (LUT)</option>
@@ -1575,14 +1575,14 @@ export default function CaExceptionsInbox({
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 onClick={() => setDocRequestModalOpen(false)}
-                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition-colors"
+                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleRequestDocument}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
               >
                 {actionLoading ? "Requesting..." : "Send Request"}
               </button>
@@ -1595,14 +1595,14 @@ export default function CaExceptionsInbox({
           MODAL: RE-CLASSIFY CUSTOMER TYPE (B2B, B2C, SEZ)
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {reclassifyModalOpen && selectedException && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[var(--navy-800)]/40 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white max-w-md w-full rounded-[var(--radius-panel)] shadow-2xl p-6 space-y-4 animate-scaleUp">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--ink)] grid place-items-center">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--bg-page)] text-[var(--text-heading)] grid place-items-center">
                 <Briefcase size={22} />
               </div>
               <div>
-                <h3 className="font-bold text-[var(--ink)] text-base">Update Customer Classification</h3>
+                <h3 className="font-bold text-[var(--text-heading)] text-base">Update Customer Classification</h3>
                 <p className="text-xs text-[var(--text-secondary)]">Statutory GST reporting classification</p>
               </div>
             </div>
@@ -1613,7 +1613,7 @@ export default function CaExceptionsInbox({
                 <select
                   value={reclassifyForm.customerType}
                   onChange={(e) => setReclassifyForm({ ...reclassifyForm, customerType: e.target.value })}
-                  className="w-full p-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] font-medium"
+                  className="w-full p-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] font-medium"
                 >
                   <option value="B2B">B2B — Business-to-Business (Registered)</option>
                   <option value="B2C">B2C — Business-to-Consumer (Retail)</option>
@@ -1628,7 +1628,7 @@ export default function CaExceptionsInbox({
                   <select
                     value={reclassifyForm.sezTaxTreatment}
                     onChange={(e) => setReclassifyForm({ ...reclassifyForm, sezTaxTreatment: e.target.value })}
-                    className="w-full p-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)]"
+                    className="w-full p-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)]"
                   >
                     <option value="WITH_PAYMENT">With Payment of IGST</option>
                     <option value="WITHOUT_PAYMENT_UNDER_LUT">Without Payment of IGST under LUT / Bond</option>
@@ -1651,14 +1651,14 @@ export default function CaExceptionsInbox({
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 onClick={() => setReclassifyModalOpen(false)}
-                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition-colors"
+                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleReclassify}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
               >
                 {actionLoading ? "Updating..." : "Save Classification"}
               </button>

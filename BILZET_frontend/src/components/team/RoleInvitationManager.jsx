@@ -274,14 +274,14 @@ export default function RoleInvitationManager() {
       {/* Action Header & Sub-Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-[var(--radius-control)] border border-[var(--border)]">
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 p-1 bg-[var(--canvas)] rounded-lg border border-[var(--border)]">
+          <div className="flex items-center gap-1.5 p-1 bg-[var(--bg-page)] rounded-lg border border-[var(--border)]">
             <button
               type="button"
               onClick={() => setSubTab("invitations")}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer ${
                 subTab === "invitations"
-                  ? "bg-white text-[var(--ink)] border border-[var(--border)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                  ? "bg-white text-[var(--text-heading)] border border-[var(--border)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
               }`}
             >
               <Mail size={14} />
@@ -292,8 +292,8 @@ export default function RoleInvitationManager() {
               onClick={() => setSubTab("members")}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer ${
                 subTab === "members"
-                  ? "bg-white text-[var(--ink)] border border-[var(--border)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                  ? "bg-white text-[var(--text-heading)] border border-[var(--border)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
               }`}
             >
               <Users size={14} />
@@ -308,7 +308,7 @@ export default function RoleInvitationManager() {
             type="button"
             onClick={loadData}
             disabled={loading}
-            className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] border border-[var(--border)] transition cursor-pointer"
+            className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)] border border-[var(--border)] transition cursor-pointer"
             title="Refresh list"
           >
             <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
@@ -316,7 +316,7 @@ export default function RoleInvitationManager() {
           <button
             type="button"
             onClick={() => setShowInviteModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white text-xs font-bold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white text-xs font-bold transition cursor-pointer"
           >
             <Plus size={15} />
             <span>Invite Team Member</span>
@@ -329,19 +329,19 @@ export default function RoleInvitationManager() {
         <div
           className={`p-3.5 rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-between gap-2.5 ${
             feedback.type === "success"
-              ? "bg-[var(--panel)] text-[var(--ink)] border border-[var(--border)]"
+              ? "bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--border)]"
               : feedback.type === "error"
-              ? "bg-[var(--paper)] text-[var(--ink)] border border-[var(--ink)]"
-              : "bg-[var(--panel)] text-[var(--hover-ink)] border border-[var(--ink)]/30"
+              ? "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--indigo-600)]"
+              : "bg-[var(--surface-soft)] text-[var(--indigo-700)] border border-[var(--indigo-600)]/30"
           }`}
         >
           <div className="flex items-center gap-2">
             {feedback.type === "success" ? (
               <CheckCircle2 size={16} className="text-[var(--text-secondary)] shrink-0" />
             ) : feedback.type === "error" ? (
-              <AlertTriangle size={16} className="text-[var(--ink)] shrink-0" />
+              <AlertTriangle size={16} className="text-[var(--text-heading)] shrink-0" />
             ) : (
-              <ShieldCheck size={16} className="text-[var(--ink)] shrink-0" />
+              <ShieldCheck size={16} className="text-[var(--text-heading)] shrink-0" />
             )}
             <span>{feedback.message}</span>
           </div>
@@ -366,8 +366,8 @@ export default function RoleInvitationManager() {
                 onClick={() => setStatusFilter(status)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   statusFilter === status
-                    ? "bg-slate-900 text-white"
-                    : "bg-white text-[var(--text-secondary)] hover:bg-[var(--canvas)] border border-[var(--border)]"
+                    ? "bg-[var(--navy-800)] text-white"
+                    : "bg-white text-[var(--text-secondary)] hover:bg-[var(--bg-page)] border border-[var(--border)]"
                 }`}
               >
                 {status}
@@ -383,7 +383,7 @@ export default function RoleInvitationManager() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={subTab === "invitations" ? "Search email, role..." : "Search members..."}
-            className="w-full pl-8 pr-3 py-1.5 text-xs bg-white rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)]"
+            className="w-full pl-8 pr-3 py-1.5 text-xs bg-white rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
           />
         </div>
       </div>
@@ -393,7 +393,7 @@ export default function RoleInvitationManager() {
         <div className="bg-white rounded-[var(--radius-control)] border border-[var(--border)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] uppercase text-[10px] tracking-wider font-bold">
+              <thead className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[var(--text-secondary)] uppercase text-[10px] tracking-wider font-bold">
                 <tr>
                   <th className="py-3 px-4">Recipient</th>
                   <th className="py-3 px-4">Role & Dept</th>
@@ -403,31 +403,31 @@ export default function RoleInvitationManager() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[var(--border)]">
                 {loading && invitations.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-[var(--text-muted)]">
-                      <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-[var(--ink)]" />
+                      <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-[var(--text-heading)]" />
                       Loading invitations…
                     </td>
                   </tr>
                 ) : filteredInvitations.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-[var(--text-muted)]">
-                      <Mail size={24} className="mx-auto mb-2 text-slate-300" />
+                      <Mail size={24} className="mx-auto mb-2 text-[var(--text-muted)]" />
                       No role invitations found matching filter.
                     </td>
                   </tr>
                 ) : (
                   filteredInvitations.map((inv) => (
-                    <tr key={inv.id} className="hover:bg-[var(--canvas)] transition">
+                    <tr key={inv.id} className="hover:bg-[var(--bg-page)] transition">
                       <td className="py-3 px-4">
-                        <div className="font-bold text-[var(--ink)]">{inv.name || inv.recipientEmail}</div>
+                        <div className="font-bold text-[var(--text-heading)]">{inv.name || inv.recipientEmail}</div>
                         <div className="text-[11px] font-mono text-[var(--text-muted)]">{inv.recipientEmail}</div>
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center text-[10px] font-extrabold ${ inv.role === "MANAGER" ? "text-[var(--ink)]" : inv.role === "CA" ? "text-[var(--ink)]" : "text-[var(--ink)]" }`}
+                          className={`inline-flex items-center text-[10px] font-extrabold ${ inv.role === "MANAGER" ? "text-[var(--text-heading)]" : inv.role === "CA" ? "text-[var(--text-heading)]" : "text-[var(--text-heading)]" }`}
                         >
                           {inv.role}
                         </span>
@@ -440,14 +440,14 @@ export default function RoleInvitationManager() {
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`text-[10px] font-semibold ${ inv.deliveryStatus === "SENT" ? "text-[var(--ink)]" : "text-[var(--text-secondary)]" }`}
+                          className={`text-[10px] font-semibold ${ inv.deliveryStatus === "SENT" ? "text-[var(--text-heading)]" : "text-[var(--text-secondary)]" }`}
                         >
                           {inv.deliveryStatus === "SENT" ? "Email Delivered" : "In-App Only"}
                         </span>
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center gap-1 text-[10px] font-bold ${ inv.status === "PENDING" ? "text-[var(--ink)]" : inv.status === "ACCEPTED" ? "text-[var(--ink)]" : inv.status === "REJECTED" ? "text-[var(--ink)]" : "text-[var(--text-secondary)]" }`}
+                          className={`inline-flex items-center gap-1 text-[10px] font-bold ${ inv.status === "PENDING" ? "text-[var(--text-heading)]" : inv.status === "ACCEPTED" ? "text-[var(--text-heading)]" : inv.status === "REJECTED" ? "text-[var(--text-heading)]" : "text-[var(--text-secondary)]" }`}
                         >
                           {inv.status === "PENDING" && <Clock size={10} />}
                           {inv.status === "ACCEPTED" && <CheckCircle2 size={10} />}
@@ -465,7 +465,7 @@ export default function RoleInvitationManager() {
                               <button
                                 type="button"
                                 onClick={() => handleCopyLink(inv)}
-                                className="p-1.5 rounded-md hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:text-[var(--ink)] transition cursor-pointer"
+                                className="p-1.5 rounded-md hover:bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition cursor-pointer"
                                 title="Copy Registration Link"
                               >
                                 {copiedId === inv.id ? (
@@ -478,7 +478,7 @@ export default function RoleInvitationManager() {
                                 type="button"
                                 onClick={() => handleResend(inv.id)}
                                 disabled={actionLoadingId === inv.id}
-                                className="p-1.5 rounded-md hover:bg-[var(--panel)] text-[var(--text-secondary)] hover:text-[var(--ink)] transition cursor-pointer disabled:opacity-50"
+                                className="p-1.5 rounded-md hover:bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition cursor-pointer disabled:opacity-50"
                                 title="Resend invitation & notification"
                               >
                                 <Send size={14} className={actionLoadingId === inv.id ? "animate-spin" : ""} />
@@ -487,7 +487,7 @@ export default function RoleInvitationManager() {
                                 type="button"
                                 onClick={() => handleRevoke(inv.id)}
                                 disabled={actionLoadingId === inv.id}
-                                className="p-1.5 rounded-md hover:bg-[var(--paper)] text-[var(--text-secondary)] hover:text-[var(--ink)] transition cursor-pointer disabled:opacity-50"
+                                className="p-1.5 rounded-md hover:bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition cursor-pointer disabled:opacity-50"
                                 title="Revoke invitation"
                               >
                                 <Trash2 size={14} />
@@ -511,7 +511,7 @@ export default function RoleInvitationManager() {
         <div className="bg-white rounded-[var(--radius-control)] border border-[var(--border)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] uppercase text-[10px] tracking-wider font-bold">
+              <thead className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[var(--text-secondary)] uppercase text-[10px] tracking-wider font-bold">
                 <tr>
                   <th className="py-3 px-4">Team Member</th>
                   <th className="py-3 px-4">Role</th>
@@ -521,33 +521,33 @@ export default function RoleInvitationManager() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[var(--border)]">
                 {loading && members.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-[var(--text-muted)]">
-                      <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-[var(--ink)]" />
+                      <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-[var(--text-heading)]" />
                       Loading active store members…
                     </td>
                   </tr>
                 ) : filteredMembers.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-[var(--text-muted)]">
-                      <Users size={24} className="mx-auto mb-2 text-slate-300" />
+                      <Users size={24} className="mx-auto mb-2 text-[var(--text-muted)]" />
                       No members found in this store workspace.
                     </td>
                   </tr>
                 ) : (
                   filteredMembers.map((m) => (
-                    <tr key={m.id} className="hover:bg-[var(--canvas)] transition">
+                    <tr key={m.id} className="hover:bg-[var(--bg-page)] transition">
                       <td className="py-3 px-4">
-                        <div className="font-bold text-[var(--ink)]">
+                        <div className="font-bold text-[var(--text-heading)]">
                           {m.user?.name || m.user?.email || "Store Member"}
                         </div>
                         <div className="text-[11px] font-mono text-[var(--text-muted)]">{m.user?.email}</div>
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center text-[10px] font-extrabold ${ m.role === "MANAGER" ? "text-[var(--ink)]" : m.role === "CA" ? "text-[var(--ink)]" : "text-[var(--ink)]" }`}
+                          className={`inline-flex items-center text-[10px] font-extrabold ${ m.role === "MANAGER" ? "text-[var(--text-heading)]" : m.role === "CA" ? "text-[var(--text-heading)]" : "text-[var(--text-heading)]" }`}
                         >
                           {m.role}
                         </span>
@@ -557,7 +557,7 @@ export default function RoleInvitationManager() {
                         {m.designation && <span className="text-[var(--text-muted)]"> • {m.designation}</span>}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--text-heading)]">
                           <CheckCircle2 size={10} />
                           {m.status}
                         </span>
@@ -576,7 +576,7 @@ export default function RoleInvitationManager() {
                               setNewRole(m.role);
                               setNewDept(m.department || "");
                             }}
-                            className="p-1.5 rounded-md hover:bg-[var(--panel)] text-[var(--text-secondary)] hover:text-[var(--ink)] transition cursor-pointer"
+                            className="p-1.5 rounded-md hover:bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition cursor-pointer"
                             title="Edit role & permissions"
                           >
                             <Edit2 size={14} />
@@ -585,7 +585,7 @@ export default function RoleInvitationManager() {
                             type="button"
                             onClick={() => handleRemoveMember(m)}
                             disabled={actionLoadingId === m.id}
-                            className="p-1.5 rounded-md hover:bg-[var(--paper)] text-[var(--text-secondary)] hover:text-[var(--ink)] transition cursor-pointer disabled:opacity-50"
+                            className="p-1.5 rounded-md hover:bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition cursor-pointer disabled:opacity-50"
                             title="Deactivate / Remove Member"
                           >
                             <Trash2 size={14} />
@@ -603,15 +603,15 @@ export default function RoleInvitationManager() {
 
       {/* Invite Member Modal */}
       {showInviteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--indigo-600)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] max-w-lg w-full p-6 shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-4 border-b border-[var(--border)]">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[var(--panel)] text-[var(--ink)] flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-[var(--surface-soft)] text-[var(--text-heading)] flex items-center justify-center font-bold">
                   <Mail size={16} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[var(--ink)]">Invite Team Member</h3>
+                  <h3 className="text-sm font-bold text-[var(--text-heading)]">Invite Team Member</h3>
                   <p className="text-[11px] text-[var(--text-muted)]">
                     Send a role invitation to join this business store
                   </p>
@@ -629,7 +629,7 @@ export default function RoleInvitationManager() {
             <form onSubmit={handleSendInvite} className="mt-4 space-y-4 text-xs">
               <div>
                 <label className="block font-semibold text-[var(--text-secondary)] mb-1">
-                  Recipient Email Address <span className="text-[var(--ink)]">*</span>
+                  Recipient Email Address <span className="text-[var(--text-heading)]">*</span>
                 </label>
                 <input
                   type="email"
@@ -637,7 +637,7 @@ export default function RoleInvitationManager() {
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="colleague@example.com"
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)]"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
                 />
                 <p className="text-[10px] text-[var(--text-muted)] mt-1">
                   If they already have an account or register later, the invitation will be linked
@@ -653,17 +653,17 @@ export default function RoleInvitationManager() {
                     value={inviteName}
                     onChange={(e) => setInviteName(e.target.value)}
                     placeholder="e.g. Ramesh Kumar"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
                   />
                 </div>
                 <div>
                   <label className="block font-semibold text-[var(--text-secondary)] mb-1">
-                    Assigned Role <span className="text-[var(--ink)]">*</span>
+                    Assigned Role <span className="text-[var(--text-heading)]">*</span>
                   </label>
                   <select
                     value={inviteRole}
                     onChange={(e) => setInviteRole(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)] font-bold"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] font-bold"
                   >
                     <option value="CASHIER">Cashier (Billing & POS Counter)</option>
                     <option value="STAFF">Staff (Operations & Inventory)</option>
@@ -691,7 +691,7 @@ export default function RoleInvitationManager() {
                     value={inviteDept}
                     onChange={(e) => setInviteDept(e.target.value)}
                     placeholder="e.g. Billing Counter"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
                   />
                 </div>
                 <div>
@@ -701,7 +701,7 @@ export default function RoleInvitationManager() {
                     value={inviteDesignation}
                     onChange={(e) => setInviteDesignation(e.target.value)}
                     placeholder="e.g. Senior Cashier"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
                   />
                 </div>
               </div>
@@ -713,7 +713,7 @@ export default function RoleInvitationManager() {
                   value={inviteMessage}
                   onChange={(e) => setInviteMessage(e.target.value)}
                   placeholder="Welcome to our Bilzet store team! Please accept your role."
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)] resize-none"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] resize-none"
                 />
               </div>
 
@@ -721,14 +721,14 @@ export default function RoleInvitationManager() {
                 <button
                   type="button"
                   onClick={() => setShowInviteModal(false)}
-                  className="px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white font-bold transition disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white font-bold transition disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? <RefreshCw size={14} className="animate-spin" /> : <Send size={14} />}
                   <span>Dispatch Invitation</span>
@@ -741,10 +741,10 @@ export default function RoleInvitationManager() {
 
       {/* Edit Member Modal */}
       {editingMember && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--indigo-600)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] max-w-md w-full p-6 shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
-              <h3 className="text-sm font-bold text-[var(--ink)]">Edit Member Role</h3>
+              <h3 className="text-sm font-bold text-[var(--text-heading)]">Edit Member Role</h3>
               <button
                 type="button"
                 onClick={() => setEditingMember(null)}
@@ -757,7 +757,7 @@ export default function RoleInvitationManager() {
             <form onSubmit={handleUpdateMemberRole} className="mt-4 space-y-4 text-xs">
               <div>
                 <span className="block text-[var(--text-secondary)] mb-0.5">Member</span>
-                <span className="font-bold text-[var(--ink)]">
+                <span className="font-bold text-[var(--text-heading)]">
                   {editingMember.user?.name || editingMember.user?.email}
                 </span>
                 <span className="block font-mono text-[11px] text-[var(--text-muted)]">
@@ -770,7 +770,7 @@ export default function RoleInvitationManager() {
                 <select
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-white font-bold focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)]"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-white font-bold focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
                 >
                   <option value="CASHIER">Cashier (Billing & POS Counter)</option>
                   <option value="STAFF">Staff (Operations & Inventory)</option>
@@ -787,7 +787,7 @@ export default function RoleInvitationManager() {
                   value={newDept}
                   onChange={(e) => setNewDept(e.target.value)}
                   placeholder="e.g. Inventory Management"
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)]"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
                 />
               </div>
 
@@ -795,14 +795,14 @@ export default function RoleInvitationManager() {
                 <button
                   type="button"
                   onClick={() => setEditingMember(null)}
-                  className="px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white font-bold transition disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white font-bold transition disabled:opacity-50 cursor-pointer"
                 >
                   {submitting && <RefreshCw size={14} className="animate-spin" />}
                   <span>Save Role</span>

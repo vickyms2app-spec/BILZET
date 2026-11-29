@@ -503,14 +503,14 @@ export default function Dashboard() {
           desc: `₹${amt.toLocaleString("en-IN")} • ${cust}`,
           time: dateStr,
           icon: FileText,
-          color: "bg-[var(--paper)] text-[var(--ink)] border-[var(--border)]",
+          color: "bg-[var(--surface)] text-[var(--text-heading)] border-[var(--border)]",
           status: (sale.paymentStatus || "PAID").toUpperCase(),
           statusBadge:
             sale.paymentStatus === "PAID"
-              ? "bg-[var(--panel)] text-[var(--hover-ink)]"
+              ? "bg-[var(--surface-soft)] text-[var(--indigo-700)]"
               : sale.paymentStatus === "PARTIALLY_PAID"
-                ? "bg-[var(--paper)] text-[var(--ink)] border border-[var(--border-strong)]"
-                : "bg-[var(--paper)] text-[var(--ink)]",
+                ? "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--border-strong)]"
+                : "bg-[var(--surface)] text-[var(--text-heading)]",
         });
       });
     }
@@ -523,9 +523,9 @@ export default function Dashboard() {
         desc: `Only ${lowStockItem.stock} ${lowStockItem.unit || "units"} remaining in catalog`,
         time: "1 hour ago",
         icon: AlertTriangle,
-        color: "bg-[var(--paper)] text-[var(--ink)] border-[var(--border-strong)]",
+        color: "bg-[var(--surface)] text-[var(--text-heading)] border-[var(--border-strong)]",
         status: "LOW STOCK",
-        statusBadge: "bg-[var(--paper)] text-[var(--ink)]",
+        statusBadge: "bg-[var(--surface)] text-[var(--text-heading)]",
       });
     }
 
@@ -536,9 +536,9 @@ export default function Dashboard() {
         desc: "₹25,000.00 from Sri Murugan Stores via NEFT",
         time: "42 mins ago",
         icon: CheckCircle2,
-        color: "bg-[var(--panel)] text-[var(--ink)] border-[var(--ink)]/30",
+        color: "bg-[var(--surface-soft)] text-[var(--text-heading)] border-[var(--indigo-600)]/30",
         status: "SETTLED",
-        statusBadge: "bg-[var(--panel)] text-[var(--hover-ink)]",
+        statusBadge: "bg-[var(--surface-soft)] text-[var(--indigo-700)]",
       },
       {
         id: "act-gstr",
@@ -546,9 +546,9 @@ export default function Dashboard() {
         desc: "142 invoices matched with ITC portal, ₹36,400 confirmed",
         time: "2 hours ago",
         icon: ShieldCheck,
-        color: "bg-[var(--paper)] text-[var(--ink)] border-[var(--border)]",
+        color: "bg-[var(--surface)] text-[var(--text-heading)] border-[var(--border)]",
         status: "MATCHED",
-        statusBadge: "bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)]",
+        statusBadge: "bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)]",
       },
       {
         id: "act-purchase",
@@ -556,9 +556,9 @@ export default function Dashboard() {
         desc: "₹18,500.00 from ITC Agrotech • Stock updated",
         time: "4 hours ago",
         icon: ShoppingBag,
-        color: "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)]",
+        color: "bg-[var(--bg-page)] text-[var(--text-secondary)] border-[var(--border)]",
         status: "PURCHASE",
-        statusBadge: "bg-[var(--canvas)] text-[var(--text-secondary)] border border-[var(--border)]",
+        statusBadge: "bg-[var(--bg-page)] text-[var(--text-secondary)] border border-[var(--border)]",
       },
       {
         id: "act-ca",
@@ -566,9 +566,9 @@ export default function Dashboard() {
         desc: "Return invoices verified for Q2 filing",
         time: "Yesterday",
         icon: MessageSquare,
-        color: "bg-[var(--panel)] text-[var(--hover-ink)] border-[var(--ink)]/30",
+        color: "bg-[var(--surface-soft)] text-[var(--indigo-700)] border-[var(--indigo-600)]/30",
         status: "AUDIT",
-        statusBadge: "bg-[var(--panel)] text-[var(--hover-ink)]",
+        statusBadge: "bg-[var(--surface-soft)] text-[var(--indigo-700)]",
       },
     ];
 
@@ -580,15 +580,15 @@ export default function Dashboard() {
   }, [recentSales, availableProducts]);
 
   return (
-    <div className="w-full max-w-full text-[var(--ink)] space-y-5 font-sans antialiased min-w-0 overflow-hidden">
+    <div className="w-full max-w-full text-[var(--text-heading)] space-y-5 font-sans antialiased min-w-0 overflow-hidden">
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           1. HEADER & BUSINESS OVERVIEW CONTROLS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--paper)] p-4 sm:p-6 min-w-0">
+      <section className="rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 min-w-0">
         <div className="space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1">
-              <h1 className="text-xl sm:text-2xl font-semibold text-[var(--ink)] tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-semibold text-[var(--text-heading)] tracking-tight">
                 Business Overview
               </h1>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xl">
@@ -599,7 +599,7 @@ export default function Dashboard() {
             {/* Right Controls: Date Filter & Refresh */}
             <div className="flex flex-wrap items-center gap-2.5">
               {/* Date Filter Tabs */}
-              <div className="inline-flex p-1 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] max-w-full overflow-x-auto scrollbar-none">
+              <div className="inline-flex p-1 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] max-w-full overflow-x-auto scrollbar-none">
                 {[
                   { key: "today", label: "Today" },
                   { key: "yesterday", label: "Yesterday" },
@@ -614,8 +614,8 @@ export default function Dashboard() {
                     onClick={() => setDateRange(tab.key)}
                     className={`px-3 py-1 rounded-[4px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       dateRange === tab.key
-                        ? "bg-[var(--paper)] text-[var(--ink)] border border-[var(--border)] font-semibold"
-                        : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                        ? "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--border)] font-semibold"
+                        : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
                     }`}
                   >
                     {tab.label}
@@ -636,11 +636,11 @@ export default function Dashboard() {
                 type="button"
                 onClick={() => refreshAllData(true)}
                 disabled={isRefreshing}
-                className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
+                className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
                 title="Refresh All Records"
                 aria-label="Refresh All Records"
               >
-                <RefreshCw size={15} className={isRefreshing ? "animate-spin text-[var(--ink)]" : ""} />
+                <RefreshCw size={15} className={isRefreshing ? "animate-spin text-[var(--text-heading)]" : ""} />
               </button>
             </div>
           </div>
@@ -648,7 +648,7 @@ export default function Dashboard() {
           {/* Custom Date Inputs Row when Custom is Selected */}
           {dateRange === "custom" && (
             <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[var(--border)]">
-              <span className="text-xs font-semibold text-[var(--ink)] flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-[var(--text-heading)] flex items-center gap-1.5">
                 <Calendar size={14} className="text-[var(--text-secondary)]" />
                 Select Custom Period:
               </span>
@@ -658,7 +658,7 @@ export default function Dashboard() {
                   type="date"
                   value={customStartDate}
                   onChange={(e) => setCustomStartDate(e.target.value)}
-                  className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--paper)] border border-[var(--border)] text-xs font-medium text-[var(--ink)] focus:outline-none focus:border-[var(--ink)]"
+                  className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] text-xs font-medium text-[var(--text-heading)] focus:outline-none focus:border-[var(--indigo-600)]"
                 />
               </div>
               <div className="flex items-center gap-2 text-xs">
@@ -667,13 +667,13 @@ export default function Dashboard() {
                   type="date"
                   value={customEndDate}
                   onChange={(e) => setCustomEndDate(e.target.value)}
-                  className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--paper)] border border-[var(--border)] text-xs font-medium text-[var(--ink)] focus:outline-none focus:border-[var(--ink)]"
+                  className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] text-xs font-medium text-[var(--text-heading)] focus:outline-none focus:border-[var(--indigo-600)]"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => refreshAllData(true)}
-                className="px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-[var(--paper)] text-xs font-semibold transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-[var(--surface)] text-xs font-semibold transition-colors cursor-pointer"
               >
                 Apply Range
               </button>
@@ -686,54 +686,54 @@ export default function Dashboard() {
           2. KEY NUMBERS: FOUR PRIMARY FINANCIAL KPI CARDS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
-        {/* Card 1: Total Sales */}
-        <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
+        {/* Card 1: Total Sales (Featured Gradient) */}
+        <div className="card-featured p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-white/15 text-[var(--on-navy)] border border-white/20 flex items-center justify-center">
               <TrendingUp size={18} />
             </div>
           </div>
 
           <div className="space-y-0.5">
-            <p className="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
+            <p className="text-xs font-medium text-[var(--on-navy-muted)] uppercase tracking-wider">
               Total Sales
             </p>
-            <h3 className="text-2xl font-semibold text-[var(--ink)] tabular-nums tracking-tight">
+            <h3 className="text-2xl font-semibold text-[var(--on-navy)] tabular-nums tracking-tight">
               {formatCurrencyINR(data?.rangeSales ?? (dateRange === "today" ? data?.todaySales ?? 0 : 0))}
             </h3>
           </div>
 
-          <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
+          <div className="pt-2 border-t border-white/20 flex items-center justify-between text-xs text-[var(--on-navy-muted)]">
             <span className="tabular-nums">Realized: {formatCurrencyINR(data?.rangeRevenue ?? (dateRange === "today" ? data?.todayRevenue ?? 0 : 0))}</span>
           </div>
         </div>
 
-        {/* Card 2: Net Profit */}
-        <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
+        {/* Card 2: Net Profit (Featured Gradient) */}
+        <div className="card-featured p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-white/15 text-[var(--on-navy)] border border-white/20 flex items-center justify-center">
               <Sparkles size={18} />
             </div>
           </div>
 
           <div className="space-y-0.5">
-            <p className="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
+            <p className="text-xs font-medium text-[var(--on-navy-muted)] uppercase tracking-wider">
               Net Profit
             </p>
-            <h3 className="text-2xl font-semibold text-[var(--ink)] tabular-nums tracking-tight">
+            <h3 className="text-2xl font-semibold text-[var(--on-navy)] tabular-nums tracking-tight">
               {formatCurrencyINR(data?.rangeProfit ?? (dateRange === "today" ? data?.todayProfit ?? 0 : 0))}
             </h3>
           </div>
 
-          <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
+          <div className="pt-2 border-t border-white/20 flex items-center justify-between text-xs text-[var(--on-navy-muted)]">
             <span className="tabular-nums">AOV: {formatCurrencyINR(data?.averageOrderValue ?? 0)}</span>
           </div>
         </div>
 
         {/* Card 3: Receivables (Khata) */}
-        <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
+        <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--ink)] border border-[var(--border-strong)] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--border-strong)] flex items-center justify-center">
               <CreditCard size={18} />
             </div>
           </div>
@@ -742,7 +742,7 @@ export default function Dashboard() {
             <p className="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
               Total Receivables
             </p>
-            <h3 className="text-2xl font-semibold text-[var(--ink)] tabular-nums tracking-tight">
+            <h3 className="text-2xl font-semibold text-[var(--text-heading)] tabular-nums tracking-tight">
               {formatCurrencyINR(data?.pendingPayments ?? 0)}
             </h3>
           </div>
@@ -752,7 +752,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => nav("/customers")}
-              className="font-semibold text-[var(--ink)] hover:underline cursor-pointer"
+              className="font-semibold text-[var(--text-heading)] hover:underline cursor-pointer"
             >
               View Khata →
             </button>
@@ -760,9 +760,9 @@ export default function Dashboard() {
         </div>
 
         {/* Card 4: Inventory Valuation */}
-        <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
+        <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center">
               <Boxes size={18} />
             </div>
           </div>
@@ -771,7 +771,7 @@ export default function Dashboard() {
             <p className="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
               Inventory Value
             </p>
-            <h3 className="text-2xl font-semibold text-[var(--ink)] tabular-nums tracking-tight">
+            <h3 className="text-2xl font-semibold text-[var(--text-heading)] tabular-nums tracking-tight">
               {formatCurrencyINR(data?.inventoryValuation ?? 0)}
             </h3>
           </div>
@@ -781,7 +781,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => nav("/inventory")}
-              className="font-semibold text-[var(--ink)] hover:underline cursor-pointer"
+              className="font-semibold text-[var(--text-heading)] hover:underline cursor-pointer"
             >
               Restock →
             </button>
@@ -794,10 +794,10 @@ export default function Dashboard() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 min-w-0">
         {/* Section B: Sales Performance Chart (Col 8) */}
-        <div className="lg:col-span-8 bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 space-y-5 min-w-0">
+        <div className="lg:col-span-8 bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 space-y-5 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
+              <h2 className="text-base sm:text-lg font-semibold text-[var(--text-heading)]">
                 Sales Performance
               </h2>
               <p className="text-xs text-[var(--text-secondary)]">
@@ -807,14 +807,14 @@ export default function Dashboard() {
 
             <div className="flex items-center gap-2 flex-wrap">
               {/* Chart Metric Filter */}
-              <div className="flex items-center gap-1 p-1 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs">
+              <div className="flex items-center gap-1 p-1 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] text-xs">
                 <button
                   type="button"
                   onClick={() => setChartMetric("all")}
                   className={`px-2.5 py-1 rounded-[4px] font-medium transition-colors cursor-pointer ${
                     chartMetric === "all"
-                      ? "bg-[var(--paper)] text-[var(--ink)] border border-[var(--border)] font-semibold"
-                      : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                      ? "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--border)] font-semibold"
+                      : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
                   }`}
                 >
                   All Metrics
@@ -824,8 +824,8 @@ export default function Dashboard() {
                   onClick={() => setChartMetric("sales")}
                   className={`px-2.5 py-1 rounded-[4px] font-medium transition-colors cursor-pointer ${
                     chartMetric === "sales"
-                      ? "bg-[var(--paper)] text-[var(--ink)] border border-[var(--border)] font-semibold"
-                      : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                      ? "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--border)] font-semibold"
+                      : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
                   }`}
                 >
                   Sales Only
@@ -835,8 +835,8 @@ export default function Dashboard() {
                   onClick={() => setChartMetric("collections")}
                   className={`px-2.5 py-1 rounded-[4px] font-medium transition-colors cursor-pointer ${
                     chartMetric === "collections"
-                      ? "bg-[var(--paper)] text-[var(--ink)] border border-[var(--border)] font-semibold"
-                      : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                      ? "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--border)] font-semibold"
+                      : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
                   }`}
                 >
                   Collections
@@ -846,15 +846,15 @@ export default function Dashboard() {
               {/* Legend Chips (Monochrome Pattern/Style) */}
               <div className="hidden sm:flex items-center gap-3 text-xs text-[var(--text-secondary)]">
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#0A0A0A]" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#1F2340]" />
                   Sales
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#D4D4D8] border border-[#0A0A0A]" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#E3E6FA] border border-[#1F2340]" />
                   Collections
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-3 border-t-2 border-dashed border-[#52525B]" />
+                  <span className="w-3 border-t-2 border-dashed border-[#6B7094]" />
                   Expenses
                 </span>
               </div>
@@ -867,39 +867,39 @@ export default function Dashboard() {
               <ComposedChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <pattern id="inkHatchDashboard" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                    <rect width="6" height="6" fill="#F4F4F5" />
-                    <line x1="0" y1="0" x2="0" y2="6" stroke="#0A0A0A" strokeWidth="1.5" />
+                    <rect width="6" height="6" fill="#F8F9FE" />
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="#1F2340" strokeWidth="1.5" />
                   </pattern>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E4E4E7" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E6E8F4" />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#71717A", fontSize: 11, fontWeight: 500 }}
+                  tick={{ fill: "#6B7094", fontSize: 11, fontWeight: 500 }}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#71717A", fontSize: 11, fontWeight: 500 }}
+                  tick={{ fill: "#6B7094", fontSize: 11, fontWeight: 500 }}
                   tickFormatter={(v) => `₹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
                 />
                 <Tooltip
                   content={({ active, payload, label }) => {
                     if (!active || !payload || !payload.length) return null;
                     return (
-                      <div className="bg-[var(--paper)] text-[var(--ink)] rounded-[var(--radius-panel)] p-3 shadow-[var(--shadow-overlay)] border border-[var(--border)] text-xs space-y-1.5 min-w-[160px]">
-                        <p className="font-semibold text-[var(--ink)] border-b border-[var(--border)] pb-1">{label}</p>
+                      <div className="bg-[var(--surface)] text-[var(--text-heading)] rounded-[var(--radius-panel)] p-3 shadow-[var(--shadow-overlay)] border border-[var(--border)] text-xs space-y-1.5 min-w-[160px]">
+                        <p className="font-semibold text-[var(--text-heading)] border-b border-[var(--border)] pb-1">{label}</p>
                         {payload.map((entry, idx) => (
                           <div key={idx} className="flex items-center justify-between gap-3">
                             <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
                               <span
-                                className="w-2 h-2 rounded-sm border border-[#0A0A0A]"
-                                style={{ backgroundColor: entry.name === "sales" ? "#0A0A0A" : entry.name === "collections" ? "#D4D4D8" : "#52525B" }}
+                                className="w-2 h-2 rounded-sm border border-[#3F4BC4]"
+                                style={{ backgroundColor: entry.name === "sales" ? "#3F4BC4" : entry.name === "collections" ? "#E3E6FA" : "#6B7094" }}
                               />
                               {entry.name === "sales" ? "Sales" : entry.name === "collections" ? "Collections" : "Expenses"}
                             </span>
-                            <span className="font-semibold tabular-nums text-[var(--ink)]">
+                            <span className="font-semibold tabular-nums text-[var(--text-heading)]">
                               ₹{Number(entry.value).toLocaleString("en-IN")}
                             </span>
                           </div>
@@ -912,7 +912,7 @@ export default function Dashboard() {
                   <Bar
                     dataKey="sales"
                     name="sales"
-                    fill="#0A0A0A"
+                    fill="#3F4BC4"
                     radius={[4, 4, 0, 0]}
                     barSize={dateRange === "year" ? 14 : 24}
                   />
@@ -921,8 +921,8 @@ export default function Dashboard() {
                   <Bar
                     dataKey="collections"
                     name="collections"
-                    fill="url(#inkHatchDashboard)"
-                    stroke="#0A0A0A"
+                    fill="#E3E6FA"
+                    stroke="#5566DD"
                     strokeWidth={1}
                     radius={[4, 4, 0, 0]}
                     barSize={dateRange === "year" ? 14 : 24}
@@ -933,10 +933,10 @@ export default function Dashboard() {
                     type="monotone"
                     dataKey="expenses"
                     name="expenses"
-                    stroke="#52525B"
+                    stroke="#6B7094"
                     strokeWidth={2}
                     strokeDasharray="5 4"
-                    dot={{ r: 3.5, fill: "#52525B", stroke: "#FFFFFF", strokeWidth: 2 }}
+                    dot={{ r: 3.5, fill: "#6B7094", stroke: "#FFFFFF", strokeWidth: 2 }}
                   />
                 )}
               </ComposedChart>
@@ -945,43 +945,43 @@ export default function Dashboard() {
 
           {/* 3 Analytics Footnotes */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[var(--border)]">
-            <div className="flex items-center gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
-              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)]">
+              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <Sparkles size={15} />
               </div>
               <div>
                 <p className="text-[11px] font-medium uppercase text-[var(--text-secondary)]">Peak Sales Period</p>
-                <p className="text-xs font-semibold text-[var(--ink)]">Saturdays &amp; Festive Eves</p>
+                <p className="text-xs font-semibold text-[var(--text-heading)]">Saturdays &amp; Festive Eves</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
-              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--hover-ink)] flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)]">
+              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--indigo-700)] flex items-center justify-center shrink-0">
                 <CheckCircle2 size={15} />
               </div>
               <div>
                 <p className="text-[11px] font-medium uppercase text-[var(--text-secondary)]">Digital Payment Ratio</p>
-                <p className="text-xs font-semibold text-[var(--ink)]">68% UPI &amp; Cards • 32% Cash</p>
+                <p className="text-xs font-semibold text-[var(--text-heading)]">68% UPI &amp; Cards • 32% Cash</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
-              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)]">
+              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <BarChart3 size={15} />
               </div>
               <div>
                 <p className="text-[11px] font-medium uppercase text-[var(--text-secondary)]">Average Order Value</p>
-                <p className="text-xs font-semibold text-[var(--ink)] tabular-nums">{formatCurrencyINR(data?.averageOrderValue ?? 8773)}</p>
+                <p className="text-xs font-semibold text-[var(--text-heading)] tabular-nums">{formatCurrencyINR(data?.averageOrderValue ?? 8773)}</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Recent Activity Panel (Col 4) */}
-        <div className="lg:col-span-4 bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 space-y-4 min-w-0 flex flex-col justify-between">
+        <div className="lg:col-span-4 bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 space-y-4 min-w-0 flex flex-col justify-between">
           <div className="space-y-4">
             <div>
-              <h3 className="font-semibold text-[var(--ink)] text-base">
+              <h3 className="font-semibold text-[var(--text-heading)] text-base">
                 Recent Activity
               </h3>
               <p className="text-xs text-[var(--text-secondary)]">
@@ -993,19 +993,19 @@ export default function Dashboard() {
               {activityItems.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.id} className="flex items-start gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors">
+                  <div key={item.id} className="flex items-start gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors">
                     <div className={`w-8 h-8 rounded-[var(--radius-control)] ${item.color} border flex items-center justify-center shrink-0 mt-0.5`}>
                       <Icon size={14} />
                     </div>
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="flex items-center justify-between gap-1">
-                        <p className="text-xs font-semibold text-[var(--ink)] truncate">{item.title}</p>
+                        <p className="text-xs font-semibold text-[var(--text-heading)] truncate">{item.title}</p>
                         {item.status && (
                           <span className={`text-[11px] font-medium shrink-0 ${
                             item.status === "LOW STOCK" || item.status === "PARTIALLY_PAID"
-                              ? "text-[var(--ink)]"
+                              ? "text-[var(--text-heading)]"
                               : item.status === "UNPAID" || item.status === "OVERDUE" || item.status === "DUE"
-                              ? "text-[var(--ink)]"
+                              ? "text-[var(--text-heading)]"
                               : "text-[var(--text-secondary)]"
                           }`}>
                             {item.status}
@@ -1025,7 +1025,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => nav("/invoices")}
-              className="w-full py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] text-xs font-medium border border-[var(--border)] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+              className="w-full py-2 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--bg-page)] text-[var(--text-heading)] text-xs font-medium border border-[var(--border)] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
             >
               <span>View All Transactions &amp; Invoices</span>
               <ArrowRight size={13} />
@@ -1037,11 +1037,11 @@ export default function Dashboard() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           4. QUICK ACTIONS BAR
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="flex flex-wrap items-center gap-2.5 p-3 sm:p-4 rounded-[var(--radius-panel)] bg-[var(--paper)] border border-[var(--border)]">
+      <section className="flex flex-wrap items-center gap-2.5 p-3 sm:p-4 rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)]">
         <button
           type="button"
           onClick={() => nav("/ca-connect")}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
         >
           <BriefcaseIcon />
           <span>CA Collaboration</span>
@@ -1051,7 +1051,7 @@ export default function Dashboard() {
         <button
           type="button"
           onClick={() => setShowAddExpenseModal(true)}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
         >
           <Wallet size={15} />
           <span>Add Expense</span>
@@ -1060,7 +1060,7 @@ export default function Dashboard() {
         <button
           type="button"
           onClick={() => setShowAddCustomerModal(true)}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
         >
           <UserPlus size={15} />
           <span>Add Customer</span>
@@ -1069,7 +1069,7 @@ export default function Dashboard() {
         <button
           type="button"
           onClick={() => setShowAddProductModal(true)}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
         >
           <PackagePlus size={15} />
           <span>Add Product</span>
@@ -1078,11 +1078,11 @@ export default function Dashboard() {
         <button
           type="button"
           onClick={() => nav("/billing")}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-[var(--paper)] font-semibold text-xs sm:text-sm transition-colors cursor-pointer sm:ml-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-[var(--surface)] font-semibold text-xs sm:text-sm transition-colors cursor-pointer sm:ml-auto"
         >
           <Plus size={16} strokeWidth={2.2} />
           <span>Create Invoice</span>
-          <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-mono font-semibold text-[var(--paper)]">
+          <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-mono font-semibold text-[var(--surface)]">
             F2
           </kbd>
         </button>
@@ -1108,14 +1108,14 @@ export default function Dashboard() {
           `₹${Number(val || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
         return (
-          <section className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
+          <section className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-lg sm:text-xl font-bold text-[var(--ink)] tabular-nums">
+                  <h2 className="text-lg sm:text-xl font-bold text-[var(--text-heading)] tabular-nums">
                     GST Summary &amp; Compliance Center
                   </h2>
-                  <span className="text-[10px] font-bold text-[var(--ink)]">
+                  <span className="text-[10px] font-bold text-[var(--text-heading)]">
                     GSTIN: {storeDisplayGstin}
                   </span>
                 </div>
@@ -1130,8 +1130,8 @@ export default function Dashboard() {
                     type="button"
                     onClick={() => setGstPeriod("daily")}
                     className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer ${gstPeriod === "daily"
-                      ? "bg-[var(--ink)] text-[var(--paper)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                      ? "bg-[var(--indigo-600)] text-[var(--surface)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
                       }`}
                   >
                     Daily
@@ -1140,8 +1140,8 @@ export default function Dashboard() {
                     type="button"
                     onClick={() => setGstPeriod("monthly")}
                     className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer ${gstPeriod === "monthly"
-                      ? "bg-[var(--ink)] text-[var(--paper)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                      ? "bg-[var(--indigo-600)] text-[var(--surface)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
                       }`}
                   >
                     Monthly
@@ -1151,7 +1151,7 @@ export default function Dashboard() {
                 <button
                   type="button"
                   onClick={() => nav("/gst")}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--canvas)] text-[var(--ink)] font-bold text-xs transition cursor-pointer border border-[var(--border)]"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--bg-page)] text-[var(--text-heading)] font-bold text-xs transition cursor-pointer border border-[var(--border)]"
                 >
                   <FileSpreadsheet size={14} />
                   <span>GSTR Reports Suite</span>
@@ -1162,11 +1162,11 @@ export default function Dashboard() {
             {/* GST Key Metrics Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* 1. Total GST Collected (Net) */}
-              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--ink)] text-[var(--paper)] border border-[#0A0A0A] space-y-1">
+              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--indigo-600)] text-[var(--surface)] border border-[#1F2340] space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                   Total GST Collected
                 </span>
-                <p className="text-xl sm:text-2xl font-bold text-[var(--ink)] tabular-nums">
+                <p className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tabular-nums">
                   {fmtGst(gstData.totalGstCollected)}
                 </p>
                 <p className="text-[10px] text-[var(--text-muted)]">
@@ -1179,7 +1179,7 @@ export default function Dashboard() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                   CGST &amp; SGST (Intra-State)
                 </span>
-                <p className="text-lg sm:text-xl font-bold text-[var(--ink)] tabular-nums">
+                <p className="text-lg sm:text-xl font-bold text-[var(--text-heading)] tabular-nums">
                   {fmtGst(gstData.cgstAmount + gstData.sgstAmount)}
                 </p>
                 <p className="text-[10px] text-[var(--text-secondary)]">
@@ -1192,7 +1192,7 @@ export default function Dashboard() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                   IGST (Inter-State)
                 </span>
-                <p className="text-xl sm:text-2xl font-bold text-[var(--ink)] tabular-nums">
+                <p className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tabular-nums">
                   {fmtGst(gstData.igstAmount)}
                 </p>
                 <p className="text-[10px] text-[var(--text-secondary)]">
@@ -1201,14 +1201,14 @@ export default function Dashboard() {
               </div>
 
               {/* 4. Returns & Cancellations Adjustments */}
-              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--panel)] border border-[var(--ink)]/30 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--hover-ink)]">
+              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--indigo-600)]/30 space-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--indigo-700)]">
                   Returns &amp; Cancel Adjustments
                 </span>
-                <p className="text-xl sm:text-2xl font-bold text-[var(--hover-ink)] tabular-nums">
+                <p className="text-xl sm:text-2xl font-bold text-[var(--indigo-700)] tabular-nums">
                   {fmtGst(gstData.gstTotalAdjustments)}
                 </p>
-                <p className="text-[10px] text-[var(--hover-ink)]/80">
+                <p className="text-[10px] text-[var(--indigo-700)]/80">
                   Returns {fmtGst(gstData.gstReturnAdjustments)} • Cancelled {fmtGst(gstData.gstCancelledAdjustments)}
                 </p>
               </div>
@@ -1220,30 +1220,30 @@ export default function Dashboard() {
               <div className="lg:col-span-5 space-y-3">
                 <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--hover-ink)] flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--indigo-700)] flex items-center justify-center font-bold">
                       <CheckCircle2 size={18} />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[var(--ink)]">GSTR-1 (Outward Sales)</p>
+                      <p className="text-xs font-bold text-[var(--text-heading)]">GSTR-1 (Outward Sales)</p>
                       <p className="text-[11px] text-[var(--text-secondary)]">{gstData.activeInvoiceCount} B2B/B2C invoices in {gstPeriod === "daily" ? "today's" : "this month's"} ledger</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-[var(--ink)]">
+                  <span className="text-[10px] font-bold text-[var(--text-heading)]">
                     Ready to File
                   </span>
                 </div>
 
                 <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center font-bold">
                       <Clock size={18} />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[var(--ink)]">GSTR-3B ({gstPeriod === "daily" ? "Daily" : "Monthly"} Summary)</p>
+                      <p className="text-xs font-bold text-[var(--text-heading)]">GSTR-3B ({gstPeriod === "daily" ? "Daily" : "Monthly"} Summary)</p>
                       <p className="text-[11px] text-[var(--text-secondary)]">Net GST collected: {fmtGst(gstData.totalGstCollected)}</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-[var(--ink)]">
+                  <span className="text-[10px] font-bold text-[var(--text-heading)]">
                     Draft Prepared
                   </span>
                 </div>
@@ -1253,8 +1253,8 @@ export default function Dashboard() {
               <div className="lg:col-span-7 p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <AlertTriangle size={16} className="text-[var(--ink)]" />
-                    <h3 className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
+                    <AlertTriangle size={16} className="text-[var(--text-heading)]" />
+                    <h3 className="text-xs font-bold text-[var(--text-heading)] uppercase tracking-wider">
                       Exceptions Inbox (Audit Discrepancies)
                     </h3>
                   </div>
@@ -1265,25 +1265,25 @@ export default function Dashboard() {
 
                 <div className="space-y-2">
                   {discrepancies.length === 0 ? (
-                    <div className="p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs text-[var(--text-secondary)]">
+                    <div className="p-3 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] text-xs text-[var(--text-secondary)]">
                       No audit discrepancies flagged for this store.
                     </div>
                   ) : (
                     discrepancies.slice(0, 3).map((disc) => (
                       <div
                         key={disc.id}
-                        className="p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] flex items-center justify-between gap-3 text-xs"
+                        className="p-3 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] flex items-center justify-between gap-3 text-xs"
                       >
                         <div className="space-y-0.5 min-w-0">
-                          <p className="font-bold text-[var(--ink)] truncate">{disc.title || disc.exceptionType || "Audit Discrepancy"}</p>
+                          <p className="font-bold text-[var(--text-heading)] truncate">{disc.title || disc.exceptionType || "Audit Discrepancy"}</p>
                           <p className="text-[11px] text-[var(--text-secondary)]">
-                            {disc.vendor || disc.customerName || "Invoice"} • <span className="text-[var(--ink)] font-medium">{disc.amount || disc.severity || "Review"}</span>
+                            {disc.vendor || disc.customerName || "Invoice"} • <span className="text-[var(--text-heading)] font-medium">{disc.amount || disc.severity || "Review"}</span>
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => setSelectedDiscrepancy(disc)}
-                          className="shrink-0 px-3 py-1.5 rounded-full bg-[var(--ink)] hover:bg-black text-white font-semibold text-[11px] transition cursor-pointer"
+                          className="shrink-0 px-3 py-1.5 rounded-full bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white font-semibold text-[11px] transition cursor-pointer"
                         >
                           Review
                         </button>
@@ -1300,10 +1300,10 @@ export default function Dashboard() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           5. INVOICE & PAYMENT OVERVIEW TABLE
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
+      <section className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-lg sm:text-xl font-bold text-[var(--ink)] tabular-nums">
+            <h2 className="text-lg sm:text-xl font-bold text-[var(--text-heading)] tabular-nums">
               Invoice &amp; Payment Overview
             </h2>
             <p className="text-xs text-[var(--text-secondary)]">
@@ -1315,7 +1315,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => nav("/invoices")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--canvas)] text-[var(--ink)] font-semibold text-xs border border-[var(--border)] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--bg-page)] text-[var(--text-heading)] font-semibold text-xs border border-[var(--border)] transition cursor-pointer"
             >
               <span>View All Invoices</span>
               <ArrowRight size={13} />
@@ -1326,48 +1326,48 @@ export default function Dashboard() {
         {/* Horizontal Segmented Progress Bar */}
         <div className="space-y-2 p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
           <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-            <span className="font-bold text-[var(--ink)]">Collection Progress Bar</span>
+            <span className="font-bold text-[var(--text-heading)]">Collection Progress Bar</span>
             <span>Total Billed: ₹12,45,850.00</span>
           </div>
 
           <div className="h-3.5 w-full rounded-full bg-[var(--border)] overflow-hidden flex">
             <div
-              className="h-full bg-[var(--ink)]"
+              className="h-full bg-[var(--indigo-600)]"
               style={{ width: "72%" }}
               title="Paid: 72% (₹8,97,000)"
             />
             <div
-              className="h-full bg-[var(--ink)]"
+              className="h-full bg-[var(--indigo-600)]"
               style={{ width: "15%" }}
               title="Partially Paid: 15% (₹1,86,850)"
             />
             <div
-              className="h-full bg-[#E4E4E7]"
+              className="h-full bg-[#E6E8F4]"
               style={{ width: "10%" }}
               title="Pending: 10% (₹1,24,500)"
             />
             <div
-              className="h-full bg-[#0A0A0A]"
+              className="h-full bg-[#1F2340]"
               style={{ width: "3%" }}
               title="Returned: 3% (₹37,500)"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-[11px] pt-1">
-            <span className="flex items-center gap-1.5 font-medium text-[var(--hover-ink)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
+            <span className="flex items-center gap-1.5 font-medium text-[var(--indigo-700)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--indigo-600)]" />
               Paid (72% • ₹8.97L)
             </span>
-            <span className="flex items-center gap-1.5 font-medium text-[var(--ink)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
+            <span className="flex items-center gap-1.5 font-medium text-[var(--text-heading)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--indigo-600)]" />
               Partially Paid (15% • ₹1.86L)
             </span>
             <span className="flex items-center gap-1.5 font-medium text-[var(--text-secondary)]">
-              <span className="w-2 h-2 rounded-full bg-[#E4E4E7]" />
+              <span className="w-2 h-2 rounded-full bg-[#E6E8F4]" />
               Pending (10% • ₹1.24L)
             </span>
-            <span className="flex items-center gap-1.5 font-medium text-[var(--ink)]">
-              <span className="w-2 h-2 rounded-full bg-[#0A0A0A]" />
+            <span className="flex items-center gap-1.5 font-medium text-[var(--text-heading)]">
+              <span className="w-2 h-2 rounded-full bg-[#1F2340]" />
               Returned (3% • ₹37.5k)
             </span>
           </div>
@@ -1382,7 +1382,7 @@ export default function Dashboard() {
                 key={st}
                 type="button"
                 onClick={() => setInvoiceFilter(st)}
-                className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer shrink-0 ${invoiceFilter === st ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer shrink-0 ${invoiceFilter === st ? "bg-[var(--indigo-600)] text-[var(--surface)]" : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
                   }`}
               >
                 {st === "ALL" ? "All Bills" : st === "PARTIAL" ? "Partially Paid" : st.charAt(0) + st.slice(1).toLowerCase()}
@@ -1398,7 +1398,7 @@ export default function Dashboard() {
               value={invoiceSearch}
               onChange={(e) => setInvoiceSearch(e.target.value)}
               placeholder="Search invoice # or customer..."
-              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#18181B] text-[var(--ink)]"
+              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#2D3150] text-[var(--text-heading)]"
             />
           </div>
         </div>
@@ -1406,7 +1406,7 @@ export default function Dashboard() {
         {/* Invoices Table */}
         <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[var(--canvas)] text-[var(--text-secondary)] font-bold uppercase tracking-wider text-[10px] border-b border-[var(--border)]">
+            <thead className="bg-[var(--bg-page)] text-[var(--text-secondary)] font-bold uppercase tracking-wider text-[10px] border-b border-[var(--border)]">
               <tr>
                 <th className="py-3 px-4">Invoice #</th>
                 <th className="py-3 px-4">Customer</th>
@@ -1423,7 +1423,7 @@ export default function Dashboard() {
                   <td colSpan={7} className="py-10 text-center text-xs text-[var(--text-secondary)]">
                     <div className="flex flex-col items-center justify-center gap-1.5">
                       <FileText size={20} className="text-[var(--text-muted)]" />
-                      <p className="font-semibold text-[var(--ink)]">No invoices recorded for this period yet</p>
+                      <p className="font-semibold text-[var(--text-heading)]">No invoices recorded for this period yet</p>
                       <p className="text-[11px] text-[var(--text-secondary)]">Create your first bill using the "Create Invoice" button above.</p>
                     </div>
                   </td>
@@ -1433,35 +1433,35 @@ export default function Dashboard() {
                   const status = (inv.paymentStatus || "PAID").toUpperCase();
                   return (
                     <tr key={inv.id || inv.invoiceNumber} className="hover:bg-white transition">
-                      <td className="py-3.5 px-4 font-mono font-bold text-[var(--ink)]">
+                      <td className="py-3.5 px-4 font-mono font-bold text-[var(--text-heading)]">
                         {inv.invoiceNumber}
                         <span className="block text-[10px] text-[var(--text-secondary)] font-sans font-normal">
                           {new Date(inv.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })}
                         </span>
                       </td>
                       <td className="py-3.5 px-4">
-                        <p className="font-bold text-[var(--ink)]">{inv.customer?.name || "Walk-in Customer"}</p>
+                        <p className="font-bold text-[var(--text-heading)]">{inv.customer?.name || "Walk-in Customer"}</p>
                         <p className="text-[10px] text-[var(--text-secondary)]">{inv.customer?.phone || "No mobile"}</p>
                       </td>
                       <td className="py-3.5 px-4 font-mono text-[var(--text-secondary)]">
                         ₹{(Number(inv.cgst || 0) + Number(inv.sgst || 0)).toLocaleString("en-IN")}
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[var(--ink)] text-sm">
+                      <td className="py-3.5 px-4 font-mono font-bold text-[var(--text-heading)] text-sm">
                         ₹{Number(inv.grandTotal || inv.totalAmount || 0).toLocaleString("en-IN")}
                       </td>
                       <td className="py-3.5 px-4">
                         {status === "PAID" && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--text-heading)]">
                             <CheckCircle2 size={11} /> Paid
                           </span>
                         )}
                         {status === "PARTIALLY_PAID" && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--text-heading)]">
                             <Clock size={11} /> Partially Paid
                           </span>
                         )}
                         {(status === "UNPAID" || status === "PENDING") && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--text-heading)]">
                             <AlertTriangle size={11} /> Unpaid
                           </span>
                         )}
@@ -1473,7 +1473,7 @@ export default function Dashboard() {
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink)]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--indigo-600)]" />
                           <span className="text-[11px] font-medium text-[var(--text-secondary)]">
                             {inv.razorpayVerified ? "Razorpay Verified" : "Cashier Settled"}
                           </span>
@@ -1487,7 +1487,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => setSelectedInvoice(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
+                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
                             title="View Tax Invoice"
                           >
                             <Eye size={14} />
@@ -1495,7 +1495,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => setUpiModalInvoice(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
+                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
                             title="Generate UPI QR"
                           >
                             <QrCode size={14} />
@@ -1503,7 +1503,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => handleWhatsAppShare(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--hover-ink)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
+                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--bg-page)] text-[var(--indigo-700)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
                             title="Share on WhatsApp"
                           >
                             <Share2 size={14} />
@@ -1521,39 +1521,39 @@ export default function Dashboard() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           6. CA CONNECT: YOUR BUSINESS AND YOUR CA
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="bg-[var(--paper)] text-[var(--ink)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-8 relative overflow-hidden min-w-0">
+      <section className="bg-[var(--surface)] text-[var(--text-heading)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-8 relative overflow-hidden min-w-0">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink)]">
-              <ShieldCheck size={13} className="text-[var(--ink)]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-heading)]">
+              <ShieldCheck size={13} className="text-[var(--text-heading)]" />
               <span>Real-Time Auditor Synchronization</span>
             </span>
-            <h2 className="text-lg sm:text-xl font-semibold text-[var(--ink)]">
+            <h2 className="text-lg sm:text-xl font-semibold text-[var(--text-heading)]">
               Your Business and Your CA. Connected Like Never Before.
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
               Every sales invoice, purchase bill, debit note, and credit return is synchronized instantly with your Chartered Accountant’s workspace.
             </p>
-            <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs text-[var(--ink)] space-y-1">
+            <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] text-xs text-[var(--text-heading)] space-y-1">
               <p className="font-semibold">CA Partner: R. Ramanathan &amp; Associates (FCA)</p>
               <p className="text-xs text-[var(--text-secondary)]">
-                Membership #0A0A0A • Two-way communication &amp; return invoice live sync enabled
+                Membership #1F2340 • Two-way communication &amp; return invoice live sync enabled
               </p>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-            <div className="grid grid-cols-3 gap-2 text-center p-3.5 rounded-[var(--radius-panel)] bg-[var(--canvas)] border border-[var(--border)]">
+            <div className="grid grid-cols-3 gap-2 text-center p-3.5 rounded-[var(--radius-panel)] bg-[var(--bg-page)] border border-[var(--border)]">
               <div>
-                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">142</span>
+                <span className="text-base font-semibold text-[var(--text-heading)] block tabular-nums">142</span>
                 <span className="text-[11px] text-[var(--text-secondary)]">Invoices Synced</span>
               </div>
               <div className="border-x border-[var(--border)] px-2">
-                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">38</span>
+                <span className="text-base font-semibold text-[var(--text-heading)] block tabular-nums">38</span>
                 <span className="text-[11px] text-[var(--text-secondary)]">Purchase Bills</span>
               </div>
               <div>
-                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">100%</span>
+                <span className="text-base font-semibold text-[var(--text-heading)] block tabular-nums">100%</span>
                 <span className="text-[11px] text-[var(--text-secondary)]">Audit Uptime</span>
               </div>
             </div>
@@ -1562,7 +1562,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => nav("/ca-connect")}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-[var(--paper)] font-semibold text-xs transition-colors cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-[var(--surface)] font-semibold text-xs transition-colors cursor-pointer"
               >
                 <span>Open CA Workspace</span>
                 <ArrowRight size={13} />
@@ -1570,7 +1570,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => nav("/ca-portal")}
-                className="inline-flex items-center justify-center px-4 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] font-medium text-xs border border-[var(--border)] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--bg-page)] text-[var(--text-heading)] font-medium text-xs border border-[var(--border)] transition-colors cursor-pointer"
                 title="Auditor Portal View"
               >
                 Auditor Portal
@@ -1585,9 +1585,9 @@ export default function Dashboard() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 min-w-0">
         {/* Cash Flow & Expense Categories (Col 6) */}
-        <div className="lg:col-span-6 bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6  space-y-5 min-w-0">
+        <div className="lg:col-span-6 bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6  space-y-5 min-w-0">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[var(--ink)] tabular-nums text-base">
+            <h3 className="font-bold text-[var(--text-heading)] tabular-nums text-base">
               Cash Flow Breakdown
             </h3>
           </div>
@@ -1595,11 +1595,11 @@ export default function Dashboard() {
           <div className="grid grid-cols-2 gap-3 p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
             <div>
               <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Opening Balance</span>
-              <p className="text-sm font-bold text-[var(--ink)] font-mono">₹2,45,000</p>
+              <p className="text-sm font-bold text-[var(--text-heading)] font-mono">₹2,45,000</p>
             </div>
             <div>
               <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Closing Balance</span>
-              <p className="text-sm font-bold text-[var(--hover-ink)] font-mono">₹9,05,000</p>
+              <p className="text-sm font-bold text-[var(--indigo-700)] font-mono">₹9,05,000</p>
             </div>
           </div>
 
@@ -1610,15 +1610,15 @@ export default function Dashboard() {
 
             <div className="space-y-2.5">
               {[
-                { label: "Vendor Purchases", amount: "₹2,60,000", pct: 62, color: "bg-[var(--ink)]" },
-                { label: "Rent & Godown Lease", amount: "₹65,000", pct: 15, color: "bg-[var(--ink)]" },
-                { label: "Staff Salaries & Attendance", amount: "₹55,000", pct: 13, color: "bg-[#A1A1AA]" },
-                { label: "Utilities & Logistics", amount: "₹40,000", pct: 10, color: "bg-[#E4E4E7]" },
+                { label: "Vendor Purchases", amount: "₹2,60,000", pct: 62, color: "bg-[var(--indigo-600)]" },
+                { label: "Rent & Godown Lease", amount: "₹65,000", pct: 15, color: "bg-[var(--indigo-600)]" },
+                { label: "Staff Salaries & Attendance", amount: "₹55,000", pct: 13, color: "bg-[#C9CDE8]" },
+                { label: "Utilities & Logistics", amount: "₹40,000", pct: 10, color: "bg-[#E6E8F4]" },
               ].map((item, i) => (
                 <div key={i} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-[var(--ink)]">{item.label}</span>
-                    <span className="font-bold font-mono text-[var(--ink)]">{item.amount}</span>
+                    <span className="font-medium text-[var(--text-heading)]">{item.label}</span>
+                    <span className="font-bold font-mono text-[var(--text-heading)]">{item.amount}</span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden">
                     <div className={`h-full ${item.color} rounded-full`} style={{ width: `${item.pct}%` }} />
@@ -1631,30 +1631,30 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => nav("/expenses")}
-            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--bg-page)] text-[var(--text-heading)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer"
           >
             Manage All Expenses →
           </button>
         </div>
 
         {/* Inventory & Warehouse Distribution (Col 6) */}
-        <div className="lg:col-span-6 bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6  space-y-5 min-w-0">
+        <div className="lg:col-span-6 bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6  space-y-5 min-w-0">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[var(--ink)] tabular-nums text-base">
+            <h3 className="font-bold text-[var(--text-heading)] tabular-nums text-base">
               Inventory &amp; Warehouses
             </h3>
-            <span className="text-[10px] font-bold text-[var(--ink)]">
+            <span className="text-[10px] font-bold text-[var(--text-heading)]">
               2 Godowns
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3 text-center">
             <div className="p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
-              <span className="text-xl font-bold text-[var(--hover-ink)] tabular-nums block">148</span>
+              <span className="text-xl font-bold text-[var(--indigo-700)] tabular-nums block">148</span>
               <span className="text-[10px] text-[var(--text-secondary)] font-medium">In Stock SKUs</span>
             </div>
             <div className="p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
-              <span className="text-xl font-bold text-[var(--ink)] tabular-nums block">8</span>
+              <span className="text-xl font-bold text-[var(--text-heading)] tabular-nums block">8</span>
               <span className="text-[10px] text-[var(--text-secondary)] font-medium">Low Stock Alerts</span>
             </div>
           </div>
@@ -1666,17 +1666,17 @@ export default function Dashboard() {
             <div className="space-y-2">
               <div className="p-3 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
                 <div>
-                  <p className="font-bold text-[var(--ink)]">Central Godown (Madurai)</p>
+                  <p className="font-bold text-[var(--text-heading)]">Central Godown (Madurai)</p>
                   <p className="text-[10px] text-[var(--text-secondary)]">65% capacity • Bulk Cereals &amp; Oils</p>
                 </div>
-                <span className="font-mono font-bold text-[var(--ink)]">₹4.06 L</span>
+                <span className="font-mono font-bold text-[var(--text-heading)]">₹4.06 L</span>
               </div>
               <div className="p-3 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
                 <div>
-                  <p className="font-bold text-[var(--ink)]">Store Front Display Godown</p>
+                  <p className="font-bold text-[var(--text-heading)]">Store Front Display Godown</p>
                   <p className="text-[10px] text-[var(--text-secondary)]">35% capacity • Packaged Fast Moving</p>
                 </div>
-                <span className="font-mono font-bold text-[var(--ink)]">₹2.19 L</span>
+                <span className="font-mono font-bold text-[var(--text-heading)]">₹2.19 L</span>
               </div>
             </div>
           </div>
@@ -1684,7 +1684,7 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => nav("/warehouses")}
-            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--bg-page)] text-[var(--text-heading)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer"
           >
             Warehouse Stock Movements →
           </button>
@@ -1705,14 +1705,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddCustomerModal(false)}
-              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
+              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateCustomer}
-              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
+              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white font-bold text-xs transition cursor-pointer"
             >
               Save Customer
             </button>
@@ -1721,46 +1721,46 @@ export default function Dashboard() {
       >
         <form onSubmit={handleCreateCustomer} className="space-y-3 text-xs">
           <div>
-            <label className="font-semibold text-[var(--ink)]">Full Customer / Business Name *</label>
+            <label className="font-semibold text-[var(--text-heading)]">Full Customer / Business Name *</label>
             <input
               type="text"
               required
               value={customerForm.name}
               onChange={(e) => setCustomerForm({ ...customerForm, name: e.target.value })}
               placeholder="e.g. Anand Textiles"
-              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs focus:outline-none focus:border-[#2D3150]"
             />
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="font-semibold text-[var(--ink)]">Phone Number</label>
+              <label className="font-semibold text-[var(--text-heading)]">Phone Number</label>
               <input
                 type="tel"
                 value={customerForm.phone}
                 onChange={(e) => setCustomerForm({ ...customerForm, phone: e.target.value })}
                 placeholder="9876543210"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs focus:outline-none focus:border-[#2D3150]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[var(--ink)]">GSTIN (Optional)</label>
+              <label className="font-semibold text-[var(--text-heading)]">GSTIN (Optional)</label>
               <input
                 type="text"
                 value={customerForm.gstin}
                 onChange={(e) => setCustomerForm({ ...customerForm, gstin: e.target.value.toUpperCase() })}
                 placeholder="33ABCDE1234F1Z5"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono uppercase focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs font-mono uppercase focus:outline-none focus:border-[#2D3150]"
               />
             </div>
           </div>
           <div>
-            <label className="font-semibold text-[var(--ink)]">Address / City</label>
+            <label className="font-semibold text-[var(--text-heading)]">Address / City</label>
             <input
               type="text"
               value={customerForm.address}
               onChange={(e) => setCustomerForm({ ...customerForm, address: e.target.value })}
               placeholder="e.g. 42 Bazaar St, Madurai"
-              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs focus:outline-none focus:border-[#2D3150]"
             />
           </div>
         </form>
@@ -1780,14 +1780,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddProductModal(false)}
-              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
+              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateProduct}
-              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
+              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white font-bold text-xs transition cursor-pointer"
             >
               Save Product
             </button>
@@ -1797,56 +1797,56 @@ export default function Dashboard() {
         <form onSubmit={handleCreateProduct} className="space-y-3.5 text-xs">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="font-semibold text-[var(--ink)]">Product Name *</label>
+              <label className="font-semibold text-[var(--text-heading)]">Product Name *</label>
               <input
                 type="text"
                 required
                 value={productForm.name}
                 onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
                 placeholder="e.g. Basmati Rice 5kg"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs focus:outline-none focus:border-[#2D3150]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[var(--ink)]">SKU / Barcode</label>
+              <label className="font-semibold text-[var(--text-heading)]">SKU / Barcode</label>
               <input
                 type="text"
                 value={productForm.code}
                 onChange={(e) => setProductForm({ ...productForm, code: e.target.value })}
                 placeholder="e.g. PRD-042"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs font-mono focus:outline-none focus:border-[#2D3150]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="font-semibold text-[var(--ink)]">Selling Price (₹) *</label>
+              <label className="font-semibold text-[var(--text-heading)]">Selling Price (₹) *</label>
               <input
                 type="number"
                 required
                 value={productForm.sellingPrice}
                 onChange={(e) => setProductForm({ ...productForm, sellingPrice: e.target.value })}
                 placeholder="480.00"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono font-bold focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs font-mono font-bold focus:outline-none focus:border-[#2D3150]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[var(--ink)]">Purchase Price (₹)</label>
+              <label className="font-semibold text-[var(--text-heading)]">Purchase Price (₹)</label>
               <input
                 type="number"
                 value={productForm.purchasePrice}
                 onChange={(e) => setProductForm({ ...productForm, purchasePrice: e.target.value })}
                 placeholder="380.00"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs font-mono focus:outline-none focus:border-[#2D3150]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[var(--ink)]">GST Rate</label>
+              <label className="font-semibold text-[var(--text-heading)]">GST Rate</label>
               <select
                 value={productForm.gstRate}
                 onChange={(e) => setProductForm({ ...productForm, gstRate: Number(e.target.value) })}
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-semibold focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs font-semibold focus:outline-none focus:border-[#2D3150]"
               >
                 <option value="0">0% (Exempt)</option>
                 <option value="5">5% GST</option>
@@ -1859,11 +1859,11 @@ export default function Dashboard() {
 
           {/* Pricing Method Pill Selector */}
           <div>
-            <label className="font-semibold text-[var(--ink)] block mb-1">Tax Pricing Method</label>
+            <label className="font-semibold text-[var(--text-heading)] block mb-1">Tax Pricing Method</label>
             <div className="grid grid-cols-2 gap-2">
               <label
                 className={`flex items-center gap-2 p-2 rounded-[var(--radius-control)] border cursor-pointer ${productForm.pricingMethod === "INCLUSIVE"
-                  ? "bg-[var(--panel)] border-[var(--ink)] text-[var(--hover-ink)] font-bold"
+                  ? "bg-[var(--surface-soft)] border-[var(--indigo-600)] text-[var(--indigo-700)] font-bold"
                   : "bg-white border-[var(--border)] text-[var(--text-secondary)]"
                   }`}
               >
@@ -1878,7 +1878,7 @@ export default function Dashboard() {
 
               <label
                 className={`flex items-center gap-2 p-2 rounded-[var(--radius-control)] border cursor-pointer ${productForm.pricingMethod === "EXCLUSIVE"
-                  ? "bg-[var(--panel)] border-[var(--ink)] text-[var(--hover-ink)] font-bold"
+                  ? "bg-[var(--surface-soft)] border-[var(--indigo-600)] text-[var(--indigo-700)] font-bold"
                   : "bg-white border-[var(--border)] text-[var(--text-secondary)]"
                   }`}
               >
@@ -1897,19 +1897,19 @@ export default function Dashboard() {
           <div className="p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)] grid grid-cols-3 gap-2 text-center text-xs">
             <div>
               <span className="text-[10px] text-[var(--text-secondary)] block">Taxable Base</span>
-              <span className="font-bold font-mono text-[var(--ink)]">
+              <span className="font-bold font-mono text-[var(--text-heading)]">
                 {formatCurrencyINR(productPriceBreakdown.taxableValue)}
               </span>
             </div>
             <div className="border-x border-[var(--border)]">
               <span className="text-[10px] text-[var(--text-secondary)] block">GST ({productForm.gstRate}%)</span>
-              <span className="font-bold font-mono text-[var(--ink)]">
+              <span className="font-bold font-mono text-[var(--text-heading)]">
                 +{formatCurrencyINR(productPriceBreakdown.gstAmount)}
               </span>
             </div>
             <div>
               <span className="text-[10px] text-[var(--text-secondary)] block">Final MRP</span>
-              <span className="font-bold font-mono text-[var(--hover-ink)]">
+              <span className="font-bold font-mono text-[var(--indigo-700)]">
                 {formatCurrencyINR(productPriceBreakdown.finalSellingPrice)}
               </span>
             </div>
@@ -1931,14 +1931,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddExpenseModal(false)}
-              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
+              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateExpense}
-              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
+              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white font-bold text-xs transition cursor-pointer"
             >
               Save Expense
             </button>
@@ -1947,35 +1947,35 @@ export default function Dashboard() {
       >
         <form onSubmit={handleCreateExpense} className="space-y-3 text-xs">
           <div>
-            <label className="font-semibold text-[var(--ink)]">Expense Title *</label>
+            <label className="font-semibold text-[var(--text-heading)]">Expense Title *</label>
             <input
               type="text"
               required
               value={expenseForm.title}
               onChange={(e) => setExpenseForm({ ...expenseForm, title: e.target.value })}
               placeholder="e.g. Shop Electricity Bill Nov 2026"
-              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs focus:outline-none focus:border-[#2D3150]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="font-semibold text-[var(--ink)]">Amount (₹) *</label>
+              <label className="font-semibold text-[var(--text-heading)]">Amount (₹) *</label>
               <input
                 type="number"
                 required
                 value={expenseForm.amount}
                 onChange={(e) => setExpenseForm({ ...expenseForm, amount: e.target.value })}
                 placeholder="4500.00"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono font-bold focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs font-mono font-bold focus:outline-none focus:border-[#2D3150]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[var(--ink)]">Payment Mode</label>
+              <label className="font-semibold text-[var(--text-heading)]">Payment Mode</label>
               <select
                 value={expenseForm.paymentMode}
                 onChange={(e) => setExpenseForm({ ...expenseForm, paymentMode: e.target.value })}
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-semibold focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs font-semibold focus:outline-none focus:border-[#2D3150]"
               >
                 <option value="UPI">UPI / QR</option>
                 <option value="Cash">Cash Drawer</option>
@@ -1986,11 +1986,11 @@ export default function Dashboard() {
           </div>
 
           <div>
-            <label className="font-semibold text-[var(--ink)]">Category</label>
+            <label className="font-semibold text-[var(--text-heading)]">Category</label>
             <select
               value={expenseForm.category}
               onChange={(e) => setExpenseForm({ ...expenseForm, category: e.target.value })}
-              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-semibold focus:outline-none focus:border-[#18181B]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs font-semibold focus:outline-none focus:border-[#2D3150]"
             >
               <option value="Vendor Purchases">Vendor Purchases</option>
               <option value="Rent & Godown Lease">Rent &amp; Godown Lease</option>
@@ -2002,13 +2002,13 @@ export default function Dashboard() {
           </div>
 
           <div>
-            <label className="font-semibold text-[var(--ink)]">Notes / Reference</label>
+            <label className="font-semibold text-[var(--text-heading)]">Notes / Reference</label>
             <input
               type="text"
               value={expenseForm.notes}
               onChange={(e) => setExpenseForm({ ...expenseForm, notes: e.target.value })}
               placeholder="e.g. Transaction Ref #99281"
-              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] text-xs focus:outline-none focus:border-[#2D3150]"
             />
           </div>
         </form>
@@ -2029,7 +2029,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => setSelectedDiscrepancy(null)}
-                className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
+                className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition cursor-pointer"
               >
                 Close
               </button>
@@ -2037,7 +2037,7 @@ export default function Dashboard() {
                 type="button"
                 disabled={resolvingDiscrepancy}
                 onClick={() => handleResolveDiscrepancy(selectedDiscrepancy)}
-                className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-black text-[var(--ink)] font-bold text-xs transition cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-[var(--text-heading)] font-bold text-xs transition cursor-pointer disabled:opacity-50"
               >
                 {resolvingDiscrepancy ? "Resolving..." : "Accept CA Adjustment"}
               </button>
@@ -2045,26 +2045,26 @@ export default function Dashboard() {
           }
         >
           <div className="space-y-3.5 text-xs">
-            <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--ink)]">
+            <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-heading)]">
                 Flagged Issue
               </span>
-              <p className="font-bold text-[var(--ink)] text-sm">{selectedDiscrepancy.title}</p>
+              <p className="font-bold text-[var(--text-heading)] text-sm">{selectedDiscrepancy.title}</p>
               <p className="text-[var(--text-secondary)]">{selectedDiscrepancy.note}</p>
             </div>
 
             <div className="space-y-1.5 p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
               <div className="flex justify-between">
                 <span className="text-[var(--text-secondary)]">Supplier / Counterparty:</span>
-                <span className="font-bold text-[var(--ink)]">{selectedDiscrepancy.vendor}</span>
+                <span className="font-bold text-[var(--text-heading)]">{selectedDiscrepancy.vendor}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[var(--text-secondary)]">Discrepancy Value:</span>
-                <span className="font-mono font-bold text-[var(--ink)]">{selectedDiscrepancy.amount}</span>
+                <span className="font-mono font-bold text-[var(--text-heading)]">{selectedDiscrepancy.amount}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[var(--text-secondary)]">CA Audit Status:</span>
-                <span className="font-semibold text-[var(--ink)]">Pending Business Approval</span>
+                <span className="font-semibold text-[var(--text-heading)]">Pending Business Approval</span>
               </div>
             </div>
 
@@ -2110,7 +2110,7 @@ export default function Dashboard() {
 
 function BriefcaseIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--ink)]">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--text-heading)]">
       <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
       <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
     </svg>

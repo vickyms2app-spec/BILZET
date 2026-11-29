@@ -61,7 +61,7 @@ export class ErrorBoundary extends Component {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: "#0A0A0A",
+            background: "#1F2340",
             color: "#fff",
             fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
             padding: "24px",
@@ -84,11 +84,11 @@ export class ErrorBoundary extends Component {
               <Logo variant="full" theme="dark" size="lg" />
             </div>
 
-            <h2 style={{ fontSize: "20px", fontWeight: "700", marginBottom: "8px", color: "#FAFAFA" }}>
+            <h2 style={{ fontSize: "20px", fontWeight: "700", marginBottom: "8px", color: "#F4F5FB" }}>
               {title}
             </h2>
 
-            <p style={{ color: "#A1A1AA", fontSize: "14px", lineHeight: "1.5", marginBottom: "20px" }}>
+            <p style={{ color: "#C9CDE8", fontSize: "14px", lineHeight: "1.5", marginBottom: "20px" }}>
               {description}
             </p>
 
@@ -101,7 +101,7 @@ export class ErrorBoundary extends Component {
                   style={{
                     background: "transparent",
                     border: "none",
-                    color: "#0A0A0A",
+                    color: "#1F2340",
                     fontSize: "12px",
                     fontWeight: 600,
                     cursor: "pointer",
@@ -120,7 +120,7 @@ export class ErrorBoundary extends Component {
                       borderRadius: "8px",
                       padding: "12px",
                       fontSize: "11px",
-                      color: "#E4E4E7",
+                      color: "#E6E8F4",
                       overflowX: "auto",
                       whiteSpace: "pre-wrap",
                       wordBreak: "break-word",
@@ -139,7 +139,7 @@ export class ErrorBoundary extends Component {
                 style={{
                   padding: "10px 22px",
                   borderRadius: "10px",
-                  background: "#0A0A0A",
+                  background: "#1F2340",
                   color: "#fff",
                   fontWeight: "600",
                   fontSize: "14px",
@@ -157,7 +157,7 @@ export class ErrorBoundary extends Component {
                   padding: "10px 20px",
                   borderRadius: "10px",
                   background: "rgba(255,255,255,0.1)",
-                  color: "#E4E4E7",
+                  color: "#E6E8F4",
                   fontWeight: "600",
                   fontSize: "14px",
                   border: "1px solid rgba(255,255,255,0.2)",

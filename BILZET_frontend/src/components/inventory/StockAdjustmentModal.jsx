@@ -117,16 +117,16 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/60 backdrop-blur-xs animate-in fade-in">
       <div className="bg-white rounded-[var(--radius-panel)] max-w-lg w-full border border-[var(--border)] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-[var(--border)] bg-[var(--canvas)]">
+        <div className="flex items-center justify-between p-5 border-b border-[var(--border)] bg-[var(--bg-page)]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-[var(--panel)] border border-[var(--ink)]/30 text-[var(--ink)] rounded-[var(--radius-control)]">
+            <div className="p-2 bg-[var(--surface-soft)] border border-[var(--indigo-600)]/30 text-[var(--text-heading)] rounded-[var(--radius-control)]">
               <Boxes className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-[var(--ink)] text-base">Quick Stock Adjustment</h3>
+              <h3 className="font-bold text-[var(--text-heading)] text-base">Quick Stock Adjustment</h3>
               <p className="text-xs text-[var(--text-muted)]">Correct inventory quantities and log audit trail</p>
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
           {error && (
-            <div className="p-3 bg-[var(--paper)] border border-[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--ink)] flex items-center gap-2">
+            <div className="p-3 bg-[var(--surface)] border border-[var(--indigo-600)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -150,7 +150,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
           {/* Product Picker */}
           <div>
             <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-              Select Product <span className="text-[var(--ink)]">*</span>
+              Select Product <span className="text-[var(--text-heading)]">*</span>
             </label>
             <div className="relative mb-2">
               <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -159,11 +159,11 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 placeholder="Search by name, SKU or barcode…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
               />
             </div>
 
-            <div className="max-h-36 overflow-y-auto border border-[var(--border)] rounded-[var(--radius-control)] divide-y divide-slate-100 bg-[var(--canvas)]">
+            <div className="max-h-36 overflow-y-auto border border-[var(--border)] rounded-[var(--radius-control)] divide-y divide-[var(--border)] bg-[var(--bg-page)]">
               {loadingProducts ? (
                 <p className="text-xs text-[var(--text-muted)] text-center py-4">Loading catalog…</p>
               ) : filteredProducts.length === 0 ? (
@@ -179,19 +179,19 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                       onClick={() => setSelectedProduct(p)}
                       className={`px-3 py-2 flex items-center justify-between cursor-pointer transition text-xs select-none ${
                         isSelected
-                          ? "bg-[var(--panel)]/80 border-l-4 border-l-blue-600 font-semibold"
-                          : "hover:bg-[var(--canvas)]"
+                          ? "bg-[var(--surface-soft)]/80 border-l-4 border-l-blue-600 font-semibold"
+                          : "hover:bg-[var(--bg-page)]"
                       }`}
                     >
                       <div>
-                        <div className="text-[var(--ink)]">{p.name}</div>
+                        <div className="text-[var(--text-heading)]">{p.name}</div>
                         <div className="text-[10px] text-[var(--text-muted)] font-mono">
                           {p.sku || p.barcode || "No SKU"}
                         </div>
                       </div>
                       <div className="text-right">
                         <span
-                          className={`text-[11px] font-bold ${ pStock <= 5 ? "text-[var(--ink)]" : "text-[var(--ink)]" }`}
+                          className={`text-[11px] font-bold ${ pStock <= 5 ? "text-[var(--text-heading)]" : "text-[var(--text-heading)]" }`}
                         >
                           {pStock} in stock
                         </span>
@@ -214,8 +214,8 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("ADD")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "ADD"
-                    ? "bg-[var(--ink)] text-white border-[var(--ink)]"
-                    : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
+                    ? "bg-[var(--indigo-600)] text-white border-[var(--indigo-600)]"
+                    : "bg-[var(--bg-page)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--bg-page)]"
                 }`}
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -227,8 +227,8 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("REDUCE")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "REDUCE"
-                    ? "bg-[var(--ink)] text-white border-[var(--ink)]"
-                    : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
+                    ? "bg-[var(--indigo-600)] text-white border-[var(--indigo-600)]"
+                    : "bg-[var(--bg-page)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--bg-page)]"
                 }`}
               >
                 <Minus className="w-3.5 h-3.5" />
@@ -240,8 +240,8 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("SET")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "SET"
-                    ? "bg-[var(--ink)] text-white border-[var(--ink)]"
-                    : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
+                    ? "bg-[var(--indigo-600)] text-white border-[var(--indigo-600)]"
+                    : "bg-[var(--bg-page)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--bg-page)]"
                 }`}
               >
                 <Equal className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
           </div>
 
           {/* Quantity Input & Real-Time Calculation */}
-          <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-3">
+          <div className="bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div>
                 <label className="block text-xs font-bold text-[var(--text-secondary)]">
@@ -271,7 +271,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 required
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="w-24 px-3 py-1.5 text-base font-bold text-right bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)]"
+                className="w-24 px-3 py-1.5 text-base font-bold text-right bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
               />
             </div>
 
@@ -281,12 +281,12 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               <ArrowRight className="w-4 h-4 text-[var(--text-muted)]" />
               <div className="flex items-center gap-1.5">
                 <span className="text-[var(--text-secondary)]">New Level:</span>
-                <span className="text-[var(--ink)] font-bold text-xs">
+                <span className="text-[var(--text-heading)] font-bold text-xs">
                   {newStock}
                 </span>
                 <span
                   className={`text-[10px] font-bold ${
-                    netDelta >= 0 ? "text-[var(--text-secondary)]" : "text-[var(--ink)]"
+                    netDelta >= 0 ? "text-[var(--text-secondary)]" : "text-[var(--text-heading)]"
                   }`}
                 >
                   ({netDelta >= 0 ? `+${netDelta}` : netDelta})
@@ -303,7 +303,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)]"
+              className="w-full px-3.5 py-2 text-xs bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)]"
             >
               <option value="Stock Audit / Physical Count">Stock Audit / Physical Count</option>
               <option value="Damaged / Broken in Store">Damaged / Broken in Store</option>
@@ -324,7 +324,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               placeholder="e.g. Shelf recount by cashier on shift close"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)] focus:border-[var(--ink)]"
+              className="w-full px-3.5 py-2 text-xs bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
             />
           </div>
 
@@ -333,14 +333,14 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition"
+              className="px-4 py-2 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
+              className="px-5 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
             >
               <Boxes className="w-4 h-4" />
               <span>{submitting ? "Updating…" : "Apply Adjustment"}</span>
