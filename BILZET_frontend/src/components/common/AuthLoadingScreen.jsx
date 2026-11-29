@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import Logo from "./Logo";
 
 /**
  * Standardized High-Performance Loading Screen for Authentication & Session Sync
  * Used across ClerkProvider fallback, Route Guards, and Workspace Hydration.
  */
-export default function AuthLoadingScreen({ message = "Verifying Workspace & Permissions…" }) {
+export default function AuthLoadingScreen({ message = "Verifying Workspace & Permissionsâ€¦" }) {
   const [showRetry, setShowRetry] = useState(false);
 
   useEffect(() => {

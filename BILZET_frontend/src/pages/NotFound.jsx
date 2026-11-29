@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+﻿import { useNavigate } from "react-router-dom";
 import { LayoutGrid, FilePlus, LifeBuoy, ArrowLeft, AlertCircle } from "lucide-react";
 
 export default function NotFound() {
@@ -7,12 +7,12 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 antialiased">
       <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-slate-200/90 shadow-xl text-center space-y-6">
-        <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center mx-auto shadow-xs">
+        <div className="w-16 h-16 rounded-2xl bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center mx-auto shadow-xs">
           <AlertCircle size={32} />
         </div>
 
         <div>
-          <span className="text-xs font-mono font-bold tracking-widest text-blue-600 uppercase bg-blue-50 px-3 py-1 rounded-full border border-blue-200/60">
+          <span className="text-xs font-mono font-bold tracking-widest text-[var(--green-700)] uppercase bg-[var(--green-50)] px-3 py-1 rounded-full border border-[var(--green-600)]/30/60">
             Error 404
           </span>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight mt-3">

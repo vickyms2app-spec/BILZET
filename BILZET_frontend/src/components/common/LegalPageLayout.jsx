@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+﻿import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import Logo from "./Logo";
 
@@ -15,14 +15,14 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#E3E3E5] text-[#111318] antialiased font-sans">
+    <div className="min-h-screen flex flex-col bg-[#E3E3E5] text-[var(--black)] antialiased font-sans">
       {/* Top Bar */}
       <header className="h-16 bg-[#EDEDEF] border-b border-[#D8D9DE] px-4 sm:px-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#F6F6F8] border border-[#E7E8EC] text-xs font-semibold text-[#111318] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[var(--white)] border border-[var(--border)] text-xs font-semibold text-[var(--black)] transition cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Back</span>
@@ -42,7 +42,7 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
                   active
                     ? "bg-[#111318] text-white"
-                    : "bg-white text-[#636674] hover:text-[#111318] border border-[#E7E8EC]"
+                    : "bg-white text-[#636674] hover:text-[var(--black)] border border-[var(--border)]"
                 }`}
               >
                 {tab.label}
@@ -54,16 +54,16 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
 
       {/* Main Content */}
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="bg-white rounded-[28px] border border-[#E7E8EC] p-6 sm:p-10 shadow-sm space-y-6">
-          <div className="border-b border-[#E7E8EC] pb-5 space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFFFE6] text-[#0E2A16] text-[11px] font-bold">
+        <div className="bg-white rounded-[28px] border border-[var(--border)] p-6 sm:p-10 shadow-sm space-y-6">
+          <div className="border-b border-[var(--border)] pb-5 space-y-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--green-100)] text-[var(--green-800)] text-[11px] font-bold">
               <ShieldCheck size={13} />
               <span>BILZET Legal &amp; Compliance</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111318] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--black)] tracking-tight">
               {title}
             </h1>
-            <p className="text-xs text-[#7C7F8A]">
+            <p className="text-xs text-[var(--text-secondary)]">
               Last updated: {lastUpdated} &middot; Operated by Garden Greens Private Limited (BILZET ERP)
             </p>
           </div>
@@ -76,22 +76,22 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
 
       {/* Footer */}
       <footer className="bg-[#EDEDEF] border-t border-[#D8D9DE] px-4 sm:px-8 py-4">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#7C7F8A]">
+        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
           <span>&copy; {new Date().getFullYear()} Garden Greens Private Limited (BILZET). All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-4 font-medium">
-            <Link to="/about-us" className="hover:text-[#111318] transition">
+            <Link to="/about-us" className="hover:text-[var(--black)] transition">
               About Us
             </Link>
-            <Link to="/contact-us" className="hover:text-[#111318] transition">
+            <Link to="/contact-us" className="hover:text-[var(--black)] transition">
               Contact Us
             </Link>
-            <Link to="/privacy-policy" className="hover:text-[#111318] transition">
+            <Link to="/privacy-policy" className="hover:text-[var(--black)] transition">
               Privacy Policy
             </Link>
-            <Link to="/terms-and-conditions" className="hover:text-[#111318] transition">
+            <Link to="/terms-and-conditions" className="hover:text-[var(--black)] transition">
               Terms &amp; Conditions
             </Link>
-            <Link to="/refund-policy" className="hover:text-[#111318] transition">
+            <Link to="/refund-policy" className="hover:text-[var(--black)] transition">
               Refund &amp; Cancellation Policy
             </Link>
           </div>

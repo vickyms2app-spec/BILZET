@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../store/auth";
 import { apiError } from "../api/http";
@@ -185,7 +185,7 @@ export default function Signup() {
   const [success, setSuccess] = useState("");
   const [modalContent, setModalContent] = useState(null); // 'terms' | 'privacy' | null
 
-  // Redirect if already authenticated — honour returnUrl if present and safe
+  // Redirect if already authenticated â€” honour returnUrl if present and safe
   useEffect(() => {
     if (!loading && user) {
       const isAuthPath = (p) =>
@@ -325,97 +325,97 @@ export default function Signup() {
 
   return (
     <div
-      className="min-h-screen w-full relative overflow-x-hidden font-sans antialiased text-[#111318] bg-[#FAFAFB] flex flex-col lg:flex-row selection:bg-[#CDEBE7] selection:text-[#1A3A36]"
+      className="min-h-screen w-full relative overflow-x-hidden font-sans antialiased text-[var(--black)] bg-[var(--surface-soft)] flex flex-col lg:flex-row selection:bg-[#CDEBE7] selection:text-[#1A3A36]"
     >
       {/* Dynamic Layered Organic Wave Gradient Background */}
       <WaveBackground />
-      {/* ══════════════════════════════════════════════════════════════
-          LEFT MARKETING PANEL — ~60% Width Desktop
-          ══════════════════════════════════════════════════════════════ */}
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          LEFT MARKETING PANEL â€” ~60% Width Desktop
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="w-full lg:w-[59%] xl:w-[60%] relative z-10 flex flex-col justify-between p-6 sm:p-10 lg:pl-16 lg:pr-10 lg:py-10 shrink-0 min-h-screen">
         <div className="flex flex-col h-full justify-between max-w-xl">
           {/* Top Brand Logo & Compact Pill Badge */}
           <div className="mb-6 lg:mb-8">
             <BrandHeader logoHeight="h-10" />
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAFAFB] border border-[#E7E8EC] text-[12px] font-semibold tracking-tight shadow-2xs mt-4 select-none">
-              <span className="w-2 h-2 rounded-full bg-[#5BF07B] animate-pulse" />
-              <span className="text-[#111318]">Smart Billing</span>
-              <span className="text-[#7C7F8A]">&middot; Inventory &middot; GST &middot; CA Connect</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--surface-soft)] border border-[var(--border)] text-[12px] font-semibold tracking-tight shadow-2xs mt-4 select-none">
+              <span className="w-2 h-2 rounded-full bg-[var(--green-600)] animate-pulse" />
+              <span className="text-[var(--black)]">Smart Billing</span>
+              <span className="text-[var(--text-secondary)]">&middot; Inventory &middot; GST &middot; CA Connect</span>
             </div>
           </div>
 
           {/* Main Headline & Supporting Paragraph */}
           <div className="my-auto py-4">
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-[1.15] text-[#111318] mb-4 font-heading">
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-[1.15] text-[var(--black)] mb-4 font-heading">
               Manage Billing,<br />
               Inventory and GST<br />
-              <span className="text-[#111318] underline decoration-[#5BF07B] decoration-4 underline-offset-4">
+              <span className="text-[var(--black)] underline decoration-[#5BF07B] decoration-4 underline-offset-4">
                 in One Place.
               </span>
             </h1>
 
-            <p className="text-[14.5px] sm:text-[15.5px] text-[#7C7F8A] leading-relaxed font-normal mb-8 max-w-md">
+            <p className="text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] leading-relaxed font-normal mb-8 max-w-md">
               Join thousands of smart businesses running compliant invoicing, stock tracking, and automated GST reporting with BILZET.
             </p>
 
             {/* Four Feature Bento Rows */}
             <div className="space-y-3.5">
               {/* Feature 1: GST Ready Invoicing */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[20px] bg-[#F6F6F8] border border-[#E7E8EC] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-2xl bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-2xs">
                   <FileText size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
-                  <h2 className="text-[14px] font-bold text-[#111318] tracking-tight leading-snug">
+                  <h2 className="text-[14px] font-bold text-[var(--black)] tracking-tight leading-snug">
                     GST Ready Invoicing
                   </h2>
-                  <p className="text-[12.5px] text-[#7C7F8A] leading-normal mt-0.5">
+                  <p className="text-[12.5px] text-[var(--text-secondary)] leading-normal mt-0.5">
                     Create, print and share GST-compliant invoices in under 5 seconds.
                   </p>
                 </div>
               </div>
 
               {/* Feature 2: Inventory Management */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[20px] bg-[#F6F6F8] border border-[#E7E8EC] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-2xl bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-2xs">
                   <Box size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
-                  <h2 className="text-[14px] font-bold text-[#111318] tracking-tight leading-snug">
+                  <h2 className="text-[14px] font-bold text-[var(--black)] tracking-tight leading-snug">
                     Real-time Inventory
                   </h2>
-                  <p className="text-[12.5px] text-[#7C7F8A] leading-normal mt-0.5">
+                  <p className="text-[12.5px] text-[var(--text-secondary)] leading-normal mt-0.5">
                     Barcode scanning, low-stock alerts, and multi-warehouse stock sync.
                   </p>
                 </div>
               </div>
 
               {/* Feature 3: CA Connect */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[20px] bg-[#F6F6F8] border border-[#E7E8EC] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-2xl bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-2xs">
                   <Users size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
-                  <h2 className="text-[14px] font-bold text-[#111318] tracking-tight leading-snug">
+                  <h2 className="text-[14px] font-bold text-[var(--black)] tracking-tight leading-snug">
                     CA Audit Workspace
                   </h2>
-                  <p className="text-[12.5px] text-[#7C7F8A] leading-normal mt-0.5">
+                  <p className="text-[12.5px] text-[var(--text-secondary)] leading-normal mt-0.5">
                     One-click GSTR-1, GSTR-3B audit review and error resolution with your CA.
                   </p>
                 </div>
               </div>
 
               {/* Feature 4: Bank-Grade Security */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[20px] bg-[#F6F6F8] border border-[#E7E8EC] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-2xl bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-2xs">
                   <ShieldCheck size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
-                  <h2 className="text-[14px] font-bold text-[#111318] tracking-tight leading-snug">
+                  <h2 className="text-[14px] font-bold text-[var(--black)] tracking-tight leading-snug">
                     Bank-Grade Cloud ERP
                   </h2>
-                  <p className="text-[12.5px] text-[#7C7F8A] leading-normal mt-0.5">
+                  <p className="text-[12.5px] text-[var(--text-secondary)] leading-normal mt-0.5">
                     End-to-end encrypted ledger data with automated daily backups.
                   </p>
                 </div>
@@ -424,21 +424,21 @@ export default function Signup() {
           </div>
 
           {/* Left Panel Footer */}
-          <div className="pt-5 border-t border-[#D8D9DE] flex flex-wrap items-center justify-between gap-3 text-xs text-[#7C7F8A]">
+          <div className="pt-5 border-t border-[#D8D9DE] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
             <span>&copy; {new Date().getFullYear()} BILZET. All rights reserved.</span>
-            <div className="flex items-center gap-3 text-[11.5px] font-medium text-[#111318]">
+            <div className="flex items-center gap-3 text-[11.5px] font-medium text-[var(--black)]">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck size={14} className="text-[#0E2A16]" strokeWidth={2} />
+                <ShieldCheck size={14} className="text-[var(--green-800)]" strokeWidth={2} />
                 GST Ready
               </span>
               <span className="text-[#C3C5CE]">|</span>
               <span className="flex items-center gap-1.5">
-                <Landmark size={14} className="text-[#0E2A16]" strokeWidth={2} />
+                <Landmark size={14} className="text-[var(--green-800)]" strokeWidth={2} />
                 256-bit Security
               </span>
               <span className="text-[#C3C5CE]">|</span>
               <span className="flex items-center gap-1.5">
-                <Cloud size={14} className="text-[#0E2A16]" strokeWidth={2} />
+                <Cloud size={14} className="text-[var(--green-800)]" strokeWidth={2} />
                 Real-time Sync
               </span>
             </div>
@@ -446,20 +446,20 @@ export default function Signup() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════════════════
-          RIGHT SIGNUP PANEL — ~41% Width Desktop
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          RIGHT SIGNUP PANEL â€” ~41% Width Desktop
           Premium Card: Black Border & Concentric Circular Rings
-          ══════════════════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="w-full lg:w-[41%] xl:w-[40%] relative z-10 flex flex-col justify-center items-center lg:items-end p-4 sm:p-6 lg:pr-14 lg:py-8 min-h-screen">
         <div
-          className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[24px] sm:rounded-[32px] animate-card-enter relative overflow-hidden bg-white"
+          className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[var(--radius-panel)] sm:rounded-[32px] animate-card-enter relative overflow-hidden bg-white"
           style={{
             border: "2.5px solid #12151C",
             boxShadow: "0 18px 45px rgba(17,19,24,0.13)",
             padding: "clamp(24px, 4vw, 36px)",
           }}
         >
-          {/* ── 1. Top-Right Concentric Rings (4 rings) ──────────────── */}
+          {/* â”€â”€ 1. Top-Right Concentric Rings (4 rings) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           <div
             className="absolute top-0 right-0 w-[190px] h-[190px] sm:w-[230px] sm:h-[230px] pointer-events-none select-none z-0 overflow-hidden"
             aria-hidden="true"
@@ -481,7 +481,7 @@ export default function Signup() {
             </svg>
           </div>
 
-          {/* ── 2. Bottom-Left Concentric Rings (4 rings) ─────────────── */}
+          {/* â”€â”€ 2. Bottom-Left Concentric Rings (4 rings) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           <div
             className="absolute bottom-0 left-0 w-[180px] h-[180px] sm:w-[220px] sm:h-[220px] pointer-events-none select-none z-0 overflow-hidden"
             aria-hidden="true"
@@ -510,13 +510,13 @@ export default function Signup() {
             </svg>
           </div>
 
-          {/* ── 3. Content Area Protected by relative z-10 ──────────── */}
+          {/* â”€â”€ 3. Content Area Protected by relative z-10 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           <div className="relative z-10">
             {/* Top Header: Logo on Left, Login Link on Top-Right */}
             <div className="flex items-center justify-between mb-4">
               <BrandHeader logoHeight="h-7.5" />
               <div className="text-right">
-                <span className="text-[12px] text-[#7C7F8A]">
+                <span className="text-[12px] text-[var(--text-secondary)]">
                   Already registered?{" "}
                 </span>
                 <Link
@@ -531,7 +531,7 @@ export default function Signup() {
             {/* Heading and Supporting Text */}
             <div className="mb-4">
               <h1
-                className="font-bold text-[#111318] leading-[1.15] mb-2 font-sans"
+                className="font-bold text-[var(--black)] leading-[1.15] mb-2 font-sans"
                 style={{ fontSize: "clamp(22px, 3.8vw, 30px)" }}
               >
                 Create your account
@@ -540,18 +540,18 @@ export default function Signup() {
               <div
                 className="w-[140px] h-[5px] rounded-full mb-3 bg-gradient-to-r from-[#16C957] to-[#5BF07B]"
               />
-              <p className="text-[13.5px] text-[#7C7F8A] leading-normal font-normal">
+              <p className="text-[13.5px] text-[var(--text-secondary)] leading-normal font-normal">
                 Get started with BILZET and manage your business smarter.
               </p>
             </div>
 
             {/* Referral Badge if Active */}
             {referralCode && (
-              <div className="mb-4 px-3.5 py-2 rounded-full bg-[#DFFFE6] border border-[#5BF07B]/40 text-[#0E2A16] text-xs font-semibold flex items-center justify-between">
+              <div className="mb-4 px-3.5 py-2 rounded-full bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs font-semibold flex items-center justify-between">
                 <span>
                   Referral code applied: <strong>{referralCode}</strong>
                 </span>
-                <span className="bg-[#12151C] text-[#5BF07B] text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">
+                <span className="bg-[var(--green-700)] text-[var(--green-600)] text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">
                   10% Discount
                 </span>
               </div>
@@ -561,9 +561,9 @@ export default function Signup() {
             {error && (
               <div
                 role="alert"
-                className="mb-4 p-3.5 rounded-[16px] bg-[#FBD3D3] border border-[#E5484D]/30 text-[#E5484D] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-4 p-3.5 rounded-[16px] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
-                <AlertCircle size={15} className="shrink-0 text-[#E5484D] mt-0.5" />
+                <AlertCircle size={15} className="shrink-0 text-[var(--red-600)] mt-0.5" />
                 <div className="flex-1 font-semibold">
                   <div>{error}</div>
                   {(String(error).toLowerCase().includes("already exists") || String(error).toLowerCase().includes("sign in instead")) && (
@@ -583,9 +583,9 @@ export default function Signup() {
             {success && (
               <div
                 role="alert"
-                className="mb-4 p-3.5 rounded-[16px] bg-[#DFFFE6] border border-[#5BF07B]/40 text-[#0E2A16] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-4 p-3.5 rounded-[16px] bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
-                <Check size={15} className="shrink-0 text-[#0E2A16] mt-0.5" />
+                <Check size={15} className="shrink-0 text-[var(--green-800)] mt-0.5" />
                 <div className="flex-1 font-semibold">{success}</div>
               </div>
             )}
@@ -594,22 +594,22 @@ export default function Signup() {
             <form onSubmit={handleSubmit} noValidate className="space-y-3">
               {/* Verified Team Invitation Notice (if arrived with invitation link) */}
               {verifiedInvite && (
-                <div className="p-3 rounded-2xl bg-[#FAFAFB] border border-[#E7E8EC] text-[#111318] flex items-start gap-2.5">
-                  <ShieldCheck size={18} className="text-[#5BF07B] shrink-0 mt-0.5" />
+                <div className="p-3 rounded-2xl bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)] flex items-start gap-2.5">
+                  <ShieldCheck size={18} className="text-[var(--green-600)] shrink-0 mt-0.5" />
                   <div className="flex-1">
-                    <p className="text-[12.5px] font-bold text-[#111318]">
+                    <p className="text-[12.5px] font-bold text-[var(--black)]">
                       Joining {verifiedInvite.business?.name || "Business Store"}
                     </p>
-                    <p className="text-[11.5px] text-[#7C7F8A] mt-0.5">
-                      Role assigned by business owner: <strong className="text-[#111318]">{verifiedInvite.role}</strong>
+                    <p className="text-[11.5px] text-[var(--text-secondary)] mt-0.5">
+                      Role assigned by business owner: <strong className="text-[var(--black)]">{verifiedInvite.role}</strong>
                     </p>
                   </div>
                 </div>
               )}
 
-              {/* ─── Field 1: Full Name ─── */}
+              {/* â”€â”€â”€ Field 1: Full Name â”€â”€â”€ */}
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#7C7F8A]">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--text-secondary)]">
                   <User size={16} strokeWidth={1.8} />
                 </div>
                 <input
@@ -618,13 +618,13 @@ export default function Signup() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Full Name"
-                  className="w-full h-[50px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[#111318] placeholder:text-[#A9ABB5] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
+                  className="w-full h-[50px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
                 />
               </div>
 
-              {/* ─── Field 2: Email Address ─── */}
+              {/* â”€â”€â”€ Field 2: Email Address â”€â”€â”€ */}
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#7C7F8A]">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--text-secondary)]">
                   <Mail size={16} strokeWidth={1.8} />
                 </div>
                 <input
@@ -633,13 +633,13 @@ export default function Signup() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
-                  className="w-full h-[50px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[#111318] placeholder:text-[#A9ABB5] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
+                  className="w-full h-[50px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
                 />
               </div>
 
-              {/* ─── Field 3: Combined Mobile Number with Country Code ─── */}
+              {/* â”€â”€â”€ Field 3: Combined Mobile Number with Country Code â”€â”€â”€ */}
               <div className="flex h-[50px] rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] overflow-hidden focus-within:border-[#5BF07B] focus-within:ring-2 focus-within:ring-[#5BF07B]/30 transition-all">
-                <div className="relative flex items-center pl-3.5 pr-2.5 shrink-0 border-r border-[#E1E3E8] text-[#7C7F8A] gap-2">
+                <div className="relative flex items-center pl-3.5 pr-2.5 shrink-0 border-r border-[#E1E3E8] text-[var(--text-secondary)] gap-2">
                   <Phone size={15} strokeWidth={1.8} />
                   <IndiaFlag />
                   <select
@@ -647,7 +647,7 @@ export default function Signup() {
                     aria-label="Country Code"
                     value={countryCode}
                     onChange={(e) => setCountryCode(e.target.value)}
-                    className="bg-transparent text-[13px] font-semibold text-[#111318] focus:outline-none cursor-pointer pr-3.5 appearance-none"
+                    className="bg-transparent text-[13px] font-semibold text-[var(--black)] focus:outline-none cursor-pointer pr-3.5 appearance-none"
                   >
                     {COUNTRY_CODES.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -655,7 +655,7 @@ export default function Signup() {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown size={12} className="text-[#7C7F8A] pointer-events-none absolute right-1" />
+                  <ChevronDown size={12} className="text-[var(--text-secondary)] pointer-events-none absolute right-1" />
                 </div>
                 <input
                   id="signup-phone"
@@ -663,13 +663,13 @@ export default function Signup() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Mobile Number"
-                  className="w-full h-full px-3 text-[13.5px] text-[#111318] placeholder:text-[#A9ABB5] focus:outline-none bg-transparent font-sans"
+                  className="w-full h-full px-3 text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none bg-transparent font-sans"
                 />
               </div>
 
-              {/* ─── Field 4: Password with Show/Hide Control ─── */}
+              {/* â”€â”€â”€ Field 4: Password with Show/Hide Control â”€â”€â”€ */}
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#7C7F8A]">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--text-secondary)]">
                   <Lock size={16} strokeWidth={1.8} />
                 </div>
                 <input
@@ -678,31 +678,31 @@ export default function Signup() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
-                  className="w-full h-[50px] pl-11 pr-12 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[#111318] placeholder:text-[#A9ABB5] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
+                  className="w-full h-[50px] pl-11 pr-12 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
                 />
                 <button
                   type="button"
                   id="toggle-password-visibility"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-[#7C7F8A] hover:text-[#111318] transition-colors focus:outline-none cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-[var(--text-secondary)] hover:text-[var(--black)] transition-colors focus:outline-none cursor-pointer"
                 >
                   {showPassword ? <Eye size={17} /> : <EyeOff size={17} />}
                 </button>
               </div>
 
-              {/* ─── Field 5: Country and State Dropdowns Side by Side ─── */}
+              {/* â”€â”€â”€ Field 5: Country and State Dropdowns Side by Side â”€â”€â”€ */}
               <div className="grid grid-cols-2 gap-2.5">
                 {/* Country */}
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#7C7F8A]">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[var(--text-secondary)]">
                     <Globe size={15} strokeWidth={1.8} />
                   </div>
                   <select
                     id="signup-country"
                     value={country}
                     onChange={(e) => handleCountryChange(e.target.value)}
-                    className="w-full h-[50px] pl-9 pr-7 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[#111318] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all appearance-none cursor-pointer"
+                    className="w-full h-[50px] pl-9 pr-7 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[var(--black)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all appearance-none cursor-pointer"
                   >
                     {getCountries().map((c) => (
                       <option key={c.name} value={c.name}>
@@ -710,21 +710,21 @@ export default function Signup() {
                       </option>
                     ))}
                   </select>
-                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#7C7F8A]">
+                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[var(--text-secondary)]">
                     <ChevronDown size={13} />
                   </div>
                 </div>
 
                 {/* State */}
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#7C7F8A]">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[var(--text-secondary)]">
                     <MapPin size={15} strokeWidth={1.8} />
                   </div>
                   <select
                     id="signup-state"
                     value={state}
                     onChange={(e) => setState(e.target.value)}
-                    className="w-full h-[50px] pl-9 pr-7 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[#111318] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all appearance-none cursor-pointer"
+                    className="w-full h-[50px] pl-9 pr-7 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[var(--black)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all appearance-none cursor-pointer"
                   >
                     <option value="" disabled>
                       {getStatesForCountry(country).length > 0 ? "Select State / Region" : "No regions available"}
@@ -735,13 +735,13 @@ export default function Signup() {
                       </option>
                     ))}
                   </select>
-                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#7C7F8A]">
+                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[var(--text-secondary)]">
                     <ChevronDown size={13} />
                   </div>
                 </div>
               </div>
 
-              {/* ─── Terms & Privacy Consent Checkbox ─── */}
+              {/* â”€â”€â”€ Terms & Privacy Consent Checkbox â”€â”€â”€ */}
               <div className="pt-0.5">
                 <label className="flex items-center gap-2 cursor-pointer select-none">
                   <input
@@ -751,12 +751,12 @@ export default function Signup() {
                     onChange={(e) => setAgreedToTerms(e.target.checked)}
                     className="w-4 h-4 rounded border-[#E1E3E8] text-[#16C957] accent-[#16C957] cursor-pointer"
                   />
-                  <span className="text-[12px] text-[#7C7F8A] leading-tight">
+                  <span className="text-[12px] text-[var(--text-secondary)] leading-tight">
                     I agree to the{" "}
                     <button
                       type="button"
                       onClick={() => setModalContent("terms")}
-                      className="text-[#111318] font-bold underline hover:text-[#16C957] focus:outline-none"
+                      className="text-[var(--black)] font-bold underline hover:text-[#16C957] focus:outline-none"
                     >
                       Terms of Service
                     </button>{" "}
@@ -764,7 +764,7 @@ export default function Signup() {
                     <button
                       type="button"
                       onClick={() => setModalContent("privacy")}
-                      className="text-[#111318] font-bold underline hover:text-[#16C957] focus:outline-none"
+                      className="text-[var(--black)] font-bold underline hover:text-[#16C957] focus:outline-none"
                     >
                       Privacy Policy
                     </button>
@@ -773,44 +773,44 @@ export default function Signup() {
                 </label>
               </div>
 
-              {/* ─── Primary CTA Button ─── */}
+              {/* â”€â”€â”€ Primary CTA Button â”€â”€â”€ */}
               <button
                 type="submit"
                 id="signup-submit-btn"
                 disabled={busy}
-                className="w-full h-[54px] rounded-full font-bold text-[15px] text-white bg-[#12151C] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(18,21,28,0.28)] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-2 shadow-md"
+                className="w-full h-[54px] rounded-full font-bold text-[15px] text-white bg-[var(--green-700)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(18,21,28,0.28)] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-2 shadow-md"
               >
                 {busy ? (
                   <>
-                    <Loader2 size={17} className="animate-spin text-[#5BF07B]" />
+                    <Loader2 size={17} className="animate-spin text-[var(--green-600)]" />
                     <span>Creating your account...</span>
                   </>
                 ) : (
                   <>
                     <span>Create my account</span>
-                    <ArrowRight size={16} strokeWidth={2.4} className="text-[#5BF07B]" />
+                    <ArrowRight size={16} strokeWidth={2.4} className="text-[var(--green-600)]" />
                   </>
                 )}
               </button>
 
-              {/* ─── Divider: "or continue with" ─── */}
+              {/* â”€â”€â”€ Divider: "or continue with" â”€â”€â”€ */}
               <div className="relative flex items-center justify-center my-2.5">
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-[#E1E3E8]" />
                 </div>
-                <span className="relative px-3 bg-white text-[11px] text-[#A9ABB5] font-semibold uppercase tracking-wider">
+                <span className="relative px-3 bg-white text-[11px] text-[var(--text-muted)] font-semibold uppercase tracking-wider">
                   or continue with
                 </span>
               </div>
 
-              {/* ─── Google OAuth Button ─── */}
+              {/* â”€â”€â”€ Google OAuth Button â”€â”€â”€ */}
               {hasClerk ? (
                 <ClerkGoogleButton
                   mode="register"
                   onError={setError}
                   setBusy={setBusy}
                   busy={busy}
-                  className="w-full h-[50px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[#F6F6F8] text-[#111318] text-[13.5px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+                  className="w-full h-[50px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[13.5px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
                 />
               ) : (
                 <button
@@ -824,7 +824,7 @@ export default function Signup() {
                       setError("Google Sign-In is initializing. Please wait a moment or sign up with your email.");
                     }
                   }}
-                  className="w-full h-[50px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[#F6F6F8] text-[#111318] text-[13.5px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+                  className="w-full h-[50px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[13.5px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
                 >
                   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                     <path
@@ -852,66 +852,66 @@ export default function Signup() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MODAL: Terms of Service & Privacy Policy Overlay
-          ══════════════════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {modalContent && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#12151C]/60 backdrop-blur-xs animate-fadeIn font-sans"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--green-700)]/60 backdrop-blur-xs animate-fadeIn font-sans"
           onClick={() => setModalContent(null)}
         >
           <div
-            className="bg-[#F6F6F8] rounded-[28px] max-w-lg w-full p-6 sm:p-7 shadow-fintech border border-[#E7E8EC] overflow-hidden max-h-[85vh] flex flex-col font-sans"
+            className="bg-[var(--white)] rounded-[28px] max-w-lg w-full p-6 sm:p-7 shadow-fintech border border-[var(--border)] overflow-hidden max-h-[85vh] flex flex-col font-sans"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3.5 border-b border-[#E7E8EC]">
-              <h3 className="text-base font-bold text-[#111318] font-heading">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
+              <h3 className="text-base font-bold text-[var(--black)] font-heading">
                 {modalContent === "terms" ? "Terms of Service" : "Privacy Policy"}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalContent(null)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#7C7F8A] hover:text-[#111318] hover:bg-[#EDEDEF] transition-colors"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[#EDEDEF] transition-colors"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="py-4 overflow-y-auto text-xs text-[#7C7F8A] space-y-3 leading-relaxed">
+            <div className="py-4 overflow-y-auto text-xs text-[var(--text-secondary)] space-y-3 leading-relaxed">
               {modalContent === "terms" ? (
                 <>
                   <p>
-                    <strong className="text-[#111318]">1. Terms of Service:</strong> By signing up for BILZET, you agree to comply with our platform policies for business billing, inventory control, and GST filing.
+                    <strong className="text-[var(--black)]">1. Terms of Service:</strong> By signing up for BILZET, you agree to comply with our platform policies for business billing, inventory control, and GST filing.
                   </p>
                   <p>
-                    <strong className="text-[#111318]">2. Account Roles:</strong> Business Owners hold complete store administration rights. Staff roles operate under store administrator supervision. Chartered Accountants access synchronized client tax workpapers.
+                    <strong className="text-[var(--black)]">2. Account Roles:</strong> Business Owners hold complete store administration rights. Staff roles operate under store administrator supervision. Chartered Accountants access synchronized client tax workpapers.
                   </p>
                   <p>
-                    <strong className="text-[#111318]">3. Data Integrity:</strong> Invoices generated are preserved with complete audit histories to ensure tax and regulatory compliance.
+                    <strong className="text-[var(--black)]">3. Data Integrity:</strong> Invoices generated are preserved with complete audit histories to ensure tax and regulatory compliance.
                   </p>
                 </>
               ) : (
                 <>
                   <p>
-                    <strong className="text-[#111318]">1. Data Confidentiality:</strong> Your financial records, customer details, and invoice databases are strictly private and encrypted.
+                    <strong className="text-[var(--black)]">1. Data Confidentiality:</strong> Your financial records, customer details, and invoice databases are strictly private and encrypted.
                   </p>
                   <p>
-                    <strong className="text-[#111318]">2. Access Control:</strong> Only authorized members or tax consultants invited by the business owner may view store books.
+                    <strong className="text-[var(--black)]">2. Access Control:</strong> Only authorized members or tax consultants invited by the business owner may view store books.
                   </p>
                   <p>
-                    <strong className="text-[#111318]">3. Compliance:</strong> We never share or monetize your private accounting data.
+                    <strong className="text-[var(--black)]">3. Compliance:</strong> We never share or monetize your private accounting data.
                   </p>
                 </>
               )}
             </div>
 
-            <div className="pt-3.5 border-t border-[#E7E8EC] flex justify-end">
+            <div className="pt-3.5 border-t border-[var(--border)] flex justify-end">
               <button
                 type="button"
                 onClick={() => setModalContent(null)}
-                className="px-5 py-2.5 rounded-full bg-[#12151C] hover:bg-[#202530] text-white text-xs font-semibold transition-colors"
+                className="px-5 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold transition-colors"
               >
                 Close
               </button>

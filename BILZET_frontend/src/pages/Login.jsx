@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../store/auth";
 import { apiError } from "../api/http";
@@ -35,7 +35,7 @@ function BrandHeader({ className = "", logoHeight = "h-10" }) {
         loading="eager"
       />
 
-      <span className="text-[9px] font-bold tracking-[0.24em] text-[#7C7F8A] mt-1.5 uppercase pl-0.5 font-sans">
+      <span className="text-[9px] font-bold tracking-[0.24em] text-[var(--text-secondary)] mt-1.5 uppercase pl-0.5 font-sans">
         BUSINESS MADE SIMPLE
       </span>
     </div>
@@ -255,7 +255,7 @@ export default function Login({ initialMode = "login" }) {
   }
 
   return (
-    <div className="min-h-screen w-full relative overflow-x-hidden font-sans antialiased text-[#111318] bg-[#FAFAFB] flex flex-col lg:flex-row selection:bg-[#CDEBE7] selection:text-[#1A3A36]">
+    <div className="min-h-screen w-full relative overflow-x-hidden font-sans antialiased text-[var(--black)] bg-[var(--surface-soft)] flex flex-col lg:flex-row selection:bg-[#CDEBE7] selection:text-[#1A3A36]">
       <WaveBackground />
 
       {/* LEFT SECTION */}
@@ -268,7 +268,7 @@ export default function Login({ initialMode = "login" }) {
 
           {/* Headline */}
           <div className="my-auto py-4">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[58px] font-semibold text-[#111318] tracking-tight leading-[1.12] mb-5">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[58px] font-semibold text-[var(--black)] tracking-tight leading-[1.12] mb-5">
               One Platform for
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2D7A70] via-[#4BA89B] to-[#A9DAD3]">
@@ -276,36 +276,36 @@ export default function Login({ initialMode = "login" }) {
               </span>
             </h1>
 
-            <p className="text-[15px] sm:text-[16px] text-[#7C7F8A] leading-relaxed font-normal mb-8 max-w-lg">
+            <p className="text-[15px] sm:text-[16px] text-[var(--text-secondary)] leading-relaxed font-normal mb-8 max-w-lg">
               Billing, Inventory, GST Compliance, CA Collaboration,
-              and Business Analytics — All in One.
+              and Business Analytics â€” All in One.
             </p>
 
             {/* Feature badges */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[#E7E8EC] shadow-2xs hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] shadow-2xs hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
                 <div className="w-6 h-6 rounded-full bg-[#E2F6F3] text-[#2D7A70] border border-[#CDEBE7]/60 flex items-center justify-center shrink-0">
                   <ShieldCheck size={13} strokeWidth={2.2} />
                 </div>
-                <span className="text-xs font-semibold text-[#111318]">
+                <span className="text-xs font-semibold text-[var(--black)]">
                   GST Compliant
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[#E7E8EC] shadow-2xs hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] shadow-2xs hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
                 <div className="w-6 h-6 rounded-full bg-[#E2F6F3] text-[#2D7A70] border border-[#CDEBE7]/60 flex items-center justify-center shrink-0">
                   <Users size={13} strokeWidth={2.2} />
                 </div>
-                <span className="text-xs font-semibold text-[#111318]">
+                <span className="text-xs font-semibold text-[var(--black)]">
                   CA Connect
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[#E7E8EC] shadow-2xs hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] shadow-2xs hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
                 <div className="w-6 h-6 rounded-full bg-[#E2F6F3] text-[#2D7A70] border border-[#CDEBE7]/60 flex items-center justify-center shrink-0">
                   <BarChart3 size={13} strokeWidth={2.2} />
                 </div>
-                <span className="text-xs font-semibold text-[#111318]">
+                <span className="text-xs font-semibold text-[var(--black)]">
                   Business Analytics
                 </span>
               </div>
@@ -313,7 +313,7 @@ export default function Login({ initialMode = "login" }) {
           </div>
 
           {/* Footer */}
-          <div className="pt-8 border-t border-[#D8D9DE]/60 hidden lg:flex flex-wrap items-center justify-between gap-2 text-xs text-[#7C7F8A]">
+          <div className="pt-8 border-t border-[#D8D9DE]/60 hidden lg:flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
             <span>
               &copy; {new Date().getFullYear()} BILZET. All rights reserved.
             </span>
@@ -321,35 +321,35 @@ export default function Login({ initialMode = "login" }) {
             <div className="flex flex-wrap items-center gap-3 font-medium">
               <Link
                 to="/about-us"
-                className="hover:text-[#111318] transition"
+                className="hover:text-[var(--black)] transition"
               >
                 About Us
               </Link>
 
               <Link
                 to="/contact-us"
-                className="hover:text-[#111318] transition"
+                className="hover:text-[var(--black)] transition"
               >
                 Contact Us
               </Link>
 
               <Link
                 to="/privacy-policy"
-                className="hover:text-[#111318] transition"
+                className="hover:text-[var(--black)] transition"
               >
                 Privacy Policy
               </Link>
 
               <Link
                 to="/terms-and-conditions"
-                className="hover:text-[#111318] transition"
+                className="hover:text-[var(--black)] transition"
               >
                 Terms &amp; Conditions
               </Link>
 
               <Link
                 to="/refund-policy"
-                className="hover:text-[#111318] transition"
+                className="hover:text-[var(--black)] transition"
               >
                 Refund &amp; Cancellation Policy
               </Link>
@@ -361,7 +361,7 @@ export default function Login({ initialMode = "login" }) {
       {/* RIGHT SECTION */}
       <div className="w-full lg:w-[45%] xl:w-[44%] relative z-10 flex flex-col justify-center items-center lg:items-end p-4 sm:p-8 lg:pr-16 xl:pr-20 py-8 lg:py-12 min-h-auto lg:min-h-screen">
         <div
-          className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[24px] sm:rounded-[32px] animate-card-enter relative overflow-hidden bg-white"
+          className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[var(--radius-panel)] sm:rounded-[32px] animate-card-enter relative overflow-hidden bg-white"
           style={{
             border: "2.5px solid #12151C",
             boxShadow: "0 18px 45px rgba(17,19,24,0.13)",
@@ -497,7 +497,7 @@ export default function Login({ initialMode = "login" }) {
             {/* Heading */}
             <div className="mb-6">
               <h2
-                className="font-bold text-[#111318] leading-[1.15] mb-2 font-sans"
+                className="font-bold text-[var(--black)] leading-[1.15] mb-2 font-sans"
                 style={{
                   fontSize: "clamp(24px, 4.2vw, 34px)",
                 }}
@@ -507,7 +507,7 @@ export default function Login({ initialMode = "login" }) {
 
               <div className="w-[150px] h-[5px] rounded-full mb-3 bg-gradient-to-r from-[#16C957] to-[#5BF07B]" />
 
-              <p className="text-[15px] text-[#7C7F8A] leading-normal font-normal">
+              <p className="text-[15px] text-[var(--text-secondary)] leading-normal font-normal">
                 Sign in to manage your business.
               </p>
             </div>
@@ -516,11 +516,11 @@ export default function Login({ initialMode = "login" }) {
             {error && (
               <div
                 role="alert"
-                className="mb-5 p-3.5 rounded-[16px] bg-[#FBD3D3] border border-[#E5484D]/30 text-[#E5484D] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-5 p-3.5 rounded-[16px] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
                 <AlertCircle
                   size={16}
-                  className="shrink-0 text-[#E5484D] mt-0.5"
+                  className="shrink-0 text-[var(--red-600)] mt-0.5"
                 />
 
                 <div className="flex-1 font-semibold">{error}</div>
@@ -531,11 +531,11 @@ export default function Login({ initialMode = "login" }) {
             {success && (
               <div
                 role="alert"
-                className="mb-5 p-3.5 rounded-[16px] bg-[#DFFFE6] border border-[#5BF07B]/50 text-[#0E2A16] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-5 p-3.5 rounded-[16px] bg-[var(--green-100)] border border-[#5BF07B]/50 text-[var(--green-800)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
                 <Check
                   size={16}
-                  className="shrink-0 text-[#0E2A16] mt-0.5"
+                  className="shrink-0 text-[var(--green-800)] mt-0.5"
                 />
 
                 <div className="flex-1 font-semibold">{success}</div>
@@ -548,13 +548,13 @@ export default function Login({ initialMode = "login" }) {
               <div>
                 <label
                   htmlFor="signin-email"
-                  className="block text-[13px] font-semibold text-[#111318] mb-1.5"
+                  className="block text-[13px] font-semibold text-[var(--black)] mb-1.5"
                 >
                   Email Address
                 </label>
 
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#7C7F8A]">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--text-secondary)]">
                     <Mail size={17} strokeWidth={1.8} />
                   </div>
 
@@ -566,7 +566,7 @@ export default function Login({ initialMode = "login" }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="w-full h-[54px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[#111318] placeholder:text-[#A9ABB5] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
+                    className="w-full h-[54px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
                   />
                 </div>
               </div>
@@ -575,13 +575,13 @@ export default function Login({ initialMode = "login" }) {
               <div>
                 <label
                   htmlFor="signin-password"
-                  className="block text-[13px] font-semibold text-[#111318] mb-1.5"
+                  className="block text-[13px] font-semibold text-[var(--black)] mb-1.5"
                 >
                   Password
                 </label>
 
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#7C7F8A]">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--text-secondary)]">
                     <Lock size={16} strokeWidth={1.8} />
                   </div>
 
@@ -592,7 +592,7 @@ export default function Login({ initialMode = "login" }) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full h-[54px] pl-11 pr-12 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[#111318] placeholder:text-[#A9ABB5] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
+                    className="w-full h-[54px] pl-11 pr-12 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/30 transition-all font-sans"
                   />
 
                   <button
@@ -602,7 +602,7 @@ export default function Login({ initialMode = "login" }) {
                       showPassword ? "Hide password" : "Show password"
                     }
                     onClick={() => setShowPassword((value) => !value)}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-[#7C7F8A] hover:text-[#111318] transition-colors focus:outline-none cursor-pointer"
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-[var(--text-secondary)] hover:text-[var(--black)] transition-colors focus:outline-none cursor-pointer"
                   >
                     {showPassword ? (
                       <Eye size={17} />
@@ -624,7 +624,7 @@ export default function Login({ initialMode = "login" }) {
                     className="w-4 h-4 rounded border-[#E1E3E8] text-[#16C957] accent-[#16C957] cursor-pointer"
                   />
 
-                  <span className="text-[13px] text-[#7C7F8A] font-medium">
+                  <span className="text-[13px] text-[var(--text-secondary)] font-medium">
                     Remember me
                   </span>
                 </label>
@@ -647,15 +647,15 @@ export default function Login({ initialMode = "login" }) {
                 type="submit"
                 id="signin-submit-btn"
                 disabled={busy}
-                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-white bg-[#12151C] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(18,21,28,0.28)] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3 shadow-md"
+                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-white bg-[var(--green-700)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(18,21,28,0.28)] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3 shadow-md"
               >
                 {busy ? (
                   <>
                     <Loader2
                       size={18}
-                      className="animate-spin text-[#5BF07B]"
+                      className="animate-spin text-[var(--green-600)]"
                     />
-                    <span>Signing in…</span>
+                    <span>Signing inâ€¦</span>
                   </>
                 ) : (
                   <>
@@ -663,7 +663,7 @@ export default function Login({ initialMode = "login" }) {
                     <ArrowRight
                       size={17}
                       strokeWidth={2.4}
-                      className="text-[#5BF07B]"
+                      className="text-[var(--green-600)]"
                     />
                   </>
                 )}
@@ -675,7 +675,7 @@ export default function Login({ initialMode = "login" }) {
                   <div className="w-full border-t border-[#E1E3E8]" />
                 </div>
 
-                <span className="relative px-3 bg-white text-[12px] text-[#A9ABB5] font-medium">
+                <span className="relative px-3 bg-white text-[12px] text-[var(--text-muted)] font-medium">
                   or continue with
                 </span>
               </div>
@@ -687,7 +687,7 @@ export default function Login({ initialMode = "login" }) {
                   onError={setError}
                   setBusy={setBusy}
                   busy={busy}
-                  className="w-full h-[54px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[#F6F6F8] text-[#111318] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+                  className="w-full h-[54px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
                 />
               ) : (
                 <button
@@ -703,7 +703,7 @@ export default function Login({ initialMode = "login" }) {
                       );
                     }
                   }}
-                  className="w-full h-[54px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[#F6F6F8] text-[#111318] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+                  className="w-full h-[54px] rounded-full border border-[#E1E3E8] bg-white hover:bg-[var(--white)] text-[var(--black)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
                 >
                   <svg
                     className="w-4 h-4 shrink-0"
@@ -731,14 +731,14 @@ export default function Login({ initialMode = "login" }) {
                     />
                   </svg>
 
-                  <span className="text-[#111318]">
+                  <span className="text-[var(--black)]">
                     Continue with Google
                   </span>
                 </button>
               )}
 
               {/* Registration link */}
-              <div className="pt-3 text-center text-[13px] text-[#7C7F8A]">
+              <div className="pt-3 text-center text-[13px] text-[var(--text-secondary)]">
                 <span>Don't have an account? </span>
 
                 <Link
