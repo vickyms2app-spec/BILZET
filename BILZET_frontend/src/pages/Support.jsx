@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import {
   LifeBuoy,
   Phone,
@@ -296,7 +296,7 @@ export default function Support() {
     },
     {
       q: "How do I configure my shop's UPI QR Code for instant customer payments?",
-      a: "In 'Invoice Settings' → 'Bank & UPI QR Setup', enter your Shop UPI ID (e.g. yourname@hdfcbank or phone@paytm). Every tax invoice and thermal receipt generated will dynamically encode an authentic scan-to-pay QR code with the exact bill amount.",
+      a: "In 'Invoice Settings' â†’ 'Bank & UPI QR Setup', enter your Shop UPI ID (e.g. yourname@hdfcbank or phone@paytm). Every tax invoice and thermal receipt generated will dynamically encode an authentic scan-to-pay QR code with the exact bill amount.",
     },
     {
       q: "Can I use BILZET offline during power cuts or internet outages?",
@@ -314,19 +314,19 @@ export default function Support() {
 
   return (
     <div className="space-y-6 pb-16 max-w-7xl mx-auto fade-up">
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           HERO & HEADER BANNER
-      ══════════════════════════════════════════════════ */}
-      <div className="relative overflow-hidden rounded-[28px] p-6 sm:p-7 bg-[#12151C] border border-white/10 shadow-fintech text-white">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="relative overflow-hidden rounded-[28px] p-6 sm:p-7 bg-[var(--green-700)] border border-white/10 shadow-fintech text-white">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-white/10 text-white border border-white/15">
-                <Sparkles size={11} className="text-[#5BF07B]" />
+                <Sparkles size={11} className="text-[var(--green-600)]" />
                 24/7 ERP Support Desk
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] text-[#5BF07B] font-semibold bg-[#DFFFE6]/10 px-3 py-0.5 rounded-full border border-[#5BF07B]/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#5BF07B] animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--green-600)] font-semibold bg-[var(--green-100)]/10 px-3 py-0.5 rounded-full border border-[#5BF07B]/30">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-600)] animate-pulse" />
                 Support Engineers Online
               </span>
             </div>
@@ -354,9 +354,9 @@ export default function Support() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           SUPPORT DASHBOARD KPIS (SECTION 8 REQUIREMENT)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
         <div
           onClick={() => {
@@ -369,7 +369,7 @@ export default function Support() {
         >
           <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Tickets</p>
           <p className="text-2xl font-bold text-slate-900 mt-1 font-mono">{totalTickets}</p>
-          <span className="text-[11px] text-blue-600 font-medium mt-0.5 block">All logged inquiries</span>
+          <span className="text-[11px] text-[var(--green-700)] font-medium mt-0.5 block">All logged inquiries</span>
         </div>
 
         <div
@@ -429,15 +429,15 @@ export default function Support() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           NAVIGATION TABS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex border-b border-slate-200 space-x-6">
         <button
           onClick={() => setActiveTab("tickets")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "tickets"
-              ? "border-blue-600 text-blue-600"
+              ? "border-blue-600 text-[var(--green-700)]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -449,7 +449,7 @@ export default function Support() {
           onClick={() => setActiveTab("new_ticket")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "new_ticket"
-              ? "border-blue-600 text-blue-600"
+              ? "border-blue-600 text-[var(--green-700)]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -461,7 +461,7 @@ export default function Support() {
           onClick={() => setActiveTab("faq")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "faq"
-              ? "border-blue-600 text-blue-600"
+              ? "border-blue-600 text-[var(--green-700)]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -473,7 +473,7 @@ export default function Support() {
           onClick={() => setActiveTab("contact")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "contact"
-              ? "border-blue-600 text-blue-600"
+              ? "border-blue-600 text-[var(--green-700)]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -482,9 +482,9 @@ export default function Support() {
         </button>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 1: TICKET LIST TABLE & FILTERS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "tickets" && (
         <div className="space-y-4">
           {/* Filters Bar */}
@@ -546,7 +546,7 @@ export default function Support() {
                     setCategoryFilter("ALL");
                     setSearchQuery("");
                   }}
-                  className="text-xs text-blue-600 hover:underline font-semibold"
+                  className="text-xs text-[var(--green-700)] hover:underline font-semibold"
                 >
                   Clear Filters
                 </button>
@@ -589,7 +589,7 @@ export default function Support() {
                           : ticket.priority === "High"
                           ? "bg-amber-50 text-amber-700 border-amber-200"
                           : ticket.priority === "Medium"
-                          ? "bg-blue-50 text-blue-700 border-blue-200"
+                          ? "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
                           : "bg-slate-100 text-slate-700 border-slate-200";
 
                       const statusColor =
@@ -607,7 +607,7 @@ export default function Support() {
                           className="hover:bg-slate-50/70 transition cursor-pointer"
                           onClick={() => setSelectedTicket(ticket)}
                         >
-                          <td className="py-3 px-4 font-mono font-bold text-blue-600">
+                          <td className="py-3 px-4 font-mono font-bold text-[var(--green-700)]">
                             {ticket.id}
                           </td>
                           <td className="py-3 px-4 font-semibold text-slate-900">
@@ -669,9 +669,9 @@ export default function Support() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 2: SUBMIT NEW TICKET FORM
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "new_ticket" && (
         <div className="card max-w-2xl mx-auto p-6 space-y-4">
           <div className="border-b border-slate-100 pb-3">
@@ -749,10 +749,10 @@ export default function Support() {
                   onChange={(e) => setTicketPriority(e.target.value)}
                   className="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white font-semibold outline-none"
                 >
-                  <option value="Low">Low — General inquiry</option>
-                  <option value="Medium">Medium — Standard request</option>
-                  <option value="High">High — Store operations affected</option>
-                  <option value="Urgent">Urgent — Billing halted / Emergency</option>
+                  <option value="Low">Low â€” General inquiry</option>
+                  <option value="Medium">Medium â€” Standard request</option>
+                  <option value="High">High â€” Store operations affected</option>
+                  <option value="Urgent">Urgent â€” Billing halted / Emergency</option>
                 </select>
               </div>
             </div>
@@ -790,9 +790,9 @@ export default function Support() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 3: FAQS ACCORDION
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "faq" && (
         <div className="card max-w-3xl mx-auto p-6 space-y-4">
           <div className="border-b border-slate-100 pb-3">
@@ -830,9 +830,9 @@ export default function Support() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 4: DIRECT CONTACT CHANNELS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "contact" && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
           <div className="card p-5 text-center space-y-3">
@@ -854,7 +854,7 @@ export default function Support() {
           </div>
 
           <div className="card p-5 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 grid place-items-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 grid place-items-center mx-auto">
               <Phone size={22} />
             </div>
             <h3 className="font-bold text-slate-900 text-sm">Direct Phone Hotline</h3>
@@ -883,16 +883,16 @@ export default function Support() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TICKET DETAILS MODAL (SECTION 8 REQUIREMENT)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedTicket && (
         <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-start sm:items-center justify-center bg-black/60 backdrop-blur-xs">
           <div className="relative w-full max-w-4xl my-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-scaleIn">
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/80">
               <div className="flex items-center gap-3">
-                <span className="font-mono font-extrabold text-blue-600 text-sm">
+                <span className="font-mono font-extrabold text-[var(--green-700)] text-sm">
                   {selectedTicket.id}
                 </span>
                 <h3 className="text-base font-bold text-slate-900 truncate max-w-md">
@@ -924,7 +924,7 @@ export default function Support() {
                 {/* Conversation Thread */}
                 <div>
                   <h4 className="font-bold text-slate-800 text-xs mb-3 flex items-center gap-1.5">
-                    <MessageSquare size={13} className="text-blue-600" />
+                    <MessageSquare size={13} className="text-[var(--green-700)]" />
                     <span>Conversation &amp; Activity Log</span>
                   </h4>
 
@@ -934,12 +934,12 @@ export default function Support() {
                         key={idx}
                         className={`p-3.5 rounded-xl border ${
                           msg.role === "agent"
-                            ? "bg-blue-50/60 border-blue-200 ml-6 text-slate-800"
+                            ? "bg-[var(--green-50)]/60 border-[var(--green-600)]/30 ml-6 text-slate-800"
                             : "bg-white border-slate-200/80 mr-6 text-slate-700 shadow-2xs"
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1 text-[11px]">
-                          <strong className={msg.role === "agent" ? "text-blue-700 font-bold" : "text-slate-800"}>
+                          <strong className={msg.role === "agent" ? "text-[var(--green-800)] font-bold" : "text-slate-800"}>
                             {msg.sender}
                           </strong>
                           <span className="text-slate-400 font-mono text-[10px]">{msg.time}</span>

@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+﻿import { useState, useMemo, useEffect } from "react";
 import { Star, Copy, Check, Gift, Share2, Award, Users, Percent, MessageCircle } from "lucide-react";
 import { useAuth } from "../store/auth";
 import { referralApi } from "../api";
@@ -162,7 +162,7 @@ export default function Referral() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="card p-4 border border-slate-200/80">
           <div className="flex items-center gap-2.5 text-slate-700 font-bold text-xs mb-1">
-            <Users size={16} className="text-blue-600" />
+            <Users size={16} className="text-[var(--green-700)]" />
             <span>Step 1: Invite</span>
           </div>
           <p className="text-[11px] text-slate-500 leading-relaxed">

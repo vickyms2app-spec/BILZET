@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import {
   ShoppingBag,
   Plus,
@@ -121,17 +121,17 @@ export default function OnlineOrders() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto fade-up">
-      {/* ── Page Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F6F6F8] p-5 sm:p-6 rounded-[24px] border border-[#E7E8EC] shadow-fintech">
+      {/* â”€â”€ Page Header â”€â”€ */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-xs">
             <ShoppingBag size={22} />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111318]">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--black)]">
               Online Store &amp; E-Commerce Orders
             </h1>
-            <p className="text-xs sm:text-sm text-[#7C7F8A] mt-0.5 font-normal">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5 font-normal">
               Live customer orders pipeline, fulfillment stages and instant invoice conversion.
             </p>
           </div>
@@ -139,9 +139,9 @@ export default function OnlineOrders() {
 
         <button
           onClick={() => setShowCreateModal(true)}
-          className="h-10 px-4 rounded-xl bg-[#12151C] hover:bg-black text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 shadow-fintech transition cursor-pointer self-start sm:self-center"
+          className="h-10 px-4 rounded-xl bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 shadow-fintech transition cursor-pointer self-start sm:self-center"
         >
-          <Plus size={15} className="text-[#5BF07B]" />
+          <Plus size={15} className="text-[var(--green-600)]" />
           <span>New Online Order</span>
         </button>
       </div>
@@ -151,12 +151,12 @@ export default function OnlineOrders() {
         <div
           className={`p-3.5 rounded-xl text-xs font-medium flex items-center gap-2 ${
             message.type === "success"
-              ? "bg-[#DFFFE6] border border-[#5BF07B]/40 text-[#0E2A16]"
+              ? "bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)]"
               : "bg-rose-50 border border-rose-200 text-rose-800"
           }`}
         >
           {message.type === "success" ? (
-            <CheckCircle2 size={16} className="text-[#0E2A16] shrink-0" />
+            <CheckCircle2 size={16} className="text-[var(--green-800)] shrink-0" />
           ) : (
             <AlertTriangle size={16} className="text-rose-600 shrink-0" />
           )}
@@ -164,9 +164,9 @@ export default function OnlineOrders() {
         </div>
       )}
 
-      {/* ── Filter Pills & Search ── */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F6F6F8] p-4 rounded-2xl border border-[#E7E8EC] shadow-xs">
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-[#EDEDEF] rounded-xl border border-[#E7E8EC]">
+      {/* â”€â”€ Filter Pills & Search â”€â”€ */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--white)] p-4 rounded-2xl border border-[var(--border)] shadow-xs">
+        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-[#EDEDEF] rounded-xl border border-[var(--border)]">
           {[
             { id: "ALL", label: "All Orders" },
             { id: "PENDING", label: "Pending" },
@@ -181,8 +181,8 @@ export default function OnlineOrders() {
               onClick={() => setStatusFilter(st.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                 statusFilter === st.id
-                  ? "bg-[#12151C] text-white shadow-xs font-bold"
-                  : "text-[#7C7F8A] hover:text-[#111318]"
+                  ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs font-bold"
+                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
               }`}
             >
               {st.label}
@@ -199,18 +199,18 @@ export default function OnlineOrders() {
         </div>
       </div>
 
-      {/* ── Orders Table ── */}
+      {/* â”€â”€ Orders Table â”€â”€ */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3">
           <RefreshCw size={24} className="animate-spin text-[#12151C]" />
-          <p className="text-xs text-slate-500">Loading incoming store orders…</p>
+          <p className="text-xs text-slate-500">Loading incoming store ordersâ€¦</p>
         </div>
       ) : (
-        <div className="bg-[#F6F6F8] rounded-[24px] border border-[#E7E8EC] overflow-hidden shadow-fintech">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden shadow-fintech">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#EDEDEF] border-b border-[#E7E8EC] text-[11px] font-bold text-[#111318] uppercase tracking-wider">
+                <tr className="bg-[#EDEDEF] border-b border-[var(--border)] text-[11px] font-bold text-[var(--black)] uppercase tracking-wider">
                   <th className="py-3 px-4">Order ID</th>
                   <th className="py-3 px-4">Customer Details</th>
                   <th className="py-3 px-4">Items</th>
@@ -223,28 +223,28 @@ export default function OnlineOrders() {
               <tbody className="divide-y divide-[#E7E8EC] bg-white">
                 {filteredOrders.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-[#7C7F8A]">
+                    <td colSpan={7} className="py-12 text-center text-[var(--text-secondary)]">
                       No online orders matching this filter.
                     </td>
                   </tr>
                 ) : (
                   filteredOrders.map((ord) => (
-                    <tr key={ord.id} className="hover:bg-[#F6F6F8]/60 transition">
-                      <td className="py-3 px-4 font-mono font-bold text-[#111318]">
+                    <tr key={ord.id} className="hover:bg-[var(--white)]/60 transition">
+                      <td className="py-3 px-4 font-mono font-bold text-[var(--black)]">
                         {ord.orderNumber || `ORD-${ord.id.slice(0, 6)}`}
                       </td>
                       <td className="py-3 px-4">
-                        <p className="font-semibold text-[#111318]">{ord.customerName}</p>
-                        <p className="text-[10px] text-[#7C7F8A] font-mono">{ord.customerPhone}</p>
+                        <p className="font-semibold text-[var(--black)]">{ord.customerName}</p>
+                        <p className="text-[10px] text-[var(--text-secondary)] font-mono">{ord.customerPhone}</p>
                       </td>
-                      <td className="py-3 px-4 text-[#7C7F8A]">
+                      <td className="py-3 px-4 text-[var(--text-secondary)]">
                         {ord.items?.length || 1} items
                       </td>
-                      <td className="py-3 px-4 text-right font-bold text-[#111318]">
-                        ₹{Number(ord.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                      <td className="py-3 px-4 text-right font-bold text-[var(--black)]">
+                        â‚¹{Number(ord.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EDEDEF] text-[#111318]">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EDEDEF] text-[var(--black)]">
                           {ord.paymentMethod || "PAID ONLINE"}
                         </span>
                       </td>
@@ -252,13 +252,13 @@ export default function OnlineOrders() {
                         <span
                           className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                             ord.status === "DELIVERED"
-                              ? "bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40"
+                              ? "bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                               : ord.status === "SHIPPED"
-                              ? "bg-[#12151C] text-white"
+                              ? "bg-[var(--green-700)] text-[var(--white)]"
                               : ord.status === "PACKED"
-                              ? "bg-[#EDEDEF] text-[#111318] border border-[#E7E8EC]"
+                              ? "bg-[#EDEDEF] text-[var(--black)] border border-[var(--border)]"
                               : ord.status === "CONFIRMED"
-                              ? "bg-[#E2F6F3] text-[#0E2A16] border border-[#A9DAD3]"
+                              ? "bg-[#E2F6F3] text-[var(--green-800)] border border-[#A9DAD3]"
                               : ord.status === "CANCELLED"
                               ? "bg-rose-50 text-rose-700 border border-rose-200"
                               : "bg-amber-50 text-amber-700 border border-amber-200"
@@ -270,7 +270,7 @@ export default function OnlineOrders() {
                       <td className="py-3 px-4 text-center">
                         <button
                           onClick={() => setSelectedOrder(ord)}
-                          className="p-1.5 text-[#7C7F8A] hover:text-[#111318] hover:bg-[#EDEDEF] rounded-lg transition cursor-pointer"
+                          className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[#EDEDEF] rounded-lg transition cursor-pointer"
                           title="View Order Details"
                         >
                           <Eye size={15} />
@@ -285,22 +285,22 @@ export default function OnlineOrders() {
         </div>
       )}
 
-      {/* ── Order Details Modal ── */}
+      {/* â”€â”€ Order Details Modal â”€â”€ */}
       {selectedOrder && (
         <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-start sm:items-center justify-center bg-black/60 backdrop-blur-xs">
-          <div className="relative w-full max-w-md my-auto bg-[#F6F6F8] rounded-[24px] p-6 shadow-2xl border border-[#E7E8EC] animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E7E8EC]">
+          <div className="relative w-full max-w-md my-auto bg-[var(--white)] rounded-[var(--radius-panel)] p-6 shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <div>
-                <h3 className="font-bold text-[#111318] text-sm">
+                <h3 className="font-bold text-[var(--black)] text-sm">
                   Order #{selectedOrder.orderNumber || selectedOrder.id.slice(0, 6)}
                 </h3>
-                <span className="text-[10px] text-[#7C7F8A]">
+                <span className="text-[10px] text-[var(--text-secondary)]">
                   {new Date(selectedOrder.createdAt).toLocaleString()}
                 </span>
               </div>
               <button
                 onClick={() => setSelectedOrder(null)}
-                className="text-[#7C7F8A] hover:text-[#111318] p-1 rounded-lg hover:bg-[#EDEDEF] transition cursor-pointer"
+                className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1 rounded-lg hover:bg-[#EDEDEF] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -308,15 +308,15 @@ export default function OnlineOrders() {
 
             <div className="space-y-4 pt-4 text-xs">
               {/* Customer summary */}
-              <div className="p-3 bg-white rounded-xl border border-[#E7E8EC] space-y-1.5 shadow-2xs">
-                <p className="font-bold text-[#111318]">{selectedOrder.customerName}</p>
-                <div className="flex items-center gap-2 text-[#7C7F8A]">
-                  <Phone size={13} className="text-[#7C7F8A]" />
+              <div className="p-3 bg-white rounded-xl border border-[var(--border)] space-y-1.5 shadow-2xs">
+                <p className="font-bold text-[var(--black)]">{selectedOrder.customerName}</p>
+                <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+                  <Phone size={13} className="text-[var(--text-secondary)]" />
                   <span>{selectedOrder.customerPhone}</span>
                 </div>
                 {selectedOrder.deliveryAddress && (
-                  <div className="flex items-start gap-2 text-[#7C7F8A] pt-1">
-                    <MapPin size={13} className="text-[#7C7F8A] shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 text-[var(--text-secondary)] pt-1">
+                    <MapPin size={13} className="text-[var(--text-secondary)] shrink-0 mt-0.5" />
                     <span>{selectedOrder.deliveryAddress}</span>
                   </div>
                 )}
@@ -324,13 +324,13 @@ export default function OnlineOrders() {
 
               {/* Status Update Dropdown */}
               <div>
-                <label className="block font-semibold text-[#111318] mb-1">
+                <label className="block font-semibold text-[var(--black)] mb-1">
                   Change Fulfillment Status
                 </label>
                 <select
                   value={selectedOrder.status}
                   onChange={(e) => handleStatusUpdate(selectedOrder.id, e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] font-semibold outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
                 >
                   <option value="PENDING">Pending Acceptance</option>
                   <option value="CONFIRMED">Confirmed</option>
@@ -343,22 +343,22 @@ export default function OnlineOrders() {
 
               {/* Items List */}
               <div className="space-y-1.5">
-                <span className="font-bold text-[#111318] block">Ordered Items</span>
-                <div className="p-3 bg-white rounded-xl border border-[#E7E8EC] space-y-2 shadow-2xs">
+                <span className="font-bold text-[var(--black)] block">Ordered Items</span>
+                <div className="p-3 bg-white rounded-xl border border-[var(--border)] space-y-2 shadow-2xs">
                   {(selectedOrder.items || []).map((it, idx) => (
                     <div key={idx} className="flex justify-between items-center text-xs">
-                      <span className="text-[#111318]">
-                        {it.product?.name || it.name || "Item"} × {it.quantity}
+                      <span className="text-[var(--black)]">
+                        {it.product?.name || it.name || "Item"} Ã— {it.quantity}
                       </span>
-                      <span className="font-semibold text-[#111318]">
-                        ₹{Number(it.unitPrice * it.quantity || 0).toLocaleString("en-IN")}
+                      <span className="font-semibold text-[var(--black)]">
+                        â‚¹{Number(it.unitPrice * it.quantity || 0).toLocaleString("en-IN")}
                       </span>
                     </div>
                   ))}
-                  <div className="border-t border-[#E7E8EC] pt-2 flex justify-between font-bold text-[#111318]">
+                  <div className="border-t border-[var(--border)] pt-2 flex justify-between font-bold text-[var(--black)]">
                     <span>Order Total:</span>
-                    <span className="text-[#111318]">
-                      ₹{Number(selectedOrder.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    <span className="text-[var(--black)]">
+                      â‚¹{Number(selectedOrder.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </span>
                   </div>
                 </div>
@@ -370,9 +370,9 @@ export default function OnlineOrders() {
                   setSelectedOrder(null);
                   nav("/billing");
                 }}
-                className="w-full py-2.5 rounded-xl bg-[#12151C] hover:bg-black text-white font-semibold flex items-center justify-center gap-2 transition cursor-pointer shadow-fintech"
+                className="w-full py-2.5 rounded-xl bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center justify-center gap-2 transition cursor-pointer shadow-fintech"
               >
-                <FileText size={14} className="text-[#5BF07B]" />
+                <FileText size={14} className="text-[var(--green-600)]" />
                 <span>Convert to Tax Invoice</span>
               </button>
             </div>
@@ -380,15 +380,15 @@ export default function OnlineOrders() {
         </div>
       )}
 
-      {/* ── Create Order Modal ── */}
+      {/* â”€â”€ Create Order Modal â”€â”€ */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-start sm:items-center justify-center bg-black/60 backdrop-blur-xs">
-          <div className="relative w-full max-w-md my-auto bg-[#F6F6F8] rounded-[24px] p-6 shadow-2xl border border-[#E7E8EC] animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E7E8EC]">
-              <h3 className="font-bold text-[#111318] text-sm">Add New Online / Delivery Order</h3>
+          <div className="relative w-full max-w-md my-auto bg-[var(--white)] rounded-[var(--radius-panel)] p-6 shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+              <h3 className="font-bold text-[var(--black)] text-sm">Add New Online / Delivery Order</h3>
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="text-[#7C7F8A] hover:text-[#111318] p-1 rounded-lg hover:bg-[#EDEDEF] transition cursor-pointer"
+                className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1 rounded-lg hover:bg-[#EDEDEF] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -397,7 +397,7 @@ export default function OnlineOrders() {
             <form onSubmit={handleCreateOrder} className="space-y-4 pt-4 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#111318] mb-1">Customer Name *</label>
+                  <label className="block font-semibold text-[var(--black)] mb-1">Customer Name *</label>
                   <input
                     type="text"
                     required
@@ -406,11 +406,11 @@ export default function OnlineOrders() {
                     onChange={(e) =>
                       setOrderForm({ ...orderForm, customerName: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#111318] mb-1">Customer Phone *</label>
+                  <label className="block font-semibold text-[var(--black)] mb-1">Customer Phone *</label>
                   <input
                     type="tel"
                     required
@@ -419,13 +419,13 @@ export default function OnlineOrders() {
                     onChange={(e) =>
                       setOrderForm({ ...orderForm, customerPhone: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-[#111318] mb-1">Delivery Address *</label>
+                <label className="block font-semibold text-[var(--black)] mb-1">Delivery Address *</label>
                 <textarea
                   rows="2"
                   required
@@ -434,12 +434,12 @@ export default function OnlineOrders() {
                   onChange={(e) =>
                     setOrderForm({ ...orderForm, deliveryAddress: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-[#111318] mb-1">Product Item *</label>
+                <label className="block font-semibold text-[var(--black)] mb-1">Product Item *</label>
                 <select
                   required
                   value={orderForm.items[0].productId}
@@ -457,12 +457,12 @@ export default function OnlineOrders() {
                       ],
                     });
                   }}
-                  className="w-full px-3 py-2 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] font-semibold outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
                 >
                   <option value="">Choose item</option>
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.name} - ₹{p.price}
+                      {p.name} - â‚¹{p.price}
                     </option>
                   ))}
                 </select>
@@ -470,7 +470,7 @@ export default function OnlineOrders() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#111318] mb-1">Quantity</label>
+                  <label className="block font-semibold text-[var(--black)] mb-1">Quantity</label>
                   <input
                     type="number"
                     min="1"
@@ -482,17 +482,17 @@ export default function OnlineOrders() {
                         items: [{ ...orderForm.items[0], quantity: Number(e.target.value) }],
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#111318] mb-1">Payment Method</label>
+                  <label className="block font-semibold text-[var(--black)] mb-1">Payment Method</label>
                   <select
                     value={orderForm.paymentMethod}
                     onChange={(e) =>
                       setOrderForm({ ...orderForm, paymentMethod: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] font-semibold outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] font-semibold outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15"
                   >
                     <option value="ONLINE_UPI">UPI / NetBanking</option>
                     <option value="COD">Cash on Delivery (COD)</option>
@@ -501,20 +501,20 @@ export default function OnlineOrders() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2.5 pt-4 border-t border-[#E7E8EC]">
+              <div className="flex justify-end gap-2.5 pt-4 border-t border-[var(--border)]">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 rounded-xl border border-[#E7E8EC] font-semibold text-[#7C7F8A] hover:bg-[#EDEDEF] hover:text-[#111318] transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[#EDEDEF] hover:text-[var(--black)] transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-xl bg-[#12151C] hover:bg-black text-white font-semibold flex items-center gap-2 transition cursor-pointer shadow-fintech"
+                  className="px-5 py-2 rounded-xl bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 transition cursor-pointer shadow-fintech"
                 >
-                  {submitting && <RefreshCw size={13} className="animate-spin text-[#5BF07B]" />}
+                  {submitting && <RefreshCw size={13} className="animate-spin text-[var(--green-600)]" />}
                   <span>Create Order</span>
                 </button>
               </div>

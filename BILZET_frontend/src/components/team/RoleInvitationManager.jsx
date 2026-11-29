@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+﻿import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   Mail,
   Plus,
@@ -280,7 +280,7 @@ export default function RoleInvitationManager() {
               onClick={() => setSubTab("invitations")}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer ${
                 subTab === "invitations"
-                  ? "bg-white text-blue-600 shadow-xs border border-slate-200"
+                  ? "bg-white text-[var(--green-700)] shadow-xs border border-slate-200"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -292,7 +292,7 @@ export default function RoleInvitationManager() {
               onClick={() => setSubTab("members")}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer ${
                 subTab === "members"
-                  ? "bg-white text-blue-600 shadow-xs border border-slate-200"
+                  ? "bg-white text-[var(--green-700)] shadow-xs border border-slate-200"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -316,7 +316,7 @@ export default function RoleInvitationManager() {
           <button
             type="button"
             onClick={() => setShowInviteModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white text-xs font-bold transition shadow-xs cursor-pointer"
           >
             <Plus size={15} />
             <span>Invite Team Member</span>
@@ -332,7 +332,7 @@ export default function RoleInvitationManager() {
               ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
               : feedback.type === "error"
               ? "bg-rose-50 text-rose-800 border border-rose-200"
-              : "bg-blue-50 text-blue-800 border border-blue-200"
+              : "bg-[var(--green-50)] text-blue-800 border border-[var(--green-600)]/30"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -341,7 +341,7 @@ export default function RoleInvitationManager() {
             ) : feedback.type === "error" ? (
               <AlertTriangle size={16} className="text-rose-600 shrink-0" />
             ) : (
-              <ShieldCheck size={16} className="text-blue-600 shrink-0" />
+              <ShieldCheck size={16} className="text-[var(--green-700)] shrink-0" />
             )}
             <span>{feedback.message}</span>
           </div>
@@ -408,7 +408,7 @@ export default function RoleInvitationManager() {
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-slate-400">
                       <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-blue-500" />
-                      Loading invitations…
+                      Loading invitationsâ€¦
                     </td>
                   </tr>
                 ) : filteredInvitations.length === 0 ? (
@@ -432,7 +432,7 @@ export default function RoleInvitationManager() {
                               ? "bg-purple-50 text-purple-700 border-purple-200"
                               : inv.role === "CA"
                               ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                              : "bg-blue-50 text-blue-700 border-blue-200"
+                              : "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
                           }`}
                         >
                           {inv.role}
@@ -440,7 +440,7 @@ export default function RoleInvitationManager() {
                         {inv.department && (
                           <span className="block text-[11px] text-slate-500 mt-0.5">
                             {inv.department}
-                            {inv.designation && ` • ${inv.designation}`}
+                            {inv.designation && ` â€¢ ${inv.designation}`}
                           </span>
                         )}
                       </td>
@@ -474,7 +474,7 @@ export default function RoleInvitationManager() {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-slate-500 text-[11px]">
-                        {inv.expiresAt ? new Date(inv.expiresAt).toLocaleDateString() : "—"}
+                        {inv.expiresAt ? new Date(inv.expiresAt).toLocaleDateString() : "â€”"}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
@@ -496,7 +496,7 @@ export default function RoleInvitationManager() {
                                 type="button"
                                 onClick={() => handleResend(inv.id)}
                                 disabled={actionLoadingId === inv.id}
-                                className="p-1.5 rounded-md hover:bg-blue-50 text-slate-500 hover:text-blue-600 transition cursor-pointer disabled:opacity-50"
+                                className="p-1.5 rounded-md hover:bg-[var(--green-50)] text-slate-500 hover:text-[var(--green-700)] transition cursor-pointer disabled:opacity-50"
                                 title="Resend invitation & notification"
                               >
                                 <Send size={14} className={actionLoadingId === inv.id ? "animate-spin" : ""} />
@@ -544,7 +544,7 @@ export default function RoleInvitationManager() {
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-slate-400">
                       <RefreshCw size={20} className="mx-auto mb-2 animate-spin text-blue-500" />
-                      Loading active store members…
+                      Loading active store membersâ€¦
                     </td>
                   </tr>
                 ) : filteredMembers.length === 0 ? (
@@ -570,7 +570,7 @@ export default function RoleInvitationManager() {
                               ? "bg-purple-50 text-purple-700 border-purple-200"
                               : m.role === "CA"
                               ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                              : "bg-blue-50 text-blue-700 border-blue-200"
+                              : "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
                           }`}
                         >
                           {m.role}
@@ -578,7 +578,7 @@ export default function RoleInvitationManager() {
                       </td>
                       <td className="py-3 px-4 text-slate-600">
                         {m.department || "General"}
-                        {m.designation && <span className="text-slate-400"> • {m.designation}</span>}
+                        {m.designation && <span className="text-slate-400"> â€¢ {m.designation}</span>}
                       </td>
                       <td className="py-3 px-4">
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -600,7 +600,7 @@ export default function RoleInvitationManager() {
                               setNewRole(m.role);
                               setNewDept(m.department || "");
                             }}
-                            className="p-1.5 rounded-md hover:bg-blue-50 text-slate-500 hover:text-blue-600 transition cursor-pointer"
+                            className="p-1.5 rounded-md hover:bg-[var(--green-50)] text-slate-500 hover:text-[var(--green-700)] transition cursor-pointer"
                             title="Edit role & permissions"
                           >
                             <Edit2 size={14} />
@@ -631,7 +631,7 @@ export default function RoleInvitationManager() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-blue-100 text-[var(--green-700)] flex items-center justify-center font-bold">
                   <Mail size={16} />
                 </div>
                 <div>
@@ -752,7 +752,7 @@ export default function RoleInvitationManager() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-xs disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white font-bold transition shadow-xs disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? <RefreshCw size={14} className="animate-spin" /> : <Send size={14} />}
                   <span>Dispatch Invitation</span>
@@ -826,7 +826,7 @@ export default function RoleInvitationManager() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-xs disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white font-bold transition shadow-xs disabled:opacity-50 cursor-pointer"
                 >
                   {submitting && <RefreshCw size={14} className="animate-spin" />}
                   <span>Save Role</span>

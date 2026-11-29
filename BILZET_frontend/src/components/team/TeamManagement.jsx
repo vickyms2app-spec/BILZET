@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Users,
@@ -38,7 +38,7 @@ import Button from "../common/Button";
 const ROLE_PREVIEWS = {
   MANAGER: {
     title: "Manager",
-    badgeColor: "bg-blue-100 text-blue-800 border-blue-200",
+    badgeColor: "bg-blue-100 text-blue-800 border-[var(--green-600)]/30",
     description: "Operational supervisor with authority over Billing, Inventory, Purchases, Customers, Staff Attendance, and Business Reports.",
     badges: ["Full POS Billing", "Inventory & Stock", "Purchases & PO", "Customer Details", "Staff Attendance", "Sales Reports"],
     matrix: [
@@ -143,7 +143,7 @@ export default function TeamManagement() {
   const [expandedModules, setExpandedModules] = useState({});
 
   // Effective Subscription Tier Evaluation
-  // Source of truth priority: (1) verified auth store subscription → (2) validated localStorage → (3) FREE
+  // Source of truth priority: (1) verified auth store subscription â†’ (2) validated localStorage â†’ (3) FREE
   // NEVER default to PREMIUM or infer from role/isOwner.
   const authUser = useAuth((s) => s.user);
   const effectiveTier = (() => {
@@ -152,7 +152,7 @@ export default function TeamManagement() {
       return "FREE";
     }
 
-    // 1. Backend-verified usage data (from /subscription/usage API) — highest trust
+    // 1. Backend-verified usage data (from /subscription/usage API) â€” highest trust
     if (usage?.planTier) {
       const t = String(usage.planTier).toUpperCase();
       const isValidPaid = ["PRO", "PREMIUM", "ENTERPRISE"].includes(t) && usage.isExpired !== true;
@@ -187,7 +187,7 @@ export default function TeamManagement() {
       }
     } catch (_) {}
 
-    // 4. Final strict default — FREE. NEVER infer from role or isOwner.
+    // 4. Final strict default â€” FREE. NEVER infer from role or isOwner.
     return "FREE";
   })();
 
@@ -271,7 +271,7 @@ export default function TeamManagement() {
       setUsers(usersRes.users || []);
       setRoles(rolesRes.roles || []);
 
-      // Always accept whatever the backend sends — it is the source of truth.
+      // Always accept whatever the backend sends â€” it is the source of truth.
       // Never discard FREE plan usage data; FREE users have 0 seats.
       if (usageRes && usageRes.planTier !== undefined) {
         setUsage(usageRes);
@@ -312,7 +312,7 @@ export default function TeamManagement() {
   const handleOpenAdd = () => {
     if (isFree) {
       setLockedModal({
-        title: "Team Management — Pro Feature",
+        title: "Team Management â€” Pro Feature",
         requiredPlan: "PRO",
         description: "Upgrade to Pro to unlock this feature and invite up to 5 team members.",
       });
@@ -674,23 +674,23 @@ export default function TeamManagement() {
 
       {/* Free Plan Pro Feature Banner */}
       {isFree && !isExpired && (
-        <div className="bg-[#F6F6F8] border border-[#E7E8EC] text-[#111318] px-5 py-4 rounded-[20px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-fintech animate-in fade-in">
+        <div className="bg-[var(--white)] border border-[var(--border)] text-[var(--black)] px-5 py-4 rounded-[var(--radius-control)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-fintech animate-in fade-in">
           <div className="flex items-center gap-2.5">
-            <Lock className="w-4 h-4 text-[#111318] shrink-0" />
+            <Lock className="w-4 h-4 text-[var(--black)] shrink-0" />
             <span>
               <strong>Free Starter Plan:</strong> Team &amp; Sub-User access requires a Pro or Premium subscription. You have 1 Owner account (0 sub-users). Upgrade to Pro to invite up to 5 team members.
             </span>
           </div>
           <button
             onClick={() => navigate("/plans?tier=PRO")}
-            className="px-4 py-2 bg-[#12151C] hover:bg-[#202530] text-[#5BF07B] font-bold rounded-full shrink-0 transition cursor-pointer shadow-xs"
+            className="px-4 py-2 bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] font-bold rounded-full shrink-0 transition cursor-pointer shadow-xs"
           >
             Upgrade to Pro
           </button>
         </div>
       )}
 
-      {/* ── SIMPLIFIED STATISTICS (3 COMPACT CARDS IN ONE ROW) ── */}
+      {/* â”€â”€ SIMPLIFIED STATISTICS (3 COMPACT CARDS IN ONE ROW) â”€â”€ */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Total Members */}
         <div className="bg-white rounded-xl border border-[#E3EDF8] p-4 shadow-xs flex items-center justify-between">
@@ -750,7 +750,7 @@ export default function TeamManagement() {
         </div>
       </div>
 
-      {/* ── CLEAN TEAM MANAGEMENT TOOLBAR ── */}
+      {/* â”€â”€ CLEAN TEAM MANAGEMENT TOOLBAR â”€â”€ */}
       <div className="bg-white rounded-xl border border-[#E3EDF8] p-3 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5 flex-1">
           {/* Search Input */}
@@ -821,7 +821,7 @@ export default function TeamManagement() {
             className="h-9 px-3 text-xs font-semibold rounded-lg flex items-center gap-1.5 bg-[#F4F9FF] border border-[#E3EDF8] text-[#526B87] hover:bg-[#EEF7FF] transition cursor-pointer"
             title="View and copy shareable registration links in Roles Studio"
           >
-            <Copy className="w-3.5 h-3.5 text-indigo-600" />
+            <Copy className="w-3.5 h-3.5 text-[var(--green-700)]" />
             <span className="hidden sm:inline">Role Registration Links</span>
           </button>
 
@@ -851,7 +851,7 @@ export default function TeamManagement() {
         </div>
       </div>
 
-      {/* ── PROFESSIONAL TEAM MEMBERS TABLE ── */}
+      {/* â”€â”€ PROFESSIONAL TEAM MEMBERS TABLE â”€â”€ */}
       <div className="bg-white rounded-xl border border-[#E3EDF8] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
@@ -867,7 +867,7 @@ export default function TeamManagement() {
             </thead>
             <tbody className="divide-y divide-[#E3EDF8] text-xs">
               {filteredUsers.length === 0 ? (
-                /* ── MINIMAL EMPTY STATE ── */
+                /* â”€â”€ MINIMAL EMPTY STATE â”€â”€ */
                 <tr>
                   <td colSpan={6} className="py-12 px-4 text-center">
                     <div className="max-w-xs mx-auto flex flex-col items-center">
@@ -940,7 +940,7 @@ export default function TeamManagement() {
 
                       {/* Contact Column */}
                       <td className="py-3 px-4 text-[#7188A3]">
-                        {u.phone || <span className="text-[#94A8BE] italic">—</span>}
+                        {u.phone || <span className="text-[#94A8BE] italic">â€”</span>}
                       </td>
 
                       {/* Role Column */}
@@ -1040,7 +1040,7 @@ export default function TeamManagement() {
           </table>
         </div>
 
-        {/* ── PAGINATION CONTROLS ── */}
+        {/* â”€â”€ PAGINATION CONTROLS â”€â”€ */}
         {filteredUsers.length > 0 && (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 bg-white border-t border-[#E3EDF8] text-xs text-[#7188A3]">
             <div>
@@ -1081,13 +1081,13 @@ export default function TeamManagement() {
         )}
       </div>
 
-      {/* ── MODAL 1: ADD / EDIT TEAM MEMBER ── */}
+      {/* â”€â”€ MODAL 1: ADD / EDIT TEAM MEMBER â”€â”€ */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-blue-50 border border-blue-200 rounded-xl text-blue-600">
+                <div className="p-2 bg-[var(--green-50)] border border-[var(--green-600)]/30 rounded-xl text-[var(--green-700)]">
                   <UserPlus className="w-5 h-5" />
                 </div>
                 <div>
@@ -1103,7 +1103,7 @@ export default function TeamManagement() {
                 onClick={() => setShowAddModal(false)}
                 className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg transition"
               >
-                ✕
+                âœ•
               </button>
             </div>
 
@@ -1175,14 +1175,14 @@ export default function TeamManagement() {
                         value={r.code}
                         disabled={!isPremium}
                       >
-                        {r.name} {!isPremium ? "— (Premium Feature Locked)" : "(Custom Role)"}
+                        {r.name} {!isPremium ? "â€” (Premium Feature Locked)" : "(Custom Role)"}
                       </option>
                     ))}
                 </select>
                 {!isPremium && roles.some((r) => !["ADMIN", "MANAGER", "STAFF", "CASHIER"].includes(r.code)) && (
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-indigo-50/80 border border-indigo-200 mt-1.5 text-[11px] text-indigo-900">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-[var(--green-50)]/80 border border-indigo-200 mt-1.5 text-[11px] text-indigo-900">
                     <span className="flex items-center gap-1.5">
-                      <Lock className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                      <Lock className="w-3.5 h-3.5 text-[var(--green-700)] shrink-0" />
                       <span>Custom role assignment requires Premium plan.</span>
                     </span>
                     <button
@@ -1206,10 +1206,10 @@ export default function TeamManagement() {
               </div>
 
               {/* Live Role Capability Preview */}
-              <div className="p-3 bg-indigo-50/70 border border-indigo-100 rounded-xl space-y-1.5 text-xs">
+              <div className="p-3 bg-[var(--green-50)]/70 border border-indigo-100 rounded-xl space-y-1.5 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-indigo-950 flex items-center gap-1.5">
-                    <Shield className="w-3.5 h-3.5 text-indigo-600" />
+                    <Shield className="w-3.5 h-3.5 text-[var(--green-700)]" />
                     {ROLE_PREVIEWS[formData.role]?.title || formData.role} Role Permissions
                   </span>
                   <span className="text-[10px] font-bold text-indigo-700 uppercase bg-indigo-100/80 px-2 py-0.5 rounded-full">
@@ -1222,7 +1222,7 @@ export default function TeamManagement() {
                 <div className="flex flex-wrap gap-1 pt-0.5">
                   {(ROLE_PREVIEWS[formData.role]?.badges || ["View", "Create", "Print"]).map((b, i) => (
                     <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-white text-slate-700 border border-indigo-200/80 font-medium shadow-2xs">
-                      ✓ {b}
+                      âœ“ {b}
                     </span>
                   ))}
                 </div>
@@ -1270,7 +1270,7 @@ export default function TeamManagement() {
                     <button
                       type="button"
                       onClick={generateSecurePassword}
-                      className="text-[11px] font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
+                      className="text-[11px] font-semibold text-[var(--green-700)] hover:text-blue-800 flex items-center gap-1 cursor-pointer"
                     >
                       <Sparkles className="w-3 h-3 text-blue-500" />
                       Generate Secure Password
@@ -1313,9 +1313,9 @@ export default function TeamManagement() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50"
+                  className="px-5 py-2 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50"
                 >
-                  {submitting ? "Saving…" : editingUser ? "Update Member" : "Create Member"}
+                  {submitting ? "Savingâ€¦" : editingUser ? "Update Member" : "Create Member"}
                 </button>
               </div>
             </form>
@@ -1323,7 +1323,7 @@ export default function TeamManagement() {
         </div>
       )}
 
-      {/* ── MODAL 2: GRANULAR PERMISSION INSPECTION & OVERRIDES ── */}
+      {/* â”€â”€ MODAL 2: GRANULAR PERMISSION INSPECTION & OVERRIDES â”€â”€ */}
       {permissionModalUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-150">
@@ -1331,7 +1331,7 @@ export default function TeamManagement() {
             {/* Modal Header */}
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-indigo-50 border border-indigo-200 rounded-xl text-indigo-600">
+                <div className="p-2 bg-[var(--green-50)] border border-indigo-200 rounded-xl text-[var(--green-700)]">
                   <Key className="w-5 h-5" />
                 </div>
                 <div>
@@ -1340,7 +1340,7 @@ export default function TeamManagement() {
                   </h3>
                   <div className="flex items-center gap-2 text-xs text-slate-500">
                     <span>Role: <strong className="text-slate-700">{permissionModalUser.role}</strong></span>
-                    <span>•</span>
+                    <span>â€¢</span>
                     <span className="text-slate-400">Role-Based Access Control</span>
                   </div>
                 </div>
@@ -1349,7 +1349,7 @@ export default function TeamManagement() {
                 onClick={() => setPermissionModalUser(null)}
                 className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg transition"
               >
-                ✕
+                âœ•
               </button>
             </div>
 
@@ -1360,7 +1360,7 @@ export default function TeamManagement() {
                 onClick={() => setPermSearch("") || setExpandedModules({}) || setFormData((p) => ({ ...p, _permTab: "matrix" }))}
                 className={`px-4 py-2 text-xs font-bold border-b-2 transition cursor-pointer ${
                   (formData._permTab || "matrix") === "matrix"
-                    ? "border-blue-600 text-blue-600 bg-white rounded-t-lg"
+                    ? "border-blue-600 text-[var(--green-700)] bg-white rounded-t-lg"
                     : "border-transparent text-slate-500 hover:text-slate-700"
                 }`}
               >
@@ -1371,7 +1371,7 @@ export default function TeamManagement() {
                 onClick={() => setFormData((p) => ({ ...p, _permTab: "overrides" }))}
                 className={`px-4 py-2 text-xs font-bold border-b-2 transition cursor-pointer ${
                   formData._permTab === "overrides"
-                    ? "border-blue-600 text-blue-600 bg-white rounded-t-lg"
+                    ? "border-blue-600 text-[var(--green-700)] bg-white rounded-t-lg"
                     : "border-transparent text-slate-500 hover:text-slate-700"
                 }`}
               >
@@ -1386,8 +1386,8 @@ export default function TeamManagement() {
                   <span className="flex items-center gap-1 text-slate-600">
                     <span className="w-2.5 h-2.5 rounded-full bg-slate-400" /> Role Default
                   </span>
-                  <span className="flex items-center gap-1 text-blue-700 font-medium">
-                    <span className="w-2.5 h-2.5 rounded-full bg-blue-600" /> Override: Granted
+                  <span className="flex items-center gap-1 text-[var(--green-800)] font-medium">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--green-700)]" /> Override: Granted
                   </span>
                   <span className="flex items-center gap-1 text-rose-700 font-medium">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-600" /> Override: Revoked
@@ -1398,13 +1398,13 @@ export default function TeamManagement() {
                   <button
                     type="button"
                     onClick={handleResetAllOverrides}
-                    className="px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-blue-700 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg transition cursor-pointer"
+                    className="px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-[var(--green-800)] bg-white hover:bg-slate-100 border border-slate-200 rounded-lg transition cursor-pointer"
                   >
                     Reset All to Defaults
                   </button>
                   <input
                     type="text"
-                    placeholder="Filter permissions…"
+                    placeholder="Filter permissionsâ€¦"
                     value={permSearch}
                     onChange={(e) => setPermSearch(e.target.value)}
                     className="px-2.5 py-1 text-xs bg-white border border-slate-200 rounded-lg w-40 focus:outline-none"
@@ -1416,9 +1416,9 @@ export default function TeamManagement() {
             {/* Matrix View Content */}
             {(!formData._permTab || formData._permTab === "matrix") && (
               <div className="p-5 overflow-y-auto space-y-4 flex-1">
-                <div className="p-3 bg-blue-50/60 border border-blue-200/80 rounded-xl flex items-center justify-between text-xs text-blue-900">
+                <div className="p-3 bg-[var(--green-50)]/60 border border-[var(--green-600)]/30/80 rounded-xl flex items-center justify-between text-xs text-blue-900">
                   <div className="flex items-center gap-2">
-                    <Shield className="w-4 h-4 text-blue-600 shrink-0" />
+                    <Shield className="w-4 h-4 text-[var(--green-700)] shrink-0" />
                     <span>
                       Permissions assigned to <strong>{permissionModalUser.name}</strong> according to role <strong>{permissionModalUser.role}</strong> and active overrides.
                     </span>
@@ -1426,9 +1426,9 @@ export default function TeamManagement() {
                   <button
                     type="button"
                     onClick={() => setFormData((p) => ({ ...p, _permTab: "overrides" }))}
-                    className="px-2.5 py-1 bg-white hover:bg-blue-100 border border-blue-300 rounded-lg font-bold text-blue-700 transition shrink-0 cursor-pointer"
+                    className="px-2.5 py-1 bg-white hover:bg-blue-100 border border-blue-300 rounded-lg font-bold text-[var(--green-800)] transition shrink-0 cursor-pointer"
                   >
-                    Customize Overrides →
+                    Customize Overrides â†’
                   </button>
                 </div>
 
@@ -1476,11 +1476,11 @@ export default function TeamManagement() {
                                 <td key={act} className="py-3 px-2 text-center">
                                   {allowed ? (
                                     <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs" title={`${act}: Allowed`}>
-                                      ✓
+                                      âœ“
                                     </span>
                                   ) : (
                                     <span className="inline-block text-slate-300 font-mono text-sm" title={`${act}: Denied`}>
-                                      —
+                                      â€”
                                     </span>
                                   )}
                                 </td>
@@ -1501,7 +1501,7 @@ export default function TeamManagement() {
               {loadingPerms ? (
                 <div className="py-12 text-center text-slate-400 flex flex-col items-center gap-2">
                   <RefreshCw className="w-6 h-6 animate-spin text-blue-500" />
-                  <p className="text-xs">Loading effective permissions…</p>
+                  <p className="text-xs">Loading effective permissionsâ€¦</p>
                 </div>
               ) : !permissionBreakdown?.permissions ? (
                 <p className="text-center text-slate-400 text-xs py-8">No permissions catalog loaded.</p>
@@ -1549,7 +1549,7 @@ export default function TeamManagement() {
                               e.stopPropagation();
                               handleSetModuleOverrides(mod, true);
                             }}
-                            className="px-2 py-0.5 text-blue-600 hover:bg-blue-50 border border-blue-200 rounded font-semibold transition"
+                            className="px-2 py-0.5 text-[var(--green-700)] hover:bg-[var(--green-50)] border border-[var(--green-600)]/30 rounded font-semibold transition"
                           >
                             Grant All
                           </button>
@@ -1580,7 +1580,7 @@ export default function TeamManagement() {
                                     <span
                                       className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${
                                         perm.overrideAllowed
-                                          ? "bg-blue-100 text-blue-800 border border-blue-200"
+                                          ? "bg-blue-100 text-blue-800 border border-[var(--green-600)]/30"
                                           : "bg-rose-100 text-rose-800 border border-rose-200"
                                       }`}
                                     >
@@ -1599,7 +1599,7 @@ export default function TeamManagement() {
                                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition border flex items-center gap-1.5 ${
                                   perm.effective
                                     ? perm.hasOverride
-                                      ? "bg-blue-600 text-white border-blue-700 shadow-xs"
+                                      ? "bg-[var(--green-700)] text-white border-blue-700 shadow-xs"
                                       : "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100"
                                     : perm.hasOverride
                                     ? "bg-rose-600 text-white border-rose-700 shadow-xs"
@@ -1646,9 +1646,9 @@ export default function TeamManagement() {
                   type="button"
                   disabled={submitting}
                   onClick={handleSavePermissions}
-                  className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-1.5 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
                 >
-                  {submitting ? "Saving…" : "Save Permissions"}
+                  {submitting ? "Savingâ€¦" : "Save Permissions"}
                 </button>
               </div>
             </div>
@@ -1656,7 +1656,7 @@ export default function TeamManagement() {
         </div>
       )}
 
-      {/* ── MODAL 3: CREATED CREDENTIALS HANDOFF DIALOG ── */}
+      {/* â”€â”€ MODAL 3: CREATED CREDENTIALS HANDOFF DIALOG â”€â”€ */}
       {createdCredentials && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl p-6 space-y-4 animate-in zoom-in-95">
@@ -1701,7 +1701,7 @@ export default function TeamManagement() {
                         setCopiedLink(true);
                         setTimeout(() => setCopiedLink(false), 2000);
                       }}
-                      className="text-[11px] text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center gap-1 cursor-pointer transition"
+                      className="text-[11px] text-[var(--green-700)] hover:text-[var(--green-800)] font-semibold inline-flex items-center gap-1 cursor-pointer transition"
                     >
                       {copiedLink ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
                       <span>{copiedLink ? "Link Copied!" : "Copy Link"}</span>
@@ -1736,7 +1736,7 @@ export default function TeamManagement() {
                   setCopiedKey(true);
                   setTimeout(() => setCopiedKey(false), 2500);
                 }}
-                className="flex-1 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer"
+                className="flex-1 py-2 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer"
               >
                 {copiedKey ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedKey ? "Copied to Clipboard!" : "Copy Login Credentials"}</span>
@@ -1753,7 +1753,7 @@ export default function TeamManagement() {
         </div>
       )}
 
-      {/* ── LOCKED FEATURE MODAL ── */}
+      {/* â”€â”€ LOCKED FEATURE MODAL â”€â”€ */}
       {lockedModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden p-6 text-center space-y-4 animate-in zoom-in-95">
@@ -1773,7 +1773,7 @@ export default function TeamManagement() {
               <button
                 type="button"
                 onClick={() => setLockedModal(null)}
-                className="w-full sm:w-auto px-5 py-2.5 border border-[#E7E8EC] text-[#7C7F8A] hover:bg-[#EDEDEF] rounded-full text-xs font-semibold transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[#EDEDEF] rounded-full text-xs font-semibold transition cursor-pointer"
               >
                 Dismiss
               </button>
@@ -1783,9 +1783,9 @@ export default function TeamManagement() {
                   setLockedModal(null);
                   navigate("/plans?tier=PRO&redirect=/team");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[#12151C] hover:bg-[#202530] text-white rounded-full text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--green-700)] hover:bg-[#202530] text-white rounded-full text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition cursor-pointer"
               >
-                <Lock className="w-3.5 h-3.5 text-[#5BF07B]" />
+                <Lock className="w-3.5 h-3.5 text-[var(--green-600)]" />
                 <span>Choose Pro (5 Seats)</span>
               </button>
               <button
@@ -1794,7 +1794,7 @@ export default function TeamManagement() {
                   setLockedModal(null);
                   navigate("/plans?tier=PREMIUM&redirect=/team");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[#5BF07B] hover:bg-[#4de66e] text-[#0E2A16] rounded-full text-xs font-bold flex items-center justify-center gap-2 shadow-fintech transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] rounded-full text-xs font-bold flex items-center justify-center gap-2 shadow-fintech transition cursor-pointer"
               >
                 <Crown className="w-3.5 h-3.5" />
                 <span>Choose Premium (Unlimited Seats)</span>
