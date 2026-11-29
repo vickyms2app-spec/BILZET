@@ -1,4 +1,4 @@
-import { useState, useEffect, Fragment, useCallback, useMemo } from "react";
+﻿import { useState, useEffect, Fragment, useCallback, useMemo } from "react";
 import UpiPaymentModal from "../components/payment/UpiPaymentModal";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import {
@@ -36,9 +36,9 @@ export default function Plans() {
   const refreshUser = useAuth((s) => s.refreshUser);
   const refreshSubscription = useAuth((s) => s.refreshSubscription);
 
-  // Authoritative subscription state initialization — always default to FREE until backend confirms otherwise
+  // Authoritative subscription state initialization â€” always default to FREE until backend confirms otherwise
   const [subData, setSubData] = useState(() => {
-    // Always start from FREE — the backend is the source of truth
+    // Always start from FREE â€” the backend is the source of truth
     let plan = "Free";
     let status = "Active";
     let validUntil = "365 Days Validity";
@@ -69,7 +69,7 @@ export default function Plans() {
       }
     }
 
-    // 2. Check persistent bilzet_subscription_data (only if still on Free — backend data takes precedence)
+    // 2. Check persistent bilzet_subscription_data (only if still on Free â€” backend data takes precedence)
     if (plan === "Free") {
       try {
         const savedData = localStorage.getItem("bilzet_subscription_data");
@@ -95,7 +95,7 @@ export default function Plans() {
       } catch (_) {}
     }
 
-    // 3. Fallback to bilzet_subscription (secondary UI cache — only use if still on Free)
+    // 3. Fallback to bilzet_subscription (secondary UI cache â€” only use if still on Free)
     if (plan === "Free") {
       try {
         const saved = localStorage.getItem("bilzet_subscription");
@@ -180,7 +180,7 @@ export default function Plans() {
                 ? res.payments.map((p) => ({
                     id: p.id,
                     plan: p.plan,
-                    amount: p.formattedAmount || `₹${Number(p.amount || 0).toLocaleString("en-IN")}`,
+                    amount: p.formattedAmount || `â‚¹${Number(p.amount || 0).toLocaleString("en-IN")}`,
                     date: p.date
                       ? new Date(p.date).toLocaleDateString("en-GB", {
                           day: "numeric",
@@ -277,9 +277,9 @@ export default function Plans() {
     {
       name: "Free",
       tier: "FREE",
-      price: "₹0",
+      price: "â‚¹0",
       period: "/ year",
-      sub: "100 included bills + optional 500-bill packs · 365 days",
+      sub: "100 included bills + optional 500-bill packs Â· 365 days",
       badge: "Starter",
       features: [
         "First 100 bills included for 1 year",
@@ -298,9 +298,9 @@ export default function Plans() {
     {
       name: "Pro",
       tier: "PRO",
-      price: "₹1,499.00",
+      price: "â‚¹1,499.00",
       period: "/year",
-      sub: "Unlimited bills · 365 days",
+      sub: "Unlimited bills Â· 365 days",
       badge: "Popular Business",
       features: [
         "Unlimited bills for 1 year",
@@ -321,15 +321,15 @@ export default function Plans() {
     {
       name: "Premium",
       tier: "PREMIUM",
-      price: "₹2,999.00",
+      price: "â‚¹2,999.00",
       period: "/year",
-      sub: "Unlimited bills · 365 days",
+      sub: "Unlimited bills Â· 365 days",
       badge: "Full Enterprise",
       features: [
         "Unlimited bills for 1 year",
         "Everything in Pro plan",
         "Unlimited Team Sub-Users",
-        "CA Connect — Chartered Accountant collaboration portal",
+        "CA Connect â€” Chartered Accountant collaboration portal",
         "Custom Roles & Permissions Studio",
         "Granular Permission Overrides per user",
         "Thermal 58mm ultra-compact mobile handheld roll",
@@ -350,7 +350,7 @@ export default function Plans() {
 
     if (planTier === currentTier) {
       return {
-        label: planTier === "FREE" ? "Current Plan (Free Starter)" : `Active (${p.name} · Renew / Extend)`,
+        label: planTier === "FREE" ? "Current Plan (Free Starter)" : `Active (${p.name} Â· Renew / Extend)`,
         variant: "neutral",
         action: "current",
       };
@@ -439,7 +439,7 @@ export default function Plans() {
           {
             id: `PAY-${Date.now().toString().slice(-6)}`,
             plan: "Free Renewal",
-            amount: "₹0.00",
+            amount: "â‚¹0.00",
             date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
             status: "Completed",
           },
@@ -462,12 +462,12 @@ export default function Plans() {
   const handleExtraBillsClick = () => {
     setCheckoutModal({
       open: true,
-      plan: { name: "Extra 500 Bills Pack", tier: "EXTRA_BILLS", price: "₹299.00", amount: 299 },
+      plan: { name: "Extra 500 Bills Pack", tier: "EXTRA_BILLS", price: "â‚¹299.00", amount: 299 },
       extraBills: true,
     });
   };
 
-  // Phase 1: User clicks "Pay via UPI" → open UPI QR modal
+  // Phase 1: User clicks "Pay via UPI" â†’ open UPI QR modal
   const handleOpenUpiModal = () => {
     setPaymentError("");
     setUpiModalOpen(true);
@@ -638,7 +638,7 @@ export default function Plans() {
     }
   };
 
-  // Phase 2: UPI modal reports success with a real UTR → activate subscription on backend
+  // Phase 2: UPI modal reports success with a real UTR â†’ activate subscription on backend
   const confirmPayment = useCallback(async (utrOrRef) => {
     if (paymentProcessing) return;
     setPaymentProcessing(true);
@@ -650,7 +650,7 @@ export default function Plans() {
         : targetPlanName.toUpperCase();
 
       // Use the UTR provided by the user through the UPI modal as the authoritative reference.
-      // For extra bill packs (₹0 UPI-less flow) generate a reference locally.
+      // For extra bill packs (â‚¹0 UPI-less flow) generate a reference locally.
       const paymentRef = utrOrRef || `PAY-${Date.now().toString().slice(-6)}`;
 
       let upgradeResult = null;
@@ -717,7 +717,7 @@ export default function Plans() {
               {
                 id: paymentRef,
                 plan: "Extra 500 Bills Pack",
-                amount: "₹299.00",
+                amount: "â‚¹299.00",
                 date: new Date().toLocaleDateString("en-GB", {
                   day: "numeric",
                   month: "short",
@@ -836,64 +836,64 @@ export default function Plans() {
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto pb-16 fade-up font-sans">
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           1. TOP CURRENT STATUS CARD
-      ══════════════════════════════════════════════════ */}
-      <div className="bg-[#F6F6F8] rounded-[28px] border border-[#E7E8EC] p-6 shadow-fintech flex flex-col md:flex-row md:items-center justify-between gap-4">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] p-6 shadow-fintech flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 mb-1">
-            <h2 className="text-xl font-bold text-[#111318] tracking-tight font-heading">
+            <h2 className="text-xl font-bold text-[var(--black)] tracking-tight font-heading">
               Active Plan: {subData.currentPlan}
             </h2>
             <span
               className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border shadow-2xs ${
                 subData.currentPlan.toUpperCase() === "PREMIUM"
-                  ? "bg-[#DFFFE6] text-[#0E2A16] border-[#5BF07B]/40"
+                  ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
                   : subData.currentPlan.toUpperCase() === "PRO"
-                  ? "bg-[#DFFFE6] text-[#0E2A16] border-[#5BF07B]/40"
-                  : "bg-[#FAFAFB] text-[#7C7F8A] border-[#E7E8EC]"
+                  ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
+                  : "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)]"
               }`}
             >
               {subData.status.toUpperCase()}
             </span>
           </div>
-          <p className="text-xs text-[#7C7F8A] font-medium">
+          <p className="text-xs text-[var(--text-secondary)] font-medium">
             Entitlements valid until {subData.validUntil}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAFAFB] border border-[#E7E8EC] text-[#111318]">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)]">
             {subData.usedBills} / {subData.totalBills} included bills used
           </span>
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAFAFB] border border-[#E7E8EC] text-[#111318]">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)]">
             {subData.extraBills} extra bills available
           </span>
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAFAFB] border border-[#E7E8EC] text-[#111318]">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)]">
             Annual billing cycle
           </span>
           {["PREMIUM", "PRO"].includes(subData.currentPlan?.toUpperCase()) && (
             <button
               type="button"
               onClick={() => navigate("/team")}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#12151C] hover:bg-[#202530] text-white transition cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer shadow-xs"
             >
-              <Users className="w-3.5 h-3.5 text-[#5BF07B]" />
+              <Users className="w-3.5 h-3.5 text-[var(--green-600)]" />
               <span>Manage Team &amp; Sub-Users</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           2. THREE PRICING TIERS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="space-y-4">
         <div className="text-center sm:text-left">
-          <h2 className="text-xl font-bold text-[#111318] tracking-tight font-heading">
+          <h2 className="text-xl font-bold text-[var(--black)] tracking-tight font-heading">
             Subscription Plans &amp; Feature Access
           </h2>
-          <p className="text-xs text-[#7C7F8A] mt-1 font-medium">
+          <p className="text-xs text-[var(--text-secondary)] mt-1 font-medium">
             Choose the ideal plan for your retail store. Upgrade anytime to unlock advanced capabilities.
           </p>
         </div>
@@ -906,32 +906,32 @@ export default function Plans() {
             return (
               <div
                 key={p.name}
-                className={`rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-all bg-[#F6F6F8] relative border ${
+                className={`rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-all bg-[var(--white)] relative border ${
                   isTarget
                     ? "border-2 border-[#12151C] shadow-fintech ring-4 ring-[#5BF07B]/20"
                     : isCurrent
                     ? "border-2 border-[#12151C] shadow-fintech ring-2 ring-[#12151C]/10"
-                    : "border-[#E7E8EC] hover:border-[#C3C5CE] shadow-fintech"
+                    : "border-[var(--border)] hover:border-[#C3C5CE] shadow-fintech"
                 }`}
               >
                 <div>
                   {/* Header row with plan title & Current / Target chip */}
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xl font-bold text-[#111318] font-heading">{p.name}</h3>
-                      <span className="text-[10px] font-bold text-[#7C7F8A] bg-[#EDEDEF] px-2.5 py-0.5 rounded-full border border-[#E7E8EC]">
+                      <h3 className="text-xl font-bold text-[var(--black)] font-heading">{p.name}</h3>
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] bg-[#EDEDEF] px-2.5 py-0.5 rounded-full border border-[var(--border)]">
                         {p.badge}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
                       {isTarget && (
-                        <span className="text-[11px] font-bold text-[#0E2A16] bg-[#DFFFE6] border border-[#5BF07B]/40 px-3 py-0.5 rounded-full flex items-center gap-1 shadow-2xs">
-                          <Sparkles className="w-3 h-3 text-[#0E2A16]" /> Target Plan
+                        <span className="text-[11px] font-bold text-[var(--green-800)] bg-[var(--green-100)] border border-[var(--green-600)]/30 px-3 py-0.5 rounded-full flex items-center gap-1 shadow-2xs">
+                          <Sparkles className="w-3 h-3 text-[var(--green-800)]" /> Target Plan
                         </span>
                       )}
                       {isCurrent && (
-                        <span className="text-[11px] font-bold text-[#5BF07B] bg-[#12151C] px-3 py-0.5 rounded-full shadow-2xs">
+                        <span className="text-[11px] font-bold text-[var(--green-600)] bg-[var(--green-700)] px-3 py-0.5 rounded-full shadow-2xs">
                           Current
                         </span>
                       )}
@@ -940,23 +940,23 @@ export default function Plans() {
 
                   {/* Price Display */}
                   <div className="mb-2 flex items-baseline gap-1">
-                    <span className="text-3xl sm:text-4xl font-black text-[#111318] tracking-tight font-mono">
+                    <span className="text-3xl sm:text-4xl font-black text-[var(--black)] tracking-tight font-mono">
                       {p.price}
                     </span>
-                    <span className="text-sm font-semibold text-[#7C7F8A]">{p.period}</span>
+                    <span className="text-sm font-semibold text-[var(--text-secondary)]">{p.period}</span>
                   </div>
 
-                  <p className="text-xs text-[#7C7F8A] font-medium mb-6 leading-relaxed">
+                  <p className="text-xs text-[var(--text-secondary)] font-medium mb-6 leading-relaxed">
                     {p.sub}
                   </p>
 
                   {/* Bullet Points */}
-                  <ul className="space-y-3 mb-8 text-xs text-[#111318]">
+                  <ul className="space-y-3 mb-8 text-xs text-[var(--black)]">
                     {p.features.map((feat, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
                         <CheckCircle2
                           size={15}
-                          className="shrink-0 mt-0.5 text-[#5BF07B]"
+                          className="shrink-0 mt-0.5 text-[var(--green-600)]"
                         />
                         <span className="leading-snug">{feat}</span>
                       </li>
@@ -974,10 +974,10 @@ export default function Plans() {
                         onClick={() => handlePlanClick(p)}
                         className={`w-full py-3 rounded-full text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-fintech ${
                           isCurrent
-                            ? "bg-[#EDEDEF] hover:bg-[#E3E3E5] text-[#111318] border border-[#E7E8EC]"
+                            ? "bg-[#EDEDEF] hover:bg-[#E3E3E5] text-[var(--black)] border border-[var(--border)]"
                             : p.name === "Premium"
-                            ? "bg-[#5BF07B] hover:bg-[#4de66e] text-[#0E2A16]"
-                            : "bg-[#12151C] hover:bg-[#202530] text-white"
+                            ? "bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)]"
+                            : "bg-[var(--green-700)] hover:bg-[#202530] text-white"
                         }`}
                       >
                         {isCurrent ? <Check size={14} /> : <Zap size={14} />}
@@ -992,15 +992,15 @@ export default function Plans() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           3. "NEED ONLY MORE BILLS?" CARD
-      ══════════════════════════════════════════════════ */}
-      <div className="bg-[#F6F6F8] rounded-[28px] border border-[#E7E8EC] p-6 shadow-fintech flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] p-6 shadow-fintech flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-base font-bold text-[#111318] tracking-tight font-heading">
+          <h3 className="text-base font-bold text-[var(--black)] tracking-tight font-heading">
             Need only more bills?
           </h3>
-          <p className="text-xs text-[#7C7F8A] font-medium mt-0.5">
+          <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">
             Stay on Free. Add 500 bill credits without changing your subscription plan.
           </p>
         </div>
@@ -1008,27 +1008,27 @@ export default function Plans() {
         <button
           type="button"
           onClick={handleExtraBillsClick}
-          className="shrink-0 self-start sm:self-center px-5 py-2.5 rounded-full text-xs font-bold bg-[#12151C] hover:bg-[#202530] text-white transition cursor-pointer flex items-center gap-2 shadow-fintech"
+          className="shrink-0 self-start sm:self-center px-5 py-2.5 rounded-full text-xs font-bold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer flex items-center gap-2 shadow-fintech"
         >
-          <Plus size={14} className="text-[#5BF07B]" />
+          <Plus size={14} className="text-[var(--green-600)]" />
           <span>Get Extra 500 Bills</span>
         </button>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           4. FULL FEATURE COMPARISON MATRIX TABLE
-      ══════════════════════════════════════════════════ */}
-      <div className="bg-[#F6F6F8] rounded-[28px] border border-[#E7E8EC] overflow-hidden shadow-fintech space-y-0">
-        <div className="p-6 border-b border-[#E7E8EC] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] overflow-hidden shadow-fintech space-y-0">
+        <div className="p-6 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-base font-bold text-[#111318] tracking-tight font-heading">
+            <h3 className="text-base font-bold text-[var(--black)] tracking-tight font-heading">
               Detailed Plan Comparison Table
             </h3>
-            <p className="text-xs text-[#7C7F8A] mt-0.5 font-medium">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">
               Side-by-side feature access across Free, Pro, and Premium tiers.
             </p>
           </div>
-          <span className="text-[11px] font-semibold text-[#7C7F8A] bg-[#FAFAFB] px-3.5 py-1 rounded-full border border-[#E7E8EC]">
+          <span className="text-[11px] font-semibold text-[var(--text-secondary)] bg-[var(--surface-soft)] px-3.5 py-1 rounded-full border border-[var(--border)]">
             Updated for 2026 Release
           </span>
         </div>
@@ -1036,20 +1036,20 @@ export default function Plans() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#FAFAFB] border-b border-[#E7E8EC] text-[11px] font-bold text-[#7C7F8A] uppercase tracking-wider">
+              <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 <th className="py-3.5 px-6 w-2/5">Feature / Capability</th>
                 <th className="py-3.5 px-6 w-1/5 text-center">Free Plan</th>
-                <th className="py-3.5 px-6 w-1/5 text-center bg-[#EDEDEF]/50 text-[#111318]">Pro Plan</th>
-                <th className="py-3.5 px-6 w-1/5 text-center bg-[#EDEDEF]/80 text-[#111318]">Premium Plan</th>
+                <th className="py-3.5 px-6 w-1/5 text-center bg-[#EDEDEF]/50 text-[var(--black)]">Pro Plan</th>
+                <th className="py-3.5 px-6 w-1/5 text-center bg-[#EDEDEF]/80 text-[var(--black)]">Premium Plan</th>
               </tr>
             </thead>
             <tbody>
               {comparisonRows.map((cat, cIdx) => (
                 <Fragment key={cIdx}>
-                  <tr className="bg-[#EDEDEF] border-y border-[#E7E8EC]">
+                  <tr className="bg-[#EDEDEF] border-y border-[var(--border)]">
                     <td
                       colSpan={4}
-                      className="py-2.5 px-6 font-bold text-[11px] uppercase tracking-wider text-[#111318]"
+                      className="py-2.5 px-6 font-bold text-[11px] uppercase tracking-wider text-[var(--black)]"
                     >
                       {cat.category}
                     </td>
@@ -1057,22 +1057,22 @@ export default function Plans() {
                   {cat.items.map((row, rIdx) => (
                     <tr
                       key={rIdx}
-                      className={`border-b border-[#E7E8EC]/80 transition-colors ${
-                        row.highlight ? "bg-[#DFFFE6]/20" : "hover:bg-[#FAFAFB]"
+                      className={`border-b border-[var(--border)]/80 transition-colors ${
+                        row.highlight ? "bg-[var(--green-100)]/20" : "hover:bg-[var(--surface-soft)]"
                       }`}
                     >
-                      <td className="py-3.5 px-6 font-semibold text-[#111318]">
+                      <td className="py-3.5 px-6 font-semibold text-[var(--black)]">
                         {row.feature}
                       </td>
 
                       {/* Free Column */}
-                      <td className="py-3.5 px-6 text-center text-[#7C7F8A]">
+                      <td className="py-3.5 px-6 text-center text-[var(--text-secondary)]">
                         {row.free === "Included" ? (
-                          <span className="inline-flex items-center gap-1 font-bold text-[#0E2A16] bg-[#DFFFE6] px-2.5 py-0.5 rounded-full border border-[#5BF07B]/30">
-                            <Check size={12} className="text-[#0E2A16]" /> Included
+                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[#5BF07B]/30">
+                            <Check size={12} className="text-[var(--green-800)]" /> Included
                           </span>
                         ) : row.free === "Locked" ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A9ABB5]">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-muted)]">
                             <Lock size={11} /> Locked
                           </span>
                         ) : (
@@ -1081,28 +1081,28 @@ export default function Plans() {
                       </td>
 
                       {/* Pro Column */}
-                      <td className="py-3.5 px-6 text-center text-[#111318] bg-[#EDEDEF]/20">
+                      <td className="py-3.5 px-6 text-center text-[var(--black)] bg-[#EDEDEF]/20">
                         {row.pro === "Included" ? (
-                          <span className="inline-flex items-center gap-1 font-bold text-[#0E2A16] bg-[#DFFFE6] px-2.5 py-0.5 rounded-full border border-[#5BF07B]/30">
-                            <Check size={12} className="text-[#0E2A16]" /> Included
+                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[#5BF07B]/30">
+                            <Check size={12} className="text-[var(--green-800)]" /> Included
                           </span>
                         ) : row.pro === "Locked" ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A9ABB5]">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-muted)]">
                             <Lock size={11} /> Locked
                           </span>
                         ) : (
-                          <span className="font-semibold text-[#111318]">{row.pro}</span>
+                          <span className="font-semibold text-[var(--black)]">{row.pro}</span>
                         )}
                       </td>
 
                       {/* Premium Column */}
-                      <td className="py-3.5 px-6 text-center text-[#111318] bg-[#EDEDEF]/40">
+                      <td className="py-3.5 px-6 text-center text-[var(--black)] bg-[#EDEDEF]/40">
                         {row.premium.includes("Included") ? (
-                          <span className="inline-flex items-center gap-1 font-bold text-[#0E2A16] bg-[#DFFFE6] px-2.5 py-0.5 rounded-full border border-[#5BF07B]/30">
-                            <Check size={12} className="text-[#0E2A16]" /> {row.premium}
+                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[#5BF07B]/30">
+                            <Check size={12} className="text-[var(--green-800)]" /> {row.premium}
                           </span>
                         ) : (
-                          <span className="font-semibold text-[#111318]">{row.premium}</span>
+                          <span className="font-semibold text-[var(--black)]">{row.premium}</span>
                         )}
                       </td>
                     </tr>
@@ -1114,23 +1114,23 @@ export default function Plans() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           5. PAYMENT HISTORY
-      ══════════════════════════════════════════════════ */}
-      <div className="bg-[#F6F6F8] rounded-[28px] border border-[#E7E8EC] p-6 shadow-fintech space-y-4">
-        <h3 className="text-sm font-bold text-[#111318] tracking-tight font-heading">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] p-6 shadow-fintech space-y-4">
+        <h3 className="text-sm font-bold text-[var(--black)] tracking-tight font-heading">
           Payment History
         </h3>
 
         {subData.payments.length === 0 ? (
-          <div className="py-8 text-center text-xs text-[#A9ABB5] font-medium">
+          <div className="py-8 text-center text-xs text-[var(--text-muted)] font-medium">
             No payments recorded yet
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-[#FAFAFB] border-b border-[#E7E8EC] text-[11px] font-bold text-[#7C7F8A] uppercase tracking-wider">
+                <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   <th className="py-2.5 px-4">Invoice / ID</th>
                   <th className="py-2.5 px-4">Plan Item</th>
                   <th className="py-2.5 px-4 text-right">Amount Paid</th>
@@ -1140,13 +1140,13 @@ export default function Plans() {
               </thead>
               <tbody className="divide-y divide-[#E7E8EC]">
                 {subData.payments.map((p, idx) => (
-                  <tr key={idx} className="hover:bg-[#FAFAFB]">
-                    <td className="py-2.5 px-4 font-mono font-medium text-[#111318]">{p.id}</td>
-                    <td className="py-2.5 px-4 font-semibold text-[#111318]">{p.plan}</td>
-                    <td className="py-2.5 px-4 text-right font-bold text-[#111318] font-mono">{p.amount}</td>
-                    <td className="py-2.5 px-4 text-[#7C7F8A]">{p.date}</td>
+                  <tr key={idx} className="hover:bg-[var(--surface-soft)]">
+                    <td className="py-2.5 px-4 font-mono font-medium text-[var(--black)]">{p.id}</td>
+                    <td className="py-2.5 px-4 font-semibold text-[var(--black)]">{p.plan}</td>
+                    <td className="py-2.5 px-4 text-right font-bold text-[var(--black)] font-mono">{p.amount}</td>
+                    <td className="py-2.5 px-4 text-[var(--text-secondary)]">{p.date}</td>
                     <td className="py-2.5 px-4">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30">
                         {p.status}
                       </span>
                     </td>
@@ -1158,56 +1158,56 @@ export default function Plans() {
         )}
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           6. PRODUCTION BILLING NOTE
-      ══════════════════════════════════════════════════ */}
-      <div className="bg-[#FAFAFB] border-l-4 border-[#12151C] rounded-r-[20px] border-y border-r border-[#E7E8EC] p-5 shadow-2xs">
-        <h4 className="text-xs font-bold text-[#111318] mb-1 font-heading">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="bg-[var(--surface-soft)] border-l-4 border-[#12151C] rounded-r-[20px] border-y border-r border-[var(--border)] p-5 shadow-2xs">
+        <h4 className="text-xs font-bold text-[var(--black)] mb-1 font-heading">
           Production billing note
         </h4>
-        <p className="text-xs text-[#7C7F8A] leading-relaxed font-normal">
+        <p className="text-xs text-[var(--text-secondary)] leading-relaxed font-normal">
           Subscription activation and extra bill packs are controlled server-side by the BILZET backend engine. All feature access entitlements are synchronized across your devices instantly.
         </p>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           7. FOOTER
-      ══════════════════════════════════════════════════ */}
-      <div className="pt-3 flex flex-col sm:flex-row items-center justify-between text-xs text-[#7C7F8A] gap-2 border-t border-[#E7E8EC]">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="pt-3 flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--text-secondary)] gap-2 border-t border-[var(--border)]">
         <div>
           &copy; 2026 <strong>Garden Greens Private Limited</strong>. All rights reserved.
         </div>
         <div className="flex flex-wrap items-center gap-4 font-medium">
-          <Link to="/about-us" className="hover:text-[#111318] transition">
+          <Link to="/about-us" className="hover:text-[var(--black)] transition">
             About Us
           </Link>
-          <Link to="/contact-us" className="hover:text-[#111318] transition">
+          <Link to="/contact-us" className="hover:text-[var(--black)] transition">
             Contact Us
           </Link>
-          <Link to="/privacy-policy" className="hover:text-[#111318] transition">
+          <Link to="/privacy-policy" className="hover:text-[var(--black)] transition">
             Privacy Policy
           </Link>
-          <Link to="/terms-and-conditions" className="hover:text-[#111318] transition">
+          <Link to="/terms-and-conditions" className="hover:text-[var(--black)] transition">
             Terms &amp; Conditions
           </Link>
-          <Link to="/refund-policy" className="hover:text-[#111318] transition">
+          <Link to="/refund-policy" className="hover:text-[var(--black)] transition">
             Refund &amp; Cancellation Policy
           </Link>
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           INTERACTIVE CHECKOUT MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {checkoutModal.open && checkoutModal.plan && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#12151C]/75 backdrop-blur-xs">
-          <div className="bg-[#F6F6F8] rounded-[28px] p-6 max-w-md w-full shadow-2xl border border-[#E7E8EC] animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3.5 border-b border-[#E7E8EC]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--green-700)]/75 backdrop-blur-xs">
+          <div className="bg-[var(--white)] rounded-[28px] p-6 max-w-md w-full shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#12151C] flex items-center justify-center text-[#5BF07B]">
+                <div className="w-8 h-8 rounded-full bg-[var(--green-700)] flex items-center justify-center text-[var(--green-600)]">
                   <CreditCard size={16} />
                 </div>
-                <h3 className="font-bold text-[#111318] text-sm font-heading">
+                <h3 className="font-bold text-[var(--black)] text-sm font-heading">
                   {checkoutModal.extraBills ? "Add Bill Credits" : `Subscribe to ${checkoutModal.plan.name}`}
                 </h3>
               </div>
@@ -1222,7 +1222,7 @@ export default function Plans() {
             <div className="py-4 space-y-4 text-xs">
               {/* Independent Plan Switcher inside modal */}
               {!checkoutModal.extraBills && (
-                <div className="flex rounded-full bg-[#EDEDEF] p-1 border border-[#E7E8EC]">
+                <div className="flex rounded-full bg-[#EDEDEF] p-1 border border-[var(--border)]">
                   {plans.filter(p => p.tier !== "FREE").map((p) => {
                     const isSelected = (checkoutModal.plan?.tier || checkoutModal.plan?.name).toUpperCase() === p.tier;
                     return (
@@ -1232,8 +1232,8 @@ export default function Plans() {
                         onClick={() => setCheckoutModal((prev) => ({ ...prev, plan: p }))}
                         className={`flex-1 py-1.5 px-3 rounded-full text-xs font-bold transition-all ${
                           isSelected
-                            ? "bg-[#12151C] text-[#5BF07B] shadow-xs"
-                            : "text-[#7C7F8A] hover:text-[#111318]"
+                            ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
+                            : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                         }`}
                       >
                         {p.name} ({p.price})
@@ -1243,44 +1243,44 @@ export default function Plans() {
                 </div>
               )}
 
-              <div className="p-4 rounded-[20px] bg-[#FAFAFB] border border-[#E7E8EC] flex items-center justify-between shadow-2xs">
+              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-between shadow-2xs">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <p className="font-bold text-[#111318]">{checkoutModal.plan.name}</p>
+                    <p className="font-bold text-[var(--black)]">{checkoutModal.plan.name}</p>
                     {checkoutModal.plan.tier && checkoutModal.plan.tier !== "FREE" && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EDEDEF] text-[#7C7F8A]">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EDEDEF] text-[var(--text-secondary)]">
                         {checkoutModal.plan.tier === "PREMIUM" ? "plan_bilzet_premium_annual" : "plan_bilzet_pro_annual"}
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-[#7C7F8A] mt-0.5 font-medium">
+                  <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 font-medium">
                     {checkoutModal.extraBills ? "500 extra bill credits" : "Independent direct 365-day subscription"}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-base font-black text-[#111318] font-mono">{checkoutModal.plan.price}</p>
-                  <span className="text-[10px] text-[#0E2A16] font-bold bg-[#DFFFE6] px-2 py-0.5 rounded-full inline-block mt-0.5">18% GST Included</span>
+                  <p className="text-base font-black text-[var(--black)] font-mono">{checkoutModal.plan.price}</p>
+                  <span className="text-[10px] text-[var(--green-800)] font-bold bg-[var(--green-100)] px-2 py-0.5 rounded-full inline-block mt-0.5">18% GST Included</span>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-[20px] border border-dashed border-[#C3C5CE] flex items-center gap-3 bg-[#FAFAFB]">
-                <QrCode size={36} className="text-[#111318] shrink-0" />
-                <div className="text-[11px] text-[#7C7F8A] leading-snug">
-                  <p className="font-bold text-[#111318]">Direct Razorpay &amp; UPI Enabled</p>
+              <div className="p-3.5 rounded-[var(--radius-control)] border border-dashed border-[#C3C5CE] flex items-center gap-3 bg-[var(--surface-soft)]">
+                <QrCode size={36} className="text-[var(--black)] shrink-0" />
+                <div className="text-[11px] text-[var(--text-secondary)] leading-snug">
+                  <p className="font-bold text-[var(--black)]">Direct Razorpay &amp; UPI Enabled</p>
                   <p>Instant automated ledger recording, Razorpay webhook sync, and certificate issuance.</p>
                 </div>
               </div>
 
               {paymentSuccess && (
-                <div className="p-3.5 rounded-full bg-[#DFFFE6] border border-[#5BF07B]/40 text-[#0E2A16] text-center font-bold flex items-center justify-center gap-2">
-                  <CheckCircle2 size={16} className="text-[#0E2A16]" />
+                <div className="p-3.5 rounded-full bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-center font-bold flex items-center justify-center gap-2">
+                  <CheckCircle2 size={16} className="text-[var(--green-800)]" />
                   <span>Payment Successful! Activating plan...</span>
                 </div>
               )}
 
               {paymentError && (
-                <div className="p-3.5 rounded-full bg-[#FBD3D3] border border-[#E5484D]/40 text-[#E5484D] font-medium text-xs flex items-center gap-2">
-                  <AlertCircle size={16} className="shrink-0 text-[#E5484D]" />
+                <div className="p-3.5 rounded-full bg-[var(--red-50)] border border-[#E5484D]/40 text-[var(--red-600)] font-medium text-xs flex items-center gap-2">
+                  <AlertCircle size={16} className="shrink-0 text-[var(--red-600)]" />
                   <span>{paymentError}</span>
                 </div>
               )}
@@ -1292,7 +1292,7 @@ export default function Plans() {
                   type="button"
                   disabled={paymentProcessing}
                   onClick={() => setCheckoutModal({ open: false, plan: null, extraBills: false })}
-                  className="px-4 py-2.5 rounded-full bg-[#EDEDEF] hover:bg-[#E3E3E5] text-[#111318] text-xs font-semibold cursor-pointer transition border border-[#E7E8EC]"
+                  className="px-4 py-2.5 rounded-full bg-[#EDEDEF] hover:bg-[#E3E3E5] text-[var(--black)] text-xs font-semibold cursor-pointer transition border border-[var(--border)]"
                 >
                   Cancel
                 </button>
@@ -1300,9 +1300,9 @@ export default function Plans() {
                   type="button"
                   disabled={paymentProcessing}
                   onClick={checkoutModal.extraBills ? () => confirmPayment() : handleRazorpayCheckout}
-                  className="flex-1 py-2.5 rounded-full bg-[#12151C] hover:bg-[#202530] text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-fintech disabled:opacity-50"
+                  className="flex-1 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-fintech disabled:opacity-50"
                 >
-                  <CreditCard size={14} className="text-[#5BF07B]" />
+                  <CreditCard size={14} className="text-[var(--green-600)]" />
                   <span>
                     {checkoutModal.extraBills
                       ? `Pay ${checkoutModal.plan.price}`
@@ -1316,9 +1316,9 @@ export default function Plans() {
                   type="button"
                   disabled={paymentProcessing}
                   onClick={handleOpenUpiModal}
-                  className="w-full py-2.5 rounded-full bg-[#FAFAFB] hover:bg-[#EDEDEF] text-[#111318] text-xs font-semibold border border-[#E7E8EC] transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 rounded-full bg-[var(--surface-soft)] hover:bg-[#EDEDEF] text-[var(--black)] text-xs font-semibold border border-[var(--border)] transition flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <QrCode size={14} className="text-[#111318]" />
+                  <QrCode size={14} className="text-[var(--black)]" />
                   <span>Pay via Direct UPI QR instead</span>
                 </button>
               )}
@@ -1327,10 +1327,10 @@ export default function Plans() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
-          UPI PAYMENT MODAL — shown when user clicks "Pay via UPI"
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          UPI PAYMENT MODAL â€” shown when user clicks "Pay via UPI"
           The UTR from onSuccess is passed to confirmPayment to activate the plan.
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {upiModalOpen && checkoutModal.open && checkoutModal.plan && !checkoutModal.extraBills && (
         <UpiPaymentModal
           amount={checkoutModal.plan.amount}
