@@ -285,7 +285,7 @@ export default function BarcodeScannerModal({
 
       if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
         setCameraError(
-          "Camera permission was denied. Please allow camera permissions in your browser or device settings to scan barcodes."
+          "Camera permission is blocked. Click 'Allow Camera & Retry' below, or open your browser's site settings (lock/camera icon in the address bar) and set Camera to Allow."
         );
       } else if (err.name === "NotFoundError" || err.name === "DevicesNotFoundError") {
         setCameraError(
@@ -377,17 +377,17 @@ export default function BarcodeScannerModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto -[var(--ink)]/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] max-w-lg w-full overflow-hidden border border-[var(--border)] animate-in fade-in zoom-in-95 my-auto">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[var(--ink)]/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] max-w-lg w-full overflow-hidden border border-[var(--border)] shadow-[var(--shadow-overlay)] animate-in fade-in zoom-in-95 my-auto">
         {/* Header */}
-        <div className="-[var(--ink)] text-[var(--surface)] px-5 py-4 flex items-center justify-between">
+        <div className="bg-[var(--ink)] text-[var(--on-ink)] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-[var(--radius-control)] bg-white/10 flex items-center justify-center text-[var(--text-heading)]">
+            <div className="w-8 h-8 rounded-[var(--radius-control)] bg-white/10 flex items-center justify-center text-[var(--on-ink)]">
               <Scan size={18} />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">Mobile Camera Barcode Scanner</h3>
-              <p className="text-[11px] text-[var(--text-muted)]">
+              <h3 className="text-sm font-bold text-[var(--on-ink)]">Mobile Camera Barcode Scanner</h3>
+              <p className="text-[11px] text-[var(--on-ink-muted)]">
                 Align barcode within frame · Continuous auto-scan
               </p>
             </div>
@@ -396,7 +396,7 @@ export default function BarcodeScannerModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-[var(--radius-control)] bg-white/10 hover:bg-white/20 text-[var(--text-muted)] hover:text-white transition cursor-pointer"
+            className="p-1.5 rounded-[var(--radius-control)] bg-white/10 hover:bg-white/20 text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] transition cursor-pointer"
             title="Close scanner"
           >
             <X size={16} />
@@ -404,25 +404,25 @@ export default function BarcodeScannerModal({
         </div>
 
         {/* Live Camera Viewport with Frame & Controls */}
-        <div className="relative -[var(--ink)] aspect-4/3 max-h-76 w-full flex items-center justify-center overflow-hidden">
+        <div className="relative bg-[var(--ink)] aspect-4/3 max-h-76 w-full flex items-center justify-center overflow-hidden">
           {cameraLoading ? (
-            <div className="text-center text-[var(--text-muted)] space-y-2">
-              <RefreshCw size={26} className="animate-spin text-[var(--text-heading)] mx-auto" />
+            <div className="text-center text-[var(--on-ink-muted)] space-y-2">
+              <RefreshCw size={26} className="animate-spin text-[var(--on-ink)] mx-auto" />
               <p className="text-xs font-medium">Starting mobile camera preview...</p>
             </div>
           ) : cameraError ? (
             <div className="p-6 text-center max-w-sm space-y-3">
-              <AlertCircle size={32} className="text-[var(--text-heading)] mx-auto" />
-              <p className="text-xs text-white leading-relaxed font-medium">
+              <AlertCircle size={32} className="text-[var(--on-ink)] mx-auto" />
+              <p className="text-xs text-[var(--on-ink)] leading-relaxed font-medium">
                 {cameraError}
               </p>
               <button
                 type="button"
                 onClick={startCamera}
-                className="px-3.5 py-1.5 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink)] text-white text-xs font-semibold inline-flex items-center gap-1.5 border -[var(--ink)]/30 cursor-pointer"
+                className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--slate-50)] text-[var(--ink)] text-xs font-semibold inline-flex items-center gap-1.5 border border-[var(--border-strong)] cursor-pointer transition"
               >
-                <RefreshCw size={13} className="text-[var(--text-heading)]" />
-                <span>Retry Camera</span>
+                <Camera size={14} className="text-[var(--ink)]" />
+                <span>Allow Camera &amp; Retry</span>
               </button>
             </div>
           ) : (

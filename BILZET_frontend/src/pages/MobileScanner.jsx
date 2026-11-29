@@ -238,7 +238,7 @@ export default function MobileScanner() {
       console.warn("Camera init error:", err);
       setCameraLoading(false);
       if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
-        setCameraError("Camera permission denied. Please enable camera access in your browser settings.");
+        setCameraError("Camera permission is blocked. Tap 'Allow Camera & Retry' below, or open your browser's site settings (lock/camera icon in the address bar) and set Camera to Allow.");
       } else if (err.name === "NotReadableError") {
         setCameraError("Camera is currently in use by another app. Please close other camera apps and retry.");
       } else {
@@ -517,22 +517,23 @@ export default function MobileScanner() {
         <section className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden space-y-3">
           {/* Active Camera Viewport or Idle Dashboard */}
           {isScanning ? (
-            <div className="relative -[var(--ink)] aspect-4/3 w-full flex items-center justify-center overflow-hidden">
+            <div className="relative bg-[var(--ink)] aspect-4/3 w-full flex items-center justify-center overflow-hidden">
               {cameraLoading ? (
-                <div className="text-center text-[var(--text-muted)] space-y-2">
-                  <RefreshCw size={28} className="animate-spin text-[var(--text-heading)] mx-auto" />
+                <div className="text-center text-[var(--on-ink-muted)] space-y-2">
+                  <RefreshCw size={28} className="animate-spin text-[var(--on-ink)] mx-auto" />
                   <p className="text-xs font-medium">Starting mobile camera stream...</p>
                 </div>
               ) : cameraError ? (
-                <div className="p-5 text-center text-white space-y-2.5">
-                  <AlertCircle size={28} className="text-[var(--text-heading)] mx-auto" />
+                <div className="p-5 text-center text-[var(--on-ink)] space-y-2.5">
+                  <AlertCircle size={28} className="text-[var(--on-ink)] mx-auto" />
                   <p className="text-xs leading-relaxed">{cameraError}</p>
                   <button
                     type="button"
                     onClick={startCamera}
-                    className="px-3 py-1.5 rounded-[var(--radius-control)] bg-white text-[var(--text-heading)] text-xs font-bold"
+                    className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--slate-50)] text-[var(--ink)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    Retry Camera
+                    <Camera size={14} />
+                    <span>Allow Camera &amp; Retry</span>
                   </button>
                 </div>
               ) : (
@@ -644,9 +645,9 @@ export default function MobileScanner() {
                 type="button"
                 onClick={startCamera}
                 disabled={connectionStatus !== "connected"}
-                className="w-full py-3.5 rounded-[var(--radius-panel)] -[var(--ink)] hover:-[var(--ink)] disabled:opacity-50 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] disabled:opacity-50 text-[var(--on-ink)] font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
               >
-                <Camera size={18} className="text-[var(--text-heading)]" />
+                <Camera size={18} className="text-[var(--on-ink)]" />
                 <span>Start Scanning</span>
               </button>
             )}
