@@ -450,18 +450,18 @@ export default function StaffDashboard({ defaultTab }) {
             </button>
           </div>
 
-          {/* Sales Aggregate Counters (Featured Gradient Cards) */}
+          {/* Sales Aggregate Counters */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="card-featured p-4 space-y-1">
-              <span className="text-xs font-semibold text-[var(--on-navy-muted)] uppercase tracking-wider">Total Bills Processed</span>
-              <div className="text-2xl font-bold text-[var(--on-navy)]">{todaySalesCount} invoices</div>
-              <div className="text-[11px] text-[var(--on-navy-muted)]">Processed through POS terminal</div>
+            <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-1">
+              <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Total Bills Processed</span>
+              <div className="text-2xl font-bold text-[var(--text-heading)]">{todaySalesCount} invoices</div>
+              <div className="text-[11px] text-[var(--text-secondary)]">Processed through POS terminal</div>
             </div>
 
-            <div className="card-featured p-4 space-y-1">
-              <span className="text-xs font-semibold text-[var(--on-navy-muted)] uppercase tracking-wider">Total Sales Value</span>
-              <div className="text-2xl font-bold text-[var(--on-navy)]">₹{todaySalesTotal.toLocaleString()}</div>
-              <div className="text-[11px] text-[var(--on-navy-muted)]">Generated revenue for store</div>
+            <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-1">
+              <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Total Sales Value</span>
+              <div className="text-2xl font-bold text-[var(--text-heading)]">₹{todaySalesTotal.toLocaleString()}</div>
+              <div className="text-[11px] text-[var(--text-secondary)]">Generated revenue for store</div>
             </div>
           </div>
 

@@ -708,24 +708,24 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Card 2: Net Profit (Featured Gradient) */}
-        <div className="card-featured p-5 space-y-3">
+        {/* Card 2: Net Profit */}
+        <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-white/15 text-[var(--on-navy)] border border-white/20 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--indigo-600)] border border-[var(--border)] flex items-center justify-center">
               <Sparkles size={18} />
             </div>
           </div>
 
           <div className="space-y-0.5">
-            <p className="text-xs font-medium text-[var(--on-navy-muted)] uppercase tracking-wider">
+            <p className="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
               Net Profit
             </p>
-            <h3 className="text-2xl font-semibold text-[var(--on-navy)] tabular-nums tracking-tight">
+            <h3 className="text-2xl font-semibold text-[var(--text-heading)] tabular-nums tracking-tight">
               {formatCurrencyINR(data?.rangeProfit ?? (dateRange === "today" ? data?.todayProfit ?? 0 : 0))}
             </h3>
           </div>
 
-          <div className="pt-2 border-t border-white/20 flex items-center justify-between text-xs text-[var(--on-navy-muted)]">
+          <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
             <span className="tabular-nums">AOV: {formatCurrencyINR(data?.averageOrderValue ?? 0)}</span>
           </div>
         </div>

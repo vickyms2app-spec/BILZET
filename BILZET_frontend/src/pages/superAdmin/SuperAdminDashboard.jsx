@@ -124,41 +124,28 @@ export default function SuperAdminDashboard() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {kpis.map((kpi, idx) => {
           const Icon = kpi.icon;
-          const isFeatured = idx < 2;
           return (
             <Link
               key={idx}
               to={kpi.link}
-              className={`p-6 transition-all duration-200 group flex flex-col justify-between ${
-                isFeatured
-                  ? "card-featured"
-                  : "rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-strong)]"
-              }`}
+              className="p-6 rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-all duration-200 group flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3.5">
-                  <span className={`text-[11px] font-bold uppercase tracking-wider ${isFeatured ? "text-[var(--on-navy-muted)]" : "text-[var(--text-secondary)]"}`}>
+                  <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                     {kpi.label}
                   </span>
-                  <div className={`w-10 h-10 rounded-[var(--radius-control)] grid place-items-center ${
-                    isFeatured
-                      ? "bg-white/15 text-[var(--on-navy)] border border-white/20"
-                      : "bg-[var(--indigo-50)] text-[var(--indigo-600)] border border-[var(--border)]"
-                  }`}>
+                  <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--indigo-50)] text-[var(--indigo-600)] border border-[var(--border)] grid place-items-center">
                     <Icon size={18} />
                   </div>
                 </div>
-                <div className={`text-3xl font-black tracking-tight font-mono ${isFeatured ? "text-[var(--on-navy)]" : "text-[var(--text-heading)]"}`}>
+                <div className="text-3xl font-black text-[var(--text-heading)] tracking-tight font-mono">
                   {kpi.value}
                 </div>
               </div>
-              <div className={`mt-4 pt-3 border-t flex items-center justify-between text-[11px] font-medium ${
-                isFeatured
-                  ? "border-white/20 text-[var(--on-navy-muted)]"
-                  : "border-[var(--border)] text-[var(--text-secondary)]"
-              }`}>
+              <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-[11px] text-[var(--text-secondary)] font-medium">
                 <span>{kpi.sub}</span>
-                <ArrowRight size={13} className={`${isFeatured ? "text-[var(--on-navy)]" : "text-[var(--indigo-600)]"} group-hover:translate-x-1 transition`} />
+                <ArrowRight size={13} className="text-[var(--indigo-600)] group-hover:translate-x-1 transition" />
               </div>
             </Link>
           );
