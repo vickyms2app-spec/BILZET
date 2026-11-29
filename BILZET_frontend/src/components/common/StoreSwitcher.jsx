@@ -108,7 +108,7 @@ export default function StoreSwitcher({ variant = "header" }) {
       // Single store display (no switcher clutter)
       return (
         <div className="bg-white/[0.06] border border-white/[0.08] rounded-[var(--radius-control)] p-2.5 flex items-center gap-2 text-left">
-          <div className="w-7 h-7 rounded-lg bg-[var(--green-700)]/30 text-[var(--green-700)] border border-[var(--green-700)]/30 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[var(--ink)]/30 text-[var(--ink)] border border-[var(--ink)]/30 flex items-center justify-center shrink-0">
             <Store size={14} />
           </div>
           <div className="min-w-0 flex-1">
@@ -131,9 +131,9 @@ export default function StoreSwitcher({ variant = "header" }) {
           title="Switch Store"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-7 h-7 rounded-lg bg-[var(--green-700)]/30 text-[var(--green-700)] border border-[var(--green-700)]/30 flex items-center justify-center shrink-0">
+            <div className="w-7 h-7 rounded-lg bg-[var(--ink)]/30 text-[var(--ink)] border border-[var(--ink)]/30 flex items-center justify-center shrink-0">
               {switching ? (
-                <RefreshCw size={14} className="animate-spin text-[var(--green-700)]" />
+                <RefreshCw size={14} className="animate-spin text-[var(--ink)]" />
               ) : (
                 <Store size={14} />
               )}
@@ -145,7 +145,7 @@ export default function StoreSwitcher({ variant = "header" }) {
               <p className="text-[9px] text-[var(--text-muted)] truncate">{storeDisplayAddress}</p>
             </div>
           </div>
-          <div className="flex items-center gap-1 text-[10px] text-[var(--green-700)] font-semibold shrink-0">
+          <div className="flex items-center gap-1 text-[10px] text-[var(--ink)] font-semibold shrink-0">
             <ChevronDown
               size={12}
               className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
@@ -154,7 +154,7 @@ export default function StoreSwitcher({ variant = "header" }) {
         </button>
 
         {open && (
-          <div className="absolute bottom-full left-0 right-0 mb-2 bg-[#122849] border border-white/[0.12] rounded-[var(--radius-control)] shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 backdrop-blur-md">
+          <div className="absolute bottom-full left-0 right-0 mb-2 bg-[#0A0A0A] border border-white/[0.12] rounded-[var(--radius-control)] shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 backdrop-blur-md">
             <div className="px-2 py-1.5 border-b border-white/[0.08] mb-1">
               <p className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">
                 Authorized Stores ({stores.length})
@@ -171,7 +171,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                     onClick={() => handleSelect(s.id)}
                     className={`w-full text-left px-2.5 py-2 rounded-lg text-xs transition flex items-center justify-between gap-2 cursor-pointer ${
                       isSelected
-                        ? "bg-[var(--green-700)] text-white font-bold"
+                        ? "bg-[var(--ink)] text-white font-bold"
                         : "text-slate-200 hover:bg-white/[0.08] hover:text-white"
                     }`}
                   >
@@ -179,7 +179,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                       <p className="truncate text-xs font-semibold">{s.name}</p>
                       <p
                         className={`truncate text-[10px] ${
-                          isSelected ? "text-[var(--green-800)]" : "text-[var(--text-muted)]"
+                          isSelected ? "text-[var(--hover-ink)]" : "text-[var(--text-muted)]"
                         }`}
                       >
                         {s.address || "Main Branch"}
@@ -199,7 +199,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                     setOpen(false);
                     setCreateModal(true);
                   }}
-                  className="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[var(--green-700)] hover:text-white hover:bg-white/[0.08] flex items-center gap-1.5 cursor-pointer"
+                  className="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[var(--ink)] hover:text-white hover:bg-white/[0.08] flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus size={13} />
                   <span>Add Branch Store</span>
@@ -220,12 +220,12 @@ export default function StoreSwitcher({ variant = "header" }) {
   if (!isAdmin || !hasMultipleStores) {
     // Single store Admin or staff: clean subtle display with GSTIN
     return (
-      <div className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] text-xs font-medium text-[var(--black)]">
-        <div className="w-6 h-6 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
+      <div className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs font-medium text-[var(--ink)]">
+        <div className="w-6 h-6 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
           <Store size={13} />
         </div>
         <div className="flex flex-col text-left leading-tight">
-          <span className="font-semibold text-[var(--black)] truncate max-w-[130px]">{storeDisplayName}</span>
+          <span className="font-semibold text-[var(--ink)] truncate max-w-[130px]">{storeDisplayName}</span>
           <span className="text-[10px] font-mono text-[var(--text-secondary)] truncate">GSTIN: {currentGstin}</span>
         </div>
       </div>
@@ -240,19 +240,19 @@ export default function StoreSwitcher({ variant = "header" }) {
           type="button"
           onClick={() => setOpen(!open)}
           disabled={switching}
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-[var(--radius-control)] hover:bg-[var(--surface-soft)] bg-[var(--white)] border border-[var(--border)] text-xs font-medium text-[var(--black)] transition cursor-pointer"
+          className="flex items-center gap-2.5 px-3 py-1.5 rounded-[var(--radius-control)] hover:bg-[var(--canvas)] bg-[var(--paper)] border border-[var(--border)] text-xs font-medium text-[var(--ink)] transition cursor-pointer"
           title="Switch Store / GSTIN"
         >
           {switching ? (
-            <RefreshCw size={14} className="animate-spin text-[var(--green-700)] shrink-0" />
+            <RefreshCw size={14} className="animate-spin text-[var(--ink)] shrink-0" />
           ) : (
-            <div className="w-6 h-6 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
+            <div className="w-6 h-6 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
               <Store size={13} />
             </div>
           )}
 
           <div className="flex flex-col text-left leading-tight hidden sm:flex">
-            <span className="font-semibold text-[var(--black)] truncate max-w-[130px]">
+            <span className="font-semibold text-[var(--ink)] truncate max-w-[130px]">
               {storeDisplayName}
             </span>
             <span className="text-[10px] font-mono text-[var(--text-secondary)] truncate">
@@ -270,7 +270,7 @@ export default function StoreSwitcher({ variant = "header" }) {
 
         {/* Dropdown Menu */}
         {open && (
-          <div className="absolute right-0 mt-2 w-64 bg-[var(--white)] rounded-[var(--radius-panel)] shadow-[var(--shadow-overlay)] border border-[var(--border)] p-2 z-50 animate-in fade-in zoom-in-95">
+          <div className="absolute right-0 mt-2 w-64 bg-[var(--paper)] rounded-[var(--radius-panel)] shadow-[var(--shadow-overlay)] border border-[var(--border)] p-2 z-50 animate-in fade-in zoom-in-95">
             <div className="px-3 py-2 border-b border-[var(--border)] flex items-center justify-between">
               <div>
                 <p className="text-[10px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">
@@ -292,16 +292,16 @@ export default function StoreSwitcher({ variant = "header" }) {
                     onClick={() => handleSelect(s.id)}
                     className={`w-full text-left px-3 py-2.5 rounded-[var(--radius-control)] text-xs transition flex items-center justify-between gap-2.5 cursor-pointer ${
                       isSelected
-                        ? "bg-[var(--green-50)] border border-[var(--green-600)]/30/70 text-blue-900 font-bold"
-                        : "hover:bg-[var(--surface-soft)] text-[var(--text-secondary)]"
+                        ? "bg-[var(--panel)] border border-[var(--ink)]/30/70 text-[var(--ink)] font-bold"
+                        : "hover:bg-[var(--canvas)] text-[var(--text-secondary)]"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div
                         className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs ${
                           isSelected
-                            ? "bg-[var(--green-700)] text-white"
-                            : "bg-[var(--surface-soft)] text-[var(--text-secondary)]"
+                            ? "bg-[var(--ink)] text-white"
+                            : "bg-[var(--canvas)] text-[var(--text-secondary)]"
                         }`}
                       >
                         <Building2 size={13} />
@@ -316,7 +316,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                     </div>
 
                     {isSelected && (
-                      <span className="w-5 h-5 rounded-full bg-[var(--green-700)] text-white flex items-center justify-center shrink-0">
+                      <span className="w-5 h-5 rounded-full bg-[var(--ink)] text-white flex items-center justify-center shrink-0">
                         <Check size={12} strokeWidth={3} />
                       </span>
                     )}
@@ -333,7 +333,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                     setOpen(false);
                     setCreateModal(true);
                   }}
-                  className="w-full text-left px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold text-[var(--green-700)] hover:bg-[var(--green-50)] transition flex items-center gap-2 cursor-pointer"
+                  className="w-full text-left px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--panel)] transition flex items-center gap-2 cursor-pointer"
                 >
                   <Plus size={14} />
                   <span>Add Branch Store</span>
@@ -349,18 +349,18 @@ export default function StoreSwitcher({ variant = "header" }) {
         <div
           className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold shadow-xl border animate-in slide-in-from-bottom-5 duration-200 ${
             toast.type === "error"
-              ? "bg-red-50 text-red-700 border-red-200"
+              ? "bg-[var(--paper)] text-[var(--ink)] border-[var(--ink)]"
               : toast.type === "success"
-              ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+              ? "bg-[var(--panel)] text-[var(--ink)] border-[var(--border)]"
               : "bg-slate-900 text-white border-slate-800"
           }`}
         >
           {toast.type === "error" ? (
-            <AlertCircle size={15} className="text-red-600 shrink-0" />
+            <AlertCircle size={15} className="text-[var(--ink)] shrink-0" />
           ) : toast.type === "success" ? (
-            <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+            <CheckCircle2 size={15} className="text-[var(--text-secondary)] shrink-0" />
           ) : (
-            <RefreshCw size={14} className="animate-spin text-[var(--green-700)] shrink-0" />
+            <RefreshCw size={14} className="animate-spin text-[var(--ink)] shrink-0" />
           )}
           <span>{toast.message}</span>
           <button
@@ -379,8 +379,8 @@ export default function StoreSwitcher({ variant = "header" }) {
           <div className="bg-white rounded-[var(--radius-panel)] p-6 max-w-sm w-full shadow-2xl border border-[var(--border)] animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)] mb-4">
               <div className="flex items-center gap-2">
-                <Store size={18} className="text-[var(--green-700)]" />
-                <h3 className="font-bold text-[var(--black)] text-sm">Add Store Branch</h3>
+                <Store size={18} className="text-[var(--ink)]" />
+                <h3 className="font-bold text-[var(--ink)] text-sm">Add Store Branch</h3>
               </div>
               <button
                 type="button"
@@ -402,7 +402,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                   placeholder="e.g. XYZ Furniture, South Branch"
                   value={newStoreName}
                   onChange={(e) => setNewStoreName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-700)] focus:ring-2 focus:ring-blue-500/10 font-medium"
+                  className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)] font-medium"
                 />
               </div>
 
@@ -415,7 +415,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                   placeholder="e.g. 88 Gandhi Rd, South Branch"
                   value={newStoreAddress}
                   onChange={(e) => setNewStoreAddress(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--green-700)] focus:ring-2 focus:ring-blue-500/10 font-medium"
+                  className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)] font-medium"
                 />
               </div>
 
@@ -423,14 +423,14 @@ export default function StoreSwitcher({ variant = "header" }) {
                 <button
                   type="button"
                   onClick={() => setCreateModal(false)}
-                  className="flex-1 py-2 px-3 border border-[var(--border)] hover:bg-[var(--surface-soft)] text-[var(--text-secondary)] rounded-[var(--radius-control)] text-xs font-semibold cursor-pointer"
+                  className="flex-1 py-2 px-3 border border-[var(--border)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] rounded-[var(--radius-control)] text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={switching || !newStoreName.trim()}
-                  className="flex-1 py-2 px-3 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-[var(--radius-control)] text-xs font-bold shadow-blue-500/20 disabled:opacity-50 cursor-pointer"
+                  className="flex-1 py-2 px-3 bg-[var(--ink)] hover:bg-[var(--hover-ink)] text-white rounded-[var(--radius-control)] text-xs font-bold shadow-blue-500/20 disabled:opacity-50 cursor-pointer"
                 >
                   {switching ? "Creating…" : "Create Store"}
                 </button>

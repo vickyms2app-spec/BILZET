@@ -364,17 +364,17 @@ export default function Expenses() {
   };
 
   return (
-    <div className="space-y-5 max-w-7xl mx-auto px-4 sm:px-6 pb-12 fade-up text-[var(--black)]">
+    <div className="space-y-5 max-w-7xl mx-auto px-4 sm:px-6 pb-12 fade-up text-[var(--ink)]">
       {/* â”€â”€ Page Header â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--paper)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight font-heading">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--ink)] tracking-tight font-heading">
               Business Expenses
             </h1>
             {shopSettings?.name || shopSettings?.shopName ? (
-              <span className="text-[10px] font-bold text-[var(--black)] flex items-center gap-1.5 uppercase tracking-wider">
-                <Building2 size={11} className="text-[var(--green-600)]" />
+              <span className="text-[10px] font-bold text-[var(--ink)] flex items-center gap-1.5 uppercase tracking-wider">
+                <Building2 size={11} className="text-[var(--ink)]" />
                 <span>{shopSettings?.name || shopSettings?.shopName}</span>
               </span>
             ) : null}
@@ -391,10 +391,10 @@ export default function Expenses() {
             type="button"
             onClick={() => loadExpenses(true)}
             disabled={refreshing}
-            className="p-2.5 rounded-full border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-60"
+            className="p-2.5 rounded-full border border-[var(--border)] bg-white text-[var(--ink)] hover:bg-[var(--canvas)] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-60"
             title="Sync latest records"
           >
-            <RefreshCw size={14} className={refreshing ? "animate-spin text-[var(--black)]" : "text-[var(--text-secondary)]"} />
+            <RefreshCw size={14} className={refreshing ? "animate-spin text-[var(--ink)]" : "text-[var(--text-secondary)]"} />
           </button>
 
           {/* Export PDF Button */}
@@ -402,11 +402,11 @@ export default function Expenses() {
             type="button"
             onClick={handleExportPdf}
             disabled={exportingPdf || loading || filteredExpenses.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--ink)] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             title="Download PDF report of current expenses"
           >
             {exportingPdf ? (
-              <Loader2 size={13} className="animate-spin text-[var(--black)]" />
+              <Loader2 size={13} className="animate-spin text-[var(--ink)]" />
             ) : (
               <Download size={13} className="text-[var(--text-secondary)]" />
             )}
@@ -418,7 +418,7 @@ export default function Expenses() {
             type="button"
             onClick={handlePrintExpenses}
             disabled={loading || filteredExpenses.length === 0}
-            className="p-2.5 rounded-full border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
+            className="p-2.5 rounded-full border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
             title="Print expenses ledger"
           >
             <Printer size={14} />
@@ -429,9 +429,9 @@ export default function Expenses() {
             <button
               type="button"
               onClick={handleOpenAddModal}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white font-bold text-xs transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#0A0A0A] text-white font-bold text-xs transition cursor-pointer"
             >
-              <Plus size={14} strokeWidth={2.5} className="text-[var(--green-600)]" />
+              <Plus size={14} strokeWidth={2.5} className="text-[var(--ink)]" />
               <span>Add Expense</span>
             </button>
           )}
@@ -440,20 +440,20 @@ export default function Expenses() {
 
       {/* â”€â”€ Status Messages â”€â”€ */}
       {error && (
-        <div className="flex items-center gap-2.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs animate-in fade-in">
-          <AlertCircle size={15} className="shrink-0 text-[var(--red-600)]" />
+        <div className="flex items-center gap-2.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--paper)] border border-[#0A0A0A]/30 text-[var(--ink)] text-xs animate-in fade-in">
+          <AlertCircle size={15} className="shrink-0 text-[var(--ink)]" />
           <span className="font-semibold flex-1">{error}</span>
-          <button onClick={() => setError("")} className="text-[var(--red-600)] hover:opacity-80 cursor-pointer mr-2">
+          <button onClick={() => setError("")} className="text-[var(--ink)] hover:opacity-80 cursor-pointer mr-2">
             <X size={14} />
           </button>
         </div>
       )}
 
       {successMsg && (
-        <div className="flex items-center gap-2.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs animate-in fade-in">
-          <CheckCircle2 size={15} className="shrink-0 text-[var(--green-800)]" />
+        <div className="flex items-center gap-2.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--panel)] border border-[var(--ink)]/30 text-[var(--hover-ink)] text-xs animate-in fade-in">
+          <CheckCircle2 size={15} className="shrink-0 text-[var(--hover-ink)]" />
           <span className="font-semibold flex-1">{successMsg}</span>
-          <button onClick={() => setSuccessMsg("")} className="text-[var(--green-800)] hover:opacity-80 cursor-pointer mr-2">
+          <button onClick={() => setSuccessMsg("")} className="text-[var(--hover-ink)] hover:opacity-80 cursor-pointer mr-2">
             <X size={14} />
           </button>
         </div>
@@ -462,56 +462,56 @@ export default function Expenses() {
       {/* â”€â”€ Summary Metrics (4 Compact Cards) â”€â”€ */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* 1. Total Expenses */}
-        <div className="bg-[var(--green-700)] text-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-white/10 flex flex-col justify-between">
+        <div className="bg-[var(--ink)] text-[var(--paper)] p-5 rounded-[var(--radius-panel)] border border-white/10 flex flex-col justify-between">
           <div className="flex items-center justify-between text-white/70 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Total Outflows</span>
-            <div className="w-8 h-8 rounded-full bg-white/10 text-[var(--green-600)] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-white/10 text-[var(--ink)] flex items-center justify-center">
               <Receipt size={14} />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[var(--green-600)] font-mono tracking-tight">
+          <div className="text-2xl sm:text-3xl font-black text-[var(--ink)] font-mono tracking-tight">
             {formatINR(stats.total)}
           </div>
           <div className="text-[11px] text-white/60 mt-1">All recorded vouchers</div>
         </div>
 
         {/* 2. This Month */}
-        <div className="bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
+        <div className="bg-[var(--paper)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">This Month</span>
-            <div className="w-8 h-8 rounded-full bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-[var(--canvas)] text-[var(--ink)] flex items-center justify-center">
               <Calendar size={14} />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[var(--black)] font-mono tracking-tight">
+          <div className="text-2xl sm:text-3xl font-black text-[var(--ink)] font-mono tracking-tight">
             {formatINR(stats.thisMonthTotal)}
           </div>
           <div className="text-[11px] text-[var(--text-secondary)] mt-1 font-medium">Current calendar month</div>
         </div>
 
         {/* 3. Today's Payouts */}
-        <div className="bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
+        <div className="bg-[var(--paper)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Today's Payouts</span>
-            <div className="w-8 h-8 rounded-full bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-[var(--canvas)] text-[var(--ink)] flex items-center justify-center">
               <CreditCard size={14} />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[var(--black)] font-mono tracking-tight">
+          <div className="text-2xl sm:text-3xl font-black text-[var(--ink)] font-mono tracking-tight">
             {formatINR(stats.todayTotal)}
           </div>
           <div className="text-[11px] text-[var(--text-secondary)] mt-1 font-medium">Disbursed today</div>
         </div>
 
         {/* 4. Total Entries */}
-        <div className="bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
+        <div className="bg-[var(--paper)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Total Entries</span>
-            <div className="w-8 h-8 rounded-full bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-[var(--canvas)] text-[var(--ink)] flex items-center justify-center">
               <FileText size={14} />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[var(--black)] font-mono tracking-tight">
+          <div className="text-2xl sm:text-3xl font-black text-[var(--ink)] font-mono tracking-tight">
             {stats.count}
           </div>
           <div className="text-[11px] text-[var(--text-secondary)] mt-1 font-medium">Recorded vouchers</div>
@@ -519,9 +519,9 @@ export default function Expenses() {
       </div>
 
       {/* â”€â”€ Table Card & Toolbar â”€â”€ */}
-      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
+      <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
         {/* Compact Search & Category Filter Toolbar */}
-        <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface-soft)]">
+        <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--canvas)]">
           <div className="flex flex-wrap items-center gap-2.5 flex-1">
             {/* Search Input */}
             <div className="relative min-w-48 max-w-sm flex-1">
@@ -531,7 +531,7 @@ export default function Expenses() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search title, payee, or amount…"
-                className="w-full pl-9 pr-3.5 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-700)] transition"
+                className="w-full pl-9 pr-3.5 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] outline-none focus:border-[var(--ink)] transition"
               />
             </div>
 
@@ -541,7 +541,7 @@ export default function Expenses() {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-3.5 py-2 rounded-full border border-[var(--border)] bg-white text-xs font-semibold text-[var(--black)] cursor-pointer outline-none focus:border-[var(--green-700)] transition"
+                className="px-3.5 py-2 rounded-full border border-[var(--border)] bg-white text-xs font-semibold text-[var(--ink)] cursor-pointer outline-none focus:border-[var(--ink)] transition"
               >
                 <option value="ALL">All Categories</option>
                 {EXPENSE_CATEGORIES.map((cat) => (
@@ -557,7 +557,7 @@ export default function Expenses() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-[var(--black)] hover:bg-[var(--surface-soft)] rounded-full transition cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-[var(--canvas)] rounded-full transition cursor-pointer"
               >
                 <X size={12} />
                 <span>Clear</span>
@@ -567,21 +567,21 @@ export default function Expenses() {
 
           {/* Compact Result Count */}
           <div className="text-xs text-[var(--text-secondary)] self-end sm:self-center font-medium">
-            Showing <strong className="text-[var(--black)] font-bold">{filteredExpenses.length}</strong> of {expenses.length} expenses
+            Showing <strong className="text-[var(--ink)] font-bold">{filteredExpenses.length}</strong> of {expenses.length} expenses
           </div>
         </div>
 
         {/* Expenses Table */}
         {loading ? (
-          <div className="py-20 flex flex-col items-center justify-center text-[#86868B] gap-2.5">
-            <Loader2 size={24} className="animate-spin text-[var(--green-700)]" />
-            <p className="text-xs font-medium text-[#6E6E73]">Loading business expenses…</p>
+          <div className="py-20 flex flex-col items-center justify-center text-[#A1A1AA] gap-2.5">
+            <Loader2 size={24} className="animate-spin text-[var(--ink)]" />
+            <p className="text-xs font-medium text-[#71717A]">Loading business expenses…</p>
           </div>
         ) : filteredExpenses.length === 0 ? (
-          <div className="py-16 text-center text-[#86868B] px-4">
-            <Receipt size={36} className="mx-auto text-[#C7C7CC] mb-2" />
-            <p className="text-sm font-semibold text-[#1D1D1F]">No expenses found</p>
-            <p className="text-xs text-[#86868B] mt-0.5 max-w-sm mx-auto">
+          <div className="py-16 text-center text-[#A1A1AA] px-4">
+            <Receipt size={36} className="mx-auto text-[#E4E4E7] mb-2" />
+            <p className="text-sm font-semibold text-[#52525B]">No expenses found</p>
+            <p className="text-xs text-[#A1A1AA] mt-0.5 max-w-sm mx-auto">
               {hasActiveFilters
                 ? "No expense records match your active search or category filter."
                 : "Record operational costs, utility bills, or rent to track store expenditure."}
@@ -590,7 +590,7 @@ export default function Expenses() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5EA] bg-white hover:bg-[#F5F5F7] text-xs font-medium text-[#1D1D1F] transition cursor-pointer"
+                className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#F4F4F5] bg-white hover:bg-[#FAFAFA] text-xs font-medium text-[#52525B] transition cursor-pointer"
               >
                 <span>Clear active filters</span>
               </button>
@@ -598,7 +598,7 @@ export default function Expenses() {
               <button
                 type="button"
                 onClick={handleOpenAddModal}
-                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold transition cursor-pointer"
+                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-black text-white text-xs font-semibold transition cursor-pointer"
               >
                 <Plus size={13} />
                 <span>Record First Expense</span>
@@ -609,7 +609,7 @@ export default function Expenses() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#FAFAFC] border-b border-[#E5E5EA] text-[11px] font-semibold text-[#86868B] uppercase tracking-wider">
+                <tr className="bg-[#FAFAFA] border-b border-[#F4F4F5] text-[11px] font-semibold text-[#A1A1AA] uppercase tracking-wider">
                   <th className="py-2.5 px-3.5">Date</th>
                   <th className="py-2.5 px-3.5">Expense / Title</th>
                   <th className="py-2.5 px-3.5">Category</th>
@@ -618,7 +618,7 @@ export default function Expenses() {
                   {canManage && <th className="py-2.5 px-3.5 text-right">Actions</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E5EA]">
+              <tbody className="divide-y divide-[#F4F4F5]">
                 {filteredExpenses.map((exp) => {
                   const id = exp.id || exp._id;
                   const dateStr = exp.date
@@ -635,17 +635,17 @@ export default function Expenses() {
                   const catLabel = catObj?.label || exp.category || "General";
 
                   return (
-                    <tr key={id} className="hover:bg-[#F9F9FB] transition">
+                    <tr key={id} className="hover:bg-[#FAFAFA] transition">
                       {/* Date */}
-                      <td className="py-2.5 px-3.5 font-mono text-[11px] text-[#6E6E73] whitespace-nowrap">
+                      <td className="py-2.5 px-3.5 font-mono text-[11px] text-[#71717A] whitespace-nowrap">
                         {dateStr}
                       </td>
 
                       {/* Title / Description */}
                       <td className="py-2.5 px-3.5">
-                        <div className="font-medium text-[#1D1D1F] leading-snug">{exp.title}</div>
+                        <div className="font-medium text-[#52525B] leading-snug">{exp.title}</div>
                         {(exp.description || exp.note) && (
-                          <div className="text-[11px] text-[#86868B] truncate max-w-xs mt-0.5">
+                          <div className="text-[11px] text-[#A1A1AA] truncate max-w-xs mt-0.5">
                             {exp.description || exp.note}
                           </div>
                         )}
@@ -653,22 +653,22 @@ export default function Expenses() {
 
                       {/* Category */}
                       <td className="py-2.5 px-3.5">
-                        <span className="inline-block text-[11px] font-medium text-[#1D1D1F]">
+                        <span className="inline-block text-[11px] font-medium text-[#52525B]">
                           {catLabel}
                         </span>
                       </td>
 
                       {/* Payment Method */}
                       <td className="py-2.5 px-3.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-[#6E6E73] capitalize">
-                          <CreditCard size={12} className="text-[#86868B]" />
+                        <span className="inline-flex items-center gap-1.5 text-xs text-[#71717A] capitalize">
+                          <CreditCard size={12} className="text-[#A1A1AA]" />
                           <span>{String(exp.paymentMethod || "CASH").replace(/_/g, " ")}</span>
                         </span>
                       </td>
 
                       {/* Amount */}
                       <td className="py-2.5 px-3.5 text-right">
-                        <span className="font-mono font-semibold text-[#1D1D1F] text-xs sm:text-sm">
+                        <span className="font-mono font-semibold text-[#52525B] text-xs sm:text-sm">
                           {formatINR(exp.amount)}
                         </span>
                       </td>
@@ -680,7 +680,7 @@ export default function Expenses() {
                             <button
                               type="button"
                               onClick={() => handleOpenEditModal(exp)}
-                              className="p-1.5 rounded-md hover:bg-[#F2F2F7] text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer"
+                              className="p-1.5 rounded-md hover:bg-[#F4F4F5] text-[#71717A] hover:text-[#52525B] transition cursor-pointer"
                               title="Edit expense details"
                             >
                               <Edit2 size={13} />
@@ -688,7 +688,7 @@ export default function Expenses() {
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(exp)}
-                              className="p-1.5 rounded-md hover:bg-rose-50 text-[#6E6E73] hover:text-[#FF3B30] transition cursor-pointer"
+                              className="p-1.5 rounded-md hover:bg-[var(--paper)] text-[#71717A] hover:text-[#0A0A0A] transition cursor-pointer"
                               title="Delete record"
                             >
                               <Trash2 size={13} />
@@ -706,10 +706,10 @@ export default function Expenses() {
 
         {/* Table Footer Summary */}
         {filteredExpenses.length > 0 && (
-          <div className="p-3 bg-[#FAFAFC] border-t border-[#E5E5EA] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#86868B]">
+          <div className="p-3 bg-[#FAFAFA] border-t border-[#F4F4F5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#A1A1AA]">
             <div>
               Total filtered expenditure:{" "}
-              <strong className="text-[#1D1D1F] font-mono font-semibold">
+              <strong className="text-[#52525B] font-mono font-semibold">
                 {formatINR(
                   filteredExpenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0)
                 )}
@@ -721,7 +721,7 @@ export default function Expenses() {
                 type="button"
                 onClick={handleExportPdf}
                 disabled={exportingPdf}
-                className="inline-flex items-center gap-1 text-[var(--black)] hover:underline font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 text-[var(--ink)] hover:underline font-semibold cursor-pointer"
               >
                 <Download size={12} />
                 <span>Export current view as PDF</span>
@@ -733,16 +733,16 @@ export default function Expenses() {
 
       {/* â”€â”€ CREATE / EDIT EXPENSE MODAL â”€â”€ */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--green-700)]/75 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/75 backdrop-blur-xs animate-in fade-in">
           <div
             className="fixed inset-0"
             onClick={() => !submitting && setIsModalOpen(false)}
           />
-          <div className="relative bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-7 space-y-4 z-10 animate-in zoom-in-95">
+          <div className="relative bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-7 space-y-4 z-10 animate-in zoom-in-95">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <div>
-                <h2 className="text-base font-bold text-[var(--black)] leading-tight font-heading">
+                <h2 className="text-base font-bold text-[var(--ink)] leading-tight font-heading">
                   {editingExpense ? "Edit Expense" : "Record Expense"}
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">
@@ -755,7 +755,7 @@ export default function Expenses() {
                 type="button"
                 disabled={submitting}
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -763,7 +763,7 @@ export default function Expenses() {
 
             {/* Error display inside modal */}
             {error && (
-              <div className="p-3 rounded-[var(--radius-control)] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs flex items-center gap-2">
+              <div className="p-3 rounded-[var(--radius-control)] bg-[var(--paper)] border border-[#0A0A0A]/30 text-[var(--ink)] text-xs flex items-center gap-2">
                 <AlertCircle size={14} className="shrink-0" />
                 <span>{error}</span>
               </div>
@@ -772,7 +772,7 @@ export default function Expenses() {
             <form onSubmit={handleSaveExpense} className="space-y-4 text-xs">
               {/* Title / Payee */}
               <div>
-                <label className="block text-xs font-semibold text-[var(--black)] mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
                   Expense Title / Payee *
                 </label>
                 <input
@@ -781,25 +781,25 @@ export default function Expenses() {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. Shop Rent October, Electricity Bill, Staff Salary"
-                  className={`w-full px-4 py-2.5 bg-white border rounded-full text-[var(--black)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--green-700)] transition ${
-                    formErrors.title ? "border-[#E5484D] bg-[var(--red-50)]/20" : "border-[var(--border)]"
+                  className={`w-full px-4 py-2.5 bg-white border rounded-full text-[var(--ink)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--ink)] transition ${
+                    formErrors.title ? "border-[#0A0A0A] bg-[var(--paper)]/20" : "border-[var(--border)]"
                   }`}
                 />
                 {formErrors.title && (
-                  <p className="text-[11px] text-[var(--red-600)] font-medium mt-1">{formErrors.title}</p>
+                  <p className="text-[11px] text-[var(--ink)] font-medium mt-1">{formErrors.title}</p>
                 )}
               </div>
 
               {/* Category & Amount */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold text-[var(--black)] mb-1.5">
+                  <label className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
                     Category *
                   </label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer font-medium"
+                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--ink)] outline-none focus:border-[var(--ink)] transition cursor-pointer font-medium"
                   >
                     {EXPENSE_CATEGORIES.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -810,7 +810,7 @@ export default function Expenses() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[var(--black)] mb-1.5">
+                  <label className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
                     Amount (₹) *
                   </label>
                   <div className="relative">
@@ -825,13 +825,13 @@ export default function Expenses() {
                       value={formData.amount}
                       onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
                       placeholder="0.00"
-                      className={`w-full pl-8 pr-4 py-2.5 bg-white border rounded-full text-[var(--black)] font-semibold outline-none focus:border-[var(--green-700)] transition ${
-                        formErrors.amount ? "border-[#E5484D] bg-[var(--red-50)]/20" : "border-[var(--border)]"
+                      className={`w-full pl-8 pr-4 py-2.5 bg-white border rounded-full text-[var(--ink)] font-semibold outline-none focus:border-[var(--ink)] transition ${
+                        formErrors.amount ? "border-[#0A0A0A] bg-[var(--paper)]/20" : "border-[var(--border)]"
                       }`}
                     />
                   </div>
                   {formErrors.amount && (
-                    <p className="text-[11px] text-[var(--red-600)] font-medium mt-1">{formErrors.amount}</p>
+                    <p className="text-[11px] text-[var(--ink)] font-medium mt-1">{formErrors.amount}</p>
                   )}
                 </div>
               </div>
@@ -839,13 +839,13 @@ export default function Expenses() {
               {/* Payment Method & Date */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold text-[var(--black)] mb-1.5">
+                  <label className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
                     Payment Method
                   </label>
                   <select
                     value={formData.paymentMethod}
                     onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer font-medium"
+                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--ink)] outline-none focus:border-[var(--ink)] transition cursor-pointer font-medium"
                   >
                     {PAYMENT_METHODS.map((pm) => (
                       <option key={pm.id} value={pm.id}>
@@ -856,7 +856,7 @@ export default function Expenses() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[var(--black)] mb-1.5">
+                  <label className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
                     Expense Date *
                   </label>
                   <input
@@ -864,14 +864,14 @@ export default function Expenses() {
                     required
                     value={formData.date}
                     onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer font-medium"
+                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--ink)] outline-none focus:border-[var(--ink)] transition cursor-pointer font-medium"
                   />
                 </div>
               </div>
 
               {/* Remarks / Description */}
               <div>
-                <label className="block text-xs font-semibold text-[var(--black)] mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--ink)] mb-1.5">
                   Notes / Bill Remarks (Optional)
                 </label>
                 <textarea
@@ -879,7 +879,7 @@ export default function Expenses() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Additional remarks, invoice number, or voucher reference…"
-                  className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--black)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--green-700)] transition font-medium"
+                  className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--ink)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--ink)] transition font-medium"
                 />
               </div>
 
@@ -889,18 +889,18 @@ export default function Expenses() {
                   type="button"
                   disabled={submitting}
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] hover:bg-[var(--surface-soft)] font-semibold text-xs transition cursor-pointer"
+                  className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--ink)] hover:bg-[var(--canvas)] font-semibold text-xs transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white font-bold text-xs transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#0A0A0A] text-white font-bold text-xs transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {submitting ? (
                     <>
-                      <Loader2 size={13} className="animate-spin text-[var(--green-600)]" />
+                      <Loader2 size={13} className="animate-spin text-[var(--ink)]" />
                       <span>Saving…</span>
                     </>
                   ) : (
@@ -915,26 +915,26 @@ export default function Expenses() {
 
       {/* â”€â”€ DELETE CONFIRMATION MODAL â”€â”€ */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--green-700)]/75 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/75 backdrop-blur-xs animate-in fade-in">
           <div
             className="fixed inset-0"
             onClick={() => !deleting && setDeleteTarget(null)}
           />
-          <div className="relative bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-sm w-full p-6 space-y-4 z-10 animate-in zoom-in-95">
+          <div className="relative bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-sm w-full p-6 space-y-4 z-10 animate-in zoom-in-95">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--red-50)] text-[var(--red-600)] border border-[#E5484D]/30 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--ink)] border border-[#0A0A0A]/30 flex items-center justify-center shrink-0">
                 <Trash2 size={18} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-[var(--black)] font-heading">Delete Expense</h3>
+                <h3 className="text-sm font-bold text-[var(--ink)] font-heading">Delete Expense</h3>
                 <p className="text-xs text-[var(--text-secondary)] mt-0.5">This action cannot be undone.</p>
               </div>
             </div>
 
-            <div className="p-3.5 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)] text-xs space-y-1.5">
-              <div className="font-semibold text-[var(--black)]">{deleteTarget.title}</div>
+            <div className="p-3.5 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] text-xs space-y-1.5">
+              <div className="font-semibold text-[var(--ink)]">{deleteTarget.title}</div>
               <div className="text-[var(--text-secondary)] flex items-center justify-between">
-                <span>Amount: <strong className="text-[var(--black)] font-mono">{formatINR(deleteTarget.amount)}</strong></span>
+                <span>Amount: <strong className="text-[var(--ink)] font-mono">{formatINR(deleteTarget.amount)}</strong></span>
                 <span>Date: {deleteTarget.date ? new Date(deleteTarget.date).toLocaleDateString("en-IN") : "—"}</span>
               </div>
             </div>
@@ -944,7 +944,7 @@ export default function Expenses() {
                 type="button"
                 disabled={deleting}
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] hover:bg-[var(--surface-soft)] text-xs font-semibold transition cursor-pointer"
+                className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--ink)] hover:bg-[var(--canvas)] text-xs font-semibold transition cursor-pointer"
               >
                 Cancel
               </button>
@@ -952,7 +952,7 @@ export default function Expenses() {
                 type="button"
                 disabled={deleting}
                 onClick={handleConfirmDelete}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[var(--radius-control)] bg-[#E5484D] hover:bg-[#d43f44] text-white text-xs font-bold transition cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[var(--radius-control)] bg-[#0A0A0A] hover:bg-[#0A0A0A] text-white text-xs font-bold transition cursor-pointer disabled:opacity-50"
               >
                 {deleting ? (
                   <>

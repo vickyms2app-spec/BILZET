@@ -57,8 +57,8 @@ function ClerkConfigurationError({ diagnostics }) {
         alignItems: "center",
         justifyContent: "center",
         padding: "24px",
-        background: "#F8FAFC",
-        color: "#1E293B",
+        background: "#FAFAFA",
+        color: "#0A0A0A",
         fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       }}
     >
@@ -69,7 +69,7 @@ function ClerkConfigurationError({ diagnostics }) {
           padding: "36px 32px",
           borderRadius: "16px",
           background: "#FFFFFF",
-          border: "1px solid #E2E8F0",
+          border: "1px solid #F4F4F5",
           boxShadow: "0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.02)",
           textAlign: "center",
         }}
@@ -86,8 +86,8 @@ function ClerkConfigurationError({ diagnostics }) {
               width: "48px",
               height: "48px",
               borderRadius: "12px",
-              background: "#FEE2E2",
-              color: "#DC2626",
+              background: "#F4F4F5",
+              color: "#0A0A0A",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -111,48 +111,48 @@ function ClerkConfigurationError({ diagnostics }) {
           </div>
         </div>
 
-        <h2 style={{ fontSize: "19px", fontWeight: "700", color: "#0F172A", margin: "0 0 8px" }}>
+        <h2 style={{ fontSize: "19px", fontWeight: "700", color: "#0A0A0A", margin: "0 0 8px" }}>
           Authentication Configuration Required
         </h2>
 
-        <p style={{ fontSize: "14px", color: "#64748B", lineHeight: "1.5", margin: "0 0 24px" }}>
+        <p style={{ fontSize: "14px", color: "#71717A", lineHeight: "1.5", margin: "0 0 24px" }}>
           BILZET cannot securely initialize workspace authentication because the Clerk Publishable Key is missing or invalid.
         </p>
 
         {/* Diagnostic Information Panel */}
         <div
           style={{
-            background: "#F8FAFC",
-            border: "1px solid #E2E8F0",
+            background: "#FAFAFA",
+            border: "1px solid #F4F4F5",
             borderRadius: "10px",
             padding: "16px",
             textAlign: "left",
             fontSize: "12px",
-            color: "#334155",
+            color: "#0A0A0A",
             marginBottom: "24px",
             fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
           }}
         >
-          <div style={{ fontWeight: "700", marginBottom: "10px", color: "#0F172A", letterSpacing: "0.02em" }}>
+          <div style={{ fontWeight: "700", marginBottom: "10px", color: "#0A0A0A", letterSpacing: "0.02em" }}>
             Clerk Configuration Diagnostics:
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", rowGap: "6px" }}>
-            <span style={{ color: "#64748B" }}>Environment:</span>
+            <span style={{ color: "#71717A" }}>Environment:</span>
             <span style={{ fontWeight: "600" }}>{diagnostics?.environment || "unknown"}</span>
 
-            <span style={{ color: "#64748B" }}>Key Provided:</span>
-            <span style={{ fontWeight: "600", color: hasKey ? "#16A34A" : "#DC2626" }}>
+            <span style={{ color: "#71717A" }}>Key Provided:</span>
+            <span style={{ fontWeight: "600", color: hasKey ? "#0A0A0A" : "#0A0A0A" }}>
               {hasKey ? "Yes" : "No"}
             </span>
 
-            <span style={{ color: "#64748B" }}>Key Prefix:</span>
+            <span style={{ color: "#71717A" }}>Key Prefix:</span>
             <span>{diagnostics?.keyPrefix || "none"}</span>
 
-            <span style={{ color: "#64748B" }}>Key Length:</span>
+            <span style={{ color: "#71717A" }}>Key Length:</span>
             <span>{diagnostics?.keyLength || 0}</span>
 
-            <span style={{ color: "#64748B" }}>Validation Status:</span>
-            <span style={{ color: diagnostics?.isKeyValid ? "#16A34A" : "#DC2626", fontWeight: "600" }}>
+            <span style={{ color: "#71717A" }}>Validation Status:</span>
+            <span style={{ color: diagnostics?.isKeyValid ? "#0A0A0A" : "#0A0A0A", fontWeight: "600" }}>
               {validationStatus}
             </span>
           </div>
@@ -162,17 +162,17 @@ function ClerkConfigurationError({ diagnostics }) {
         <div
           style={{
             fontSize: "13px",
-            color: "#475569",
+            color: "#0A0A0A",
             lineHeight: "1.6",
-            background: "#EFF6FF",
-            border: "1px solid #BFDBFE",
+            background: "#FAFAFA",
+            border: "1px solid #E4E4E7",
             borderRadius: "10px",
             padding: "14px",
             marginBottom: "24px",
             textAlign: "left",
           }}
         >
-          <div style={{ fontWeight: "700", color: "#1E40AF", marginBottom: "4px" }}>
+          <div style={{ fontWeight: "700", color: "#0A0A0A", marginBottom: "4px" }}>
             Action Required:
           </div>
           {isProd ? (
@@ -197,7 +197,7 @@ function ClerkConfigurationError({ diagnostics }) {
           style={{
             width: "100%",
             height: "42px",
-            background: "#1A5CFF",
+            background: "#0A0A0A",
             color: "#FFFFFF",
             border: "none",
             borderRadius: "9px",

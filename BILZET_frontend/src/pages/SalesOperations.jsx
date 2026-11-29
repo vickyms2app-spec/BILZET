@@ -222,13 +222,13 @@ export default function SalesOperations({ defaultTab = "challans" }) {
   return (
     <div className="space-y-6 max-w-7xl mx-auto fade-up">
       {/* â”€â”€ Page Header (Single Responsibility) â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--paper)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
             <PageIcon size={22} />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--ink)] tracking-tight">
               {pageMeta.title}
             </h1>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5 font-normal">
@@ -239,9 +239,9 @@ export default function SalesOperations({ defaultTab = "challans" }) {
 
         <button
           onClick={pageMeta.onAction}
-          className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 transition cursor-pointer self-start sm:self-center"
+          className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-black text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 transition cursor-pointer self-start sm:self-center"
         >
-          <Plus size={15} className="text-[var(--green-600)]" />
+          <Plus size={15} className="text-[var(--ink)]" />
           <span>{pageMeta.actionLabel}</span>
         </button>
       </div>
@@ -251,21 +251,21 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         <div
           className={`p-3.5 rounded-[var(--radius-control)] text-xs font-medium flex items-center gap-2 ${
             message.type === "success"
-              ? "bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)]"
-              : "bg-rose-50 border border-rose-200 text-rose-800"
+              ? "bg-[var(--panel)] border border-[var(--ink)]/30 text-[var(--hover-ink)]"
+              : "bg-[var(--paper)] border border-[var(--ink)] text-[var(--ink)]"
           }`}
         >
           {message.type === "success" ? (
-            <CheckCircle2 size={16} className="text-[var(--green-800)] shrink-0" />
+            <CheckCircle2 size={16} className="text-[var(--hover-ink)] shrink-0" />
           ) : (
-            <AlertTriangle size={16} className="text-rose-600 shrink-0" />
+            <AlertTriangle size={16} className="text-[var(--ink)] shrink-0" />
           )}
           <span>{message.text}</span>
         </div>
       )}
 
       {/* â”€â”€ Search Bar â”€â”€ */}
-      <div className="p-3.5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--white)]">
+      <div className="p-3.5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--paper)]">
         <div className="w-full sm:w-80">
           <SearchBar
             value={search}
@@ -276,7 +276,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
 
         <div className="flex items-center gap-2 self-end sm:self-center">
           <span className="text-xs text-[var(--text-secondary)] font-medium">
-            Total Records: <strong className="text-[var(--black)]">{pageMeta.count}</strong>
+            Total Records: <strong className="text-[var(--ink)]">{pageMeta.count}</strong>
           </span>
           <CompactIconButton
             icon={RefreshCw}
@@ -291,16 +291,16 @@ export default function SalesOperations({ defaultTab = "challans" }) {
       {/* â”€â”€ Content View â”€â”€ */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3">
-          <RefreshCw size={24} className="animate-spin text-[var(--green-700)]" />
+          <RefreshCw size={24} className="animate-spin text-[var(--ink)]" />
           <p className="text-xs text-[var(--text-secondary)]">Loading sales operations records…</p>
         </div>
       ) : activeTab === "challans" ? (
         /* Challans Table */
-        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
+        <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--black)] uppercase tracking-wider">
+                <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--ink)] uppercase tracking-wider">
                   <th className="py-3 px-4">Challan #</th>
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Delivery Location</th>
@@ -318,21 +318,21 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                   </tr>
                 ) : (
                   challans.map((ch) => (
-                    <tr key={ch.id} className="hover:bg-[var(--white)]/60 transition">
-                      <td className="py-3 px-4 font-mono font-bold text-[var(--black)]">
+                    <tr key={ch.id} className="hover:bg-[var(--paper)]/60 transition">
+                      <td className="py-3 px-4 font-mono font-bold text-[var(--ink)]">
                         {ch.challanNumber || `DC-${ch.id.slice(0, 6)}`}
                       </td>
-                      <td className="py-3 px-4 font-semibold text-[var(--black)]">
+                      <td className="py-3 px-4 font-semibold text-[var(--ink)]">
                         {ch.customer?.name || "Customer"}
                       </td>
                       <td className="py-3 px-4 text-[var(--text-secondary)] max-w-xs truncate">
                         {ch.deliveryAddress || "Standard Address"}
                       </td>
-                      <td className="py-3 px-4 font-mono text-[var(--black)]">
+                      <td className="py-3 px-4 font-mono text-[var(--ink)]">
                         {ch.vehicleNumber || "Local Dispatch"}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center text-[10px] font-bold text-[var(--black)]">
+                        <span className="inline-flex items-center text-[10px] font-bold text-[var(--ink)]">
                           {ch.status || "DISPATCHED"}
                         </span>
                       </td>
@@ -348,10 +348,10 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         </div>
       ) : activeTab === "returns" ? (
         /* Sales Returns View */
-        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
+        <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[var(--surface-soft)] text-[var(--black)] font-bold border-b border-[var(--border)] uppercase tracking-wider text-[11px]">
+              <thead className="bg-[var(--canvas)] text-[var(--ink)] font-bold border-b border-[var(--border)] uppercase tracking-wider text-[11px]">
                 <tr>
                   <th className="py-3 px-4">Return #</th>
                   <th className="py-3 px-4">Sale Invoice</th>
@@ -371,24 +371,24 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                   </tr>
                 ) : (
                   returns.map((ret) => (
-                    <tr key={ret.id} className="hover:bg-[var(--white)]/60 transition">
-                      <td className="py-3 px-4 font-mono font-bold text-[var(--black)]">
+                    <tr key={ret.id} className="hover:bg-[var(--paper)]/60 transition">
+                      <td className="py-3 px-4 font-mono font-bold text-[var(--ink)]">
                         {ret.returnNumber}
                       </td>
-                      <td className="py-3 px-4 font-mono text-[var(--black)]">
+                      <td className="py-3 px-4 font-mono text-[var(--ink)]">
                         {ret.sale?.invoiceNumber || "—"}
                       </td>
-                      <td className="py-3 px-4 font-medium text-[var(--black)]">
+                      <td className="py-3 px-4 font-medium text-[var(--ink)]">
                         {ret.sale?.customer?.name || "Direct Customer"}
                       </td>
-                      <td className="py-3 px-4 font-bold text-[var(--black)]">
+                      <td className="py-3 px-4 font-bold text-[var(--ink)]">
                         ₹{Number(ret.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4 text-[var(--text-secondary)]">
                         {ret.reason || "Customer Return"}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center text-[10px] font-bold text-[var(--black)]">
+                        <span className="inline-flex items-center text-[10px] font-bold text-[var(--ink)]">
                           {ret.refundStatus || "COMPLETED"}
                         </span>
                       </td>
@@ -407,33 +407,33 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         <div className="space-y-5">
           {/* Summary KPIs */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
+            <div className="bg-[var(--paper)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Total Received</p>
-              <p className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1">
+              <p className="text-lg sm:text-xl font-bold text-[var(--ink)] mt-1">
                 ₹{payments.reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
               </p>
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">{payments.length} transactions</p>
             </div>
 
-            <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
+            <div className="bg-[var(--paper)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Cash Collections</p>
-              <p className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1">
+              <p className="text-lg sm:text-xl font-bold text-[var(--ink)] mt-1">
                 ₹{payments.filter(p => (p.method || "").toUpperCase() === "CASH").reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
               </p>
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">Physical counter cash</p>
             </div>
 
-            <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
+            <div className="bg-[var(--paper)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">UPI &amp; Digital</p>
-              <p className="text-lg sm:text-xl font-bold text-[var(--black)] mt-1">
+              <p className="text-lg sm:text-xl font-bold text-[var(--ink)] mt-1">
                 ₹{payments.filter(p => (p.method || "").toUpperCase() !== "CASH").reduce((acc, p) => acc + Number(p.amount || 0), 0).toLocaleString("en-IN")}
               </p>
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">UPI, NEFT &amp; Cards</p>
             </div>
 
-            <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
+            <div className="bg-[var(--paper)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Outstanding Dues</p>
-              <p className="text-lg sm:text-xl font-bold text-[var(--red-600)] mt-1">
+              <p className="text-lg sm:text-xl font-bold text-[var(--ink)] mt-1">
                 ₹{customers.reduce((acc, c) => acc + Number(c.balance || 0), 0).toLocaleString("en-IN")}
               </p>
               <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">Across {customers.filter(c => c.balance > 0).length} customers</p>
@@ -441,11 +441,11 @@ export default function SalesOperations({ defaultTab = "challans" }) {
           </div>
 
           {/* Payments In Records Table */}
-          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
+          <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--black)] uppercase tracking-wider">
+                  <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--ink)] uppercase tracking-wider">
                     <th className="py-3 px-4">Receipt / Ref #</th>
                     <th className="py-3 px-4">Date &amp; Time</th>
                     <th className="py-3 px-4">Customer</th>
@@ -486,8 +486,8 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                         return cName.includes(q) || cPhone.includes(q) || ref.includes(q) || inv.includes(q) || m.includes(q);
                       })
                       .map((p) => (
-                        <tr key={p.id} className="hover:bg-[var(--white)]/60 transition">
-                          <td className="py-3 px-4 font-mono font-bold text-[var(--black)]">
+                        <tr key={p.id} className="hover:bg-[var(--paper)]/60 transition">
+                          <td className="py-3 px-4 font-mono font-bold text-[var(--ink)]">
                             {p.transactionId || p.id.slice(-8).toUpperCase()}
                           </td>
                           <td className="py-3 px-4 text-[var(--text-secondary)] whitespace-nowrap">
@@ -499,7 +499,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                               minute: "2-digit",
                             })}
                           </td>
-                          <td className="py-3 px-4 font-semibold text-[var(--black)]">
+                          <td className="py-3 px-4 font-semibold text-[var(--ink)]">
                             <p>{p.customer?.name || "Direct Customer"}</p>
                             {p.customer?.phone && (
                               <p className="text-[10px] text-[var(--text-secondary)] font-normal">{p.customer.phone}</p>
@@ -507,7 +507,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                           </td>
                           <td className="py-3 px-4">
                             {p.sale?.invoiceNumber ? (
-                              <span className="text-[10px] font-bold text-[var(--black)]">
+                              <span className="text-[10px] font-bold text-[var(--ink)]">
                                 {p.sale.invoiceNumber}
                               </span>
                             ) : (
@@ -515,11 +515,11 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                             )}
                           </td>
                           <td className="py-3 px-4">
-                            <span className="text-[10px] font-bold text-[var(--black)]">
+                            <span className="text-[10px] font-bold text-[var(--ink)]">
                               {p.method || "CASH"}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-bold text-[var(--black)] text-sm">
+                          <td className="py-3 px-4 text-right font-mono font-bold text-[var(--ink)] text-sm">
                             ₹{Number(p.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-[var(--text-secondary)] truncate max-w-[180px]">
@@ -542,14 +542,14 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         title="Create Delivery Challan"
         subtitle="Dispatch stock for delivery, job work or demo"
         icon={Truck}
-        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[var(--green-700)]"
+        iconColor="text-[var(--ink)] bg-[var(--ink)] border-[var(--ink)]"
         maxWidth="max-w-lg"
         footer={
           <>
             <button
               type="button"
               onClick={() => setShowChallanModal(false)}
-              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--black)] transition text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] hover:text-[var(--ink)] transition text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -557,9 +557,9 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="challan-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-black text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
             >
-              {submitting && <RefreshCw size={13} className="animate-spin text-[var(--green-600)]" />}
+              {submitting && <RefreshCw size={13} className="animate-spin text-[var(--ink)]" />}
               <span>Generate Challan</span>
             </button>
           </>
@@ -567,14 +567,14 @@ export default function SalesOperations({ defaultTab = "challans" }) {
       >
         <form id="challan-form" onSubmit={handleCreateChallan} className="space-y-4">
           <div>
-            <label className="block font-semibold text-[var(--black)] mb-1.5">Recipient Customer *</label>
+            <label className="block font-semibold text-[var(--ink)] mb-1.5">Recipient Customer *</label>
             <select
               required
               value={challanForm.customerId}
               onChange={(e) =>
                 setChallanForm({ ...challanForm, customerId: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] font-semibold focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
             >
               <option value="">Select Recipient Customer</option>
               {customers.map((c) => (
@@ -586,7 +586,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-[var(--black)] mb-1.5">Delivery Destination</label>
+            <label className="block font-semibold text-[var(--ink)] mb-1.5">Delivery Destination</label>
             <input
               type="text"
               placeholder="Delivery address / Site location"
@@ -594,12 +594,12 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               onChange={(e) =>
                 setChallanForm({ ...challanForm, deliveryAddress: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
             />
           </div>
 
           <div>
-            <label className="block font-semibold text-[var(--black)] mb-1.5">Vehicle / Transporter #</label>
+            <label className="block font-semibold text-[var(--ink)] mb-1.5">Vehicle / Transporter #</label>
             <input
               type="text"
               placeholder="e.g. TN-09-AB-1234 / BlueDart"
@@ -607,12 +607,12 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               onChange={(e) =>
                 setChallanForm({ ...challanForm, vehicleNumber: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white uppercase font-mono text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white uppercase font-mono text-[var(--ink)] focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
             />
           </div>
 
           <div>
-            <label className="block font-semibold text-[var(--black)] mb-1.5">Product Dispatched *</label>
+            <label className="block font-semibold text-[var(--ink)] mb-1.5">Product Dispatched *</label>
             <select
               required
               value={challanForm.items[0].productId}
@@ -622,7 +622,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                   items: [{ ...challanForm.items[0], productId: e.target.value }],
                 })
               }
-              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] font-semibold focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
             >
               <option value="">Choose item to dispatch</option>
               {products.map((p) => (
@@ -635,7 +635,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
 
           <div className="grid grid-cols-2 gap-3.5">
             <div>
-              <label className="block font-semibold text-[var(--black)] mb-1.5">Dispatch Quantity *</label>
+              <label className="block font-semibold text-[var(--ink)] mb-1.5">Dispatch Quantity *</label>
               <input
                 type="number"
                 min="1"
@@ -647,12 +647,12 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                     items: [{ ...challanForm.items[0], quantity: Number(e.target.value) }],
                   })
                 }
-                className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+                className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
               />
             </div>
             <div>
-              <label className="block font-semibold text-[var(--black)] mb-1.5">Challan Type</label>
-              <select className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition">
+              <label className="block font-semibold text-[var(--ink)] mb-1.5">Challan Type</label>
+              <select className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] font-semibold focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition">
                 <option>Outward Delivery</option>
                 <option>Job Work</option>
                 <option>Exhibition / Demo</option>
@@ -669,14 +669,14 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         title="Process Sales Return"
         subtitle="Initiate return & refund against an issued invoice"
         icon={RotateCcw}
-        iconColor="text-rose-600 bg-rose-50 border-rose-100"
+        iconColor="text-[var(--ink)] bg-[var(--paper)] border-[var(--ink)]"
         maxWidth="max-w-lg"
         footer={
           <>
             <button
               type="button"
               onClick={() => setShowReturnModal(false)}
-              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--black)] transition text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] hover:text-[var(--ink)] transition text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -684,7 +684,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="return-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-rose-600 hover:bg-rose-700 text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Confirm Return</span>
@@ -694,14 +694,14 @@ export default function SalesOperations({ defaultTab = "challans" }) {
       >
         <form id="return-form" onSubmit={handleCreateReturn} className="space-y-4">
           <div>
-            <label className="block font-semibold text-[var(--black)] mb-1.5">
+            <label className="block font-semibold text-[var(--ink)] mb-1.5">
               Select Sale Invoice *
             </label>
             <select
               required
               value={returnForm.saleId}
               onChange={(e) => setReturnForm({ ...returnForm, saleId: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] font-semibold focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
             >
               <option value="">Choose invoice to refund/return</option>
               {sales
@@ -715,7 +715,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-[var(--black)] mb-1.5">
+            <label className="block font-semibold text-[var(--ink)] mb-1.5">
               Reason for Return *
             </label>
             <textarea
@@ -724,18 +724,18 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               placeholder="e.g. Defective item, customer changed mind"
               value={returnForm.reason}
               onChange={(e) => setReturnForm({ ...returnForm, reason: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
             />
           </div>
 
           <div>
-            <label className="block font-semibold text-[var(--black)] mb-1.5">Additional Notes</label>
+            <label className="block font-semibold text-[var(--ink)] mb-1.5">Additional Notes</label>
             <input
               type="text"
               placeholder="Optional remarks or courier tracking"
               value={returnForm.notes}
               onChange={(e) => setReturnForm({ ...returnForm, notes: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
             />
           </div>
         </form>
@@ -748,14 +748,14 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         title="Record Customer Payment-In"
         subtitle="Record payments to reduce outstanding customer balance"
         icon={CreditCard}
-        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[var(--green-700)]"
+        iconColor="text-[var(--ink)] bg-[var(--ink)] border-[var(--ink)]"
         maxWidth="max-w-lg"
         footer={
           <>
             <button
               type="button"
               onClick={() => setShowPaymentModal(false)}
-              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--black)] transition text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] hover:text-[var(--ink)] transition text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -763,9 +763,9 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="payment-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-black text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
             >
-              {submitting && <RefreshCw size={13} className="animate-spin text-[var(--green-600)]" />}
+              {submitting && <RefreshCw size={13} className="animate-spin text-[var(--ink)]" />}
               <span>Save Payment</span>
             </button>
           </>
@@ -773,14 +773,14 @@ export default function SalesOperations({ defaultTab = "challans" }) {
       >
         <form id="payment-form" onSubmit={handleCreatePayment} className="space-y-4">
           <div>
-            <label className="block font-semibold text-[var(--black)] mb-1.5">Paying Customer *</label>
+            <label className="block font-semibold text-[var(--ink)] mb-1.5">Paying Customer *</label>
             <select
               required
               value={paymentForm.customerId}
               onChange={(e) =>
                 setPaymentForm({ ...paymentForm, customerId: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] font-semibold focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
             >
               <option value="">Select Paying Customer</option>
               {customers.map((c) => (
@@ -792,7 +792,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-[var(--black)] mb-1.5">Amount Received (₹) *</label>
+            <label className="block font-semibold text-[var(--ink)] mb-1.5">Amount Received (₹) *</label>
             <div className="relative">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] font-bold">₹</span>
               <input
@@ -805,20 +805,20 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                 onChange={(e) =>
                   setPaymentForm({ ...paymentForm, amount: e.target.value })
                 }
-                className="w-full pl-8 pr-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+                className="w-full pl-8 pr-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] font-semibold focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3.5">
             <div>
-              <label className="block font-semibold text-[var(--black)] mb-1.5">Payment Mode</label>
+              <label className="block font-semibold text-[var(--ink)] mb-1.5">Payment Mode</label>
               <select
                 value={paymentForm.paymentMode}
                 onChange={(e) =>
                   setPaymentForm({ ...paymentForm, paymentMode: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-semibold focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+                className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] font-semibold focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
               >
                 <option value="UPI">UPI / GPay / PhonePe</option>
                 <option value="CASH">Cash</option>
@@ -827,7 +827,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               </select>
             </div>
             <div>
-              <label className="block font-semibold text-[var(--black)] mb-1.5">Reference / UTR #</label>
+              <label className="block font-semibold text-[var(--ink)] mb-1.5">Reference / UTR #</label>
               <input
                 type="text"
                 placeholder="e.g. UPI Ref / Cheque #"
@@ -835,7 +835,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                 onChange={(e) =>
                   setPaymentForm({ ...paymentForm, referenceNumber: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white font-mono text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition"
+                className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white font-mono text-[var(--ink)] focus:outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition"
               />
             </div>
           </div>

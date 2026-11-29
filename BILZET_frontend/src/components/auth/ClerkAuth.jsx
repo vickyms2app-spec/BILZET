@@ -270,12 +270,12 @@ export function ClerkAuthSync() {
         bottom: "1rem",
         left: "50%",
         transform: "translateX(-50%)",
-        background: "#fef2f2",
-        border: "1px solid #fecaca",
+        background: "#F4F4F5",
+        border: "1px solid #E4E4E7",
         borderRadius: "0.75rem",
         padding: "0.75rem 1.25rem",
         fontSize: "0.75rem",
-        color: "#dc2626",
+        color: "#0A0A0A",
         fontWeight: 600,
         zIndex: 9999,
         boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
@@ -463,7 +463,7 @@ export function ClerkGoogleButton({
       onClick={handleGoogleClick}
       className={
         className ||
-        "w-full h-[48px] rounded-full border border-[#E7E8EC] bg-white hover:bg-[#F6F6F8] text-[#111318] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+        "w-full h-[48px] rounded-full border border-[#F4F4F5] bg-white hover:bg-[#FAFAFA] text-[#18181B] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
       }
     >
       {busy ? (
@@ -471,8 +471,8 @@ export function ClerkGoogleButton({
           <span
             className="w-4 h-4 rounded-full animate-spin shrink-0"
             style={{
-              border: "2px solid #DCEBFA",
-              borderTopColor: "#1A5CFF",
+              border: "2px solid #F4F4F5",
+              borderTopColor: "#0A0A0A",
             }}
           />
 
@@ -486,22 +486,22 @@ export function ClerkGoogleButton({
             aria-hidden="true"
           >
             <path
-              fill="#4285F4"
+              fill="#0A0A0A"
               d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3h3.88c2.27-2.09 3.665-5.17 3.665-9.09z"
             />
 
             <path
-              fill="#34A853"
+              fill="#0A0A0A"
               d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.26v3.09C3.29 21.43 7.37 24 12 24z"
             />
 
             <path
-              fill="#FBBC05"
+              fill="#E4E4E7"
               d="M5.28 14.32c-.25-.72-.38-1.49-.38-2.32s.13-1.6.38-2.32V6.59H1.26C.46 8.19 0 9.99 0 12s.46 3.81 1.26 5.41l4.02-3.09z"
             />
 
             <path
-              fill="#EA4335"
+              fill="#0A0A0A"
               d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.29 2.57 1.26 6.59l4.02 3.09c.95-2.83 3.6-4.93 6.72-4.93z"
             />
           </svg>
@@ -563,25 +563,25 @@ export function ClerkSsoCallback() {
   }, []);
 
   return (
-    <div className="min-h-screen grid place-items-center bg-[#F7FBFF]">
+    <div className="min-h-screen grid place-items-center bg-[#FAFAFA]">
       <div className="flex flex-col items-center gap-3 p-6 text-center max-w-sm">
         {!callbackError && (
           <div
             className="w-10 h-10 rounded-full animate-spin"
             style={{
-              border: "3px solid #DCEBFA",
-              borderTopColor: "#1A5CFF",
+              border: "3px solid #F4F4F5",
+              borderTopColor: "#0A0A0A",
             }}
           />
         )}
 
-        <p className="text-sm font-semibold text-[#1E293B]">
+        <p className="text-sm font-semibold text-[#0A0A0A]">
           {callbackError ||
             "Authenticating with Google…"}
         </p>
 
         {!callbackError && (
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-[#71717A]">
             Establishing secure BILZET session
           </p>
         )}
@@ -589,14 +589,14 @@ export function ClerkSsoCallback() {
         {showRetry && (
           <div className="mt-4 flex flex-col items-center gap-2">
             {!callbackError && (
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#71717A]">
                 Taking longer than usual?
               </p>
             )}
 
             <a
               href="/sign-in"
-              className="text-xs font-semibold text-[#1A5CFF] hover:underline"
+              className="text-xs font-semibold text-[#0A0A0A] hover:underline"
             >
               Return to Sign In
             </a>
@@ -639,7 +639,7 @@ export function ClerkAuthBox({ mode = "login" }) {
               rootBox: "w-full flex justify-center",
               card: "shadow-none border border-slate-200/80 rounded-2xl w-full",
               primaryButton:
-                "bg-[#1a5cff] hover:bg-[#1546c2] text-white font-bold rounded-xl",
+                "bg-[#0A0A0A] hover:bg-[#0A0A0A] text-white font-bold rounded-xl",
             },
           }}
         />
@@ -656,7 +656,7 @@ export function ClerkAuthBox({ mode = "login" }) {
               rootBox: "w-full flex justify-center",
               card: "shadow-none border border-slate-200/80 rounded-2xl w-full",
               primaryButton:
-                "bg-[#1a5cff] hover:bg-[#1546c2] text-white font-bold rounded-xl",
+                "bg-[#0A0A0A] hover:bg-[#0A0A0A] text-white font-bold rounded-xl",
             },
           }}
         />

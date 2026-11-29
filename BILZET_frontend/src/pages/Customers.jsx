@@ -271,14 +271,14 @@ export default function Customers() {
 
   // Predefined palette of soft, professional colors for deterministic avatar assignment
   const AVATAR_PALETTES = [
-    { bg: "var(--green-100)", text: "#0E2A16", border: "var(--green-600)" }, // Mint
-    { bg: "#F3E8FF", text: "#7C3AED", border: "#E9D5FF" }, // Purple
-    { bg: "#E6FFFA", text: "#0D9488", border: "#B2F5EA" }, // Teal
-    { bg: "#EDF8F0", text: "#248A3D", border: "#CCE8D4" }, // Green
-    { bg: "#FFF4E5", text: "#C25E00", border: "#FFE2B8" }, // Orange
-    { bg: "#FDF2F8", text: "#DB2777", border: "#FCE7F3" }, // Pink
-    { bg: "#EEF2FF", text: "#4F46E5", border: "#E0E7FF" }, // Indigo
-    { bg: "#FFF1F2", text: "#E11D48", border: "#FECDD3" }, // Rose
+    { bg: "var(--panel)", text: "#0A0A0A", border: "var(--ink)" }, // Mint
+    { bg: "#F4F4F5", text: "#0A0A0A", border: "#F4F4F5" }, // Purple
+    { bg: "#FAFAFA", text: "#0A0A0A", border: "#F4F4F5" }, // Teal
+    { bg: "#FAFAFA", text: "#0A0A0A", border: "#F4F4F5" }, // Green
+    { bg: "#FAFAFA", text: "#0A0A0A", border: "#F4F4F5" }, // Orange
+    { bg: "#F4F4F5", text: "#0A0A0A", border: "#F4F4F5" }, // Pink
+    { bg: "#F4F4F5", text: "#0A0A0A", border: "#F4F4F5" }, // Indigo
+    { bg: "#F4F4F5", text: "#0A0A0A", border: "#E4E4E7" }, // Rose
   ];
 
   const getAvatarPalette = (idOrName) => {
@@ -293,21 +293,21 @@ export default function Customers() {
   };
 
   return (
-    <div className="space-y-5 pb-12 fade-up text-[var(--black)]">
+    <div className="space-y-5 pb-12 fade-up text-[var(--ink)]">
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--paper)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
             <Users size={20} strokeWidth={2} />
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight font-heading">
+              <h1 className="text-xl sm:text-2xl font-bold text-[var(--ink)] tracking-tight font-heading">
                 Customer Details
               </h1>
-              <span className="text-[10px] font-bold text-[var(--black)] uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-[var(--ink)] uppercase tracking-wider">
                 Directory
               </span>
             </div>
@@ -320,9 +320,9 @@ export default function Customers() {
         <button
           type="button"
           onClick={() => setOpenAddModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--ink)] hover:bg-[#0A0A0A] text-white transition cursor-pointer"
         >
-          <UserPlus size={15} className="text-[var(--green-600)]" />
+          <UserPlus size={15} className="text-[var(--ink)]" />
           <span>Add Customer</span>
         </button>
       </div>
@@ -331,42 +331,42 @@ export default function Customers() {
           KPI SUMMARY CARDS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex items-center justify-between">
+        <div className="bg-[var(--paper)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Registered Customers
             </p>
-            <p className="text-3xl font-black text-[var(--black)] font-mono mt-1">{customers.length}</p>
+            <p className="text-3xl font-black text-[var(--ink)] font-mono mt-1">{customers.length}</p>
             <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">Active directory records</p>
           </div>
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--ink)] flex items-center justify-center shrink-0">
             <Users size={18} />
           </div>
         </div>
 
-        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex items-center justify-between">
+        <div className="bg-[var(--paper)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Total Purchases Volume
             </p>
-            <p className="text-3xl font-black text-[var(--black)] font-mono mt-1">
+            <p className="text-3xl font-black text-[var(--ink)] font-mono mt-1">
               ₹{totalPurchasesVolume.toLocaleString("en-IN")}
             </p>
             <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">Cumulative billing value</p>
           </div>
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
             <Receipt size={18} />
           </div>
         </div>
 
-        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex items-center justify-between">
+        <div className="bg-[var(--paper)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Total Outstanding Dues
             </p>
             <p
               className={`text-3xl font-black font-mono mt-1 ${
-                totalOutstanding > 0 ? "text-[var(--red-600)]" : "text-[var(--black)]"
+                totalOutstanding > 0 ? "text-[var(--ink)]" : "text-[var(--ink)]"
               }`}
             >
               ₹{totalOutstanding.toLocaleString("en-IN")}
@@ -375,7 +375,7 @@ export default function Customers() {
               From {customers.filter((c) => (c.balance || 0) > 0).length} customers with dues
             </p>
           </div>
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--red-600)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--ink)] flex items-center justify-center shrink-0">
             <IndianRupee size={18} />
           </div>
         </div>
@@ -384,7 +384,7 @@ export default function Customers() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           SEARCH & FILTER TOOLBAR
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-[var(--paper)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <SearchBar
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -394,13 +394,13 @@ export default function Customers() {
         />
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="flex items-center bg-[var(--surface-soft)] p-1 rounded-full border border-[var(--border)] text-xs font-semibold">
+          <div className="flex items-center bg-[var(--canvas)] p-1 rounded-full border border-[var(--border)] text-xs font-semibold">
             <button
               onClick={() => setFilterDueOnly("all")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "all"
-                  ? "bg-[var(--green-700)] text-[var(--white)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
+                  ? "bg-[var(--ink)] text-[var(--paper)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
               }`}
             >
               All ({customers.length})
@@ -409,8 +409,8 @@ export default function Customers() {
               onClick={() => setFilterDueOnly("due")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "due"
-                  ? "bg-[var(--green-700)] text-[var(--white)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
+                  ? "bg-[var(--ink)] text-[var(--paper)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
               }`}
             >
               Has Dues ({customers.filter((c) => (c.balance || 0) > 0).length})
@@ -419,8 +419,8 @@ export default function Customers() {
               onClick={() => setFilterDueOnly("settled")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "settled"
-                  ? "bg-[var(--green-700)] text-[var(--white)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
+                  ? "bg-[var(--ink)] text-[var(--paper)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
               }`}
             >
               Settled ({customers.filter((c) => (c.balance || 0) <= 0).length})
@@ -432,10 +432,10 @@ export default function Customers() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CUSTOMER DETAILS TABLE
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
+      <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-[#F5F5F7] border-b border-[#E5E5EA] text-[#6E6E73] font-medium text-[11px] uppercase tracking-wider">
+            <thead className="bg-[#FAFAFA] border-b border-[#F4F4F5] text-[#71717A] font-medium text-[11px] uppercase tracking-wider">
               <tr>
                 <th className="py-2.5 px-3 text-center w-10">#</th>
                 <th className="py-2.5 px-3.5 min-w-[180px]">Customer</th>
@@ -447,24 +447,24 @@ export default function Customers() {
                 <th className="py-2.5 px-3.5 text-center min-w-[95px]">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E5EA] bg-white">
+            <tbody className="divide-y divide-[#F4F4F5] bg-white">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-14 text-center">
-                    <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[#F5F5F7] border border-[#E5E5EA] text-[#6E6E73] flex items-center justify-center mx-auto mb-2">
+                    <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[#FAFAFA] border border-[#F4F4F5] text-[#71717A] flex items-center justify-center mx-auto mb-2">
                       <Users size={20} />
                     </div>
-                    <p className="text-sm font-semibold text-[#1D1D1F]">No customers found</p>
-                    <p className="text-xs text-[#6E6E73] mt-1 max-w-sm mx-auto">
+                    <p className="text-sm font-semibold text-[#52525B]">No customers found</p>
+                    <p className="text-xs text-[#71717A] mt-1 max-w-sm mx-auto">
                       {search
                         ? `No customer matching "${search}". Try a different name, phone, or address.`
                         : "Get started by adding your first customer."}
                     </p>
                     <button
                       onClick={() => setOpenAddModal(true)}
-                      className="mt-4 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="mt-4 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-black text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <UserPlus size={13} className="text-[var(--green-600)]" />
+                      <UserPlus size={13} className="text-[var(--ink)]" />
                       <span>Add Customer</span>
                     </button>
                   </td>
@@ -481,10 +481,10 @@ export default function Customers() {
                     <tr
                       key={custId || idx}
                       onClick={() => setSelectedCustomer(c)}
-                      className="hover:bg-[#F5F5F7]/60 transition cursor-pointer group"
+                      className="hover:bg-[#FAFAFA]/60 transition cursor-pointer group"
                     >
                       {/* # Column */}
-                      <td className="py-3 px-3 text-center text-[11px] text-[#6E6E73] font-mono">
+                      <td className="py-3 px-3 text-center text-[11px] text-[#71717A] font-mono">
                         {idx + 1}
                       </td>
 
@@ -502,10 +502,10 @@ export default function Customers() {
                             {initial}
                           </div>
                           <div>
-                            <p className="font-semibold text-[var(--black)] group-hover:text-[var(--green-700)] transition leading-snug">
+                            <p className="font-semibold text-[var(--ink)] group-hover:text-[var(--ink)] transition leading-snug">
                               {c.name}
                             </p>
-                            <span className="text-[11px] text-[#6E6E73] font-mono leading-none block mt-0.5">
+                            <span className="text-[11px] text-[#71717A] font-mono leading-none block mt-0.5">
                               {displayId}
                             </span>
                           </div>
@@ -515,19 +515,19 @@ export default function Customers() {
                       {/* Contact Column */}
                       <td className="py-3 px-3.5">
                         <div className="space-y-0.5">
-                          <div className="flex items-center gap-1.5 text-xs text-[#1D1D1F] font-medium">
-                            <Phone size={12} className="text-[#6E6E73] shrink-0" />
+                          <div className="flex items-center gap-1.5 text-xs text-[#52525B] font-medium">
+                            <Phone size={12} className="text-[#71717A] shrink-0" />
                             <span>{c.phone || "—"}</span>
                           </div>
                           {c.email ? (
-                            <div className="flex items-center gap-1.5 text-[11px] text-[#6E6E73]">
-                              <Mail size={12} className="text-[#6E6E73] shrink-0" />
+                            <div className="flex items-center gap-1.5 text-[11px] text-[#71717A]">
+                              <Mail size={12} className="text-[#71717A] shrink-0" />
                               <span className="truncate max-w-[145px]" title={c.email}>
                                 {c.email}
                               </span>
                             </div>
                           ) : (
-                            <div className="text-[11px] text-[#6E6E73]/60 italic pl-4">
+                            <div className="text-[11px] text-[#71717A]/60 italic pl-4">
                               No email
                             </div>
                           )}
@@ -538,24 +538,24 @@ export default function Customers() {
                       <td className="py-3 px-3.5">
                         <div className="space-y-0.5 max-w-[210px]">
                           {c.address ? (
-                            <div className="flex items-center gap-1.5 text-xs text-[#1D1D1F]">
-                              <MapPin size={12} className="text-[#6E6E73] shrink-0" />
+                            <div className="flex items-center gap-1.5 text-xs text-[#52525B]">
+                              <MapPin size={12} className="text-[#71717A] shrink-0" />
                               <span className="truncate" title={c.address}>
                                 {c.address}
                               </span>
                             </div>
                           ) : (
-                            <div className="flex items-center gap-1.5 text-xs text-[#6E6E73]/60 italic">
-                              <MapPin size={12} className="text-[#6E6E73]/60 shrink-0" />
+                            <div className="flex items-center gap-1.5 text-xs text-[#71717A]/60 italic">
+                              <MapPin size={12} className="text-[#71717A]/60 shrink-0" />
                               <span>No address</span>
                             </div>
                           )}
                           {c.gstin ? (
-                            <div className="text-[11px] font-mono text-[#6E6E73] pl-4 tracking-wider">
+                            <div className="text-[11px] font-mono text-[#71717A] pl-4 tracking-wider">
                               GSTIN: {c.gstin}
                             </div>
                           ) : (
-                            <div className="text-[11px] text-[#6E6E73]/60 italic pl-4">
+                            <div className="text-[11px] text-[#71717A]/60 italic pl-4">
                               No GSTIN
                             </div>
                           )}
@@ -564,14 +564,14 @@ export default function Customers() {
 
                       {/* Total Purchases Column */}
                       <td className="py-3 px-3.5 text-right">
-                        <span className="font-semibold tabular-nums text-[#1D1D1F] font-mono">
+                        <span className="font-semibold tabular-nums text-[#52525B] font-mono">
                           ₹{Number(c.totalPurchases || 0).toLocaleString("en-IN")}
                         </span>
                       </td>
 
                       {/* Orders Column */}
                       <td className="py-3 px-3 text-center">
-                        <span className="inline-block text-[#1D1D1F] text-[11px] font-medium tabular-nums">
+                        <span className="inline-block text-[#52525B] text-[11px] font-medium tabular-nums">
                           {c.totalOrders || 0} {(c.totalOrders === 1) ? "bill" : "bills"}
                         </span>
                       </td>
@@ -580,7 +580,7 @@ export default function Customers() {
                       <td className="py-3 px-3.5 text-right">
                         <span
                           className={`font-semibold tabular-nums font-mono ${
-                            hasDue ? "text-[#D70015]" : "text-[#6E6E73]"
+                            hasDue ? "text-[#0A0A0A]" : "text-[#71717A]"
                           }`}
                         >
                           ₹{Number(c.balance || 0).toLocaleString("en-IN")}
@@ -597,7 +597,7 @@ export default function Customers() {
                             type="button"
                             onClick={() => handleOpenEdit(c)}
                             title="Edit Customer"
-                            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] transition cursor-pointer"
                           >
                             <Pencil size={12} />
                             <span>Edit</span>
@@ -605,7 +605,7 @@ export default function Customers() {
                           <button
                             type="button"
                             onClick={() => setSelectedCustomer(c)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--ink)] hover:bg-[var(--canvas)] transition cursor-pointer"
                           >
                             <span>Details</span>
                             <span aria-hidden="true">&rarr;</span>
@@ -631,7 +631,7 @@ export default function Customers() {
           title={selectedCustomer.name}
           subtitle={`Customer ID: ${getDisplayId(selectedCustomer)}`}
           icon={Users}
-          iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[var(--green-700)]"
+          iconColor="text-[var(--ink)] bg-[var(--ink)] border-[var(--ink)]"
           maxWidth="max-w-2xl"
           footer={
             <div className="w-full flex items-center justify-between">
@@ -643,13 +643,13 @@ export default function Customers() {
                     setSelectedCustomer(null);
                     navigate("/sales/payments-in", { state: { prefillCustomer: custName } });
                   }}
-                  className="px-3.5 py-2 rounded-[var(--radius-control)] bg-[#248A3D] hover:bg-[#1E7433] text-white font-semibold text-xs transition inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-[var(--radius-control)] bg-[#0A0A0A] hover:bg-[#0A0A0A] text-white font-semibold text-xs transition inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <IndianRupee size={14} />
                   <span>Record Payment-In</span>
                 </button>
               ) : (
-                <div className="flex items-center gap-1.5 text-xs text-[#248A3D] font-medium">
+                <div className="flex items-center gap-1.5 text-xs text-[#0A0A0A] font-medium">
                   <ShieldCheck size={16} />
                   <span>All accounts settled</span>
                 </div>
@@ -659,9 +659,9 @@ export default function Customers() {
                 <button
                   type="button"
                   onClick={() => handleOpenEdit(selectedCustomer)}
-                  className="px-3.5 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--surface-soft)] border border-[#E5E5EA] text-[#1D1D1F] font-semibold text-xs transition inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--canvas)] border border-[#F4F4F5] text-[#52525B] font-semibold text-xs transition inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Pencil size={13} className="text-[var(--green-700)]" />
+                  <Pencil size={13} className="text-[var(--ink)]" />
                   <span>Edit</span>
                 </button>
                 <Button
@@ -678,18 +678,18 @@ export default function Customers() {
         >
           <div className="space-y-4 text-xs font-sans">
             {/* Contact Info Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F5F5F7] p-4 rounded-[var(--radius-control)] border border-[#E5E5EA]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#FAFAFA] p-4 rounded-[var(--radius-control)] border border-[#F4F4F5]">
               <div className="space-y-1">
-                <span className="text-[10px] font-medium text-[#6E6E73] uppercase tracking-wider block">
+                <span className="text-[10px] font-medium text-[#71717A] uppercase tracking-wider block">
                   Contact Number
                 </span>
-                <div className="flex items-center gap-2 text-[#1D1D1F] font-medium">
-                  <Phone size={13} className="text-[#6E6E73] shrink-0" />
+                <div className="flex items-center gap-2 text-[#52525B] font-medium">
+                  <Phone size={13} className="text-[#71717A] shrink-0" />
                   <span>{selectedCustomer.phone || "Not provided"}</span>
                   {selectedCustomer.phone && (
                     <a
                       href={`tel:${selectedCustomer.phone}`}
-                      className="text-[var(--black)] hover:underline text-[11px] ml-1 font-bold"
+                      className="text-[var(--ink)] hover:underline text-[11px] ml-1 font-bold"
                     >
                       Call
                     </a>
@@ -698,16 +698,16 @@ export default function Customers() {
               </div>
 
               <div className="space-y-1">
-                <span className="text-[10px] font-medium text-[#6E6E73] uppercase tracking-wider block">
+                <span className="text-[10px] font-medium text-[#71717A] uppercase tracking-wider block">
                   Email Address
                 </span>
-                <div className="flex items-center gap-2 text-[#1D1D1F] font-medium">
-                  <Mail size={13} className="text-[#6E6E73] shrink-0" />
+                <div className="flex items-center gap-2 text-[#52525B] font-medium">
+                  <Mail size={13} className="text-[#71717A] shrink-0" />
                   <span className="truncate">{selectedCustomer.email || "Not provided"}</span>
                   {selectedCustomer.email && (
                     <a
                       href={`mailto:${selectedCustomer.email}`}
-                      className="text-[var(--black)] hover:underline text-[11px] ml-1 font-bold"
+                      className="text-[var(--ink)] hover:underline text-[11px] ml-1 font-bold"
                     >
                       Mail
                     </a>
@@ -715,12 +715,12 @@ export default function Customers() {
                 </div>
               </div>
 
-              <div className="space-y-1 sm:col-span-2 pt-2 border-t border-[#E5E5EA]">
-                <span className="text-[10px] font-medium text-[#6E6E73] uppercase tracking-wider block">
+              <div className="space-y-1 sm:col-span-2 pt-2 border-t border-[#F4F4F5]">
+                <span className="text-[10px] font-medium text-[#71717A] uppercase tracking-wider block">
                   Region & State
                 </span>
-                <div className="flex items-center gap-2 text-[#1D1D1F] font-medium">
-                  <Globe size={13} className="text-[#6E6E73] shrink-0" />
+                <div className="flex items-center gap-2 text-[#52525B] font-medium">
+                  <Globe size={13} className="text-[#71717A] shrink-0" />
                   <span>
                     {selectedCustomer.state
                       ? `${selectedCustomer.state}, ${selectedCustomer.country || "India"}`
@@ -729,23 +729,23 @@ export default function Customers() {
                 </div>
               </div>
 
-              <div className="space-y-1 sm:col-span-2 pt-2 border-t border-[#E5E5EA]">
-                <span className="text-[10px] font-medium text-[#6E6E73] uppercase tracking-wider block">
+              <div className="space-y-1 sm:col-span-2 pt-2 border-t border-[#F4F4F5]">
+                <span className="text-[10px] font-medium text-[#71717A] uppercase tracking-wider block">
                   Billing Address
                 </span>
-                <div className="flex items-start gap-2 text-[#1D1D1F] font-medium">
-                  <MapPin size={13} className="text-[#6E6E73] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2 text-[#52525B] font-medium">
+                  <MapPin size={13} className="text-[#71717A] shrink-0 mt-0.5" />
                   <span>{selectedCustomer.address || "No physical address specified"}</span>
                 </div>
               </div>
 
               {selectedCustomer.gstin && (
-                <div className="space-y-1 sm:col-span-2 pt-2 border-t border-[#E5E5EA]">
-                  <span className="text-[10px] font-medium text-[#6E6E73] uppercase tracking-wider block">
+                <div className="space-y-1 sm:col-span-2 pt-2 border-t border-[#F4F4F5]">
+                  <span className="text-[10px] font-medium text-[#71717A] uppercase tracking-wider block">
                     GSTIN
                   </span>
-                  <div className="flex items-center gap-2 text-[#1D1D1F] font-mono font-medium">
-                    <Building2 size={13} className="text-[#6E6E73] shrink-0" />
+                  <div className="flex items-center gap-2 text-[#52525B] font-mono font-medium">
+                    <Building2 size={13} className="text-[#71717A] shrink-0" />
                     <span>{selectedCustomer.gstin}</span>
                   </div>
                 </div>
@@ -754,42 +754,42 @@ export default function Customers() {
 
             {/* Financial Highlights */}
             <div className="grid grid-cols-3 gap-3">
-              <div className="p-3 bg-white border border-[#E5E5EA] rounded-[var(--radius-control)]">
-                <span className="text-[10px] font-medium text-[#6E6E73] uppercase tracking-wider block">
+              <div className="p-3 bg-white border border-[#F4F4F5] rounded-[var(--radius-control)]">
+                <span className="text-[10px] font-medium text-[#71717A] uppercase tracking-wider block">
                   Total Purchases
                 </span>
-                <p className="text-base font-bold text-[#1D1D1F] font-mono mt-1">
+                <p className="text-base font-bold text-[#52525B] font-mono mt-1">
                   ₹{Number(selectedCustomer.totalPurchases || 0).toLocaleString("en-IN")}
                 </p>
-                <span className="text-[10px] text-[#6E6E73]">
+                <span className="text-[10px] text-[#71717A]">
                   {selectedCustomer.totalOrders || 0} total invoices
                 </span>
               </div>
 
-              <div className="p-3 bg-white border border-[#E5E5EA] rounded-[var(--radius-control)]">
-                <span className="text-[10px] font-medium text-[#6E6E73] uppercase tracking-wider block">
+              <div className="p-3 bg-white border border-[#F4F4F5] rounded-[var(--radius-control)]">
+                <span className="text-[10px] font-medium text-[#71717A] uppercase tracking-wider block">
                   Outstanding Due
                 </span>
                 <p
                   className={`text-base font-bold font-mono mt-1 ${
-                    (selectedCustomer.balance || 0) > 0 ? "text-[#D70015]" : "text-[#1D1D1F]"
+                    (selectedCustomer.balance || 0) > 0 ? "text-[#0A0A0A]" : "text-[#52525B]"
                   }`}
                 >
                   ₹{Number(selectedCustomer.balance || 0).toLocaleString("en-IN")}
                 </p>
-                <span className="text-[10px] text-[#6E6E73]">
+                <span className="text-[10px] text-[#71717A]">
                   {(selectedCustomer.balance || 0) > 0 ? "Pending collection" : "Clean balance"}
                 </span>
               </div>
 
-              <div className="p-3 bg-white border border-[#E5E5EA] rounded-[var(--radius-control)]">
-                <span className="text-[10px] font-medium text-[#6E6E73] uppercase tracking-wider block">
+              <div className="p-3 bg-white border border-[#F4F4F5] rounded-[var(--radius-control)]">
+                <span className="text-[10px] font-medium text-[#71717A] uppercase tracking-wider block">
                   Credit Limit
                 </span>
-                <p className="text-base font-bold text-[#1D1D1F] font-mono mt-1">
+                <p className="text-base font-bold text-[#52525B] font-mono mt-1">
                   ₹{Number(selectedCustomer.creditLimit || 0).toLocaleString("en-IN")}
                 </p>
-                <span className="text-[10px] text-[#6E6E73]">Max credit allowed</span>
+                <span className="text-[10px] text-[#71717A]">Max credit allowed</span>
               </div>
             </div>
 
@@ -797,27 +797,27 @@ export default function Customers() {
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <FileText size={14} className="text-[#6E6E73]" />
-                  <h4 className="font-semibold text-[#1D1D1F]">Purchase History</h4>
+                  <FileText size={14} className="text-[#71717A]" />
+                  <h4 className="font-semibold text-[#52525B]">Purchase History</h4>
                 </div>
-                <span className="text-[11px] text-[#6E6E73] font-medium">
+                <span className="text-[11px] text-[#71717A] font-medium">
                   {customerPurchases.length} invoices recorded
                 </span>
               </div>
 
-              <div className="border border-[#E5E5EA] rounded-[var(--radius-control)] overflow-hidden bg-white">
+              <div className="border border-[#F4F4F5] rounded-[var(--radius-control)] overflow-hidden bg-white">
                 {loadingPurchases ? (
-                  <div className="p-6 text-center text-[#6E6E73]">Loading purchase records...</div>
+                  <div className="p-6 text-center text-[#71717A]">Loading purchase records...</div>
                 ) : customerPurchases.length === 0 ? (
                   <div className="p-6 text-center">
-                    <p className="text-[#1D1D1F] font-semibold">No purchase history found</p>
-                    <p className="text-[#6E6E73] text-[11px] mt-0.5">
+                    <p className="text-[#52525B] font-semibold">No purchase history found</p>
+                    <p className="text-[#71717A] text-[11px] mt-0.5">
                       Invoices generated for this customer in POS will appear here automatically.
                     </p>
                   </div>
                 ) : (
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-[#F5F5F7] border-b border-[#E5E5EA] text-[10px] font-medium text-[#6E6E73] uppercase tracking-wider">
+                    <thead className="bg-[#FAFAFA] border-b border-[#F4F4F5] text-[10px] font-medium text-[#71717A] uppercase tracking-wider">
                       <tr>
                         <th className="py-2.5 px-3">Invoice #</th>
                         <th className="py-2.5 px-3">Date</th>
@@ -826,13 +826,13 @@ export default function Customers() {
                         <th className="py-2.5 px-3 text-center">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E5E5EA]">
+                    <tbody className="divide-y divide-[#F4F4F5]">
                       {customerPurchases.map((inv) => (
-                        <tr key={inv._id || inv.id} className="hover:bg-[#F5F5F7]/50">
-                          <td className="py-2.5 px-3 font-semibold text-[#1D1D1F] font-mono">
+                        <tr key={inv._id || inv.id} className="hover:bg-[#FAFAFA]/50">
+                          <td className="py-2.5 px-3 font-semibold text-[#52525B] font-mono">
                             {inv.invoiceNumber || inv.id?.slice(-8)}
                           </td>
-                          <td className="py-2.5 px-3 text-[#6E6E73]">
+                          <td className="py-2.5 px-3 text-[#71717A]">
                             {inv.createdAt
                               ? new Date(inv.createdAt).toLocaleDateString("en-IN", {
                                   day: "2-digit",
@@ -842,15 +842,15 @@ export default function Customers() {
                               : "—"}
                           </td>
                           <td className="py-2.5 px-3">
-                            <span className="inline-block text-[#1D1D1F] text-[10px] font-medium">
+                            <span className="inline-block text-[#52525B] text-[10px] font-medium">
                               {inv.paymentMethod || "CASH"}
                             </span>
                           </td>
-                          <td className="py-2.5 px-3 text-right font-bold text-[#1D1D1F] tabular-nums font-mono">
+                          <td className="py-2.5 px-3 text-right font-bold text-[#52525B] tabular-nums font-mono">
                             ₹{Number(inv.totalAmount || inv.total || 0).toLocaleString("en-IN")}
                           </td>
                           <td className="py-2.5 px-3 text-center">
-                            <span className="inline-block text-[10px] font-semibold text-[#248A3D]">
+                            <span className="inline-block text-[10px] font-semibold text-[#0A0A0A]">
                               {inv.status || "COMPLETED"}
                             </span>
                           </td>
@@ -874,7 +874,7 @@ export default function Customers() {
         title="Add New Customer"
         subtitle="For automatic invoice lookup and credit tracking"
         icon={Users}
-        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[var(--green-700)]"
+        iconColor="text-[var(--ink)] bg-[var(--ink)] border-[var(--ink)]"
         maxWidth="max-w-md"
         footer={
           <>
@@ -907,66 +907,66 @@ export default function Customers() {
           className="space-y-4 text-xs font-sans"
         >
           {errorMsg && (
-            <div className="p-3 bg-[#FFF2F2] border border-[#FFD0D0] text-[#D70015] text-xs rounded-[var(--radius-control)]">
+            <div className="p-3 bg-[#F4F4F5] border border-[#F4F4F5] text-[#0A0A0A] text-xs rounded-[var(--radius-control)]">
               {errorMsg}
             </div>
           )}
           <div>
-            <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">
-              Customer Name <span className="text-[#D70015]">*</span>
+            <label className="block text-xs font-medium text-[#52525B] mb-1.5">
+              Customer Name <span className="text-[#0A0A0A]">*</span>
             </label>
             <input
               required
               placeholder="e.g. Ramesh Hardware"
               value={newCust.name}
               onChange={(e) => setNewCust({ ...newCust, name: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white placeholder-[#71717A]/60"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Mobile Number</label>
+              <label className="block text-xs font-medium text-[#52525B] mb-1.5">Mobile Number</label>
               <input
                 placeholder="10-digit mobile"
                 value={newCust.phone}
                 onChange={(e) => setNewCust({ ...newCust, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+                className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white placeholder-[#71717A]/60"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Opening Due (₹)</label>
+              <label className="block text-xs font-medium text-[#52525B] mb-1.5">Opening Due (₹)</label>
               <input
                 type="number"
                 placeholder="0"
                 value={newCust.balance}
                 onChange={(e) => setNewCust({ ...newCust, balance: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition tabular-nums text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+                className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition tabular-nums text-[#52525B] bg-white placeholder-[#71717A]/60"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Email Address</label>
+            <label className="block text-xs font-medium text-[#52525B] mb-1.5">Email Address</label>
             <input
               type="email"
               placeholder="customer@domain.com"
               value={newCust.email}
               onChange={(e) => setNewCust({ ...newCust, email: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white placeholder-[#71717A]/60"
             />
           </div>
 
           {/* Country & State Dependent Selector */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Country</label>
+              <label className="block text-xs font-medium text-[#52525B] mb-1.5">Country</label>
               <div className="relative">
                 <select
                   id="customer-country"
                   value={newCust.country}
                   onChange={(e) => handleNewCustCountryChange(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
+                  className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white cursor-pointer appearance-none pr-7"
                 >
                   {getCountries().map((c) => (
                     <option key={c.name} value={c.name}>
@@ -974,20 +974,20 @@ export default function Customers() {
                     </option>
                   ))}
                 </select>
-                <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-[#6E6E73]">
+                <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-[#71717A]">
                   <ChevronDown size={13} />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">State / Region</label>
+              <label className="block text-xs font-medium text-[#52525B] mb-1.5">State / Region</label>
               <div className="relative">
                 <select
                   id="customer-state"
                   value={newCust.state}
                   onChange={(e) => setNewCust({ ...newCust, state: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
+                  className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white cursor-pointer appearance-none pr-7"
                 >
                   <option value="" disabled>
                     {getStatesForCountry(newCust.country).length > 0 ? "Select State / Region" : "No regions available"}
@@ -998,7 +998,7 @@ export default function Customers() {
                     </option>
                   ))}
                 </select>
-                <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-[#6E6E73]">
+                <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-[#71717A]">
                   <ChevronDown size={13} />
                 </div>
               </div>
@@ -1006,22 +1006,22 @@ export default function Customers() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Physical Address</label>
+            <label className="block text-xs font-medium text-[#52525B] mb-1.5">Physical Address</label>
             <input
               placeholder="Shop/Street, City, Pin Code"
               value={newCust.address}
               onChange={(e) => setNewCust({ ...newCust, address: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white placeholder-[#71717A]/60"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">GSTIN (Optional)</label>
+            <label className="block text-xs font-medium text-[#52525B] mb-1.5">GSTIN (Optional)</label>
             <input
               placeholder="33AAAAA0000A1Z5"
               value={newCust.gstin}
               onChange={(e) => setNewCust({ ...newCust, gstin: e.target.value.toUpperCase() })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono transition text-[#1D1D1F] bg-white uppercase placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 font-mono transition text-[#52525B] bg-white uppercase placeholder-[#71717A]/60"
             />
           </div>
         </form>
@@ -1036,7 +1036,7 @@ export default function Customers() {
         title="Edit Customer"
         subtitle="Update customer profile, address, and state/region"
         icon={Users}
-        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[var(--green-700)]"
+        iconColor="text-[var(--ink)] bg-[var(--ink)] border-[var(--ink)]"
         maxWidth="max-w-md"
         footer={
           <>
@@ -1067,66 +1067,66 @@ export default function Customers() {
           className="space-y-4 text-xs font-sans"
         >
           {errorMsg && (
-            <div className="p-3 bg-[#FFF2F2] border border-[#FFD0D0] text-[#D70015] text-xs rounded-[var(--radius-control)]">
+            <div className="p-3 bg-[#F4F4F5] border border-[#F4F4F5] text-[#0A0A0A] text-xs rounded-[var(--radius-control)]">
               {errorMsg}
             </div>
           )}
           <div>
-            <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">
-              Customer Name <span className="text-[#D70015]">*</span>
+            <label className="block text-xs font-medium text-[#52525B] mb-1.5">
+              Customer Name <span className="text-[#0A0A0A]">*</span>
             </label>
             <input
               required
               placeholder="e.g. Ramesh Hardware"
               value={editCust.name}
               onChange={(e) => setEditCust({ ...editCust, name: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white placeholder-[#71717A]/60"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Mobile Number</label>
+              <label className="block text-xs font-medium text-[#52525B] mb-1.5">Mobile Number</label>
               <input
                 placeholder="10-digit mobile"
                 value={editCust.phone}
                 onChange={(e) => setEditCust({ ...editCust, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+                className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white placeholder-[#71717A]/60"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Opening Due (₹)</label>
+              <label className="block text-xs font-medium text-[#52525B] mb-1.5">Opening Due (₹)</label>
               <input
                 type="number"
                 placeholder="0"
                 value={editCust.balance}
                 onChange={(e) => setEditCust({ ...editCust, balance: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition tabular-nums text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+                className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition tabular-nums text-[#52525B] bg-white placeholder-[#71717A]/60"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Email Address</label>
+            <label className="block text-xs font-medium text-[#52525B] mb-1.5">Email Address</label>
             <input
               type="email"
               placeholder="customer@domain.com"
               value={editCust.email}
               onChange={(e) => setEditCust({ ...editCust, email: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white placeholder-[#71717A]/60"
             />
           </div>
 
           {/* Country & State Dependent Selector */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Country</label>
+              <label className="block text-xs font-medium text-[#52525B] mb-1.5">Country</label>
               <div className="relative">
                 <select
                   id="edit-customer-country"
                   value={editCust.country}
                   onChange={(e) => handleEditCustCountryChange(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
+                  className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white cursor-pointer appearance-none pr-7"
                 >
                   {getCountries().map((c) => (
                     <option key={c.name} value={c.name}>
@@ -1134,20 +1134,20 @@ export default function Customers() {
                     </option>
                   ))}
                 </select>
-                <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-[#6E6E73]">
+                <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-[#71717A]">
                   <ChevronDown size={13} />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">State / Region</label>
+              <label className="block text-xs font-medium text-[#52525B] mb-1.5">State / Region</label>
               <div className="relative">
                 <select
                   id="edit-customer-state"
                   value={editCust.state}
                   onChange={(e) => setEditCust({ ...editCust, state: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white cursor-pointer appearance-none pr-7"
+                  className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white cursor-pointer appearance-none pr-7"
                 >
                   <option value="" disabled>
                     {getStatesForCountry(editCust.country).length > 0 ? "Select State / Region" : "No regions available"}
@@ -1158,7 +1158,7 @@ export default function Customers() {
                     </option>
                   ))}
                 </select>
-                <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-[#6E6E73]">
+                <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-[#71717A]">
                   <ChevronDown size={13} />
                 </div>
               </div>
@@ -1166,22 +1166,22 @@ export default function Customers() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Physical Address</label>
+            <label className="block text-xs font-medium text-[#52525B] mb-1.5">Physical Address</label>
             <input
               placeholder="Shop/Street, City, Pin Code"
               value={editCust.address}
               onChange={(e) => setEditCust({ ...editCust, address: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 transition text-[#1D1D1F] bg-white placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 transition text-[#52525B] bg-white placeholder-[#71717A]/60"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">GSTIN (Optional)</label>
+            <label className="block text-xs font-medium text-[#52525B] mb-1.5">GSTIN (Optional)</label>
             <input
               placeholder="33AAAAA0000A1Z5"
               value={editCust.gstin}
               onChange={(e) => setEditCust({ ...editCust, gstin: e.target.value.toUpperCase() })}
-              className="w-full px-3 py-2 border border-[#E5E5EA] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/15 font-mono transition text-[#1D1D1F] bg-white uppercase placeholder-[#6E6E73]/60"
+              className="w-full px-3 py-2 border border-[#F4F4F5] rounded-[var(--radius-control)] text-xs outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/15 font-mono transition text-[#52525B] bg-white uppercase placeholder-[#71717A]/60"
             />
           </div>
         </form>

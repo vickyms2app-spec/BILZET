@@ -31,10 +31,10 @@ import {
  * Specifications:
  * - Border radius: 18–24px (Soft-rounded shape)
  * - Height: 42–50px (md), 34–38px (sm), 26–30px (xs), 50–54px (lg)
- * - Background: Light/clean white background (#ffffff)
- * - Border: Soft border (#e2e8f0 / slate-200)
+ * - Background: Light/clean white background (#FFFFFF)
+ * - Border: Soft border (#F4F4F5 / slate-200)
  * - Shadow: Very subtle elevation (0 1px 2px rgba(15,23,42,0.04))
- * - Text color: Strictly Primary #111827 / Secondary #374151 (Dark charcoal / black)
+ * - Text color: Strictly Primary #0A0A0A / Secondary #0A0A0A (Dark charcoal / black)
  *   * Never white text on normal buttons
  *   * Never colored text matching the icon color
  * - Circular icon: 32–38px diameter with soft tinted fill & outline
@@ -50,59 +50,59 @@ import {
 export const CIRCLE_VARIANTS = {
   primary: {
     circle:
-      "bg-[var(--green-700)] text-[var(--white)] border border-[var(--green-700)] group-hover:bg-[var(--green-800)]",
-    activeCircle: "bg-[var(--green-800)] text-[var(--white)] border-[var(--green-800)]",
-    border: "border-[var(--green-700)] hover:border-[var(--green-800)]",
-    bg: "bg-[var(--green-700)] text-[var(--white)] hover:bg-[var(--green-800)]",
+      "bg-[var(--ink)] text-[var(--paper)] border border-[var(--ink)] group-hover:bg-[var(--hover-ink)]",
+    activeCircle: "bg-[var(--hover-ink)] text-[var(--paper)] border-[var(--hover-ink)]",
+    border: "border-[var(--ink)] hover:border-[var(--hover-ink)]",
+    bg: "bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--hover-ink)]",
   },
   success: {
     circle:
-      "bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 group-hover:bg-[var(--green-700)] group-hover:text-[var(--white)]",
-    activeCircle: "bg-[var(--green-700)] text-[var(--white)] border-[var(--green-700)]",
-    border: "border-[var(--border)] hover:border-[var(--green-600)]",
-    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--green-50)]",
+      "bg-[var(--panel)] text-[var(--hover-ink)] border border-[var(--ink)]/30 group-hover:bg-[var(--ink)] group-hover:text-[var(--paper)]",
+    activeCircle: "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]",
+    border: "border-[var(--border)] hover:border-[var(--ink)]",
+    bg: "bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--panel)]",
   },
   danger: {
     circle:
-      "bg-[var(--red-50)] text-[var(--red-600)] border border-[var(--red-200)] group-hover:bg-[var(--red-600)] group-hover:text-[var(--white)]",
-    activeCircle: "bg-[var(--red-600)] text-[var(--white)] border-[var(--red-600)]",
-    border: "border-[var(--border)] hover:border-[var(--red-600)]",
-    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--red-50)]",
+      "bg-[var(--paper)] text-[var(--ink)] border border-[var(--ink)] group-hover:bg-[var(--ink)] group-hover:text-[var(--paper)]",
+    activeCircle: "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]",
+    border: "border-[var(--border)] hover:border-[var(--ink)]",
+    bg: "bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--paper)]",
   },
   warning: {
     circle:
-      "bg-[var(--amber-50)] text-[var(--amber-700)] border border-[var(--amber-200)] group-hover:bg-[var(--amber-700)] group-hover:text-[var(--white)]",
-    activeCircle: "bg-[var(--amber-700)] text-[var(--white)] border-[var(--amber-700)]",
-    border: "border-[var(--border)] hover:border-[var(--amber-700)]",
-    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--amber-50)]",
+      "bg-[var(--paper)] text-[var(--ink)] border border-[var(--border-strong)] group-hover:bg-[var(--ink)] group-hover:text-[var(--paper)]",
+    activeCircle: "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]",
+    border: "border-[var(--border)] hover:border-[var(--ink)]",
+    bg: "bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--paper)]",
   },
   info: {
     circle:
-      "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] group-hover:bg-[var(--black)] group-hover:text-[var(--white)]",
-    activeCircle: "bg-[var(--black)] text-[var(--white)] border-[var(--black)]",
+      "bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] group-hover:bg-[var(--ink)] group-hover:text-[var(--paper)]",
+    activeCircle: "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]",
     border: "border-[var(--border)] hover:border-[var(--border-strong)]",
-    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--surface-soft)]",
+    bg: "bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--canvas)]",
   },
   neutral: {
     circle:
-      "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] group-hover:bg-[var(--black)] group-hover:text-[var(--white)]",
-    activeCircle: "bg-[var(--black)] text-[var(--white)] border-[var(--black)]",
+      "bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] group-hover:bg-[var(--ink)] group-hover:text-[var(--paper)]",
+    activeCircle: "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]",
     border: "border-[var(--border)] hover:border-[var(--border-strong)]",
-    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--surface-soft)]",
+    bg: "bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--canvas)]",
   },
   secondary: {
     circle:
-      "bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)] group-hover:bg-[var(--black)] group-hover:text-[var(--white)]",
-    activeCircle: "bg-[var(--black)] text-[var(--white)] border-[var(--black)]",
+      "bg-[var(--canvas)] text-[var(--text-secondary)] border border-[var(--border)] group-hover:bg-[var(--ink)] group-hover:text-[var(--paper)]",
+    activeCircle: "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]",
     border: "border-[var(--border)] hover:border-[var(--border-strong)]",
-    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--surface-soft)]",
+    bg: "bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--canvas)]",
   },
   outline: {
     circle:
-      "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] group-hover:bg-[var(--green-700)] group-hover:text-[var(--white)]",
-    activeCircle: "bg-[var(--green-700)] text-[var(--white)] border-[var(--green-700)]",
+      "bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] group-hover:bg-[var(--ink)] group-hover:text-[var(--paper)]",
+    activeCircle: "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]",
     border: "border-[var(--border)] hover:border-[var(--border-strong)]",
-    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--surface-soft)]",
+    bg: "bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--canvas)]",
   },
 };
 
@@ -183,7 +183,7 @@ const Button = forwardRef(function Button(
         styles.border
       } ${styles.bg} ${
         currentSize.btn
-      } hover: active:translate-y-[0.5px] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318]/30 ${className}`}
+      } hover: active:translate-y-[0.5px] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B]/30 ${className}`}
       {...props}
     >
       {/* â”€â”€ Circular Colored Icon Container â”€â”€ */}
@@ -207,11 +207,11 @@ const Button = forwardRef(function Button(
       {/* â”€â”€ Dark Charcoal Button Text Label â”€â”€ */}
       {children && (
         <span className="flex flex-col text-left leading-tight truncate">
-          <span className="text-[#111318] font-semibold tracking-[-0.01em] group-hover:text-black">
+          <span className="text-[#18181B] font-semibold tracking-[-0.01em] group-hover:text-black">
             {children}
           </span>
           {description && (
-            <span className="text-[10px] text-[#7C7F8A] font-normal leading-none mt-0.5">
+            <span className="text-[10px] text-[#A1A1AA] font-normal leading-none mt-0.5">
               {description}
             </span>
           )}
@@ -222,7 +222,7 @@ const Button = forwardRef(function Button(
       {dropdown && (
         <ChevronDown
           size={13}
-          className="text-[#7C7F8A] group-hover:text-[#111318] shrink-0 ml-0.5"
+          className="text-[#A1A1AA] group-hover:text-[#18181B] shrink-0 ml-0.5"
         />
       )}
     </button>
@@ -340,7 +340,7 @@ export function IconCircleAction({
           onClick?.();
         }
       }}
-      className={`group relative rounded-[var(--radius-panel)] p-4 bg-[var(--white)] border border-[var(--border)] hover: hover:border-[#111318] transition-all duration-150 cursor-pointer select-none text-left flex items-start gap-3.5 ${className}`}
+      className={`group relative rounded-[var(--radius-panel)] p-4 bg-[var(--paper)] border border-[var(--border)] hover: hover:border-[#18181B] transition-all duration-150 cursor-pointer select-none text-left flex items-start gap-3.5 ${className}`}
       {...props}
     >
       {/* â”€â”€ Large Circular Colored Icon Container â”€â”€ */}
@@ -360,17 +360,17 @@ export function IconCircleAction({
       {/* â”€â”€ Title & Description (Dark / Neutral) â”€â”€ */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="text-sm font-bold text-[#111318] tracking-tight group-hover:text-black">
+          <h4 className="text-sm font-bold text-[#18181B] tracking-tight group-hover:text-black">
             {title}
           </h4>
           {badge && (
-            <span className="text-[10px] font-bold text-[#111318]">
+            <span className="text-[10px] font-bold text-[#18181B]">
               {badge}
             </span>
           )}
         </div>
         {description && (
-          <p className="text-xs text-[#7C7F8A] font-normal mt-0.5 leading-snug">
+          <p className="text-xs text-[#A1A1AA] font-normal mt-0.5 leading-snug">
             {description}
           </p>
         )}
@@ -425,7 +425,7 @@ export function IconCircleDropdown({
       </Button>
 
       {open && items.length > 0 && (
-        <div className="absolute right-0 mt-2 w-56 rounded-[var(--radius-panel)] bg-[var(--white)] border border-[var(--border)] z-50 p-2 animate-in fade-in zoom-in-95 duration-100">
+        <div className="absolute right-0 mt-2 w-56 rounded-[var(--radius-panel)] bg-[var(--paper)] border border-[var(--border)] z-50 p-2 animate-in fade-in zoom-in-95 duration-100">
           {items.map((item, idx) => {
             const ItemIcon = item.icon || User;
             const itemVariant = item.variant || "neutral";
@@ -440,7 +440,7 @@ export function IconCircleDropdown({
                   setOpen(false);
                   item.onClick?.();
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-left text-xs font-semibold text-[#111318] hover:bg-white transition cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-left text-xs font-semibold text-[#18181B] hover:bg-white transition cursor-pointer"
               >
                 <span
                   className={`w-6 h-6 rounded-full shrink-0 flex items-center justify-center ${itemStyles.circle}`}

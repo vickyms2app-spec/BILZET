@@ -490,13 +490,13 @@ export default function CaConnect() {
         {/* TOP HEADER */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-[var(--radius-control)] bg-amber-50 text-amber-600 border border-amber-200/80 grid place-items-center shrink-0">
-              <Lock size={22} className="text-amber-600" />
+            <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--ink)] border border-[var(--ink)] grid place-items-center shrink-0">
+              <Lock size={22} className="text-[var(--ink)]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="page-title">CA Connect</h1>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--ink)]">
                   <Lock size={11} /> Premium Feature
                 </span>
               </div>
@@ -512,17 +512,17 @@ export default function CaConnect() {
         </div>
 
         {/* LOCKED FEATURE PRESENTATION CARD */}
-        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-8 sm:p-12 text-center relative overflow-hidden">
-          <div className="w-16 h-16 rounded-full bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center mx-auto mb-5">
+        <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-8 sm:p-12 text-center relative overflow-hidden">
+          <div className="w-16 h-16 rounded-full bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center mx-auto mb-5">
             <Lock size={28} />
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 mb-3">
-            <Sparkles size={13} className="text-[var(--green-800)]" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[var(--panel)] text-[var(--hover-ink)] border border-[var(--ink)]/30 mb-3">
+            <Sparkles size={13} className="text-[var(--hover-ink)]" />
             <span>Premium Feature</span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight mb-2.5 font-heading">
+          <h2 className="text-xl sm:text-2xl font-bold text-[var(--ink)] tracking-tight mb-2.5 font-heading">
             {isExpired
               ? "Your Premium Subscription Has Expired"
               : isPro
@@ -539,30 +539,30 @@ export default function CaConnect() {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-2xl mx-auto mb-9 text-left">
-            <div className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)]">
+            <div className="p-4 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
               <div className="flex items-center gap-2 mb-1.5">
-                <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                <h3 className="text-xs font-bold text-[var(--black)]">Zero Credential Sharing</h3>
+                <CheckCircle2 size={16} className="text-[var(--text-secondary)] shrink-0" />
+                <h3 className="text-xs font-bold text-[var(--ink)]">Zero Credential Sharing</h3>
               </div>
               <p className="text-[11px] text-[var(--text-secondary)] leading-normal">
                 Accountants receive verified email invitations with cryptographic single-use tokens.
               </p>
             </div>
 
-            <div className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)]">
+            <div className="p-4 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
               <div className="flex items-center gap-2 mb-1.5">
-                <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                <h3 className="text-xs font-bold text-[var(--black)]">Granular Permissions</h3>
+                <CheckCircle2 size={16} className="text-[var(--text-secondary)] shrink-0" />
+                <h3 className="text-xs font-bold text-[var(--ink)]">Granular Permissions</h3>
               </div>
               <p className="text-[11px] text-[var(--text-secondary)] leading-normal">
                 Choose exactly what records your CA can access, from GST reports to bank reconciliations.
               </p>
             </div>
 
-            <div className="p-4 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)]">
+            <div className="p-4 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
               <div className="flex items-center gap-2 mb-1.5">
-                <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                <h3 className="text-xs font-bold text-[var(--black)]">Instant Revocation</h3>
+                <CheckCircle2 size={16} className="text-[var(--text-secondary)] shrink-0" />
+                <h3 className="text-xs font-bold text-[var(--ink)]">Instant Revocation</h3>
               </div>
               <p className="text-[11px] text-[var(--text-secondary)] leading-normal">
                 Revoke pending invitations or disconnect an active CA at any second with complete audit safety.
@@ -575,7 +575,7 @@ export default function CaConnect() {
               onClick={() => setShowUpgradeModal(true)}
               variant="primary"
               icon={Sparkles}
-              className="w-full sm:w-auto px-6 py-2.5 text-sm font-bold shadow-amber-500/20 bg-amber-500 hover:bg-amber-600 text-slate-950 border-amber-600"
+              className="w-full sm:w-auto px-6 py-2.5 text-sm font-bold shadow-amber-500/20 bg-[var(--panel)] hover:bg-[var(--ink)] text-slate-950 border-[var(--ink)]"
             >
               Upgrade to Premium
             </Button>
@@ -596,8 +596,8 @@ export default function CaConnect() {
             <div className="bg-white rounded-[var(--radius-panel)] p-6 max-w-md w-full shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95 text-left">
               <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
                 <div className="flex items-center gap-2">
-                  <CreditCard size={18} className="text-amber-500" />
-                  <h3 className="font-bold text-[var(--black)] text-sm">Upgrade to Premium Plan</h3>
+                  <CreditCard size={18} className="text-[var(--ink)]" />
+                  <h3 className="font-bold text-[var(--ink)] text-sm">Upgrade to Premium Plan</h3>
                 </div>
                 <CompactIconButton
                   icon={X}
@@ -608,42 +608,42 @@ export default function CaConnect() {
               </div>
 
               <div className="py-4 space-y-4 text-xs">
-                <div className="p-3.5 rounded-[var(--radius-control)] bg-amber-50/70 border border-amber-200/80 flex items-center justify-between">
+                <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--paper)] border border-[var(--ink)] flex items-center justify-between">
                   <div>
-                    <p className="font-bold text-[var(--black)] text-sm">Premium Enterprise</p>
+                    <p className="font-bold text-[var(--ink)] text-sm">Premium Enterprise</p>
                     <p className="text-[11px] text-[var(--text-secondary)]">365 Days Full Access &middot; Unlimited Bills</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-base font-black text-[var(--black)]">₹2,999.00</p>
-                    <span className="text-[10px] text-emerald-600 font-bold">18% GST Included</span>
+                    <p className="text-base font-black text-[var(--ink)]">₹2,999.00</p>
+                    <span className="text-[10px] text-[var(--text-secondary)] font-bold">18% GST Included</span>
                   </div>
                 </div>
 
                 <div className="space-y-2 text-[var(--text-secondary)]">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
+                    <CheckCircle2 size={14} className="text-[var(--text-secondary)] shrink-0" />
                     <span>Instant access to CA Connect collaboration portal</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
+                    <CheckCircle2 size={14} className="text-[var(--text-secondary)] shrink-0" />
                     <span>Granular CA workpaper permissions (GSTR-1, 3B, Audit)</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
+                    <CheckCircle2 size={14} className="text-[var(--text-secondary)] shrink-0" />
                     <span>Unlimited team sub-users &amp; custom roles studio</span>
                   </div>
                 </div>
 
                 {upgradeSuccess && (
-                  <div className="p-3 rounded-[var(--radius-control)] bg-emerald-50 border border-emerald-200 text-emerald-800 text-center font-bold flex items-center justify-center gap-2">
+                  <div className="p-3 rounded-[var(--radius-control)] bg-[var(--panel)] border border-[var(--border)] text-[var(--ink)] text-center font-bold flex items-center justify-center gap-2">
                     <CheckCircle2 size={16} />
                     <span>Premium Activated! Unlocking CA Connect...</span>
                   </div>
                 )}
 
                 {upgradeError && (
-                  <div className="p-3 rounded-[var(--radius-control)] bg-red-50 border border-red-200 text-red-700 font-medium text-xs flex items-center gap-2">
-                    <AlertTriangle size={16} className="shrink-0 text-red-600" />
+                  <div className="p-3 rounded-[var(--radius-control)] bg-[var(--paper)] border border-[var(--ink)] text-[var(--ink)] font-medium text-xs flex items-center gap-2">
+                    <AlertTriangle size={16} className="shrink-0 text-[var(--ink)]" />
                     <span>{upgradeError}</span>
                   </div>
                 )}
@@ -666,7 +666,7 @@ export default function CaConnect() {
                   disabled={upgradingPlan}
                   loading={upgradingPlan}
                   onClick={handleInstantUpgrade}
-                  className="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold border-amber-600"
+                  className="flex-1 bg-[var(--panel)] hover:bg-[var(--ink)] text-slate-950 font-bold border-[var(--ink)]"
                 >
                   {upgradeSuccess ? "Plan Activated!" : "Pay ₹2,999 & Activate"}
                 </Button>
@@ -688,15 +688,15 @@ export default function CaConnect() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 grid place-items-center shrink-0">
+          <div className="w-12 h-12 rounded-[var(--radius-control)] bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/20 grid place-items-center shrink-0">
             <Briefcase size={24} />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="page-title">CA Connect Workspace</h1>
               <span className="badge badge-info uppercase tracking-wider text-[10px]">Compliance &amp; Audit</span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700">
-                <Sparkles size={11} className="text-amber-500" /> Premium Active
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--ink)]">
+                <Sparkles size={11} className="text-[var(--ink)]" /> Premium Active
               </span>
             </div>
             <p className="page-desc">
@@ -728,15 +728,15 @@ export default function CaConnect() {
         <div
           className={`p-4 rounded-[var(--radius-control)] border flex items-center justify-between gap-3 text-xs font-medium transition ${
             actionMessage.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-red-50 border-red-200 text-red-700"
+              ? "bg-[var(--panel)] border-[var(--border)] text-[var(--ink)]"
+              : "bg-[var(--paper)] border-[var(--ink)] text-[var(--ink)]"
           }`}
         >
           <div className="flex items-center gap-2">
             {actionMessage.type === "success" ? (
-              <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+              <CheckCircle2 size={16} className="text-[var(--text-secondary)] shrink-0" />
             ) : (
-              <ShieldAlert size={16} className="text-red-600 shrink-0" />
+              <ShieldAlert size={16} className="text-[var(--ink)] shrink-0" />
             )}
             <span>{actionMessage.text}</span>
           </div>
@@ -752,10 +752,10 @@ export default function CaConnect() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CA CONNECT AUDIT SUITE WORKSPACE BANNER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--green-700)] p-7 rounded-[var(--radius-panel)] text-white border border-white/10 space-y-4">
+      <div className="bg-[var(--ink)] p-7 rounded-[var(--radius-panel)] text-white border border-white/10 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[var(--green-600)] text-xs font-semibold border border-white/15">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[var(--ink)] text-xs font-semibold border border-white/15">
               <ShieldCheck size={14} /> Chartered Accountant Workspace
             </div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight font-heading">
@@ -769,7 +769,7 @@ export default function CaConnect() {
           <button
             type="button"
             onClick={() => navigate("/ca-portal/dashboard")}
-            className="px-6 py-3 rounded-[var(--radius-control)] bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shrink-0"
+            className="px-6 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#E4E4E7] text-[var(--hover-ink)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shrink-0"
           >
             <span>Preview CA Workspace</span>
             <ArrowRight size={14} />
@@ -807,7 +807,7 @@ export default function CaConnect() {
             className={`px-4 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "invitations"
                 ? "bg-slate-900 text-white"
-                : "text-[var(--text-secondary)] hover:bg-[var(--surface-soft)]"
+                : "text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
             }`}
           >
             <UserCheck size={16} /> Connected CAs &amp; Invitations ({connectedCas.length + invitations.length})
@@ -820,7 +820,7 @@ export default function CaConnect() {
             className={`px-4 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "activity"
                 ? "bg-slate-900 text-white"
-                : "text-[var(--text-secondary)] hover:bg-[var(--surface-soft)]"
+                : "text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
             }`}
           >
             <Activity size={16} /> Real-Time CA Activity Ledger ({activityList.length})
@@ -833,7 +833,7 @@ export default function CaConnect() {
             className={`px-4 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "discrepancies"
                 ? "bg-slate-900 text-white"
-                : "text-[var(--text-secondary)] hover:bg-[var(--surface-soft)]"
+                : "text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
             }`}
           >
             <Flag size={16} /> CA Correction Requests ({discrepanciesList.length})
@@ -889,15 +889,15 @@ export default function CaConnect() {
           <div className="card p-6 border border-[var(--border)] bg-white">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-sm font-bold text-[var(--black)] flex items-center gap-2">
-                  <UserCheck size={18} className="text-emerald-600" />
+                <h2 className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
+                  <UserCheck size={18} className="text-[var(--text-secondary)]" />
                   Connected Chartered Accountants ({connectedCas.length})
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Professionals with authorized, real-time access to your store's sales, purchases, and GST returns.
                 </p>
               </div>
-              <span className="text-xs font-semibold text-[var(--black)]">
+              <span className="text-xs font-semibold text-[var(--ink)]">
                 {connectedCas.length} Active Connection{connectedCas.length !== 1 ? "s" : ""}
               </span>
             </div>
@@ -905,7 +905,7 @@ export default function CaConnect() {
             {loadingCas ? (
               <div className="py-8 text-center text-xs text-[var(--text-muted)]">Loading connected accountants...</div>
             ) : connectedCas.length === 0 ? (
-              <div className="text-center py-8 bg-[var(--surface-soft)] rounded-[var(--radius-panel)] border border-dashed border-[var(--border)]">
+              <div className="text-center py-8 bg-[var(--canvas)] rounded-[var(--radius-panel)] border border-dashed border-[var(--border)]">
                 <Briefcase size={32} className="mx-auto text-[var(--text-muted)] mb-2" />
                 <p className="text-xs font-semibold text-[var(--text-secondary)]">No Chartered Accountant Connected Yet</p>
                 <p className="text-[11px] text-[var(--text-secondary)] mt-1 max-w-sm mx-auto">
@@ -922,18 +922,18 @@ export default function CaConnect() {
                   return (
                     <div
                       key={ca.id}
-                      className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--surface-soft)] hover:bg-[var(--surface-soft)] transition space-y-3"
+                      className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--canvas)] transition space-y-3"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] border border-[var(--border)] text-[var(--black)] grid place-items-center font-black text-sm shrink-0">
+                          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--panel)] border border-[var(--border)] text-[var(--ink)] grid place-items-center font-black text-sm shrink-0">
                             {(caUser.name || "CA").slice(0, 2).toUpperCase()}
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
-                              <h3 className="text-xs font-bold text-[var(--black)]">{caUser.name || "Chartered Accountant"}</h3>
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                              <h3 className="text-xs font-bold text-[var(--ink)]">{caUser.name || "Chartered Accountant"}</h3>
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--panel)] animate-pulse" />
                                 Connected
                               </span>
                             </div>
@@ -986,7 +986,7 @@ export default function CaConnect() {
                             perms.map((p) => (
                               <span
                                 key={p}
-                                className="text-[10px] text-[var(--black)] font-medium capitalize"
+                                className="text-[10px] text-[var(--ink)] font-medium capitalize"
                               >
                                 {p}
                               </span>
@@ -1003,10 +1003,10 @@ export default function CaConnect() {
 
           {/* 2. CA INVITATION MANAGEMENT TABLE */}
           <div className="card p-0 overflow-hidden border border-[var(--border)] bg-white">
-            <div className="p-4 bg-[var(--surface-soft)] border-b border-[var(--border)] flex items-center justify-between flex-wrap gap-2">
+            <div className="p-4 bg-[var(--canvas)] border-b border-[var(--border)] flex items-center justify-between flex-wrap gap-2">
               <div>
-                <h3 className="font-bold text-[var(--black)] text-sm flex items-center gap-2">
-                  <FileText size={16} className="text-[var(--green-700)]" />
+                <h3 className="font-bold text-[var(--ink)] text-sm flex items-center gap-2">
+                  <FileText size={16} className="text-[var(--ink)]" />
                   Invitation Lifecycle &amp; Security Auditing
                 </h3>
                 <p className="text-xs text-[var(--text-secondary)] mt-0.5">
@@ -1020,7 +1020,7 @@ export default function CaConnect() {
 
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-[var(--surface-soft)] text-[var(--text-secondary)] uppercase tracking-wider text-[10px] font-bold border-b border-[var(--border)]">
+                <thead className="bg-[var(--canvas)] text-[var(--text-secondary)] uppercase tracking-wider text-[10px] font-bold border-b border-[var(--border)]">
                   <tr>
                     <th className="py-3 px-4">CA Recipient</th>
                     <th className="py-3 px-4">Business / GSTIN</th>
@@ -1054,26 +1054,26 @@ export default function CaConnect() {
                       const isOperating = actionLoadingId === inv.id;
 
                       let statusBadge = (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
                           <Clock size={11} /> Invitation Pending
                         </span>
                       );
 
                       if (isAccepted) {
                         statusBadge = (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
                             <CheckCircle2 size={11} /> Accepted
                           </span>
                         );
                       } else if (isRevoked) {
                         statusBadge = (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-800">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
                             <X size={11} /> Revoked
                           </span>
                         );
                       } else if (isDeclined) {
                         statusBadge = (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
                             Declined
                           </span>
                         );
@@ -1086,16 +1086,16 @@ export default function CaConnect() {
                       }
 
                       return (
-                        <tr key={inv.id} className="hover:bg-[var(--surface-soft)] transition">
+                        <tr key={inv.id} className="hover:bg-[var(--canvas)] transition">
                           <td className="py-3 px-4">
-                            <div className="font-bold text-[var(--black)]">{inv.caName || "Chartered Accountant"}</div>
+                            <div className="font-bold text-[var(--ink)]">{inv.caName || "Chartered Accountant"}</div>
                             <div className="text-[11px] text-[var(--text-secondary)] font-mono flex items-center gap-1 mt-0.5">
                               <Mail size={11} className="text-[var(--text-muted)]" /> {inv.invitedEmail}
                             </div>
                           </td>
 
                           <td className="py-3 px-4">
-                            <div className="font-semibold text-[var(--black)]">{inv.business?.name || businessName}</div>
+                            <div className="font-semibold text-[var(--ink)]">{inv.business?.name || businessName}</div>
                             <div className="text-[10px] text-[var(--text-muted)] font-mono">{inv.business?.gstin || businessGstin}</div>
                           </td>
 
@@ -1103,7 +1103,7 @@ export default function CaConnect() {
 
                           <td className="py-3 px-4">
                             <span
-                              className={`inline-flex items-center gap-1 text-[10px] font-semibold ${ inv.deliveryStatus === "SENT" ? "text-[var(--black)]" : inv.deliveryStatus === "FAILED" ? "text-rose-700" : "text-[var(--text-secondary)]" }`}
+                              className={`inline-flex items-center gap-1 text-[10px] font-semibold ${ inv.deliveryStatus === "SENT" ? "text-[var(--ink)]" : inv.deliveryStatus === "FAILED" ? "text-[var(--ink)]" : "text-[var(--text-secondary)]" }`}
                             >
                               {inv.deliveryStatus || "SENT"}
                             </span>
@@ -1173,7 +1173,7 @@ export default function CaConnect() {
                               )}
 
                               {isAccepted && (
-                                <span className="text-[10px] text-emerald-600 font-bold px-2 py-1">
+                                <span className="text-[10px] text-[var(--text-secondary)] font-bold px-2 py-1">
                                   Active in CA Workspace
                                 </span>
                               )}
@@ -1195,24 +1195,24 @@ export default function CaConnect() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "activity" && (
         <div className="card p-0 overflow-hidden border border-[var(--border)] bg-white">
-          <div className="p-4 bg-[var(--surface-soft)] border-b border-[var(--border)] flex items-center justify-between">
+          <div className="p-4 bg-[var(--canvas)] border-b border-[var(--border)] flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-[var(--black)] text-sm flex items-center gap-2">
-                <History size={16} className="text-[var(--green-700)]" />
+              <h3 className="font-bold text-[var(--ink)] text-sm flex items-center gap-2">
+                <History size={16} className="text-[var(--ink)]" />
                 Authoritative CA Synchronized Activity Ledger
               </h3>
               <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Every bill movement, partial payment, product return, credit note, and GST adjustment is permanently logged and visible to your authorized CA.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--black)]">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--ink)]">
               <ShieldCheck size={13} /> PostgreSQL Immutable Ledger
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-[var(--surface-soft)] text-[var(--text-secondary)] uppercase tracking-wider text-[10px] font-bold border-b border-[var(--border)]">
+              <thead className="bg-[var(--canvas)] text-[var(--text-secondary)] uppercase tracking-wider text-[10px] font-bold border-b border-[var(--border)]">
                 <tr>
                   <th className="py-3 px-4">Event Type</th>
                   <th className="py-3 px-4">Invoice # &amp; Customer</th>
@@ -1245,10 +1245,10 @@ export default function CaConnect() {
                     const isVoid = action === "INVOICE_VOIDED" || action === "INVOICE_CANCELLED";
 
                     return (
-                      <tr key={log.id} className="hover:bg-[var(--surface-soft)] transition">
+                      <tr key={log.id} className="hover:bg-[var(--canvas)] transition">
                         <td className="py-3.5 px-4">
                           <span
-                            className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${ isCreate ? "text-[var(--black)]" : isPay ? "text-[var(--black)]" : isRet ? "text-[var(--black)]" : isVoid ? "text-rose-700" : "text-[var(--text-secondary)]" }`}
+                            className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${ isCreate ? "text-[var(--ink)]" : isPay ? "text-[var(--ink)]" : isRet ? "text-[var(--ink)]" : isVoid ? "text-[var(--ink)]" : "text-[var(--text-secondary)]" }`}
                           >
                             {isCreate && <FileText size={11} />}
                             {isPay && <CreditCard size={11} />}
@@ -1259,7 +1259,7 @@ export default function CaConnect() {
                         </td>
 
                         <td className="py-3.5 px-4">
-                          <div className="font-mono font-bold text-[var(--black)]">
+                          <div className="font-mono font-bold text-[var(--ink)]">
                             {d.invoiceNumber || (log.entityType === "SALE" && log.entityId ? `#${String(log.entityId).slice(0, 8)}` : "—")}
                           </div>
                           <div className="text-[11px] text-[var(--text-secondary)]">
@@ -1284,30 +1284,30 @@ export default function CaConnect() {
                               <div>
                                 <span className="text-[var(--text-muted)]">Total: </span>
                                 <span className="line-through text-[var(--text-muted)]">₹{Number(d.before.grandTotal || 0).toFixed(0)}</span>
-                                <span className="text-[var(--black)] font-bold"> → ₹{Number(d.after.grandTotal || 0).toFixed(0)}</span>
+                                <span className="text-[var(--ink)] font-bold"> → ₹{Number(d.after.grandTotal || 0).toFixed(0)}</span>
                               </div>
                               <div>
                                 <span className="text-[var(--text-muted)]">Paid: </span>
                                 <span className="line-through text-[var(--text-muted)]">₹{Number(d.before.paidAmount || 0).toFixed(0)}</span>
-                                <span className="text-emerald-700 font-bold"> → ₹{Number(d.after.paidAmount || 0).toFixed(0)}</span>
+                                <span className="text-[var(--ink)] font-bold"> → ₹{Number(d.after.paidAmount || 0).toFixed(0)}</span>
                               </div>
                               <div>
                                 <span className="text-[var(--text-muted)]">Due: </span>
                                 <span className="line-through text-[var(--text-muted)]">₹{Number(d.before.balanceDue || 0).toFixed(0)}</span>
-                                <span className="text-rose-600 font-bold"> → ₹{Number(d.after.balanceDue || 0).toFixed(0)}</span>
+                                <span className="text-[var(--ink)] font-bold"> → ₹{Number(d.after.balanceDue || 0).toFixed(0)}</span>
                               </div>
                             </div>
                           ) : (
                             <div className="space-y-0.5">
                               <div>
                                 <span className="text-[var(--text-muted)]">Total: </span>
-                                <span className="font-bold text-[var(--black)]">₹{Number(d.grandTotal || 0).toFixed(2)}</span>
+                                <span className="font-bold text-[var(--ink)]">₹{Number(d.grandTotal || 0).toFixed(2)}</span>
                               </div>
                               <div>
                                 <span className="text-[var(--text-muted)]">Paid: </span>
-                                <span className="font-semibold text-emerald-700">₹{Number(d.paidAmount || 0).toFixed(2)}</span>
+                                <span className="font-semibold text-[var(--ink)]">₹{Number(d.paidAmount || 0).toFixed(2)}</span>
                                 <span className="text-[var(--text-muted)] ml-2">Due: </span>
-                                <span className="font-semibold text-rose-600">₹{Number(d.balanceDue || 0).toFixed(2)}</span>
+                                <span className="font-semibold text-[var(--ink)]">₹{Number(d.balanceDue || 0).toFixed(2)}</span>
                               </div>
                             </div>
                           )}
@@ -1315,7 +1315,7 @@ export default function CaConnect() {
 
                         <td className="py-3.5 px-4 text-[11px]">
                           {d.creditNoteNumber && (
-                            <div className="text-[var(--black)] font-semibold">
+                            <div className="text-[var(--ink)] font-semibold">
                               CN #{d.creditNoteNumber} (GST Adj: ₹{Number(d.gstAdjustment || 0).toFixed(2)})
                             </div>
                           )}
@@ -1335,7 +1335,7 @@ export default function CaConnect() {
                         </td>
 
                         <td className="py-3.5 px-4 text-right">
-                          <span className="font-medium text-[var(--black)]">
+                          <span className="font-medium text-[var(--ink)]">
                             {log.user?.name || log.user?.email || "System"}
                           </span>
                           <span className="block text-[10px] text-[var(--text-muted)]">
@@ -1357,17 +1357,17 @@ export default function CaConnect() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "discrepancies" && (
         <div className="card p-0 overflow-hidden border border-[var(--border)] bg-white">
-          <div className="p-4 bg-rose-50/50 border-b border-rose-100 flex items-center justify-between">
+          <div className="p-4 bg-[var(--paper)] border-b border-[var(--ink)] flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-[var(--black)] text-sm flex items-center gap-2">
-                <Flag size={16} className="text-rose-600" />
+              <h3 className="font-bold text-[var(--ink)] text-sm flex items-center gap-2">
+                <Flag size={16} className="text-[var(--ink)]" />
                 Chartered Accountant Correction Requests &amp; Discrepancies
               </h3>
               <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Review issues flagged by your auditor (missing bills, tax rate mismatches, over-returns) and submit clarification notes or corrections.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-800">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--ink)]">
               {discrepanciesList.filter((d) => d.status === "CORRECTION_REQUESTED").length} Action Required
             </span>
           </div>
@@ -1381,13 +1381,13 @@ export default function CaConnect() {
               </div>
             ) : (
               discrepanciesList.map((d) => (
-                <div key={d.id} className="p-5 hover:bg-[var(--surface-soft)] transition space-y-3">
+                <div key={d.id} className="p-5 hover:bg-[var(--canvas)] transition space-y-3">
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-[var(--black)] text-sm">{d.title}</span>
+                        <span className="font-bold text-[var(--ink)] text-sm">{d.title}</span>
                         <span
-                          className={`text-[10px] font-bold ${ d.status === "VERIFIED" ? "text-[var(--black)]" : d.status === "RESOLVED" ? "text-teal-700" : "text-rose-700" }`}
+                          className={`text-[10px] font-bold ${ d.status === "VERIFIED" ? "text-[var(--ink)]" : d.status === "RESOLVED" ? "text-[var(--ink)]" : "text-[var(--ink)]" }`}
                         >
                           {d.status}
                         </span>
@@ -1395,7 +1395,7 @@ export default function CaConnect() {
                           {d.discrepancyType}
                         </span>
                         {d.referenceNumber && (
-                          <span className="font-mono text-xs text-[var(--green-700)] font-bold">Ref: {d.referenceNumber}</span>
+                          <span className="font-mono text-xs text-[var(--ink)] font-bold">Ref: {d.referenceNumber}</span>
                         )}
                       </div>
                       <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{d.description}</p>
@@ -1417,15 +1417,15 @@ export default function CaConnect() {
                   </div>
 
                   {d.correctionResponse && (
-                    <div className="p-3 bg-teal-50 rounded-[var(--radius-control)] border border-teal-200 text-xs text-teal-900 space-y-1">
-                      <span className="font-bold block text-[10px] uppercase text-teal-700">Your Submitted Resolution / Explanation:</span>
+                    <div className="p-3 bg-[var(--panel)] rounded-[var(--radius-control)] border border-[var(--border)] text-xs text-[var(--ink)] space-y-1">
+                      <span className="font-bold block text-[10px] uppercase text-[var(--ink)]">Your Submitted Resolution / Explanation:</span>
                       <p>{d.correctionResponse}</p>
                     </div>
                   )}
 
                   {resolvingId === d.id && (
-                    <div className="p-4 bg-[var(--surface-soft)] rounded-[var(--radius-panel)] border border-[var(--border)] space-y-3 mt-2">
-                      <label className="font-bold text-xs text-[var(--black)] block">
+                    <div className="p-4 bg-[var(--canvas)] rounded-[var(--radius-panel)] border border-[var(--border)] space-y-3 mt-2">
+                      <label className="font-bold text-xs text-[var(--ink)] block">
                         Clarification / Correction Notes for CA:
                       </label>
                       <textarea
@@ -1466,12 +1466,12 @@ export default function CaConnect() {
           INVITE CHARTERED ACCOUNTANT MODAL
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {showInviteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--green-700)]/75 backdrop-blur-xs overflow-y-auto animate-fade-in">
-          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] max-w-2xl w-full border border-[var(--border)] shadow-2xl overflow-hidden my-8">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/75 backdrop-blur-xs overflow-y-auto animate-fade-in">
+          <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] max-w-2xl w-full border border-[var(--border)] shadow-2xl overflow-hidden my-8">
             {/* Modal Header */}
-            <div className="p-6 bg-[var(--green-700)] text-[var(--white)] flex items-center justify-between border-b border-white/10">
+            <div className="p-6 bg-[var(--ink)] text-[var(--paper)] flex items-center justify-between border-b border-white/10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-white/10 flex items-center justify-center text-[var(--green-600)]">
+                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-white/10 flex items-center justify-center text-[var(--ink)]">
                   <UserPlus size={20} />
                 </div>
                 <div>
@@ -1510,12 +1510,12 @@ export default function CaConnect() {
                   return (
                     <div className="space-y-5 animate-fade-in">
                       {isDelivered ? (
-                        <div className="p-4 rounded-[var(--radius-panel)] bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
+                        <div className="p-4 rounded-[var(--radius-panel)] bg-[var(--panel)] border border-[var(--border)] text-[var(--ink)] space-y-2">
                           <div className="flex items-center gap-2">
-                            <CheckCircle2 size={20} className="text-emerald-600 shrink-0" />
+                            <CheckCircle2 size={20} className="text-[var(--text-secondary)] shrink-0" />
                             <h4 className="font-bold text-sm">Invitation Dispatched Successfully!</h4>
                           </div>
-                          <p className="text-xs text-emerald-800 leading-relaxed">
+                          <p className="text-xs text-[var(--ink)] leading-relaxed">
                             A verified invitation has been generated and dispatched for{" "}
                             <strong>{targetEmail}</strong>.
                             The secure access token is cryptographically protected and valid for{" "}
@@ -1526,12 +1526,12 @@ export default function CaConnect() {
                           </p>
                         </div>
                       ) : (
-                        <div className="p-4 rounded-[var(--radius-panel)] bg-[var(--green-50)] border border-[var(--green-600)]/30 text-blue-900 space-y-2">
+                        <div className="p-4 rounded-[var(--radius-panel)] bg-[var(--panel)] border border-[var(--ink)]/30 text-[var(--ink)] space-y-2">
                           <div className="flex items-center gap-2">
-                            <CheckCircle2 size={20} className="text-[var(--green-700)] shrink-0" />
+                            <CheckCircle2 size={20} className="text-[var(--ink)] shrink-0" />
                             <h4 className="font-bold text-sm">Invitation Created with Secure Token</h4>
                           </div>
-                          <p className="text-xs text-[var(--green-800)] leading-relaxed">
+                          <p className="text-xs text-[var(--hover-ink)] leading-relaxed">
                             The invitation has been successfully created for <strong>{targetEmail}</strong>.
                             You can share the secure single-use access link directly via Email, WhatsApp, or by copying the link below.
                           </p>
@@ -1539,7 +1539,7 @@ export default function CaConnect() {
                       )}
 
                       {/* Copy Link Section */}
-                      <div className="p-4 rounded-[var(--radius-panel)] bg-[var(--surface-soft)] border border-[var(--border)] space-y-3">
+                      <div className="p-4 rounded-[var(--radius-panel)] bg-[var(--canvas)] border border-[var(--border)] space-y-3">
                         <label className="text-xs font-bold text-[var(--text-secondary)] block">
                           Direct Single-Use Invitation Link:
                         </label>
@@ -1565,18 +1565,18 @@ export default function CaConnect() {
                         <div className="flex flex-wrap items-center gap-2 pt-1">
                           <a
                             href={mailtoHref}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--black)] transition"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] hover:text-[var(--ink)] transition"
                           >
-                            <Mail size={13} className="text-[var(--green-700)]" />
+                            <Mail size={13} className="text-[var(--ink)]" />
                             Open in Email App
                           </a>
                           <a
                             href={whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 transition"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--panel)] border border-[var(--border)] text-[var(--ink)] hover:bg-[var(--panel)] transition"
                           >
-                            <MessageSquare size={13} className="text-emerald-600" />
+                            <MessageSquare size={13} className="text-[var(--text-secondary)]" />
                             Share on WhatsApp
                           </a>
                         </div>
@@ -1603,19 +1603,19 @@ export default function CaConnect() {
                 /* Form View */
                 <form onSubmit={handleSendInvite} className="space-y-4">
                   {inviteError && (
-                    <div className="p-3 bg-red-50 border border-red-200 rounded-[var(--radius-control)] text-xs text-red-700 font-medium flex items-center gap-2">
-                      <ShieldAlert size={16} className="text-red-500 shrink-0" />
+                    <div className="p-3 bg-[var(--paper)] border border-[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--ink)] font-medium flex items-center gap-2">
+                      <ShieldAlert size={16} className="text-[var(--ink)] shrink-0" />
                       <span>{inviteError}</span>
                     </div>
                   )}
 
                   {/* Business Context (Auto-populated & displayed) */}
-                  <div className="p-3.5 bg-[var(--surface-soft)] rounded-[var(--radius-panel)] border border-[var(--border)] grid grid-cols-2 gap-3 text-xs">
+                  <div className="p-3.5 bg-[var(--canvas)] rounded-[var(--radius-panel)] border border-[var(--border)] grid grid-cols-2 gap-3 text-xs">
                     <div>
                       <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block">
                         Client / Business Name
                       </span>
-                      <span className="font-bold text-[var(--black)] mt-0.5 block flex items-center gap-1.5">
+                      <span className="font-bold text-[var(--ink)] mt-0.5 block flex items-center gap-1.5">
                         <Building2 size={13} className="text-[var(--text-secondary)]" />
                         {businessName}
                       </span>
@@ -1624,7 +1624,7 @@ export default function CaConnect() {
                       <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block">
                         Business GSTIN
                       </span>
-                      <span className="font-mono font-bold text-[var(--black)] mt-0.5 block">
+                      <span className="font-mono font-bold text-[var(--ink)] mt-0.5 block">
                         {businessGstin}
                       </span>
                     </div>
@@ -1634,7 +1634,7 @@ export default function CaConnect() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                       <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                        CA Official Email Address <span className="text-rose-500">*</span>
+                        CA Official Email Address <span className="text-[var(--ink)]">*</span>
                       </label>
                       <input
                         type="email"
@@ -1642,7 +1642,7 @@ export default function CaConnect() {
                         placeholder="auditor@cafirm.in"
                         value={inviteEmail}
                         onChange={(e) => setInviteEmail(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--border)] focus:ring-2 focus:ring-indigo-500/10 font-medium"
+                        className="w-full px-3.5 py-2.5 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--border)] focus:ring-2 focus:ring-[var(--ink)] font-medium"
                       />
                     </div>
                     <div>
@@ -1654,7 +1654,7 @@ export default function CaConnect() {
                         placeholder="e.g. Ramesh &amp; Associates, CA"
                         value={inviteName}
                         onChange={(e) => setInviteName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--border)] focus:ring-2 focus:ring-indigo-500/10 font-medium"
+                        className="w-full px-3.5 py-2.5 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--border)] focus:ring-2 focus:ring-[var(--ink)] font-medium"
                       />
                     </div>
                   </div>
@@ -1670,7 +1670,7 @@ export default function CaConnect() {
                         placeholder="e.g. Please audit Q3 sales and GSTR-1 filings."
                         value={inviteMessage}
                         onChange={(e) => setInviteMessage(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--border)] focus:ring-2 focus:ring-indigo-500/10 font-medium"
+                        className="w-full px-3.5 py-2.5 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--border)] focus:ring-2 focus:ring-[var(--ink)] font-medium"
                       />
                     </div>
                     <div>
@@ -1694,14 +1694,14 @@ export default function CaConnect() {
                   {/* Granular Permissions Config */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <label className="block text-xs font-bold text-[var(--black)] uppercase tracking-wider">
+                      <label className="block text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
                         Configure Module Permissions
                       </label>
                       <div className="flex items-center gap-2 text-[11px]">
                         <button
                           type="button"
                           onClick={() => setSelectedPermissions(AVAILABLE_PERMISSIONS.map((p) => p.id))}
-                          className="text-[var(--green-700)] font-bold hover:underline"
+                          className="text-[var(--ink)] font-bold hover:underline"
                         >
                           Select All
                         </button>
@@ -1716,7 +1716,7 @@ export default function CaConnect() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-[var(--surface-soft)] p-3 rounded-[var(--radius-panel)] border border-[var(--border)] max-h-48 overflow-y-auto">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-[var(--canvas)] p-3 rounded-[var(--radius-panel)] border border-[var(--border)] max-h-48 overflow-y-auto">
                       {AVAILABLE_PERMISSIONS.map((p) => {
                         const isChecked = selectedPermissions.includes(p.id);
                         return (
@@ -1726,17 +1726,17 @@ export default function CaConnect() {
                             className={`p-2.5 rounded-[var(--radius-control)] border cursor-pointer transition flex items-start gap-2.5 select-none ${
                               isChecked
                                 ? "bg-white border-[var(--border)]"
-                                : "bg-transparent border-transparent hover:bg-[var(--surface-soft)]"
+                                : "bg-transparent border-transparent hover:bg-[var(--canvas)]"
                             }`}
                           >
                             <input
                               type="checkbox"
                               checked={isChecked}
                               onChange={() => {}}
-                              className="mt-0.5 rounded text-[var(--green-700)] focus:ring-indigo-500"
+                              className="mt-0.5 rounded text-[var(--ink)] focus:ring-[var(--ink)]"
                             />
                             <div>
-                              <span className="text-xs font-bold text-[var(--black)] block">{p.label}</span>
+                              <span className="text-xs font-bold text-[var(--ink)] block">{p.label}</span>
                               <span className="text-[10px] text-[var(--text-secondary)] leading-tight block">{p.desc}</span>
                             </div>
                           </div>
@@ -1746,8 +1746,8 @@ export default function CaConnect() {
                   </div>
 
                   {/* Security Highlights */}
-                  <div className="p-3 bg-[var(--green-50)]/60 rounded-[var(--radius-control)] border border-[var(--green-600)]/20 text-[11px] text-blue-900 flex items-start gap-2">
-                    <ShieldCheck size={16} className="text-[var(--green-700)] shrink-0 mt-0.5" />
+                  <div className="p-3 bg-[var(--panel)]/60 rounded-[var(--radius-control)] border border-[var(--ink)]/20 text-[11px] text-[var(--ink)] flex items-start gap-2">
+                    <ShieldCheck size={16} className="text-[var(--ink)] shrink-0 mt-0.5" />
                     <p className="leading-relaxed">
                       <strong>Security Guarantee:</strong> The CA receives a cryptographically hashed, single-use token.
                       Access is only granted when the CA accepts from an account matching the invited email. You can revoke access at any time.

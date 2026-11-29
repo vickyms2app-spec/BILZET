@@ -9,10 +9,10 @@ export default function SuperAdminRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen grid place-items-center bg-[#F7FBFF] text-[#526B87]">
+      <div className="min-h-screen grid place-items-center bg-[#FAFAFA] text-[#0A0A0A]">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-[var(--radius-control)] border-3 border-[#D8EBFF] border-t-[#2563EB] animate-spin" />
-          <p className="text-sm font-semibold tracking-wider text-[#7188A3] uppercase">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] border-3 border-[#F4F4F5] border-t-[#0A0A0A] animate-spin" />
+          <p className="text-sm font-semibold tracking-wider text-[#0A0A0A] uppercase">
             Verifying Master Credentials…
           </p>
         </div>
@@ -29,16 +29,16 @@ export default function SuperAdminRoute({ children }) {
   const isSuperAdmin = (user.email || "").toLowerCase() === SUPER_ADMIN_EMAIL;
   if (!isSuperAdmin) {
     return (
-      <div className="min-h-screen grid place-items-center bg-[#F7FBFF] p-6 text-[#526B87]">
-        <div className="max-w-md w-full rounded-[var(--radius-panel)] bg-white border border-[#E3EDF8] p-8 text-center shadow-xl">
-          <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[#FFF0F2] border border-[#FECDD3] grid place-items-center text-[#EF4444] mx-auto mb-5">
+      <div className="min-h-screen grid place-items-center bg-[#FAFAFA] p-6 text-[#0A0A0A]">
+        <div className="max-w-md w-full rounded-[var(--radius-panel)] bg-white border border-[#F4F4F5] p-8 text-center shadow-xl">
+          <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[#F4F4F5] border border-[#E4E4E7] grid place-items-center text-[#0A0A0A] mx-auto mb-5">
             <ShieldAlert size={28} />
           </div>
-          <h2 className="text-xl font-bold mb-2 text-[#526B87]">Restricted Platform Control</h2>
-          <p className="text-sm text-[#7188A3] mb-6 leading-relaxed">
-            The Application Admin Panel is strictly reserved for the platform master admin (<span className="text-[#2563EB] font-mono font-medium">{SUPER_ADMIN_EMAIL}</span>).
+          <h2 className="text-xl font-bold mb-2 text-[#0A0A0A]">Restricted Platform Control</h2>
+          <p className="text-sm text-[#0A0A0A] mb-6 leading-relaxed">
+            The Application Admin Panel is strictly reserved for the platform master admin (<span className="text-[#0A0A0A] font-mono font-medium">{SUPER_ADMIN_EMAIL}</span>).
             <br />
-            You are currently signed in as <span className="text-[#526B87] font-medium">{user.email}</span>.
+            You are currently signed in as <span className="text-[#0A0A0A] font-medium">{user.email}</span>.
           </p>
           <div className="space-y-3">
             <button
@@ -46,14 +46,14 @@ export default function SuperAdminRoute({ children }) {
                 logout();
                 window.location.href = "/app-admin/login";
               }}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-[var(--radius-control)] font-bold text-sm bg-[#D8EBFF] hover:bg-[#C7E1FF] text-[#2563EB] transition-all"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-[var(--radius-control)] font-bold text-sm bg-[#F4F4F5] hover:bg-[#F4F4F5] text-[#0A0A0A] transition-all"
             >
               <Lock size={15} />
               Sign in as Platform Admin
             </button>
             <a
               href="/dashboard"
-              className="block w-full py-2.5 text-xs font-semibold text-[#94A8BE] hover:text-[#526B87] transition"
+              className="block w-full py-2.5 text-xs font-semibold text-[#A1A1AA] hover:text-[#0A0A0A] transition"
             >
               Return to Shop Dashboard →
             </a>

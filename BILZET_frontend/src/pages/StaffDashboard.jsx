@@ -157,47 +157,47 @@ export default function StaffDashboard({ defaultTab }) {
         <div
           className={`flex items-center gap-3 p-3.5 rounded-[var(--radius-control)] border text-sm font-medium ${
             feedback.type === "error"
-              ? "bg-rose-50 border-rose-200 text-rose-800"
-              : "bg-emerald-50 border-emerald-200 text-emerald-800"
+              ? "bg-[var(--paper)] border-[var(--ink)] text-[var(--ink)]"
+              : "bg-[var(--panel)] border-[var(--border)] text-[var(--ink)]"
           }`}
         >
           {feedback.type === "error" ? (
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-[var(--ink)] shrink-0" />
           ) : (
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--text-secondary)] shrink-0" />
           )}
           <span>{feedback.message}</span>
         </div>
       )}
 
       {/* â”€â”€ COMPACT APPLE-INSPIRED HEADER â”€â”€ */}
-      <div className="bg-white rounded-[var(--radius-panel)] border border-[#E3EDF8] p-5 sm:p-6">
+      <div className="bg-white rounded-[var(--radius-panel)] border border-[#F4F4F5] p-5 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-semibold text-[#526B87] tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-semibold text-[#0A0A0A] tracking-tight">
               Team &amp; Sub-Users
             </h1>
-            <p className="text-sm text-[#7188A3] mt-0.5">
+            <p className="text-sm text-[#0A0A0A] mt-0.5">
               Manage your team members, roles, and permissions.
             </p>
           </div>
 
           {/* Digital Clock & Shift Status Component */}
-          <div className="flex items-center gap-3.5 bg-[#F4F9FF] border border-[#E3EDF8] rounded-[var(--radius-control)] px-3.5 py-2 shrink-0 self-start md:self-auto">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#7188A3]">
-              <Clock className="w-3.5 h-3.5 text-[#8AAED8]" />
-              <span className="font-mono text-[#526B87] font-semibold text-xs tracking-wide">
+          <div className="flex items-center gap-3.5 bg-[#FAFAFA] border border-[#F4F4F5] rounded-[var(--radius-control)] px-3.5 py-2 shrink-0 self-start md:self-auto">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#0A0A0A]">
+              <Clock className="w-3.5 h-3.5 text-[#0A0A0A]" />
+              <span className="font-mono text-[#0A0A0A] font-semibold text-xs tracking-wide">
                 {currentTime.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
               </span>
             </div>
-            <div className="h-3.5 w-px bg-[#E3EDF8]" />
+            <div className="h-3.5 w-px bg-[#F4F4F5]" />
             <div className="flex items-center gap-1.5">
               <span
                 className={`w-2 h-2 rounded-full ${
-                  isCheckedIn ? "bg-emerald-500 animate-pulse" : isShiftCompleted ? "bg-[#2563EB]" : "bg-amber-500"
+                  isCheckedIn ? "bg-[var(--panel)] animate-pulse" : isShiftCompleted ? "bg-[#0A0A0A]" : "bg-[var(--panel)]"
                 }`}
               />
-              <span className="text-xs font-medium text-[#526B87]">
+              <span className="text-xs font-medium text-[#0A0A0A]">
                 {isCheckedIn ? "On Duty" : isShiftCompleted ? "Shift Done" : "Not Started"}
               </span>
             </div>
@@ -205,15 +205,15 @@ export default function StaffDashboard({ defaultTab }) {
         </div>
 
         {/* â”€â”€ WORKSPACE NAVIGATION TABS (macOS Segmented Style) â”€â”€ */}
-        <div className="flex items-center gap-1.5 mt-5 pt-4 border-t border-[#EDF3FA] overflow-x-auto">
+        <div className="flex items-center gap-1.5 mt-5 pt-4 border-t border-[#F4F4F5] overflow-x-auto">
           {canManageTeam && (
             <button
               type="button"
               onClick={() => setActiveTab("users")}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "users"
-                  ? "bg-[#EEF7FF] text-[#2563EB] border border-[#C7E1FF] font-semibold"
-                  : "text-[#7188A3] hover:text-[#526B87] hover:bg-[#F4F9FF]"
+                  ? "bg-[#FAFAFA] text-[#0A0A0A] border border-[#F4F4F5] font-semibold"
+                  : "text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#FAFAFA]"
               }`}
             >
               <Users className="w-3.5 h-3.5" />
@@ -226,8 +226,8 @@ export default function StaffDashboard({ defaultTab }) {
             onClick={() => setActiveTab("clock")}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === "clock"
-                ? "bg-[#EEF7FF] text-[#2563EB] border border-[#C7E1FF] font-semibold"
-                : "text-[#7188A3] hover:text-[#526B87] hover:bg-[#F4F9FF]"
+                ? "bg-[#FAFAFA] text-[#0A0A0A] border border-[#F4F4F5] font-semibold"
+                : "text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#FAFAFA]"
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -239,8 +239,8 @@ export default function StaffDashboard({ defaultTab }) {
             onClick={() => setActiveTab("sales")}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === "sales"
-                ? "bg-[#EEF7FF] text-[#2563EB] border border-[#C7E1FF] font-semibold"
-                : "text-[#7188A3] hover:text-[#526B87] hover:bg-[#F4F9FF]"
+                ? "bg-[#FAFAFA] text-[#0A0A0A] border border-[#F4F4F5] font-semibold"
+                : "text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#FAFAFA]"
             }`}
           >
             <DollarSign className="w-3.5 h-3.5" />
@@ -253,8 +253,8 @@ export default function StaffDashboard({ defaultTab }) {
               onClick={() => setActiveTab("my_permissions")}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "my_permissions"
-                  ? "bg-[#EEF7FF] text-[#2563EB] border border-[#C7E1FF] font-semibold"
-                  : "text-[#7188A3] hover:text-[#526B87] hover:bg-[#F4F9FF]"
+                  ? "bg-[#FAFAFA] text-[#0A0A0A] border border-[#F4F4F5] font-semibold"
+                  : "text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#FAFAFA]"
               }`}
             >
               <Shield className="w-3.5 h-3.5" />
@@ -279,11 +279,11 @@ export default function StaffDashboard({ defaultTab }) {
             <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 bg-[var(--green-50)] text-[var(--green-700)] rounded-[var(--radius-control)]">
+                  <div className="p-2 bg-[var(--panel)] text-[var(--ink)] rounded-[var(--radius-control)]">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-[var(--black)] text-sm sm:text-base">
+                    <h3 className="font-bold text-[var(--ink)] text-sm sm:text-base">
                       Daily Shift Punch Clock
                     </h3>
                     <p className="text-xs text-[var(--text-muted)]">
@@ -303,27 +303,27 @@ export default function StaffDashboard({ defaultTab }) {
 
               {/* Shift Metrics */}
               <div className="grid grid-cols-3 gap-3">
-                <div className="bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 text-center">
+                <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 text-center">
                   <span className="text-[11px] font-medium text-[var(--text-muted)] block">Check-in</span>
-                  <span className="text-sm font-bold text-[var(--black)] font-mono">
+                  <span className="text-sm font-bold text-[var(--ink)] font-mono">
                     {attendanceToday?.checkIn
                       ? new Date(attendanceToday.checkIn).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
                       : "—"}
                   </span>
                 </div>
 
-                <div className="bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 text-center">
+                <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 text-center">
                   <span className="text-[11px] font-medium text-[var(--text-muted)] block">Check-out</span>
-                  <span className="text-sm font-bold text-[var(--black)] font-mono">
+                  <span className="text-sm font-bold text-[var(--ink)] font-mono">
                     {attendanceToday?.checkOut
                       ? new Date(attendanceToday.checkOut).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
                       : "—"}
                   </span>
                 </div>
 
-                <div className="bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 text-center">
+                <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 text-center">
                   <span className="text-[11px] font-medium text-[var(--text-muted)] block">Duration</span>
-                  <span className="text-sm font-bold text-[var(--black)] font-mono">
+                  <span className="text-sm font-bold text-[var(--ink)] font-mono">
                     {isCheckedIn
                       ? `${Math.floor(elapsedMinutes / 60)}h ${elapsedMinutes % 60}m`
                       : attendanceToday?.workingHours
@@ -340,7 +340,7 @@ export default function StaffDashboard({ defaultTab }) {
                     type="button"
                     onClick={handleCheckIn}
                     disabled={punching || isShiftCompleted}
-                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[var(--ink)] hover:bg-[#0A0A0A] text-[var(--ink)] disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{punching ? "Punching..." : isShiftCompleted ? "Shift Already Completed Today" : "Punch In / Start Shift"}</span>
@@ -350,7 +350,7 @@ export default function StaffDashboard({ defaultTab }) {
                     type="button"
                     onClick={handleCheckOut}
                     disabled={punching}
-                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[#E5484D] hover:bg-[#d43f44] text-white disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[#0A0A0A] hover:bg-[#0A0A0A] text-white disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Timer className="w-4 h-4" />
                     <span>{punching ? "Punching Out..." : "Punch Out / End Shift"}</span>
@@ -361,22 +361,22 @@ export default function StaffDashboard({ defaultTab }) {
 
             {/* Attendance History */}
             <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
-              <h4 className="font-bold text-[var(--black)] text-sm">Recent Shifts (Last 7 Days)</h4>
+              <h4 className="font-bold text-[var(--ink)] text-sm">Recent Shifts (Last 7 Days)</h4>
               {attendanceHistory.length === 0 ? (
                 <p className="text-xs text-[var(--text-muted)] text-center py-6">No shift logs found for this week.</p>
               ) : (
                 <div className="divide-y divide-slate-100 border border-[var(--border)] rounded-[var(--radius-control)] overflow-hidden">
                   {attendanceHistory.map((att, idx) => (
-                    <div key={idx} className="p-3 flex items-center justify-between text-xs hover:bg-[var(--surface-soft)]">
+                    <div key={idx} className="p-3 flex items-center justify-between text-xs hover:bg-[var(--canvas)]">
                       <div>
-                        <span className="font-bold text-[var(--black)] font-mono">
+                        <span className="font-bold text-[var(--ink)] font-mono">
                           {new Date(att.date || att.createdAt).toLocaleDateString()}
                         </span>
                         <div className="text-[11px] text-[var(--text-muted)]">
                           In: {att.checkIn ? new Date(att.checkIn).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"} | Out: {att.checkOut ? new Date(att.checkOut).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"}
                         </div>
                       </div>
-                      <span className="text-[10px] font-bold text-[var(--black)]">
+                      <span className="text-[10px] font-bold text-[var(--ink)]">
                         {att.workingHours ? `${att.workingHours} hrs` : "PRESENT"}
                       </span>
                     </div>
@@ -390,30 +390,30 @@ export default function StaffDashboard({ defaultTab }) {
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
               <div className="flex items-center gap-2.5 pb-3 border-b border-[var(--border)]">
-                <div className="p-2 bg-emerald-50 text-emerald-600 rounded-[var(--radius-control)]">
+                <div className="p-2 bg-[var(--panel)] text-[var(--text-secondary)] rounded-[var(--radius-control)]">
                   <DollarSign className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-[var(--black)] text-sm">Shift Performance</h3>
+                  <h3 className="font-bold text-[var(--ink)] text-sm">Shift Performance</h3>
                   <p className="text-xs text-[var(--text-muted)]">Bills processed during your shift</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] p-3.5 space-y-1">
+                <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] p-3.5 space-y-1">
                   <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">My Invoices</span>
-                  <div className="text-xl font-bold text-[var(--black)]">{todaySalesCount}</div>
+                  <div className="text-xl font-bold text-[var(--ink)]">{todaySalesCount}</div>
                 </div>
-                <div className="bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] p-3.5 space-y-1">
+                <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] p-3.5 space-y-1">
                   <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">Total Revenue</span>
-                  <div className="text-xl font-bold text-emerald-600">₹{todaySalesTotal.toLocaleString()}</div>
+                  <div className="text-xl font-bold text-[var(--text-secondary)]">₹{todaySalesTotal.toLocaleString()}</div>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => setActiveTab("sales")}
-                className="w-full py-2.5 border border-[var(--border)] hover:bg-[var(--surface-soft)] rounded-[var(--radius-control)] text-xs font-bold text-[var(--green-700)] flex items-center justify-center gap-1.5 transition cursor-pointer"
+                className="w-full py-2.5 border border-[var(--border)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] text-xs font-bold text-[var(--ink)] flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 <span>View Full Sales Register</span>
                 <ChevronRight className="w-4 h-4" />
@@ -428,11 +428,11 @@ export default function StaffDashboard({ defaultTab }) {
         <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 bg-emerald-50 text-emerald-600 rounded-[var(--radius-control)]">
+              <div className="p-2 bg-[var(--panel)] text-[var(--text-secondary)] rounded-[var(--radius-control)]">
                 <DollarSign className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-bold text-[var(--black)] text-base">
+                <h3 className="font-bold text-[var(--ink)] text-base">
                   Personal Sales Performance Register
                 </h3>
                 <p className="text-xs text-[var(--text-muted)]">
@@ -452,15 +452,15 @@ export default function StaffDashboard({ defaultTab }) {
 
           {/* Sales Aggregate Counters */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] p-4 space-y-1">
+            <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] p-4 space-y-1">
               <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Total Bills Processed</span>
-              <div className="text-2xl font-bold text-[var(--black)]">{todaySalesCount} invoices</div>
+              <div className="text-2xl font-bold text-[var(--ink)]">{todaySalesCount} invoices</div>
               <div className="text-[11px] text-[var(--text-secondary)]">Processed through POS terminal</div>
             </div>
 
-            <div className="bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] p-4 space-y-1">
+            <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] p-4 space-y-1">
               <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Total Sales Value</span>
-              <div className="text-2xl font-bold text-emerald-600">₹{todaySalesTotal.toLocaleString()}</div>
+              <div className="text-2xl font-bold text-[var(--text-secondary)]">₹{todaySalesTotal.toLocaleString()}</div>
               <div className="text-[11px] text-[var(--text-secondary)]">Generated revenue for store</div>
             </div>
           </div>
@@ -469,7 +469,7 @@ export default function StaffDashboard({ defaultTab }) {
           {salesLoading ? (
             <p className="text-center text-xs text-[var(--text-muted)] py-10">Loading sales records…</p>
           ) : mySales.length === 0 ? (
-            <div className="text-center py-12 text-[var(--text-muted)] bg-[var(--surface-soft)] rounded-[var(--radius-panel)] border border-[var(--border)]">
+            <div className="text-center py-12 text-[var(--text-muted)] bg-[var(--canvas)] rounded-[var(--radius-panel)] border border-[var(--border)]">
               <Receipt className="w-10 h-10 mx-auto text-slate-300 mb-2" />
               <p className="text-sm font-semibold text-[var(--text-secondary)]">No personal sales recorded</p>
               <p className="text-xs text-[var(--text-muted)] mt-0.5">Bills completed at POS checkout will appear here.</p>
@@ -477,7 +477,7 @@ export default function StaffDashboard({ defaultTab }) {
           ) : (
             <div className="overflow-x-auto border border-[var(--border)] rounded-[var(--radius-control)]">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+                <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   <tr>
                     <th className="py-3 px-4">Invoice #</th>
                     <th className="py-3 px-4">Date</th>
@@ -488,18 +488,18 @@ export default function StaffDashboard({ defaultTab }) {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {mySales.map((s) => (
-                    <tr key={s.id || s._id} className="hover:bg-[var(--surface-soft)]">
-                      <td className="py-3 px-4 font-mono font-bold text-[var(--black)]">{s.invoiceNumber}</td>
+                    <tr key={s.id || s._id} className="hover:bg-[var(--canvas)]">
+                      <td className="py-3 px-4 font-mono font-bold text-[var(--ink)]">{s.invoiceNumber}</td>
                       <td className="py-3 px-4 text-[var(--text-secondary)]">{new Date(s.createdAt).toLocaleDateString()}</td>
                       <td className="py-3 px-4 text-[var(--text-secondary)]">{s.customer?.name || "Walk-in Customer"}</td>
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-block text-[10px] font-bold ${ s.paymentStatus === "PAID" ? "text-[var(--black)]" : "text-amber-700" }`}
+                          className={`inline-block text-[10px] font-bold ${ s.paymentStatus === "PAID" ? "text-[var(--ink)]" : "text-[var(--ink)]" }`}
                         >
                           {s.paymentStatus || "PAID"}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right font-bold text-[var(--black)] font-mono">
+                      <td className="py-3 px-4 text-right font-bold text-[var(--ink)] font-mono">
                         ₹{Number(s.grandTotal).toLocaleString()}
                       </td>
                     </tr>
@@ -515,11 +515,11 @@ export default function StaffDashboard({ defaultTab }) {
       {!canManageTeam && activeTab === "my_permissions" && (
         <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2.5 pb-3 border-b border-[var(--border)]">
-            <div className="p-2 bg-[var(--green-50)] text-[var(--green-700)] rounded-[var(--radius-control)]">
+            <div className="p-2 bg-[var(--panel)] text-[var(--ink)] rounded-[var(--radius-control)]">
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-[var(--black)] text-base">
+              <h3 className="font-bold text-[var(--ink)] text-base">
                 Your Assigned Role &amp; Permissions
               </h3>
               <p className="text-xs text-[var(--text-muted)]">
@@ -533,26 +533,26 @@ export default function StaffDashboard({ defaultTab }) {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2 text-xs">
-            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] space-y-1">
-              <span className="font-bold text-[var(--black)]">Billing &amp; Invoicing</span>
+            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-1">
+              <span className="font-bold text-[var(--ink)]">Billing &amp; Invoicing</span>
               <p className="text-[11px] text-[var(--text-secondary)]">Create, view, and print sales invoices</p>
-              <span className="inline-block text-[10px] font-bold text-[var(--black)] mt-1">
+              <span className="inline-block text-[10px] font-bold text-[var(--ink)] mt-1">
                 ✓ Allowed
               </span>
             </div>
 
-            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] space-y-1">
-              <span className="font-bold text-[var(--black)]">Product &amp; Price Lookup</span>
+            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-1">
+              <span className="font-bold text-[var(--ink)]">Product &amp; Price Lookup</span>
               <p className="text-[11px] text-[var(--text-secondary)]">Scan barcodes and view item prices</p>
-              <span className="inline-block text-[10px] font-bold text-[var(--black)] mt-1">
+              <span className="inline-block text-[10px] font-bold text-[var(--ink)] mt-1">
                 ✓ Allowed
               </span>
             </div>
 
-            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] space-y-1">
-              <span className="font-bold text-[var(--black)]">Customer Directory</span>
+            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-1">
+              <span className="font-bold text-[var(--ink)]">Customer Directory</span>
               <p className="text-[11px] text-[var(--text-secondary)]">Add walk-in clients during billing checkout</p>
-              <span className="inline-block text-[10px] font-bold text-[var(--black)] mt-1">
+              <span className="inline-block text-[10px] font-bold text-[var(--ink)] mt-1">
                 ✓ Allowed
               </span>
             </div>

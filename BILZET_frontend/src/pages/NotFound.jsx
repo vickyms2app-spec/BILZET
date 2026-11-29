@@ -5,17 +5,17 @@ export default function NotFound() {
   const nav = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[var(--surface-soft)] flex items-center justify-center p-6 antialiased">
+    <div className="min-h-screen bg-[var(--canvas)] flex items-center justify-center p-6 antialiased">
       <div className="max-w-md w-full bg-white rounded-[var(--radius-panel)] p-8 border border-[var(--border)] shadow-xl text-center space-y-6">
-        <div className="w-16 h-16 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-[var(--radius-panel)] bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center mx-auto">
           <AlertCircle size={32} />
         </div>
 
         <div>
-          <span className="text-xs font-mono font-bold tracking-widest text-[var(--black)] uppercase">
+          <span className="text-xs font-mono font-bold tracking-widest text-[var(--ink)] uppercase">
             Error 404
           </span>
-          <h1 className="text-2xl font-bold text-[var(--black)] tracking-tight mt-3">
+          <h1 className="text-2xl font-bold text-[var(--ink)] tracking-tight mt-3">
             Page Not Found
           </h1>
           <p className="text-xs text-[var(--text-secondary)] font-normal mt-2 leading-relaxed">

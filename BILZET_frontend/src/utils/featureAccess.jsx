@@ -434,7 +434,7 @@ export function PlanLockBadge({ requiredTier = "PRO", className = "" }) {
   const isPremium = requiredTier.toUpperCase() === "PREMIUM";
   return (
     <span
-      className={`inline-flex items-center gap-1 text-[10px] font-bold ${ isPremium ? "text-amber-700" : "text-[var(--black)]" } ${className}`}
+      className={`inline-flex items-center gap-1 text-[10px] font-bold ${ isPremium ? "text-[var(--ink)]" : "text-[var(--ink)]" } ${className}`}
     >
       <Lock size={10} />
       <span>{requiredTier.toUpperCase()}</span>
@@ -478,8 +478,8 @@ export function LockedFeatureGate({
       <div
         className={`w-12 h-12 rounded-2xl mx-auto flex items-center justify-center ${
           isPremium
-            ? "bg-amber-50 text-amber-600 border border-amber-200"
-            : "bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/30"
+            ? "bg-[var(--paper)] text-[var(--ink)] border border-[var(--ink)]"
+            : "bg-[var(--panel)] text-[var(--ink)] border border-[var(--ink)]/30"
         }`}
       >
         <Lock size={22} />

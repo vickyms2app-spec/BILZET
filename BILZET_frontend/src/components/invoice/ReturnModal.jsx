@@ -208,17 +208,17 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
       <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* â”€â”€ Modal Header â”€â”€ */}
-        <div className="px-6 py-4.5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--surface-soft)]">
+        <div className="px-6 py-4.5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--canvas)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-rose-50 text-rose-600 border border-rose-100 grid place-items-center">
+            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--ink)] border border-[var(--ink)] grid place-items-center">
               <RotateCcw size={20} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold text-[var(--black)]">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--ink)]">
                   Product Return &amp; Credit Note
                 </h2>
-                <span className="font-mono font-bold text-xs text-[var(--black)]">
+                <span className="font-mono font-bold text-xs text-[var(--ink)]">
                   {invNumber}
                 </span>
               </div>
@@ -239,7 +239,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
         {/* â”€â”€ Modal Body â”€â”€ */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1">
           {error && (
-            <div className="p-3.5 rounded-[var(--radius-panel)] bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2.5">
+            <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--paper)] border border-[var(--ink)] text-[var(--ink)] text-xs flex items-start gap-2.5">
               <AlertCircle size={16} className="shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold">Return Processing Error</p>
@@ -249,9 +249,9 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
           )}
 
           {/* Quick Actions Bar */}
-          <div className="flex items-center justify-between gap-3 bg-[var(--surface-soft)] p-3 rounded-[var(--radius-panel)] border border-[var(--border)] text-xs">
+          <div className="flex items-center justify-between gap-3 bg-[var(--canvas)] p-3 rounded-[var(--radius-panel)] border border-[var(--border)] text-xs">
             <div className="flex items-center gap-2">
-              <ShieldCheck size={16} className="text-emerald-600" />
+              <ShieldCheck size={16} className="text-[var(--text-secondary)]" />
               <span className="text-[var(--text-secondary)]">
                 GST Reversal will be calculated automatically based on product rates &amp; supply type ({isInterState ? "Inter-State / IGST" : "Intra-State / CGST + SGST"}).
               </span>
@@ -260,7 +260,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
               <button
                 type="button"
                 onClick={handleReturnAllItems}
-                className="px-2.5 py-1 text-xs font-semibold text-[var(--green-700)] hover:bg-[var(--green-50)] rounded-lg transition"
+                className="px-2.5 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--panel)] rounded-lg transition"
               >
                 Return All
               </button>
@@ -278,7 +278,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
           <div className="border border-[var(--border)] rounded-[var(--radius-panel)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[var(--surface-soft)] text-[var(--text-secondary)] font-semibold border-b border-[var(--border)] uppercase tracking-wider text-[10px]">
+                <thead className="bg-[var(--canvas)] text-[var(--text-secondary)] font-semibold border-b border-[var(--border)] uppercase tracking-wider text-[10px]">
                   <tr>
                     <th className="py-3 px-3.5">Product Description</th>
                     <th className="py-3 px-2.5 text-center">HSN/SAC</th>
@@ -286,10 +286,10 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                     <th className="py-3 px-2 text-center">GST %</th>
                     <th className="py-3 px-2 text-center">Sold</th>
                     <th className="py-3 px-2 text-center">Prev Ret.</th>
-                    <th className="py-3 px-2 text-center font-bold text-[var(--black)]">Available</th>
+                    <th className="py-3 px-2 text-center font-bold text-[var(--ink)]">Available</th>
                     <th className="py-3 px-3 text-center w-36">Return Qty</th>
                     <th className="py-3 px-3.5 text-right">Taxable Adj.</th>
-                    <th className="py-3 px-3.5 text-right font-bold text-[var(--black)]">Line Credit</th>
+                    <th className="py-3 px-3.5 text-right font-bold text-[var(--ink)]">Line Credit</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -301,9 +301,9 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                     const lineTaxableRefund = Number((lineRefund - lineTaxRefund).toFixed(2));
 
                     return (
-                      <tr key={it.id} className={retQty > 0 ? "bg-rose-50/30" : "hover:bg-[var(--surface-soft)]"}>
+                      <tr key={it.id} className={retQty > 0 ? "bg-[var(--paper)]" : "hover:bg-[var(--canvas)]"}>
                         <td className="py-3 px-3.5">
-                          <p className="font-semibold text-[var(--black)] leading-tight">{it.name}</p>
+                          <p className="font-semibold text-[var(--ink)] leading-tight">{it.name}</p>
                           {it.sku && <p className="text-[10px] text-[var(--text-muted)] font-mono mt-0.5">{it.sku}</p>}
                         </td>
                         <td className="py-3 px-2.5 text-center font-mono text-[var(--text-secondary)] text-[11px]">
@@ -321,7 +321,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                         <td className="py-3 px-2 text-center font-mono text-[var(--text-secondary)]">
                           {it.returnedQty > 0 ? `-${it.returnedQty}` : "0"}
                         </td>
-                        <td className="py-3 px-2 text-center font-mono font-bold text-emerald-600">
+                        <td className="py-3 px-2 text-center font-mono font-bold text-[var(--text-secondary)]">
                           {it.remainingQty}
                         </td>
                         <td className="py-3 px-3 text-center">
@@ -331,7 +331,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                                 type="button"
                                 onClick={() => handleQtyChange(it.id, retQty - 1, it.remainingQty)}
                                 disabled={retQty <= 0}
-                                className="w-6 h-6 rounded-md bg-[var(--surface-soft)] hover:bg-slate-200 disabled:opacity-40 text-[var(--text-secondary)] font-bold grid place-items-center text-xs"
+                                className="w-6 h-6 rounded-md bg-[var(--canvas)] hover:bg-slate-200 disabled:opacity-40 text-[var(--text-secondary)] font-bold grid place-items-center text-xs"
                               >
                                 -
                               </button>
@@ -341,13 +341,13 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                                 max={it.remainingQty}
                                 value={retQty}
                                 onChange={(e) => handleQtyChange(it.id, e.target.value, it.remainingQty)}
-                                className="w-12 h-7 text-center font-mono font-bold text-xs rounded-md border border-[var(--border)] focus:outline-none focus:ring-1 focus:ring-rose-500"
+                                className="w-12 h-7 text-center font-mono font-bold text-xs rounded-md border border-[var(--border)] focus:outline-none focus:ring-1 focus:ring-[var(--ink)]"
                               />
                               <button
                                 type="button"
                                 onClick={() => handleQtyChange(it.id, retQty + 1, it.remainingQty)}
                                 disabled={retQty >= it.remainingQty}
-                                className="w-6 h-6 rounded-md bg-[var(--surface-soft)] hover:bg-slate-200 disabled:opacity-40 text-[var(--text-secondary)] font-bold grid place-items-center text-xs"
+                                className="w-6 h-6 rounded-md bg-[var(--canvas)] hover:bg-slate-200 disabled:opacity-40 text-[var(--text-secondary)] font-bold grid place-items-center text-xs"
                               >
                                 +
                               </button>
@@ -355,7 +355,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                                 type="button"
                                 onClick={() => handleReturnAllItem(it.id, it.remainingQty)}
                                 title="Return Max"
-                                className="text-[10px] text-[var(--green-700)] font-bold ml-1 hover:underline"
+                                className="text-[10px] text-[var(--ink)] font-bold ml-1 hover:underline"
                               >
                                 Max
                               </button>
@@ -369,7 +369,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                         <td className="py-3 px-3.5 text-right font-mono text-[var(--text-secondary)]">
                           {retQty > 0 ? `₹${lineTaxableRefund.toFixed(2)}` : "—"}
                         </td>
-                        <td className="py-3 px-3.5 text-right font-mono font-bold text-rose-600">
+                        <td className="py-3 px-3.5 text-right font-mono font-bold text-[var(--ink)]">
                           {retQty > 0 ? `₹${lineRefund.toFixed(2)}` : "—"}
                         </td>
                       </tr>
@@ -387,7 +387,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
               <select
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2.5 focus:outline-none focus:ring-2 focus:ring-[var(--ink)] bg-white"
               >
                 <option value="Customer Changed Mind">Customer Changed Mind</option>
                 <option value="Defective / Damaged Item">Defective / Damaged Item</option>
@@ -402,7 +402,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                   placeholder="Enter specific reason..."
                   value={customReason}
                   onChange={(e) => setCustomReason(e.target.value)}
-                  className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2 mt-1 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2 mt-1 focus:outline-none focus:ring-1 focus:ring-[var(--ink)]"
                 />
               )}
             </div>
@@ -412,7 +412,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
               <select
                 value={refundMethod}
                 onChange={(e) => setRefundMethod(e.target.value)}
-                className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2.5 focus:outline-none focus:ring-2 focus:ring-[var(--ink)] bg-white"
               >
                 <option value="CASH">Cash Refund to Customer</option>
                 <option value="CREDIT">Store Credit / Adjust Customer Account Balance</option>
@@ -427,10 +427,10 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
           </div>
 
           {/* â”€â”€ Live Credit Note Summary Card â”€â”€ */}
-          <div className="bg-[var(--surface-soft)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 space-y-2.5">
+          <div className="bg-[var(--canvas)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 space-y-2.5">
             <div className="flex items-center justify-between pb-2 border-b border-[var(--border)] text-xs">
-              <span className="font-bold text-[var(--black)] uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                <Receipt size={15} className="text-rose-600" />
+              <span className="font-bold text-[var(--ink)] uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <Receipt size={15} className="text-[var(--ink)]" />
                 Live Credit Note &amp; GST Adjustment Calculation
               </span>
               <span className="font-mono text-[11px] font-bold text-[var(--text-secondary)]">
@@ -441,7 +441,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div className="bg-white p-2.5 rounded-[var(--radius-control)] border border-[var(--border)]">
                 <p className="text-[10px] text-[var(--text-secondary)] font-medium uppercase">Taxable Value Reversal</p>
-                <p className="font-mono font-bold text-[var(--black)] text-sm mt-0.5">
+                <p className="font-mono font-bold text-[var(--ink)] text-sm mt-0.5">
                   ₹{returnCalculations.totalTaxableReversal.toFixed(2)}
                 </p>
               </div>
@@ -450,7 +450,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                 <p className="text-[10px] text-[var(--text-secondary)] font-medium uppercase">
                   {!isInterState ? "CGST & SGST Reversal" : "IGST Reversal"}
                 </p>
-                <p className="font-mono font-bold text-amber-600 text-sm mt-0.5">
+                <p className="font-mono font-bold text-[var(--ink)] text-sm mt-0.5">
                   ₹{returnCalculations.totalGstReversal.toFixed(2)}
                 </p>
                 <p className="text-[9px] text-[var(--text-muted)] mt-0.5 font-mono">
@@ -462,14 +462,14 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
 
               <div className="bg-white p-2.5 rounded-[var(--radius-control)] border border-[var(--border)]">
                 <p className="text-[10px] text-[var(--text-secondary)] font-medium uppercase">Total Refund / Credit</p>
-                <p className="font-mono font-bold text-rose-600 text-sm mt-0.5">
+                <p className="font-mono font-bold text-[var(--ink)] text-sm mt-0.5">
                   ₹{returnCalculations.totalRefundAmount.toFixed(2)}
                 </p>
               </div>
 
               <div className="bg-white p-2.5 rounded-[var(--radius-control)] border border-[var(--border)]">
                 <p className="text-[10px] text-[var(--text-secondary)] font-medium uppercase">New Net Invoice Total</p>
-                <p className="font-mono font-bold text-[var(--black)] text-sm mt-0.5">
+                <p className="font-mono font-bold text-[var(--ink)] text-sm mt-0.5">
                   ₹{returnCalculations.newNetInvoiceTotal.toFixed(2)}
                 </p>
               </div>
@@ -478,7 +478,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
         </div>
 
         {/* â”€â”€ Modal Footer â”€â”€ */}
-        <div className="px-6 py-4 border-t border-[var(--border)] bg-[var(--surface-soft)] flex items-center justify-between">
+        <div className="px-6 py-4 border-t border-[var(--border)] bg-[var(--canvas)] flex items-center justify-between">
           <Button variant="secondary" size="sm" onClick={onClose} disabled={submitting}>
             Cancel
           </Button>

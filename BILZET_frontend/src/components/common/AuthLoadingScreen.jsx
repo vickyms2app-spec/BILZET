@@ -27,7 +27,7 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#E3E3E5",
+        background: "#F4F4F5",
         fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         padding: "16px",
       }}
@@ -41,7 +41,7 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
           textAlign: "center",
           maxWidth: "360px",
           width: "100%",
-          background: "var(--white)",
+          background: "var(--paper)",
           border: "1px solid var(--border)",
           borderRadius: "28px",
           padding: "32px 24px",
@@ -57,15 +57,15 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
             height: "36px",
             borderRadius: "50%",
             border: "3px solid var(--border)",
-            borderTopColor: "var(--green-600)",
+            borderTopColor: "var(--ink)",
             animation: "spin 0.8s linear infinite",
           }}
         />
         <style>{"@keyframes spin { to { transform: rotate(360deg); } }"}</style>
-        <p style={{ fontSize: "14px", fontWeight: "700", color: "#111318", margin: "4px 0 0" }}>
+        <p style={{ fontSize: "14px", fontWeight: "700", color: "#18181B", margin: "4px 0 0" }}>
           {message}
         </p>
-        <p style={{ fontSize: "12px", color: "#7C7F8A", margin: 0 }}>
+        <p style={{ fontSize: "12px", color: "#A1A1AA", margin: 0 }}>
           Synchronizing role profile and business data
         </p>
 
@@ -84,8 +84,8 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
               onClick={handleReload}
               style={{
                 padding: "8px 16px",
-                background: "var(--green-700)",
-                color: "#ffffff",
+                background: "var(--ink)",
+                color: "#FFFFFF",
                 border: "none",
                 borderRadius: "999px",
                 fontSize: "12px",
@@ -100,7 +100,7 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
               href="/sign-in"
               style={{
                 fontSize: "11px",
-                color: "#7C7F8A",
+                color: "#A1A1AA",
                 textDecoration: "underline",
                 marginTop: "4px",
               }}

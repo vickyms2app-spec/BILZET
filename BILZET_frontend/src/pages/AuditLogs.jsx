@@ -50,7 +50,7 @@ export default function AuditLogs() {
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center shrink-0">
             <History size={22} />
           </div>
           <div>
@@ -76,7 +76,7 @@ export default function AuditLogs() {
 
       {/* â”€â”€ Filter & Search Bar â”€â”€ */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)]">
+        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)]">
           {[
             { id: "ALL", label: "All Modules" },
             { id: "SALES", label: "Billing & Sales" },
@@ -90,8 +90,8 @@ export default function AuditLogs() {
               onClick={() => setFilterModule(m.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
                 filterModule === m.id
-                  ? "bg-white text-[var(--black)] font-bold"
-                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
+                  ? "bg-white text-[var(--ink)] font-bold"
+                  : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
               }`}
             >
               {m.label}
@@ -111,7 +111,7 @@ export default function AuditLogs() {
       {/* â”€â”€ Audit Logs Feed â”€â”€ */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3">
-          <RefreshCw size={24} className="animate-spin text-[var(--black)]" />
+          <RefreshCw size={24} className="animate-spin text-[var(--ink)]" />
           <p className="text-xs text-[var(--text-secondary)]">Querying security audit logs…</p>
         </div>
       ) : (
@@ -119,7 +119,7 @@ export default function AuditLogs() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+                <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   <th className="py-3 px-4">Timestamp</th>
                   <th className="py-3 px-4">Operator / User</th>
                   <th className="py-3 px-4">Module</th>
@@ -137,16 +137,16 @@ export default function AuditLogs() {
                   </tr>
                 ) : (
                   filteredLogs.map((log) => (
-                    <tr key={log.id} className="hover:bg-[var(--surface-soft)] transition">
+                    <tr key={log.id} className="hover:bg-[var(--canvas)] transition">
                       <td className="py-3 px-4 font-mono text-[var(--text-secondary)] whitespace-nowrap">
                         {new Date(log.createdAt).toLocaleString()}
                       </td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-[var(--surface-soft)] text-[var(--text-secondary)] font-bold flex items-center justify-center text-[10px]">
+                          <div className="w-6 h-6 rounded-full bg-[var(--canvas)] text-[var(--text-secondary)] font-bold flex items-center justify-center text-[10px]">
                             {(log.userName || "U").charAt(0).toUpperCase()}
                           </div>
-                          <span className="font-semibold text-[var(--black)]">
+                          <span className="font-semibold text-[var(--ink)]">
                             {log.userName || log.user?.name || "System"}
                           </span>
                         </div>

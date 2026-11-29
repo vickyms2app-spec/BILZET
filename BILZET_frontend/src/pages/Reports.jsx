@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   reportsApi,
   settingsApi,
@@ -85,7 +85,7 @@ const REPORT_CATEGORIES = [
     description:
       "Comprehensive revenue analysis, daily/weekly turnover velocity, customer purchasing patterns, and product sales.",
     badge: "6 Sub-Reports",
-    accentColor: "var(--green-600)",
+    accentColor: "var(--ink)",
     subReports: [
       { id: "daily", name: "Daily Sales", desc: "Day-to-day revenue and invoice volume breakdowns" },
       { id: "weekly", name: "Weekly Sales", desc: "Weekly revenue performance and order cadence" },
@@ -102,7 +102,7 @@ const REPORT_CATEGORIES = [
     description:
       "Real-time income statements, cost of goods sold (COGS), operating expenditures, gross profit, and net profit margins.",
     badge: "5 Sub-Reports",
-    accentColor: "#10B981",
+    accentColor: "#0A0A0A",
     subReports: [
       { id: "income", name: "Total Income", desc: "Gross collections, retail billing, and miscellaneous receipts" },
       { id: "expenses", name: "Operating Expenses", desc: "Rent, staff salaries, utilities, logistics, and store overheads" },
@@ -118,7 +118,7 @@ const REPORT_CATEGORIES = [
     description:
       "Accounts receivable (Khata), accounts payable, customer payment dues, collection ratios, and liquid cash flow.",
     badge: "5 Sub-Reports",
-    accentColor: "#3B82F6",
+    accentColor: "#0A0A0A",
     subReports: [
       { id: "receivables", name: "Accounts Receivable", desc: "Pending customer Khata balances and overdue invoices" },
       { id: "payables", name: "Accounts Payable", desc: "Outstanding vendor purchase bills and supplier credit terms" },
@@ -134,7 +134,7 @@ const REPORT_CATEGORIES = [
     description:
       "Output tax liabilities, Input Tax Credit (ITC) from vendor bills, GSTR-1, GSTR-3B statutory readiness, and tax slabs.",
     badge: "6 Sub-Reports",
-    accentColor: "#6366F1",
+    accentColor: "#0A0A0A",
     subReports: [
       { id: "gst_collected", name: "GST Collected", desc: "Output CGST, SGST, and IGST collected across all sales bills" },
       { id: "itc", name: "Input Tax Credit (ITC)", desc: "Verified input tax credits available from purchases and expenses" },
@@ -151,7 +151,7 @@ const REPORT_CATEGORIES = [
     description:
       "Live catalog valuation, stock movement history, godown distribution, low-stock warnings, and purchase/sales counts.",
     badge: "6 Sub-Reports",
-    accentColor: "#F59E0B",
+    accentColor: "#0A0A0A",
     subReports: [
       { id: "valuation", name: "Stock Valuation", desc: "Current stock value computed via FIFO / purchase cost methodology" },
       { id: "movement", name: "Stock Movement", desc: "Inventory in, out, internal godown transfers, and shrinkage write-offs" },
@@ -168,7 +168,7 @@ const REPORT_CATEGORIES = [
     description:
       "Full audit trail of sales invoices, purchase bills, debit/credit notes, cancelled vouchers, and payment histories.",
     badge: "5 Sub-Reports",
-    accentColor: "#8B5CF6",
+    accentColor: "#0A0A0A",
     subReports: [
       { id: "invoices", name: "Invoice History", desc: "Complete log of tax invoices, POS receipts, and cash memos" },
       { id: "purchases", name: "Purchase History", desc: "Vendor invoices, purchase orders, and good receipt notes (GRN)" },
@@ -834,28 +834,28 @@ export default function Reports() {
   };
 
   return (
-    <div className="w-full max-w-full text-[var(--black)] space-y-6 font-sans antialiased selection:bg-[var(--green-600)] selection:text-[var(--green-800)] min-w-0 pb-12">
+    <div className="w-full max-w-full text-[var(--ink)] space-y-6 font-sans antialiased selection:bg-[var(--ink)] selection:text-[var(--hover-ink)] min-w-0 pb-12">
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PAGE HEADER: BREADCRUMBS, TITLE, ACTIONS & PRESETS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-5 min-w-0">
+      <section className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-5 min-w-0">
         {/* Breadcrumb if inside category drill-down */}
         {activeCategory && (
           <div className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
             <button
               type="button"
               onClick={handleBackToHub}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] font-bold transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] font-bold transition cursor-pointer"
             >
               <ArrowLeft size={13} />
               <span>Back to Report Categories</span>
             </button>
             <span>/</span>
-            <span className="font-bold text-[var(--black)]">{currentCategoryObj?.name}</span>
+            <span className="font-bold text-[var(--ink)]">{currentCategoryObj?.name}</span>
             {activeSubReport && (
               <>
                 <span>/</span>
-                <span className="text-[#1A5CFF] font-semibold">
+                <span className="text-[#0A0A0A] font-semibold">
                   {currentCategoryObj?.subReports.find((s) => s.id === activeSubReport)?.name}
                 </span>
               </>
@@ -867,17 +867,17 @@ export default function Reports() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--black)]">
-                <BarChart3 size={13} className="text-[var(--black)]" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink)]">
+                <BarChart3 size={13} className="text-[var(--ink)]" />
                 <span>BILZET Enterprise Analytics</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--black)]">
-                <span className="w-2 h-2 rounded-full bg-[var(--green-600)] animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink)]">
+                <span className="w-2 h-2 rounded-full bg-[var(--ink)] animate-pulse" />
                 <span>Period: {dateRange.displayPeriod}</span>
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--black)] tracking-tight tabular-nums">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight tabular-nums">
               {activeCategory ? currentCategoryObj?.name : "Reports & Analytics"}
             </h1>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-medium max-w-2xl">
@@ -937,7 +937,7 @@ export default function Reports() {
         {/* Date Filter Presets Row */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)]">
-            <Filter size={14} className="text-[var(--black)]" />
+            <Filter size={14} className="text-[var(--ink)]" />
             <span>Date Range:</span>
           </div>
 
@@ -949,8 +949,8 @@ export default function Reports() {
                 onClick={() => setSelectedPreset(preset.key)}
                 className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   selectedPreset === preset.key
-                    ? "bg-[var(--green-700)] text-[var(--white)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--white)]"
+                    ? "bg-[var(--ink)] text-[var(--paper)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--paper)]"
                 }`}
               >
                 {preset.label}
@@ -968,7 +968,7 @@ export default function Reports() {
                 type="date"
                 value={customStartDate}
                 onChange={(e) => setCustomStartDate(e.target.value)}
-                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--black)] focus:outline-none focus:border-[#111318]"
+                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--ink)] focus:outline-none focus:border-[#18181B]"
               />
             </div>
             <div className="flex items-center gap-2 text-xs">
@@ -977,7 +977,7 @@ export default function Reports() {
                 type="date"
                 value={customEndDate}
                 onChange={(e) => setCustomEndDate(e.target.value)}
-                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--black)] focus:outline-none focus:border-[#111318]"
+                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--ink)] focus:outline-none focus:border-[#18181B]"
               />
             </div>
             <span className="text-[11px] text-[var(--text-secondary)] italic">
@@ -996,7 +996,7 @@ export default function Reports() {
                 value={categorySearchQuery}
                 onChange={(e) => setCategorySearchQuery(e.target.value)}
                 placeholder="Search report categories or sub-reports..."
-                className="w-full pl-9 pr-4 py-2 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
+                className="w-full pl-9 pr-4 py-2 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#18181B] text-[var(--ink)]"
               />
             </div>
           </div>
@@ -1008,14 +1008,14 @@ export default function Reports() {
         <div
           className={`p-3.5 rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2.5 border ${
             pdfFeedback.type === "success"
-              ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
-              : "bg-[var(--red-50)] text-[var(--red-600)] border-[#E5484D]/30"
+              ? "bg-[var(--panel)] text-[var(--hover-ink)] border-[var(--ink)]/30"
+              : "bg-[var(--paper)] text-[var(--ink)] border-[#0A0A0A]/30"
           }`}
         >
           {pdfFeedback.type === "success" ? (
-            <CheckCircle2 size={16} className="text-[var(--green-800)] shrink-0" />
+            <CheckCircle2 size={16} className="text-[var(--hover-ink)] shrink-0" />
           ) : (
-            <AlertCircle size={16} className="text-[var(--red-600)] shrink-0" />
+            <AlertCircle size={16} className="text-[var(--ink)] shrink-0" />
           )}
           <span>{pdfFeedback.message}</span>
         </div>
@@ -1027,7 +1027,7 @@ export default function Reports() {
       {!activeCategory && (
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--black)] tabular-nums">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--ink)] tabular-nums">
               Report Categories
             </h2>
             <span className="text-xs font-semibold text-[var(--text-secondary)]">
@@ -1042,23 +1042,23 @@ export default function Reports() {
                 <div
                   key={cat.id}
                   onClick={() => handleOpenCategory(cat.id)}
-                  className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6  hover: transition-all flex flex-col justify-between space-y-5 cursor-pointer group hover:border-[#111318]"
+                  className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6  hover: transition-all flex flex-col justify-between space-y-5 cursor-pointer group hover:border-[#18181B]"
                 >
                   <div className="space-y-4">
                     {/* Header: Icon, Category Name, Sub-report badge */}
                     <div className="flex items-start justify-between gap-3">
-                      <div className="w-12 h-12 rounded-[var(--radius-control)] bg-white text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-bold group-hover:bg-[var(--green-700)] group-hover:text-[var(--green-600)] transition-colors">
+                      <div className="w-12 h-12 rounded-[var(--radius-control)] bg-white text-[var(--ink)] border border-[var(--border)] flex items-center justify-center font-bold group-hover:bg-[var(--ink)] group-hover:text-[var(--ink)] transition-colors">
                         <Icon size={22} />
                       </div>
-                      <span className="text-[11px] font-bold text-[var(--black)]">
+                      <span className="text-[11px] font-bold text-[var(--ink)]">
                         {cat.badge}
                       </span>
                     </div>
 
                     <div className="space-y-1">
-                      <h3 className="text-lg font-bold text-[var(--black)] tabular-nums group-hover:text-[#1A5CFF] transition-colors flex items-center justify-between">
+                      <h3 className="text-lg font-bold text-[var(--ink)] tabular-nums group-hover:text-[#0A0A0A] transition-colors flex items-center justify-between">
                         <span>{cat.name}</span>
-                        <ArrowUpRight size={18} className="text-[var(--text-secondary)] group-hover:text-[#1A5CFF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight size={18} className="text-[var(--text-secondary)] group-hover:text-[#0A0A0A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </h3>
                       <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                         {cat.description}
@@ -1070,37 +1070,37 @@ export default function Reports() {
                       {cat.id === "sales" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Turnover:</span>
-                          <span className="font-bold text-[var(--black)]">₹{totalRevenue.toLocaleString("en-IN")}</span>
+                          <span className="font-bold text-[var(--ink)]">₹{totalRevenue.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "profit_loss" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Net Margin:</span>
-                          <span className="font-bold text-[var(--black)]">{grossMargin}% Yield</span>
+                          <span className="font-bold text-[var(--ink)]">{grossMargin}% Yield</span>
                         </div>
                       )}
                       {cat.id === "financial" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Receivables:</span>
-                          <span className="font-bold text-[var(--red-600)]">₹{totalPending.toLocaleString("en-IN")}</span>
+                          <span className="font-bold text-[var(--ink)]">₹{totalPending.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "gst" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Net GST Due:</span>
-                          <span className="font-bold text-[var(--black)]">₹{netGstPayable.toLocaleString("en-IN")}</span>
+                          <span className="font-bold text-[var(--ink)]">₹{netGstPayable.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "inventory" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Valuation:</span>
-                          <span className="font-bold text-[var(--black)]">₹{inventoryValuation.toLocaleString("en-IN")}</span>
+                          <span className="font-bold text-[var(--ink)]">₹{inventoryValuation.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "transactions" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Audit Entries:</span>
-                          <span className="font-bold text-[var(--black)]">{totalInvoices + (purchasesList.length || 38)} Records</span>
+                          <span className="font-bold text-[var(--ink)]">{totalInvoices + (purchasesList.length || 38)} Records</span>
                         </div>
                       )}
                     </div>
@@ -1119,7 +1119,7 @@ export default function Reports() {
                               e.stopPropagation();
                               handleOpenCategory(cat.id, sub.id);
                             }}
-                            className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white hover:bg-[var(--green-700)] hover:text-white text-[var(--text-secondary)] border border-[var(--border)] transition cursor-pointer"
+                            className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white hover:bg-[var(--ink)] hover:text-white text-[var(--text-secondary)] border border-[var(--border)] transition cursor-pointer"
                           >
                             {sub.name}
                           </button>
@@ -1128,7 +1128,7 @@ export default function Reports() {
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--black)] group-hover:text-[#1A5CFF]">
+                  <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--ink)] group-hover:text-[#0A0A0A]">
                     <span>Open Category Suite</span>
                     <span>→</span>
                   </div>
@@ -1151,10 +1151,10 @@ export default function Reports() {
               return (
                 <div
                   key={idx}
-                  className="bg-[var(--white)] rounded-[var(--radius-panel)] p-5 sm:p-6 border border-[var(--border)]  hover: transition-all space-y-4 relative overflow-hidden group"
+                  className="bg-[var(--paper)] rounded-[var(--radius-panel)] p-5 sm:p-6 border border-[var(--border)]  hover: transition-all space-y-4 relative overflow-hidden group"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[var(--radius-control)] bg-white text-[var(--black)] flex items-center justify-center font-bold border border-[var(--border)]">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[var(--radius-control)] bg-white text-[var(--ink)] flex items-center justify-center font-bold border border-[var(--border)]">
                       <Icon size={20} />
                     </div>
                   </div>
@@ -1163,7 +1163,7 @@ export default function Reports() {
                     <p className="text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                       {kpi.label}
                     </p>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--black)] tabular-nums tracking-tight">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tabular-nums tracking-tight">
                       {kpi.value}
                     </h3>
                   </div>
@@ -1173,7 +1173,7 @@ export default function Reports() {
           </div>
 
           {/* Sub-Report Tabs Bar */}
-          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-3 sm:p-4  flex items-center gap-2 overflow-x-auto scrollbar-none">
+          <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-3 sm:p-4  flex items-center gap-2 overflow-x-auto scrollbar-none">
             {currentCategoryObj?.subReports.map((sub) => {
               const isSelected = activeSubReport === sub.id;
               return (
@@ -1186,8 +1186,8 @@ export default function Reports() {
                   }}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? "bg-[var(--green-700)] text-[var(--white)]"
-                      : "bg-white text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] border border-[var(--border)]"
+                      ? "bg-[var(--ink)] text-[var(--paper)]"
+                      : "bg-white text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] border border-[var(--border)]"
                   }`}
                 >
                   {sub.name}
@@ -1197,14 +1197,14 @@ export default function Reports() {
           </div>
 
           {/* Interactive Category Chart */}
-          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
+          <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-lg sm:text-xl font-bold text-[var(--black)] tabular-nums">
+                  <h2 className="text-lg sm:text-xl font-bold text-[var(--ink)] tabular-nums">
                     {currentCategoryObj?.name} Analytics Visualization
                   </h2>
-                  <span className="text-[10px] font-bold text-[var(--black)]">
+                  <span className="text-[10px] font-bold text-[var(--ink)]">
                     Live Synced
                   </span>
                 </div>
@@ -1217,32 +1217,32 @@ export default function Reports() {
             <div className="h-72 sm:h-80 w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={trendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7E5" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E4E4E7" />
                   <XAxis
                     dataKey="time"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#7C7F8A", fontSize: 11, fontWeight: 500 }}
+                    tick={{ fill: "#71717A", fontSize: 11, fontWeight: 500 }}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#7C7F8A", fontSize: 11, fontWeight: 500 }}
+                    tick={{ fill: "#71717A", fontSize: 11, fontWeight: 500 }}
                     tickFormatter={(v) => `₹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
                   />
                   <Tooltip
                     content={({ active, payload, label }) => {
                       if (!active || !payload || !payload.length) return null;
                       return (
-                        <div className="bg-[var(--green-700)] text-[var(--white)] rounded-[var(--radius-control)] p-3 shadow-xl border border-[#232733] text-xs space-y-1.5 min-w-[160px]">
-                          <p className="font-bold text-white border-b border-white/10 pb-1">{label}</p>
+                        <div className="bg-[var(--paper)] text-[var(--ink)] rounded-[var(--radius-panel)] p-3 shadow-[var(--shadow-overlay)] border border-[var(--border)] text-xs space-y-1.5 min-w-[160px]">
+                          <p className="font-semibold text-[var(--ink)] border-b border-[var(--border)] pb-1">{label}</p>
                           {payload.map((entry, idx) => (
                             <div key={idx} className="flex items-center justify-between gap-3">
-                              <span className="flex items-center gap-1.5 text-[var(--text-muted)]">
-                                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color }} />
+                              <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
+                                <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: entry.color }} />
                                 {entry.name.charAt(0).toUpperCase() + entry.name.slice(1)}
                               </span>
-                              <span className="font-bold font-mono text-[var(--green-600)]">
+                              <span className="font-semibold tabular-nums text-[var(--ink)]">
                                 ₹{Number(entry.value).toLocaleString("en-IN")}
                               </span>
                             </div>
@@ -1254,25 +1254,28 @@ export default function Reports() {
                   <Bar
                     dataKey="sales"
                     name="sales"
-                    fill="#16A34A"
-                    radius={[6, 6, 0, 0]}
+                    fill="#D4D4D8"
+                    stroke="#0A0A0A"
+                    strokeWidth={1}
+                    radius={[4, 4, 0, 0]}
                     barSize={24}
                   />
                   <Line
                     type="monotone"
                     dataKey="expenses"
                     name="expenses"
-                    stroke="#0A0A0A"
+                    stroke="#52525B"
                     strokeWidth={2}
-                    dot={{ r: 4, fill: "#111318", stroke: "#FFFFFF", strokeWidth: 2 }}
+                    strokeDasharray="5 4"
+                    dot={{ r: 3.5, fill: "#52525B", stroke: "#FFFFFF", strokeWidth: 2 }}
                   />
                   <Line
                     type="monotone"
                     dataKey="profit"
                     name="profit"
-                    stroke="#15803D"
+                    stroke="#0A0A0A"
                     strokeWidth={2}
-                    dot={{ r: 4, fill: "#10B981", stroke: "#FFFFFF", strokeWidth: 2 }}
+                    dot={{ r: 4, fill: "#0A0A0A", stroke: "#FFFFFF", strokeWidth: 2 }}
                   />
                 </ComposedChart>
               </ResponsiveContainer>
@@ -1280,10 +1283,10 @@ export default function Reports() {
           </div>
 
           {/* Detailed Data Table */}
-          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-5 min-w-0">
+          <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-5 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <h3 className="text-base sm:text-lg font-bold text-[var(--black)] tabular-nums">
+                <h3 className="text-base sm:text-lg font-bold text-[var(--ink)] tabular-nums">
                   Detailed Report Audit Table
                 </h3>
                 <p className="text-xs text-[var(--text-secondary)]">
@@ -1302,7 +1305,7 @@ export default function Reports() {
                     setCurrentPage(1);
                   }}
                   placeholder="Filter records..."
-                  className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
+                  className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#18181B] text-[var(--ink)]"
                 />
               </div>
             </div>
@@ -1310,10 +1313,10 @@ export default function Reports() {
             {/* Table */}
             <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)] bg-white">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[var(--surface-soft)] text-[var(--text-secondary)] font-bold uppercase tracking-wider text-[10px] border-b border-[var(--border)]">
+                <thead className="bg-[var(--canvas)] text-[var(--text-secondary)] font-bold uppercase tracking-wider text-[10px] border-b border-[var(--border)]">
                   <tr>
                     <th
-                      className="py-3 px-4 cursor-pointer hover:text-[var(--black)]"
+                      className="py-3 px-4 cursor-pointer hover:text-[var(--ink)]"
                       onClick={() => {
                         setTableSortField("col1");
                         setTableSortAsc(!tableSortAsc);
@@ -1335,7 +1338,7 @@ export default function Reports() {
                     </th>
                     <th className="py-3 px-4">Status</th>
                     <th
-                      className="py-3 px-4 text-right cursor-pointer hover:text-[var(--black)]"
+                      className="py-3 px-4 text-right cursor-pointer hover:text-[var(--ink)]"
                       onClick={() => {
                         setTableSortField("col7");
                         setTableSortAsc(!tableSortAsc);
@@ -1354,28 +1357,28 @@ export default function Reports() {
                       <td colSpan={6} className="py-10 text-center text-xs text-[var(--text-secondary)]">
                         <div className="flex flex-col items-center justify-center gap-1.5">
                           <FileText size={20} className="text-[var(--text-muted)]" />
-                          <p className="font-semibold text-[var(--black)]">No records match the active query</p>
+                          <p className="font-semibold text-[var(--ink)]">No records match the active query</p>
                           <p className="text-[11px] text-[var(--text-secondary)]">Try adjusting your search filter or date range.</p>
                         </div>
                       </td>
                     </tr>
                   ) : (
                     paginatedRows.map((row) => (
-                      <tr key={row.id} className="hover:bg-[var(--surface-soft)] transition">
-                        <td className="py-3.5 px-4 font-bold text-[var(--black)]">
+                      <tr key={row.id} className="hover:bg-[var(--canvas)] transition">
+                        <td className="py-3.5 px-4 font-bold text-[var(--ink)]">
                           {row.col1}
                         </td>
                         <td className="py-3.5 px-4 text-[var(--text-secondary)]">{row.col2}</td>
-                        <td className="py-3.5 px-4 font-medium text-[var(--black)]">{row.col3}</td>
+                        <td className="py-3.5 px-4 font-medium text-[var(--ink)]">{row.col3}</td>
                         <td className="py-3.5 px-4 text-[var(--text-secondary)]">{row.col4}</td>
                         <td className="py-3.5 px-4">
                           <span
-                            className={`inline-flex items-center gap-1 text-[10px] font-bold ${ row.col5 === "PAID" || row.col5 === "SETTLED" || row.col5 === "IN STOCK" || row.col5 === "RECONCILED" ? "text-[var(--black)]" : row.col5 === "UNPAID" || row.col5 === "DUE" || row.col5 === "OVERDUE" || row.col5 === "LOW STOCK" ? "text-[var(--red-600)]" : "text-[var(--black)]" }`}
+                            className={`inline-flex items-center gap-1 text-[10px] font-bold ${ row.col5 === "PAID" || row.col5 === "SETTLED" || row.col5 === "IN STOCK" || row.col5 === "RECONCILED" ? "text-[var(--ink)]" : row.col5 === "UNPAID" || row.col5 === "DUE" || row.col5 === "OVERDUE" || row.col5 === "LOW STOCK" ? "text-[var(--ink)]" : "text-[var(--ink)]" }`}
                           >
                             {row.col5}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono font-bold text-[var(--black)] text-sm">
+                        <td className="py-3.5 px-4 text-right font-mono font-bold text-[var(--ink)] text-sm">
                           ₹{Number(row.col7 || 0).toLocaleString("en-IN")}
                         </td>
                       </tr>
@@ -1398,18 +1401,18 @@ export default function Reports() {
                     type="button"
                     disabled={currentPage <= 1}
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    className="p-1.5 rounded-full bg-white hover:bg-[var(--surface-soft)] border border-[var(--border)] disabled:opacity-40 cursor-pointer"
+                    className="p-1.5 rounded-full bg-white hover:bg-[var(--canvas)] border border-[var(--border)] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft size={14} />
                   </button>
-                  <span className="font-semibold text-[var(--black)]">
+                  <span className="font-semibold text-[var(--ink)]">
                     Page {currentPage} of {totalPages}
                   </span>
                   <button
                     type="button"
                     disabled={currentPage >= totalPages}
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                    className="p-1.5 rounded-full bg-white hover:bg-[var(--surface-soft)] border border-[var(--border)] disabled:opacity-40 cursor-pointer"
+                    className="p-1.5 rounded-full bg-white hover:bg-[var(--canvas)] border border-[var(--border)] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronRight size={14} />
                   </button>

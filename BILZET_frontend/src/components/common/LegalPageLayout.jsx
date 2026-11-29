@@ -15,14 +15,14 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#E3E3E5] text-[var(--black)] antialiased font-sans">
+    <div className="min-h-screen flex flex-col bg-[#F4F4F5] text-[var(--ink)] antialiased font-sans">
       {/* Top Bar */}
-      <header className="h-16 bg-[var(--surface-soft)] border-b border-[#D8D9DE] px-4 sm:px-8 flex items-center justify-between">
+      <header className="h-16 bg-[var(--canvas)] border-b border-[#F4F4F5] px-4 sm:px-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[var(--white)] border border-[var(--border)] text-xs font-semibold text-[var(--black)] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[var(--paper)] border border-[var(--border)] text-xs font-semibold text-[var(--ink)] transition cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Back</span>
@@ -41,8 +41,8 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
                 to={tab.path}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
                   active
-                    ? "bg-[#111318] text-white"
-                    : "bg-white text-[#636674] hover:text-[var(--black)] border border-[var(--border)]"
+                    ? "bg-[#18181B] text-white"
+                    : "bg-white text-[#71717A] hover:text-[var(--ink)] border border-[var(--border)]"
                 }`}
               >
                 {tab.label}
@@ -56,11 +56,11 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-6 sm:p-10 space-y-6">
           <div className="border-b border-[var(--border)] pb-5 space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--green-100)] text-[var(--green-800)] text-[11px] font-bold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--panel)] text-[var(--hover-ink)] text-[11px] font-bold">
               <ShieldCheck size={13} />
               <span>BILZET Legal &amp; Compliance</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--black)] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
               {title}
             </h1>
             <p className="text-xs text-[var(--text-secondary)]">
@@ -68,30 +68,30 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
             </p>
           </div>
 
-          <div className="space-y-5 text-sm text-[#3A3D47] leading-relaxed">
+          <div className="space-y-5 text-sm text-[#71717A] leading-relaxed">
             {children}
           </div>
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="bg-[var(--surface-soft)] border-t border-[#D8D9DE] px-4 sm:px-8 py-4">
+      <footer className="bg-[var(--canvas)] border-t border-[#F4F4F5] px-4 sm:px-8 py-4">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
           <span>&copy; {new Date().getFullYear()} Garden Greens Private Limited (BILZET). All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-4 font-medium">
-            <Link to="/about-us" className="hover:text-[var(--black)] transition">
+            <Link to="/about-us" className="hover:text-[var(--ink)] transition">
               About Us
             </Link>
-            <Link to="/contact-us" className="hover:text-[var(--black)] transition">
+            <Link to="/contact-us" className="hover:text-[var(--ink)] transition">
               Contact Us
             </Link>
-            <Link to="/privacy-policy" className="hover:text-[var(--black)] transition">
+            <Link to="/privacy-policy" className="hover:text-[var(--ink)] transition">
               Privacy Policy
             </Link>
-            <Link to="/terms-and-conditions" className="hover:text-[var(--black)] transition">
+            <Link to="/terms-and-conditions" className="hover:text-[var(--ink)] transition">
               Terms &amp; Conditions
             </Link>
-            <Link to="/refund-policy" className="hover:text-[var(--black)] transition">
+            <Link to="/refund-policy" className="hover:text-[var(--ink)] transition">
               Refund &amp; Cancellation Policy
             </Link>
           </div>
