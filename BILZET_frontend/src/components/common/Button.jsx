@@ -50,59 +50,59 @@ import {
 export const CIRCLE_VARIANTS = {
   primary: {
     circle:
-      "bg-[#12151C] text-[#5BF07B] border border-[#12151C] shadow-2xs group-hover:bg-black group-hover:text-white",
-    activeCircle: "bg-[#5BF07B] text-[#0E2A16] border-[#5BF07B]",
-    border: "border-[#E7E8EC] hover:border-[#111318]",
-    bg: "bg-white hover:bg-[#F6F6F8] active:bg-[#FAFAFB]",
+      "bg-[var(--green-700)] text-[var(--white)] border border-[var(--green-700)] group-hover:bg-[var(--green-800)]",
+    activeCircle: "bg-[var(--green-800)] text-[var(--white)] border-[var(--green-800)]",
+    border: "border-[var(--green-700)] hover:border-[var(--green-800)]",
+    bg: "bg-[var(--green-700)] text-[var(--white)] hover:bg-[var(--green-800)]",
   },
   success: {
     circle:
-      "bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40 shadow-2xs group-hover:bg-[#5BF07B] group-hover:text-[#0E2A16]",
-    activeCircle: "bg-[#5BF07B] text-[#0E2A16] border-[#5BF07B]",
-    border: "border-[#E7E8EC] hover:border-[#5BF07B]",
-    bg: "bg-white hover:bg-[#FAFAFB] active:bg-[#F6F6F8]",
+      "bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 group-hover:bg-[var(--green-700)] group-hover:text-[var(--white)]",
+    activeCircle: "bg-[var(--green-700)] text-[var(--white)] border-[var(--green-700)]",
+    border: "border-[var(--border)] hover:border-[var(--green-600)]",
+    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--green-50)]",
   },
   danger: {
     circle:
-      "bg-[#FBD3D3] text-[#E5484D] border border-[#E5484D]/30 shadow-2xs group-hover:bg-[#E5484D] group-hover:text-white",
-    activeCircle: "bg-[#E5484D] text-white border-[#E5484D]",
-    border: "border-[#E7E8EC] hover:border-[#E5484D]",
-    bg: "bg-white hover:bg-[#FAFAFB] active:bg-[#F6F6F8]",
+      "bg-[var(--red-50)] text-[var(--red-600)] border border-[var(--red-200)] group-hover:bg-[var(--red-600)] group-hover:text-[var(--white)]",
+    activeCircle: "bg-[var(--red-600)] text-[var(--white)] border-[var(--red-600)]",
+    border: "border-[var(--border)] hover:border-[var(--red-600)]",
+    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--red-50)]",
   },
   warning: {
     circle:
-      "bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] shadow-2xs group-hover:bg-[#F59E0B] group-hover:text-white",
-    activeCircle: "bg-[#F59E0B] text-white border-[#D97706]",
-    border: "border-[#E7E8EC] hover:border-[#F59E0B]",
-    bg: "bg-white hover:bg-[#FAFAFB] active:bg-[#F6F6F8]",
+      "bg-[var(--amber-50)] text-[var(--amber-700)] border border-[var(--amber-200)] group-hover:bg-[var(--amber-700)] group-hover:text-[var(--white)]",
+    activeCircle: "bg-[var(--amber-700)] text-[var(--white)] border-[var(--amber-700)]",
+    border: "border-[var(--border)] hover:border-[var(--amber-700)]",
+    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--amber-50)]",
   },
   info: {
     circle:
-      "bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] shadow-2xs group-hover:bg-[#12151C] group-hover:text-white",
-    activeCircle: "bg-[#12151C] text-white border-[#12151C]",
-    border: "border-[#E7E8EC] hover:border-[#111318]",
-    bg: "bg-white hover:bg-[#FAFAFB] active:bg-[#F6F6F8]",
+      "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] group-hover:bg-[var(--black)] group-hover:text-[var(--white)]",
+    activeCircle: "bg-[var(--black)] text-[var(--white)] border-[var(--black)]",
+    border: "border-[var(--border)] hover:border-[var(--border-strong)]",
+    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--surface-soft)]",
   },
   neutral: {
     circle:
-      "bg-[#E7E8EC] text-[#111318] border border-[#E7E8EC] shadow-2xs group-hover:bg-[#12151C] group-hover:text-white",
-    activeCircle: "bg-[#12151C] text-white border-[#12151C]",
-    border: "border-[#E7E8EC] hover:border-[#111318]",
-    bg: "bg-white hover:bg-[#FAFAFB] active:bg-[#F6F6F8]",
+      "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] group-hover:bg-[var(--black)] group-hover:text-[var(--white)]",
+    activeCircle: "bg-[var(--black)] text-[var(--white)] border-[var(--black)]",
+    border: "border-[var(--border)] hover:border-[var(--border-strong)]",
+    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--surface-soft)]",
   },
   secondary: {
     circle:
-      "bg-[#E7E8EC] text-[#7C7F8A] border border-[#E7E8EC] shadow-2xs group-hover:bg-[#12151C] group-hover:text-white",
-    activeCircle: "bg-[#12151C] text-white border-[#12151C]",
-    border: "border-[#E7E8EC] hover:border-[#111318]",
-    bg: "bg-white hover:bg-[#FAFAFB] active:bg-[#F6F6F8]",
+      "bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)] group-hover:bg-[var(--black)] group-hover:text-[var(--white)]",
+    activeCircle: "bg-[var(--black)] text-[var(--white)] border-[var(--black)]",
+    border: "border-[var(--border)] hover:border-[var(--border-strong)]",
+    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--surface-soft)]",
   },
   outline: {
     circle:
-      "bg-[#12151C] text-[#5BF07B] border border-[#12151C] shadow-2xs group-hover:bg-black group-hover:text-white",
-    activeCircle: "bg-[#5BF07B] text-[#0E2A16] border-[#5BF07B]",
-    border: "border-[#E7E8EC] hover:border-[#111318]",
-    bg: "bg-white hover:bg-[#F6F6F8] active:bg-[#FAFAFB]",
+      "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] group-hover:bg-[var(--green-700)] group-hover:text-[var(--white)]",
+    activeCircle: "bg-[var(--green-700)] text-[var(--white)] border-[var(--green-700)]",
+    border: "border-[var(--border)] hover:border-[var(--border-strong)]",
+    bg: "bg-[var(--white)] text-[var(--black)] hover:bg-[var(--surface-soft)]",
   },
 };
 
@@ -134,24 +134,24 @@ const Button = forwardRef(function Button(
   // Size hierarchy
   const sizeClasses = {
     xs: {
-      btn: "h-[28px] min-h-[28px] pl-1 pr-2.5 rounded-full text-[11px] gap-1.5",
-      circle: "w-[20px] h-[20px] text-[10px]",
+      btn: "h-[28px] min-h-[28px] px-2.5 rounded-[var(--radius-control)] text-xs gap-1.5",
+      circle: "w-[18px] h-[18px] text-[10px]",
       iconSize: 11,
     },
     sm: {
-      btn: "h-[36px] min-h-[36px] pl-1.5 pr-3 rounded-full text-xs gap-2",
-      circle: "w-[26px] h-[26px] text-xs",
+      btn: "h-[34px] min-h-[34px] px-3 rounded-[var(--radius-control)] text-xs gap-2",
+      circle: "w-[22px] h-[22px] text-xs",
       iconSize: 13,
     },
     md: {
-      btn: "h-[44px] min-h-[44px] pl-2 pr-4 rounded-full text-xs sm:text-sm gap-2.5",
-      circle: "w-[32px] h-[32px] text-sm",
-      iconSize: 15,
+      btn: "h-[38px] min-h-[38px] px-3.5 rounded-[var(--radius-control)] text-sm gap-2",
+      circle: "w-[24px] h-[24px] text-sm",
+      iconSize: 14,
     },
     lg: {
-      btn: "h-[50px] min-h-[50px] pl-2.5 pr-5 rounded-full text-sm gap-3",
-      circle: "w-[36px] h-[36px] text-base",
-      iconSize: 17,
+      btn: "h-[44px] min-h-[44px] px-4 rounded-[var(--radius-control)] text-sm gap-2.5",
+      circle: "w-[28px] h-[28px] text-base",
+      iconSize: 16,
     },
   };
 

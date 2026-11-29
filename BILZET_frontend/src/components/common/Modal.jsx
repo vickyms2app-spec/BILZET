@@ -18,7 +18,7 @@ export default function Modal({
   title,
   subtitle,
   icon: Icon,
-  iconColor = "text-[#0E2A16] bg-[#DFFFE6] border-[#5BF07B]/40",
+  iconColor = "text-[var(--green-700)] bg-[var(--green-50)] border-[var(--green-600)]/30",
   children,
   footer,
   maxWidth = "max-w-lg", // max-w-md | max-w-lg | max-w-xl | max-w-2xl | max-w-3xl
@@ -45,7 +45,7 @@ export default function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#12151C]/75 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[var(--black)]/60 backdrop-blur-[2px] animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -53,23 +53,23 @@ export default function Modal({
       aria-modal="true"
     >
       <div
-        className={`relative w-full ${maxWidth} bg-[#F6F6F8] rounded-[28px] shadow-[0_14px_38px_rgba(0,0,0,0.18)] border border-[#E7E8EC] flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-150`}
+        className={`relative w-full ${maxWidth} bg-[var(--white)] rounded-[var(--radius-panel)] shadow-[var(--shadow-overlay)] border border-[var(--border)] flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-150`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Pinned Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E7E8EC] bg-[#FAFAFB] flex-shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--surface-soft)] flex-shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             {Icon && (
-              <div className={`p-2.5 rounded-full border flex items-center justify-center shrink-0 shadow-2xs ${iconColor}`}>
+              <div className={`p-2 rounded-[var(--radius-control)] border flex items-center justify-center shrink-0 ${iconColor}`}>
                 <Icon size={18} />
               </div>
             )}
             <div className="min-w-0">
-              <h3 className="font-bold text-[#111318] text-sm sm:text-base leading-snug truncate">
+              <h3 className="font-semibold text-[var(--black)] text-sm sm:text-base leading-snug truncate">
                 {title}
               </h3>
               {subtitle && (
-                <p className="text-xs text-[#7C7F8A] truncate mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)] truncate mt-0.5">
                   {subtitle}
                 </p>
               )}
@@ -78,7 +78,7 @@ export default function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full border border-[#E7E8EC] bg-white hover:bg-[#F6F6F8] text-[#7C7F8A] hover:text-[#111318] flex items-center justify-center transition duration-150 shrink-0 ml-2 shadow-2xs cursor-pointer"
+            className="w-8 h-8 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:text-[var(--black)] flex items-center justify-center transition duration-150 shrink-0 ml-2 cursor-pointer"
             aria-label="Close dialog"
           >
             <X size={15} />
@@ -86,13 +86,13 @@ export default function Modal({
         </div>
 
         {/* Scrollable Form / Content Body */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 text-xs text-[#111318]">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 text-sm text-[var(--black)]">
           {children}
         </div>
 
         {/* Pinned Action Footer */}
         {footer && (
-          <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#E7E8EC] bg-[#FAFAFB] flex-shrink-0">
+          <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[var(--border)] bg-[var(--surface-soft)] flex-shrink-0">
             {footer}
           </div>
         )}
