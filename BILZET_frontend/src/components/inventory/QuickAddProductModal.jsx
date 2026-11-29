@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import {
   PackagePlus,
   X,
@@ -226,7 +226,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
           <div className="grid grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Selling Price (₹) <span className="text-rose-500">*</span>
+                Selling Price (â‚¹) <span className="text-rose-500">*</span>
               </label>
               <input
                 type="number"
@@ -240,7 +240,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Cost Price (₹)
+                Cost Price (â‚¹)
               </label>
               <input
                 type="number"
@@ -309,7 +309,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
               className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50 transition flex items-center gap-1.5"
             >
               <PackagePlus className="w-4 h-4" />
-              <span>{submitting ? "Adding…" : "Save Product"}</span>
+              <span>{submitting ? "Addingâ€¦" : "Save Product"}</span>
             </button>
           </div>
         </form>

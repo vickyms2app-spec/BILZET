@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import {
   Boxes,
   Plus,
@@ -218,7 +218,7 @@ export default function Inventory() {
       doc.setFont("helvetica", "bold");
       doc.setFontSize(13);
       doc.setTextColor(255, 255, 255);
-      doc.text("BILZET — Stock Adjustment & Inventory Audit History", margin, 14);
+      doc.text("BILZET â€” Stock Adjustment & Inventory Audit History", margin, 14);
 
       const generatedDate = new Date().toLocaleString("en-IN", {
         day: "2-digit",
@@ -255,8 +255,8 @@ export default function Inventory() {
           tx.product?.name || tx.productId || "Product",
           tx.type || (isPos ? "ADD" : "REMOVE"),
           isPos ? `+${tx.quantity}` : String(tx.quantity),
-          String(tx.previousStock ?? "—"),
-          String(tx.newStock ?? "—"),
+          String(tx.previousStock ?? "â€”"),
+          String(tx.newStock ?? "â€”"),
           tx.reason || "Manual adjustment",
         ];
       });
@@ -313,7 +313,7 @@ export default function Inventory() {
           doc.setFontSize(8);
           doc.setTextColor(142, 142, 147);
           doc.text(
-            `Page ${data.pageNumber} of ${pageCount} • BILZET Business Management`,
+            `Page ${data.pageNumber} of ${pageCount} â€¢ BILZET Business Management`,
             pageWidth / 2,
             pageHeight - 6,
             { align: "center" }
@@ -563,22 +563,22 @@ export default function Inventory() {
   return (
     <div
       style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
-      className="space-y-4 pb-12 fade-up text-[#111318]"
+      className="space-y-4 pb-12 fade-up text-[var(--black)]"
     >
-      {/* ══════════════════════════════════════════════════
-          PAGE HEADER — MONOCHROME + NEON MINT FINTECH STYLE
-      ══════════════════════════════════════════════════ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F6F6F8] p-4 sm:p-5 rounded-[24px] border border-[#E7E8EC] shadow-fintech">
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          PAGE HEADER â€” MONOCHROME + NEON MINT FINTECH STYLE
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-4 sm:p-5 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-lg sm:text-xl font-bold text-[#111318] tracking-tight">
+            <h1 className="text-lg sm:text-xl font-bold text-[var(--black)] tracking-tight">
               Stock Overview
             </h1>
-            <span className="text-[11px] font-semibold text-[#0E2A16] bg-[#DFFFE6] border border-[#5BF07B]/40 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] border border-[var(--green-600)]/30 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
               Inventory
             </span>
           </div>
-          <p className="text-xs text-[#7C7F8A] font-normal mt-0.5">
+          <p className="text-xs text-[var(--text-secondary)] font-normal mt-0.5">
             Monitor stock levels, inventory value and adjustments.
           </p>
         </div>
@@ -588,24 +588,24 @@ export default function Inventory() {
             type="button"
             onClick={handleSyncData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[#E7E8EC] bg-white text-[#111318] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs disabled:opacity-50"
             title="Sync Inventory Data"
           >
             <RefreshCw
               size={13}
-              className={loading ? "animate-spin text-[#5BF07B]" : "text-[#7C7F8A]"}
+              className={loading ? "animate-spin text-[var(--green-600)]" : "text-[var(--text-secondary)]"}
             />
-            <span>{loading ? "Syncing…" : "Sync"}</span>
+            <span>{loading ? "Syncingâ€¦" : "Sync"}</span>
           </button>
 
           <button
             type="button"
             onClick={handleExportStockCsv}
             disabled={filtered.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[#E7E8EC] bg-white text-[#111318] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs disabled:opacity-50"
             title="Export Stock Report to Excel/CSV"
           >
-            <FileSpreadsheet size={13} className="text-[#0E2A16]" />
+            <FileSpreadsheet size={13} className="text-[var(--green-800)]" />
             <span>Export Stock</span>
           </button>
 
@@ -613,17 +613,17 @@ export default function Inventory() {
             type="button"
             id="adjust-stock-btn"
             onClick={() => openAdjustModalFor(null)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#12151C] hover:bg-black text-white transition cursor-pointer shadow-fintech"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech"
           >
-            <Plus size={14} strokeWidth={2.5} className="text-[#5BF07B]" />
+            <Plus size={14} strokeWidth={2.5} className="text-[var(--green-600)]" />
             <span>Adjust Stock</span>
           </button>
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           NOTIFICATIONS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {notification && (
         <div
           className={`p-3 rounded-xl border text-xs font-medium flex items-center justify-between transition ${
@@ -649,9 +649,9 @@ export default function Inventory() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           INVENTORY SUMMARY CARDS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         {/* Total Products */}
         <div className="bg-white p-4 rounded-2xl border border-[#E5E5EA] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
@@ -700,7 +700,7 @@ export default function Inventory() {
           </p>
           <div className="mt-2">
             <p className="text-2xl font-bold text-[#1D1D1F] tracking-tight font-mono">
-              ₹{totalValuation.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+              â‚¹{totalValuation.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
             </p>
             <p className="text-xs text-[#6E6E73] font-normal mt-0.5">
               Total valuation at current rates
@@ -709,17 +709,17 @@ export default function Inventory() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TABS (STOCK OVERVIEW vs HISTORY)
-      ══════════════════════════════════════════════════ */}
-      <div className="flex items-center gap-6 border-b border-[#E7E8EC] pt-1">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="flex items-center gap-6 border-b border-[var(--border)] pt-1">
         <button
           type="button"
           onClick={() => setActiveTab("overview")}
           className={`pb-2.5 text-xs font-semibold border-b-2 transition flex items-center gap-1.5 cursor-pointer ${
             activeTab === "overview"
-              ? "border-[#12151C] text-[#111318]"
-              : "border-transparent text-[#7C7F8A] hover:text-[#111318]"
+              ? "border-[#12151C] text-[var(--black)]"
+              : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
           <Boxes size={14} className={activeTab === "overview" ? "text-[#12151C]" : ""} />
@@ -727,8 +727,8 @@ export default function Inventory() {
           <span
             className={`text-[11px] px-2 py-0.2 rounded-full font-mono font-bold ${
               activeTab === "overview"
-                ? "bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40"
-                : "bg-[#EDEDEF] text-[#7C7F8A]"
+                ? "bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30"
+                : "bg-[#EDEDEF] text-[var(--text-secondary)]"
             }`}
           >
             {filtered.length}
@@ -740,8 +740,8 @@ export default function Inventory() {
           onClick={() => setActiveTab("history")}
           className={`pb-2.5 text-xs font-semibold border-b-2 transition flex items-center gap-1.5 cursor-pointer ${
             activeTab === "history"
-              ? "border-[#12151C] text-[#111318]"
-              : "border-transparent text-[#7C7F8A] hover:text-[#111318]"
+              ? "border-[#12151C] text-[var(--black)]"
+              : "border-transparent text-[var(--text-secondary)] hover:text-[var(--black)]"
           }`}
         >
           <History size={14} className={activeTab === "history" ? "text-[#12151C]" : ""} />
@@ -749,8 +749,8 @@ export default function Inventory() {
           <span
             className={`text-[11px] px-2 py-0.2 rounded-full font-mono font-bold ${
               activeTab === "history"
-                ? "bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40"
-                : "bg-[#EDEDEF] text-[#7C7F8A]"
+                ? "bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30"
+                : "bg-[#EDEDEF] text-[var(--text-secondary)]"
             }`}
           >
             {history.length}
@@ -760,16 +760,16 @@ export default function Inventory() {
 
       {activeTab === "overview" ? (
         <>
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               COMPACT TOOLBAR: SEARCH & CATEGORY FILTER
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           <div className="bg-white p-3.5 rounded-2xl border border-[#E5E5EA] shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex-1 max-w-md">
               <SearchBar
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 onClear={() => setSearch("")}
-                placeholder="Search by product name, SKU or barcode…"
+                placeholder="Search by product name, SKU or barcodeâ€¦"
                 className="w-full"
               />
             </div>
@@ -786,8 +786,8 @@ export default function Inventory() {
                     onClick={() => setSelectedCat(cat)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                       selectedCat === cat
-                        ? "bg-[#12151C] text-white shadow-xs font-semibold"
-                        : "bg-[#EDEDEF] text-[#7C7F8A] hover:text-[#111318] border border-[#E7E8EC]"
+                        ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs font-semibold"
+                        : "bg-[#EDEDEF] text-[var(--text-secondary)] hover:text-[var(--black)] border border-[var(--border)]"
                     }`}
                   >
                     {cat}
@@ -799,7 +799,7 @@ export default function Inventory() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="px-2.5 py-1.5 text-xs text-[#111318] hover:underline whitespace-nowrap cursor-pointer font-semibold ml-1"
+                  className="px-2.5 py-1.5 text-xs text-[var(--black)] hover:underline whitespace-nowrap cursor-pointer font-semibold ml-1"
                 >
                   Clear filters
                 </button>
@@ -807,13 +807,13 @@ export default function Inventory() {
             </div>
           </div>
 
-          {/* ══════════════════════════════════════════════════
-              CURRENT STOCK TABLE — KEEL FINTECH MONOCHROME
-          ══════════════════════════════════════════════════ */}
-          <div className="bg-[#F6F6F8] rounded-[24px] border border-[#E7E8EC] shadow-fintech overflow-hidden">
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+              CURRENT STOCK TABLE â€” KEEL FINTECH MONOCHROME
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse bg-white">
-                <thead className="bg-[#FAFAFB] border-b border-[#E7E8EC] text-[11px] font-bold text-[#7C7F8A] uppercase tracking-wider">
+                <thead className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   <tr>
                     <th className="py-2.5 px-4 min-w-[170px]">Product Name</th>
                     <th className="py-2.5 px-3 min-w-[100px]">SKU / Barcode</th>
@@ -832,8 +832,8 @@ export default function Inventory() {
                   {loading ? (
                     <tr>
                       <td colSpan={11} className="py-14 text-center">
-                        <RefreshCw size={22} className="animate-spin text-[#5BF07B] mx-auto mb-2" />
-                        <p className="text-xs text-[#7C7F8A]">Loading inventory records…</p>
+                        <RefreshCw size={22} className="animate-spin text-[var(--green-600)] mx-auto mb-2" />
+                        <p className="text-xs text-[var(--text-secondary)]">Loading inventory recordsâ€¦</p>
                       </td>
                     </tr>
                   ) : filtered.length === 0 ? (
@@ -909,7 +909,7 @@ export default function Inventory() {
 
                           {/* 2. Product SKU / Code */}
                           <td className="py-3 px-3 font-mono text-[11px] text-[#6E6E73] font-medium">
-                            {item.sku || item.code || "—"}
+                            {item.sku || item.code || "â€”"}
                           </td>
 
                           {/* 3. Category */}
@@ -960,7 +960,7 @@ export default function Inventory() {
 
                           {/* 8. Purchase Price */}
                           <td className="py-3 px-3 text-right font-mono text-[#1D1D1F]">
-                            ₹{Number(item.purchasePrice || 0).toLocaleString("en-IN")}
+                            â‚¹{Number(item.purchasePrice || 0).toLocaleString("en-IN")}
                           </td>
 
                           {/* 9. Stock Status */}
@@ -982,7 +982,7 @@ export default function Inventory() {
 
                           {/* 10. Stock Valuation */}
                           <td className="py-3 px-3 text-right font-mono font-semibold text-[#1D1D1F] text-xs">
-                            ₹{Number(itemValuation || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            â‚¹{Number(itemValuation || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </td>
 
                           {/* 11. Actions */}
@@ -990,9 +990,9 @@ export default function Inventory() {
                             <button
                               type="button"
                               onClick={() => openAdjustModalFor(item)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[#111318] hover:bg-[#EDEDEF] transition cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
                             >
-                              <ArrowUpDown size={12} className="text-[#5BF07B]" />
+                              <ArrowUpDown size={12} className="text-[var(--green-600)]" />
                               <span>Adjust</span>
                             </button>
                           </td>
@@ -1006,16 +1006,16 @@ export default function Inventory() {
           </div>
         </>
       ) : (
-        /* ══════════════════════════════════════════════════
-            ADJUSTMENT & STOCK HISTORY TAB — KEEL FINTECH DESIGN
-        ══════════════════════════════════════════════════ */
-        <div className="bg-[#F6F6F8] rounded-[24px] border border-[#E7E8EC] shadow-fintech overflow-hidden">
-          <div className="p-4 border-b border-[#E7E8EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F6F6F8]">
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+            ADJUSTMENT & STOCK HISTORY TAB â€” KEEL FINTECH DESIGN
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech overflow-hidden">
+          <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--white)]">
             <div>
-              <h3 className="text-xs font-bold text-[#111318]">
+              <h3 className="text-xs font-bold text-[var(--black)]">
                 Stock Transaction &amp; Audit Log
               </h3>
-              <p className="text-[11px] text-[#7C7F8A] font-normal mt-0.5">
+              <p className="text-[11px] text-[var(--text-secondary)] font-normal mt-0.5">
                 Every stock addition, reduction, sale, and adjustment is recorded with timestamp and reason
               </p>
             </div>
@@ -1024,25 +1024,25 @@ export default function Inventory() {
                 type="button"
                 onClick={handleExportPdf}
                 disabled={history.length === 0 || pdfExporting}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[#E7E8EC] bg-white text-[#111318] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs disabled:opacity-40 disabled:cursor-not-allowed"
                 title="Export Stock Adjustment History as PDF"
               >
                 <FileText
                   size={13}
-                  className={pdfExporting ? "animate-spin text-[#5BF07B]" : "text-[#111318]"}
+                  className={pdfExporting ? "animate-spin text-[var(--green-600)]" : "text-[var(--black)]"}
                 />
-                <span>{pdfExporting ? "Exporting PDF…" : "Export PDF"}</span>
+                <span>{pdfExporting ? "Exporting PDFâ€¦" : "Export PDF"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={loadHistory}
                 disabled={historyLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#E7E8EC] bg-white text-[#111318] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-xl transition cursor-pointer shadow-xs"
               >
                 <RefreshCw
                   size={12}
-                  className={historyLoading ? "animate-spin text-[#5BF07B]" : "text-[#7C7F8A]"}
+                  className={historyLoading ? "animate-spin text-[var(--green-600)]" : "text-[var(--text-secondary)]"}
                 />
                 <span>Refresh Log</span>
               </button>
@@ -1051,7 +1051,7 @@ export default function Inventory() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse bg-white">
-              <thead className="bg-[#FAFAFB] border-b border-[#E7E8EC] text-[11px] font-bold text-[#7C7F8A] uppercase tracking-wider">
+              <thead className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 <tr>
                   <th className="py-2.5 px-4 min-w-[150px]">Date &amp; Time</th>
                   <th className="py-2.5 px-4 min-w-[180px]">Product</th>
@@ -1064,9 +1064,9 @@ export default function Inventory() {
               <tbody className="divide-y divide-[#E7E8EC] bg-white">
                 {historyLoading ? (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-[#7C7F8A]">
-                      <RefreshCw size={20} className="animate-spin text-[#5BF07B] mx-auto mb-2" />
-                      <span>Loading stock transaction history…</span>
+                    <td colSpan={6} className="py-12 text-center text-[var(--text-secondary)]">
+                      <RefreshCw size={20} className="animate-spin text-[var(--green-600)] mx-auto mb-2" />
+                      <span>Loading stock transaction historyâ€¦</span>
                     </td>
                   </tr>
                 ) : history.length === 0 ? (
@@ -1118,8 +1118,8 @@ export default function Inventory() {
                           {isPositive ? `+${tx.quantity}` : tx.quantity}
                         </td>
                         <td className="py-3 px-4 text-right font-mono text-[#6E6E73]">
-                          {tx.previousStock ?? "—"} →{" "}
-                          <span className="font-semibold text-[#1D1D1F]">{tx.newStock ?? "—"}</span>
+                          {tx.previousStock ?? "â€”"} â†’{" "}
+                          <span className="font-semibold text-[#1D1D1F]">{tx.newStock ?? "â€”"}</span>
                         </td>
                         <td className="py-3 px-4 text-[#6E6E73] text-xs max-w-xs truncate">
                           {tx.reason || "Manual adjustment"}
@@ -1134,16 +1134,16 @@ export default function Inventory() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
-          ADJUST STOCK MODAL — APPLE macOS DESIGN
-      ══════════════════════════════════════════════════ */}
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          ADJUST STOCK MODAL â€” APPLE macOS DESIGN
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <Modal
         isOpen={openModal}
         onClose={() => setOpenModal(false)}
         title="Adjust Stock Level"
         subtitle="Record inventory additions, deductions or physical count reconciliation"
         icon={Boxes}
-        iconColor="text-[#5BF07B] bg-[#12151C] border-[#12151C]"
+        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[#12151C]"
         maxWidth="max-w-lg"
         footer={
           <div className="w-full flex items-center justify-end gap-2">
@@ -1172,27 +1172,27 @@ export default function Inventory() {
         <form id="adjust-stock-form" onSubmit={handleSaveAdjust} className="space-y-4 text-xs">
           {/* Product selection */}
           <div>
-            <label className="block text-xs font-semibold text-[#111318] mb-1.5">
-              Product <span className="text-[#E5484D]">*</span>
+            <label className="block text-xs font-semibold text-[var(--black)] mb-1.5">
+              Product <span className="text-[var(--red-600)]">*</span>
             </label>
             <select
               value={formProductId || (selectedProduct?.id || selectedProduct?._id || "")}
               onChange={(e) => setFormProductId(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white border border-[#E7E8EC] rounded-xl text-xs font-medium text-[#111318] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition"
+              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-medium text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition"
               required
             >
               {inventory.map((prod) => (
                 <option key={prod.id || prod._id || prod.sku} value={prod.id || prod._id}>
-                  {prod.name} ({prod.sku || "No SKU"}) — Available: {prod.stock ?? prod.currentStock ?? 0} {prod.unit || "pcs"}
+                  {prod.name} ({prod.sku || "No SKU"}) â€” Available: {prod.stock ?? prod.currentStock ?? 0} {prod.unit || "pcs"}
                 </option>
               ))}
             </select>
           </div>
 
           {/* Current Stock info display */}
-          <div className="bg-[#EDEDEF] border border-[#E7E8EC] rounded-xl p-3 flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#7C7F8A]">Current Available Stock</span>
-            <span className="text-sm font-bold text-[#111318] font-mono">
+          <div className="bg-[#EDEDEF] border border-[var(--border)] rounded-xl p-3 flex items-center justify-between">
+            <span className="text-xs font-semibold text-[var(--text-secondary)]">Current Available Stock</span>
+            <span className="text-sm font-bold text-[var(--black)] font-mono">
               {currentStock} {selectedProduct?.unit || "pcs"}
             </span>
           </div>
@@ -1238,7 +1238,7 @@ export default function Inventory() {
                   onChange={() => setAdjustType("REMOVE")}
                   className="text-[#D70015] focus:ring-[#D70015]"
                 />
-                <span className="text-xs">− Remove Stock</span>
+                <span className="text-xs">âˆ’ Remove Stock</span>
               </label>
             </div>
           </div>
@@ -1255,17 +1255,17 @@ export default function Inventory() {
               placeholder="10"
               value={adjustQty}
               onChange={(e) => setAdjustQty(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white border border-[#E7E8EC] rounded-xl text-xs font-semibold text-[#111318] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono transition"
+              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-semibold text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono transition"
               required
             />
             {isInvalidRemoval && (
-              <p className="text-[#E5484D] text-[11px] font-medium mt-1 flex items-center gap-1">
+              <p className="text-[var(--red-600)] text-[11px] font-medium mt-1 flex items-center gap-1">
                 <AlertTriangle size={12} />
                 Quantity to remove cannot exceed current stock ({currentStock} available).
               </p>
             )}
             {!isValidQty && adjustQty !== "" && (
-              <p className="text-[#E5484D] text-[11px] font-medium mt-1">
+              <p className="text-[var(--red-600)] text-[11px] font-medium mt-1">
                 Quantity must be a positive whole number (&gt; 0).
               </p>
             )}
@@ -1275,10 +1275,10 @@ export default function Inventory() {
           <div
             className={`rounded-xl p-3 border flex items-center justify-between transition ${
               isInvalidRemoval
-                ? "bg-[#FBD3D3] border-[#E5484D]/40 text-[#E5484D]"
+                ? "bg-[var(--red-50)] border-[#E5484D]/40 text-[var(--red-600)]"
                 : adjustType === "ADD"
-                ? "bg-[#DFFFE6] border-[#5BF07B]/40 text-[#0E2A16]"
-                : "bg-[#EDEDEF] border-[#E7E8EC] text-[#111318]"
+                ? "bg-[var(--green-100)] border-[var(--green-600)]/30 text-[var(--green-800)]"
+                : "bg-[#EDEDEF] border-[var(--border)] text-[var(--black)]"
             }`}
           >
             <div>
@@ -1296,8 +1296,8 @@ export default function Inventory() {
 
           {/* Reason */}
           <div>
-            <label className="block text-xs font-semibold text-[#111318] mb-1.5">
-              Reason / Adjustment Notes <span className="text-[#E5484D]">*</span>
+            <label className="block text-xs font-semibold text-[var(--black)] mb-1.5">
+              Reason / Adjustment Notes <span className="text-[var(--red-600)]">*</span>
             </label>
             <div className="space-y-2">
               <select
@@ -1308,7 +1308,7 @@ export default function Inventory() {
                     setCustomReason("");
                   }
                 }}
-                className="w-full px-3.5 py-2.5 bg-white border border-[#E7E8EC] rounded-xl text-xs font-medium text-[#111318] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition"
+                className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-xl text-xs font-medium text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition"
                 required
               >
                 <option value="New Purchase">New Purchase</option>
@@ -1323,10 +1323,10 @@ export default function Inventory() {
               {reasonSelect === "Other" && (
                 <input
                   type="text"
-                  placeholder="Enter specific adjustment reason…"
+                  placeholder="Enter specific adjustment reasonâ€¦"
                   value={customReason}
                   onChange={(e) => setCustomReason(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-white border border-[#E7E8EC] rounded-xl text-xs text-[#111318] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition"
+                  className="w-full px-3.5 py-2 bg-white border border-[var(--border)] rounded-xl text-xs text-[var(--black)] outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 transition"
                   required
                 />
               )}

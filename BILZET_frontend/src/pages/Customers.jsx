@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+﻿import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Users,
@@ -293,25 +293,25 @@ export default function Customers() {
   };
 
   return (
-    <div className="space-y-5 pb-12 fade-up text-[#111318]">
-      {/* ══════════════════════════════════════════════════
+    <div className="space-y-5 pb-12 fade-up text-[var(--black)]">
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER
-      ══════════════════════════════════════════════════ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F6F6F8] p-6 rounded-[28px] border border-[#E7E8EC] shadow-fintech">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-xs">
             <Users size={20} strokeWidth={2} />
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#111318] tracking-tight font-heading">
+              <h1 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight font-heading">
                 Customer Details
               </h1>
-              <span className="text-[10px] font-bold text-[#111318] bg-[#FAFAFB] border border-[#E7E8EC] px-3 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">
+              <span className="text-[10px] font-bold text-[var(--black)] bg-[var(--surface-soft)] border border-[var(--border)] px-3 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">
                 Directory
               </span>
             </div>
-            <p className="text-xs text-[#7C7F8A] font-medium mt-1">
+            <p className="text-xs text-[var(--text-secondary)] font-medium mt-1">
               Customer profiles, contact info, purchase history, and outstanding balances
             </p>
           </div>
@@ -320,71 +320,71 @@ export default function Customers() {
         <button
           type="button"
           onClick={() => setOpenAddModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-[#12151C] hover:bg-[#202530] text-white transition cursor-pointer shadow-fintech"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer shadow-fintech"
         >
-          <UserPlus size={15} className="text-[#5BF07B]" />
+          <UserPlus size={15} className="text-[var(--green-600)]" />
           <span>Add Customer</span>
         </button>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           KPI SUMMARY CARDS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[#F6F6F8] p-6 rounded-[24px] border border-[#E7E8EC] shadow-fintech flex items-center justify-between">
+        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-[#7C7F8A] uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Registered Customers
             </p>
-            <p className="text-3xl font-black text-[#111318] font-mono mt-1">{customers.length}</p>
-            <p className="text-xs text-[#7C7F8A] mt-0.5 font-medium">Active directory records</p>
+            <p className="text-3xl font-black text-[var(--black)] font-mono mt-1">{customers.length}</p>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">Active directory records</p>
           </div>
-          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[#111318] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[var(--black)] flex items-center justify-center shrink-0">
             <Users size={18} />
           </div>
         </div>
 
-        <div className="bg-[#F6F6F8] p-6 rounded-[24px] border border-[#E7E8EC] shadow-fintech flex items-center justify-between">
+        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-[#7C7F8A] uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Total Purchases Volume
             </p>
-            <p className="text-3xl font-black text-[#111318] font-mono mt-1">
-              ₹{totalPurchasesVolume.toLocaleString("en-IN")}
+            <p className="text-3xl font-black text-[var(--black)] font-mono mt-1">
+              â‚¹{totalPurchasesVolume.toLocaleString("en-IN")}
             </p>
-            <p className="text-xs text-[#7C7F8A] mt-0.5 font-medium">Cumulative billing value</p>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">Cumulative billing value</p>
           </div>
-          <div className="w-10 h-10 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-xs">
             <Receipt size={18} />
           </div>
         </div>
 
-        <div className="bg-[#F6F6F8] p-6 rounded-[24px] border border-[#E7E8EC] shadow-fintech flex items-center justify-between">
+        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-[#7C7F8A] uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Total Outstanding Dues
             </p>
             <p
               className={`text-3xl font-black font-mono mt-1 ${
-                totalOutstanding > 0 ? "text-[#E5484D]" : "text-[#111318]"
+                totalOutstanding > 0 ? "text-[var(--red-600)]" : "text-[var(--black)]"
               }`}
             >
-              ₹{totalOutstanding.toLocaleString("en-IN")}
+              â‚¹{totalOutstanding.toLocaleString("en-IN")}
             </p>
-            <p className="text-xs text-[#7C7F8A] mt-0.5 font-medium">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">
               From {customers.filter((c) => (c.balance || 0) > 0).length} customers with dues
             </p>
           </div>
-          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[#E5484D] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[var(--red-600)] flex items-center justify-center shrink-0">
             <IndianRupee size={18} />
           </div>
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           SEARCH & FILTER TOOLBAR
-      ══════════════════════════════════════════════════ */}
-      <div className="bg-[#F6F6F8] p-4 rounded-[24px] border border-[#E7E8EC] shadow-fintech flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <SearchBar
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -394,13 +394,13 @@ export default function Customers() {
         />
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="flex items-center bg-[#EDEDEF] p-1 rounded-full border border-[#E7E8EC] text-xs font-semibold">
+          <div className="flex items-center bg-[#EDEDEF] p-1 rounded-full border border-[var(--border)] text-xs font-semibold">
             <button
               onClick={() => setFilterDueOnly("all")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "all"
-                  ? "bg-[#12151C] text-white shadow-xs"
-                  : "text-[#7C7F8A] hover:text-[#111318]"
+                  ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
               }`}
             >
               All ({customers.length})
@@ -409,8 +409,8 @@ export default function Customers() {
               onClick={() => setFilterDueOnly("due")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "due"
-                  ? "bg-[#12151C] text-white shadow-xs"
-                  : "text-[#7C7F8A] hover:text-[#111318]"
+                  ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
               }`}
             >
               Has Dues ({customers.filter((c) => (c.balance || 0) > 0).length})
@@ -419,8 +419,8 @@ export default function Customers() {
               onClick={() => setFilterDueOnly("settled")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "settled"
-                  ? "bg-[#12151C] text-white shadow-xs"
-                  : "text-[#7C7F8A] hover:text-[#111318]"
+                  ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
               }`}
             >
               Settled ({customers.filter((c) => (c.balance || 0) <= 0).length})
@@ -429,10 +429,10 @@ export default function Customers() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CUSTOMER DETAILS TABLE
-      ══════════════════════════════════════════════════ */}
-      <div className="bg-[#F6F6F8] rounded-[28px] border border-[#E7E8EC] shadow-fintech overflow-hidden">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] shadow-fintech overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead className="bg-[#F5F5F7] border-b border-[#E5E5EA] text-[#6E6E73] font-medium text-[11px] uppercase tracking-wider">
@@ -462,9 +462,9 @@ export default function Customers() {
                     </p>
                     <button
                       onClick={() => setOpenAddModal(true)}
-                      className="mt-4 px-3.5 py-1.5 rounded-xl bg-[#12151C] hover:bg-black text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow-fintech"
+                      className="mt-4 px-3.5 py-1.5 rounded-xl bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow-fintech"
                     >
-                      <UserPlus size={13} className="text-[#5BF07B]" />
+                      <UserPlus size={13} className="text-[var(--green-600)]" />
                       <span>Add Customer</span>
                     </button>
                   </td>
@@ -502,7 +502,7 @@ export default function Customers() {
                             {initial}
                           </div>
                           <div>
-                            <p className="font-semibold text-[#111318] group-hover:text-[#12151C] transition leading-snug">
+                            <p className="font-semibold text-[var(--black)] group-hover:text-[#12151C] transition leading-snug">
                               {c.name}
                             </p>
                             <span className="text-[11px] text-[#6E6E73] font-mono leading-none block mt-0.5">
@@ -517,7 +517,7 @@ export default function Customers() {
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1.5 text-xs text-[#1D1D1F] font-medium">
                             <Phone size={12} className="text-[#6E6E73] shrink-0" />
-                            <span>{c.phone || "—"}</span>
+                            <span>{c.phone || "â€”"}</span>
                           </div>
                           {c.email ? (
                             <div className="flex items-center gap-1.5 text-[11px] text-[#6E6E73]">
@@ -565,7 +565,7 @@ export default function Customers() {
                       {/* Total Purchases Column */}
                       <td className="py-3 px-3.5 text-right">
                         <span className="font-semibold tabular-nums text-[#1D1D1F] font-mono">
-                          ₹{Number(c.totalPurchases || 0).toLocaleString("en-IN")}
+                          â‚¹{Number(c.totalPurchases || 0).toLocaleString("en-IN")}
                         </span>
                       </td>
 
@@ -583,7 +583,7 @@ export default function Customers() {
                             hasDue ? "text-[#D70015]" : "text-[#6E6E73]"
                           }`}
                         >
-                          ₹{Number(c.balance || 0).toLocaleString("en-IN")}
+                          â‚¹{Number(c.balance || 0).toLocaleString("en-IN")}
                         </span>
                       </td>
 
@@ -597,7 +597,7 @@ export default function Customers() {
                             type="button"
                             onClick={() => handleOpenEdit(c)}
                             title="Edit Customer"
-                            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg text-[#7C7F8A] hover:text-[#111318] hover:bg-[#EDEDEF] transition cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
                           >
                             <Pencil size={12} />
                             <span>Edit</span>
@@ -605,7 +605,7 @@ export default function Customers() {
                           <button
                             type="button"
                             onClick={() => setSelectedCustomer(c)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[#111318] hover:bg-[#EDEDEF] transition cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
                           >
                             <span>Details</span>
                             <span aria-hidden="true">&rarr;</span>
@@ -621,9 +621,9 @@ export default function Customers() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CUSTOMER DETAILS DRAWER / MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedCustomer && (
         <Modal
           isOpen={!!selectedCustomer}
@@ -631,7 +631,7 @@ export default function Customers() {
           title={selectedCustomer.name}
           subtitle={`Customer ID: ${getDisplayId(selectedCustomer)}`}
           icon={Users}
-          iconColor="text-[#5BF07B] bg-[#12151C] border-[#12151C]"
+          iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[#12151C]"
           maxWidth="max-w-2xl"
           footer={
             <div className="w-full flex items-center justify-between">
@@ -689,7 +689,7 @@ export default function Customers() {
                   {selectedCustomer.phone && (
                     <a
                       href={`tel:${selectedCustomer.phone}`}
-                      className="text-[#111318] hover:underline text-[11px] ml-1 font-bold"
+                      className="text-[var(--black)] hover:underline text-[11px] ml-1 font-bold"
                     >
                       Call
                     </a>
@@ -707,7 +707,7 @@ export default function Customers() {
                   {selectedCustomer.email && (
                     <a
                       href={`mailto:${selectedCustomer.email}`}
-                      className="text-[#111318] hover:underline text-[11px] ml-1 font-bold"
+                      className="text-[var(--black)] hover:underline text-[11px] ml-1 font-bold"
                     >
                       Mail
                     </a>
@@ -759,7 +759,7 @@ export default function Customers() {
                   Total Purchases
                 </span>
                 <p className="text-base font-bold text-[#1D1D1F] font-mono mt-1">
-                  ₹{Number(selectedCustomer.totalPurchases || 0).toLocaleString("en-IN")}
+                  â‚¹{Number(selectedCustomer.totalPurchases || 0).toLocaleString("en-IN")}
                 </p>
                 <span className="text-[10px] text-[#6E6E73]">
                   {selectedCustomer.totalOrders || 0} total invoices
@@ -775,7 +775,7 @@ export default function Customers() {
                     (selectedCustomer.balance || 0) > 0 ? "text-[#D70015]" : "text-[#1D1D1F]"
                   }`}
                 >
-                  ₹{Number(selectedCustomer.balance || 0).toLocaleString("en-IN")}
+                  â‚¹{Number(selectedCustomer.balance || 0).toLocaleString("en-IN")}
                 </p>
                 <span className="text-[10px] text-[#6E6E73]">
                   {(selectedCustomer.balance || 0) > 0 ? "Pending collection" : "Clean balance"}
@@ -787,7 +787,7 @@ export default function Customers() {
                   Credit Limit
                 </span>
                 <p className="text-base font-bold text-[#1D1D1F] font-mono mt-1">
-                  ₹{Number(selectedCustomer.creditLimit || 0).toLocaleString("en-IN")}
+                  â‚¹{Number(selectedCustomer.creditLimit || 0).toLocaleString("en-IN")}
                 </p>
                 <span className="text-[10px] text-[#6E6E73]">Max credit allowed</span>
               </div>
@@ -839,7 +839,7 @@ export default function Customers() {
                                   month: "short",
                                   year: "numeric",
                                 })
-                              : "—"}
+                              : "â€”"}
                           </td>
                           <td className="py-2.5 px-3">
                             <span className="inline-block px-2 py-0.5 rounded bg-[#F5F5F7] text-[#1D1D1F] text-[10px] font-medium border border-[#E5E5EA]">
@@ -847,7 +847,7 @@ export default function Customers() {
                             </span>
                           </td>
                           <td className="py-2.5 px-3 text-right font-bold text-[#1D1D1F] tabular-nums font-mono">
-                            ₹{Number(inv.totalAmount || inv.total || 0).toLocaleString("en-IN")}
+                            â‚¹{Number(inv.totalAmount || inv.total || 0).toLocaleString("en-IN")}
                           </td>
                           <td className="py-2.5 px-3 text-center">
                             <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EDF8F0] text-[#248A3D] border border-[#CCE8D4]">
@@ -865,16 +865,16 @@ export default function Customers() {
         </Modal>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           ADD CUSTOMER MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <Modal
         isOpen={openAddModal}
         onClose={() => setOpenAddModal(false)}
         title="Add New Customer"
         subtitle="For automatic invoice lookup and credit tracking"
         icon={Users}
-        iconColor="text-[#5BF07B] bg-[#12151C] border-[#12151C]"
+        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[#12151C]"
         maxWidth="max-w-md"
         footer={
           <>
@@ -935,7 +935,7 @@ export default function Customers() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Opening Due (₹)</label>
+              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Opening Due (â‚¹)</label>
               <input
                 type="number"
                 placeholder="0"
@@ -1027,16 +1027,16 @@ export default function Customers() {
         </form>
       </Modal>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           EDIT CUSTOMER MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <Modal
         isOpen={openEditModal}
         onClose={() => setOpenEditModal(false)}
         title="Edit Customer"
         subtitle="Update customer profile, address, and state/region"
         icon={Users}
-        iconColor="text-[#5BF07B] bg-[#12151C] border-[#12151C]"
+        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[#12151C]"
         maxWidth="max-w-md"
         footer={
           <>
@@ -1095,7 +1095,7 @@ export default function Customers() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Opening Due (₹)</label>
+              <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">Opening Due (â‚¹)</label>
               <input
                 type="number"
                 placeholder="0"

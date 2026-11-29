@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import {
   Truck,
   Plus,
@@ -148,24 +148,24 @@ export default function Suppliers() {
 
   return (
     <div className="space-y-5 pb-12 fade-up">
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER
-      ══════════════════════════════════════════════════ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F6F6F8] p-6 rounded-[28px] border border-[#E7E8EC] shadow-fintech">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-11 h-11 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-xs">
             <Truck size={20} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#111318] tracking-tight font-heading">
+              <h1 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight font-heading">
                 Suppliers &amp; Vendors
               </h1>
-              <span className="text-[10px] font-bold text-[#111318] bg-[#FAFAFB] border border-[#E7E8EC] px-3 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">
+              <span className="text-[10px] font-bold text-[var(--black)] bg-[var(--surface-soft)] border border-[var(--border)] px-3 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">
                 Procurement
               </span>
             </div>
-            <p className="text-xs text-[#7C7F8A] font-medium mt-1">
+            <p className="text-xs text-[var(--text-secondary)] font-medium mt-1">
               Manage vendors, purchase records, and outstanding payable balances
             </p>
           </div>
@@ -186,63 +186,63 @@ export default function Suppliers() {
         <div
           className={`p-3.5 rounded-full text-xs font-semibold flex items-center gap-2.5 ${
             notification.type === "success"
-              ? "bg-[#DFFFE6] border border-[#5BF07B]/40 text-[#0E2A16]"
-              : "bg-[#FBD3D3] border border-[#E5484D]/30 text-[#E5484D]"
+              ? "bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)]"
+              : "bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)]"
           }`}
         >
           {notification.type === "success" ? (
-            <CheckCircle2 size={16} className="text-[#0E2A16] shrink-0" />
+            <CheckCircle2 size={16} className="text-[var(--green-800)] shrink-0" />
           ) : (
-            <AlertTriangle size={16} className="text-[#E5484D] shrink-0" />
+            <AlertTriangle size={16} className="text-[var(--red-600)] shrink-0" />
           )}
           <span>{notification.message}</span>
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           KPI SUMMARY CARDS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
-        <div className="bg-[#F6F6F8] rounded-[24px] border border-[#E7E8EC] p-5 shadow-fintech flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[#111318] flex items-center justify-center shrink-0">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 shadow-fintech flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[var(--black)] flex items-center justify-center shrink-0">
             <Truck size={18} />
           </div>
           <div>
-            <p className="text-[11px] font-bold text-[#7C7F8A] uppercase tracking-wider">Total Suppliers</p>
-            <p className="text-2xl font-black text-[#111318] font-mono">{suppliers.length}</p>
+            <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Total Suppliers</p>
+            <p className="text-2xl font-black text-[var(--black)] font-mono">{suppliers.length}</p>
           </div>
         </div>
 
-        <div className="bg-[#F6F6F8] rounded-[24px] border border-[#E7E8EC] p-5 shadow-fintech flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[#E5484D] flex items-center justify-center shrink-0">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 shadow-fintech flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[var(--red-600)] flex items-center justify-center shrink-0">
             <IndianRupee size={18} />
           </div>
           <div>
-            <p className="text-[11px] font-bold text-[#7C7F8A] uppercase tracking-wider">Payable Balance</p>
-            <p className="text-2xl font-black text-[#111318] font-mono">
-              ₹{totalBalance.toLocaleString("en-IN")}
+            <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Payable Balance</p>
+            <p className="text-2xl font-black text-[var(--black)] font-mono">
+              â‚¹{totalBalance.toLocaleString("en-IN")}
             </p>
           </div>
         </div>
 
-        <div className="bg-[#F6F6F8] rounded-[24px] border border-[#E7E8EC] p-5 shadow-fintech flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0 shadow-xs">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 shadow-fintech flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 shadow-xs">
             <CheckCircle2 size={18} />
           </div>
           <div>
-            <p className="text-[11px] font-bold text-[#7C7F8A] uppercase tracking-wider">Active Vendors</p>
-            <p className="text-2xl font-black text-[#0E2A16] font-mono">
+            <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Active Vendors</p>
+            <p className="text-2xl font-black text-[var(--green-800)] font-mono">
               {suppliers.filter((s) => s.isActive !== false).length}
             </p>
           </div>
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TABLE CARD & SEARCH
-      ══════════════════════════════════════════════════ */}
-      <div className="bg-[#F6F6F8] rounded-[28px] border border-[#E7E8EC] shadow-fintech overflow-hidden">
-        <div className="p-4 border-b border-[#E7E8EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FAFAFB]">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] shadow-fintech overflow-hidden">
+        <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface-soft)]">
           <SearchBar
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -254,10 +254,10 @@ export default function Suppliers() {
           <button
             type="button"
             onClick={loadSuppliers}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer self-start sm:self-auto shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer self-start sm:self-auto shadow-xs"
             title="Refresh Suppliers"
           >
-            <RefreshCw size={14} className={loading ? "animate-spin text-[#111318]" : "text-[#7C7F8A]"} />
+            <RefreshCw size={14} className={loading ? "animate-spin text-[var(--black)]" : "text-[var(--text-secondary)]"} />
             <span>Refresh</span>
           </button>
         </div>
@@ -278,17 +278,17 @@ export default function Suppliers() {
             <tbody className="divide-y divide-slate-100 bg-white">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-[#7C7F8A]">
-                    <RefreshCw size={18} className="animate-spin text-[#111318] mx-auto mb-2" />
-                    <span>Loading suppliers catalog…</span>
+                  <td colSpan={7} className="py-12 text-center text-[var(--text-secondary)]">
+                    <RefreshCw size={18} className="animate-spin text-[var(--black)] mx-auto mb-2" />
+                    <span>Loading suppliers catalogâ€¦</span>
                   </td>
                 </tr>
               ) : filteredSuppliers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-[#7C7F8A]">
+                  <td colSpan={7} className="py-12 text-center text-[var(--text-secondary)]">
                     <Truck size={28} className="text-[#C3C5CE] mx-auto mb-2" />
-                    <p className="font-semibold text-[#111318]">No suppliers found</p>
-                    <p className="text-[11px] text-[#7C7F8A] mt-0.5">
+                    <p className="font-semibold text-[var(--black)]">No suppliers found</p>
+                    <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
                       Click &quot;Add Supplier&quot; to catalog your first distributor or vendor.
                     </p>
                   </td>
@@ -299,7 +299,7 @@ export default function Suppliers() {
                   const palette = getSupplierAvatarPalette(s.id || s._id || s.name || `supplier-${idx}`);
                   return (
                     <tr key={s.id || s._id} className="hover:bg-[#EDEDEF]/60 transition">
-                      <td className="py-3 px-4 font-semibold text-[#111318]">
+                      <td className="py-3 px-4 font-semibold text-[var(--black)]">
                         <div className="flex items-center gap-2.5">
                           <div
                             style={{
@@ -312,35 +312,35 @@ export default function Suppliers() {
                             {initial}
                           </div>
                         <div>
-                          <p className="font-semibold text-[#111318] leading-tight">{s.name}</p>
+                          <p className="font-semibold text-[var(--black)] leading-tight">{s.name}</p>
                           {s.companyName ? (
-                            <p className="text-[11px] text-[#7C7F8A] font-medium flex items-center gap-1 mt-0.5">
-                              <Building2 size={11} className="shrink-0 text-[#7C7F8A]" />
+                            <p className="text-[11px] text-[var(--text-secondary)] font-medium flex items-center gap-1 mt-0.5">
+                              <Building2 size={11} className="shrink-0 text-[var(--text-secondary)]" />
                               <span>{s.companyName}</span>
                             </p>
                           ) : (
-                            <span className="text-[10px] text-[#7C7F8A]">Individual Supplier</span>
+                            <span className="text-[10px] text-[var(--text-secondary)]">Individual Supplier</span>
                           )}
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 px-4 font-mono text-[#7C7F8A]">
-                      {s.phone || "—"}
+                    <td className="py-3 px-4 font-mono text-[var(--text-secondary)]">
+                      {s.phone || "â€”"}
                     </td>
-                    <td className="py-3 px-4 text-[#7C7F8A]">
-                      {s.email || "—"}
+                    <td className="py-3 px-4 text-[var(--text-secondary)]">
+                      {s.email || "â€”"}
                     </td>
-                    <td className="py-3 px-4 font-mono text-[#7C7F8A]">
-                      {s.gstin || "—"}
+                    <td className="py-3 px-4 font-mono text-[var(--text-secondary)]">
+                      {s.gstin || "â€”"}
                     </td>
-                    <td className="py-3 px-4 text-[#7C7F8A] max-w-xs truncate">
-                      {s.address || "—"}
+                    <td className="py-3 px-4 text-[var(--text-secondary)] max-w-xs truncate">
+                      {s.address || "â€”"}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-[#111318]">
-                      ₹{Number(s.balance ?? s.currentBalance ?? 0).toLocaleString("en-IN")}
+                    <td className="py-3 px-4 text-right font-mono font-bold text-[var(--black)]">
+                      â‚¹{Number(s.balance ?? s.currentBalance ?? 0).toLocaleString("en-IN")}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30">
                         Active
                       </span>
                     </td>
@@ -353,16 +353,16 @@ export default function Suppliers() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           ADD SUPPLIER MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <Modal
         isOpen={openModal}
         onClose={() => setOpenModal(false)}
         title="Add New Supplier"
         subtitle="Record vendor details, company name, GSTIN, and opening balances"
         icon={Truck}
-        iconColor="text-[#5BF07B] bg-[#12151C] border-[#12151C]"
+        iconColor="text-[var(--green-600)] bg-[var(--green-700)] border-[#12151C]"
         maxWidth="max-w-lg"
         footer={
           <>
@@ -394,8 +394,8 @@ export default function Suppliers() {
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-[#111318] mb-1">
-                Supplier Name (Contact Person) <span className="text-[#E5484D]">*</span>
+              <label className="block font-semibold text-[var(--black)] mb-1">
+                Supplier Name (Contact Person) <span className="text-[var(--red-600)]">*</span>
               </label>
               <input
                 type="text"
@@ -403,12 +403,12 @@ export default function Suppliers() {
                 placeholder="e.g. Raj Kumar"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E7E8EC] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[#111318]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[var(--black)]"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-[#111318] mb-1">
+              <label className="block font-semibold text-[var(--black)] mb-1">
                 Company Name (Business Entity)
               </label>
               <input
@@ -416,15 +416,15 @@ export default function Suppliers() {
                 placeholder="e.g. ABC Furniture Pvt Ltd"
                 value={form.companyName}
                 onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E7E8EC] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[#111318]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[var(--black)]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-[#111318] mb-1">
-                Phone Number <span className="text-[#E5484D]">*</span>
+              <label className="block font-semibold text-[var(--black)] mb-1">
+                Phone Number <span className="text-[var(--red-600)]">*</span>
               </label>
               <input
                 type="tel"
@@ -432,12 +432,12 @@ export default function Suppliers() {
                 placeholder="10-digit mobile"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E7E8EC] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono text-[#111318]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono text-[var(--black)]"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-[#111318] mb-1">
+              <label className="block font-semibold text-[var(--black)] mb-1">
                 Email Address
               </label>
               <input
@@ -445,14 +445,14 @@ export default function Suppliers() {
                 placeholder="orders@vendor.com"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E7E8EC] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[#111318]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[var(--black)]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-[#111318] mb-1">
+              <label className="block font-semibold text-[var(--black)] mb-1">
                 GSTIN (15-digit)
               </label>
               <input
@@ -460,13 +460,13 @@ export default function Suppliers() {
                 placeholder="33AAAAA0000A1Z5"
                 value={form.gstin}
                 onChange={(e) => setForm({ ...form, gstin: e.target.value.toUpperCase() })}
-                className="w-full px-3 py-2 border border-[#E7E8EC] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono uppercase text-[#111318]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono uppercase text-[var(--black)]"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-[#111318] mb-1">
-                Opening Balance (₹)
+              <label className="block font-semibold text-[var(--black)] mb-1">
+                Opening Balance (â‚¹)
               </label>
               <input
                 type="number"
@@ -474,13 +474,13 @@ export default function Suppliers() {
                 placeholder="0.00"
                 value={form.openingBalance}
                 onChange={(e) => setForm({ ...form, openingBalance: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E7E8EC] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono text-[#111318]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-mono text-[var(--black)]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-semibold text-[#111318] mb-1">
+            <label className="block font-semibold text-[var(--black)] mb-1">
               Business Address
             </label>
             <textarea
@@ -488,7 +488,7 @@ export default function Suppliers() {
               placeholder="Shop / Unit address, City, State"
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E7E8EC] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[#111318]"
+              className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-xl outline-none focus:border-[#5BF07B] focus:ring-2 focus:ring-[#5BF07B]/15 font-medium text-[var(--black)]"
             />
           </div>
         </form>

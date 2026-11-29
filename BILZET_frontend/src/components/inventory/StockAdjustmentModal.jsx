@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+﻿import { useState, useEffect, useMemo } from "react";
 import {
   Boxes,
   X,
@@ -122,7 +122,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50/50">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-blue-50 border border-blue-200 text-blue-600 rounded-xl">
+            <div className="p-2 bg-[var(--green-50)] border border-[var(--green-600)]/30 text-[var(--green-700)] rounded-xl">
               <Boxes className="w-5 h-5" />
             </div>
             <div>
@@ -156,7 +156,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search by name, SKU or barcode…"
+                placeholder="Search by name, SKU or barcodeâ€¦"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
@@ -165,7 +165,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
 
             <div className="max-h-36 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50/30">
               {loadingProducts ? (
-                <p className="text-xs text-slate-400 text-center py-4">Loading catalog…</p>
+                <p className="text-xs text-slate-400 text-center py-4">Loading catalogâ€¦</p>
               ) : filteredProducts.length === 0 ? (
                 <p className="text-xs text-slate-400 text-center py-4">No matching products found.</p>
               ) : (
@@ -179,7 +179,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                       onClick={() => setSelectedProduct(p)}
                       className={`px-3 py-2 flex items-center justify-between cursor-pointer transition text-xs select-none ${
                         isSelected
-                          ? "bg-blue-50/80 border-l-4 border-l-blue-600 font-semibold"
+                          ? "bg-[var(--green-50)]/80 border-l-4 border-l-blue-600 font-semibold"
                           : "hover:bg-slate-100/60"
                       }`}
                     >
@@ -244,7 +244,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("SET")}
                 className={`py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "SET"
-                    ? "bg-blue-600 text-white border-blue-700 shadow-sm"
+                    ? "bg-[var(--green-700)] text-white border-blue-700 shadow-sm"
                     : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                 }`}
               >
@@ -344,10 +344,10 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50 transition flex items-center gap-1.5"
+              className="px-5 py-2 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50 transition flex items-center gap-1.5"
             >
               <Boxes className="w-4 h-4" />
-              <span>{submitting ? "Updating…" : "Apply Adjustment"}</span>
+              <span>{submitting ? "Updatingâ€¦" : "Apply Adjustment"}</span>
             </button>
           </div>
         </form>

@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, useRef } from "react";
+﻿import { useEffect, useState, useMemo, useRef } from "react";
 import { productsApi, categoriesApi } from "../api";
 import {
   Plus,
@@ -424,12 +424,12 @@ export default function Products() {
 
   return (
     <div className="space-y-5 pb-12 fade-up">
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PAGE HEADER WITH TAB SWITCHER
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-xs">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl border border-blue-100 grid place-items-center text-blue-600 bg-blue-50/70 shadow-2xs shrink-0">
+          <div className="w-11 h-11 rounded-xl border border-[var(--green-600)]/20 grid place-items-center text-[var(--green-700)] bg-[var(--green-50)] shadow-2xs shrink-0">
             {activeTab === "products" ? <Package size={22} /> : <Layers size={22} />}
           </div>
           <div>
@@ -479,15 +479,15 @@ export default function Products() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TABS NAVIGATION BAR
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex items-center gap-2 border-b border-slate-200 pb-1">
         <button
           onClick={() => setActiveTab("products")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs transition border ${
             activeTab === "products"
-              ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+              ? "bg-[var(--green-700)] text-white border-blue-600 shadow-xs"
               : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900"
           }`}
         >
@@ -508,7 +508,7 @@ export default function Products() {
           onClick={() => setActiveTab("categories")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs transition border ${
             activeTab === "categories"
-              ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+              ? "bg-[var(--green-700)] text-white border-blue-600 shadow-xs"
               : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900"
           }`}
         >
@@ -526,9 +526,9 @@ export default function Products() {
         </button>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           GLOBAL NOTIFICATIONS / ALERTS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {productErr && activeTab === "products" && (
         <div className="rounded-xl bg-rose-50 border border-rose-200/80 p-3.5 text-xs text-rose-700 font-medium flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -577,15 +577,15 @@ export default function Products() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           VIEW 1: PRODUCT CATALOG
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "products" && (
         <div className="space-y-4">
           {/* METRICS CARDS */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             <div className="card p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
                 <Package size={18} />
               </div>
               <div>
@@ -628,7 +628,7 @@ export default function Products() {
           {/* CATEGORY FILTER BAR */}
           <div className="bg-white p-3 rounded-xl border border-slate-200/90 shadow-2xs flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mr-2">
-              <Filter size={14} className="text-blue-600" />
+              <Filter size={14} className="text-[var(--green-700)]" />
               <span>Category Filter:</span>
             </div>
 
@@ -636,7 +636,7 @@ export default function Products() {
               onClick={() => setSelectedCategory("")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${
                 selectedCategory === ""
-                  ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
+                  ? "bg-[var(--green-700)] text-white border-blue-600 shadow-2xs"
                   : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
               }`}
             >
@@ -656,7 +656,7 @@ export default function Products() {
                   onClick={() => setSelectedCategory(isSelected ? "" : catId)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border inline-flex items-center gap-1.5 ${
                     isSelected
-                      ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
+                      ? "bg-[var(--green-700)] text-white border-blue-600 shadow-2xs"
                       : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
                   }`}
                 >
@@ -681,14 +681,14 @@ export default function Products() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   onClear={() => setSearch("")}
-                  placeholder="Search name, SKU, barcode, brand…"
+                  placeholder="Search name, SKU, barcode, brandâ€¦"
                   className="w-full"
                 />
               </div>
 
               <div className="flex items-center gap-3">
                 {selectedCategory && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30 text-xs font-semibold">
                     <span>Filtering: {cats.find((c) => (c.id || c._id) === selectedCategory)?.name}</span>
                     <button onClick={() => setSelectedCategory("")} className="hover:text-blue-900">
                       <X size={12} />
@@ -767,7 +767,7 @@ export default function Products() {
                           </td>
                           {/* 2. Product SKU / Code */}
                           <td className="px-4 py-3 font-mono text-[11px] text-slate-700 font-medium">
-                            {p.sku || p.code || "—"}
+                            {p.sku || p.code || "â€”"}
                           </td>
                           {/* 3. Category */}
                           <td className="px-4 py-3 text-slate-600">
@@ -777,7 +777,7 @@ export default function Products() {
                           </td>
                           {/* Price */}
                           <td className="px-4 py-3 text-right font-semibold font-mono text-slate-900">
-                            ₹{priceVal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            â‚¹{priceVal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           {/* 4. Available Stock */}
                           <td className="px-4 py-3 text-right">
@@ -819,7 +819,7 @@ export default function Products() {
                           </td>
                           {/* 7. Stock Value */}
                           <td className="px-4 py-3 text-right font-mono font-semibold text-slate-900">
-                            ₹{itemValuation.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            â‚¹{itemValuation.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           {/* Actions */}
                           <td className="px-4 py-3 text-right">
@@ -854,9 +854,9 @@ export default function Products() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           VIEW 2: CATEGORY INDEX
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "categories" && (
         <div className="space-y-4">
           <div className="card overflow-hidden">
@@ -866,7 +866,7 @@ export default function Products() {
                   value={categorySearch}
                   onChange={(e) => setCategorySearch(e.target.value)}
                   onClear={() => setCategorySearch("")}
-                  placeholder="Search categories by name or description…"
+                  placeholder="Search categories by name or descriptionâ€¦"
                   className="w-full"
                 />
               </div>
@@ -948,14 +948,14 @@ export default function Products() {
                           </td>
                           <td className="px-4 py-3 font-semibold text-slate-900">
                             <div className="flex items-center gap-2">
-                              <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0">
+                              <span className="w-7 h-7 rounded-lg bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
                                 <Folder size={14} />
                               </span>
                               <span>{c.name}</span>
                             </div>
                           </td>
                           <td className="px-4 py-3 text-slate-500 max-w-xs truncate">
-                            {c.description || "—"}
+                            {c.description || "â€”"}
                           </td>
                           <td className="px-4 py-3">
                             <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-semibold">
@@ -966,7 +966,7 @@ export default function Products() {
                             <span
                               className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                                 productCount > 0
-                                  ? "bg-blue-50 text-blue-700 border border-blue-200"
+                                  ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                                   : "bg-slate-100 text-slate-600 border border-slate-200"
                               }`}
                             >
@@ -1017,9 +1017,9 @@ export default function Products() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CREATE / EDIT PRODUCT MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <Modal
         isOpen={openProductModal}
         onClose={() => setOpenProductModal(false)}
@@ -1030,7 +1030,7 @@ export default function Products() {
             : "Create a new catalog item with automatic Stock Overview synchronization"
         }
         icon={Tag}
-        iconColor="text-blue-600 bg-blue-50 border-blue-100"
+        iconColor="text-[var(--green-700)] bg-[var(--green-50)] border-[var(--green-600)]/20"
         maxWidth="max-w-xl"
         footer={
           <>
@@ -1069,7 +1069,7 @@ export default function Products() {
               {productErr}
             </div>
           )}
-          {/* ── ROW 1: Product Name ── */}
+          {/* â”€â”€ ROW 1: Product Name â”€â”€ */}
           <div className="sm:col-span-2">
             <label className="block font-semibold text-slate-700 mb-1">Product Name *</label>
             <input
@@ -1081,7 +1081,7 @@ export default function Products() {
             />
           </div>
 
-          {/* ── ROW 2: SKU Code | Barcode ── */}
+          {/* â”€â”€ ROW 2: SKU Code | Barcode â”€â”€ */}
           <div>
             <label className="block font-semibold text-slate-700 mb-1">SKU Code *</label>
             <input
@@ -1103,7 +1103,7 @@ export default function Products() {
             />
           </div>
 
-          {/* ── ROW 3: Category | Brand ── */}
+          {/* â”€â”€ ROW 3: Category | Brand â”€â”€ */}
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="block font-semibold text-slate-700">Category *</label>
@@ -1154,7 +1154,7 @@ export default function Products() {
             />
           </div>
 
-          {/* ── ROW 4: Unit | Purchase Price ── */}
+          {/* â”€â”€ ROW 4: Unit | Purchase Price â”€â”€ */}
           <div>
             <label className="block font-semibold text-slate-700 mb-1">Unit *</label>
             <select
@@ -1180,7 +1180,7 @@ export default function Products() {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Purchase Price (₹) *</label>
+            <label className="block font-semibold text-slate-700 mb-1">Purchase Price (â‚¹) *</label>
             <input
               name="purchasePrice"
               type="number"
@@ -1193,13 +1193,13 @@ export default function Products() {
             />
           </div>
 
-          {/* ── ROW 5: Quantity or Opening Stock | Minimum Alert Stock (Requirement 1) ── */}
+          {/* â”€â”€ ROW 5: Quantity or Opening Stock | Minimum Alert Stock (Requirement 1) â”€â”€ */}
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="block font-semibold text-slate-700">
                 {editProduct ? "Quantity (Current Stock)" : "Quantity (Opening Stock) *"}
               </label>
-              <span className="text-[10px] font-semibold text-blue-600 uppercase tracking-wide px-1.5 py-0.5 rounded bg-blue-50 border border-blue-100">
+              <span className="text-[10px] font-semibold text-[var(--green-700)] uppercase tracking-wide px-1.5 py-0.5 rounded bg-[var(--green-50)] border border-[var(--green-600)]/20">
                 {modalUnit}
               </span>
             </div>
@@ -1240,15 +1240,15 @@ export default function Products() {
             </p>
           </div>
 
-          {/* ── ROW 6: Selling Price | GST Rate (Requirements 2, 3 & 4) ── */}
+          {/* â”€â”€ ROW 6: Selling Price | GST Rate (Requirements 2, 3 & 4) â”€â”€ */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block font-semibold text-slate-700">Selling Price (₹) *</label>
+              <label className="block font-semibold text-slate-700">Selling Price (â‚¹) *</label>
               <span
                 className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                   productPriceMode === "INCLUSIVE"
                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-blue-50 text-blue-700 border border-blue-200"
+                    : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                 }`}
               >
                 {productPriceMode === "INCLUSIVE" ? "GST Inclusive (MRP)" : "GST Exclusive (+Tax)"}
@@ -1263,7 +1263,7 @@ export default function Products() {
               value={modalSellingPrice}
               onChange={(e) => setModalSellingPrice(e.target.value)}
               placeholder="0.00"
-              className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 font-bold font-mono text-blue-600"
+              className="w-full px-3 py-2 border border-slate-200 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 font-bold font-mono text-[var(--green-700)]"
             />
             <p className="text-[10px] text-slate-400 mt-1">
               {productPriceMode === "INCLUSIVE"
@@ -1306,7 +1306,7 @@ export default function Products() {
                     );
                   })()
                 )}
-                <span className="text-[10px] text-blue-600 font-bold">Standard Brackets</span>
+                <span className="text-[10px] text-[var(--green-700)] font-bold">Standard Brackets</span>
               </div>
             </div>
             <input
@@ -1336,8 +1336,8 @@ export default function Products() {
                   }}
                   className={`px-2 py-0.5 rounded text-[10px] font-bold transition border cursor-pointer ${
                     Number(modalGstRate) === rate
-                      ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
-                      : "bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-700 border-slate-200"
+                      ? "bg-[var(--green-700)] text-white border-blue-600 shadow-2xs"
+                      : "bg-slate-100 hover:bg-[var(--green-50)] hover:text-[var(--green-700)] text-slate-700 border-slate-200"
                   }`}
                 >
                   {rate}%
@@ -1346,7 +1346,7 @@ export default function Products() {
             </div>
           </div>
 
-          {/* ── ROW 7: Selling Price Includes GST? — GST Inclusive / GST Exclusive (Requirement 2) ── */}
+          {/* â”€â”€ ROW 7: Selling Price Includes GST? â€” GST Inclusive / GST Exclusive (Requirement 2) â”€â”€ */}
           <div className="sm:col-span-2 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-slate-900 block">
@@ -1374,7 +1374,7 @@ export default function Products() {
                     value="INCLUSIVE"
                     checked={productPriceMode === "INCLUSIVE"}
                     onChange={() => setProductPriceMode("INCLUSIVE")}
-                    className="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500 cursor-pointer"
+                    className="w-4 h-4 text-[var(--green-700)] border-slate-300 focus:ring-blue-500 cursor-pointer"
                   />
                   <span className="font-bold text-xs text-slate-900">
                     GST Inclusive
@@ -1401,7 +1401,7 @@ export default function Products() {
                     value="EXCLUSIVE"
                     checked={productPriceMode === "EXCLUSIVE"}
                     onChange={() => setProductPriceMode("EXCLUSIVE")}
-                    className="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500 cursor-pointer"
+                    className="w-4 h-4 text-[var(--green-700)] border-slate-300 focus:ring-blue-500 cursor-pointer"
                   />
                   <span className="font-bold text-xs text-slate-900">
                     GST Exclusive
@@ -1414,7 +1414,7 @@ export default function Products() {
             </div>
           </div>
 
-          {/* ── ROW 8: Taxable Value | GST Amount | Final Selling Price preview (Requirement 3) ── */}
+          {/* â”€â”€ ROW 8: Taxable Value | GST Amount | Final Selling Price preview (Requirement 3) â”€â”€ */}
           <div className="sm:col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-semibold text-slate-700">
@@ -1435,7 +1435,7 @@ export default function Products() {
                 <span className="text-[10px] text-slate-400 block font-medium">
                   GST Amount ({modalGstRate}%)
                 </span>
-                <span className="font-bold text-blue-600 font-mono">
+                <span className="font-bold text-[var(--green-700)] font-mono">
                   +{formatCurrencyINR(previewBreakdown.gstAmount)}
                 </span>
               </div>
@@ -1450,9 +1450,9 @@ export default function Products() {
         </form>
       </Modal>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CREATE / EDIT CATEGORY MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <Modal
         isOpen={openCategoryModal}
         onClose={() => setOpenCategoryModal(false)}
@@ -1529,7 +1529,7 @@ export default function Products() {
               <label htmlFor="cat-default-gst" className="block font-semibold text-slate-700">
                 Default GST Tax Rate (%) *
               </label>
-              <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-100">
+              <span className="text-[10px] font-bold text-[var(--green-700)] bg-[var(--green-50)] px-1.5 py-0.5 rounded border border-[var(--green-600)]/20">
                 Category Default
               </span>
             </div>
@@ -1556,7 +1556,7 @@ export default function Products() {
                   onClick={() => setCategoryModalGstRate(rate)}
                   className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition border cursor-pointer ${
                     Number(categoryModalGstRate) === rate
-                      ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+                      ? "bg-[var(--green-700)] text-white border-blue-600 shadow-xs"
                       : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
                   }`}
                 >
@@ -1575,7 +1575,7 @@ export default function Products() {
               id="cat-active"
               name="isActive"
               defaultChecked={editCategory ? editCategory.isActive !== false : true}
-              className="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
+              className="w-4 h-4 text-[var(--green-700)] rounded border-slate-300 focus:ring-blue-500"
             />
             <label htmlFor="cat-active" className="font-semibold text-slate-700 cursor-pointer">
               Active Category
