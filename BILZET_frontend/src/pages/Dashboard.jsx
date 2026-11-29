@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+﻿import { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ResponsiveContainer,
@@ -307,7 +307,7 @@ export default function Dashboard() {
     const custPhone = (inv.customer?.phone || "").replace(/\D/g, "");
     const amount = Number(inv.grandTotal || inv.totalAmount || 0).toLocaleString("en-IN");
     const invNo = inv.invoiceNumber || "INV-001";
-    const msg = `Namaste ${inv.customer?.name || "Customer"}, your tax invoice #${invNo} from ${storeDisplayName} for ₹${amount} is ready. Thank you for doing business with us!`;
+    const msg = `Namaste ${inv.customer?.name || "Customer"}, your tax invoice #${invNo} from ${storeDisplayName} for â‚¹${amount} is ready. Thank you for doing business with us!`;
     if (custPhone && custPhone.length >= 10) {
       window.open(`https://wa.me/91${custPhone.slice(-10)}?text=${encodeURIComponent(msg)}`, "_blank");
     } else {
@@ -500,17 +500,17 @@ export default function Dashboard() {
         items.push({
           id: `sale-${sale.id || sale._id || i}`,
           title: `Invoice #${invNo} Generated`,
-          desc: `₹${amt.toLocaleString("en-IN")} • ${cust}`,
+          desc: `â‚¹${amt.toLocaleString("en-IN")} â€¢ ${cust}`,
           time: dateStr,
           icon: FileText,
-          color: "bg-white text-[#111318] border-[#E7E8EC]",
+          color: "bg-[var(--white)] text-[var(--black)] border-[var(--border)]",
           status: (sale.paymentStatus || "PAID").toUpperCase(),
           statusBadge:
             sale.paymentStatus === "PAID"
-              ? "bg-[#DFFFE6] text-[#0E2A16]"
+              ? "bg-[var(--green-100)] text-[var(--green-800)]"
               : sale.paymentStatus === "PARTIALLY_PAID"
-                ? "bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC]"
-                : "bg-[#FBD3D3] text-[#E5484D]",
+                ? "bg-[var(--amber-50)] text-[var(--amber-700)] border border-[var(--amber-200)]"
+                : "bg-[var(--red-50)] text-[var(--red-600)]",
         });
       });
     }
@@ -523,9 +523,9 @@ export default function Dashboard() {
         desc: `Only ${lowStockItem.stock} ${lowStockItem.unit || "units"} remaining in catalog`,
         time: "1 hour ago",
         icon: AlertTriangle,
-        color: "bg-[#FFF4E5] text-[#B45309] border-[#FDE68A]",
+        color: "bg-[var(--amber-50)] text-[var(--amber-700)] border-[var(--amber-200)]",
         status: "LOW STOCK",
-        statusBadge: "bg-[#FFF4E5] text-[#B45309]",
+        statusBadge: "bg-[var(--amber-50)] text-[var(--amber-700)]",
       });
     }
 
@@ -533,32 +533,32 @@ export default function Dashboard() {
       {
         id: "act-khata",
         title: "Khata Payment Received",
-        desc: "₹25,000.00 from Sri Murugan Stores via NEFT",
+        desc: "â‚¹25,000.00 from Sri Murugan Stores via NEFT",
         time: "42 mins ago",
         icon: CheckCircle2,
-        color: "bg-[#DFFFE6] text-[#0E2A16] border-[#5BF07B]/40",
+        color: "bg-[var(--green-50)] text-[var(--green-700)] border-[var(--green-600)]/30",
         status: "SETTLED",
-        statusBadge: "bg-[#DFFFE6] text-[#0E2A16]",
+        statusBadge: "bg-[var(--green-100)] text-[var(--green-800)]",
       },
       {
         id: "act-gstr",
         title: "GSTR-2B Auto-Reconciled",
-        desc: "142 invoices matched with ITC portal, ₹36,400 confirmed",
+        desc: "142 invoices matched with ITC portal, â‚¹36,400 confirmed",
         time: "2 hours ago",
         icon: ShieldCheck,
-        color: "bg-white text-[#111318] border-[#E7E8EC]",
+        color: "bg-[var(--white)] text-[var(--black)] border-[var(--border)]",
         status: "MATCHED",
-        statusBadge: "bg-white text-[#111318] border border-[#E7E8EC]",
+        statusBadge: "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]",
       },
       {
         id: "act-purchase",
         title: "Purchase Bill PO-2026-042 Logged",
-        desc: "₹18,500.00 from ITC Agrotech • Stock updated",
+        desc: "â‚¹18,500.00 from ITC Agrotech â€¢ Stock updated",
         time: "4 hours ago",
         icon: ShoppingBag,
-        color: "bg-[#FAFAFB] text-[#7C7F8A] border-[#E7E8EC]",
+        color: "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)]",
         status: "PURCHASE",
-        statusBadge: "bg-[#FAFAFB] text-[#7C7F8A] border border-[#E7E8EC]",
+        statusBadge: "bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)]",
       },
       {
         id: "act-ca",
@@ -566,9 +566,9 @@ export default function Dashboard() {
         desc: "Return invoices verified for Q2 filing",
         time: "Yesterday",
         icon: MessageSquare,
-        color: "bg-[#12151C] text-white border-[#12151C]",
+        color: "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30",
         status: "AUDIT",
-        statusBadge: "bg-[#12151C] text-[#5BF07B]",
+        statusBadge: "bg-[var(--green-100)] text-[var(--green-800)]",
       },
     ];
 
@@ -580,26 +580,26 @@ export default function Dashboard() {
   }, [recentSales, availableProducts]);
 
   return (
-    <div className="w-full max-w-full text-[#111318] space-y-5 sm:space-y-6 font-sans antialiased selection:bg-[#5BF07B] selection:text-[#0E2A16] min-w-0 overflow-hidden">
-      {/* ═════════════════════════════════════════════════════════════════
+    <div className="w-full max-w-full text-[var(--black)] space-y-5 font-sans antialiased min-w-0 overflow-hidden">
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           1. HEADER & BUSINESS OVERVIEW CONTROLS
-      ═════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] bg-[#F6F6F8] p-4 sm:p-6 lg:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.06)] min-w-0">
-        <div className="relative z-10 space-y-4">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <section className="rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--white)] p-4 sm:p-6 min-w-0">
+        <div className="space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111318] tracking-tight font-['Manrope',sans-serif]">
+              <h1 className="text-xl sm:text-2xl font-semibold text-[var(--black)] tracking-tight">
                 Business Overview
               </h1>
-              <p className="text-xs sm:text-sm text-[#7C7F8A] font-medium max-w-xl">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xl">
                 {dynamicSubtitle}
               </p>
             </div>
 
             {/* Right Controls: Date Filter & Refresh */}
             <div className="flex flex-wrap items-center gap-2.5">
-              {/* Date Filter Pills */}
-              <div className="inline-flex p-1 rounded-full bg-white border border-[#E7E8EC] shadow-xs max-w-full overflow-x-auto scrollbar-none">
+              {/* Date Filter Tabs */}
+              <div className="inline-flex p-1 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] max-w-full overflow-x-auto scrollbar-none">
                 {[
                   { key: "today", label: "Today" },
                   { key: "yesterday", label: "Yesterday" },
@@ -612,10 +612,11 @@ export default function Dashboard() {
                     key={tab.key}
                     type="button"
                     onClick={() => setDateRange(tab.key)}
-                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${dateRange === tab.key
-                      ? "bg-[#12151C] text-white shadow-xs"
-                      : "text-[#7C7F8A] hover:text-[#111318] hover:bg-[#F6F6F8]"
-                      }`}
+                    className={`px-3 py-1 rounded-[4px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                      dateRange === tab.key
+                        ? "bg-[var(--white)] text-[var(--black)] border border-[var(--border)] font-semibold"
+                        : "text-[var(--text-secondary)] hover:text-[var(--black)]"
+                    }`}
                   >
                     {tab.label}
                   </button>
@@ -635,43 +636,44 @@ export default function Dashboard() {
                 type="button"
                 onClick={() => refreshAllData(true)}
                 disabled={isRefreshing}
-                className="w-9 h-9 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] flex items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
                 title="Refresh All Records"
+                aria-label="Refresh All Records"
               >
-                <RefreshCw size={15} className={isRefreshing ? "animate-spin text-[#111318]" : ""} />
+                <RefreshCw size={15} className={isRefreshing ? "animate-spin text-[var(--green-700)]" : ""} />
               </button>
             </div>
           </div>
 
           {/* Custom Date Inputs Row when Custom is Selected */}
           {dateRange === "custom" && (
-            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[#E7E8EC]">
-              <span className="text-xs font-bold text-[#111318] flex items-center gap-1.5">
-                <Calendar size={14} className="text-[#7C7F8A]" />
+            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[var(--border)]">
+              <span className="text-xs font-semibold text-[var(--black)] flex items-center gap-1.5">
+                <Calendar size={14} className="text-[var(--text-secondary)]" />
                 Select Custom Period:
               </span>
               <div className="flex items-center gap-2 text-xs">
-                <label className="text-[11px] font-medium text-[#7C7F8A]">From:</label>
+                <label className="text-xs font-medium text-[var(--text-secondary)]">From:</label>
                 <input
                   type="date"
                   value={customStartDate}
                   onChange={(e) => setCustomStartDate(e.target.value)}
-                  className="px-3 py-1 rounded-full bg-white border border-[#E7E8EC] text-xs font-medium text-[#111318] focus:outline-none focus:border-[#111318] shadow-xs"
+                  className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] text-xs font-medium text-[var(--black)] focus:outline-none focus:border-[var(--green-700)]"
                 />
               </div>
               <div className="flex items-center gap-2 text-xs">
-                <label className="text-[11px] font-medium text-[#7C7F8A]">To:</label>
+                <label className="text-xs font-medium text-[var(--text-secondary)]">To:</label>
                 <input
                   type="date"
                   value={customEndDate}
                   onChange={(e) => setCustomEndDate(e.target.value)}
-                  className="px-3 py-1 rounded-full bg-white border border-[#E7E8EC] text-xs font-medium text-[#111318] focus:outline-none focus:border-[#111318] shadow-xs"
+                  className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] text-xs font-medium text-[var(--black)] focus:outline-none focus:border-[var(--green-700)]"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => refreshAllData(true)}
-                className="px-4 py-1 rounded-full bg-[#12151C] hover:bg-black text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[var(--green-800)] text-[var(--white)] text-xs font-semibold transition-colors cursor-pointer"
               >
                 Apply Range
               </button>
@@ -680,229 +682,184 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* ═════════════════════════════════════════════════════════════════
-          SECTION D: COMPACT QUICK ACTIONS BAR
-      ═════════════════════════════════════════════════════════════════ */}
-      <section className="flex flex-wrap items-center gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-[22px] bg-white border border-[#E7E8EC] shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
-        <button
-          type="button"
-          onClick={() => nav("/ca-connect")}
-          className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] font-semibold text-xs transition-all shadow-xs cursor-pointer active:scale-95"
-        >
-          <BriefcaseIcon />
-          <span>CA Collaboration</span>
-          <ArrowRight size={13} className="text-[#7C7F8A]" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowAddExpenseModal(true)}
-          className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] font-semibold text-xs transition-all shadow-xs cursor-pointer active:scale-95"
-        >
-          <Wallet size={15} className="text-[#111318]" />
-          <span>Add Expense</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowAddCustomerModal(true)}
-          className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] font-semibold text-xs transition-all shadow-xs cursor-pointer active:scale-95"
-        >
-          <UserPlus size={15} className="text-[#111318]" />
-          <span>Add Customer</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowAddProductModal(true)}
-          className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] font-semibold text-xs transition-all shadow-xs cursor-pointer active:scale-95"
-        >
-          <PackagePlus size={15} className="text-[#111318]" />
-          <span>Add Product</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => nav("/billing")}
-          className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#12151C] hover:bg-black active:scale-95 text-white font-bold text-xs sm:text-sm transition-all shadow-xs cursor-pointer sm:ml-auto"
-        >
-          <Plus size={16} className="text-[#5BF07B]" strokeWidth={2.5} />
-          <span>Create Invoice</span>
-          <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded-full bg-white/20 text-[10px] font-mono font-bold text-[#5BF07B]">
-            F2
-          </kbd>
-        </button>
-      </section>
-
-      {/* ═════════════════════════════════════════════════════════════════
-          SECTION A: FOUR PRIMARY FINANCIAL KPI CARDS (NO DUPLICATES)
-      ═════════════════════════════════════════════════════════════════ */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 min-w-0">
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          2. KEY NUMBERS: FOUR PRIMARY FINANCIAL KPI CARDS
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
         {/* Card 1: Total Sales */}
-        <div className="bg-[#F6F6F8] rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 border border-[#E7E8EC] shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_14px_38px_rgba(0,0,0,0.09)] transition-all space-y-4 relative overflow-hidden group">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#111318] flex items-center justify-center font-bold border border-[#E7E8EC] shadow-xs">
-              <TrendingUp size={20} />
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center">
+              <TrendingUp size={18} />
             </div>
           </div>
 
-          <div className="space-y-1">
-            <p className="text-xs font-bold text-[#7C7F8A] uppercase tracking-wider">
+          <div className="space-y-0.5">
+            <p className="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
               Total Sales
             </p>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111318] font-['Manrope',sans-serif] tracking-tight">
+            <h3 className="text-2xl font-semibold text-[var(--black)] tabular-nums tracking-tight">
               {formatCurrencyINR(data?.rangeSales ?? (dateRange === "today" ? data?.todaySales ?? 0 : 0))}
             </h3>
           </div>
 
-          <div className="pt-2 border-t border-[#E7E8EC] flex items-center justify-between text-xs text-[#7C7F8A]">
-            <span>Realized: {formatCurrencyINR(data?.rangeRevenue ?? (dateRange === "today" ? data?.todayRevenue ?? 0 : 0))}</span>
+          <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
+            <span className="tabular-nums">Realized: {formatCurrencyINR(data?.rangeRevenue ?? (dateRange === "today" ? data?.todayRevenue ?? 0 : 0))}</span>
           </div>
         </div>
 
         {/* Card 2: Net Profit */}
-        <div className="bg-[#F6F6F8] rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 border border-[#E7E8EC] shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_14px_38px_rgba(0,0,0,0.09)] transition-all space-y-4 relative overflow-hidden group">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#111318] flex items-center justify-center font-bold border border-[#E7E8EC] shadow-xs">
-              <Sparkles size={19} />
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center">
+              <Sparkles size={18} />
             </div>
           </div>
 
-          <div className="space-y-1">
-            <p className="text-xs font-bold text-[#7C7F8A] uppercase tracking-wider">
+          <div className="space-y-0.5">
+            <p className="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
               Net Profit
             </p>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111318] font-['Manrope',sans-serif] tracking-tight">
+            <h3 className="text-2xl font-semibold text-[var(--black)] tabular-nums tracking-tight">
               {formatCurrencyINR(data?.rangeProfit ?? (dateRange === "today" ? data?.todayProfit ?? 0 : 0))}
             </h3>
           </div>
 
-          <div className="pt-2 border-t border-[#E7E8EC] flex items-center justify-between text-xs text-[#7C7F8A]">
-            <span>AOV: {formatCurrencyINR(data?.averageOrderValue ?? 0)}</span>
+          <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
+            <span className="tabular-nums">AOV: {formatCurrencyINR(data?.averageOrderValue ?? 0)}</span>
           </div>
         </div>
 
         {/* Card 3: Receivables (Khata) */}
-        <div className="bg-[#F6F6F8] rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 border border-[#E7E8EC] shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_14px_38px_rgba(0,0,0,0.09)] transition-all space-y-4 relative overflow-hidden group">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#111318] flex items-center justify-center font-bold border border-[#E7E8EC] shadow-xs">
-              <CreditCard size={20} />
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--amber-50)] text-[var(--amber-700)] border border-[var(--amber-200)] flex items-center justify-center">
+              <CreditCard size={18} />
             </div>
           </div>
 
-          <div className="space-y-1">
-            <p className="text-xs font-bold text-[#7C7F8A] uppercase tracking-wider">
+          <div className="space-y-0.5">
+            <p className="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
               Total Receivables
             </p>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111318] font-['Manrope',sans-serif] tracking-tight">
+            <h3 className="text-2xl font-semibold text-[var(--black)] tabular-nums tracking-tight">
               {formatCurrencyINR(data?.pendingPayments ?? 0)}
             </h3>
           </div>
 
-          <div className="pt-2 border-t border-[#E7E8EC] flex items-center justify-between text-xs">
-            <span className="text-[#7C7F8A]">Customer Khata</span>
+          <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
+            <span className="text-[var(--text-secondary)]">Customer Khata</span>
             <button
               type="button"
               onClick={() => nav("/customers")}
-              className="font-bold text-[#111318] hover:underline cursor-pointer"
+              className="font-semibold text-[var(--green-700)] hover:underline cursor-pointer"
             >
-              View Khata →
+              View Khata â†’
             </button>
           </div>
         </div>
 
         {/* Card 4: Inventory Valuation */}
-        <div className="bg-[#F6F6F8] rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 border border-[#E7E8EC] shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_14px_38px_rgba(0,0,0,0.09)] transition-all space-y-4 relative overflow-hidden group">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#111318] flex items-center justify-center font-bold border border-[#E7E8EC] shadow-xs">
-              <Boxes size={20} />
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center">
+              <Boxes size={18} />
             </div>
           </div>
 
-          <div className="space-y-1">
-            <p className="text-xs font-bold text-[#7C7F8A] uppercase tracking-wider">
+          <div className="space-y-0.5">
+            <p className="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
               Inventory Value
             </p>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111318] font-['Manrope',sans-serif] tracking-tight">
+            <h3 className="text-2xl font-semibold text-[var(--black)] tabular-nums tracking-tight">
               {formatCurrencyINR(data?.inventoryValuation ?? 0)}
             </h3>
           </div>
 
-          <div className="pt-2 border-t border-[#E7E8EC] flex items-center justify-between text-xs">
-            <span className="text-[#7C7F8A] font-medium">{Math.max(0, (data?.totalProducts ?? 0) - (data?.lowStockProducts ?? 0))} In Stock</span>
+          <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
+            <span className="text-[var(--text-secondary)] tabular-nums">{Math.max(0, (data?.totalProducts ?? 0) - (data?.lowStockProducts ?? 0))} In Stock</span>
             <button
               type="button"
               onClick={() => nav("/inventory")}
-              className="font-bold text-[#111318] hover:underline cursor-pointer"
+              className="font-semibold text-[var(--green-700)] hover:underline cursor-pointer"
             >
-              Restock →
+              Restock â†’
             </button>
           </div>
         </div>
       </section>
 
-      {/* ═════════════════════════════════════════════════════════════════
-          SECTION B & SECTION C: SALES PERFORMANCE & RECENT ACTIVITY
-      ═════════════════════════════════════════════════════════════════ */}
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          3. CHARTS & RECENT ACTIVITY
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 min-w-0">
         {/* Section B: Sales Performance Chart (Col 8) */}
-        <div className="lg:col-span-8 bg-[#F6F6F8] rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] p-4 sm:p-6 lg:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-6 min-w-0">
+        <div className="lg:col-span-8 bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 space-y-5 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-bold text-[#111318] font-['Manrope',sans-serif]">
+                <h2 className="text-base sm:text-lg font-semibold text-[var(--black)]">
                   Sales Performance
                 </h2>
-                <span className="px-3 py-0.5 rounded-full text-[10px] font-bold bg-white text-[#111318] border border-[#E7E8EC]">
+                <span className="px-2 py-0.5 rounded-[var(--radius-control)] text-[11px] font-medium bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/20">
                   Live Stream
                 </span>
               </div>
-              <p className="text-xs text-[#7C7F8A]">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Revenue, collections, and expense trends across active cycle
               </p>
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
               {/* Chart Metric Filter */}
-              <div className="flex items-center gap-1 p-1 rounded-full bg-white border border-[#E7E8EC] text-xs">
+              <div className="flex items-center gap-1 p-1 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] text-xs">
                 <button
                   type="button"
                   onClick={() => setChartMetric("all")}
-                  className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer ${chartMetric === "all" ? "bg-[#12151C] text-white shadow-xs" : "text-[#7C7F8A] hover:text-[#111318]"
-                    }`}
+                  className={`px-2.5 py-1 rounded-[4px] font-medium transition-colors cursor-pointer ${
+                    chartMetric === "all"
+                      ? "bg-[var(--white)] text-[var(--black)] border border-[var(--border)] font-semibold"
+                      : "text-[var(--text-secondary)] hover:text-[var(--black)]"
+                  }`}
                 >
                   All Metrics
                 </button>
                 <button
                   type="button"
                   onClick={() => setChartMetric("sales")}
-                  className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer ${chartMetric === "sales" ? "bg-[#12151C] text-white shadow-xs" : "text-[#7C7F8A] hover:text-[#111318]"
-                    }`}
+                  className={`px-2.5 py-1 rounded-[4px] font-medium transition-colors cursor-pointer ${
+                    chartMetric === "sales"
+                      ? "bg-[var(--white)] text-[var(--black)] border border-[var(--border)] font-semibold"
+                      : "text-[var(--text-secondary)] hover:text-[var(--black)]"
+                  }`}
                 >
                   Sales Only
                 </button>
                 <button
                   type="button"
                   onClick={() => setChartMetric("collections")}
-                  className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer ${chartMetric === "collections" ? "bg-[#12151C] text-white shadow-xs" : "text-[#7C7F8A] hover:text-[#111318]"
-                    }`}
+                  className={`px-2.5 py-1 rounded-[4px] font-medium transition-colors cursor-pointer ${
+                    chartMetric === "collections"
+                      ? "bg-[var(--white)] text-[var(--black)] border border-[var(--border)] font-semibold"
+                      : "text-[var(--text-secondary)] hover:text-[var(--black)]"
+                  }`}
                 >
                   Collections
                 </button>
               </div>
 
               {/* Legend Chips */}
-              <div className="hidden sm:flex items-center gap-3 text-xs text-[#7C7F8A]">
+              <div className="hidden sm:flex items-center gap-3 text-xs text-[var(--text-secondary)]">
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#5BF07B]" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#16A34A]" />
                   Sales
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#111318]" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#0A0A0A]" />
                   Collections
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#C3C5CE]" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#6B7280]" />
                   Expenses
                 </span>
               </div>
@@ -913,33 +870,33 @@ export default function Dashboard() {
           <div className="h-72 sm:h-80 w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E7E8EC" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7E5" />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#7C7F8A", fontSize: 11, fontWeight: 500 }}
+                  tick={{ fill: "#6B7280", fontSize: 11, fontWeight: 500 }}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#7C7F8A", fontSize: 11, fontWeight: 500 }}
-                  tickFormatter={(v) => `₹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
+                  tick={{ fill: "#6B7280", fontSize: 11, fontWeight: 500 }}
+                  tickFormatter={(v) => `â‚¹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
                 />
                 <Tooltip
                   content={({ active, payload, label }) => {
                     if (!active || !payload || !payload.length) return null;
                     return (
-                      <div className="bg-[#12151C] text-white rounded-[20px] p-3 shadow-xl border border-[#232733] text-xs space-y-1.5 min-w-[160px]">
-                        <p className="font-bold text-white border-b border-white/10 pb-1">{label}</p>
+                      <div className="bg-[var(--white)] text-[var(--black)] rounded-[var(--radius-panel)] p-3 shadow-[var(--shadow-overlay)] border border-[var(--border)] text-xs space-y-1.5 min-w-[160px]">
+                        <p className="font-semibold text-[var(--black)] border-b border-[var(--border)] pb-1">{label}</p>
                         {payload.map((entry, idx) => (
                           <div key={idx} className="flex items-center justify-between gap-3">
-                            <span className="flex items-center gap-1.5 text-[#A9ABB5]">
-                              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color }} />
+                            <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
+                              <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: entry.color }} />
                               {entry.name === "sales" ? "Sales" : entry.name === "collections" ? "Collections" : "Expenses"}
                             </span>
-                            <span className="font-bold font-mono text-[#5BF07B]">
-                              ₹{Number(entry.value).toLocaleString("en-IN")}
+                            <span className="font-semibold tabular-nums text-[var(--black)]">
+                              â‚¹{Number(entry.value).toLocaleString("en-IN")}
                             </span>
                           </div>
                         ))}
@@ -951,8 +908,8 @@ export default function Dashboard() {
                   <Bar
                     dataKey="sales"
                     name="sales"
-                    fill="#5BF07B"
-                    radius={[6, 6, 0, 0]}
+                    fill="#16A34A"
+                    radius={[4, 4, 0, 0]}
                     barSize={dateRange === "year" ? 14 : 24}
                   />
                 )}
@@ -960,8 +917,8 @@ export default function Dashboard() {
                   <Bar
                     dataKey="collections"
                     name="collections"
-                    fill="#111318"
-                    radius={[6, 6, 0, 0]}
+                    fill="#0A0A0A"
+                    radius={[4, 4, 0, 0]}
                     barSize={dateRange === "year" ? 14 : 24}
                   />
                 )}
@@ -970,9 +927,9 @@ export default function Dashboard() {
                     type="monotone"
                     dataKey="expenses"
                     name="expenses"
-                    stroke="#7C7F8A"
+                    stroke="#6B7280"
                     strokeWidth={2}
-                    dot={{ r: 4, fill: "#7C7F8A", stroke: "#FFFFFF", strokeWidth: 2 }}
+                    dot={{ r: 3.5, fill: "#6B7280", stroke: "#FFFFFF", strokeWidth: 2 }}
                   />
                 )}
               </ComposedChart>
@@ -980,75 +937,75 @@ export default function Dashboard() {
           </div>
 
           {/* 3 Analytics Footnotes */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[#E7E8EC]">
-            <div className="flex items-center gap-3 p-3 rounded-[20px] bg-white border border-[#E7E8EC]">
-              <div className="w-8 h-8 rounded-full bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] flex items-center justify-center shrink-0">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[var(--border)]">
+            <div className="flex items-center gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)]">
+              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--white)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <Sparkles size={15} />
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase text-[#7C7F8A]">Peak Sales Period</p>
-                <p className="text-xs font-bold text-[#111318]">Saturdays &amp; Festive Eves</p>
+                <p className="text-[11px] font-medium uppercase text-[var(--text-secondary)]">Peak Sales Period</p>
+                <p className="text-xs font-semibold text-[var(--black)]">Saturdays &amp; Festive Eves</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 rounded-[20px] bg-white border border-[#E7E8EC]">
-              <div className="w-8 h-8 rounded-full bg-[#DFFFE6] text-[#0E2A16] flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)]">
+              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--green-100)] text-[var(--green-800)] flex items-center justify-center shrink-0">
                 <CheckCircle2 size={15} />
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase text-[#7C7F8A]">Digital Payment Ratio</p>
-                <p className="text-xs font-bold text-[#111318]">68% UPI &amp; Cards • 32% Cash</p>
+                <p className="text-[11px] font-medium uppercase text-[var(--text-secondary)]">Digital Payment Ratio</p>
+                <p className="text-xs font-semibold text-[var(--black)]">68% UPI &amp; Cards â€¢ 32% Cash</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 rounded-[20px] bg-white border border-[#E7E8EC]">
-              <div className="w-8 h-8 rounded-full bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)]">
+              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--white)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <BarChart3 size={15} />
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase text-[#7C7F8A]">Average Order Value</p>
-                <p className="text-xs font-bold text-[#111318]">{formatCurrencyINR(data?.averageOrderValue ?? 8773)}</p>
+                <p className="text-[11px] font-medium uppercase text-[var(--text-secondary)]">Average Order Value</p>
+                <p className="text-xs font-semibold text-[var(--black)] tabular-nums">{formatCurrencyINR(data?.averageOrderValue ?? 8773)}</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Section C: Recent Activity Panel (Col 4) */}
-        <div className="lg:col-span-4 bg-[#F6F6F8] rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] p-4 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-4 min-w-0 flex flex-col justify-between">
+        {/* Recent Activity Panel (Col 4) */}
+        <div className="lg:col-span-4 bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 space-y-4 min-w-0 flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-[#111318] font-['Manrope',sans-serif] text-base">
+                <h3 className="font-semibold text-[var(--black)] text-base">
                   Recent Activity
                 </h3>
-                <p className="text-[11px] text-[#7C7F8A]">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Live transactions &amp; system audit stream
                 </p>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40">
+              <span className="px-2 py-0.5 rounded-[var(--radius-control)] text-[11px] font-medium bg-[var(--green-100)] text-[var(--green-800)]">
                 Live
               </span>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {activityItems.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.id} className="flex items-start gap-3 p-3 rounded-[18px] bg-white border border-[#E7E8EC] hover:bg-[#FAFAFB] transition">
-                    <div className={`w-8 h-8 rounded-full ${item.color} border flex items-center justify-center shrink-0 mt-0.5 shadow-xs`}>
+                  <div key={item.id} className="flex items-start gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors">
+                    <div className={`w-8 h-8 rounded-[var(--radius-control)] ${item.color} border flex items-center justify-center shrink-0 mt-0.5`}>
                       <Icon size={14} />
                     </div>
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="flex items-center justify-between gap-1">
-                        <p className="text-xs font-bold text-[#111318] truncate">{item.title}</p>
+                        <p className="text-xs font-semibold text-[var(--black)] truncate">{item.title}</p>
                         {item.status && (
-                          <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${item.statusBadge || "bg-[#FAFAFB] text-[#7C7F8A]"}`}>
+                          <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-[4px] shrink-0 ${item.statusBadge || "bg-[var(--surface-soft)] text-[var(--text-secondary)]"}`}>
                             {item.status}
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-[#7C7F8A] truncate">{item.desc}</p>
-                      <span className="text-[10px] text-[#A9ABB5] block">{item.time}</span>
+                      <p className="text-xs text-[var(--text-secondary)] truncate">{item.desc}</p>
+                      <span className="text-[11px] text-[var(--text-muted)] block">{item.time}</span>
                     </div>
                   </div>
                 );
@@ -1056,17 +1013,71 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#E7E8EC]">
+          <div className="pt-3 border-t border-[var(--border)]">
             <button
               type="button"
               onClick={() => nav("/invoices")}
-              className="w-full py-2.5 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] text-xs font-semibold border border-[#E7E8EC] shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+              className="w-full py-2 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-medium border border-[var(--border)] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
             >
               <span>View All Transactions &amp; Invoices</span>
               <ArrowRight size={13} />
             </button>
           </div>
         </div>
+      </section>
+
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          4. QUICK ACTIONS BAR
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <section className="flex flex-wrap items-center gap-2.5 p-3 sm:p-4 rounded-[var(--radius-panel)] bg-[var(--white)] border border-[var(--border)]">
+        <button
+          type="button"
+          onClick={() => nav("/ca-connect")}
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
+        >
+          <BriefcaseIcon />
+          <span>CA Collaboration</span>
+          <ArrowRight size={13} className="text-[var(--text-secondary)]" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowAddExpenseModal(true)}
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
+        >
+          <Wallet size={15} />
+          <span>Add Expense</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowAddCustomerModal(true)}
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
+        >
+          <UserPlus size={15} />
+          <span>Add Customer</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowAddProductModal(true)}
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
+        >
+          <PackagePlus size={15} />
+          <span>Add Product</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => nav("/billing")}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[var(--green-800)] text-[var(--white)] font-semibold text-xs sm:text-sm transition-colors cursor-pointer sm:ml-auto"
+        >
+          <Plus size={16} strokeWidth={2.2} />
+          <span>Create Invoice</span>
+          <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-mono font-semibold text-[var(--white)]">
+            F2
+          </kbd>
+        </button>
       </section>
 
       {/* 4. GST CONTROL ROOM & COMPLIANCE CENTER */}
@@ -1086,33 +1097,33 @@ export default function Dashboard() {
           returnCount: 0,
         };
         const fmtGst = (val) =>
-          `₹${Number(val || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          `â‚¹${Number(val || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
         return (
-          <section className="bg-[#F6F6F8] rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] p-4 sm:p-6 lg:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-6 min-w-0">
+          <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-lg sm:text-xl font-bold text-[#111318] font-['Manrope',sans-serif]">
+                  <h2 className="text-lg sm:text-xl font-bold text-[var(--black)] tabular-nums">
                     GST Summary &amp; Compliance Center
                   </h2>
-                  <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-white text-[#111318] border border-[#E7E8EC]">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-white text-[var(--black)] border border-[var(--border)]">
                     GSTIN: {storeDisplayGstin}
                   </span>
                 </div>
-                <p className="text-xs text-[#7C7F8A]">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Live CGST, SGST, IGST breakdown and adjustments from returns &amp; cancellations ({gstPeriod === "daily" ? "Today" : "This Month"})
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex rounded-full bg-white border border-[#E7E8EC] p-0.5 shadow-2xs">
+                <div className="inline-flex rounded-full bg-white border border-[var(--border)] p-0.5 shadow-2xs">
                   <button
                     type="button"
                     onClick={() => setGstPeriod("daily")}
                     className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer ${gstPeriod === "daily"
-                      ? "bg-[#12151C] text-white"
-                      : "text-[#7C7F8A] hover:text-[#111318]"
+                      ? "bg-[var(--green-700)] text-[var(--white)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                       }`}
                   >
                     Daily
@@ -1121,8 +1132,8 @@ export default function Dashboard() {
                     type="button"
                     onClick={() => setGstPeriod("monthly")}
                     className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer ${gstPeriod === "monthly"
-                      ? "bg-[#12151C] text-white"
-                      : "text-[#7C7F8A] hover:text-[#111318]"
+                      ? "bg-[var(--green-700)] text-[var(--white)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                       }`}
                   >
                     Monthly
@@ -1132,7 +1143,7 @@ export default function Dashboard() {
                 <button
                   type="button"
                   onClick={() => nav("/gst")}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] font-bold text-xs transition cursor-pointer border border-[#E7E8EC] shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] font-bold text-xs transition cursor-pointer border border-[var(--border)] shadow-xs"
                 >
                   <FileSpreadsheet size={14} />
                   <span>GSTR Reports Suite</span>
@@ -1143,54 +1154,54 @@ export default function Dashboard() {
             {/* GST Key Metrics Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* 1. Total GST Collected (Net) */}
-              <div className="p-4 rounded-[20px] bg-[#12151C] text-white border border-[#232733] space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#A9ABB5]">
+              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--white)] border border-[#232733] space-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                   Total GST Collected
                 </span>
-                <p className="text-xl sm:text-2xl font-bold text-[#5BF07B] font-['Manrope',sans-serif]">
+                <p className="text-xl sm:text-2xl font-bold text-[var(--green-600)] tabular-nums">
                   {fmtGst(gstData.totalGstCollected)}
                 </p>
-                <p className="text-[10px] text-[#A9ABB5]">
+                <p className="text-[10px] text-[var(--text-muted)]">
                   On {fmtGst(gstData.taxableSales)} Taxable Sales ({gstData.activeInvoiceCount} bills)
                 </p>
               </div>
 
               {/* 2. CGST + SGST (Intra-State) */}
-              <div className="p-4 rounded-[20px] bg-white border border-[#E7E8EC] space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C7F8A]">
+              <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] space-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                   CGST &amp; SGST (Intra-State)
                 </span>
-                <p className="text-lg sm:text-xl font-bold text-[#111318] font-['Manrope',sans-serif]">
+                <p className="text-lg sm:text-xl font-bold text-[var(--black)] tabular-nums">
                   {fmtGst(gstData.cgstAmount + gstData.sgstAmount)}
                 </p>
-                <p className="text-[10px] text-[#7C7F8A]">
-                  CGST {fmtGst(gstData.cgstAmount)} • SGST {fmtGst(gstData.sgstAmount)}
+                <p className="text-[10px] text-[var(--text-secondary)]">
+                  CGST {fmtGst(gstData.cgstAmount)} â€¢ SGST {fmtGst(gstData.sgstAmount)}
                 </p>
               </div>
 
               {/* 3. IGST (Inter-State) */}
-              <div className="p-4 rounded-[20px] bg-white border border-[#E7E8EC] space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C7F8A]">
+              <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] space-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                   IGST (Inter-State)
                 </span>
-                <p className="text-xl sm:text-2xl font-bold text-[#111318] font-['Manrope',sans-serif]">
+                <p className="text-xl sm:text-2xl font-bold text-[var(--black)] tabular-nums">
                   {fmtGst(gstData.igstAmount)}
                 </p>
-                <p className="text-[10px] text-[#7C7F8A]">
+                <p className="text-[10px] text-[var(--text-secondary)]">
                   GST from Sales: {fmtGst(gstData.gstFromSales)}
                 </p>
               </div>
 
               {/* 4. Returns & Cancellations Adjustments */}
-              <div className="p-4 rounded-[20px] bg-[#DFFFE6] border border-[#5BF07B]/40 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0E2A16]">
+              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--green-100)] border border-[var(--green-600)]/30 space-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--green-800)]">
                   Returns &amp; Cancel Adjustments
                 </span>
-                <p className="text-xl sm:text-2xl font-bold text-[#0E2A16] font-['Manrope',sans-serif]">
+                <p className="text-xl sm:text-2xl font-bold text-[var(--green-800)] tabular-nums">
                   {fmtGst(gstData.gstTotalAdjustments)}
                 </p>
-                <p className="text-[10px] text-[#0E2A16]/80">
-                  Returns {fmtGst(gstData.gstReturnAdjustments)} • Cancelled {fmtGst(gstData.gstCancelledAdjustments)}
+                <p className="text-[10px] text-[var(--green-800)]/80">
+                  Returns {fmtGst(gstData.gstReturnAdjustments)} â€¢ Cancelled {fmtGst(gstData.gstCancelledAdjustments)}
                 </p>
               </div>
             </div>
@@ -1199,72 +1210,72 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
               {/* Left: Filing Status Cards */}
               <div className="lg:col-span-5 space-y-3">
-                <div className="p-4 rounded-[20px] bg-white border border-[#E7E8EC] flex items-center justify-between">
+                <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#DFFFE6] text-[#0E2A16] flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-full bg-[var(--green-100)] text-[var(--green-800)] flex items-center justify-center font-bold">
                       <CheckCircle2 size={18} />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#111318]">GSTR-1 (Outward Sales)</p>
-                      <p className="text-[11px] text-[#7C7F8A]">{gstData.activeInvoiceCount} B2B/B2C invoices in {gstPeriod === "daily" ? "today's" : "this month's"} ledger</p>
+                      <p className="text-xs font-bold text-[var(--black)]">GSTR-1 (Outward Sales)</p>
+                      <p className="text-[11px] text-[var(--text-secondary)]">{gstData.activeInvoiceCount} B2B/B2C invoices in {gstPeriod === "daily" ? "today's" : "this month's"} ledger</p>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#DFFFE6] text-[#0E2A16]">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)]">
                     Ready to File
                   </span>
                 </div>
 
-                <div className="p-4 rounded-[20px] bg-white border border-[#E7E8EC] flex items-center justify-between">
+                <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-full bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-bold">
                       <Clock size={18} />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#111318]">GSTR-3B ({gstPeriod === "daily" ? "Daily" : "Monthly"} Summary)</p>
-                      <p className="text-[11px] text-[#7C7F8A]">Net GST collected: {fmtGst(gstData.totalGstCollected)}</p>
+                      <p className="text-xs font-bold text-[var(--black)]">GSTR-3B ({gstPeriod === "daily" ? "Daily" : "Monthly"} Summary)</p>
+                      <p className="text-[11px] text-[var(--text-secondary)]">Net GST collected: {fmtGst(gstData.totalGstCollected)}</p>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#12151C] text-white">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[var(--green-700)] text-[var(--white)]">
                     Draft Prepared
                   </span>
                 </div>
               </div>
 
               {/* Right: Exceptions Inbox (Flagged items) */}
-              <div className="lg:col-span-7 p-4 rounded-[20px] bg-white border border-[#E7E8EC] space-y-3">
+              <div className="lg:col-span-7 p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <AlertTriangle size={16} className="text-[#111318]" />
-                    <h3 className="text-xs font-bold text-[#111318] uppercase tracking-wider">
+                    <AlertTriangle size={16} className="text-[var(--black)]" />
+                    <h3 className="text-xs font-bold text-[var(--black)] uppercase tracking-wider">
                       Exceptions Inbox (Audit Discrepancies)
                     </h3>
                   </div>
-                  <span className="text-[11px] font-semibold text-[#7C7F8A]">
+                  <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
                     {discrepancies.length > 0 ? `${discrepancies.length} items require verification` : "All clear"}
                   </span>
                 </div>
 
                 <div className="space-y-2">
                   {discrepancies.length === 0 ? (
-                    <div className="p-3 rounded-[16px] bg-[#FAFAFB] border border-[#E7E8EC] text-xs text-[#7C7F8A]">
+                    <div className="p-3 rounded-[16px] bg-[var(--surface-soft)] border border-[var(--border)] text-xs text-[var(--text-secondary)]">
                       No audit discrepancies flagged for this store.
                     </div>
                   ) : (
                     discrepancies.slice(0, 3).map((disc) => (
                       <div
                         key={disc.id}
-                        className="p-3 rounded-[16px] bg-[#FAFAFB] border border-[#E7E8EC] flex items-center justify-between gap-3 text-xs"
+                        className="p-3 rounded-[16px] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-between gap-3 text-xs"
                       >
                         <div className="space-y-0.5 min-w-0">
-                          <p className="font-bold text-[#111318] truncate">{disc.title || disc.exceptionType || "Audit Discrepancy"}</p>
-                          <p className="text-[11px] text-[#7C7F8A]">
-                            {disc.vendor || disc.customerName || "Invoice"} • <span className="text-[#111318] font-medium">{disc.amount || disc.severity || "Review"}</span>
+                          <p className="font-bold text-[var(--black)] truncate">{disc.title || disc.exceptionType || "Audit Discrepancy"}</p>
+                          <p className="text-[11px] text-[var(--text-secondary)]">
+                            {disc.vendor || disc.customerName || "Invoice"} â€¢ <span className="text-[var(--black)] font-medium">{disc.amount || disc.severity || "Review"}</span>
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => setSelectedDiscrepancy(disc)}
-                          className="shrink-0 px-3 py-1.5 rounded-full bg-[#12151C] hover:bg-black text-white font-semibold text-[11px] transition cursor-pointer"
+                          className="shrink-0 px-3 py-1.5 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-semibold text-[11px] transition cursor-pointer"
                         >
                           Review
                         </button>
@@ -1278,16 +1289,16 @@ export default function Dashboard() {
         );
       })()}
 
-      {/* ═════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           5. INVOICE & PAYMENT OVERVIEW TABLE
-      ═════════════════════════════════════════════════════════════════ */}
-      <section className="bg-[#F6F6F8] rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] p-4 sm:p-6 lg:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-6 min-w-0">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-lg sm:text-xl font-bold text-[#111318] font-['Manrope',sans-serif]">
+            <h2 className="text-lg sm:text-xl font-bold text-[var(--black)] tabular-nums">
               Invoice &amp; Payment Overview
             </h2>
-            <p className="text-xs text-[#7C7F8A]">
+            <p className="text-xs text-[var(--text-secondary)]">
               Segmented payment statuses, instant UPI collection, WhatsApp dispatch, and 50-day archive tracker
             </p>
           </div>
@@ -1296,7 +1307,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => nav("/invoices")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] font-semibold text-xs border border-[#E7E8EC] shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] font-semibold text-xs border border-[var(--border)] shadow-xs transition cursor-pointer"
             >
               <span>View All Invoices</span>
               <ArrowRight size={13} />
@@ -1305,51 +1316,51 @@ export default function Dashboard() {
         </div>
 
         {/* Horizontal Segmented Progress Bar */}
-        <div className="space-y-2 p-4 rounded-[20px] bg-white border border-[#E7E8EC]">
-          <div className="flex items-center justify-between text-xs text-[#7C7F8A]">
-            <span className="font-bold text-[#111318]">Collection Progress Bar</span>
-            <span>Total Billed: ₹12,45,850.00</span>
+        <div className="space-y-2 p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
+          <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+            <span className="font-bold text-[var(--black)]">Collection Progress Bar</span>
+            <span>Total Billed: â‚¹12,45,850.00</span>
           </div>
 
           <div className="h-3.5 w-full rounded-full bg-[#E7E8EC] overflow-hidden flex">
             <div
-              className="h-full bg-[#5BF07B]"
+              className="h-full bg-[var(--green-600)]"
               style={{ width: "72%" }}
-              title="Paid: 72% (₹8,97,000)"
+              title="Paid: 72% (â‚¹8,97,000)"
             />
             <div
-              className="h-full bg-[#12151C]"
+              className="h-full bg-[var(--green-700)]"
               style={{ width: "15%" }}
-              title="Partially Paid: 15% (₹1,86,850)"
+              title="Partially Paid: 15% (â‚¹1,86,850)"
             />
             <div
               className="h-full bg-[#C3C5CE]"
               style={{ width: "10%" }}
-              title="Pending: 10% (₹1,24,500)"
+              title="Pending: 10% (â‚¹1,24,500)"
             />
             <div
               className="h-full bg-[#E5484D]"
               style={{ width: "3%" }}
-              title="Returned: 3% (₹37,500)"
+              title="Returned: 3% (â‚¹37,500)"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-[11px] pt-1">
-            <span className="flex items-center gap-1.5 font-medium text-[#0E2A16]">
-              <span className="w-2 h-2 rounded-full bg-[#5BF07B]" />
-              Paid (72% • ₹8.97L)
+            <span className="flex items-center gap-1.5 font-medium text-[var(--green-800)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--green-600)]" />
+              Paid (72% â€¢ â‚¹8.97L)
             </span>
-            <span className="flex items-center gap-1.5 font-medium text-[#111318]">
-              <span className="w-2 h-2 rounded-full bg-[#12151C]" />
-              Partially Paid (15% • ₹1.86L)
+            <span className="flex items-center gap-1.5 font-medium text-[var(--black)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--green-700)]" />
+              Partially Paid (15% â€¢ â‚¹1.86L)
             </span>
-            <span className="flex items-center gap-1.5 font-medium text-[#7C7F8A]">
+            <span className="flex items-center gap-1.5 font-medium text-[var(--text-secondary)]">
               <span className="w-2 h-2 rounded-full bg-[#C3C5CE]" />
-              Pending (10% • ₹1.24L)
+              Pending (10% â€¢ â‚¹1.24L)
             </span>
-            <span className="flex items-center gap-1.5 font-medium text-[#E5484D]">
+            <span className="flex items-center gap-1.5 font-medium text-[var(--red-600)]">
               <span className="w-2 h-2 rounded-full bg-[#E5484D]" />
-              Returned (3% • ₹37.5k)
+              Returned (3% â€¢ â‚¹37.5k)
             </span>
           </div>
         </div>
@@ -1357,13 +1368,13 @@ export default function Dashboard() {
         {/* Search & Filter Strip */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Status Filter Buttons */}
-          <div className="flex items-center gap-1 p-1 rounded-full bg-white border border-[#E7E8EC] text-xs overflow-x-auto">
+          <div className="flex items-center gap-1 p-1 rounded-full bg-white border border-[var(--border)] text-xs overflow-x-auto">
             {["ALL", "PAID", "PARTIAL", "UNPAID", "RETURNED"].map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setInvoiceFilter(st)}
-                className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer shrink-0 ${invoiceFilter === st ? "bg-[#12151C] text-white shadow-xs" : "text-[#7C7F8A] hover:text-[#111318]"
+                className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer shrink-0 ${invoiceFilter === st ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs" : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                   }`}
               >
                 {st === "ALL" ? "All Bills" : st === "PARTIAL" ? "Partially Paid" : st.charAt(0) + st.slice(1).toLowerCase()}
@@ -1373,21 +1384,21 @@ export default function Dashboard() {
 
           {/* Search Input */}
           <div className="relative w-full sm:w-64">
-            <Search size={14} className="absolute left-3.5 top-2.5 text-[#7C7F8A]" />
+            <Search size={14} className="absolute left-3.5 top-2.5 text-[var(--text-secondary)]" />
             <input
               type="text"
               value={invoiceSearch}
               onChange={(e) => setInvoiceSearch(e.target.value)}
               placeholder="Search invoice # or customer..."
-              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full bg-white border border-[#E7E8EC] focus:outline-none focus:border-[#111318] text-[#111318] shadow-xs"
+              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)] shadow-xs"
             />
           </div>
         </div>
 
         {/* Invoices Table */}
-        <div className="overflow-x-auto rounded-[20px] border border-[#E7E8EC]">
+        <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#FAFAFB] text-[#7C7F8A] font-bold uppercase tracking-wider text-[10px] border-b border-[#E7E8EC]">
+            <thead className="bg-[var(--surface-soft)] text-[var(--text-secondary)] font-bold uppercase tracking-wider text-[10px] border-b border-[var(--border)]">
               <tr>
                 <th className="py-3 px-4">Invoice #</th>
                 <th className="py-3 px-4">Customer</th>
@@ -1401,11 +1412,11 @@ export default function Dashboard() {
             <tbody className="divide-y divide-[#E7E8EC]">
               {filteredInvoices.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-10 text-center text-xs text-[#7C7F8A]">
+                  <td colSpan={7} className="py-10 text-center text-xs text-[var(--text-secondary)]">
                     <div className="flex flex-col items-center justify-center gap-1.5">
-                      <FileText size={20} className="text-[#A9ABB5]" />
-                      <p className="font-semibold text-[#111318]">No invoices recorded for this period yet</p>
-                      <p className="text-[11px] text-[#7C7F8A]">Create your first bill using the "Create Invoice" button above.</p>
+                      <FileText size={20} className="text-[var(--text-muted)]" />
+                      <p className="font-semibold text-[var(--black)]">No invoices recorded for this period yet</p>
+                      <p className="text-[11px] text-[var(--text-secondary)]">Create your first bill using the "Create Invoice" button above.</p>
                     </div>
                   </td>
                 </tr>
@@ -1414,52 +1425,52 @@ export default function Dashboard() {
                   const status = (inv.paymentStatus || "PAID").toUpperCase();
                   return (
                     <tr key={inv.id || inv.invoiceNumber} className="hover:bg-white transition">
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#111318]">
+                      <td className="py-3.5 px-4 font-mono font-bold text-[var(--black)]">
                         {inv.invoiceNumber}
-                        <span className="block text-[10px] text-[#7C7F8A] font-sans font-normal">
+                        <span className="block text-[10px] text-[var(--text-secondary)] font-sans font-normal">
                           {new Date(inv.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })}
                         </span>
                       </td>
                       <td className="py-3.5 px-4">
-                        <p className="font-bold text-[#111318]">{inv.customer?.name || "Walk-in Customer"}</p>
-                        <p className="text-[10px] text-[#7C7F8A]">{inv.customer?.phone || "No mobile"}</p>
+                        <p className="font-bold text-[var(--black)]">{inv.customer?.name || "Walk-in Customer"}</p>
+                        <p className="text-[10px] text-[var(--text-secondary)]">{inv.customer?.phone || "No mobile"}</p>
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-[#7C7F8A]">
-                        ₹{(Number(inv.cgst || 0) + Number(inv.sgst || 0)).toLocaleString("en-IN")}
+                      <td className="py-3.5 px-4 font-mono text-[var(--text-secondary)]">
+                        â‚¹{(Number(inv.cgst || 0) + Number(inv.sgst || 0)).toLocaleString("en-IN")}
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#111318] text-sm">
-                        ₹{Number(inv.grandTotal || inv.totalAmount || 0).toLocaleString("en-IN")}
+                      <td className="py-3.5 px-4 font-mono font-bold text-[var(--black)] text-sm">
+                        â‚¹{Number(inv.grandTotal || inv.totalAmount || 0).toLocaleString("en-IN")}
                       </td>
                       <td className="py-3.5 px-4">
                         {status === "PAID" && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#DFFFE6] text-[#0E2A16]">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)]">
                             <CheckCircle2 size={11} /> Paid
                           </span>
                         )}
                         {status === "PARTIALLY_PAID" && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC]">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
                             <Clock size={11} /> Partially Paid
                           </span>
                         )}
                         {(status === "UNPAID" || status === "PENDING") && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FBD3D3] text-[#E5484D]">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--red-50)] text-[var(--red-600)]">
                             <AlertTriangle size={11} /> Unpaid
                           </span>
                         )}
                         {status === "RETURNED" && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAFAFB] text-[#7C7F8A] border border-[#E7E8EC]">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)]">
                             Returned / Void
                           </span>
                         )}
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#5BF07B]" />
-                          <span className="text-[11px] font-medium text-[#7C7F8A]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-600)]" />
+                          <span className="text-[11px] font-medium text-[var(--text-secondary)]">
                             {inv.razorpayVerified ? "Razorpay Verified" : "Cashier Settled"}
                           </span>
                         </div>
-                        <span className="text-[10px] text-[#A9ABB5] block">
+                        <span className="text-[10px] text-[var(--text-muted)] block">
                           Active ({50 - (inv.archivedDays || 0)}d until archive)
                         </span>
                       </td>
@@ -1468,7 +1479,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => setSelectedInvoice(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] flex items-center justify-center transition cursor-pointer shadow-xs"
+                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer shadow-xs"
                             title="View Tax Invoice"
                           >
                             <Eye size={14} />
@@ -1476,7 +1487,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => setUpiModalInvoice(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] flex items-center justify-center transition cursor-pointer shadow-xs"
+                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer shadow-xs"
                             title="Generate UPI QR"
                           >
                             <QrCode size={14} />
@@ -1484,7 +1495,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => handleWhatsAppShare(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[#FAFAFB] text-[#0E2A16] border border-[#E7E8EC] flex items-center justify-center transition cursor-pointer shadow-xs"
+                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--green-800)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer shadow-xs"
                             title="Share on WhatsApp"
                           >
                             <Share2 size={14} />
@@ -1499,43 +1510,43 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* ═════════════════════════════════════════════════════════════════
-          6. CA CONNECT: YOUR BUSINESS AND YOUR CA (KEEL DARK HERO CARD)
-      ═════════════════════════════════════════════════════════════════ */}
-      <section className="bg-[#12151C] text-white rounded-[22px] sm:rounded-[28px] border border-[#232733] p-4 sm:p-6 lg:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.14)] relative overflow-hidden min-w-0">
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          6. CA CONNECT: YOUR BUSINESS AND YOUR CA
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <section className="bg-[var(--white)] text-[var(--black)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-8 relative overflow-hidden min-w-0">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 text-[#5BF07B] border border-white/10">
-              <ShieldCheck size={13} className="text-[#5BF07B]" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--radius-control)] text-xs font-medium bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/20">
+              <ShieldCheck size={13} className="text-[var(--green-700)]" />
               <span>Real-Time Auditor Synchronization</span>
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-white font-['Manrope',sans-serif]">
+            <h2 className="text-lg sm:text-xl font-semibold text-[var(--black)]">
               Your Business and Your CA. Connected Like Never Before.
             </h2>
-            <p className="text-xs sm:text-sm text-[#A9ABB5] leading-relaxed">
-              Every sales invoice, purchase bill, debit note, and credit return is synchronized instantly with your Chartered Accountant’s workspace.
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+              Every sales invoice, purchase bill, debit note, and credit return is synchronized instantly with your Chartered Accountantâ€™s workspace.
             </p>
-            <div className="p-3.5 rounded-[20px] bg-white/5 border border-white/10 text-xs text-white space-y-1">
-              <p className="font-bold">CA Partner: R. Ramanathan &amp; Associates (FCA)</p>
-              <p className="text-[11px] text-[#A9ABB5]">
-                Membership #048291 • Two-way communication &amp; return invoice live sync enabled
+            <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] text-xs text-[var(--black)] space-y-1">
+              <p className="font-semibold">CA Partner: R. Ramanathan &amp; Associates (FCA)</p>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Membership #048291 â€¢ Two-way communication &amp; return invoice live sync enabled
               </p>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-            <div className="grid grid-cols-3 gap-2 text-center p-3.5 rounded-[20px] bg-white/5 border border-white/10 shadow-xs">
+            <div className="grid grid-cols-3 gap-2 text-center p-3.5 rounded-[var(--radius-panel)] bg-[var(--surface-soft)] border border-[var(--border)]">
               <div>
-                <span className="text-base font-bold text-white block font-['Manrope',sans-serif]">142</span>
-                <span className="text-[10px] text-[#A9ABB5]">Invoices Synced</span>
+                <span className="text-base font-semibold text-[var(--black)] block tabular-nums">142</span>
+                <span className="text-[11px] text-[var(--text-secondary)]">Invoices Synced</span>
               </div>
-              <div className="border-x border-white/10 px-2">
-                <span className="text-base font-bold text-white block font-['Manrope',sans-serif]">38</span>
-                <span className="text-[10px] text-[#A9ABB5]">Purchase Bills</span>
+              <div className="border-x border-[var(--border)] px-2">
+                <span className="text-base font-semibold text-[var(--black)] block tabular-nums">38</span>
+                <span className="text-[11px] text-[var(--text-secondary)]">Purchase Bills</span>
               </div>
               <div>
-                <span className="text-base font-bold text-[#5BF07B] block font-['Manrope',sans-serif]">100%</span>
-                <span className="text-[10px] text-[#A9ABB5]">Audit Uptime</span>
+                <span className="text-base font-semibold text-[var(--green-700)] block tabular-nums">100%</span>
+                <span className="text-[11px] text-[var(--text-secondary)]">Audit Uptime</span>
               </div>
             </div>
 
@@ -1543,7 +1554,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => nav("/ca-connect")}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#5BF07B] hover:brightness-105 text-[#0E2A16] font-bold text-xs shadow-xs transition cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[var(--green-800)] text-[var(--white)] font-semibold text-xs transition-colors cursor-pointer"
               >
                 <span>Open CA Workspace</span>
                 <ArrowRight size={13} />
@@ -1551,7 +1562,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => nav("/ca-portal")}
-                className="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/10 transition cursor-pointer"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-[var(--radius-control)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-[var(--black)] font-medium text-xs border border-[var(--border)] transition-colors cursor-pointer"
                 title="Auditor Portal View"
               >
                 Auditor Portal
@@ -1561,45 +1572,45 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* ═════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           7. CASH FLOW & INVENTORY VALUATION
-      ═════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 min-w-0">
         {/* Cash Flow & Expense Categories (Col 6) */}
-        <div className="lg:col-span-6 bg-[#F6F6F8] rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] p-4 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-5 min-w-0">
+        <div className="lg:col-span-6 bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6  space-y-5 min-w-0">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[#111318] font-['Manrope',sans-serif] text-base">
+            <h3 className="font-bold text-[var(--black)] tabular-nums text-base">
               Cash Flow Breakdown
             </h3>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 p-3.5 rounded-[20px] bg-white border border-[#E7E8EC]">
+          <div className="grid grid-cols-2 gap-3 p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
             <div>
-              <span className="text-[10px] font-bold text-[#7C7F8A] uppercase">Opening Balance</span>
-              <p className="text-sm font-bold text-[#111318] font-mono">₹2,45,000</p>
+              <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Opening Balance</span>
+              <p className="text-sm font-bold text-[var(--black)] font-mono">â‚¹2,45,000</p>
             </div>
             <div>
-              <span className="text-[10px] font-bold text-[#7C7F8A] uppercase">Closing Balance</span>
-              <p className="text-sm font-bold text-[#0E2A16] font-mono">₹9,05,000</p>
+              <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Closing Balance</span>
+              <p className="text-sm font-bold text-[var(--green-800)] font-mono">â‚¹9,05,000</p>
             </div>
           </div>
 
           <div className="space-y-3">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#7C7F8A]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
               Top Expense Allocations
             </p>
 
             <div className="space-y-2.5">
               {[
-                { label: "Vendor Purchases", amount: "₹2,60,000", pct: 62, color: "bg-[#5BF07B]" },
-                { label: "Rent & Godown Lease", amount: "₹65,000", pct: 15, color: "bg-[#12151C]" },
-                { label: "Staff Salaries & Attendance", amount: "₹55,000", pct: 13, color: "bg-[#7C7F8A]" },
-                { label: "Utilities & Logistics", amount: "₹40,000", pct: 10, color: "bg-[#C3C5CE]" },
+                { label: "Vendor Purchases", amount: "â‚¹2,60,000", pct: 62, color: "bg-[var(--green-600)]" },
+                { label: "Rent & Godown Lease", amount: "â‚¹65,000", pct: 15, color: "bg-[var(--green-700)]" },
+                { label: "Staff Salaries & Attendance", amount: "â‚¹55,000", pct: 13, color: "bg-[#7C7F8A]" },
+                { label: "Utilities & Logistics", amount: "â‚¹40,000", pct: 10, color: "bg-[#C3C5CE]" },
               ].map((item, i) => (
                 <div key={i} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-[#111318]">{item.label}</span>
-                    <span className="font-bold font-mono text-[#111318]">{item.amount}</span>
+                    <span className="font-medium text-[var(--black)]">{item.label}</span>
+                    <span className="font-bold font-mono text-[var(--black)]">{item.amount}</span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-[#E7E8EC] overflow-hidden">
                     <div className={`h-full ${item.color} rounded-full`} style={{ width: `${item.pct}%` }} />
@@ -1612,52 +1623,52 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => nav("/expenses")}
-            className="w-full py-2.5 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] text-xs font-semibold border border-[#E7E8EC] shadow-xs transition cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold border border-[var(--border)] shadow-xs transition cursor-pointer"
           >
-            Manage All Expenses →
+            Manage All Expenses â†’
           </button>
         </div>
 
         {/* Inventory & Warehouse Distribution (Col 6) */}
-        <div className="lg:col-span-6 bg-[#F6F6F8] rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] p-4 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-5 min-w-0">
+        <div className="lg:col-span-6 bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6  space-y-5 min-w-0">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[#111318] font-['Manrope',sans-serif] text-base">
+            <h3 className="font-bold text-[var(--black)] tabular-nums text-base">
               Inventory &amp; Warehouses
             </h3>
-            <span className="text-[10px] font-bold text-[#111318] bg-white px-2.5 py-0.5 rounded-full border border-[#E7E8EC]">
+            <span className="text-[10px] font-bold text-[var(--black)] bg-white px-2.5 py-0.5 rounded-full border border-[var(--border)]">
               2 Godowns
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3 text-center">
-            <div className="p-3.5 rounded-[20px] bg-white border border-[#E7E8EC]">
-              <span className="text-xl font-bold text-[#0E2A16] font-['Manrope',sans-serif] block">148</span>
-              <span className="text-[10px] text-[#7C7F8A] font-medium">In Stock SKUs</span>
+            <div className="p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
+              <span className="text-xl font-bold text-[var(--green-800)] tabular-nums block">148</span>
+              <span className="text-[10px] text-[var(--text-secondary)] font-medium">In Stock SKUs</span>
             </div>
-            <div className="p-3.5 rounded-[20px] bg-white border border-[#E7E8EC]">
-              <span className="text-xl font-bold text-[#E5484D] font-['Manrope',sans-serif] block">8</span>
-              <span className="text-[10px] text-[#7C7F8A] font-medium">Low Stock Alerts</span>
+            <div className="p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
+              <span className="text-xl font-bold text-[var(--red-600)] tabular-nums block">8</span>
+              <span className="text-[10px] text-[var(--text-secondary)] font-medium">Low Stock Alerts</span>
             </div>
           </div>
 
           <div className="space-y-3">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#7C7F8A]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
               Stock Distribution by Godown
             </p>
             <div className="space-y-2">
-              <div className="p-3 rounded-[16px] bg-white border border-[#E7E8EC] flex items-center justify-between text-xs">
+              <div className="p-3 rounded-[16px] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
                 <div>
-                  <p className="font-bold text-[#111318]">Central Godown (Madurai)</p>
-                  <p className="text-[10px] text-[#7C7F8A]">65% capacity • Bulk Cereals &amp; Oils</p>
+                  <p className="font-bold text-[var(--black)]">Central Godown (Madurai)</p>
+                  <p className="text-[10px] text-[var(--text-secondary)]">65% capacity â€¢ Bulk Cereals &amp; Oils</p>
                 </div>
-                <span className="font-mono font-bold text-[#111318]">₹4.06 L</span>
+                <span className="font-mono font-bold text-[var(--black)]">â‚¹4.06 L</span>
               </div>
-              <div className="p-3 rounded-[16px] bg-white border border-[#E7E8EC] flex items-center justify-between text-xs">
+              <div className="p-3 rounded-[16px] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
                 <div>
-                  <p className="font-bold text-[#111318]">Store Front Display Godown</p>
-                  <p className="text-[10px] text-[#7C7F8A]">35% capacity • Packaged Fast Moving</p>
+                  <p className="font-bold text-[var(--black)]">Store Front Display Godown</p>
+                  <p className="text-[10px] text-[var(--text-secondary)]">35% capacity â€¢ Packaged Fast Moving</p>
                 </div>
-                <span className="font-mono font-bold text-[#111318]">₹2.19 L</span>
+                <span className="font-mono font-bold text-[var(--black)]">â‚¹2.19 L</span>
               </div>
             </div>
           </div>
@@ -1665,16 +1676,16 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => nav("/warehouses")}
-            className="w-full py-2.5 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] text-xs font-semibold border border-[#E7E8EC] shadow-xs transition cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold border border-[var(--border)] shadow-xs transition cursor-pointer"
           >
-            Warehouse Stock Movements →
+            Warehouse Stock Movements â†’
           </button>
         </div>
       </section>
 
-      {/* ═════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MODAL: QUICK ADD CUSTOMER
-      ═════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <Modal
         isOpen={showAddCustomerModal}
         onClose={() => setShowAddCustomerModal(false)}
@@ -1686,14 +1697,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddCustomerModal(false)}
-              className="px-4 py-2 rounded-full border border-[#E7E8EC] text-xs font-semibold text-[#7C7F8A] hover:bg-slate-50 transition cursor-pointer"
+              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-slate-50 transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateCustomer}
-              className="px-5 py-2 rounded-full bg-[#12151C] hover:bg-black text-white font-bold text-xs transition shadow-xs cursor-pointer"
+              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition shadow-xs cursor-pointer"
             >
               Save Customer
             </button>
@@ -1702,54 +1713,54 @@ export default function Dashboard() {
       >
         <form onSubmit={handleCreateCustomer} className="space-y-3 text-xs">
           <div>
-            <label className="font-semibold text-[#111318]">Full Customer / Business Name *</label>
+            <label className="font-semibold text-[var(--black)]">Full Customer / Business Name *</label>
             <input
               type="text"
               required
               value={customerForm.name}
               onChange={(e) => setCustomerForm({ ...customerForm, name: e.target.value })}
               placeholder="e.g. Anand Textiles"
-              className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs focus:outline-none focus:border-[#111318]"
+              className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
             />
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="font-semibold text-[#111318]">Phone Number</label>
+              <label className="font-semibold text-[var(--black)]">Phone Number</label>
               <input
                 type="tel"
                 value={customerForm.phone}
                 onChange={(e) => setCustomerForm({ ...customerForm, phone: e.target.value })}
                 placeholder="9876543210"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[#111318]">GSTIN (Optional)</label>
+              <label className="font-semibold text-[var(--black)]">GSTIN (Optional)</label>
               <input
                 type="text"
                 value={customerForm.gstin}
                 onChange={(e) => setCustomerForm({ ...customerForm, gstin: e.target.value.toUpperCase() })}
                 placeholder="33ABCDE1234F1Z5"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs font-mono uppercase focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono uppercase focus:outline-none focus:border-[#111318]"
               />
             </div>
           </div>
           <div>
-            <label className="font-semibold text-[#111318]">Address / City</label>
+            <label className="font-semibold text-[var(--black)]">Address / City</label>
             <input
               type="text"
               value={customerForm.address}
               onChange={(e) => setCustomerForm({ ...customerForm, address: e.target.value })}
               placeholder="e.g. 42 Bazaar St, Madurai"
-              className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs focus:outline-none focus:border-[#111318]"
+              className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
             />
           </div>
         </form>
       </Modal>
 
-      {/* ═════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MODAL: QUICK ADD PRODUCT
-      ═════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <Modal
         isOpen={showAddProductModal}
         onClose={() => setShowAddProductModal(false)}
@@ -1761,14 +1772,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddProductModal(false)}
-              className="px-4 py-2 rounded-full border border-[#E7E8EC] text-xs font-semibold text-[#7C7F8A] hover:bg-slate-50 transition cursor-pointer"
+              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-slate-50 transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateProduct}
-              className="px-5 py-2 rounded-full bg-[#12151C] hover:bg-black text-white font-bold text-xs transition shadow-xs cursor-pointer"
+              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition shadow-xs cursor-pointer"
             >
               Save Product
             </button>
@@ -1778,56 +1789,56 @@ export default function Dashboard() {
         <form onSubmit={handleCreateProduct} className="space-y-3.5 text-xs">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="font-semibold text-[#111318]">Product Name *</label>
+              <label className="font-semibold text-[var(--black)]">Product Name *</label>
               <input
                 type="text"
                 required
                 value={productForm.name}
                 onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
                 placeholder="e.g. Basmati Rice 5kg"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[#111318]">SKU / Barcode</label>
+              <label className="font-semibold text-[var(--black)]">SKU / Barcode</label>
               <input
                 type="text"
                 value={productForm.code}
                 onChange={(e) => setProductForm({ ...productForm, code: e.target.value })}
                 placeholder="e.g. PRD-042"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs font-mono focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono focus:outline-none focus:border-[#111318]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="font-semibold text-[#111318]">Selling Price (₹) *</label>
+              <label className="font-semibold text-[var(--black)]">Selling Price (â‚¹) *</label>
               <input
                 type="number"
                 required
                 value={productForm.sellingPrice}
                 onChange={(e) => setProductForm({ ...productForm, sellingPrice: e.target.value })}
                 placeholder="480.00"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs font-mono font-bold focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono font-bold focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[#111318]">Purchase Price (₹)</label>
+              <label className="font-semibold text-[var(--black)]">Purchase Price (â‚¹)</label>
               <input
                 type="number"
                 value={productForm.purchasePrice}
                 onChange={(e) => setProductForm({ ...productForm, purchasePrice: e.target.value })}
                 placeholder="380.00"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs font-mono focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[#111318]">GST Rate</label>
+              <label className="font-semibold text-[var(--black)]">GST Rate</label>
               <select
                 value={productForm.gstRate}
                 onChange={(e) => setProductForm({ ...productForm, gstRate: Number(e.target.value) })}
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs font-semibold focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-semibold focus:outline-none focus:border-[#111318]"
               >
                 <option value="0">0% (Exempt)</option>
                 <option value="5">5% GST</option>
@@ -1840,12 +1851,12 @@ export default function Dashboard() {
 
           {/* Pricing Method Pill Selector */}
           <div>
-            <label className="font-semibold text-[#111318] block mb-1">Tax Pricing Method</label>
+            <label className="font-semibold text-[var(--black)] block mb-1">Tax Pricing Method</label>
             <div className="grid grid-cols-2 gap-2">
               <label
                 className={`flex items-center gap-2 p-2 rounded-xl border cursor-pointer ${productForm.pricingMethod === "INCLUSIVE"
-                  ? "bg-[#DFFFE6] border-[#5BF07B] text-[#0E2A16] font-bold"
-                  : "bg-white border-[#E7E8EC] text-[#7C7F8A]"
+                  ? "bg-[var(--green-100)] border-[#5BF07B] text-[var(--green-800)] font-bold"
+                  : "bg-white border-[var(--border)] text-[var(--text-secondary)]"
                   }`}
               >
                 <input
@@ -1859,8 +1870,8 @@ export default function Dashboard() {
 
               <label
                 className={`flex items-center gap-2 p-2 rounded-xl border cursor-pointer ${productForm.pricingMethod === "EXCLUSIVE"
-                  ? "bg-[#DFFFE6] border-[#5BF07B] text-[#0E2A16] font-bold"
-                  : "bg-white border-[#E7E8EC] text-[#7C7F8A]"
+                  ? "bg-[var(--green-100)] border-[#5BF07B] text-[var(--green-800)] font-bold"
+                  : "bg-white border-[var(--border)] text-[var(--text-secondary)]"
                   }`}
               >
                 <input
@@ -1875,22 +1886,22 @@ export default function Dashboard() {
           </div>
 
           {/* Tax Breakdown Preview Chip */}
-          <div className="p-3.5 rounded-[20px] bg-white border border-[#E7E8EC] grid grid-cols-3 gap-2 text-center text-xs">
+          <div className="p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)] grid grid-cols-3 gap-2 text-center text-xs">
             <div>
-              <span className="text-[10px] text-[#7C7F8A] block">Taxable Base</span>
-              <span className="font-bold font-mono text-[#111318]">
+              <span className="text-[10px] text-[var(--text-secondary)] block">Taxable Base</span>
+              <span className="font-bold font-mono text-[var(--black)]">
                 {formatCurrencyINR(productPriceBreakdown.taxableValue)}
               </span>
             </div>
-            <div className="border-x border-[#E7E8EC]">
-              <span className="text-[10px] text-[#7C7F8A] block">GST ({productForm.gstRate}%)</span>
-              <span className="font-bold font-mono text-[#111318]">
+            <div className="border-x border-[var(--border)]">
+              <span className="text-[10px] text-[var(--text-secondary)] block">GST ({productForm.gstRate}%)</span>
+              <span className="font-bold font-mono text-[var(--black)]">
                 +{formatCurrencyINR(productPriceBreakdown.gstAmount)}
               </span>
             </div>
             <div>
-              <span className="text-[10px] text-[#7C7F8A] block">Final MRP</span>
-              <span className="font-bold font-mono text-[#0E2A16]">
+              <span className="text-[10px] text-[var(--text-secondary)] block">Final MRP</span>
+              <span className="font-bold font-mono text-[var(--green-800)]">
                 {formatCurrencyINR(productPriceBreakdown.finalSellingPrice)}
               </span>
             </div>
@@ -1898,9 +1909,9 @@ export default function Dashboard() {
         </form>
       </Modal>
 
-      {/* ═════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MODAL: QUICK ADD EXPENSE
-      ═════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <Modal
         isOpen={showAddExpenseModal}
         onClose={() => setShowAddExpenseModal(false)}
@@ -1912,14 +1923,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddExpenseModal(false)}
-              className="px-4 py-2 rounded-full border border-[#E7E8EC] text-xs font-semibold text-[#7C7F8A] hover:bg-slate-50 transition cursor-pointer"
+              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-slate-50 transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateExpense}
-              className="px-5 py-2 rounded-full bg-[#12151C] hover:bg-black text-white font-bold text-xs transition shadow-xs cursor-pointer"
+              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition shadow-xs cursor-pointer"
             >
               Save Expense
             </button>
@@ -1928,35 +1939,35 @@ export default function Dashboard() {
       >
         <form onSubmit={handleCreateExpense} className="space-y-3 text-xs">
           <div>
-            <label className="font-semibold text-[#111318]">Expense Title *</label>
+            <label className="font-semibold text-[var(--black)]">Expense Title *</label>
             <input
               type="text"
               required
               value={expenseForm.title}
               onChange={(e) => setExpenseForm({ ...expenseForm, title: e.target.value })}
               placeholder="e.g. Shop Electricity Bill Nov 2026"
-              className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs focus:outline-none focus:border-[#111318]"
+              className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="font-semibold text-[#111318]">Amount (₹) *</label>
+              <label className="font-semibold text-[var(--black)]">Amount (â‚¹) *</label>
               <input
                 type="number"
                 required
                 value={expenseForm.amount}
                 onChange={(e) => setExpenseForm({ ...expenseForm, amount: e.target.value })}
                 placeholder="4500.00"
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs font-mono font-bold focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-mono font-bold focus:outline-none focus:border-[#111318]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[#111318]">Payment Mode</label>
+              <label className="font-semibold text-[var(--black)]">Payment Mode</label>
               <select
                 value={expenseForm.paymentMode}
                 onChange={(e) => setExpenseForm({ ...expenseForm, paymentMode: e.target.value })}
-                className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs font-semibold focus:outline-none focus:border-[#111318]"
+                className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-semibold focus:outline-none focus:border-[#111318]"
               >
                 <option value="UPI">UPI / QR</option>
                 <option value="Cash">Cash Drawer</option>
@@ -1967,11 +1978,11 @@ export default function Dashboard() {
           </div>
 
           <div>
-            <label className="font-semibold text-[#111318]">Category</label>
+            <label className="font-semibold text-[var(--black)]">Category</label>
             <select
               value={expenseForm.category}
               onChange={(e) => setExpenseForm({ ...expenseForm, category: e.target.value })}
-              className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs font-semibold focus:outline-none focus:border-[#111318]"
+              className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs font-semibold focus:outline-none focus:border-[#111318]"
             >
               <option value="Vendor Purchases">Vendor Purchases</option>
               <option value="Rent & Godown Lease">Rent &amp; Godown Lease</option>
@@ -1983,21 +1994,21 @@ export default function Dashboard() {
           </div>
 
           <div>
-            <label className="font-semibold text-[#111318]">Notes / Reference</label>
+            <label className="font-semibold text-[var(--black)]">Notes / Reference</label>
             <input
               type="text"
               value={expenseForm.notes}
               onChange={(e) => setExpenseForm({ ...expenseForm, notes: e.target.value })}
               placeholder="e.g. Transaction Ref #99281"
-              className="w-full px-3 py-2 mt-1 rounded-xl border border-[#E7E8EC] bg-white text-[#111318] text-xs focus:outline-none focus:border-[#111318]"
+              className="w-full px-3 py-2 mt-1 rounded-xl border border-[var(--border)] bg-white text-[var(--black)] text-xs focus:outline-none focus:border-[#111318]"
             />
           </div>
         </form>
       </Modal>
 
-      {/* ═════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MODAL: REVIEW DISCREPANCY (CA AUDIT)
-      ═════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedDiscrepancy && (
         <Modal
           isOpen={!!selectedDiscrepancy}
@@ -2010,7 +2021,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => setSelectedDiscrepancy(null)}
-                className="px-4 py-2 rounded-full border border-[#E7E8EC] text-xs font-semibold text-[#7C7F8A] hover:bg-slate-50 transition cursor-pointer"
+                className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-slate-50 transition cursor-pointer"
               >
                 Close
               </button>
@@ -2018,7 +2029,7 @@ export default function Dashboard() {
                 type="button"
                 disabled={resolvingDiscrepancy}
                 onClick={() => handleResolveDiscrepancy(selectedDiscrepancy)}
-                className="px-5 py-2 rounded-full bg-[#12151C] hover:bg-black text-[#5BF07B] font-bold text-xs transition shadow-xs cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-[var(--green-600)] font-bold text-xs transition shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {resolvingDiscrepancy ? "Resolving..." : "Accept CA Adjustment"}
               </button>
@@ -2026,39 +2037,39 @@ export default function Dashboard() {
           }
         >
           <div className="space-y-3.5 text-xs">
-            <div className="p-3.5 rounded-[20px] bg-[#FAFAFB] border border-[#E7E8EC] space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#E5484D]">
+            <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--red-600)]">
                 Flagged Issue
               </span>
-              <p className="font-bold text-[#111318] text-sm">{selectedDiscrepancy.title}</p>
-              <p className="text-[#7C7F8A]">{selectedDiscrepancy.note}</p>
+              <p className="font-bold text-[var(--black)] text-sm">{selectedDiscrepancy.title}</p>
+              <p className="text-[var(--text-secondary)]">{selectedDiscrepancy.note}</p>
             </div>
 
-            <div className="space-y-1.5 p-3.5 rounded-[20px] bg-white border border-[#E7E8EC]">
+            <div className="space-y-1.5 p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
               <div className="flex justify-between">
-                <span className="text-[#7C7F8A]">Supplier / Counterparty:</span>
-                <span className="font-bold text-[#111318]">{selectedDiscrepancy.vendor}</span>
+                <span className="text-[var(--text-secondary)]">Supplier / Counterparty:</span>
+                <span className="font-bold text-[var(--black)]">{selectedDiscrepancy.vendor}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#7C7F8A]">Discrepancy Value:</span>
-                <span className="font-mono font-bold text-[#111318]">{selectedDiscrepancy.amount}</span>
+                <span className="text-[var(--text-secondary)]">Discrepancy Value:</span>
+                <span className="font-mono font-bold text-[var(--black)]">{selectedDiscrepancy.amount}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#7C7F8A]">CA Audit Status:</span>
-                <span className="font-semibold text-[#111318]">Pending Business Approval</span>
+                <span className="text-[var(--text-secondary)]">CA Audit Status:</span>
+                <span className="font-semibold text-[var(--black)]">Pending Business Approval</span>
               </div>
             </div>
 
-            <p className="text-[11px] text-[#7C7F8A] leading-relaxed">
+            <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
               Accepting will log an audit confirmation in your CA ledger and automatically adjust the GSTR-3B draft calculations.
             </p>
           </div>
         </Modal>
       )}
 
-      {/* ═════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MODAL: TAX INVOICE PREVIEW MODAL
-      ═════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedInvoice && (
         <TaxInvoice
           invoice={selectedInvoice}
@@ -2068,9 +2079,9 @@ export default function Dashboard() {
         />
       )}
 
-      {/* ═════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MODAL: UPI QR PAYMENT MODAL
-      ═════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {upiModalInvoice && (
         <UpiPaymentModal
           amount={Number(upiModalInvoice.grandTotal || upiModalInvoice.totalAmount || 0)}
@@ -2091,7 +2102,7 @@ export default function Dashboard() {
 
 function BriefcaseIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#111318]">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--black)]">
       <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
       <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
     </svg>

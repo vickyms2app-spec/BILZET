@@ -160,11 +160,11 @@ export default function DailyCountdownTimer({
   if (newDayAnnounced) {
     return (
       <div
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DFFFE6] border border-[#5BF07B]/40 text-[#0E2A16] shadow-xs text-xs font-semibold animate-pulse"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs font-semibold"
         title="Midnight boundary reached. Daily counters successfully recalculated from zero."
       >
-        <span className="w-2 h-2 rounded-full bg-[#5BF07B]" />
-        <Sparkles size={13} className="text-[#0E2A16]" />
+        <span className="w-2 h-2 rounded-full bg-[var(--green-600)]" />
+        <Sparkles size={13} className="text-[var(--green-700)]" />
         <span>New Business Day Started</span>
       </div>
     );
@@ -172,27 +172,27 @@ export default function DailyCountdownTimer({
 
   return (
     <div
-      className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E7E8EC] shadow-xs hover:border-[#111318]/20 transition-all select-none"
+      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] select-none"
       title={`Business Timezone: ${timezone} (IST). Counters recalculate from zero at 00:00:00.`}
     >
-      <div className="w-5 h-5 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center shrink-0">
-        <Clock size={11} strokeWidth={2.5} />
+      <div className="w-5 h-5 rounded-[4px] bg-[var(--green-50)] text-[var(--green-700)] flex items-center justify-center shrink-0">
+        <Clock size={12} strokeWidth={2.2} />
       </div>
 
       <div className="flex items-center gap-1.5 text-xs leading-none">
-        <span className="text-[11px] font-medium text-[#7C7F8A] hidden sm:inline">
+        <span className="text-xs font-medium text-[var(--text-secondary)] hidden sm:inline">
           {label}
         </span>
-        <span className="text-[11px] font-medium text-[#7C7F8A] sm:hidden">
+        <span className="text-xs font-medium text-[var(--text-secondary)] sm:hidden">
           Closing:
         </span>
 
-        <span className="font-mono font-bold text-[#111318] tracking-tight text-xs flex items-center gap-0.5">
-          <span className="bg-[#F6F6F8] px-1 py-0.5 rounded text-[11px]">{pad(hours)}</span>
-          <span className="text-[#7C7F8A] text-[10px]">:</span>
-          <span className="bg-[#F6F6F8] px-1 py-0.5 rounded text-[11px]">{pad(minutes)}</span>
-          <span className="text-[#7C7F8A] text-[10px]">:</span>
-          <span className="bg-[#F6F6F8] px-1 py-0.5 rounded text-[11px]">{pad(seconds)}</span>
+        <span className="font-mono font-semibold text-[var(--black)] tabular-nums tracking-tight text-xs flex items-center gap-0.5">
+          <span className="bg-[var(--surface-soft)] px-1 py-0.5 rounded text-[11px]">{pad(hours)}</span>
+          <span className="text-[var(--text-muted)] text-[10px]">:</span>
+          <span className="bg-[var(--surface-soft)] px-1 py-0.5 rounded text-[11px]">{pad(minutes)}</span>
+          <span className="text-[var(--text-muted)] text-[10px]">:</span>
+          <span className="bg-[var(--surface-soft)] px-1 py-0.5 rounded text-[11px]">{pad(seconds)}</span>
         </span>
       </div>
     </div>
