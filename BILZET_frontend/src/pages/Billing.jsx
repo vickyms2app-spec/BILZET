@@ -1510,10 +1510,10 @@ export default function Billing() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="pos-screen min-h-screen bg-[#E3E3E5] text-[var(--black)] p-3 sm:p-5 lg:p-7 space-y-5 fade-up font-sans antialiased">
         {/* â”€â”€ 1. POS Page Header â”€â”€ */}
-        <header className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] px-5 py-4 shadow-fintech flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <header className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div
-              className="w-10 h-10 rounded-[var(--radius-panel)] border border-[var(--green-700)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0 transition"
+              className="w-10 h-10 rounded-[var(--radius-panel)] border border-[var(--green-700)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0 transition"
             >
               {documentType === "quotation" ? (
                 <FileSpreadsheet size={20} strokeWidth={2} />
@@ -1527,7 +1527,7 @@ export default function Billing() {
                   {documentType === "quotation" ? "Create Quotation" : "New Bill"}
                 </h1>
                 {documentType === "quotation" ? (
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EDEDEF] text-[var(--black)] text-[11px] font-semibold border border-[var(--border)]">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--surface-soft)] text-[var(--black)] text-[11px] font-semibold border border-[var(--border)]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#7C7F8A] animate-pulse" />
                     <span>Quotation Mode</span>
                   </div>
@@ -1559,7 +1559,7 @@ export default function Billing() {
           {/* Action buttons & Document Type Selector */}
           <div className="flex flex-wrap items-center gap-2.5 self-start md:self-center">
             {/* Document Type Segmented Control */}
-            <div className="inline-flex p-1 bg-[#EDEDEF] rounded-[var(--radius-control)] border border-[var(--border)]">
+            <div className="inline-flex p-1 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)]">
               <button
                 type="button"
                 id="doc-type-invoice-btn"
@@ -1591,7 +1591,7 @@ export default function Billing() {
               <button
                 type="button"
                 onClick={() => setShowHeldBillsModal(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
                 title="View & Resume Parked Bills"
               >
                 <Clock
@@ -1600,7 +1600,7 @@ export default function Billing() {
                 />
                 <span>Held Bills</span>
                 {heldBills.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-[var(--green-700)] text-[var(--green-600)] text-[10px] font-bold">
+                  <span className="px-1.5 py-0.2 rounded-full bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 text-[10px] font-bold">
                     {heldBills.length}
                   </span>
                 )}
@@ -1611,7 +1611,7 @@ export default function Billing() {
             <button
               type="button"
               onClick={() => setShowBarcodeScanner(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
               title="Scan product barcode with device camera"
             >
               <Scan size={14} className="text-[var(--green-700)]" />
@@ -1624,7 +1624,7 @@ export default function Billing() {
               onClick={() => setShowMobileScannerModal(true)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer ${mobileScannerStatus === "connected"
                 ? "bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 hover:bg-[#D4F7DC]"
-                : "bg-white text-[var(--black)] border border-[var(--border)] hover:bg-[#EDEDEF]"
+                : "bg-white text-[var(--black)] border border-[var(--border)] hover:bg-[var(--surface-soft)]"
                 }`}
               title="Connect mobile phone as wireless barcode scanner via QR"
             >
@@ -1646,7 +1646,7 @@ export default function Billing() {
             <button
               type="button"
               onClick={() => handleStartNewBill(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
               title={documentType === "quotation" ? "Start a fresh blank quotation" : "Start a fresh blank invoice"}
             >
               <FilePlus size={14} className="text-[var(--text-secondary)]" />
@@ -1714,7 +1714,7 @@ export default function Billing() {
         {/* Notifications Banner */}
         {notification.text && (
           <div
-            className={`px-4 py-3 rounded-[var(--radius-panel)] text-xs font-medium flex items-center justify-between gap-3 shadow-[0_1px_2px_rgba(0,0,0,0.02)] ${notification.type === "success"
+            className={`px-4 py-3 rounded-[var(--radius-panel)] text-xs font-medium flex items-center justify-between gap-3 ${notification.type === "success"
               ? "bg-[#EDF8F0] border border-[#CCE8D4] text-[#248A3D]"
               : "bg-[#FFF2F2] border border-[#FFD0D0] text-[#D70015]"
               }`}
@@ -1751,7 +1751,7 @@ export default function Billing() {
                   onComplete: () => searchInputRef.current?.focus(),
                 })
               }
-              className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 shadow-fintech"
+              className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6"
             >
               <div className="flex items-center justify-between mb-4 pb-3 border-b border-[var(--border)]">
                 <div>
@@ -1762,7 +1762,7 @@ export default function Billing() {
                     Select an existing client or enter walk-in customer details
                   </p>
                 </div>
-                <div className="text-[11px] font-medium text-[var(--black)] bg-[#EDEDEF] border border-[var(--border)] px-2.5 py-1 rounded-[var(--radius-control)]">
+                <div className="text-[11px] font-medium text-[var(--black)] bg-[var(--surface-soft)] border border-[var(--border)] px-2.5 py-1 rounded-[var(--radius-control)]">
                   Place of Supply: {placeOfSupply.split(" - ")[0]}
                 </div>
               </div>
@@ -1796,7 +1796,7 @@ export default function Billing() {
                           className="fixed inset-0 z-20"
                           onClick={() => setShowCustDropdown(false)}
                         />
-                        <div className="absolute left-0 right-0 mt-1 bg-white rounded-[var(--radius-control)] shadow-fintech border border-[var(--border)] z-30 max-h-52 overflow-y-auto divide-y divide-[var(--border)]">
+                        <div className="absolute left-0 right-0 mt-1 bg-white rounded-[var(--radius-control)] border border-[var(--border)] z-30 max-h-52 overflow-y-auto divide-y divide-[var(--border)]">
                           {availableCustomers
                             .filter((c) =>
                               c.name?.toLowerCase().includes(customerName.toLowerCase())
@@ -1809,12 +1809,12 @@ export default function Billing() {
                                   handleCustomerSelect(c);
                                   setShowCustDropdown(false);
                                 }}
-                                className="w-full p-2.5 text-left text-xs hover:bg-[#EDEDEF] transition flex items-center justify-between cursor-pointer"
+                                className="w-full p-2.5 text-left text-xs hover:bg-[var(--surface-soft)] transition flex items-center justify-between cursor-pointer"
                               >
                                 <div>
                                   <p className="font-semibold text-[var(--black)]">{c.name}</p>
                                   <p className="text-[11px] text-[var(--text-secondary)]">
-                                    {c.phone || "No phone"} {c.gstin ? `Â· GSTIN: ${c.gstin}` : ""}
+                                    {c.phone || "No phone"} {c.gstin ? `· GSTIN: ${c.gstin}` : ""}
                                   </p>
                                 </div>
                                 <span className="text-[11px] text-[var(--black)] font-bold hover:underline">Select</span>
@@ -1934,7 +1934,7 @@ export default function Billing() {
             </section>
 
             {/* â”€â”€ 3. Items & Products Section â”€â”€ */}
-            <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 shadow-fintech">
+            <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6">
               {/* Header */}
               <div className="mb-4 pb-3 border-b border-[var(--border)]">
                 <h2 className="text-sm sm:text-base font-bold text-[var(--black)] tracking-tight">
@@ -1985,7 +1985,7 @@ export default function Billing() {
                       <button
                         type="button"
                         onClick={() => setShowBarcodeScanner(true)}
-                        className="p-1 text-[var(--black)] hover:bg-[#EDEDEF] rounded-lg transition cursor-pointer"
+                        className="p-1 text-[var(--black)] hover:bg-[var(--surface-soft)] rounded-lg transition cursor-pointer"
                         title="Scan barcode with camera"
                       >
                         <Scan size={15} />
@@ -2000,7 +2000,7 @@ export default function Billing() {
                         className="fixed inset-0 z-20"
                         onClick={() => setShowProductSearchResults(false)}
                       />
-                      <div className="absolute left-0 right-0 mt-1.5 bg-white rounded-[var(--radius-control)] shadow-fintech border border-[var(--border)] z-30 max-h-64 overflow-y-auto divide-y divide-[var(--border)]">
+                      <div className="absolute left-0 right-0 mt-1.5 bg-white rounded-[var(--radius-control)] border border-[var(--border)] z-30 max-h-64 overflow-y-auto divide-y divide-[var(--border)]">
                         {filteredProducts.length === 0 ? (
                           <div className="p-3 text-center text-xs text-[var(--text-secondary)]">
                             No matching catalog products found.
@@ -2015,7 +2015,7 @@ export default function Billing() {
                                 setProductSearchQuery("");
                                 setShowProductSearchResults(false);
                               }}
-                              className="w-full p-2.5 text-left text-xs hover:bg-[#EDEDEF] transition flex items-center justify-between cursor-pointer"
+                              className="w-full p-2.5 text-left text-xs hover:bg-[var(--surface-soft)] transition flex items-center justify-between cursor-pointer"
                             >
                               <div>
                                 <p className="font-semibold text-[var(--black)]">{p.name}</p>
@@ -2041,7 +2041,7 @@ export default function Billing() {
                 </div>
 
                 {/* Pricing Mode Selector (Inclusive MRP vs Exclusive Std) */}
-                <div className="h-10 inline-flex items-center p-1 bg-[#EDEDEF] rounded-[var(--radius-control)] border border-[var(--border)] text-xs shrink-0">
+                <div className="h-10 inline-flex items-center p-1 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)] text-xs shrink-0">
                   <button
                     type="button"
                     onClick={() => setTaxInclusive(true)}
@@ -2071,7 +2071,7 @@ export default function Billing() {
                   type="button"
                   id="primary-add-item-btn"
                   onClick={handleOpenAddItem}
-                  className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 shadow-fintech transition cursor-pointer"
+                  className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
                   title="Add custom line item or select from inventory"
                 >
                   <Plus size={15} strokeWidth={2.5} className="text-[var(--green-600)]" />
@@ -2097,7 +2097,7 @@ export default function Billing() {
                     <button
                       type="button"
                       onClick={() => setShowBarcodeScanner(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-medium transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] text-xs font-medium transition cursor-pointer"
                     >
                       <Scan size={14} className="text-[var(--black)]" />
                       <span>Scan Barcode</span>
@@ -2105,7 +2105,7 @@ export default function Billing() {
                     <button
                       type="button"
                       onClick={handleOpenAddItem}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold transition cursor-pointer shadow-fintech"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold transition cursor-pointer"
                     >
                       <Plus size={14} className="text-[var(--green-600)]" />
                       <span>Add First Item</span>
@@ -2399,7 +2399,7 @@ export default function Billing() {
                       type="button"
                       id="add-another-item-btn"
                       onClick={handleOpenAddItem}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[#EDEDEF] text-[var(--black)] text-xs font-semibold transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold transition cursor-pointer"
                       title="Add another line item to bill"
                     >
                       <Plus size={14} strokeWidth={2.5} className="text-[var(--green-600)]" />
@@ -2461,7 +2461,7 @@ export default function Billing() {
                     )}
 
                     {/* Highlighted Grand Total Row with Keel dark surface and mint neon amount */}
-                    <div className="flex items-center justify-between p-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--white)] font-bold mt-1 shadow-fintech">
+                    <div className="flex items-center justify-between p-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--white)] font-bold mt-1">
                       <span className="text-xs uppercase tracking-wide">
                         Grand Total
                       </span>
@@ -2476,7 +2476,7 @@ export default function Billing() {
 
             {/* â”€â”€ 4. Payment & Settlement Section (Invoice) OR Quotation Details & Validity (Quotation) â”€â”€ */}
             {documentType === "quotation" ? (
-              <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 shadow-fintech space-y-4">
+              <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
                   <div>
                     <div className="flex items-center gap-2">
@@ -2556,8 +2556,8 @@ export default function Billing() {
                 </div>
 
                 {/* Educational Notice */}
-                <div className="p-3 bg-[#EDEDEF] border border-[var(--border)] rounded-[var(--radius-panel)] text-xs text-[var(--black)] flex items-start gap-2.5">
-                  <div className="p-1 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--green-600)] shrink-0 mt-0.5">
+                <div className="p-3 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-panel)] text-xs text-[var(--black)] flex items-start gap-2.5">
+                  <div className="p-1 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 shrink-0 mt-0.5">
                     <FileSpreadsheet size={14} />
                   </div>
                   <div>
@@ -2569,7 +2569,7 @@ export default function Billing() {
                 </div>
               </section>
             ) : (
-              <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 shadow-fintech">
+              <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6">
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-[var(--border)]">
                   <div>
                     <h2 className="text-sm sm:text-base font-bold text-[var(--black)] tracking-tight">
@@ -2587,8 +2587,8 @@ export default function Billing() {
                     type="button"
                     onClick={() => handleQuickPayment("Cash", "Paid")}
                     className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer border ${paymentMode === "Cash" && paymentStatus === "Paid"
-                      ? "bg-[var(--green-700)] text-[var(--white)] border-[var(--green-700)] shadow-fintech"
-                      : "bg-white text-[var(--black)] border-[var(--border)] hover:bg-[#EDEDEF]"
+                      ? "bg-[var(--green-700)] text-[var(--white)] border-[var(--green-700)]"
+                      : "bg-white text-[var(--black)] border-[var(--border)] hover:bg-[var(--surface-soft)]"
                       }`}
                   >
                     <span className={paymentMode === "Cash" && paymentStatus === "Paid" ? "text-[var(--green-600)]" : ""}>✓</span> Cash Paid
@@ -2598,8 +2598,8 @@ export default function Billing() {
                     type="button"
                     onClick={() => handleQuickPayment("UPI", "Paid")}
                     className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer border ${paymentMode === "UPI" && paymentStatus === "Paid"
-                      ? "bg-[var(--green-700)] text-[var(--white)] border-[var(--green-700)] shadow-fintech"
-                      : "bg-white text-[var(--black)] border-[var(--border)] hover:bg-[#EDEDEF]"
+                      ? "bg-[var(--green-700)] text-[var(--white)] border-[var(--green-700)]"
+                      : "bg-white text-[var(--black)] border-[var(--border)] hover:bg-[var(--surface-soft)]"
                       }`}
                   >
                     <span className={paymentMode === "UPI" && paymentStatus === "Paid" ? "text-[var(--green-600)]" : ""}>✓</span> UPI Paid
@@ -2608,7 +2608,7 @@ export default function Billing() {
                   <button
                     type="button"
                     onClick={() => setShowUpiModal(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
                   >
                     <QrCode size={14} className="text-[var(--green-700)]" />
                     <span>Request UPI (QR)</span>
@@ -2617,7 +2617,7 @@ export default function Billing() {
                   <button
                     type="button"
                     onClick={() => setShowBarcodeScanner(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
                   >
                     <Scan size={14} className="text-[var(--text-secondary)]" />
                     <span>Barcode Scanner</span>
@@ -2708,7 +2708,7 @@ export default function Billing() {
           {/* RIGHT 50%: Document Summary, Checkout Actions, Live Document Preview */}
           <div className="sticky top-6 space-y-4 min-w-0">
             {/* â”€â”€ 5. Document Summary Card â”€â”€ */}
-            <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 shadow-fintech space-y-3.5">
+            <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 space-y-3.5">
               <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border)]">
                 <h2 className="text-sm font-bold text-[var(--black)] tracking-tight">
                   {documentType === "quotation" ? "Quotation Summary" : "Bill Summary"}
@@ -2784,7 +2784,7 @@ export default function Billing() {
             </section>
 
             {/* â”€â”€ 6. Primary Checkout / Quotation Actions Bar â”€â”€ */}
-            <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 shadow-fintech space-y-2.5">
+            <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 space-y-2.5">
               {documentType === "quotation" ? (
                 <>
                   {/* Quotation Primary Action: Save & Print */}
@@ -2793,7 +2793,7 @@ export default function Billing() {
                     id="save-print-quotation-btn"
                     onClick={() => handleSaveQuotation("print")}
                     disabled={savingBill || items.length === 0}
-                    className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black disabled:opacity-40 text-white text-xs sm:text-[13px] font-semibold transition cursor-pointer shadow-fintech flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black disabled:opacity-40 text-white text-xs sm:text-[13px] font-semibold transition cursor-pointer flex items-center justify-center gap-2"
                     title="Save quotation and open printable document"
                   >
                     <Printer size={15} className="text-[var(--green-600)]" />
@@ -2806,7 +2806,7 @@ export default function Billing() {
                     id="save-quotation-btn"
                     onClick={() => handleSaveQuotation("modal")}
                     disabled={savingBill || items.length === 0}
-                    className="w-full py-2 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[#EDEDEF] disabled:opacity-40 text-[var(--black)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-2 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] disabled:opacity-40 text-[var(--black)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
                     title="Save quotation draft/proposal without immediate print"
                   >
                     <Check size={14} className="text-[var(--green-600)]" />
@@ -2819,7 +2819,7 @@ export default function Billing() {
                       type="button"
                       id="convert-quote-to-invoice-btn"
                       onClick={() => handleConvertLoadedQuotationToInvoice(savedQuotationRecord)}
-                      className="w-full py-2.5 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[#EDEDEF] text-[var(--black)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
+                      className="w-full py-2.5 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
                       title="Convert this quotation into an active Tax Invoice"
                     >
                       <ArrowRight size={14} className="text-[var(--green-600)]" />
@@ -2837,7 +2837,7 @@ export default function Billing() {
                         setShowInvoiceModal(true);
                       }}
                       disabled={items.length === 0}
-                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[#EDEDEF] disabled:opacity-40 text-[var(--black)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
+                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] disabled:opacity-40 text-[var(--black)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
                       title="Preview quotation document"
                     >
                       <Eye size={13} className="text-[var(--text-secondary)]" />
@@ -2848,7 +2848,7 @@ export default function Billing() {
                       type="button"
                       onClick={() => handleShareQuotation()}
                       disabled={items.length === 0}
-                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[#EDEDEF] disabled:opacity-40 text-[var(--black)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
+                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] disabled:opacity-40 text-[var(--black)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
                       title="Share quotation via WhatsApp or copy details"
                     >
                       <Share2 size={13} className="text-[var(--text-secondary)]" />
@@ -2885,7 +2885,7 @@ export default function Billing() {
                     type="button"
                     onClick={() => handleSaveBill(true)}
                     disabled={savingBill || items.length === 0}
-                    className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black disabled:opacity-40 text-white text-xs sm:text-[13px] font-semibold transition cursor-pointer shadow-fintech flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black disabled:opacity-40 text-white text-xs sm:text-[13px] font-semibold transition cursor-pointer flex items-center justify-center gap-2"
                     title="Save sale permanently to database and open printable Tax Invoice"
                   >
                     <Printer size={15} className="text-[var(--green-600)]" />
@@ -2897,7 +2897,7 @@ export default function Billing() {
                     type="button"
                     onClick={() => handleSaveBill(false)}
                     disabled={savingBill || items.length === 0}
-                    className="w-full py-2 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[#EDEDEF] disabled:opacity-40 text-[var(--black)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-2 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] disabled:opacity-40 text-[var(--black)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
                     title="Save sale and prepare fresh bill"
                   >
                     <Check size={14} className="text-[var(--green-600)]" />
@@ -2910,7 +2910,7 @@ export default function Billing() {
                       type="button"
                       onClick={handleHoldBill}
                       disabled={items.length === 0}
-                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[#EDEDEF] disabled:opacity-40 text-[var(--black)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
+                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] disabled:opacity-40 text-[var(--black)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
                       title="Hold bill to serve next customer without losing cart"
                     >
                       <Clock size={13} className="text-[var(--text-secondary)]" />
@@ -2925,7 +2925,7 @@ export default function Billing() {
                         setShowInvoiceModal(true);
                       }}
                       disabled={items.length === 0}
-                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[#EDEDEF] disabled:opacity-40 text-[var(--black)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
+                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] disabled:opacity-40 text-[var(--black)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
                       title="View PDF preview modal"
                     >
                       <Eye size={13} className="text-[var(--text-secondary)]" />
@@ -2959,7 +2959,7 @@ export default function Billing() {
             </div>
 
             {/* â”€â”€ 7. Live Document Preview Card â”€â”€ */}
-            <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden shadow-fintech">
+            <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
               <div className="px-4 py-3 bg-[var(--white)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span
@@ -3050,7 +3050,7 @@ export default function Billing() {
         {/* â”€â”€ Add Item Modal (Keel Fintech styling) â”€â”€ */}
         {showAddItemModal && (
           <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-black/60 backdrop-blur-xs">
-            <div className="relative w-full max-w-lg bg-[var(--white)] rounded-[var(--radius-panel)] p-6 shadow-fintech border border-[var(--border)] animate-in fade-in zoom-in-95">
+            <div className="relative w-full max-w-lg bg-[var(--white)] rounded-[var(--radius-panel)] p-6 border border-[var(--border)] animate-in fade-in zoom-in-95">
               <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
                 <div>
                   <h3 className="font-bold text-[var(--black)] text-sm sm:text-base">
@@ -3221,7 +3221,7 @@ export default function Billing() {
                           onClick={() => setItemForm({ ...itemForm, taxRate: rate })}
                           className={`px-1.5 py-0.5 rounded text-[10px] font-semibold transition cursor-pointer ${Number(itemForm.taxRate) === rate
                             ? "bg-[var(--green-700)] text-[var(--white)]"
-                            : "bg-[#EDEDEF] text-[var(--text-secondary)] hover:text-[var(--black)]"
+                            : "bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:text-[var(--black)]"
                             }`}
                         >
                           {rate}%
@@ -3247,13 +3247,13 @@ export default function Billing() {
                   <button
                     type="button"
                     onClick={() => setShowAddItemModal(false)}
-                    className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] bg-white hover:bg-[#EDEDEF] hover:text-[var(--black)] transition cursor-pointer"
+                    className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] bg-white hover:bg-[var(--surface-soft)] hover:text-[var(--black)] transition cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-semibold transition cursor-pointer shadow-fintech inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <Plus size={14} className="text-[var(--green-600)]" />
                     <span>Add to Bill</span>
@@ -3391,9 +3391,9 @@ export default function Billing() {
                     setShowQuotationActionsModal(false);
                     setShowInvoiceModal(true);
                   }}
-                  className="p-3 rounded-[var(--radius-control)] border border-[var(--border)] hover:border-[var(--green-700)] bg-white hover:bg-[#EDEDEF] transition cursor-pointer text-left flex items-center gap-3 group"
+                  className="p-3 rounded-[var(--radius-control)] border border-[var(--border)] hover:border-[var(--green-700)] bg-white hover:bg-[var(--surface-soft)] transition cursor-pointer text-left flex items-center gap-3 group"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-[var(--green-700)] text-[var(--green-600)] transition flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 transition flex items-center justify-center shrink-0">
                     <Eye size={16} />
                   </div>
                   <div>
@@ -3443,9 +3443,9 @@ export default function Billing() {
                     setShowQuotationActionsModal(false);
                     handleConvertLoadedQuotationToInvoice(savedQuotationRecord);
                   }}
-                  className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] hover:bg-[#EDEDEF] transition cursor-pointer text-left flex items-center gap-3 group"
+                  className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface-soft)] hover:bg-[var(--surface-soft)] transition cursor-pointer text-left flex items-center gap-3 group"
                 >
-                  <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
                     <ArrowRight size={16} />
                   </div>
                   <div>

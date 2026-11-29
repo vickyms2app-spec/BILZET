@@ -512,8 +512,8 @@ export default function CaConnect() {
         </div>
 
         {/* LOCKED FEATURE PRESENTATION CARD */}
-        <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] p-8 sm:p-12 shadow-fintech text-center relative overflow-hidden">
-          <div className="w-16 h-16 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mx-auto mb-5">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-8 sm:p-12 text-center relative overflow-hidden">
+          <div className="w-16 h-16 rounded-full bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center mx-auto mb-5">
             <Lock size={28} />
           </div>
 
@@ -752,7 +752,7 @@ export default function CaConnect() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CA CONNECT AUDIT SUITE WORKSPACE BANNER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--green-700)] p-7 rounded-[28px] text-white shadow-fintech border border-white/10 space-y-4">
+      <div className="bg-[var(--green-700)] p-7 rounded-[var(--radius-panel)] text-white border border-white/10 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[var(--green-600)] text-xs font-semibold border border-white/15">
@@ -769,7 +769,7 @@ export default function CaConnect() {
           <button
             type="button"
             onClick={() => navigate("/ca-portal/dashboard")}
-            className="px-6 py-3 rounded-full bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shadow-fintech shrink-0"
+            className="px-6 py-3 rounded-[var(--radius-control)] bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shrink-0"
           >
             <span>Preview CA Workspace</span>
             <ArrowRight size={14} />
@@ -1467,11 +1467,11 @@ export default function CaConnect() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {showInviteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--green-700)]/75 backdrop-blur-xs overflow-y-auto animate-fade-in">
-          <div className="bg-[var(--white)] rounded-[28px] max-w-2xl w-full border border-[var(--border)] shadow-2xl overflow-hidden my-8">
+          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] max-w-2xl w-full border border-[var(--border)] shadow-2xl overflow-hidden my-8">
             {/* Modal Header */}
             <div className="p-6 bg-[var(--green-700)] text-[var(--white)] flex items-center justify-between border-b border-white/10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-[var(--green-600)]">
+                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-white/10 flex items-center justify-center text-[var(--green-600)]">
                   <UserPlus size={20} />
                 </div>
                 <div>

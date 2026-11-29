@@ -1139,7 +1139,7 @@ export default function Dashboard() {
                 <button
                   type="button"
                   onClick={() => nav("/gst")}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] font-bold text-xs transition cursor-pointer border border-[var(--border)]"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] font-bold text-xs transition cursor-pointer border border-[var(--border)]"
                 >
                   <FileSpreadsheet size={14} />
                   <span>GSTR Reports Suite</span>
@@ -1208,7 +1208,7 @@ export default function Dashboard() {
               <div className="lg:col-span-5 space-y-3">
                 <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[var(--green-100)] text-[var(--green-800)] flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-100)] text-[var(--green-800)] flex items-center justify-center font-bold">
                       <CheckCircle2 size={18} />
                     </div>
                     <div>
@@ -1223,7 +1223,7 @@ export default function Dashboard() {
 
                 <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-bold">
                       <Clock size={18} />
                     </div>
                     <div>
@@ -1253,14 +1253,14 @@ export default function Dashboard() {
 
                 <div className="space-y-2">
                   {discrepancies.length === 0 ? (
-                    <div className="p-3 rounded-[16px] bg-[var(--surface-soft)] border border-[var(--border)] text-xs text-[var(--text-secondary)]">
+                    <div className="p-3 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] text-xs text-[var(--text-secondary)]">
                       No audit discrepancies flagged for this store.
                     </div>
                   ) : (
                     discrepancies.slice(0, 3).map((disc) => (
                       <div
                         key={disc.id}
-                        className="p-3 rounded-[16px] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-between gap-3 text-xs"
+                        className="p-3 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-between gap-3 text-xs"
                       >
                         <div className="space-y-0.5 min-w-0">
                           <p className="font-bold text-[var(--black)] truncate">{disc.title || disc.exceptionType || "Audit Discrepancy"}</p>
@@ -1303,7 +1303,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => nav("/invoices")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] font-semibold text-xs border border-[var(--border)] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] font-semibold text-xs border border-[var(--border)] transition cursor-pointer"
             >
               <span>View All Invoices</span>
               <ArrowRight size={13} />
@@ -1386,7 +1386,7 @@ export default function Dashboard() {
               value={invoiceSearch}
               onChange={(e) => setInvoiceSearch(e.target.value)}
               placeholder="Search invoice # or customer..."
-              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
+              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
             />
           </div>
         </div>
@@ -1652,14 +1652,14 @@ export default function Dashboard() {
               Stock Distribution by Godown
             </p>
             <div className="space-y-2">
-              <div className="p-3 rounded-[16px] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
+              <div className="p-3 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
                 <div>
                   <p className="font-bold text-[var(--black)]">Central Godown (Madurai)</p>
                   <p className="text-[10px] text-[var(--text-secondary)]">65% capacity • Bulk Cereals &amp; Oils</p>
                 </div>
                 <span className="font-mono font-bold text-[var(--black)]">₹4.06 L</span>
               </div>
-              <div className="p-3 rounded-[16px] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
+              <div className="p-3 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
                 <div>
                   <p className="font-bold text-[var(--black)]">Store Front Display Godown</p>
                   <p className="text-[10px] text-[var(--text-secondary)]">35% capacity • Packaged Fast Moving</p>
@@ -1693,14 +1693,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddCustomerModal(false)}
-              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateCustomer}
-              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
+              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
             >
               Save Customer
             </button>
@@ -1768,14 +1768,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddProductModal(false)}
-              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateProduct}
-              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
+              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
             >
               Save Product
             </button>
@@ -1919,14 +1919,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setShowAddExpenseModal(false)}
-              className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleCreateExpense}
-              className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
+              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-bold text-xs transition cursor-pointer"
             >
               Save Expense
             </button>
@@ -2017,7 +2017,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => setSelectedDiscrepancy(null)}
-                className="px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+                className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
               >
                 Close
               </button>
@@ -2025,7 +2025,7 @@ export default function Dashboard() {
                 type="button"
                 disabled={resolvingDiscrepancy}
                 onClick={() => handleResolveDiscrepancy(selectedDiscrepancy)}
-                className="px-5 py-2 rounded-full bg-[var(--green-700)] hover:bg-black text-[var(--green-600)] font-bold text-xs transition cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-[var(--green-600)] font-bold text-xs transition cursor-pointer disabled:opacity-50"
               >
                 {resolvingDiscrepancy ? "Resolving..." : "Accept CA Adjustment"}
               </button>

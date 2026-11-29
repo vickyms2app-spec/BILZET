@@ -249,7 +249,7 @@ export default function AcceptCaInvitation() {
           {/* Loading State */}
           {loading && (
             <div className="py-16 text-center">
-              <div className="w-12 h-12 border-4 border-[var(--green-700)]/20 border-t-blue-500 rounded-full animate-spin mx-auto mb-4" />
+              <div className="w-12 h-12 border-4 border-[var(--green-700)]/20 border-t-blue-500 rounded-[var(--radius-control)] animate-spin mx-auto mb-4" />
               <p className="text-sm font-semibold text-slate-300">Verifying secure invitation token…</p>
               <p className="text-xs text-[var(--text-secondary)] mt-1">Validating single-use cryptographic signature</p>
             </div>
@@ -386,7 +386,7 @@ export default function AcceptCaInvitation() {
                 {!user ? (
                   /* Case 1: Not logged in */
                   <div className="bg-blue-950/40 border border-[var(--green-700)]/30 rounded-[var(--radius-control)] p-4 text-center">
-                    <div className="w-10 h-10 rounded-full bg-[var(--green-50)] text-[var(--green-700)] flex items-center justify-center mx-auto mb-2">
+                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] flex items-center justify-center mx-auto mb-2">
                       <LogIn className="w-5 h-5" />
                     </div>
                     <h4 className="text-sm font-bold text-white mb-1">Authentication Required</h4>
@@ -496,7 +496,7 @@ export default function AcceptCaInvitation() {
                         <button
                           onClick={handleAccept}
                           disabled={accepting || declining}
-                          className="w-full sm:flex-1 py-3 px-6 bg-[var(--green-700)] hover:bg-[#202530] text-white text-sm font-bold rounded-full transition shadow-fintech flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                          className="w-full sm:flex-1 py-3 px-6 bg-[var(--green-700)] hover:bg-[#202530] text-white text-sm font-bold rounded-[var(--radius-control)] transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                         >
                           {accepting ? (
                             <>

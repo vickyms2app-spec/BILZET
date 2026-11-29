@@ -362,8 +362,8 @@ export default function Signup() {
             {/* Four Feature Bento Rows */}
             <div className="space-y-3.5">
               {/* Feature 1: GST Ready Invoicing */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] hover: transition-all">
+                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
                   <FileText size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
@@ -377,8 +377,8 @@ export default function Signup() {
               </div>
 
               {/* Feature 2: Inventory Management */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] hover: transition-all">
+                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
                   <Box size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
@@ -392,8 +392,8 @@ export default function Signup() {
               </div>
 
               {/* Feature 3: CA Connect */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] hover: transition-all">
+                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
                   <Users size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
@@ -407,8 +407,8 @@ export default function Signup() {
               </div>
 
               {/* Feature 4: Bank-Grade Security */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] shadow-fintech-sm hover:shadow-fintech transition-all">
-                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--white)] border border-[var(--border)] hover: transition-all">
+                <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
                   <ShieldCheck size={18} strokeWidth={2} />
                 </div>
                 <div className="pt-0.5">
@@ -452,7 +452,7 @@ export default function Signup() {
           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="w-full lg:w-[41%] xl:w-[40%] relative z-10 flex flex-col justify-center items-center lg:items-end p-4 sm:p-6 lg:pr-14 lg:py-8 min-h-screen">
         <div
-          className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[var(--radius-panel)] sm:rounded-[32px] animate-card-enter relative overflow-hidden bg-white"
+          className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[var(--radius-panel)] sm:rounded-[var(--radius-panel)] animate-card-enter relative overflow-hidden bg-white"
           style={{
             border: "2.5px solid var(--green-700)",
             boxShadow: "0 18px 45px rgba(17,19,24,0.13)",
@@ -561,7 +561,7 @@ export default function Signup() {
             {error && (
               <div
                 role="alert"
-                className="mb-4 p-3.5 rounded-[16px] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-4 p-3.5 rounded-[var(--radius-control)] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
                 <AlertCircle size={15} className="shrink-0 text-[var(--red-600)] mt-0.5" />
                 <div className="flex-1 font-semibold">
@@ -583,7 +583,7 @@ export default function Signup() {
             {success && (
               <div
                 role="alert"
-                className="mb-4 p-3.5 rounded-[16px] bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-4 p-3.5 rounded-[var(--radius-control)] bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
                 <Check size={15} className="shrink-0 text-[var(--green-800)] mt-0.5" />
                 <div className="flex-1 font-semibold">{success}</div>
@@ -618,7 +618,7 @@ export default function Signup() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Full Name"
-                  className="w-full h-[50px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
+                  className="w-full h-[50px] pl-11 pr-4 rounded-[var(--radius-control)] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
                 />
               </div>
 
@@ -633,12 +633,12 @@ export default function Signup() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
-                  className="w-full h-[50px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
+                  className="w-full h-[50px] pl-11 pr-4 rounded-[var(--radius-control)] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
                 />
               </div>
 
               {/* â”€â”€â”€ Field 3: Combined Mobile Number with Country Code â”€â”€â”€ */}
-              <div className="flex h-[50px] rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] overflow-hidden focus-within:border-[var(--green-600)] focus-within:ring-2 focus-within:ring-[var(--green-600)]/30 transition-all">
+              <div className="flex h-[50px] rounded-[var(--radius-control)] border border-[#E1E3E8] bg-[#F2F3F5] overflow-hidden focus-within:border-[var(--green-600)] focus-within:ring-2 focus-within:ring-[var(--green-600)]/30 transition-all">
                 <div className="relative flex items-center pl-3.5 pr-2.5 shrink-0 border-r border-[#E1E3E8] text-[var(--text-secondary)] gap-2">
                   <Phone size={15} strokeWidth={1.8} />
                   <IndiaFlag />
@@ -678,7 +678,7 @@ export default function Signup() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
-                  className="w-full h-[50px] pl-11 pr-12 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
+                  className="w-full h-[50px] pl-11 pr-12 rounded-[var(--radius-control)] border border-[#E1E3E8] bg-[#F2F3F5] text-[13.5px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
                 />
                 <button
                   type="button"
@@ -702,7 +702,7 @@ export default function Signup() {
                     id="signup-country"
                     value={country}
                     onChange={(e) => handleCountryChange(e.target.value)}
-                    className="w-full h-[50px] pl-9 pr-7 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all appearance-none cursor-pointer"
+                    className="w-full h-[50px] pl-9 pr-7 rounded-[var(--radius-control)] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all appearance-none cursor-pointer"
                   >
                     {getCountries().map((c) => (
                       <option key={c.name} value={c.name}>
@@ -724,7 +724,7 @@ export default function Signup() {
                     id="signup-state"
                     value={state}
                     onChange={(e) => setState(e.target.value)}
-                    className="w-full h-[50px] pl-9 pr-7 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all appearance-none cursor-pointer"
+                    className="w-full h-[50px] pl-9 pr-7 rounded-[var(--radius-control)] border border-[#E1E3E8] bg-[#F2F3F5] text-[13px] font-semibold text-[var(--black)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all appearance-none cursor-pointer"
                   >
                     <option value="" disabled>
                       {getStatesForCountry(country).length > 0 ? "Select State / Region" : "No regions available"}
@@ -778,7 +778,7 @@ export default function Signup() {
                 type="submit"
                 id="signup-submit-btn"
                 disabled={busy}
-                className="w-full h-[54px] rounded-full font-bold text-[15px] text-white bg-[var(--green-700)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(18,21,28,0.28)] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-2"
+                className="w-full h-[54px] rounded-full font-bold text-[15px] text-white bg-[var(--green-700)] hover:-translate-y-0.5 hover: active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-2"
               >
                 {busy ? (
                   <>
@@ -863,7 +863,7 @@ export default function Signup() {
           onClick={() => setModalContent(null)}
         >
           <div
-            className="bg-[var(--white)] rounded-[28px] max-w-lg w-full p-6 sm:p-7 shadow-fintech border border-[var(--border)] overflow-hidden max-h-[85vh] flex flex-col font-sans"
+            className="bg-[var(--white)] rounded-[var(--radius-panel)] max-w-lg w-full p-6 sm:p-7 border border-[var(--border)] overflow-hidden max-h-[85vh] flex flex-col font-sans"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
@@ -873,7 +873,7 @@ export default function Signup() {
               <button
                 type="button"
                 onClick={() => setModalContent(null)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[#EDEDEF] transition-colors"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] transition-colors"
               >
                 <X size={18} />
               </button>
@@ -911,7 +911,7 @@ export default function Signup() {
               <button
                 type="button"
                 onClick={() => setModalContent(null)}
-                className="px-5 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold transition-colors"
+                className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold transition-colors"
               >
                 Close
               </button>

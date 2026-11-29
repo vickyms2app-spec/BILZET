@@ -172,9 +172,9 @@ export default function Gst() {
           TOP HEADER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {/* â”€â”€ Page Header Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] grid place-items-center shrink-0">
+          <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 border border-[#202530] grid place-items-center shrink-0">
             <Percent size={20} />
           </div>
           <div>
@@ -191,7 +191,7 @@ export default function Gst() {
           <button
             onClick={loadData}
             disabled={loading}
-            className="p-2.5 border border-[var(--border)] rounded-full bg-white hover:bg-[#EDEDEF] text-[var(--black)] transition-colors cursor-pointer"
+            className="p-2.5 border border-[var(--border)] rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] transition-colors cursor-pointer"
             title="Refresh Tax Data"
           >
             <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
@@ -246,7 +246,7 @@ export default function Gst() {
           <p className="text-xl font-bold text-[var(--black)] mt-1.5 font-heading">₹{Number(gstData.totalSgst || 0).toLocaleString("en-IN")}</p>
         </div>
         {/* Card 4: Contrast Dark Bento Card */}
-        <div className="card card-dark p-5 bg-[var(--green-700)] text-[var(--white)] border border-[#202530] rounded-[var(--radius-panel)] shadow-fintech">
+        <div className="card card-dark p-5 bg-[var(--green-700)] text-[var(--white)] border border-[#202530] rounded-[var(--radius-panel)]">
           <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Total GST Collected</p>
           <p className="text-xl font-bold text-[var(--green-600)] mt-1.5 font-heading">₹{Number(gstData.totalGst || 0).toLocaleString("en-IN")}</p>
         </div>
@@ -255,9 +255,9 @@ export default function Gst() {
       {/* 3 GST Action Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
         {/* GSTR-1 */}
-        <div className="card p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] bg-[var(--white)] rounded-[28px] shadow-fintech">
+        <div className="card p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] bg-[var(--white)] rounded-[var(--radius-panel)]">
           <div>
-            <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] flex items-center justify-center mb-4">
+            <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 border border-[#202530] flex items-center justify-center mb-4">
               <FileText size={18} />
             </div>
             <h3 className="font-bold text-[var(--black)] font-heading text-base">GSTR-1 Draft Pack</h3>
@@ -286,9 +286,9 @@ export default function Gst() {
         </div>
 
         {/* GSTR-3B */}
-        <div className="card p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] bg-[var(--white)] rounded-[28px] shadow-fintech">
+        <div className="card p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] bg-[var(--white)] rounded-[var(--radius-panel)]">
           <div>
-            <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] flex items-center justify-center mb-4">
+            <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 border border-[#202530] flex items-center justify-center mb-4">
               <CheckCircle size={18} />
             </div>
             <h3 className="font-bold text-[var(--black)]">GSTR-3B Summary</h3>
@@ -306,9 +306,9 @@ export default function Gst() {
         </div>
 
         {/* HSN Summary */}
-        <div className="bg-[var(--white)] rounded-[28px] p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] shadow-fintech">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)]">
           <div>
-            <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mb-4">
+            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center mb-4">
               <FileText size={18} />
             </div>
             <h3 className="font-bold text-[var(--black)] font-heading">HSN / SAC Summary</h3>
@@ -318,7 +318,7 @@ export default function Gst() {
           </div>
           <button
             onClick={handleExportHsnCsv}
-            className="mt-5 px-4 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold w-full flex items-center justify-between transition cursor-pointer"
+            className="mt-5 px-4 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold w-full flex items-center justify-between transition cursor-pointer"
           >
             <span>Export HSN CSV</span>
             <Download size={13} className="text-[var(--green-600)]" />

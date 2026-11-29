@@ -514,7 +514,7 @@ export default function MobileScanner() {
         )}
 
         {/* Primary Action: Camera Scanning Area */}
-        <section className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden shadow-fintech space-y-3">
+        <section className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden space-y-3">
           {/* Active Camera Viewport or Idle Dashboard */}
           {isScanning ? (
             <div className="relative bg-[var(--green-700)] aspect-4/3 w-full flex items-center justify-center overflow-hidden">
@@ -547,8 +547,8 @@ export default function MobileScanner() {
 
                   {/* Centered Reticle & Laser Beam */}
                   <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                    <div className="w-64 h-40 border-2 border-[var(--green-600)]/80 rounded-[var(--radius-panel)] relative shadow-[0_0_24px_rgba(91,240,123,0.35)] overflow-hidden">
-                      <div className="absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-[var(--green-600)] to-transparent shadow-[0_0_12px_var(--green-600)] animate-scan-laser pointer-events-none" />
+                    <div className="w-64 h-40 border-2 border-[var(--green-600)]/80 rounded-[var(--radius-panel)] relative overflow-hidden">
+                      <div className="absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-[var(--green-600)] to-transparent animate-scan-laser pointer-events-none" />
                       <span className="absolute -top-1 -left-1 w-4 h-4 border-t-3 border-l-3 border-[var(--green-600)] rounded-tl-sm" />
                       <span className="absolute -top-1 -right-1 w-4 h-4 border-t-3 border-r-3 border-[var(--green-600)] rounded-tr-sm" />
                       <span className="absolute -bottom-1 -left-1 w-4 h-4 border-b-3 border-l-3 border-[var(--green-600)] rounded-bl-sm" />
@@ -597,7 +597,7 @@ export default function MobileScanner() {
 
                   {/* Bottom Scan Prompt */}
                   <div className="absolute bottom-2.5 left-3 right-3 text-center text-[11px] text-white/90 bg-black/65 backdrop-blur-md px-3 py-1.5 rounded-[var(--radius-control)] border border-white/10">
-                    Point camera at barcode Â· Auto-transmits to laptop
+                    Point camera at barcode · Auto-transmits to laptop
                   </div>
                 </>
               )}
@@ -605,7 +605,7 @@ export default function MobileScanner() {
           ) : (
             /* Idle Dashboard (Camera OFF by default) */
             <div className="p-6 text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#EDEDEF] text-[var(--black)] flex items-center justify-center mx-auto border border-[var(--border)]">
+              <div className="w-16 h-16 rounded-full bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center mx-auto border border-[var(--border)]">
                 <Scan size={32} />
               </div>
               <div className="space-y-1">
@@ -644,7 +644,7 @@ export default function MobileScanner() {
                 type="button"
                 onClick={startCamera}
                 disabled={connectionStatus !== "connected"}
-                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--green-700)] hover:bg-black disabled:opacity-50 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-fintech cursor-pointer active:scale-[0.99]"
+                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--green-700)] hover:bg-black disabled:opacity-50 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
               >
                 <Camera size={18} className="text-[var(--green-600)]" />
                 <span>Start Scanning</span>

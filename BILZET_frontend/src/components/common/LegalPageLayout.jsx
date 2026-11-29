@@ -17,7 +17,7 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
   return (
     <div className="min-h-screen flex flex-col bg-[#E3E3E5] text-[var(--black)] antialiased font-sans">
       {/* Top Bar */}
-      <header className="h-16 bg-[#EDEDEF] border-b border-[#D8D9DE] px-4 sm:px-8 flex items-center justify-between">
+      <header className="h-16 bg-[var(--surface-soft)] border-b border-[#D8D9DE] px-4 sm:px-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -54,7 +54,7 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
 
       {/* Main Content */}
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="bg-white rounded-[28px] border border-[var(--border)] p-6 sm:p-10 space-y-6">
+        <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-6 sm:p-10 space-y-6">
           <div className="border-b border-[var(--border)] pb-5 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--green-100)] text-[var(--green-800)] text-[11px] font-bold">
               <ShieldCheck size={13} />
@@ -75,7 +75,7 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#EDEDEF] border-t border-[#D8D9DE] px-4 sm:px-8 py-4">
+      <footer className="bg-[var(--surface-soft)] border-t border-[#D8D9DE] px-4 sm:px-8 py-4">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
           <span>&copy; {new Date().getFullYear()} Garden Greens Private Limited (BILZET). All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-4 font-medium">

@@ -276,7 +276,7 @@ export default function JoinTeam() {
       className="min-h-screen text-[var(--black)] bg-[#E3E3E5] flex flex-col justify-between selection:bg-[var(--green-600)] selection:text-[var(--green-800)] relative font-sans"
     >
       {/* 1. Header Navigation Bar */}
-      <header className="bg-[#EDEDEF] border-b border-[#D8D9DE] sticky top-0 z-30">
+      <header className="bg-[var(--surface-soft)] border-b border-[#D8D9DE] sticky top-0 z-30">
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           {/* Top-left BILZET Logo */}
           <div className="flex items-center">
@@ -287,7 +287,7 @@ export default function JoinTeam() {
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5">
               <div
-                className="w-8 h-8 rounded-full bg-[var(--green-700)] text-[var(--green-600)] text-xs font-bold flex items-center justify-center shrink-0 select-none"
+                className="w-8 h-8 rounded-full bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 text-xs font-bold flex items-center justify-center shrink-0 select-none"
                 aria-hidden="true"
               >
                 {userInitials}
@@ -308,7 +308,7 @@ export default function JoinTeam() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--white)] hover:bg-[#EDEDEF] text-xs font-semibold text-[var(--black)] transition cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-xs font-semibold text-[var(--black)] transition cursor-pointer active:scale-95"
               title="Sign out of your account"
             >
               <LogOut size={13} className="text-[var(--text-secondary)]" />
@@ -366,12 +366,12 @@ export default function JoinTeam() {
 
         {/* 4. Verified Email Section */}
         <section
-          className="rounded-[var(--radius-panel)] bg-[var(--white)] border border-[var(--border)] p-5 sm:p-6 mb-6 shadow-fintech"
+          className="rounded-[var(--radius-panel)] bg-[var(--white)] border border-[var(--border)] p-5 sm:p-6 mb-6"
           aria-label="Account verified email"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[#EDEDEF] border border-[#D8D9DE] flex items-center justify-center shrink-0 mt-0.5 text-[var(--black)]">
+              <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--surface-soft)] border border-[#D8D9DE] flex items-center justify-center shrink-0 mt-0.5 text-[var(--black)]">
                 <Mail size={18} />
               </div>
               <div className="min-w-0">
@@ -397,7 +397,7 @@ export default function JoinTeam() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold transition cursor-pointer active:scale-95 shrink-0 self-start sm:self-center border border-[var(--green-700)]"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold transition cursor-pointer active:scale-95 shrink-0 self-start sm:self-center border border-[var(--green-700)]"
               aria-label="Copy verified account email"
             >
               {copiedEmail ? (
@@ -419,10 +419,10 @@ export default function JoinTeam() {
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 items-stretch">
           {/* CARD A — JOIN EXISTING WORKSPACE */}
           <div
-            className="rounded-[28px] bg-[var(--white)] border border-[var(--border)] p-6 sm:p-7 shadow-fintech flex flex-col justify-between transition-all hover:border-[#D8D9DE]"
+            className="rounded-[var(--radius-panel)] bg-[var(--white)] border border-[var(--border)] p-6 sm:p-7 flex flex-col justify-between transition-all hover:border-[#D8D9DE]"
           >
             <div>
-              <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[#EDEDEF] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center mb-5">
+              <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--surface-soft)] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center mb-5">
                 <Users size={20} />
               </div>
 
@@ -447,7 +447,7 @@ export default function JoinTeam() {
                   onChange={(e) => setTokenInput(e.target.value)}
                   placeholder="Paste your invitation code or link"
                   disabled={tokenLoading}
-                  className="w-full px-4 py-2.5 rounded-full bg-white text-[13px] text-[var(--black)] placeholder-[#A9ABB5] focus:outline-none focus:border-[#111318] focus:ring-2 focus:ring-[#111318]/10 transition font-mono disabled:opacity-60 border border-[var(--border)]"
+                  className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-white text-[13px] text-[var(--black)] placeholder-[#A9ABB5] focus:outline-none focus:border-[#111318] focus:ring-2 focus:ring-[#111318]/10 transition font-mono disabled:opacity-60 border border-[var(--border)]"
                 />
 
                 {tokenMessage && (
@@ -470,7 +470,7 @@ export default function JoinTeam() {
                 <button
                   type="submit"
                   disabled={tokenLoading || !tokenInput.trim()}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-white text-[13px] font-semibold transition cursor-pointer mt-5 bg-[var(--green-700)] hover:bg-[#202530] active:scale-[0.99] disabled:opacity-50 shadow-fintech"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] text-white text-[13px] font-semibold transition cursor-pointer mt-5 bg-[var(--green-700)] hover:bg-[#202530] active:scale-[0.99] disabled:opacity-50"
                 >
                   {tokenLoading ? (
                     <>
@@ -490,7 +490,7 @@ export default function JoinTeam() {
 
           {/* CARD B — REGISTER NEW STORE (Keel Dark Contrast Bento Card) */}
           <div
-            className="rounded-[28px] bg-[var(--green-700)] border border-[#202530] text-white p-6 sm:p-7 shadow-fintech flex flex-col justify-between transition-all"
+            className="rounded-[var(--radius-panel)] bg-[var(--green-700)] border border-[#202530] text-white p-6 sm:p-7 flex flex-col justify-between transition-all"
           >
             <div>
               <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-white/10 text-[var(--green-600)] border border-white/15 flex items-center justify-center mb-5">
@@ -515,7 +515,7 @@ export default function JoinTeam() {
             <div className="mt-6">
               <Link
                 to="/register-shop"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[var(--green-600)] hover:bg-[#4de66e] active:bg-[#42ce62] text-[var(--green-800)] text-[13px] font-bold transition cursor-pointer shadow-fintech"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--green-600)] hover:bg-[#4de66e] active:bg-[#42ce62] text-[var(--green-800)] text-[13px] font-bold transition cursor-pointer"
               >
                 <Store size={15} />
                 <span>Register New Store</span>
@@ -527,12 +527,12 @@ export default function JoinTeam() {
 
         {/* 6. Pending Store Invitations */}
         <section
-          className="rounded-[28px] bg-[var(--white)] border border-[var(--border)] p-6 sm:p-7 shadow-fintech mb-6 transition-all"
+          className="rounded-[var(--radius-panel)] bg-[var(--white)] border border-[var(--border)] p-6 sm:p-7 mb-6 transition-all"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b border-[var(--border)] mb-5">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[#EDEDEF] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center">
                 <Mail size={16} />
               </div>
               <h2 className="text-[17px] sm:text-[19px] font-bold text-[var(--black)] font-heading">
@@ -553,7 +553,7 @@ export default function JoinTeam() {
               type="button"
               onClick={fetchInvitations}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-white hover:bg-[#EDEDEF] text-xs font-semibold text-[var(--black)] transition cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] text-xs font-semibold text-[var(--black)] transition cursor-pointer disabled:opacity-60"
               title="Check for new invitations"
             >
               <RefreshCw
@@ -597,7 +597,7 @@ export default function JoinTeam() {
                     </div>
 
                     {inv.message && (
-                      <p className="text-[12px] text-[var(--text-secondary)] mt-2 italic bg-[#EDEDEF] p-2.5 rounded-[var(--radius-control)] border border-[#D8D9DE]">
+                      <p className="text-[12px] text-[var(--text-secondary)] mt-2 italic bg-[var(--surface-soft)] p-2.5 rounded-[var(--radius-control)] border border-[#D8D9DE]">
                         &quot;{inv.message}&quot;
                       </p>
                     )}
@@ -624,7 +624,7 @@ export default function JoinTeam() {
                       type="button"
                       onClick={() => handleAcceptInvite(inv)}
                       disabled={actionLoadingId === inv.id}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[var(--green-800)] bg-[var(--green-600)] hover:bg-[#4de66e] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-[var(--green-800)] bg-[var(--green-600)] hover:bg-[#4de66e] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                     >
                       {actionLoadingId === inv.id ? (
                         <RefreshCw size={12} className="animate-spin" />
@@ -651,7 +651,7 @@ export default function JoinTeam() {
             <div
               className="py-10 text-center px-4 rounded-[var(--radius-control)] border border-dashed border-[#D8D9DE] bg-[var(--surface-soft)]"
             >
-              <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[#EDEDEF] border border-[#D8D9DE] flex items-center justify-center mx-auto mb-3 text-[var(--text-secondary)]">
+              <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--surface-soft)] border border-[#D8D9DE] flex items-center justify-center mx-auto mb-3 text-[var(--text-secondary)]">
                 <Mail size={20} />
               </div>
               <h3 className="text-[15px] font-bold text-[var(--black)]">
@@ -666,7 +666,7 @@ export default function JoinTeam() {
       </main>
 
       {/* 7. Footer */}
-      <footer className="py-4 border-t border-[#D8D9DE] bg-[#EDEDEF] text-[12px] text-[var(--text-secondary)]">
+      <footer className="py-4 border-t border-[#D8D9DE] bg-[var(--surface-soft)] text-[12px] text-[var(--text-secondary)]">
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <div>
             <span>Need assistance setting up your workspace? </span>

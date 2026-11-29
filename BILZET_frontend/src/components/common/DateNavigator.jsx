@@ -58,10 +58,10 @@ export default function DateNavigator({
       year: "numeric",
     });
 
-    if (diffDays === 0) return `Today Â· ${formatted}`;
-    if (diffDays === -1) return `Yesterday Â· ${formatted}`;
-    if (diffDays === 1) return `Tomorrow Â· ${formatted}`;
-    return `${dayName} Â· ${formatted}`;
+    if (diffDays === 0) return `Today · ${formatted}`;
+    if (diffDays === -1) return `Yesterday · ${formatted}`;
+    if (diffDays === 1) return `Tomorrow · ${formatted}`;
+    return `${dayName} · ${formatted}`;
   };
 
   // Emit changes to parent
@@ -413,7 +413,7 @@ export default function DateNavigator({
             <select
               value={selectedYear}
               onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="px-4 py-1.5 text-sm font-bold border border-[var(--border)] bg-white text-[#111318] rounded-full outline-none focus:border-[#111318] cursor-pointer"
+              className="px-4 py-1.5 text-sm font-bold border border-[var(--border)] bg-white text-[#111318] rounded-[var(--radius-control)] outline-none focus:border-[#111318] cursor-pointer"
             >
               {yearsList.map((y) => (
                 <option key={y} value={y}>
@@ -432,7 +432,7 @@ export default function DateNavigator({
             </button>
           </div>
 
-          <span className="text-xs text-[#7C7F8A]">12 Months Â· 4 Quarters</span>
+          <span className="text-xs text-[#7C7F8A]">12 Months · 4 Quarters</span>
         </div>
       )}
 

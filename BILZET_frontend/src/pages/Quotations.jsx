@@ -558,10 +558,10 @@ export default function Quotations() {
       )}
 
       {/* Top Banner / Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] flex items-center justify-center font-bold">
+            <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 border border-[#202530] flex items-center justify-center font-bold">
               <FileCheck className="w-5 h-5 text-[var(--green-600)]" />
             </div>
             <div>
@@ -582,7 +582,7 @@ export default function Quotations() {
           <button
             onClick={() => loadData(false)}
             disabled={refreshing}
-            className="p-2.5 rounded-full border border-[var(--border)] bg-white hover:bg-[#EDEDEF] text-[var(--black)] transition-colors"
+            className="p-2.5 rounded-full border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] transition-colors"
             title="Refresh Quotations"
           >
             <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-[var(--black)]" : ""}`} />
@@ -590,7 +590,7 @@ export default function Quotations() {
 
           <button
             onClick={handleOpenNew}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white font-semibold text-xs sm:text-sm shadow-fintech transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white font-semibold text-xs sm:text-sm transition-all"
           >
             <Plus className="w-4 h-4 text-[var(--green-600)]" />
             <span>New Quotation</span>
@@ -650,7 +650,7 @@ export default function Quotations() {
           </div>
         ) : filteredQuotations.length === 0 ? (
           <div className="p-16 text-center">
-            <div className="w-16 h-16 rounded-[var(--radius-panel)] bg-[#EDEDEF] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 rounded-[var(--radius-panel)] bg-[var(--surface-soft)] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center mx-auto mb-4">
               <FileCheck className="w-8 h-8" />
             </div>
             <h3 className="text-base font-semibold text-[var(--black)]">No Quotations Found</h3>
@@ -661,7 +661,7 @@ export default function Quotations() {
             </p>
             <button
               onClick={handleOpenNew}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-sm font-semibold shadow-fintech transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white text-sm font-semibold transition-all"
             >
               <Plus className="w-4 h-4 text-[var(--green-600)]" />
               <span>Create Quotation</span>
@@ -700,7 +700,7 @@ export default function Quotations() {
                       {/* Quotation # */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-lg bg-[#EDEDEF] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-[var(--surface-soft)] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center font-bold text-xs shrink-0">
                             QT
                           </div>
                           <div>
@@ -1376,14 +1376,14 @@ export default function Quotations() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2.5 rounded-full border border-[var(--border)] text-[var(--black)] hover:bg-[#EDEDEF] font-semibold text-xs sm:text-sm"
+                  className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] hover:bg-[var(--surface-soft)] font-semibold text-xs sm:text-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white font-semibold text-xs sm:text-sm shadow-fintech transition-all cursor-pointer"
+                  className="px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer"
                 >
                   {submitting ? "Saving..." : editingId ? "Update Quotation" : "Save Quotation"}
                 </button>

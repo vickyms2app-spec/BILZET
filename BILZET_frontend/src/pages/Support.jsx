@@ -317,7 +317,7 @@ export default function Support() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           HERO & HEADER BANNER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="relative overflow-hidden rounded-[28px] p-6 sm:p-7 bg-[var(--green-700)] border border-white/10 shadow-fintech text-white">
+      <div className="relative overflow-hidden rounded-[var(--radius-panel)] p-6 sm:p-7 bg-[var(--green-700)] border border-white/10 text-white">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">

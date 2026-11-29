@@ -48,14 +48,14 @@ export default function KeyboardShortcutsModal({ isOpen, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="px-5 py-2 bg-[var(--green-700)] hover:bg-black text-white text-xs font-bold rounded-full transition cursor-pointer"
+          className="px-5 py-2 bg-[var(--green-700)] hover:bg-black text-white text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
         >
           Got it (Esc)
         </button>
       }
     >
       <div className="space-y-5 text-xs text-[#111318]">
-        <div className="p-3.5 bg-[var(--green-100)] border border-[var(--green-600)]/40 rounded-[20px] flex items-start gap-2.5 text-[#0E2A16]">
+        <div className="p-3.5 bg-[var(--green-100)] border border-[var(--green-600)]/40 rounded-[var(--radius-control)] flex items-start gap-2.5 text-[#0E2A16]">
           <Sparkles size={16} className="text-[#0E2A16] mt-0.5 shrink-0" />
           <p className="text-[11px] leading-relaxed">
             <strong>Smart Navigation Active:</strong> Pressing <strong>Enter</strong> automatically validates your input and moves to the next field without submitting the form prematurely. In spreadsheet tables, pressing <strong>Enter</strong> on the last cell adds a new row!

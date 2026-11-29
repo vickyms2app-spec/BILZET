@@ -183,7 +183,7 @@ const Button = forwardRef(function Button(
         styles.border
       } ${styles.bg} ${
         currentSize.btn
-      } shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-[0_2px_6px_rgba(15,23,42,0.08)] active:translate-y-[0.5px] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318]/30 ${className}`}
+      } hover: active:translate-y-[0.5px] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318]/30 ${className}`}
       {...props}
     >
       {/* â”€â”€ Circular Colored Icon Container â”€â”€ */}
@@ -295,7 +295,7 @@ export function CompactIconButton({
         styles.circle
       } ${sizeCls} ${
         active ? styles.activeCircle : ""
-      } shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_5px_rgba(0,0,0,0.08)] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
+      } hover: active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
       {...props}
     >
       {loading ? (
@@ -340,12 +340,12 @@ export function IconCircleAction({
           onClick?.();
         }
       }}
-      className={`group relative rounded-[24px] p-4 bg-[var(--white)] border border-[var(--border)] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-[#111318] transition-all duration-150 cursor-pointer select-none text-left flex items-start gap-3.5 ${className}`}
+      className={`group relative rounded-[var(--radius-panel)] p-4 bg-[var(--white)] border border-[var(--border)] hover: hover:border-[#111318] transition-all duration-150 cursor-pointer select-none text-left flex items-start gap-3.5 ${className}`}
       {...props}
     >
       {/* â”€â”€ Large Circular Colored Icon Container â”€â”€ */}
       <div
-        className={`w-11 h-11 rounded-full shrink-0 flex items-center justify-center transition-all duration-150 ${styles.circle}`}
+        className={`w-11 h-11 rounded-[var(--radius-control)] shrink-0 flex items-center justify-center transition-all duration-150 ${styles.circle}`}
       >
         {Icon ? (
           <Icon
@@ -425,7 +425,7 @@ export function IconCircleDropdown({
       </Button>
 
       {open && items.length > 0 && (
-        <div className="absolute right-0 mt-2 w-56 rounded-[24px] bg-[var(--white)] shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-[var(--border)] z-50 p-2 animate-in fade-in zoom-in-95 duration-100">
+        <div className="absolute right-0 mt-2 w-56 rounded-[var(--radius-panel)] bg-[var(--white)] border border-[var(--border)] z-50 p-2 animate-in fade-in zoom-in-95 duration-100">
           {items.map((item, idx) => {
             const ItemIcon = item.icon || User;
             const itemVariant = item.variant || "neutral";

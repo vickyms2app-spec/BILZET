@@ -168,7 +168,7 @@ export default function SuperAdminLogin() {
 
       {/* Footer */}
       <div className="text-center text-xs text-[#94A8BE] z-10">
-        BILZET Multi-Tenant Infrastructure Â· Platform Super Admin Operations
+        BILZET Multi-Tenant Infrastructure · Platform Super Admin Operations
       </div>
     </div>
   );

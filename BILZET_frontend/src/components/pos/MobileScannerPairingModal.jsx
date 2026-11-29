@@ -69,7 +69,7 @@ export default function MobileScannerPairingModal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] max-w-lg w-full overflow-hidden shadow-fintech border border-[var(--border)] animate-in fade-in zoom-in-95 my-auto">
+      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] max-w-lg w-full overflow-hidden border border-[var(--border)] animate-in fade-in zoom-in-95 my-auto">
         {/* Header */}
         <div className="bg-[var(--green-700)] text-[var(--white)] px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -79,7 +79,7 @@ export default function MobileScannerPairingModal({
             <div>
               <h3 className="text-sm font-bold text-white">Mobile Barcode Scanner</h3>
               <p className="text-[11px] text-[var(--text-muted)]">
-                One-time persistent device pairing Â· Auto-reconnects
+                One-time persistent device pairing · Auto-reconnects
               </p>
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function MobileScannerPairingModal({
                   <div>
                     <h4 className="text-sm font-bold text-[var(--black)]">{activeDevice.deviceName}</h4>
                     <p className="text-[11px] text-[var(--text-secondary)]">
-                      Platform: {activeDevice.platform || "Mobile"} Â· Status:{" "}
+                      Platform: {activeDevice.platform || "Mobile"} · Status:{" "}
                       <span className="font-semibold text-[var(--black)]">
                         Authorized
                       </span>

@@ -664,9 +664,9 @@ export default function Purchases({ defaultTab = "invoices" }) {
       style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
     >
       {/* â”€â”€ Page Header â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[var(--green-700)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 border border-[var(--green-700)] flex items-center justify-center shrink-0">
             <PageIcon size={20} strokeWidth={2} />
           </div>
           <div>
@@ -682,7 +682,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
         <button
           type="button"
           onClick={pageMeta.onAction}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-[13.5px] font-medium bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-[13.5px] font-medium bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer self-start sm:self-auto"
         >
           <Plus size={15} strokeWidth={2.5} className="text-[var(--green-600)]" />
           <span>{pageMeta.actionLabel}</span>
@@ -690,7 +690,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
       </div>
 
       {/* â”€â”€ Module Sub-Navigation Tabs â”€â”€ */}
-      <div className="flex items-center gap-1 p-1 bg-[#EDEDEF] rounded-[var(--radius-control)] border border-[var(--border)] w-full sm:w-auto overflow-x-auto">
+      <div className="flex items-center gap-1 p-1 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)] w-full sm:w-auto overflow-x-auto">
         <button
           type="button"
           onClick={() => navigate("/purchases")}
@@ -777,7 +777,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
       )}
 
       {/* â”€â”€ Search Bar & Actions Toolbar â”€â”€ */}
-      <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--white)] shadow-fintech flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--white)] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 max-w-2xl">
           {/* Search field */}
           <div className="relative flex-1">
@@ -821,7 +821,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             <button
               type="button"
               onClick={handleExportInvoices}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-[var(--radius-control)] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] rounded-[var(--radius-control)] transition cursor-pointer"
               title="Export filtered invoices as CSV"
             >
               <Download size={14} className="text-[var(--text-secondary)]" />
@@ -833,7 +833,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             type="button"
             onClick={loadData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] rounded-[var(--radius-control)] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] rounded-[var(--radius-control)] transition cursor-pointer"
             title="Refresh records"
           >
             <RefreshCw
@@ -853,7 +853,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
         </div>
       ) : activeTab === "invoices" ? (
         /* Purchase Invoices Table — Keel Fintech Monochrome & Neon Mint */
-        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden shadow-fintech">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse bg-white">
               <thead>
@@ -974,7 +974,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                           <button
                             type="button"
                             onClick={() => setSelectedInvoice(inv)}
-                            className="inline-flex items-center gap-1 px-3 py-1 text-[13.5px] font-semibold rounded-lg text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1 text-[13.5px] font-semibold rounded-lg text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
                             title="View Invoice Details"
                           >
                             <span>View</span>
@@ -1132,7 +1132,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
         </div>
       ) : (
         /* Debit Notes Table */
-        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden shadow-fintech">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
           <div className="p-5 border-b border-[var(--border)] bg-[var(--white)] flex items-center justify-between">
             <div>
               <h3 className="font-bold text-[var(--black)] text-sm">Debit Notes &amp; Purchase Returns</h3>
@@ -1140,7 +1140,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             </div>
             <button
               onClick={() => setShowDebitModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] text-[var(--white)] hover:bg-black transition cursor-pointer shadow-fintech"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] text-[var(--white)] hover:bg-black transition cursor-pointer"
             >
               <Plus size={13} className="text-[var(--green-600)]" />
               <span>Issue Debit Note</span>

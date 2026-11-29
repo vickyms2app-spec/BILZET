@@ -222,9 +222,9 @@ export default function SalesOperations({ defaultTab = "challans" }) {
   return (
     <div className="space-y-6 max-w-7xl mx-auto fade-up">
       {/* â”€â”€ Page Header (Single Responsibility) â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
             <PageIcon size={22} />
           </div>
           <div>
@@ -239,7 +239,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
 
         <button
           onClick={pageMeta.onAction}
-          className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 shadow-fintech transition cursor-pointer self-start sm:self-center"
+          className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 transition cursor-pointer self-start sm:self-center"
         >
           <Plus size={15} className="text-[var(--green-600)]" />
           <span>{pageMeta.actionLabel}</span>
@@ -296,11 +296,11 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         </div>
       ) : activeTab === "challans" ? (
         /* Challans Table */
-        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden shadow-fintech">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#EDEDEF] border-b border-[var(--border)] text-[11px] font-bold text-[var(--black)] uppercase tracking-wider">
+                <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--black)] uppercase tracking-wider">
                   <th className="py-3 px-4">Challan #</th>
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Delivery Location</th>
@@ -348,10 +348,10 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         </div>
       ) : activeTab === "returns" ? (
         /* Sales Returns View */
-        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech overflow-hidden">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#EDEDEF] text-[var(--black)] font-bold border-b border-[var(--border)] uppercase tracking-wider text-[11px]">
+              <thead className="bg-[var(--surface-soft)] text-[var(--black)] font-bold border-b border-[var(--border)] uppercase tracking-wider text-[11px]">
                 <tr>
                   <th className="py-3 px-4">Return #</th>
                   <th className="py-3 px-4">Sale Invoice</th>
@@ -441,11 +441,11 @@ export default function SalesOperations({ defaultTab = "challans" }) {
           </div>
 
           {/* Payments In Records Table */}
-          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden shadow-fintech">
+          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#EDEDEF] border-b border-[var(--border)] text-[11px] font-bold text-[var(--black)] uppercase tracking-wider">
+                  <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--black)] uppercase tracking-wider">
                     <th className="py-3 px-4">Receipt / Ref #</th>
                     <th className="py-3 px-4">Date &amp; Time</th>
                     <th className="py-3 px-4">Customer</th>
@@ -549,7 +549,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
             <button
               type="button"
               onClick={() => setShowChallanModal(false)}
-              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[#EDEDEF] hover:text-[var(--black)] transition text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--black)] transition text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -557,7 +557,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="challan-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 shadow-fintech transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
             >
               {submitting && <RefreshCw size={13} className="animate-spin text-[var(--green-600)]" />}
               <span>Generate Challan</span>
@@ -676,7 +676,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
             <button
               type="button"
               onClick={() => setShowReturnModal(false)}
-              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[#EDEDEF] hover:text-[var(--black)] transition text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--black)] transition text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -684,7 +684,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="return-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-rose-600 hover:bg-rose-700 text-white font-semibold flex items-center gap-2 shadow-fintech transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-rose-600 hover:bg-rose-700 text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Confirm Return</span>
@@ -755,7 +755,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
             <button
               type="button"
               onClick={() => setShowPaymentModal(false)}
-              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[#EDEDEF] hover:text-[var(--black)] transition text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--black)] transition text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -763,7 +763,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="payment-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 shadow-fintech transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
             >
               {submitting && <RefreshCw size={13} className="animate-spin text-[var(--green-600)]" />}
               <span>Save Payment</span>

@@ -86,7 +86,7 @@ export default function HeldBillsModal({
                 return (
                   <div
                     key={bill.id}
-                    className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-white hover:border-[var(--green-700)] shadow-fintech transition-all duration-200 space-y-3"
+                    className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-white hover:border-[var(--green-700)] transition-all duration-200 space-y-3"
                   >
                     {/* Top Row: Bill No & Timestamp */}
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
@@ -148,7 +148,7 @@ export default function HeldBillsModal({
                       <button
                         type="button"
                         onClick={() => onResumeBill(bill)}
-                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[var(--green-700)] hover:bg-black text-white rounded-[var(--radius-control)] text-xs font-bold shadow-fintech transition active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[var(--green-700)] hover:bg-black text-white rounded-[var(--radius-control)] text-xs font-bold transition active:scale-95 cursor-pointer"
                       >
                         <Play size={13} fill="currentColor" className="text-[var(--green-600)]" />
                         <span>Resume &amp; Settle</span>

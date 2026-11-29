@@ -366,7 +366,7 @@ export default function Expenses() {
   return (
     <div className="space-y-5 max-w-7xl mx-auto px-4 sm:px-6 pb-12 fade-up text-[var(--black)]">
       {/* â”€â”€ Page Header â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight font-heading">
@@ -391,7 +391,7 @@ export default function Expenses() {
             type="button"
             onClick={() => loadExpenses(true)}
             disabled={refreshing}
-            className="p-2.5 rounded-full border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-60"
+            className="p-2.5 rounded-full border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-60"
             title="Sync latest records"
           >
             <RefreshCw size={14} className={refreshing ? "animate-spin text-[var(--black)]" : "text-[var(--text-secondary)]"} />
@@ -402,7 +402,7 @@ export default function Expenses() {
             type="button"
             onClick={handleExportPdf}
             disabled={exportingPdf || loading || filteredExpenses.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-white hover:bg-[#EDEDEF] text-[var(--black)] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold border border-[var(--border)] bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             title="Download PDF report of current expenses"
           >
             {exportingPdf ? (
@@ -418,7 +418,7 @@ export default function Expenses() {
             type="button"
             onClick={handlePrintExpenses}
             disabled={loading || filteredExpenses.length === 0}
-            className="p-2.5 rounded-full border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[#EDEDEF] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
+            className="p-2.5 rounded-full border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
             title="Print expenses ledger"
           >
             <Printer size={14} />
@@ -429,7 +429,7 @@ export default function Expenses() {
             <button
               type="button"
               onClick={handleOpenAddModal}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white font-bold text-xs transition cursor-pointer shadow-fintech"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white font-bold text-xs transition cursor-pointer"
             >
               <Plus size={14} strokeWidth={2.5} className="text-[var(--green-600)]" />
               <span>Add Expense</span>
@@ -440,7 +440,7 @@ export default function Expenses() {
 
       {/* â”€â”€ Status Messages â”€â”€ */}
       {error && (
-        <div className="flex items-center gap-2.5 p-3.5 rounded-full bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs animate-in fade-in">
+        <div className="flex items-center gap-2.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs animate-in fade-in">
           <AlertCircle size={15} className="shrink-0 text-[var(--red-600)]" />
           <span className="font-semibold flex-1">{error}</span>
           <button onClick={() => setError("")} className="text-[var(--red-600)] hover:opacity-80 cursor-pointer mr-2">
@@ -450,7 +450,7 @@ export default function Expenses() {
       )}
 
       {successMsg && (
-        <div className="flex items-center gap-2.5 p-3.5 rounded-full bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs animate-in fade-in">
+        <div className="flex items-center gap-2.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-xs animate-in fade-in">
           <CheckCircle2 size={15} className="shrink-0 text-[var(--green-800)]" />
           <span className="font-semibold flex-1">{successMsg}</span>
           <button onClick={() => setSuccessMsg("")} className="text-[var(--green-800)] hover:opacity-80 cursor-pointer mr-2">
@@ -462,7 +462,7 @@ export default function Expenses() {
       {/* â”€â”€ Summary Metrics (4 Compact Cards) â”€â”€ */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* 1. Total Expenses */}
-        <div className="bg-[var(--green-700)] text-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-white/10 shadow-fintech flex flex-col justify-between">
+        <div className="bg-[var(--green-700)] text-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-white/10 flex flex-col justify-between">
           <div className="flex items-center justify-between text-white/70 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Total Outflows</span>
             <div className="w-8 h-8 rounded-full bg-white/10 text-[var(--green-600)] flex items-center justify-center">
@@ -476,10 +476,10 @@ export default function Expenses() {
         </div>
 
         {/* 2. This Month */}
-        <div className="bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex flex-col justify-between">
+        <div className="bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">This Month</span>
-            <div className="w-8 h-8 rounded-full bg-[#EDEDEF] text-[var(--black)] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center">
               <Calendar size={14} />
             </div>
           </div>
@@ -490,10 +490,10 @@ export default function Expenses() {
         </div>
 
         {/* 3. Today's Payouts */}
-        <div className="bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex flex-col justify-between">
+        <div className="bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Today's Payouts</span>
-            <div className="w-8 h-8 rounded-full bg-[#EDEDEF] text-[var(--black)] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center">
               <CreditCard size={14} />
             </div>
           </div>
@@ -504,10 +504,10 @@ export default function Expenses() {
         </div>
 
         {/* 4. Total Entries */}
-        <div className="bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex flex-col justify-between">
+        <div className="bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Total Entries</span>
-            <div className="w-8 h-8 rounded-full bg-[#EDEDEF] text-[var(--black)] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center">
               <FileText size={14} />
             </div>
           </div>
@@ -519,7 +519,7 @@ export default function Expenses() {
       </div>
 
       {/* â”€â”€ Table Card & Toolbar â”€â”€ */}
-      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] shadow-fintech overflow-hidden">
+      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
         {/* Compact Search & Category Filter Toolbar */}
         <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface-soft)]">
           <div className="flex flex-wrap items-center gap-2.5 flex-1">
@@ -531,7 +531,7 @@ export default function Expenses() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search title, payee, or amount…"
-                className="w-full pl-9 pr-3.5 py-2 text-xs rounded-full border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-700)] transition"
+                className="w-full pl-9 pr-3.5 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] outline-none focus:border-[var(--green-700)] transition"
               />
             </div>
 
@@ -557,7 +557,7 @@ export default function Expenses() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-[var(--black)] hover:bg-[#EDEDEF] rounded-full transition cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-[var(--black)] hover:bg-[var(--surface-soft)] rounded-full transition cursor-pointer"
               >
                 <X size={12} />
                 <span>Clear</span>
@@ -598,7 +598,7 @@ export default function Expenses() {
               <button
                 type="button"
                 onClick={handleOpenAddModal}
-                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold transition cursor-pointer shadow-fintech"
+                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold transition cursor-pointer"
               >
                 <Plus size={13} />
                 <span>Record First Expense</span>
@@ -738,7 +738,7 @@ export default function Expenses() {
             className="fixed inset-0"
             onClick={() => !submitting && setIsModalOpen(false)}
           />
-          <div className="relative bg-[var(--white)] rounded-[28px] border border-[var(--border)] shadow-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-7 space-y-4 z-10 animate-in zoom-in-95">
+          <div className="relative bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-7 space-y-4 z-10 animate-in zoom-in-95">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <div>
@@ -755,7 +755,7 @@ export default function Expenses() {
                 type="button"
                 disabled={submitting}
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -763,7 +763,7 @@ export default function Expenses() {
 
             {/* Error display inside modal */}
             {error && (
-              <div className="p-3 rounded-full bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs flex items-center gap-2">
+              <div className="p-3 rounded-[var(--radius-control)] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs flex items-center gap-2">
                 <AlertCircle size={14} className="shrink-0" />
                 <span>{error}</span>
               </div>
@@ -799,7 +799,7 @@ export default function Expenses() {
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-full text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer font-medium"
+                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer font-medium"
                   >
                     {EXPENSE_CATEGORIES.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -845,7 +845,7 @@ export default function Expenses() {
                   <select
                     value={formData.paymentMethod}
                     onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-full text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer font-medium"
+                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer font-medium"
                   >
                     {PAYMENT_METHODS.map((pm) => (
                       <option key={pm.id} value={pm.id}>
@@ -864,7 +864,7 @@ export default function Expenses() {
                     required
                     value={formData.date}
                     onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-full text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer font-medium"
+                    className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--black)] outline-none focus:border-[var(--green-700)] transition cursor-pointer font-medium"
                   />
                 </div>
               </div>
@@ -879,7 +879,7 @@ export default function Expenses() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Additional remarks, invoice number, or voucher reference…"
-                  className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[18px] text-[var(--black)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--green-700)] transition font-medium"
+                  className="w-full px-4 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--black)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--green-700)] transition font-medium"
                 />
               </div>
 
@@ -889,14 +889,14 @@ export default function Expenses() {
                   type="button"
                   disabled={submitting}
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2.5 rounded-full border border-[var(--border)] text-[var(--black)] hover:bg-[#EDEDEF] font-semibold text-xs transition cursor-pointer"
+                  className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] hover:bg-[var(--surface-soft)] font-semibold text-xs transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white font-bold text-xs shadow-fintech transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white font-bold text-xs transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {submitting ? (
                     <>
@@ -920,9 +920,9 @@ export default function Expenses() {
             className="fixed inset-0"
             onClick={() => !deleting && setDeleteTarget(null)}
           />
-          <div className="relative bg-[var(--white)] rounded-[28px] border border-[var(--border)] shadow-2xl max-w-sm w-full p-6 space-y-4 z-10 animate-in zoom-in-95">
+          <div className="relative bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-sm w-full p-6 space-y-4 z-10 animate-in zoom-in-95">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[var(--red-50)] text-[var(--red-600)] border border-[#E5484D]/30 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--red-50)] text-[var(--red-600)] border border-[#E5484D]/30 flex items-center justify-center shrink-0">
                 <Trash2 size={18} />
               </div>
               <div>
@@ -931,7 +931,7 @@ export default function Expenses() {
               </div>
             </div>
 
-            <div className="p-3.5 bg-[var(--surface-soft)] rounded-[18px] border border-[var(--border)] text-xs space-y-1.5">
+            <div className="p-3.5 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)] text-xs space-y-1.5">
               <div className="font-semibold text-[var(--black)]">{deleteTarget.title}</div>
               <div className="text-[var(--text-secondary)] flex items-center justify-between">
                 <span>Amount: <strong className="text-[var(--black)] font-mono">{formatINR(deleteTarget.amount)}</strong></span>
@@ -944,7 +944,7 @@ export default function Expenses() {
                 type="button"
                 disabled={deleting}
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 rounded-full border border-[var(--border)] text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer"
+                className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--black)] hover:bg-[var(--surface-soft)] text-xs font-semibold transition cursor-pointer"
               >
                 Cancel
               </button>
@@ -952,7 +952,7 @@ export default function Expenses() {
                 type="button"
                 disabled={deleting}
                 onClick={handleConfirmDelete}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#E5484D] hover:bg-[#d43f44] text-white text-xs font-bold transition cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[var(--radius-control)] bg-[#E5484D] hover:bg-[#d43f44] text-white text-xs font-bold transition cursor-pointer disabled:opacity-50"
               >
                 {deleting ? (
                   <>

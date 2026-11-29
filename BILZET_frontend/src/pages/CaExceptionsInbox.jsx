@@ -740,7 +740,7 @@ export default function CaExceptionsInbox({
                 <tr>
                   <td colSpan={9} className="py-14 text-center">
                     <div className="max-w-xs mx-auto space-y-2">
-                      <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 grid place-items-center mx-auto">
+                      <div className="w-12 h-12 rounded-[var(--radius-control)] bg-emerald-50 text-emerald-600 grid place-items-center mx-auto">
                         <CheckCircle2 size={24} />
                       </div>
                       <p className="text-sm font-semibold text-[var(--black)]">No Exceptions Found</p>

@@ -1042,7 +1042,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     onClick={() => logoInputRef.current?.click()}
                     className="p-8 rounded-[var(--radius-control)] border-2 border-dashed border-[var(--border)] hover:border-[var(--green-700)] bg-[#FAFAFC] hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-2"
                   >
-                    <div className="w-10 h-10 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                       {uploadingLogo ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
                     </div>
                     <div>
@@ -1235,7 +1235,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     onClick={() => signatureInputRef.current?.click()}
                     className="p-8 rounded-[var(--radius-control)] border-2 border-dashed border-[var(--border)] hover:border-[var(--green-700)] bg-[#FAFAFC] hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-2"
                   >
-                    <div className="w-10 h-10 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                       {uploadingSignature ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
                     </div>
                     <div>
@@ -2184,7 +2184,7 @@ export default function Settings({ defaultTab: initialTab }) {
                       onClick={() => logoInputRef.current?.click()}
                       className="p-6 rounded-lg border-2 border-dashed border-[var(--border)] hover:border-[var(--green-700)] bg-white hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-1.5"
                     >
-                      <div className="w-9 h-9 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                         {uploadingLogo ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                       </div>
                       <p className="text-xs font-bold text-[var(--black)]">
@@ -2278,7 +2278,7 @@ export default function Settings({ defaultTab: initialTab }) {
                       onClick={() => signatureInputRef.current?.click()}
                       className="p-6 rounded-lg border-2 border-dashed border-[var(--border)] hover:border-[var(--green-700)] bg-white hover:bg-[var(--green-50)]/20 transition cursor-pointer text-center space-y-1.5"
                     >
-                      <div className="w-9 h-9 rounded-full bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] mx-auto flex items-center justify-center">
                         {uploadingSignature ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                       </div>
                       <p className="text-xs font-bold text-[var(--black)]">
@@ -2646,9 +2646,9 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             {/* Subsection 5.3: Refer & Earn Partner Program */}
-            <div className="bg-[var(--white)] border border-[var(--border)] p-5 sm:p-6 rounded-[28px] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-fintech">
+            <div className="bg-[var(--white)] border border-[var(--border)] p-5 sm:p-6 rounded-[var(--radius-panel)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
                   <Star size={18} />
                 </div>
                 <div>
@@ -2661,7 +2661,7 @@ export default function Settings({ defaultTab: initialTab }) {
               <button
                 type="button"
                 onClick={() => navigate("/referral")}
-                className="px-5 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-bold shrink-0 transition-colors cursor-pointer flex items-center justify-center gap-2 self-start sm:self-center"
+                className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-bold shrink-0 transition-colors cursor-pointer flex items-center justify-center gap-2 self-start sm:self-center"
               >
                 <span>View Refer &amp; Earn</span>
                 <ArrowRight size={13} className="text-[var(--green-600)]" />

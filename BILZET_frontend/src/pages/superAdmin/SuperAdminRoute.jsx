@@ -11,7 +11,7 @@ export default function SuperAdminRoute({ children }) {
     return (
       <div className="min-h-screen grid place-items-center bg-[#F7FBFF] text-[#526B87]">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-full border-3 border-[#D8EBFF] border-t-[#2563EB] animate-spin" />
+          <div className="w-10 h-10 rounded-[var(--radius-control)] border-3 border-[#D8EBFF] border-t-[#2563EB] animate-spin" />
           <p className="text-sm font-semibold tracking-wider text-[#7188A3] uppercase">
             Verifying Master Credentials…
           </p>

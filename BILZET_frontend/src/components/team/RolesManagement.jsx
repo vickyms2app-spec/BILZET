@@ -350,9 +350,9 @@ export default function RolesManagement() {
 
       {/* Premium Lock Banner for Free & Pro tiers */}
       {!isPremium && (
-        <div className="bg-[var(--white)] border border-[var(--border)] rounded-[28px] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-fintech animate-in fade-in">
+        <div className="bg-[var(--white)] border border-[var(--border)] rounded-[var(--radius-panel)] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
               <Lock className="w-5 h-5" />
             </div>
             <div>
@@ -370,7 +370,7 @@ export default function RolesManagement() {
           <button
             type="button"
             onClick={() => navigate("/plans?tier=PREMIUM&redirect=/roles")}
-            className="px-5 py-2.5 bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] rounded-full text-xs font-bold flex items-center gap-2 transition shrink-0 cursor-pointer"
+            className="px-5 py-2.5 bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] rounded-[var(--radius-control)] text-xs font-bold flex items-center gap-2 transition shrink-0 cursor-pointer"
           >
             <Crown className="w-4 h-4 text-[var(--green-600)]" />
             Upgrade to Premium

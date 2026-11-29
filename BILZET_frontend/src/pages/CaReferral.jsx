@@ -229,7 +229,7 @@ export default function CaReferral() {
   if (loading) {
     return (
       <div className="min-h-[500px] flex flex-col items-center justify-center p-8 text-center">
-        <div className="w-10 h-10 border-4 border-[var(--green-700)]/20 border-t-blue-600 rounded-full animate-spin mb-4" />
+        <div className="w-10 h-10 border-4 border-[var(--green-700)]/20 border-t-blue-600 rounded-[var(--radius-control)] animate-spin mb-4" />
         <p className="text-sm font-semibold text-[var(--text-secondary)]">Loading Refer & Earn Workspace…</p>
         <p className="text-xs text-[var(--text-muted)] mt-1">Verifying Chartered Accountant credentials</p>
       </div>
@@ -262,7 +262,7 @@ export default function CaReferral() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 py-6 font-['Plus_Jakarta_Sans',sans-serif]">
       {/* Header Banner */}
-      <div className="relative overflow-hidden bg-[var(--green-700)] rounded-[28px] p-6 sm:p-8 text-white shadow-fintech border border-white/10">
+      <div className="relative overflow-hidden bg-[var(--green-700)] rounded-[var(--radius-panel)] p-6 sm:p-8 text-white border border-white/10">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[var(--green-600)] text-xs font-bold tracking-wide uppercase">
@@ -280,7 +280,7 @@ export default function CaReferral() {
             <button
               onClick={() => setIsRedeemModalOpen(true)}
               disabled={!canRedeem}
-              className={`px-5 py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition shadow-fintech ${
+              className={`px-5 py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition ${
                 canRedeem
                   ? "bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] cursor-pointer"
                   : "bg-slate-800 text-[var(--text-secondary)] border border-slate-700 cursor-not-allowed"

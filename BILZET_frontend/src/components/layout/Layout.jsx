@@ -1699,7 +1699,7 @@ export default function Layout({ children }) {
           <div className="flex items-center gap-2.5 sm:gap-3 text-xs">
             <span className="font-semibold text-[var(--black)] tracking-tight">{shopInfo?.shopName || "BILZET"}</span>
             <span className="h-3.5 w-px bg-[var(--border)]" aria-hidden="true" />
-            <span className="text-[var(--text-secondary)] font-normal">Â© 2026 BILZET ERP. All rights reserved.</span>
+            <span className="text-[var(--text-secondary)] font-normal">© 2026 BILZET ERP. All rights reserved.</span>
           </div>
           <nav className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-medium text-[var(--text-secondary)]">
             <Link to="/about-us" className="hover:text-[var(--black)] transition">

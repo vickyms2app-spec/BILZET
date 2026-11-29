@@ -151,9 +151,9 @@ export default function Suppliers() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
             <Truck size={20} />
           </div>
           <div>
@@ -203,35 +203,35 @@ export default function Suppliers() {
           KPI SUMMARY CARDS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
-        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 shadow-fintech flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[var(--black)] flex items-center justify-center shrink-0">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center shrink-0">
             <Truck size={18} />
           </div>
           <div>
             <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Total Suppliers</p>
-            <p className="text-2xl font-black text-[var(--black)] font-mono">{suppliers.length}</p>
+            <p className="text-2xl font-semibold text-[var(--black)] tabular-nums">{suppliers.length}</p>
           </div>
         </div>
 
-        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 shadow-fintech flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[var(--red-600)] flex items-center justify-center shrink-0">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--red-600)] flex items-center justify-center shrink-0">
             <IndianRupee size={18} />
           </div>
           <div>
             <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Payable Balance</p>
-            <p className="text-2xl font-black text-[var(--black)] font-mono">
+            <p className="text-2xl font-semibold text-[var(--black)] tabular-nums">
               ₹{totalBalance.toLocaleString("en-IN")}
             </p>
           </div>
         </div>
 
-        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 shadow-fintech flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
             <CheckCircle2 size={18} />
           </div>
           <div>
             <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Active Vendors</p>
-            <p className="text-2xl font-black text-[var(--green-800)] font-mono">
+            <p className="text-2xl font-semibold text-[var(--black)] tabular-nums">
               {suppliers.filter((s) => s.isActive !== false).length}
             </p>
           </div>
@@ -241,7 +241,7 @@ export default function Suppliers() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TABLE CARD & SEARCH
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] shadow-fintech overflow-hidden">
+      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
         <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface-soft)]">
           <SearchBar
             value={search}
@@ -254,7 +254,7 @@ export default function Suppliers() {
           <button
             type="button"
             onClick={loadSuppliers}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] text-xs font-semibold transition cursor-pointer self-start sm:self-auto"
             title="Refresh Suppliers"
           >
             <RefreshCw size={14} className={loading ? "animate-spin text-[var(--black)]" : "text-[var(--text-secondary)]"} />
@@ -298,7 +298,7 @@ export default function Suppliers() {
                   const initial = s.name ? s.name.trim().charAt(0).toUpperCase() : "S";
                   const palette = getSupplierAvatarPalette(s.id || s._id || s.name || `supplier-${idx}`);
                   return (
-                    <tr key={s.id || s._id} className="hover:bg-[#EDEDEF]/60 transition">
+                    <tr key={s.id || s._id} className="hover:bg-[var(--surface-soft)]/60 transition">
                       <td className="py-3 px-4 font-semibold text-[var(--black)]">
                         <div className="flex items-center gap-2.5">
                           <div

@@ -674,7 +674,7 @@ export default function TeamManagement() {
 
       {/* Free Plan Pro Feature Banner */}
       {isFree && !isExpired && (
-        <div className="bg-[var(--white)] border border-[var(--border)] text-[var(--black)] px-5 py-4 rounded-[var(--radius-control)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-fintech animate-in fade-in">
+        <div className="bg-[var(--white)] border border-[var(--border)] text-[var(--black)] px-5 py-4 rounded-[var(--radius-control)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs animate-in fade-in">
           <div className="flex items-center gap-2.5">
             <Lock className="w-4 h-4 text-[var(--black)] shrink-0" />
             <span>
@@ -683,7 +683,7 @@ export default function TeamManagement() {
           </div>
           <button
             onClick={() => navigate("/plans?tier=PRO")}
-            className="px-4 py-2 bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] font-bold rounded-full shrink-0 transition cursor-pointer"
+            className="px-4 py-2 bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] font-bold rounded-[var(--radius-control)] shrink-0 transition cursor-pointer"
           >
             Upgrade to Pro
           </button>
@@ -871,7 +871,7 @@ export default function TeamManagement() {
                 <tr>
                   <td colSpan={6} className="py-12 px-4 text-center">
                     <div className="max-w-xs mx-auto flex flex-col items-center">
-                      <div className="w-10 h-10 rounded-full bg-[#F4F9FF] border border-[#E3EDF8] flex items-center justify-center text-[#8AAED8] mb-3">
+                      <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[#F4F9FF] border border-[#E3EDF8] flex items-center justify-center text-[#8AAED8] mb-3">
                         <Users className="w-5 h-5 text-[#8AAED8]" />
                       </div>
                       <p className="text-sm font-semibold text-[#526B87]">No team members yet</p>
@@ -1769,7 +1769,7 @@ export default function TeamManagement() {
               <button
                 type="button"
                 onClick={() => setLockedModal(null)}
-                className="w-full sm:w-auto px-5 py-2.5 border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[#EDEDEF] rounded-full text-xs font-semibold transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer"
               >
                 Dismiss
               </button>
@@ -1779,7 +1779,7 @@ export default function TeamManagement() {
                   setLockedModal(null);
                   navigate("/plans?tier=PRO&redirect=/team");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--green-700)] hover:bg-[#202530] text-white rounded-full text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--green-700)] hover:bg-[#202530] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Lock className="w-3.5 h-3.5 text-[var(--green-600)]" />
                 <span>Choose Pro (5 Seats)</span>
@@ -1790,7 +1790,7 @@ export default function TeamManagement() {
                   setLockedModal(null);
                   navigate("/plans?tier=PREMIUM&redirect=/team");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] rounded-full text-xs font-bold flex items-center justify-center gap-2 shadow-fintech transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Crown className="w-3.5 h-3.5" />
                 <span>Choose Premium (Unlimited Seats)</span>

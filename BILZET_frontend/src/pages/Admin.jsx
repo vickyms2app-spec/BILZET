@@ -492,7 +492,7 @@ export default function Admin() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "vault" && (
         <div className="space-y-6">
-          <div className="bg-[var(--white)] border border-[var(--border)] rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-fintech">
+          <div className="bg-[var(--white)] border border-[var(--border)] rounded-[var(--radius-panel)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-[var(--black)] font-bold text-sm font-heading">
                 <Shield size={16} className="text-[var(--black)]" />

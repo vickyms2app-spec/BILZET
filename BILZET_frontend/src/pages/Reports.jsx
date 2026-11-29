@@ -996,7 +996,7 @@ export default function Reports() {
                 value={categorySearchQuery}
                 onChange={(e) => setCategorySearchQuery(e.target.value)}
                 placeholder="Search report categories or sub-reports..."
-                className="w-full pl-9 pr-4 py-2 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
+                className="w-full pl-9 pr-4 py-2 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
               />
             </div>
           </div>
@@ -1006,7 +1006,7 @@ export default function Reports() {
       {/* PDF Export Feedback Alert */}
       {pdfFeedback && (
         <div
-          className={`p-3.5 rounded-[18px] text-xs font-semibold flex items-center gap-2.5 border ${
+          className={`p-3.5 rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2.5 border ${
             pdfFeedback.type === "success"
               ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
               : "bg-[var(--red-50)] text-[var(--red-600)] border-[#E5484D]/30"
@@ -1047,7 +1047,7 @@ export default function Reports() {
                   <div className="space-y-4">
                     {/* Header: Icon, Category Name, Sub-report badge */}
                     <div className="flex items-start justify-between gap-3">
-                      <div className="w-12 h-12 rounded-full bg-white text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-bold group-hover:bg-[var(--green-700)] group-hover:text-[var(--green-600)] transition-colors">
+                      <div className="w-12 h-12 rounded-[var(--radius-control)] bg-white text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-bold group-hover:bg-[var(--green-700)] group-hover:text-[var(--green-600)] transition-colors">
                         <Icon size={22} />
                       </div>
                       <span className="text-[11px] font-bold text-[var(--black)]">
@@ -1066,7 +1066,7 @@ export default function Reports() {
                     </div>
 
                     {/* Summary Metric Preview Strip */}
-                    <div className="p-3 rounded-[18px] bg-white border border-[var(--border)] text-xs">
+                    <div className="p-3 rounded-[var(--radius-control)] bg-white border border-[var(--border)] text-xs">
                       {cat.id === "sales" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Turnover:</span>
@@ -1154,7 +1154,7 @@ export default function Reports() {
                   className="bg-[var(--white)] rounded-[var(--radius-panel)] p-5 sm:p-6 border border-[var(--border)]  hover: transition-all space-y-4 relative overflow-hidden group"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[var(--black)] flex items-center justify-center font-bold border border-[var(--border)]">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[var(--radius-control)] bg-white text-[var(--black)] flex items-center justify-center font-bold border border-[var(--border)]">
                       <Icon size={20} />
                     </div>
                   </div>
@@ -1302,7 +1302,7 @@ export default function Reports() {
                     setCurrentPage(1);
                   }}
                   placeholder="Filter records..."
-                  className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
+                  className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)]"
                 />
               </div>
             </div>

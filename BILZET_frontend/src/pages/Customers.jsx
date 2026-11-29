@@ -297,9 +297,9 @@ export default function Customers() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
             <Users size={20} strokeWidth={2} />
           </div>
           <div>
@@ -320,7 +320,7 @@ export default function Customers() {
         <button
           type="button"
           onClick={() => setOpenAddModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer shadow-fintech"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer"
         >
           <UserPlus size={15} className="text-[var(--green-600)]" />
           <span>Add Customer</span>
@@ -331,7 +331,7 @@ export default function Customers() {
           KPI SUMMARY CARDS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex items-center justify-between">
+        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Registered Customers
@@ -339,12 +339,12 @@ export default function Customers() {
             <p className="text-3xl font-black text-[var(--black)] font-mono mt-1">{customers.length}</p>
             <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">Active directory records</p>
           </div>
-          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[var(--black)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--black)] flex items-center justify-center shrink-0">
             <Users size={18} />
           </div>
         </div>
 
-        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex items-center justify-between">
+        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Total Purchases Volume
@@ -354,12 +354,12 @@ export default function Customers() {
             </p>
             <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">Cumulative billing value</p>
           </div>
-          <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
             <Receipt size={18} />
           </div>
         </div>
 
-        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex items-center justify-between">
+        <div className="bg-[var(--white)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Total Outstanding Dues
@@ -375,7 +375,7 @@ export default function Customers() {
               From {customers.filter((c) => (c.balance || 0) > 0).length} customers with dues
             </p>
           </div>
-          <div className="w-10 h-10 rounded-full bg-[#EDEDEF] text-[var(--red-600)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--red-600)] flex items-center justify-center shrink-0">
             <IndianRupee size={18} />
           </div>
         </div>
@@ -384,7 +384,7 @@ export default function Customers() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           SEARCH & FILTER TOOLBAR
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <SearchBar
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -394,7 +394,7 @@ export default function Customers() {
         />
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="flex items-center bg-[#EDEDEF] p-1 rounded-full border border-[var(--border)] text-xs font-semibold">
+          <div className="flex items-center bg-[var(--surface-soft)] p-1 rounded-full border border-[var(--border)] text-xs font-semibold">
             <button
               onClick={() => setFilterDueOnly("all")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
@@ -432,7 +432,7 @@ export default function Customers() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CUSTOMER DETAILS TABLE
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] shadow-fintech overflow-hidden">
+      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead className="bg-[#F5F5F7] border-b border-[#E5E5EA] text-[#6E6E73] font-medium text-[11px] uppercase tracking-wider">
@@ -462,7 +462,7 @@ export default function Customers() {
                     </p>
                     <button
                       onClick={() => setOpenAddModal(true)}
-                      className="mt-4 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow-fintech"
+                      className="mt-4 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <UserPlus size={13} className="text-[var(--green-600)]" />
                       <span>Add Customer</span>
@@ -597,7 +597,7 @@ export default function Customers() {
                             type="button"
                             onClick={() => handleOpenEdit(c)}
                             title="Edit Customer"
-                            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
                           >
                             <Pencil size={12} />
                             <span>Edit</span>
@@ -605,7 +605,7 @@ export default function Customers() {
                           <button
                             type="button"
                             onClick={() => setSelectedCustomer(c)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--black)] hover:bg-[#EDEDEF] transition cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--black)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
                           >
                             <span>Details</span>
                             <span aria-hidden="true">&rarr;</span>

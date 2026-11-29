@@ -162,9 +162,9 @@ export default function StockTransfers() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto fade-up text-[var(--black)]">
       {/* â”€â”€ Page Header â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
             <ArrowRightLeft size={20} />
           </div>
           <div>
@@ -189,7 +189,7 @@ export default function StockTransfers() {
             setErrorMsg("");
             setShowModal(true);
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer self-start sm:self-auto"
         >
           <Plus size={14} className="text-[var(--green-600)]" />
           <span>New Stock Transfer</span>
@@ -211,7 +211,7 @@ export default function StockTransfers() {
       )}
 
       {/* â”€â”€ Search Bar & Filter â”€â”€ */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="w-full sm:w-80">
           <SearchBar
             value={search}
@@ -229,7 +229,7 @@ export default function StockTransfers() {
             onClick={loadData}
             disabled={loading}
             title="Refresh transfer history"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
           >
             <RefreshCw size={13} className={loading ? "animate-spin text-[var(--black)]" : "text-[var(--text-secondary)]"} />
             <span>Refresh</span>
@@ -245,7 +245,7 @@ export default function StockTransfers() {
         </div>
       ) : filteredTransfers.length === 0 ? (
         <div className="p-12 text-center bg-[var(--white)] rounded-[var(--radius-panel)] border border-dashed border-[var(--border)]">
-          <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mx-auto mb-3">
+          <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center mx-auto mb-3">
             <ArrowRightLeft size={20} />
           </div>
           <h3 className="text-sm font-bold text-[var(--black)]">No stock transfers recorded yet</h3>
@@ -256,7 +256,7 @@ export default function StockTransfers() {
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer"
             >
               <Plus size={14} className="text-[var(--green-600)]" />
               <span>Create First Transfer</span>
@@ -264,7 +264,7 @@ export default function StockTransfers() {
           </div>
         </div>
       ) : (
-        <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] shadow-fintech overflow-hidden">
+        <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -280,7 +280,7 @@ export default function StockTransfers() {
               </thead>
               <tbody className="divide-y divide-[var(--border)] text-xs bg-white">
                 {filteredTransfers.map((t) => (
-                  <tr key={t.id || t._id} className="hover:bg-[#EDEDEF]/60 transition">
+                  <tr key={t.id || t._id} className="hover:bg-[var(--surface-soft)]/60 transition">
                     <td className="py-3 px-4 font-mono text-[var(--text-secondary)] text-[11px]">
                       {new Date(t.createdAt || Date.now()).toLocaleDateString("en-IN", {
                         day: "2-digit",
@@ -328,10 +328,10 @@ export default function StockTransfers() {
       {/* â”€â”€ New Stock Transfer Modal â”€â”€ */}
       {showModal && (
         <div className="fixed inset-0 z-50 overflow-y-auto p-4 bg-black/60 backdrop-blur-xs flex items-center justify-center">
-          <div className="bg-[var(--white)] w-full max-w-md rounded-[var(--radius-panel)] shadow-fintech border border-[var(--border)] overflow-hidden fade-up p-6">
+          <div className="bg-[var(--white)] w-full max-w-md rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden fade-up p-6">
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center">
                   <ArrowRightLeft size={16} />
                 </div>
                 <div>
@@ -342,7 +342,7 @@ export default function StockTransfers() {
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1.5 rounded-[var(--radius-control)] hover:bg-[#EDEDEF] transition cursor-pointer"
+                className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -431,14 +431,14 @@ export default function StockTransfers() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] text-xs font-semibold transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shadow-fintech transition cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
                 >
                   <ArrowRightLeft size={13} className="text-[var(--green-600)]" />
                   <span>{submitting ? "Transferring..." : "Confirm & Transfer"}</span>

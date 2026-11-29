@@ -372,10 +372,10 @@ export default function Invoices() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER WITH DOCUMENT TYPE SWITCHER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
           <div
-            className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] grid place-items-center shrink-0 transition"
+            className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 border border-[#202530] grid place-items-center shrink-0 transition"
           >
             {activeTab === "quotations" ? (
               <FileSpreadsheet size={20} />
@@ -408,7 +408,7 @@ export default function Invoices() {
 
         <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
           {/* Top Document Tab Switcher (Sales Invoices vs Quotations) */}
-          <div className="inline-flex p-1 bg-[#EDEDEF] rounded-full border border-[#D8D9DE]">
+          <div className="inline-flex p-1 bg-[var(--surface-soft)] rounded-full border border-[#D8D9DE]">
             <button
               type="button"
               id="invoices-tab-btn"

@@ -283,7 +283,7 @@ export default function Login({ initialMode = "login" }) {
 
             {/* Feature badges */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-[var(--radius-control)] bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
                 <div className="w-6 h-6 rounded-full bg-[#E2F6F3] text-[#2D7A70] border border-[#CDEBE7]/60 flex items-center justify-center shrink-0">
                   <ShieldCheck size={13} strokeWidth={2.2} />
                 </div>
@@ -292,7 +292,7 @@ export default function Login({ initialMode = "login" }) {
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-[var(--radius-control)] bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
                 <div className="w-6 h-6 rounded-full bg-[#E2F6F3] text-[#2D7A70] border border-[#CDEBE7]/60 flex items-center justify-center shrink-0">
                   <Users size={13} strokeWidth={2.2} />
                 </div>
@@ -301,7 +301,7 @@ export default function Login({ initialMode = "login" }) {
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-[var(--radius-control)] bg-white/90 backdrop-blur-xs border border-[var(--border)] hover:border-[#A9DAD3]/80 transition-all cursor-default select-none">
                 <div className="w-6 h-6 rounded-full bg-[#E2F6F3] text-[#2D7A70] border border-[#CDEBE7]/60 flex items-center justify-center shrink-0">
                   <BarChart3 size={13} strokeWidth={2.2} />
                 </div>
@@ -361,7 +361,7 @@ export default function Login({ initialMode = "login" }) {
       {/* RIGHT SECTION */}
       <div className="w-full lg:w-[45%] xl:w-[44%] relative z-10 flex flex-col justify-center items-center lg:items-end p-4 sm:p-8 lg:pr-16 xl:pr-20 py-8 lg:py-12 min-h-auto lg:min-h-screen">
         <div
-          className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[var(--radius-panel)] sm:rounded-[32px] animate-card-enter relative overflow-hidden bg-white"
+          className="w-full max-w-[calc(100%-16px)] sm:max-w-[495px] rounded-[var(--radius-panel)] sm:rounded-[var(--radius-panel)] animate-card-enter relative overflow-hidden bg-white"
           style={{
             border: "2.5px solid var(--green-700)",
             boxShadow: "0 18px 45px rgba(17,19,24,0.13)",
@@ -516,7 +516,7 @@ export default function Login({ initialMode = "login" }) {
             {error && (
               <div
                 role="alert"
-                className="mb-5 p-3.5 rounded-[16px] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-5 p-3.5 rounded-[var(--radius-control)] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
                 <AlertCircle
                   size={16}
@@ -531,7 +531,7 @@ export default function Login({ initialMode = "login" }) {
             {success && (
               <div
                 role="alert"
-                className="mb-5 p-3.5 rounded-[16px] bg-[var(--green-100)] border border-[var(--green-600)]/50 text-[var(--green-800)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
+                className="mb-5 p-3.5 rounded-[var(--radius-control)] bg-[var(--green-100)] border border-[var(--green-600)]/50 text-[var(--green-800)] text-xs sm:text-[13px] flex items-start gap-2.5 animate-fadeIn"
               >
                 <Check
                   size={16}
@@ -566,7 +566,7 @@ export default function Login({ initialMode = "login" }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="w-full h-[54px] pl-11 pr-4 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
+                    className="w-full h-[54px] pl-11 pr-4 rounded-[var(--radius-control)] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
                   />
                 </div>
               </div>
@@ -592,7 +592,7 @@ export default function Login({ initialMode = "login" }) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full h-[54px] pl-11 pr-12 rounded-[16px] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
+                    className="w-full h-[54px] pl-11 pr-12 rounded-[var(--radius-control)] border border-[#E1E3E8] bg-[#F2F3F5] text-[14px] text-[var(--black)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--green-600)] focus:ring-2 focus:ring-[var(--green-600)]/30 transition-all font-sans"
                   />
 
                   <button
@@ -647,7 +647,7 @@ export default function Login({ initialMode = "login" }) {
                 type="submit"
                 id="signin-submit-btn"
                 disabled={busy}
-                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-white bg-[var(--green-700)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(18,21,28,0.28)] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3"
+                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-white bg-[var(--green-700)] hover:-translate-y-0.5 hover: active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3"
               >
                 {busy ? (
                   <>

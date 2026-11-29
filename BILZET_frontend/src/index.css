@@ -289,7 +289,7 @@ th {
 .shadow-fintech,
 .shadow-fintech-sm,
 .shadow-fintech-hover {
-  box-shadow: var(--shadow-overlay);
+  box-shadow: none;
 }
 
 /* ── Buttons System (6px radius, Green Primary, Neutral Secondary) ── */

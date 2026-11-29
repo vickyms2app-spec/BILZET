@@ -49,12 +49,12 @@ export default function SuperAdminDashboard() {
 
   if (error) {
     return (
-      <div className="p-6 rounded-[28px] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)]">
+      <div className="p-6 rounded-[var(--radius-panel)] bg-[var(--red-50)] border border-[#E5484D]/30 text-[var(--red-600)]">
         <p className="font-bold text-sm mb-2 font-heading">Error</p>
         <p className="text-xs">{error}</p>
         <button
           onClick={loadData}
-          className="mt-4 px-4 py-2 rounded-full bg-[var(--green-700)] text-[var(--white)] text-xs font-bold hover:bg-[#202530]"
+          className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--green-700)] text-[var(--white)] text-xs font-bold hover:bg-[#202530]"
         >
           Try Again
         </button>
@@ -66,7 +66,7 @@ export default function SuperAdminDashboard() {
     {
       label: "Total Registered Users",
       value: data?.totalUsers || 0,
-      sub: `${data?.activeUsers || 0} Active Â· ${data?.suspendedUsers || 0} Suspended`,
+      sub: `${data?.activeUsers || 0} Active · ${data?.suspendedUsers || 0} Suspended`,
       icon: Users,
       link: "/app-admin/users",
     },
@@ -113,7 +113,7 @@ export default function SuperAdminDashboard() {
 
         <button
           onClick={loadData}
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#EDEDEF] text-xs font-bold text-[var(--black)] transition w-fit border border-[var(--border)] cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--surface-soft)] text-xs font-bold text-[var(--black)] transition w-fit border border-[var(--border)] cursor-pointer"
         >
           <RefreshCw size={14} className="text-[var(--black)]" />
           <span>Refresh Stats</span>
@@ -128,14 +128,14 @@ export default function SuperAdminDashboard() {
             <Link
               key={idx}
               to={kpi.link}
-              className="p-6 rounded-[28px] bg-[var(--white)] border border-[var(--border)] hover:border-[#C3C5CE] transition-all duration-200 group flex flex-col justify-between shadow-fintech"
+              className="p-6 rounded-[var(--radius-panel)] bg-[var(--white)] border border-[var(--border)] hover:border-[#C3C5CE] transition-all duration-200 group flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3.5">
                   <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                     {kpi.label}
                   </span>
-                  <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] grid place-items-center">
+                  <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 grid place-items-center">
                     <Icon size={18} />
                   </div>
                 </div>
@@ -155,7 +155,7 @@ export default function SuperAdminDashboard() {
       {/* Subscriptions & Plan Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Tier Distribution Card */}
-        <div className="lg:col-span-1 p-6 rounded-[28px] bg-[var(--white)] border border-[var(--border)] space-y-5 shadow-fintech">
+        <div className="lg:col-span-1 p-6 rounded-[var(--radius-panel)] bg-[var(--white)] border border-[var(--border)] space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-[var(--black)] flex items-center gap-2 font-heading">
               <CreditCard size={17} className="text-[var(--black)]" />
@@ -189,7 +189,7 @@ export default function SuperAdminDashboard() {
         </div>
 
         {/* Recent Registrations Table */}
-        <div className="lg:col-span-2 p-6 rounded-[28px] bg-[var(--white)] border border-[var(--border)] space-y-4 shadow-fintech">
+        <div className="lg:col-span-2 p-6 rounded-[var(--radius-panel)] bg-[var(--white)] border border-[var(--border)] space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-[var(--black)] flex items-center gap-2 font-heading">
               <Users size={17} className="text-[var(--black)]" />
@@ -239,9 +239,9 @@ export default function SuperAdminDashboard() {
       </div>
 
       {/* System Infrastructure Telemetry */}
-      <div className="p-6 rounded-[28px] bg-[var(--green-700)] text-[var(--white)] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-fintech">
+      <div className="p-6 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--white)] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-white/10 text-[var(--green-600)] grid place-items-center">
+          <div className="w-12 h-12 rounded-[var(--radius-control)] bg-white/10 text-[var(--green-600)] grid place-items-center">
             <Server size={22} />
           </div>
           <div>
@@ -252,7 +252,7 @@ export default function SuperAdminDashboard() {
               </span>
             </h3>
             <p className="text-xs text-white/70 mt-0.5 font-medium">
-              Host: ep-orange-silence-b5w238xv-pooler Â· AWS US-East-2 Serverless Cluster
+              Host: ep-orange-silence-b5w238xv-pooler · AWS US-East-2 Serverless Cluster
             </p>
           </div>
         </div>
@@ -260,7 +260,7 @@ export default function SuperAdminDashboard() {
         <div className="flex items-center gap-3">
           <Link
             to="/app-admin/settings"
-            className="px-5 py-2.5 rounded-full bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] font-bold text-xs shadow-fintech transition"
+            className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] font-bold text-xs transition"
           >
             Manage System Broadcasts
           </Link>

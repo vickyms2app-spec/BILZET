@@ -340,7 +340,7 @@ export default function StaffDashboard({ defaultTab }) {
                     type="button"
                     onClick={handleCheckIn}
                     disabled={punching || isShiftCompleted}
-                    className="w-full py-3.5 px-6 rounded-full font-bold text-sm bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] shadow-fintech disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{punching ? "Punching..." : isShiftCompleted ? "Shift Already Completed Today" : "Punch In / Start Shift"}</span>
@@ -350,7 +350,7 @@ export default function StaffDashboard({ defaultTab }) {
                     type="button"
                     onClick={handleCheckOut}
                     disabled={punching}
-                    className="w-full py-3.5 px-6 rounded-full font-bold text-sm bg-[#E5484D] hover:bg-[#d43f44] text-white shadow-fintech disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[#E5484D] hover:bg-[#d43f44] text-white disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Timer className="w-4 h-4" />
                     <span>{punching ? "Punching Out..." : "Punch Out / End Shift"}</span>

@@ -279,7 +279,7 @@ export default function Plans() {
       tier: "FREE",
       price: "₹0",
       period: "/ year",
-      sub: "100 included bills + optional 500-bill packs Â· 365 days",
+      sub: "100 included bills + optional 500-bill packs · 365 days",
       badge: "Starter",
       features: [
         "First 100 bills included for 1 year",
@@ -300,7 +300,7 @@ export default function Plans() {
       tier: "PRO",
       price: "₹1,499.00",
       period: "/year",
-      sub: "Unlimited bills Â· 365 days",
+      sub: "Unlimited bills · 365 days",
       badge: "Popular Business",
       features: [
         "Unlimited bills for 1 year",
@@ -323,7 +323,7 @@ export default function Plans() {
       tier: "PREMIUM",
       price: "₹2,999.00",
       period: "/year",
-      sub: "Unlimited bills Â· 365 days",
+      sub: "Unlimited bills · 365 days",
       badge: "Full Enterprise",
       features: [
         "Unlimited bills for 1 year",
@@ -350,7 +350,7 @@ export default function Plans() {
 
     if (planTier === currentTier) {
       return {
-        label: planTier === "FREE" ? "Current Plan (Free Starter)" : `Active (${p.name} Â· Renew / Extend)`,
+        label: planTier === "FREE" ? "Current Plan (Free Starter)" : `Active (${p.name} · Renew / Extend)`,
         variant: "neutral",
         action: "current",
       };
@@ -839,7 +839,7 @@ export default function Plans() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           1. TOP CURRENT STATUS CARD
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] p-6 shadow-fintech flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 mb-1">
             <h2 className="text-xl font-bold text-[var(--black)] tracking-tight font-heading">
@@ -870,7 +870,7 @@ export default function Plans() {
             <button
               type="button"
               onClick={() => navigate("/team")}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer"
             >
               <Users className="w-3.5 h-3.5 text-[var(--green-600)]" />
               <span>Manage Team &amp; Sub-Users</span>
@@ -900,12 +900,12 @@ export default function Plans() {
             return (
               <div
                 key={p.name}
-                className={`rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-all bg-[var(--white)] relative border ${
+                className={`rounded-[var(--radius-panel)] p-6 sm:p-7 flex flex-col justify-between transition-all bg-[var(--white)] relative border ${
                   isTarget
-                    ? "border-2 border-[var(--green-700)] shadow-fintech ring-4 ring-[var(--green-600)]/20"
+                    ? "border-2 border-[var(--green-700)] ring-4 ring-[var(--green-600)]/20"
                     : isCurrent
-                    ? "border-2 border-[var(--green-700)] shadow-fintech ring-2 ring-[var(--green-700)]/10"
-                    : "border-[var(--border)] hover:border-[#C3C5CE] shadow-fintech"
+                    ? "border-2 border-[var(--green-700)] ring-2 ring-[var(--green-700)]/10"
+                    : "border-[var(--border)] hover:border-[#C3C5CE]"
                 }`}
               >
                 <div>
@@ -966,9 +966,9 @@ export default function Plans() {
                       <button
                         type="button"
                         onClick={() => handlePlanClick(p)}
-                        className={`w-full py-3 rounded-full text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-fintech ${
+                        className={`w-full py-3 rounded-full text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                           isCurrent
-                            ? "bg-[#EDEDEF] hover:bg-[#E3E3E5] text-[var(--black)] border border-[var(--border)]"
+                            ? "bg-[var(--surface-soft)] hover:bg-[#E3E3E5] text-[var(--black)] border border-[var(--border)]"
                             : p.name === "Premium"
                             ? "bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)]"
                             : "bg-[var(--green-700)] hover:bg-[#202530] text-white"
@@ -989,7 +989,7 @@ export default function Plans() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           3. "NEED ONLY MORE BILLS?" CARD
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] p-6 shadow-fintech flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-base font-bold text-[var(--black)] tracking-tight font-heading">
             Need only more bills?
@@ -1002,7 +1002,7 @@ export default function Plans() {
         <button
           type="button"
           onClick={handleExtraBillsClick}
-          className="shrink-0 self-start sm:self-center px-5 py-2.5 rounded-full text-xs font-bold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer flex items-center gap-2 shadow-fintech"
+          className="shrink-0 self-start sm:self-center px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--green-700)] hover:bg-[#202530] text-white transition cursor-pointer flex items-center gap-2"
         >
           <Plus size={14} className="text-[var(--green-600)]" />
           <span>Get Extra 500 Bills</span>
@@ -1012,7 +1012,7 @@ export default function Plans() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           4. FULL FEATURE COMPARISON MATRIX TABLE
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] overflow-hidden shadow-fintech space-y-0">
+      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden space-y-0">
         <div className="p-6 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="text-base font-bold text-[var(--black)] tracking-tight font-heading">
@@ -1033,14 +1033,14 @@ export default function Plans() {
               <tr className="bg-[var(--surface-soft)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 <th className="py-3.5 px-6 w-2/5">Feature / Capability</th>
                 <th className="py-3.5 px-6 w-1/5 text-center">Free Plan</th>
-                <th className="py-3.5 px-6 w-1/5 text-center bg-[#EDEDEF]/50 text-[var(--black)]">Pro Plan</th>
-                <th className="py-3.5 px-6 w-1/5 text-center bg-[#EDEDEF]/80 text-[var(--black)]">Premium Plan</th>
+                <th className="py-3.5 px-6 w-1/5 text-center bg-[var(--surface-soft)]/50 text-[var(--black)]">Pro Plan</th>
+                <th className="py-3.5 px-6 w-1/5 text-center bg-[var(--surface-soft)]/80 text-[var(--black)]">Premium Plan</th>
               </tr>
             </thead>
             <tbody>
               {comparisonRows.map((cat, cIdx) => (
                 <Fragment key={cIdx}>
-                  <tr className="bg-[#EDEDEF] border-y border-[var(--border)]">
+                  <tr className="bg-[var(--surface-soft)] border-y border-[var(--border)]">
                     <td
                       colSpan={4}
                       className="py-2.5 px-6 font-bold text-[11px] uppercase tracking-wider text-[var(--black)]"
@@ -1075,7 +1075,7 @@ export default function Plans() {
                       </td>
 
                       {/* Pro Column */}
-                      <td className="py-3.5 px-6 text-center text-[var(--black)] bg-[#EDEDEF]/20">
+                      <td className="py-3.5 px-6 text-center text-[var(--black)] bg-[var(--surface-soft)]/20">
                         {row.pro === "Included" ? (
                           <span className="inline-flex items-center gap-1 font-bold text-[var(--black)]">
                             <Check size={12} className="text-[var(--green-800)]" /> Included
@@ -1090,7 +1090,7 @@ export default function Plans() {
                       </td>
 
                       {/* Premium Column */}
-                      <td className="py-3.5 px-6 text-center text-[var(--black)] bg-[#EDEDEF]/40">
+                      <td className="py-3.5 px-6 text-center text-[var(--black)] bg-[var(--surface-soft)]/40">
                         {row.premium.includes("Included") ? (
                           <span className="inline-flex items-center gap-1 font-bold text-[var(--black)]">
                             <Check size={12} className="text-[var(--green-800)]" /> {row.premium}
@@ -1111,7 +1111,7 @@ export default function Plans() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           5. PAYMENT HISTORY
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] p-6 shadow-fintech space-y-4">
+      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-6 space-y-4">
         <h3 className="text-sm font-bold text-[var(--black)] tracking-tight font-heading">
           Payment History
         </h3>
@@ -1195,7 +1195,7 @@ export default function Plans() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {checkoutModal.open && checkoutModal.plan && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--green-700)]/75 backdrop-blur-xs">
-          <div className="bg-[var(--white)] rounded-[28px] p-6 max-w-md w-full shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95">
+          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] p-6 max-w-md w-full shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full bg-[var(--green-700)] flex items-center justify-center text-[var(--green-600)]">
@@ -1216,7 +1216,7 @@ export default function Plans() {
             <div className="py-4 space-y-4 text-xs">
               {/* Independent Plan Switcher inside modal */}
               {!checkoutModal.extraBills && (
-                <div className="flex rounded-full bg-[#EDEDEF] p-1 border border-[var(--border)]">
+                <div className="flex rounded-full bg-[var(--surface-soft)] p-1 border border-[var(--border)]">
                   {plans.filter(p => p.tier !== "FREE").map((p) => {
                     const isSelected = (checkoutModal.plan?.tier || checkoutModal.plan?.name).toUpperCase() === p.tier;
                     return (
@@ -1226,7 +1226,7 @@ export default function Plans() {
                         onClick={() => setCheckoutModal((prev) => ({ ...prev, plan: p }))}
                         className={`flex-1 py-1.5 px-3 rounded-full text-xs font-bold transition-all ${
                           isSelected
-                            ? "bg-[var(--green-700)] text-[var(--green-600)]"
+                            ? "bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20"
                             : "text-[var(--text-secondary)] hover:text-[var(--black)]"
                         }`}
                       >
@@ -1266,14 +1266,14 @@ export default function Plans() {
               </div>
 
               {paymentSuccess && (
-                <div className="p-3.5 rounded-full bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-center font-bold flex items-center justify-center gap-2">
+                <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] text-center font-bold flex items-center justify-center gap-2">
                   <CheckCircle2 size={16} className="text-[var(--green-800)]" />
                   <span>Payment Successful! Activating plan...</span>
                 </div>
               )}
 
               {paymentError && (
-                <div className="p-3.5 rounded-full bg-[var(--red-50)] border border-[#E5484D]/40 text-[var(--red-600)] font-medium text-xs flex items-center gap-2">
+                <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--red-50)] border border-[#E5484D]/40 text-[var(--red-600)] font-medium text-xs flex items-center gap-2">
                   <AlertCircle size={16} className="shrink-0 text-[var(--red-600)]" />
                   <span>{paymentError}</span>
                 </div>
@@ -1286,7 +1286,7 @@ export default function Plans() {
                   type="button"
                   disabled={paymentProcessing}
                   onClick={() => setCheckoutModal({ open: false, plan: null, extraBills: false })}
-                  className="px-4 py-2.5 rounded-full bg-[#EDEDEF] hover:bg-[#E3E3E5] text-[var(--black)] text-xs font-semibold cursor-pointer transition border border-[var(--border)]"
+                  className="px-4 py-2.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] hover:bg-[#E3E3E5] text-[var(--black)] text-xs font-semibold cursor-pointer transition border border-[var(--border)]"
                 >
                   Cancel
                 </button>
@@ -1294,7 +1294,7 @@ export default function Plans() {
                   type="button"
                   disabled={paymentProcessing}
                   onClick={checkoutModal.extraBills ? () => confirmPayment() : handleRazorpayCheckout}
-                  className="flex-1 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-fintech disabled:opacity-50"
+                  className="flex-1 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-bold transition flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <CreditCard size={14} className="text-[var(--green-600)]" />
                   <span>
@@ -1310,7 +1310,7 @@ export default function Plans() {
                   type="button"
                   disabled={paymentProcessing}
                   onClick={handleOpenUpiModal}
-                  className="w-full py-2.5 rounded-full bg-[var(--surface-soft)] hover:bg-[#EDEDEF] text-[var(--black)] text-xs font-semibold border border-[var(--border)] transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 rounded-full bg-[var(--surface-soft)] hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold border border-[var(--border)] transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <QrCode size={14} className="text-[var(--black)]" />
                   <span>Pay via Direct UPI QR instead</span>

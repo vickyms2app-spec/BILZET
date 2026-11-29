@@ -79,11 +79,11 @@ export default function UpiPaymentModal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-start sm:items-center justify-center bg-[var(--green-700)]/75 backdrop-blur-xs animate-in fade-in">
-      <div className="relative w-full max-w-md my-auto bg-[var(--white)] rounded-[28px] shadow-2xl border border-[var(--border)] p-6 sm:p-7 space-y-5">
+      <div className="relative w-full max-w-md my-auto bg-[var(--white)] rounded-[var(--radius-panel)] shadow-2xl border border-[var(--border)] p-6 sm:p-7 space-y-5">
         {/* Header */}
         <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center">
               <QrCode size={18} />
             </div>
             <div>
@@ -111,13 +111,13 @@ export default function UpiPaymentModal({
                 Received ₹{formattedAmount} from {customerName}
               </p>
             </div>
-            <div className="p-3.5 bg-[var(--surface-soft)] rounded-[18px] border border-[var(--border)] text-xs font-mono text-[var(--text-secondary)]">
+            <div className="p-3.5 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-mono text-[var(--text-secondary)]">
               Reference: <strong className="text-[var(--black)]">{utrNumber || "UPI-VERIFIED-TXN"}</strong>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-3 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shadow-fintech"
+              className="w-full py-3 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2"
             >
               <CheckCircle2 size={16} />
               <span>Continue to Print Invoice</span>
@@ -135,12 +135,12 @@ export default function UpiPaymentModal({
                 ₹{formattedAmount}
               </p>
               <p className="text-[11px] text-[var(--text-secondary)] mt-1 font-medium">
-                Bill Ref: <strong className="font-mono text-[var(--black)]">{invoiceNumber}</strong> Â· {customerName}
+                Bill Ref: <strong className="font-mono text-[var(--black)]">{invoiceNumber}</strong> · {customerName}
               </p>
             </div>
 
             {/* QR Code Card */}
-            <div className="flex flex-col items-center justify-center p-4 rounded-[22px] bg-white border border-[var(--border)]">
+            <div className="flex flex-col items-center justify-center p-4 rounded-[var(--radius-panel)] bg-white border border-[var(--border)]">
               <canvas ref={canvasRef} className="rounded-[var(--radius-control)]" />
               <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] px-3 py-1 rounded-full border border-[var(--green-600)]/30">
                 <span className="w-2 h-2 rounded-full bg-[var(--green-600)] animate-pulse" />
@@ -149,7 +149,7 @@ export default function UpiPaymentModal({
             </div>
 
             {/* UPI Details */}
-            <div className="p-3.5 bg-[var(--surface-soft)] rounded-[18px] border border-[var(--border)] flex items-center justify-between text-xs">
+            <div className="p-3.5 bg-[var(--surface-soft)] rounded-[var(--radius-control)] border border-[var(--border)] flex items-center justify-between text-xs">
               <div>
                 <span className="text-[10px] text-[var(--text-muted)] font-semibold uppercase tracking-wider block">
                   Merchant UPI ID / VPA
@@ -159,7 +159,7 @@ export default function UpiPaymentModal({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="px-3 py-1.5 rounded-full bg-white hover:bg-[#EDEDEF] text-[var(--black)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5"
               >
                 {copied ? <CheckCircle2 size={13} className="text-[var(--green-800)]" /> : <Copy size={13} />}
                 <span>{copied ? "Copied!" : "Copy"}</span>
@@ -176,7 +176,7 @@ export default function UpiPaymentModal({
                 placeholder="e.g. 427819827361"
                 value={utrNumber}
                 onChange={(e) => setUtrNumber(e.target.value)}
-                className="w-full px-4 py-2.5 text-xs rounded-full border border-[var(--border)] bg-white text-[var(--black)] font-mono outline-none focus:border-[var(--green-700)]"
+                className="w-full px-4 py-2.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] font-mono outline-none focus:border-[var(--green-700)]"
               />
             </div>
 
@@ -186,7 +186,7 @@ export default function UpiPaymentModal({
                 href={upiUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="sm:hidden flex-1 py-2.5 px-3 bg-[#EDEDEF] hover:bg-[#E3E3E5] text-[var(--black)] rounded-full text-xs font-semibold text-center flex items-center justify-center gap-1.5 border border-[var(--border)]"
+                className="sm:hidden flex-1 py-2.5 px-3 bg-[var(--surface-soft)] hover:bg-[#E3E3E5] text-[var(--black)] rounded-full text-xs font-semibold text-center flex items-center justify-center gap-1.5 border border-[var(--border)]"
               >
                 <Smartphone size={14} />
                 <span>Open UPI App</span>
@@ -196,7 +196,7 @@ export default function UpiPaymentModal({
                 type="button"
                 disabled={status === "VERIFYING"}
                 onClick={handleConfirmPayment}
-                className="flex-1 py-3 px-4 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shadow-fintech disabled:opacity-50"
+                className="flex-1 py-3 px-4 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {status === "VERIFYING" ? <RefreshCw size={14} className="animate-spin text-[var(--green-600)]" /> : <CheckCircle2 size={14} />}
                 <span>{status === "VERIFYING" ? "Verifying..." : "Confirm Payment Received"}</span>

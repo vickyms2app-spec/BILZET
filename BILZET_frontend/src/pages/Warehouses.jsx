@@ -108,9 +108,9 @@ export default function Warehouses() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto fade-up text-[var(--black)]">
       {/* â”€â”€ Page Header â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
             <Warehouse size={20} />
           </div>
           <div>
@@ -135,7 +135,7 @@ export default function Warehouses() {
             setErrorMsg("");
             setShowAddModal(true);
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer shadow-fintech self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] hover:bg-black text-white transition cursor-pointer self-start sm:self-auto"
         >
           <Plus size={14} className="text-[var(--green-600)]" />
           <span>Add Godown</span>
@@ -157,7 +157,7 @@ export default function Warehouses() {
       )}
 
       {/* â”€â”€ Filter / Search Bar â”€â”€ */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] shadow-fintech">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--white)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="w-full sm:w-80">
           <SearchBar
             value={search}
@@ -175,7 +175,7 @@ export default function Warehouses() {
             disabled={loading}
             onClick={fetchData}
             title="Refresh godown list"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
           >
             <RefreshCw size={13} className={loading ? "animate-spin text-[var(--black)]" : "text-[var(--text-secondary)]"} />
             <span>Refresh</span>
@@ -191,7 +191,7 @@ export default function Warehouses() {
         </div>
       ) : filteredWarehouses.length === 0 ? (
         <div className="p-12 text-center bg-[var(--white)] rounded-[var(--radius-panel)] border border-dashed border-[var(--border)]">
-          <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mx-auto mb-3">
+          <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center mx-auto mb-3">
             <Building2 size={22} />
           </div>
           <h3 className="text-sm font-bold text-[var(--black)]">No godowns created yet</h3>
@@ -201,7 +201,7 @@ export default function Warehouses() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] text-[var(--white)] hover:bg-black transition cursor-pointer shadow-fintech"
+            className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--green-700)] text-[var(--white)] hover:bg-black transition cursor-pointer"
           >
             <Plus size={14} className="text-[var(--green-600)]" />
             <span>Add Godown</span>
@@ -212,7 +212,7 @@ export default function Warehouses() {
           {filteredWarehouses.map((wh) => (
             <div
               key={wh.id}
-              className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 shadow-fintech hover:border-[var(--green-700)] transition flex flex-col justify-between"
+              className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 hover:border-[var(--green-700)] transition flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between gap-3 mb-3">
@@ -267,7 +267,7 @@ export default function Warehouses() {
       {/* â”€â”€ Add Godown Modal â”€â”€ */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-start sm:items-center justify-center bg-black/60 backdrop-blur-xs">
-          <div className="relative w-full max-w-md my-auto bg-[var(--white)] rounded-[var(--radius-panel)] p-6 shadow-fintech border border-[var(--border)] animate-in fade-in zoom-in-95">
+          <div className="relative w-full max-w-md my-auto bg-[var(--white)] rounded-[var(--radius-panel)] p-6 border border-[var(--border)] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <div>
                 <h3 className="font-bold text-[var(--black)] text-sm sm:text-base">Add New Godown</h3>
@@ -275,7 +275,7 @@ export default function Warehouses() {
               </div>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1.5 rounded-[var(--radius-control)] hover:bg-[#EDEDEF] transition cursor-pointer"
+                className="text-[var(--text-secondary)] hover:text-[var(--black)] p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -355,14 +355,14 @@ export default function Warehouses() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[#EDEDEF] text-xs font-semibold transition cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--black)] hover:bg-[var(--surface-soft)] text-xs font-semibold transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold shadow-fintech transition cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--green-700)] hover:bg-black text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
                 >
                   <CheckCircle2 size={13} className="text-[var(--green-600)]" />
                   <span>{submitting ? "Saving..." : "Save Godown"}</span>

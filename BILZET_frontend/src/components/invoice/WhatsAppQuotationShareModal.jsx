@@ -448,7 +448,7 @@ export default function WhatsAppQuotationShareModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="py-2 px-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--white)] hover:bg-[#EDEDEF] text-[var(--text-secondary)] hover:text-[var(--black)] text-xs font-semibold transition cursor-pointer"
+                  className="py-2 px-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--white)] hover:bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:text-[var(--black)] text-xs font-semibold transition cursor-pointer"
                 >
                   Close
                 </button>
