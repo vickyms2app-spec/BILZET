@@ -160,10 +160,10 @@ export default function DailyCountdownTimer({
   if (newDayAnnounced) {
     return (
       <div
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--indigo-600)]/30 text-[var(--indigo-700)] text-xs font-semibold"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--slate-50)] border -[var(--ink)]/30 -[var(--slate-700)] text-xs font-semibold"
         title="Midnight boundary reached. Daily counters successfully recalculated from zero."
       >
-        <span className="w-2 h-2 rounded-full bg-[var(--indigo-600)]" />
+        <span className="w-2 h-2 rounded-full -[var(--ink)]" />
         <Sparkles size={13} className="text-[var(--text-heading)]" />
         <span>New Business Day Started</span>
       </div>
@@ -175,7 +175,7 @@ export default function DailyCountdownTimer({
       className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] select-none"
       title={`Business Timezone: ${timezone} (IST). Counters recalculate from zero at 00:00:00.`}
     >
-      <div className="w-5 h-5 rounded-[4px] bg-[var(--surface-soft)] text-[var(--text-heading)] flex items-center justify-center shrink-0">
+      <div className="w-5 h-5 rounded-[4px] bg-[var(--slate-50)] text-[var(--text-heading)] flex items-center justify-center shrink-0">
         <Clock size={12} strokeWidth={2.2} />
       </div>
 

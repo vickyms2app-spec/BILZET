@@ -26,14 +26,14 @@ import Button from "../components/common/Button";
 
 // Predefined palette of soft, professional colors for deterministic avatar assignment
 const PRODUCT_AVATAR_PALETTES = [
-  { bg: "var(--surface-soft)", text: "#1F2340", border: "var(--indigo-600)" }, // Mint
-  { bg: "#F8F9FE", text: "#1F2340", border: "#F8F9FE" }, // Purple
-  { bg: "#F4F5FB", text: "#1F2340", border: "#F8F9FE" }, // Teal
-  { bg: "#F4F5FB", text: "#1F2340", border: "#F8F9FE" }, // Green
-  { bg: "#F4F5FB", text: "#1F2340", border: "#F8F9FE" }, // Orange
-  { bg: "#F8F9FE", text: "#1F2340", border: "#F8F9FE" }, // Pink
-  { bg: "#F8F9FE", text: "#1F2340", border: "#F8F9FE" }, // Indigo
-  { bg: "#F8F9FE", text: "#1F2340", border: "#E6E8F4" }, // Rose
+  { bg: "var(--slate-50)", text: "#0A0A0A", border: "var(--slate-600)" }, // Mint
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Purple
+  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Teal
+  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Green
+  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Orange
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Pink
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Indigo
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#E4E4E7" }, // Rose
 ];
 
 const getProductAvatarPalette = (idOrName) => {
@@ -588,7 +588,7 @@ export default function Inventory() {
             type="button"
             onClick={handleSyncData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-50"
             title="Sync Inventory Data"
           >
             <RefreshCw
@@ -602,10 +602,10 @@ export default function Inventory() {
             type="button"
             onClick={handleExportStockCsv}
             disabled={filtered.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-50"
             title="Export Stock Report to Excel/CSV"
           >
-            <FileSpreadsheet size={13} className="text-[var(--indigo-700)]" />
+            <FileSpreadsheet size={13} className="-[var(--slate-700)]" />
             <span>Export Stock</span>
           </button>
 
@@ -613,7 +613,7 @@ export default function Inventory() {
             type="button"
             id="adjust-stock-btn"
             onClick={() => openAdjustModalFor(null)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold -[var(--ink)] hover:-[var(--ink)] text-white transition cursor-pointer"
           >
             <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" />
             <span>Adjust Stock</span>
@@ -628,21 +628,21 @@ export default function Inventory() {
         <div
           className={`p-3 rounded-[var(--radius-control)] border text-xs font-medium flex items-center justify-between transition ${
             notification.type === "success"
-              ? "bg-[#F4F5FB] text-[#1F2340] border-[#F8F9FE]"
-              : "bg-[#F8F9FE] text-[#1F2340] border-[#E6E8F4]"
+              ? "bg-[#EEF2F4] text-[#0A0A0A] border-[#FAFAFA]"
+              : "bg-[#FAFAFA] text-[#0A0A0A] border-[#E4E4E7]"
           }`}
         >
           <div className="flex items-center gap-2">
             {notification.type === "success" ? (
-              <CheckCircle2 size={15} className="text-[#1F2340] shrink-0" />
+              <CheckCircle2 size={15} className="text-[#0A0A0A] shrink-0" />
             ) : (
-              <AlertTriangle size={15} className="text-[#1F2340] shrink-0" />
+              <AlertTriangle size={15} className="text-[#0A0A0A] shrink-0" />
             )}
             <span>{notification.message}</span>
           </div>
           <button
             onClick={() => setNotification(null)}
-            className="text-[#8A8FB0] hover:text-[#6B7094] p-1 cursor-pointer"
+            className="text-[#71717A] hover:text-[#4A5D6B] p-1 cursor-pointer"
           >
             <X size={14} />
           </button>
@@ -654,36 +654,36 @@ export default function Inventory() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         {/* Total Products */}
-        <div className="bg-white p-4 rounded-[var(--radius-panel)] border border-[#F8F9FE] flex flex-col justify-between">
-          <p className="text-[11px] font-medium text-[#8A8FB0] uppercase tracking-wider">
+        <div className="bg-white p-4 rounded-[var(--radius-panel)] border border-[#FAFAFA] flex flex-col justify-between">
+          <p className="text-[11px] font-medium text-[#71717A] uppercase tracking-wider">
             Total Products
           </p>
           <div className="mt-2">
-            <p className="text-2xl font-bold text-[#6B7094] tracking-tight font-mono">
+            <p className="text-2xl font-bold text-[#4A5D6B] tracking-tight font-mono">
               {inventory.length}
             </p>
-            <p className="text-xs text-[#8A8FB0] font-normal mt-0.5">
+            <p className="text-xs text-[#71717A] font-normal mt-0.5">
               {totalItems.toLocaleString("en-IN")} total units available
             </p>
           </div>
         </div>
 
         {/* Low Stock */}
-        <div className="bg-white p-4 rounded-[var(--radius-panel)] border border-[#F8F9FE] flex flex-col justify-between">
-          <p className="text-[11px] font-medium text-[#8A8FB0] uppercase tracking-wider">
+        <div className="bg-white p-4 rounded-[var(--radius-panel)] border border-[#FAFAFA] flex flex-col justify-between">
+          <p className="text-[11px] font-medium text-[#71717A] uppercase tracking-wider">
             Low Stock
           </p>
           <div className="mt-2">
             <p
               className={`text-2xl font-bold tracking-tight font-mono ${
-                lowStockCount > 0 ? "text-[#1F2340]" : "text-[#6B7094]"
+                lowStockCount > 0 ? "text-[#0A0A0A]" : "text-[#4A5D6B]"
               }`}
             >
               {lowStockCount}
             </p>
             <p
               className={`text-xs font-normal mt-0.5 ${
-                lowStockCount > 0 ? "text-[#1F2340]" : "text-[#8A8FB0]"
+                lowStockCount > 0 ? "text-[#0A0A0A]" : "text-[#71717A]"
               }`}
             >
               {lowStockCount > 0
@@ -694,15 +694,15 @@ export default function Inventory() {
         </div>
 
         {/* Inventory Value */}
-        <div className="bg-white p-4 rounded-[var(--radius-panel)] border border-[#F8F9FE] flex flex-col justify-between">
-          <p className="text-[11px] font-medium text-[#8A8FB0] uppercase tracking-wider">
+        <div className="bg-white p-4 rounded-[var(--radius-panel)] border border-[#FAFAFA] flex flex-col justify-between">
+          <p className="text-[11px] font-medium text-[#71717A] uppercase tracking-wider">
             Inventory Value
           </p>
           <div className="mt-2">
-            <p className="text-2xl font-bold text-[#6B7094] tracking-tight font-mono">
+            <p className="text-2xl font-bold text-[#4A5D6B] tracking-tight font-mono">
               ₹{totalValuation.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
             </p>
-            <p className="text-xs text-[#8A8FB0] font-normal mt-0.5">
+            <p className="text-xs text-[#71717A] font-normal mt-0.5">
               Total valuation at current rates
             </p>
           </div>
@@ -718,8 +718,8 @@ export default function Inventory() {
           onClick={() => setActiveTab("overview")}
           className={`pb-2.5 text-xs font-semibold border-b-2 transition flex items-center gap-1.5 cursor-pointer ${
             activeTab === "overview"
-              ? "border-[var(--indigo-600)] text-[var(--text-heading)]"
-              : "border-transparent text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+              ? "-[var(--ink)] text-[var(--text-heading)]"
+              : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
           }`}
         >
           <Boxes size={14} className={activeTab === "overview" ? "text-[var(--text-heading)]" : ""} />
@@ -727,8 +727,8 @@ export default function Inventory() {
           <span
             className={`text-[11px] px-2 py-0.2 rounded-full font-mono font-bold ${
               activeTab === "overview"
-                ? "bg-[var(--surface-soft)] text-[var(--indigo-700)] border border-[var(--indigo-600)]/30"
-                : "bg-[var(--bg-page)] text-[var(--text-secondary)]"
+                ? "bg-[var(--slate-50)] -[var(--slate-700)] border -[var(--ink)]/30"
+                : "bg-[var(--canvas)] text-[var(--text-secondary)]"
             }`}
           >
             {filtered.length}
@@ -740,8 +740,8 @@ export default function Inventory() {
           onClick={() => setActiveTab("history")}
           className={`pb-2.5 text-xs font-semibold border-b-2 transition flex items-center gap-1.5 cursor-pointer ${
             activeTab === "history"
-              ? "border-[var(--indigo-600)] text-[var(--text-heading)]"
-              : "border-transparent text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+              ? "-[var(--ink)] text-[var(--text-heading)]"
+              : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
           }`}
         >
           <History size={14} className={activeTab === "history" ? "text-[var(--text-heading)]" : ""} />
@@ -749,8 +749,8 @@ export default function Inventory() {
           <span
             className={`text-[11px] px-2 py-0.2 rounded-full font-mono font-bold ${
               activeTab === "history"
-                ? "bg-[var(--surface-soft)] text-[var(--indigo-700)] border border-[var(--indigo-600)]/30"
-                : "bg-[var(--bg-page)] text-[var(--text-secondary)]"
+                ? "bg-[var(--slate-50)] -[var(--slate-700)] border -[var(--ink)]/30"
+                : "bg-[var(--canvas)] text-[var(--text-secondary)]"
             }`}
           >
             {history.length}
@@ -763,7 +763,7 @@ export default function Inventory() {
           {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               COMPACT TOOLBAR: SEARCH & CATEGORY FILTER
           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-          <div className="bg-white p-3.5 rounded-[var(--radius-panel)] border border-[#F8F9FE] flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="bg-white p-3.5 rounded-[var(--radius-panel)] border border-[#FAFAFA] flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex-1 max-w-md">
               <SearchBar
                 value={search}
@@ -775,7 +775,7 @@ export default function Inventory() {
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-              <span className="text-[11px] font-medium text-[#8A8FB0] whitespace-nowrap hidden sm:inline">
+              <span className="text-[11px] font-medium text-[#71717A] whitespace-nowrap hidden sm:inline">
                 Category:
               </span>
               <div className="flex items-center gap-1.5">
@@ -786,8 +786,8 @@ export default function Inventory() {
                     onClick={() => setSelectedCat(cat)}
                     className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                       selectedCat === cat
-                        ? "bg-[var(--indigo-600)] text-[var(--surface)] font-semibold"
-                        : "bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] border border-[var(--border)]"
+                        ? "-[var(--ink)] text-[var(--surface)] font-semibold"
+                        : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] border border-[var(--border)]"
                     }`}
                   >
                     {cat}
@@ -813,7 +813,7 @@ export default function Inventory() {
           <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse bg-white">
-                <thead className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+                <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   <tr>
                     <th className="py-2.5 px-4 min-w-[170px]">Product Name</th>
                     <th className="py-2.5 px-3 min-w-[100px]">SKU / Barcode</th>
@@ -839,11 +839,11 @@ export default function Inventory() {
                   ) : filtered.length === 0 ? (
                     <tr>
                       <td colSpan={11} className="py-14 px-4 text-center">
-                        <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[#F4F5FB] border border-[#F8F9FE] text-[#8A8FB0] flex items-center justify-center mx-auto mb-2">
+                        <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[#EEF2F4] border border-[#FAFAFA] text-[#71717A] flex items-center justify-center mx-auto mb-2">
                           <Boxes size={20} />
                         </div>
-                        <p className="text-sm font-semibold text-[#6B7094]">No inventory items found</p>
-                        <p className="text-xs text-[#8A8FB0] mt-1 max-w-sm mx-auto">
+                        <p className="text-sm font-semibold text-[#4A5D6B]">No inventory items found</p>
+                        <p className="text-xs text-[#71717A] mt-1 max-w-sm mx-auto">
                           {hasActiveFilters
                             ? "No products match the selected filters or search keyword."
                             : "No items cataloged in inventory. Add products to get started."}
@@ -852,7 +852,7 @@ export default function Inventory() {
                           <button
                             type="button"
                             onClick={clearFilters}
-                            className="mt-3 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[#F4F5FB] hover:bg-[#F8F9FE] text-[#6B7094] border border-[#F8F9FE] transition cursor-pointer"
+                            className="mt-3 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[#EEF2F4] hover:bg-[#FAFAFA] text-[#4A5D6B] border border-[#FAFAFA] transition cursor-pointer"
                           >
                             Reset filters
                           </button>
@@ -879,7 +879,7 @@ export default function Inventory() {
                       return (
                         <tr
                           key={item.id || item._id || item.sku || idx}
-                          className="hover:bg-[#F4F5FB]/60 transition"
+                          className="hover:bg-[#EEF2F4]/60 transition"
                         >
                           {/* 1. Product Name */}
                           <td className="py-3 px-4">
@@ -895,11 +895,11 @@ export default function Inventory() {
                                 {initial}
                               </div>
                               <div>
-                                <p className="font-semibold text-[#6B7094] leading-snug text-xs">
+                                <p className="font-semibold text-[#4A5D6B] leading-snug text-xs">
                                   {item.name}
                                 </p>
                                 {item.brand && (
-                                  <span className="text-[11px] text-[#C9CDE8] font-normal leading-none block mt-0.5">
+                                  <span className="text-[11px] text-[#CBD5DC] font-normal leading-none block mt-0.5">
                                     {item.brand}
                                   </span>
                                 )}
@@ -908,13 +908,13 @@ export default function Inventory() {
                           </td>
 
                           {/* 2. Product SKU / Code */}
-                          <td className="py-3 px-3 font-mono text-[11px] text-[#8A8FB0] font-medium">
+                          <td className="py-3 px-3 font-mono text-[11px] text-[#71717A] font-medium">
                             {item.sku || item.code || "—"}
                           </td>
 
                           {/* 3. Category */}
                           <td className="py-3 px-3">
-                            <span className="inline-block text-[#6B7094] text-[11px] font-medium">
+                            <span className="inline-block text-[#4A5D6B] text-[11px] font-medium">
                               {getCategoryName(item.category)}
                             </span>
                           </td>
@@ -924,19 +924,19 @@ export default function Inventory() {
                             <span
                               className={`inline-flex items-center gap-1.5 font-semibold text-xs font-mono ${
                                 isOut
-                                  ? "text-[#C9CDE8]"
+                                  ? "text-[#CBD5DC]"
                                   : isLow
-                                  ? "text-[#1F2340]"
-                                  : "text-[#1F2340]"
+                                  ? "text-[#0A0A0A]"
+                                  : "text-[#0A0A0A]"
                               }`}
                             >
                               <span
                                 className={`w-1.5 h-1.5 rounded-full ${
                                   isOut
-                                    ? "bg-[#C9CDE8]"
+                                    ? "bg-[#CBD5DC]"
                                     : isLow
-                                    ? "bg-[#1F2340]"
-                                    : "bg-[#1F2340]"
+                                    ? "bg-[#0A0A0A]"
+                                    : "bg-[#0A0A0A]"
                                 }`}
                               />
                               {availStock.toLocaleString("en-IN")} {unit}
@@ -944,44 +944,44 @@ export default function Inventory() {
                           </td>
 
                           {/* 5. Sold Quantity */}
-                          <td className="py-3 px-3 text-right font-mono font-medium text-[#6B7094]">
+                          <td className="py-3 px-3 text-right font-mono font-medium text-[#4A5D6B]">
                             {soldQty.toLocaleString("en-IN")}
                           </td>
 
                           {/* 6. Reserved Quantity */}
-                          <td className="py-3 px-3 text-right font-mono text-[#8A8FB0]">
+                          <td className="py-3 px-3 text-right font-mono text-[#71717A]">
                             {(item.reservedQuantity || 0).toLocaleString("en-IN")}
                           </td>
 
                           {/* 7. Minimum Stock Level */}
-                          <td className="py-3 px-3 text-right font-mono text-[#8A8FB0]">
+                          <td className="py-3 px-3 text-right font-mono text-[#71717A]">
                             {minStock.toLocaleString("en-IN")}
                           </td>
 
                           {/* 8. Purchase Price */}
-                          <td className="py-3 px-3 text-right font-mono text-[#6B7094]">
+                          <td className="py-3 px-3 text-right font-mono text-[#4A5D6B]">
                             ₹{Number(item.purchasePrice || 0).toLocaleString("en-IN")}
                           </td>
 
                           {/* 9. Stock Status */}
                           <td className="py-3 px-3.5 text-center">
                             {isOut ? (
-                              <span className="inline-flex text-[10px] font-semibold text-[#C9CDE8] uppercase tracking-wider">
+                              <span className="inline-flex text-[10px] font-semibold text-[#CBD5DC] uppercase tracking-wider">
                                 Out of Stock
                               </span>
                             ) : isLow ? (
-                              <span className="inline-flex text-[10px] font-semibold text-[#1F2340] uppercase tracking-wider">
+                              <span className="inline-flex text-[10px] font-semibold text-[#0A0A0A] uppercase tracking-wider">
                                 Low Stock
                               </span>
                             ) : (
-                              <span className="inline-flex text-[10px] font-semibold text-[#1F2340] uppercase tracking-wider">
+                              <span className="inline-flex text-[10px] font-semibold text-[#0A0A0A] uppercase tracking-wider">
                                 In Stock
                               </span>
                             )}
                           </td>
 
                           {/* 10. Stock Valuation */}
-                          <td className="py-3 px-3 text-right font-mono font-semibold text-[#6B7094] text-xs">
+                          <td className="py-3 px-3 text-right font-mono font-semibold text-[#4A5D6B] text-xs">
                             ₹{Number(itemValuation || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </td>
 
@@ -990,7 +990,7 @@ export default function Inventory() {
                             <button
                               type="button"
                               onClick={() => openAdjustModalFor(item)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--text-heading)] hover:bg-[var(--bg-page)] transition cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
                             >
                               <ArrowUpDown size={12} className="text-[var(--text-heading)]" />
                               <span>Adjust</span>
@@ -1024,7 +1024,7 @@ export default function Inventory() {
                 type="button"
                 onClick={handleExportPdf}
                 disabled={history.length === 0 || pdfExporting}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 title="Export Stock Adjustment History as PDF"
               >
                 <FileText
@@ -1038,7 +1038,7 @@ export default function Inventory() {
                 type="button"
                 onClick={loadHistory}
                 disabled={historyLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer"
               >
                 <RefreshCw
                   size={12}
@@ -1051,7 +1051,7 @@ export default function Inventory() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse bg-white">
-              <thead className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+              <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 <tr>
                   <th className="py-2.5 px-4 min-w-[150px]">Date &amp; Time</th>
                   <th className="py-2.5 px-4 min-w-[180px]">Product</th>
@@ -1072,11 +1072,11 @@ export default function Inventory() {
                 ) : history.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-12 px-4 text-center">
-                      <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[#F4F5FB] border border-[#F8F9FE] text-[#8A8FB0] flex items-center justify-center mx-auto mb-2">
+                      <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[#EEF2F4] border border-[#FAFAFA] text-[#71717A] flex items-center justify-center mx-auto mb-2">
                         <History size={18} />
                       </div>
-                      <p className="text-xs font-semibold text-[#6B7094]">No stock history recorded yet</p>
-                      <p className="text-[11px] text-[#8A8FB0] mt-0.5">
+                      <p className="text-xs font-semibold text-[#4A5D6B]">No stock history recorded yet</p>
+                      <p className="text-[11px] text-[#71717A] mt-0.5">
                         Stock transactions and adjustments will appear here automatically.
                       </p>
                     </td>
@@ -1085,8 +1085,8 @@ export default function Inventory() {
                   history.map((tx, idx) => {
                     const isPositive = Number(tx.quantity) > 0;
                     return (
-                      <tr key={tx.id || tx._id || idx} className="hover:bg-[#F4F5FB]/60 transition">
-                        <td className="py-3 px-4 text-[#8A8FB0] font-mono text-[11px]">
+                      <tr key={tx.id || tx._id || idx} className="hover:bg-[#EEF2F4]/60 transition">
+                        <td className="py-3 px-4 text-[#71717A] font-mono text-[11px]">
                           {new Date(tx.createdAt || Date.now()).toLocaleString("en-IN", {
                             day: "2-digit",
                             month: "short",
@@ -1095,12 +1095,12 @@ export default function Inventory() {
                             minute: "2-digit",
                           })}
                         </td>
-                        <td className="py-3 px-4 font-semibold text-[#6B7094]">
+                        <td className="py-3 px-4 font-semibold text-[#4A5D6B]">
                           {tx.product?.name || tx.productId || "Product"}
                         </td>
                         <td className="py-3 px-3.5">
                           <span
-                            className={`inline-flex items-center gap-1 text-[10px] font-semibold ${ isPositive ? "text-[#1F2340]" : "text-[#1F2340]" }`}
+                            className={`inline-flex items-center gap-1 text-[10px] font-semibold ${ isPositive ? "text-[#0A0A0A]" : "text-[#0A0A0A]" }`}
                           >
                             {isPositive ? <ArrowUpRight size={11} /> : <ArrowDownRight size={11} />}
                             {tx.type || "ADJUST"}
@@ -1108,16 +1108,16 @@ export default function Inventory() {
                         </td>
                         <td
                           className={`py-3 px-4 text-right font-semibold font-mono ${
-                            isPositive ? "text-[#1F2340]" : "text-[#1F2340]"
+                            isPositive ? "text-[#0A0A0A]" : "text-[#0A0A0A]"
                           }`}
                         >
                           {isPositive ? `+${tx.quantity}` : tx.quantity}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono text-[#8A8FB0]">
+                        <td className="py-3 px-4 text-right font-mono text-[#71717A]">
                           {tx.previousStock ?? "—"} →{" "}
-                          <span className="font-semibold text-[#6B7094]">{tx.newStock ?? "—"}</span>
+                          <span className="font-semibold text-[#4A5D6B]">{tx.newStock ?? "—"}</span>
                         </td>
-                        <td className="py-3 px-4 text-[#8A8FB0] text-xs max-w-xs truncate">
+                        <td className="py-3 px-4 text-[#71717A] text-xs max-w-xs truncate">
                           {tx.reason || "Manual adjustment"}
                         </td>
                       </tr>
@@ -1139,7 +1139,7 @@ export default function Inventory() {
         title="Adjust Stock Level"
         subtitle="Record inventory additions, deductions or physical count reconciliation"
         icon={Boxes}
-        iconColor="text-[var(--text-heading)] bg-[var(--indigo-600)] border-[var(--indigo-600)]"
+        iconColor="text-[var(--text-heading)] -[var(--ink)] -[var(--ink)]"
         maxWidth="max-w-lg"
         footer={
           <div className="w-full flex items-center justify-end gap-2">
@@ -1174,7 +1174,7 @@ export default function Inventory() {
             <select
               value={formProductId || (selectedProduct?.id || selectedProduct?._id || "")}
               onChange={(e) => setFormProductId(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-medium text-[var(--text-heading)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 transition"
+              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-medium text-[var(--text-heading)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 transition"
               required
             >
               {inventory.map((prod) => (
@@ -1186,7 +1186,7 @@ export default function Inventory() {
           </div>
 
           {/* Current Stock info display */}
-          <div className="bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 flex items-center justify-between">
+          <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 flex items-center justify-between">
             <span className="text-xs font-semibold text-[var(--text-secondary)]">Current Available Stock</span>
             <span className="text-sm font-bold text-[var(--text-heading)] font-mono">
               {currentStock} {selectedProduct?.unit || "pcs"}
@@ -1195,16 +1195,16 @@ export default function Inventory() {
 
           {/* Adjustment Type: Add Stock vs Remove Stock */}
           <div>
-            <label className="block text-xs font-semibold text-[#6B7094] mb-1.5">
-              Adjustment Type <span className="text-[#1F2340]">*</span>
+            <label className="block text-xs font-semibold text-[#4A5D6B] mb-1.5">
+              Adjustment Type <span className="text-[#0A0A0A]">*</span>
             </label>
             <div className="grid grid-cols-2 gap-2.5">
               <label
                 onClick={() => setAdjustType("ADD")}
                 className={`flex items-center gap-2 p-3 rounded-[var(--radius-control)] border cursor-pointer transition select-none ${
                   adjustType === "ADD"
-                    ? "bg-[#F4F5FB] border-[#F8F9FE] text-[#1F2340] font-semibold"
-                    : "border-[#F8F9FE] text-[#8A8FB0] hover:bg-[#F4F5FB]"
+                    ? "bg-[#EEF2F4] border-[#FAFAFA] text-[#0A0A0A] font-semibold"
+                    : "border-[#FAFAFA] text-[#71717A] hover:bg-[#EEF2F4]"
                 }`}
               >
                 <input
@@ -1213,7 +1213,7 @@ export default function Inventory() {
                   value="ADD"
                   checked={adjustType === "ADD"}
                   onChange={() => setAdjustType("ADD")}
-                  className="text-[#1F2340] focus:ring-[#1F2340]"
+                  className="text-[#0A0A0A] focus:ring-[#0A0A0A]"
                 />
                 <span className="text-xs">+ Add Stock</span>
               </label>
@@ -1222,8 +1222,8 @@ export default function Inventory() {
                 onClick={() => setAdjustType("REMOVE")}
                 className={`flex items-center gap-2 p-3 rounded-[var(--radius-control)] border cursor-pointer transition select-none ${
                   adjustType === "REMOVE"
-                    ? "bg-[#F8F9FE] border-[#E6E8F4] text-[#1F2340] font-semibold"
-                    : "border-[#F8F9FE] text-[#8A8FB0] hover:bg-[#F4F5FB]"
+                    ? "bg-[#FAFAFA] border-[#E4E4E7] text-[#0A0A0A] font-semibold"
+                    : "border-[#FAFAFA] text-[#71717A] hover:bg-[#EEF2F4]"
                 }`}
               >
                 <input
@@ -1232,7 +1232,7 @@ export default function Inventory() {
                   value="REMOVE"
                   checked={adjustType === "REMOVE"}
                   onChange={() => setAdjustType("REMOVE")}
-                  className="text-[#1F2340] focus:ring-[#1F2340]"
+                  className="text-[#0A0A0A] focus:ring-[#0A0A0A]"
                 />
                 <span className="text-xs">âˆ’ Remove Stock</span>
               </label>
@@ -1241,8 +1241,8 @@ export default function Inventory() {
 
           {/* Quantity */}
           <div>
-            <label className="block text-xs font-semibold text-[#6B7094] mb-1.5">
-              Quantity to Adjust <span className="text-[#1F2340]">*</span>
+            <label className="block text-xs font-semibold text-[#4A5D6B] mb-1.5">
+              Quantity to Adjust <span className="text-[#0A0A0A]">*</span>
             </label>
             <input
               type="number"
@@ -1251,7 +1251,7 @@ export default function Inventory() {
               placeholder="10"
               value={adjustQty}
               onChange={(e) => setAdjustQty(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-heading)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 font-mono transition"
+              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-heading)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 font-mono transition"
               required
             />
             {isInvalidRemoval && (
@@ -1271,10 +1271,10 @@ export default function Inventory() {
           <div
             className={`rounded-[var(--radius-control)] p-3 border flex items-center justify-between transition ${
               isInvalidRemoval
-                ? "bg-[var(--surface)] border-[#1F2340]/40 text-[var(--text-heading)]"
+                ? "bg-[var(--surface)] border-[#0A0A0A]/40 text-[var(--text-heading)]"
                 : adjustType === "ADD"
-                ? "bg-[var(--surface-soft)] border-[var(--indigo-600)]/30 text-[var(--indigo-700)]"
-                : "bg-[var(--bg-page)] border-[var(--border)] text-[var(--text-heading)]"
+                ? "bg-[var(--slate-50)] -[var(--ink)]/30 -[var(--slate-700)]"
+                : "bg-[var(--canvas)] border-[var(--border)] text-[var(--text-heading)]"
             }`}
           >
             <div>
@@ -1304,7 +1304,7 @@ export default function Inventory() {
                     setCustomReason("");
                   }
                 }}
-                className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-medium text-[var(--text-heading)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 transition"
+                className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-medium text-[var(--text-heading)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 transition"
                 required
               >
                 <option value="New Purchase">New Purchase</option>
@@ -1322,7 +1322,7 @@ export default function Inventory() {
                   placeholder="Enter specific adjustment reason…"
                   value={customReason}
                   onChange={(e) => setCustomReason(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 transition"
+                  className="w-full px-3.5 py-2 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 transition"
                   required
                 />
               )}

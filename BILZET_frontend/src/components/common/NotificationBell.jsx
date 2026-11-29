@@ -243,13 +243,13 @@ export default function NotificationBell({ theme = "light" }) {
         type="button"
         id="notification-bell-btn"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] transition cursor-pointer flex items-center justify-center relative"
+        className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] transition cursor-pointer flex items-center justify-center relative"
         title="Notifications & Invitations"
         aria-label="Notifications"
       >
         <Bell size={16} />
         {unreadCount > 0 && (
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--indigo-600)] ring-2 ring-[var(--surface)]" />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full -[var(--ink)] ring-2 ring-[var(--surface)]" />
         )}
       </button>
 
@@ -257,10 +257,10 @@ export default function NotificationBell({ theme = "light" }) {
       {isOpen && (
         <div className="absolute right-0 mt-2 w-84 sm:w-96 bg-[var(--surface)] rounded-[var(--radius-panel)] shadow-[var(--shadow-overlay)] border border-[var(--border)] z-50 animate-in fade-in zoom-in-95 overflow-hidden">
           {/* Header */}
-          <div className="p-3.5 border-b border-[var(--border)] bg-[var(--bg-page)]">
+          <div className="p-3.5 border-b border-[var(--border)] bg-[var(--canvas)]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center font-bold">
+                <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center font-bold">
                   <Bell size={14} />
                 </div>
                 <div>
@@ -285,10 +285,10 @@ export default function NotificationBell({ theme = "light" }) {
               <div
                 className={`mt-2.5 p-2 rounded-lg text-[11px] font-medium flex items-center gap-1.5 ${
                   statusMessage.type === "success"
-                    ? "bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--border)]"
+                    ? "bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--border)]"
                     : statusMessage.type === "error"
-                    ? "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--indigo-600)]"
-                    : "bg-[var(--bg-page)] text-[var(--text-secondary)] border border-[var(--border)]"
+                    ? "bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)]"
+                    : "bg-[var(--canvas)] text-[var(--text-secondary)] border border-[var(--border)]"
                 }`}
               >
                 {statusMessage.type === "success" ? (
@@ -308,7 +308,7 @@ export default function NotificationBell({ theme = "light" }) {
                 className={`flex-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition ${
                   activeTab === "all"
                     ? "bg-white text-[var(--text-heading)] border border-[var(--border)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)]"
+                    : "text-[var(--text-secondary)] hover:-[var(--slate-600)] hover:bg-[var(--canvas)]"
                 }`}
               >
                 All Activity
@@ -319,12 +319,12 @@ export default function NotificationBell({ theme = "light" }) {
                 className={`flex-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1.5 ${
                   activeTab === "invitations"
                     ? "bg-white text-[var(--text-heading)] border border-[var(--border)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)]"
+                    : "text-[var(--text-secondary)] hover:-[var(--slate-600)] hover:bg-[var(--canvas)]"
                 }`}
               >
                 <span>Invitations</span>
                 {pendingInvitesCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--indigo-600)]">
+                  <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)]">
                     {pendingInvitesCount}
                   </span>
                 )}
@@ -348,11 +348,11 @@ export default function NotificationBell({ theme = "light" }) {
                 invitations.map((inv) => (
                   <div
                     key={inv.id}
-                    className="p-3 my-1 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] hover:border-[var(--indigo-600)]/30 transition"
+                    className="p-3 my-1 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] hover:-[var(--ink)]/30 transition"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-[var(--surface-soft)]/80 text-[var(--indigo-700)] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[var(--slate-50)]/80 -[var(--slate-700)] flex items-center justify-center shrink-0">
                           <Building2 size={16} />
                         </div>
                         <div>
@@ -395,7 +395,7 @@ export default function NotificationBell({ theme = "light" }) {
                         type="button"
                         onClick={() => handleAcceptInvite(inv)}
                         disabled={actionLoadingId === inv.id}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg -[var(--ink)] hover:-[var(--ink)] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                       >
                         {actionLoadingId === inv.id ? (
                           <RefreshCw size={13} className="animate-spin" />
@@ -408,7 +408,7 @@ export default function NotificationBell({ theme = "light" }) {
                         type="button"
                         onClick={() => handleDeclineInvite(inv)}
                         disabled={actionLoadingId === inv.id}
-                        className="py-1.5 px-3 rounded-lg bg-[var(--indigo-100)]/70 hover:bg-[var(--surface)] hover:text-[var(--indigo-600)] text-[var(--text-secondary)] text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
+                        className="py-1.5 px-3 rounded-lg bg-[var(--slate-50)]/70 hover:bg-[var(--surface)] hover:-[var(--slate-600)] text-[var(--text-secondary)] text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
                       >
                         <X size={13} />
                       </button>
@@ -430,7 +430,7 @@ export default function NotificationBell({ theme = "light" }) {
                     key={n.id}
                     onClick={() => handleNotificationClick(n)}
                     className={`py-2.5 px-2.5 rounded-[var(--radius-control)] cursor-pointer transition flex items-start gap-2.5 my-0.5 ${
-                      !n.isRead ? "bg-[var(--surface-soft)]/50 hover:bg-[var(--surface-soft)]" : "hover:bg-[var(--bg-page)]"
+                      !n.isRead ? "bg-[var(--slate-50)]/50 hover:bg-[var(--slate-50)]" : "hover:bg-[var(--canvas)]"
                     }`}
                   >
                     <div className="mt-0.5">
@@ -450,7 +450,7 @@ export default function NotificationBell({ theme = "light" }) {
                           {n.title}
                         </p>
                         {!n.isRead && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--indigo-600)] shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full -[var(--ink)] shrink-0" />
                         )}
                       </div>
                       <p className="text-[11px] text-[var(--text-secondary)] leading-snug mt-0.5">{n.message}</p>
@@ -466,7 +466,7 @@ export default function NotificationBell({ theme = "light" }) {
           </div>
 
           {/* Footer */}
-          <div className="p-2.5 bg-[var(--bg-page)] border-t border-[var(--border)] flex items-center justify-between text-[10px] text-[var(--text-muted)]">
+          <div className="p-2.5 bg-[var(--canvas)] border-t border-[var(--border)] flex items-center justify-between text-[10px] text-[var(--text-muted)]">
             <span>BILZET Realtime In-App Notification Engine</span>
             <button
               type="button"

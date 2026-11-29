@@ -335,8 +335,8 @@ export default function RolesManagement() {
         <div
           className={`flex items-center gap-3 p-3.5 rounded-[var(--radius-control)] border text-sm font-medium ${
             feedback.type === "error"
-              ? "bg-[var(--surface)] border-[var(--indigo-600)] text-[var(--text-heading)]"
-              : "bg-[var(--surface-soft)] border-[var(--border)] text-[var(--text-heading)]"
+              ? "bg-[var(--surface)] -[var(--ink)] text-[var(--text-heading)]"
+              : "bg-[var(--slate-50)] border-[var(--border)] text-[var(--text-heading)]"
           }`}
         >
           {feedback.type === "error" ? (
@@ -352,7 +352,7 @@ export default function RolesManagement() {
       {!isPremium && (
         <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center shrink-0">
               <Lock className="w-5 h-5" />
             </div>
             <div>
@@ -370,7 +370,7 @@ export default function RolesManagement() {
           <button
             type="button"
             onClick={() => navigate("/plans?tier=PREMIUM&redirect=/roles")}
-            className="px-5 py-2.5 bg-[var(--indigo-600)] hover:bg-[#1F2340] text-[var(--text-heading)] rounded-[var(--radius-control)] text-xs font-bold flex items-center gap-2 transition shrink-0 cursor-pointer"
+            className="px-5 py-2.5 -[var(--ink)] hover:bg-[#0A0A0A] text-[var(--text-heading)] rounded-[var(--radius-control)] text-xs font-bold flex items-center gap-2 transition shrink-0 cursor-pointer"
           >
             <Crown className="w-4 h-4 text-[var(--text-heading)]" />
             Upgrade to Premium
@@ -393,7 +393,7 @@ export default function RolesManagement() {
         {isPremium ? (
           <button
             onClick={handleOpenCreate}
-            className="px-4 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
+            className="px-4 py-2 -[var(--ink)] hover:-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Create Custom Role
@@ -401,11 +401,11 @@ export default function RolesManagement() {
         ) : (
           <button
             onClick={handleOpenCreate}
-            className="px-4 py-2 bg-[var(--bg-page)] hover:bg-[var(--indigo-100)] text-[var(--text-secondary)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
+            className="px-4 py-2 bg-[var(--canvas)] hover:bg-[var(--slate-50)] text-[var(--text-secondary)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
           >
             <Lock className="w-4 h-4 text-[var(--text-heading)]" />
             <span>Create Custom Role</span>
-            <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--bg-page)] text-[var(--text-heading)]">
+            <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--canvas)] text-[var(--text-heading)]">
               PREMIUM
             </span>
           </button>
@@ -453,7 +453,7 @@ export default function RolesManagement() {
                   <button
                     type="button"
                     onClick={() => handleOpenLinkSettings(role)}
-                    className="p-1.5 hover:bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] rounded-md transition"
+                    className="p-1.5 hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] rounded-md transition"
                     title="Link Settings, Expiry & Details"
                   >
                     <Clock className="w-3.5 h-3.5" />
@@ -463,14 +463,14 @@ export default function RolesManagement() {
                     <>
                       <button
                         onClick={() => handleOpenEdit(role)}
-                        className="p-1.5 hover:bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] rounded-md transition"
+                        className="p-1.5 hover:bg-[var(--slate-50)] text-[var(--text-secondary)] hover:-[var(--slate-600)] rounded-md transition"
                         title="Edit role"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => handleDeleteRole(role)}
-                        className="p-1.5 hover:bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] rounded-md transition"
+                        className="p-1.5 hover:bg-[var(--surface)] text-[var(--text-secondary)] hover:-[var(--slate-600)] rounded-md transition"
                         title="Delete role"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -485,7 +485,7 @@ export default function RolesManagement() {
                 type="button"
                 onClick={(e) => handleCopyRoleLink(role, e)}
                 disabled={linkLoadingId === (role.id || role._id)}
-                className="w-full py-2 px-3 bg-[var(--surface-soft)]/80 hover:bg-[var(--bg-page)] text-[var(--text-heading)] hover:text-[var(--indigo-600)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-center gap-1.5 transition border border-[var(--border)]/70 cursor-pointer active:scale-[0.98]"
+                className="w-full py-2 px-3 bg-[var(--slate-50)]/80 hover:bg-[var(--canvas)] text-[var(--text-heading)] hover:-[var(--slate-600)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-center gap-1.5 transition border border-[var(--border)]/70 cursor-pointer active:scale-[0.98]"
                 title="Copy Registration Link for this role"
               >
                 {copiedRoleId === (role.id || role._id) ? (
@@ -513,10 +513,10 @@ export default function RolesManagement() {
 
       {/* â”€â”€ MODAL: REGISTRATION LINK CREATED (Auto-shown after custom role creation) â”€â”€ */}
       {createdLinkModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/60 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-[var(--radius-panel)] max-w-lg w-full border border-[var(--border)] shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-150">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-secondary)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-secondary)] flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
@@ -527,7 +527,7 @@ export default function RolesManagement() {
               </div>
             </div>
 
-            <div className="p-3 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] flex items-center gap-2">
+            <div className="p-3 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] flex items-center gap-2">
               <Link2 className="w-4 h-4 text-[var(--text-heading)] shrink-0" />
               <span className="font-mono text-xs text-[var(--text-secondary)] truncate select-all flex-1">
                 {createdLinkModal.link}
@@ -543,7 +543,7 @@ export default function RolesManagement() {
               <button
                 type="button"
                 onClick={() => setCreatedLinkModal(null)}
-                className="px-4 py-2 border border-[var(--border)] hover:bg-[var(--bg-page)] text-[var(--text-secondary)] text-xs font-semibold rounded-[var(--radius-control)] transition"
+                className="px-4 py-2 border border-[var(--border)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] text-xs font-semibold rounded-[var(--radius-control)] transition"
               >
                 Close
               </button>
@@ -554,7 +554,7 @@ export default function RolesManagement() {
                   showNotification("Registration link copied to clipboard!");
                   setCreatedLinkModal(null);
                 }}
-                className="px-4 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white text-xs font-semibold rounded-[var(--radius-control)] flex items-center gap-1.5 transition"
+                className="px-4 py-2 -[var(--ink)] hover:-[var(--ink)] text-white text-xs font-semibold rounded-[var(--radius-control)] flex items-center gap-1.5 transition"
               >
                 <Copy className="w-3.5 h-3.5" />
                 Copy Registration Link
@@ -566,7 +566,7 @@ export default function RolesManagement() {
 
       {/* â”€â”€ MODAL: LINK SETTINGS, EXPIRY & REVOCATION â”€â”€ */}
       {linkSettingsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/60 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-[var(--radius-panel)] max-w-lg w-full border border-[var(--border)] shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-2">
@@ -592,7 +592,7 @@ export default function RolesManagement() {
               <div className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">Shareable Registration Link</label>
-                  <div className="p-3 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] flex items-center gap-2">
+                  <div className="p-3 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] flex items-center gap-2">
                     <span className="font-mono text-xs text-[var(--text-secondary)] truncate select-all flex-1">
                       {linkSettingsModal.linkData.registrationLink || linkSettingsModal.linkData.inviteLink}
                     </span>
@@ -603,7 +603,7 @@ export default function RolesManagement() {
                         await navigator.clipboard.writeText(link);
                         showNotification("Registration link copied to clipboard!");
                       }}
-                      className="p-1.5 hover:bg-[var(--indigo-100)] text-[var(--text-heading)] rounded-lg transition"
+                      className="p-1.5 hover:bg-[var(--slate-50)] text-[var(--text-heading)] rounded-lg transition"
                       title="Copy Link"
                     >
                       <Copy className="w-4 h-4" />
@@ -612,13 +612,13 @@ export default function RolesManagement() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)]">
+                  <div className="p-3 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)]">
                     <span className="text-[var(--text-muted)] block text-[11px]">Expiration Date</span>
                     <span className="font-bold text-[var(--text-heading)]">
                       {linkSettingsModal.linkData.expiresAt ? new Date(linkSettingsModal.linkData.expiresAt).toLocaleDateString() : "7 Days"}
                     </span>
                   </div>
-                  <div className="p-3 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)]">
+                  <div className="p-3 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)]">
                     <span className="text-[var(--text-muted)] block text-[11px]">Usage Limits</span>
                     <span className="font-bold text-[var(--text-heading)]">
                       {linkSettingsModal.linkData.usesCount || 0} / {linkSettingsModal.linkData.maxUses || 1} uses
@@ -626,7 +626,7 @@ export default function RolesManagement() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-[var(--surface)] border border-[var(--indigo-600)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-start gap-2">
+                <div className="p-3 bg-[var(--surface)] border -[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-start gap-2">
                   <Clock className="w-4 h-4 text-[var(--text-heading)] shrink-0 mt-0.5" />
                   <span>
                     When a candidate registers through this link, they are automatically connected to your store with this role and assigned permissions.
@@ -638,7 +638,7 @@ export default function RolesManagement() {
                     type="button"
                     onClick={() => handleRegenerateRoleLink(linkSettingsModal.role)}
                     disabled={linkSettingsModal.actionLoading}
-                    className="px-3 py-1.5 text-xs text-[var(--text-heading)] hover:bg-[var(--surface)] border border-[var(--indigo-600)] rounded-[var(--radius-control)] font-semibold transition cursor-pointer"
+                    className="px-3 py-1.5 text-xs text-[var(--text-heading)] hover:bg-[var(--surface)] border -[var(--ink)] rounded-[var(--radius-control)] font-semibold transition cursor-pointer"
                   >
                     {linkSettingsModal.actionLoading ? "Regenerating…" : "Revoke & Regenerate Link"}
                   </button>
@@ -651,7 +651,7 @@ export default function RolesManagement() {
                       showNotification("Registration link copied!");
                       setLinkSettingsModal(null);
                     }}
-                    className="px-4 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white text-xs font-semibold rounded-[var(--radius-control)] flex items-center gap-1.5 transition"
+                    className="px-4 py-2 -[var(--ink)] hover:-[var(--ink)] text-white text-xs font-semibold rounded-[var(--radius-control)] flex items-center gap-1.5 transition"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     Copy Link &amp; Close
@@ -665,7 +665,7 @@ export default function RolesManagement() {
 
       {/* â”€â”€ MODAL: CREATE / EDIT CUSTOM ROLE â”€â”€ */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/60 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-[var(--radius-panel)] max-w-2xl w-full border border-[var(--border)] shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between p-5 border-b border-[var(--border)]">
               <div className="flex items-center gap-2">
@@ -683,7 +683,7 @@ export default function RolesManagement() {
             </div>
 
             <form onSubmit={handleSaveRole} className="flex-1 flex flex-col overflow-hidden">
-              <div className="p-5 space-y-4 border-b border-[var(--border)] bg-[var(--bg-page)]">
+              <div className="p-5 space-y-4 border-b border-[var(--border)] bg-[var(--canvas)]">
                 <div>
                   <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
                     Role Title <span className="text-[var(--text-heading)]">*</span>
@@ -694,7 +694,7 @@ export default function RolesManagement() {
                     placeholder="e.g. Senior Cashier &amp; Inventory Lead"
                     value={roleForm.name}
                     onChange={(e) => setRoleForm({ ...roleForm, name: e.target.value })}
-                    className="w-full px-3.5 py-2 text-sm bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--border)]"
+                    className="w-full px-3.5 py-2 text-sm bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)]"
                   />
                 </div>
 
@@ -707,7 +707,7 @@ export default function RolesManagement() {
                     placeholder="Short summary of this role's duties"
                     value={roleForm.description}
                     onChange={(e) => setRoleForm({ ...roleForm, description: e.target.value })}
-                    className="w-full px-3.5 py-2 text-sm bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--border)]"
+                    className="w-full px-3.5 py-2 text-sm bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)]"
                   />
                 </div>
               </div>
@@ -726,7 +726,7 @@ export default function RolesManagement() {
 
                   return (
                     <div key={mod} className="border border-[var(--border)] rounded-[var(--radius-control)] overflow-hidden">
-                      <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--bg-page)] select-none border-b border-[var(--border)]">
+                      <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--canvas)] select-none border-b border-[var(--border)]">
                         <div
                           onClick={() => handleToggleModuleAll(mod)}
                           className="flex items-center gap-2 cursor-pointer"
@@ -765,15 +765,15 @@ export default function RolesManagement() {
                                 key={p.key}
                                 className={`flex items-start gap-2.5 p-2 rounded-lg border text-xs cursor-pointer transition ${
                                   checked
-                                    ? "bg-[var(--surface-soft)]/50 border-[var(--border)] text-[var(--text-heading)]"
-                                    : "border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-page)]"
+                                    ? "bg-[var(--slate-50)]/50 border-[var(--border)] text-[var(--text-heading)]"
+                                    : "border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
                                 }`}
                               >
                                 <input
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => handleTogglePermission(p.key)}
-                                  className="mt-0.5 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)]"
+                                  className="mt-0.5 rounded text-[var(--text-heading)] focus:-[var(--slate-600)]"
                                 />
                                 <div>
                                   <div className="font-semibold">{p.key}</div>
@@ -792,7 +792,7 @@ export default function RolesManagement() {
               </div>
 
               {/* Footer */}
-              <div className="p-4 border-t border-[var(--border)] bg-[var(--bg-page)] flex items-center justify-end gap-2">
+              <div className="p-4 border-t border-[var(--border)] bg-[var(--canvas)] flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
@@ -803,7 +803,7 @@ export default function RolesManagement() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50"
+                  className="px-5 py-2 -[var(--ink)] hover:-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50"
                 >
                   {submitting ? "Saving…" : editingRole ? "Update Role" : "Create Role"}
                 </button>
@@ -815,13 +815,13 @@ export default function RolesManagement() {
 
       {/* â”€â”€ LOCKED FEATURE MODAL â”€â”€ */}
       {lockedModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/60 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-[var(--radius-panel)] max-w-md w-full border border-[var(--border)] shadow-2xl overflow-hidden p-6 text-center space-y-4 animate-in zoom-in-95">
-            <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[var(--surface-soft)] border border-[var(--border)] flex items-center justify-center mx-auto text-[var(--text-heading)]">
+            <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[var(--slate-50)] border border-[var(--border)] flex items-center justify-center mx-auto text-[var(--text-heading)]">
               <Lock className="w-7 h-7" />
             </div>
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] uppercase mb-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] uppercase mb-2">
                 {lockedModal.requiredPlan} Feature
               </div>
               <h3 className="text-lg font-bold text-[var(--text-heading)]">{lockedModal.title}</h3>
@@ -833,7 +833,7 @@ export default function RolesManagement() {
               <button
                 type="button"
                 onClick={() => setLockedModal(null)}
-                className="px-4 py-2 border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer"
+                className="px-4 py-2 border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer"
               >
                 Dismiss
               </button>
@@ -844,7 +844,7 @@ export default function RolesManagement() {
                   setLockedModal(null);
                   navigate(`/plans?tier=${target}&redirect=/roles`);
                 }}
-                className="px-5 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
+                className="px-5 py-2 -[var(--ink)] hover:-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
               >
                 <Crown className="w-4 h-4" />
                 Upgrade to Premium

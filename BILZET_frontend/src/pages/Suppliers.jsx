@@ -21,14 +21,14 @@ import Button from "../components/common/Button";
 
 // Predefined palette of soft, professional colors for deterministic avatar assignment
 const SUPPLIER_AVATAR_PALETTES = [
-  { bg: "var(--surface-soft)", text: "#1F2340", border: "var(--indigo-600)" }, // Mint
-  { bg: "#F8F9FE", text: "#1F2340", border: "#F8F9FE" }, // Purple
-  { bg: "#F4F5FB", text: "#1F2340", border: "#F8F9FE" }, // Teal
-  { bg: "#F4F5FB", text: "#1F2340", border: "#F8F9FE" }, // Green
-  { bg: "#F4F5FB", text: "#1F2340", border: "#F8F9FE" }, // Orange
-  { bg: "#F8F9FE", text: "#1F2340", border: "#F8F9FE" }, // Pink
-  { bg: "#F8F9FE", text: "#1F2340", border: "#F8F9FE" }, // Indigo
-  { bg: "#F8F9FE", text: "#1F2340", border: "#E6E8F4" }, // Rose
+  { bg: "var(--slate-50)", text: "#0A0A0A", border: "var(--slate-600)" }, // Mint
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Purple
+  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Teal
+  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Green
+  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Orange
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Pink
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Indigo
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#E4E4E7" }, // Rose
 ];
 
 const getSupplierAvatarPalette = (idOrName) => {
@@ -153,7 +153,7 @@ export default function Suppliers() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center shrink-0">
             <Truck size={20} />
           </div>
           <div>
@@ -186,12 +186,12 @@ export default function Suppliers() {
         <div
           className={`p-3.5 rounded-full text-xs font-semibold flex items-center gap-2.5 ${
             notification.type === "success"
-              ? "bg-[var(--surface-soft)] border border-[var(--indigo-600)]/30 text-[var(--indigo-700)]"
-              : "bg-[var(--surface)] border border-[#1F2340]/30 text-[var(--text-heading)]"
+              ? "bg-[var(--slate-50)] border -[var(--ink)]/30 -[var(--slate-700)]"
+              : "bg-[var(--surface)] border border-[#0A0A0A]/30 text-[var(--text-heading)]"
           }`}
         >
           {notification.type === "success" ? (
-            <CheckCircle2 size={16} className="text-[var(--indigo-700)] shrink-0" />
+            <CheckCircle2 size={16} className="-[var(--slate-700)] shrink-0" />
           ) : (
             <AlertTriangle size={16} className="text-[var(--text-heading)] shrink-0" />
           )}
@@ -204,7 +204,7 @@ export default function Suppliers() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
         <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--bg-page)] text-[var(--text-heading)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)] flex items-center justify-center shrink-0">
             <Truck size={18} />
           </div>
           <div>
@@ -214,7 +214,7 @@ export default function Suppliers() {
         </div>
 
         <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--bg-page)] text-[var(--text-heading)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)] flex items-center justify-center shrink-0">
             <IndianRupee size={18} />
           </div>
           <div>
@@ -226,7 +226,7 @@ export default function Suppliers() {
         </div>
 
         <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center shrink-0">
             <CheckCircle2 size={18} />
           </div>
           <div>
@@ -242,7 +242,7 @@ export default function Suppliers() {
           TABLE CARD & SEARCH
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
-        <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--bg-page)]">
+        <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--canvas)]">
           <SearchBar
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -254,7 +254,7 @@ export default function Suppliers() {
           <button
             type="button"
             onClick={loadSuppliers}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--bg-page)] text-xs font-semibold transition cursor-pointer self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] text-xs font-semibold transition cursor-pointer self-start sm:self-auto"
             title="Refresh Suppliers"
           >
             <RefreshCw size={14} className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} />
@@ -265,7 +265,7 @@ export default function Suppliers() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+              <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 <th className="py-3 px-4">Supplier & Company</th>
                 <th className="py-3 px-4">Contact Phone</th>
                 <th className="py-3 px-4">Email</th>
@@ -286,7 +286,7 @@ export default function Suppliers() {
               ) : filteredSuppliers.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-[var(--text-secondary)]">
-                    <Truck size={28} className="text-[#E6E8F4] mx-auto mb-2" />
+                    <Truck size={28} className="text-[#E4E4E7] mx-auto mb-2" />
                     <p className="font-semibold text-[var(--text-heading)]">No suppliers found</p>
                     <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
                       Click &quot;Add Supplier&quot; to catalog your first distributor or vendor.
@@ -298,7 +298,7 @@ export default function Suppliers() {
                   const initial = s.name ? s.name.trim().charAt(0).toUpperCase() : "S";
                   const palette = getSupplierAvatarPalette(s.id || s._id || s.name || `supplier-${idx}`);
                   return (
-                    <tr key={s.id || s._id} className="hover:bg-[var(--bg-page)]/60 transition">
+                    <tr key={s.id || s._id} className="hover:bg-[var(--canvas)]/60 transition">
                       <td className="py-3 px-4 font-semibold text-[var(--text-heading)]">
                         <div className="flex items-center gap-2.5">
                           <div
@@ -362,7 +362,7 @@ export default function Suppliers() {
         title="Add New Supplier"
         subtitle="Record vendor details, company name, GSTIN, and opening balances"
         icon={Truck}
-        iconColor="text-[var(--text-heading)] bg-[var(--indigo-600)] border-[var(--indigo-600)]"
+        iconColor="text-[var(--text-heading)] -[var(--ink)] -[var(--ink)]"
         maxWidth="max-w-lg"
         footer={
           <>
@@ -403,7 +403,7 @@ export default function Suppliers() {
                 placeholder="e.g. Raj Kumar"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 font-medium text-[var(--text-heading)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 font-medium text-[var(--text-heading)]"
               />
             </div>
 
@@ -416,7 +416,7 @@ export default function Suppliers() {
                 placeholder="e.g. ABC Furniture Pvt Ltd"
                 value={form.companyName}
                 onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 font-medium text-[var(--text-heading)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 font-medium text-[var(--text-heading)]"
               />
             </div>
           </div>
@@ -432,7 +432,7 @@ export default function Suppliers() {
                 placeholder="10-digit mobile"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 font-mono text-[var(--text-heading)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 font-mono text-[var(--text-heading)]"
               />
             </div>
 
@@ -445,7 +445,7 @@ export default function Suppliers() {
                 placeholder="orders@vendor.com"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 font-medium text-[var(--text-heading)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 font-medium text-[var(--text-heading)]"
               />
             </div>
           </div>
@@ -460,7 +460,7 @@ export default function Suppliers() {
                 placeholder="33AAAAA0000A1Z5"
                 value={form.gstin}
                 onChange={(e) => setForm({ ...form, gstin: e.target.value.toUpperCase() })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 font-mono uppercase text-[var(--text-heading)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 font-mono uppercase text-[var(--text-heading)]"
               />
             </div>
 
@@ -474,7 +474,7 @@ export default function Suppliers() {
                 placeholder="0.00"
                 value={form.openingBalance}
                 onChange={(e) => setForm({ ...form, openingBalance: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 font-mono text-[var(--text-heading)]"
+                className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 font-mono text-[var(--text-heading)]"
               />
             </div>
           </div>
@@ -488,7 +488,7 @@ export default function Suppliers() {
               placeholder="Shop / Unit address, City, State"
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
-              className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)]/15 font-medium text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 font-medium text-[var(--text-heading)]"
             />
           </div>
         </form>

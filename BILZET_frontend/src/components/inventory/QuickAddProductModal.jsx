@@ -106,12 +106,12 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/60 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/60 backdrop-blur-xs animate-in fade-in">
       <div className="bg-white rounded-[var(--radius-panel)] max-w-lg w-full border border-[var(--border)] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-[var(--border)] bg-[var(--bg-page)]">
+        <div className="flex items-center justify-between p-5 border-b border-[var(--border)] bg-[var(--canvas)]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-secondary)] rounded-[var(--radius-control)]">
+            <div className="p-2 bg-[var(--slate-50)] border border-[var(--border)] text-[var(--text-secondary)] rounded-[var(--radius-control)]">
               <PackagePlus className="w-5 h-5" />
             </div>
             <div>
@@ -130,7 +130,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
           {error && (
-            <div className="p-3 bg-[var(--surface)] border border-[var(--indigo-600)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-center gap-2">
+            <div className="p-3 bg-[var(--surface)] border -[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -146,7 +146,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
               placeholder="e.g. Wireless Optical Mouse"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full px-3.5 py-2 text-sm bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
+              className="w-full px-3.5 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
             />
           </div>
 
@@ -160,7 +160,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
                 placeholder="SKU-1001"
                 value={form.sku}
                 onChange={(e) => setForm({ ...form, sku: e.target.value })}
-                className="w-full px-3 py-2 text-xs font-mono bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
+                className="w-full px-3 py-2 text-xs font-mono bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
               />
             </div>
             <div>
@@ -172,7 +172,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
                 placeholder="890123456789"
                 value={form.barcode}
                 onChange={(e) => setForm({ ...form, barcode: e.target.value })}
-                className="w-full px-3 py-2 text-xs font-mono bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
+                className="w-full px-3 py-2 text-xs font-mono bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
               />
             </div>
           </div>
@@ -194,7 +194,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
                     gstRate: newRate,
                   }));
                 }}
-                className="w-full px-3 py-2 text-xs bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)]"
+                className="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)]"
               >
                 <option value="">General / None</option>
                 {categories.map((c) => (
@@ -211,7 +211,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
               <select
                 value={form.unit}
                 onChange={(e) => setForm({ ...form, unit: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)]"
+                className="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)]"
               >
                 <option value="PIECE">Piece / Nos</option>
                 <option value="BOX">Box</option>
@@ -235,7 +235,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
                 placeholder="499"
                 value={form.sellingPrice}
                 onChange={(e) => setForm({ ...form, sellingPrice: e.target.value })}
-                className="w-full px-3 py-2 text-sm font-semibold bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
+                className="w-full px-3 py-2 text-sm font-semibold bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
               />
             </div>
             <div>
@@ -248,7 +248,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
                 placeholder="320"
                 value={form.purchasePrice}
                 onChange={(e) => setForm({ ...form, purchasePrice: e.target.value })}
-                className="w-full px-3 py-2 text-sm bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
+                className="w-full px-3 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
               />
             </div>
             <div>
@@ -258,7 +258,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
               <select
                 value={form.gstRate}
                 onChange={(e) => setForm({ ...form, gstRate: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)]"
+                className="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)]"
               >
                 <option value="0">0% (Nil)</option>
                 <option value="5">5%</option>
@@ -278,7 +278,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
                 type="number"
                 value={form.stock}
                 onChange={(e) => setForm({ ...form, stock: e.target.value })}
-                className="w-full px-3 py-2 text-sm bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
+                className="w-full px-3 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
               />
             </div>
             <div>
@@ -289,7 +289,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
                 type="number"
                 value={form.minStockAlert}
                 onChange={(e) => setForm({ ...form, minStockAlert: e.target.value })}
-                className="w-full px-3 py-2 text-sm bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)]"
+                className="w-full px-3 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
               />
             </div>
           </div>
@@ -299,14 +299,14 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition"
+              className="px-4 py-2 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
+              className="px-5 py-2 -[var(--ink)] hover:-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
             >
               <PackagePlus className="w-4 h-4" />
               <span>{submitting ? "Adding…" : "Save Product"}</span>

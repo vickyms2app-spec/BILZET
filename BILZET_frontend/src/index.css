@@ -3,135 +3,87 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================
-   BILZET DESIGN SYSTEM — INDIGO + NAVY + WHITE
+   BILZET DESIGN SYSTEM — BLACK + WHITE + COOL SLATE
+   Single source of truth. Flat colours only (no gradients).
    ============================================================ */
 
 :root {
-  /* Surfaces */
-  --bg-app: #B9BFEA;
-  --bg-page: #F4F5FB;
-  --surface: #FFFFFF;
-  --surface-soft: #F8F9FE;
+  /* Black and White */
+  --ink: #0A0A0A;
+  --ink-hover: #27272A;
+  --paper: #FFFFFF;
+  --canvas: #FAFAFA;
 
-  /* Navy (Sidebar) */
-  --navy-900: #232A73;
-  --navy-800: #2B3283;
-  --navy-700: #3A429A;
-  --on-navy: #FFFFFF;
-  --on-navy-muted: #B4B9E6;
+  /* Cool Slate (Supporting Tint) */
+  --slate-50: #EEF2F4;
+  --slate-200: #CBD5DC;
+  --slate-600: #4A5D6B;
+  --slate-700: #3B4B57;
 
-  /* Indigo (Accent) */
-  --indigo-700: #3340B0;
-  --indigo-600: #3F4BC4;
-  --indigo-500: #5566DD;
-  --indigo-100: #E3E6FA;
-  --indigo-50: #EEF0FC;
+  /* Text and Borders */
+  --text-heading: #18181B;
+  --text-body: #27272A;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --on-ink: #FFFFFF;
+  --on-ink-muted: #A1A1AA;
+  --border: #E4E4E7;
+  --border-strong: #A1A1AA;
 
-  /* Featured Stat Card Gradient (only 2-3 cards max per screen) */
-  --gradient-featured: linear-gradient(135deg, #2F3DBB 0%, #5566DD 100%);
-
-  /* Text & Borders */
-  --text-heading: #1F2340;
-  --text-body: #2D3150;
-  --text-secondary: #6B7094;
-  --text-muted: #8A8FB0;
-  --border: #E6E8F4;
-  --border-strong: #C9CDE8;
-
-  /* Radii & Elevation */
-  --radius-control: 8px;
+  /* Radii & Overlay Elevation (menus, modals, drawers only) */
+  --radius-control: 6px;
   --radius-panel: 12px;
-  --shadow-card: 0 1px 2px rgba(35, 42, 115, 0.06);
-  --shadow-overlay: 0 10px 25px -5px rgba(35, 42, 115, 0.12), 0 8px 10px -6px rgba(35, 42, 115, 0.08);
+  --shadow-overlay: 0 1px 3px rgba(10, 10, 10, 0.08);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-inter: var(--font-sans);
   --font-heading: var(--font-sans);
 
-  /* Compatibility Aliases mapped to Indigo + Navy + White tokens */
-  --ink: var(--indigo-600);
-  --hover-ink: var(--indigo-700);
-  --paper: var(--surface);
-  --canvas: var(--bg-page);
-  --panel: var(--surface-soft);
+  /* Semantic Aliases (strictly mapped to the 16 tokens above) */
+  --hover-ink: var(--ink-hover);
+  --panel: var(--slate-50);
   --text: var(--text-body);
-  --black: var(--text-heading);
-  --white: var(--surface);
-
-  --background: var(--bg-page);
-  --surface-inner: var(--surface-soft);
-  --primary: var(--indigo-600);
-  --primary-dark: var(--indigo-700);
-  --text-primary: var(--text-body);
-  --accent: var(--indigo-600);
-  --accent-soft: var(--indigo-50);
-  --accent-text: var(--indigo-600);
-  --inactive: var(--text-muted);
-  --success: var(--indigo-600);
-  --danger: var(--text-heading);
-  --danger-soft: var(--surface-soft);
-  --card-radius: var(--radius-panel);
-  --inner-radius: var(--radius-panel);
-  --button-radius: var(--radius-control);
-
-  --color-page-bg: var(--bg-page);
-  --color-surface: var(--surface);
-  --color-surface-secondary: var(--surface-soft);
-  --color-surface-blue: var(--indigo-50);
-  --color-nav-selected: var(--navy-700);
-  --color-table-header: var(--surface-soft);
-  --color-table-selected: var(--indigo-100);
-  --color-btn-light: var(--surface);
-  --color-btn-hover: var(--indigo-50);
-  --color-btn-secondary: var(--surface);
+  --surface: var(--paper);
+  --surface-soft: var(--slate-50);
+  --bg-page: var(--canvas);
+  --color-page-bg: var(--canvas);
+  --color-surface: var(--paper);
+  --color-surface-secondary: var(--slate-50);
   --color-border: var(--border);
-  --color-divider: var(--border);
   --color-heading: var(--text-heading);
   --color-body: var(--text-body);
   --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);
-  --color-icon: var(--text-secondary);
-  --color-chart-sales: var(--indigo-600);
-  --color-chart-purchase: var(--indigo-500);
-  --color-status-success: var(--indigo-600);
-  --color-status-warning: var(--text-heading);
-  --color-status-error: var(--text-heading);
-  --color-status-info: var(--indigo-600);
-
-  /* Sidebar Tokens */
-  --sidebar-bg: var(--navy-800);
-  --sidebar-border: var(--navy-900);
-  --sidebar-text: var(--on-navy-muted);
-  --sidebar-icon: var(--on-navy-muted);
-  --sidebar-icon-active: var(--on-navy);
-  --sidebar-active-bg: var(--navy-700);
-  --sidebar-hover-bg: var(--navy-700);
-  --sidebar-section-label: var(--on-navy-muted);
+  --color-primary: var(--ink);
+  --color-primary-dark: var(--ink-hover);
+  --color-accent: var(--slate-600);
+  --color-chart-sales: var(--ink);
+  --color-chart-purchase: var(--slate-600);
 }
 
 @theme {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --color-page-bg: var(--bg-page);
-  --color-surface: var(--surface);
-  --color-surface-secondary: var(--surface-soft);
+  --color-page-bg: var(--canvas);
+  --color-surface: var(--paper);
+  --color-surface-secondary: var(--slate-50);
   --color-border: var(--border);
   --color-heading: var(--text-heading);
   --color-body: var(--text-body);
   --color-muted: var(--text-muted);
-  --color-primary: var(--indigo-600);
-  --color-primary-dark: var(--indigo-700);
-  --color-accent: var(--indigo-600);
-  --color-chart-sales: var(--indigo-600);
-  --color-chart-purchase: var(--indigo-500);
+  --color-primary: var(--ink);
+  --color-primary-dark: var(--ink-hover);
+  --color-accent: var(--slate-600);
+  --color-chart-sales: var(--ink);
+  --color-chart-purchase: var(--slate-600);
 }
 
 /* ── Global Reset & Typography ────────────────────────────── */
 :root, html, body {
   font-family: var(--font-sans);
   color: var(--text-body);
-  background-color: var(--bg-page);
+  background-color: var(--canvas);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -147,13 +99,13 @@
 .font-jakarta,
 .font-sans,
 .font-macos {
-  font-family: var(--font-sans) !important;
+  font-family: var(--font-sans);
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  background-color: var(--bg-page);
+  background-color: var(--canvas);
   color: var(--text-body);
   font-family: var(--font-sans);
   font-size: 14px;
@@ -171,18 +123,28 @@ select {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Accessible Focus Ring (2px --indigo-600 outline, 2px offset) */
+/* Accessible Focus Ring (2px --slate-600 outline, 2px offset; white on dark sidebar) */
 :focus-visible {
-  outline: 2px solid var(--indigo-600);
+  outline: 2px solid var(--slate-600);
+  outline-offset: 2px;
+}
+
+aside :focus-visible,
+.sidebar-dark :focus-visible {
+  outline: 2px solid var(--on-ink);
   outline-offset: 2px;
 }
 
 /* Links */
-a.link-indigo {
-  color: var(--indigo-600);
+a.link-slate,
+.link-slate {
+  color: var(--slate-600);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
-a.link-indigo:hover {
+a.link-slate:hover,
+.link-slate:hover {
+  color: var(--slate-700);
   text-decoration: underline;
 }
 
@@ -191,10 +153,10 @@ a.link-indigo:hover {
   font-variant-numeric: tabular-nums;
 }
 
-/* Native Checkboxes & Radios: --indigo-600 when checked */
+/* Native Checkboxes & Radios: --ink when checked */
 input[type="checkbox"],
 input[type="radio"] {
-  accent-color: var(--indigo-600);
+  accent-color: var(--ink);
 }
 
 /* Custom Sleek Scrollbar */
@@ -283,10 +245,9 @@ th {
 .card-premium,
 .card-interactive,
 .kpi-card {
-  background: var(--surface);
+  background: var(--paper);
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-card);
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -300,27 +261,9 @@ th {
   padding: 1.25rem;
 }
 
-/* Featured Stat Card (used on at most 2-3 KPI cards per dashboard screen) */
-.card-featured {
-  background: var(--gradient-featured);
-  color: var(--on-navy);
-  border: 1px solid transparent;
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-card);
-}
-.card-featured h1,
-.card-featured h2,
-.card-featured h3,
-.card-featured h4,
-.card-featured .stat-value,
-.card-featured .kpi-number,
-.card-featured .kpi-amount {
-  color: var(--on-navy);
-}
-
 .card-inner,
 .inner-card {
-  background: var(--surface-soft);
+  background: var(--slate-50);
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
 }
@@ -328,19 +271,37 @@ th {
 .card-dark,
 .kpi-card.dark,
 .kpi-card-dark {
-  background: var(--navy-800);
-  color: var(--on-navy);
-  border: 1px solid var(--navy-800);
+  background: var(--ink);
+  color: var(--on-ink);
+  border: 1px solid var(--ink);
   border-radius: var(--radius-panel);
 }
 
 .shadow-fintech,
 .shadow-fintech-sm,
 .shadow-fintech-hover {
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
 }
 
-/* ── Buttons System (Indigo Primary, White+Border Secondary/Destructive) ── */
+.overlay-surface {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-overlay);
+}
+
+/* ── Icon Tiles ───────────────────────────────────────────── */
+.icon-tile {
+  background: var(--slate-50);
+  color: var(--slate-600);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Buttons System (Black Primary, White+Border Secondary/Destructive) ── */
 .btn,
 .btn-primary,
 .btn-secondary,
@@ -356,7 +317,7 @@ th {
   height: 38px;
   min-height: 38px;
   padding: 0 14px;
-  background: var(--surface);
+  background: var(--paper);
   color: var(--text-heading);
   font-size: 0.875rem;
   font-weight: 500;
@@ -376,7 +337,7 @@ th {
 .btn-warning:hover:not(:disabled),
 .btn-success:hover:not(:disabled),
 .btn-info:hover:not(:disabled) {
-  background: var(--indigo-50);
+  background: var(--slate-50);
   border-color: var(--border-strong);
   color: var(--text-heading);
 }
@@ -384,34 +345,24 @@ th {
 .btn-primary,
 .btn-accent,
 .btn-mint {
-  background: var(--indigo-600);
-  border-color: var(--indigo-600);
-  color: var(--on-navy);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
   font-weight: 600;
 }
 .btn-primary:hover:not(:disabled),
 .btn-accent:hover:not(:disabled),
 .btn-mint:hover:not(:disabled) {
-  background: var(--indigo-700);
-  border-color: var(--indigo-700);
-  color: var(--on-navy);
-}
-
-.btn-secondary,
-.btn-danger,
-.btn-warning,
-.btn-success,
-.btn-info {
-  background: var(--surface);
-  border-color: var(--border-strong);
-  color: var(--text-heading);
+  background: var(--ink-hover);
+  border-color: var(--ink-hover);
+  color: var(--on-ink);
 }
 
 .btn:disabled,
 .btn-primary:disabled,
 .btn-secondary:disabled,
 .btn-danger:disabled {
-  background: var(--surface-soft);
+  background: var(--slate-50);
   border-color: var(--border);
   color: var(--text-muted);
   cursor: not-allowed;
@@ -426,23 +377,22 @@ th {
   border-radius: var(--radius-control);
   padding: 0 12px;
   font-size: 0.875rem;
-  background: var(--surface);
+  background: var(--paper);
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
   color: var(--text-body);
 }
 .input-premium::placeholder {
   color: var(--text-muted);
 }
 .input-premium:focus {
-  border: 2px solid var(--indigo-600);
-  box-shadow: 0 0 0 3px var(--indigo-100);
+  border: 2px solid var(--ink);
 }
 .input-premium.input-error {
-  border: 2px solid var(--text-heading);
+  border: 2px solid var(--ink);
 }
 .input-premium:disabled {
-  background: var(--surface-soft);
+  background: var(--slate-50);
   color: var(--text-muted);
   border-color: var(--border);
   cursor: not-allowed;
@@ -453,8 +403,7 @@ th {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  background: var(--paper);
   overflow-x: auto;
 }
 
@@ -465,14 +414,14 @@ th {
   border-collapse: collapse;
 }
 .data-table thead tr {
-  background: var(--surface-soft);
+  background: var(--slate-50);
   border-bottom: 1px solid var(--border);
 }
 .data-table thead th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--surface-soft);
+  background: var(--slate-50);
   padding: 10px 14px;
   font-size: 0.75rem;
   font-weight: 600;
@@ -489,11 +438,11 @@ th {
   border-bottom: none;
 }
 .data-table tbody tr:hover {
-  background: var(--indigo-50);
+  background: var(--slate-50);
 }
 .data-table tbody tr.selected {
-  background: var(--indigo-100);
-  box-shadow: inset 3px 0 0 var(--indigo-600);
+  background: var(--slate-50);
+  box-shadow: inset 2px 0 0 var(--ink);
 }
 .data-table td {
   padding: 12px 14px;
@@ -502,33 +451,33 @@ th {
   font-weight: 400;
 }
 
-/* ── Tabs (2px Indigo Underline on Active) ────────────────── */
+/* ── Segment Tabs ─────────────────────────────────────────── */
 .seg-tabs {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 0 4px;
-  background: transparent;
-  border-bottom: 1px solid var(--border);
+  padding: 4px;
+  background: var(--slate-50);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
 }
 .seg-tab {
-  padding: 8px 12px;
-  border-radius: 0;
+  padding: 6px 12px;
+  border-radius: 4px;
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
-  border: none;
-  border-bottom: 2px solid transparent;
+  border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
 }
 .seg-tab:hover { color: var(--text-heading); }
 .seg-tab.active {
-  background: transparent;
-  color: var(--indigo-600);
-  border-bottom: 2px solid var(--indigo-600);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
   font-weight: 600;
 }
 
@@ -583,9 +532,9 @@ th {
   width: 3rem;
   height: 3rem;
   border-radius: var(--radius-panel);
-  background: var(--indigo-50);
-  color: var(--indigo-600);
-  border: 1px solid var(--border);
+  background: var(--slate-50);
+  color: var(--slate-600);
+  border: 1px solid var(--slate-200);
   display: grid;
   place-items: center;
   margin-bottom: 0.75rem;
@@ -608,11 +557,10 @@ th {
   flex-direction: column;
   justify-content: space-between;
   gap: 1rem;
-  background: var(--surface);
+  background: var(--paper);
   padding: 1rem 1.25rem;
   border-radius: var(--radius-panel);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
 }
 @media (min-width: 640px) {
   .page-header-card {
@@ -621,18 +569,18 @@ th {
   }
 }
 
-/* ── Standardized Skeleton Loader ─────────────────────────── */
+/* ── Standardized Skeleton Loader (Flat Cool Slate) ───────── */
 .skeleton {
-  background: var(--surface-soft);
-  animation: pulseSoft 1.6s ease-in-out infinite;
+  background: var(--slate-50);
+  animation: pulseFlat 1.5s ease-in-out infinite;
   border-radius: var(--radius-control);
 }
-@keyframes pulseSoft {
+@keyframes pulseFlat {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.55; }
 }
 
-/* ── Alert Boxes (White + 3px Navy Left Bar) ──────────────── */
+/* ── Colourless Alert Boxes (3px --ink left bar) ──────────── */
 .alert-box {
   display: flex;
   align-items: flex-start;
@@ -641,16 +589,15 @@ th {
   border-radius: var(--radius-panel);
   font-size: 0.875rem;
   line-height: 1.45;
-  background: var(--surface);
+  background: var(--paper);
   color: var(--text-body);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--navy-800);
-  box-shadow: var(--shadow-card);
+  border-left: 3px solid var(--ink);
 }
-.alert-info    { border-left: 3px solid var(--indigo-600); }
-.alert-success { border-left: 3px solid var(--indigo-600); color: var(--text-heading); }
-.alert-warning { border-left: 3px solid var(--navy-800); color: var(--text-heading); }
-.alert-danger  { border-left: 3px solid var(--navy-800); color: var(--text-heading); }
+.alert-info    { border-left: 3px solid var(--slate-600); }
+.alert-success { border-left: 3px solid var(--slate-600); color: var(--text-heading); }
+.alert-warning { border-left: 3px solid var(--ink); color: var(--text-heading); }
+.alert-danger  { border-left: 3px solid var(--ink); color: var(--text-heading); }
 
 /* ── Reduced Motion ───────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -662,7 +609,7 @@ th {
   }
 }
 
-/* ── Print Styles (Readable Black & White) ────────────────── */
+/* ── Print Styles ─────────────────────────────────────────── */
 @media print {
   aside,
   header,
@@ -676,7 +623,7 @@ th {
   }
   body, html {
     background: #FFFFFF !important;
-    color: #1F2340 !important;
+    color: #0A0A0A !important;
     height: auto !important;
     min-height: auto !important;
     overflow: visible !important;
@@ -734,26 +681,26 @@ html, body {
 html,
 body,
 #root {
-  background: var(--bg-page);
+  background: var(--canvas);
   color: var(--text-body);
 }
 
 main,
 .app-main,
 .page-content {
-  background: var(--bg-page);
+  background: var(--canvas);
 }
 
 .dark,
 .dark body,
 .dark #root {
-  background-color: var(--bg-page);
+  background-color: var(--canvas);
   color: var(--text-body);
 }
 
 ::selection {
-  background: var(--indigo-600);
-  color: var(--on-navy);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 @keyframes scanLaser {

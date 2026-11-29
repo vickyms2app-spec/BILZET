@@ -623,18 +623,18 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex bg-[var(--bg-page)] text-[var(--text-heading)] antialiased font-sans">
+    <div className="h-screen w-screen overflow-hidden flex bg-[var(--canvas)] text-[var(--ink)] antialiased font-sans">
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DESKTOP & TABLET SIDEBAR (Light Surface + Green Accent)
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <aside
-        className={`h-full shrink-0 hidden md:flex flex-col transition-all duration-200 ease-in-out z-30 select-none bg-[var(--navy-800)] text-[var(--on-navy)] border-r border-[var(--navy-900)] ${
+        className={`sidebar-dark h-full shrink-0 hidden md:flex flex-col transition-all duration-200 ease-in-out z-30 select-none bg-[var(--ink)] text-[var(--on-ink)] border-r border-[var(--ink-hover)] ${
           sidebarOpen ? "w-[256px]" : "w-[68px]"
         }`}
       >
         {/* Brand Header */}
         <div
-          className={`flex items-center h-16 px-4 border-b border-[var(--navy-900)] shrink-0 ${
+          className={`flex items-center h-16 px-4 border-b border-[var(--ink-hover)] shrink-0 ${
             sidebarOpen ? "justify-between" : "justify-center"
           }`}
         >
@@ -643,7 +643,7 @@ export default function Layout({ children }) {
             <button
               type="button"
               onClick={toggleSidebar}
-              className="text-[var(--on-navy-muted)] hover:text-[var(--on-navy)] p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--navy-700)] transition duration-150 cursor-pointer"
+              className="text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--ink-hover)] transition duration-150 cursor-pointer"
               title="Collapse Sidebar"
               aria-label="Collapse Sidebar"
             >
@@ -659,31 +659,31 @@ export default function Layout({ children }) {
               <div className="space-y-1.5">
                 <NavLink
                   to="/ca-portal/dashboard"
-                  className="w-full flex items-center justify-between px-3.5 py-2 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--on-navy)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] transition-colors group"
+                  className="w-full flex items-center justify-between px-3.5 py-2 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--slate-50)] transition-colors group"
                 >
                   <div className="flex items-center gap-2">
-                    <ShieldCheck size={16} className="text-[var(--on-navy)] shrink-0" />
+                    <ShieldCheck size={16} className="text-[var(--ink)] shrink-0" />
                     <span>CA Audit Suite</span>
                   </div>
                 </NavLink>
                 <NavLink
                   to="/dashboard"
-                  className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2 text-xs font-medium text-[var(--on-navy-muted)] hover:text-[var(--on-navy)] bg-[var(--navy-900)] hover:bg-[var(--navy-700)] rounded-[var(--radius-control)] transition border border-[var(--navy-700)]"
+                  className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2 text-xs font-medium text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] bg-[var(--ink-hover)] rounded-[var(--radius-control)] transition border border-[var(--ink-hover)]"
                 >
-                  <ArrowRightLeft size={12} className="text-[var(--on-navy-muted)]" />
+                  <ArrowRightLeft size={12} className="text-[var(--on-ink-muted)]" />
                   <span>Exit to Shop Dashboard</span>
                 </NavLink>
               </div>
             ) : (
               <NavLink
                 to="/billing"
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--on-navy)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] transition-colors group"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--slate-50)] transition-colors group"
               >
                 <div className="flex items-center gap-2">
-                  <Plus size={16} className="text-[var(--on-navy)] shrink-0" />
+                  <Plus size={16} className="text-[var(--ink)] shrink-0" />
                   <span>New Bill</span>
                 </div>
-                <span className="text-[10px] font-mono tracking-wide text-[var(--on-navy-muted)]">
+                <span className="text-[10px] font-mono tracking-wide text-[var(--text-secondary)]">
                   F2
                 </span>
               </NavLink>
@@ -696,14 +696,14 @@ export default function Layout({ children }) {
                 <NavLink
                   to="/ca-portal/dashboard"
                   title="CA Audit Suite"
-                  className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-navy)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] transition-colors"
+                  className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--slate-50)] transition-colors"
                 >
                   <ShieldCheck size={18} />
                 </NavLink>
                 <NavLink
                   to="/dashboard"
                   title="Exit to Shop Dashboard"
-                  className="w-10 h-8 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-navy-muted)] hover:text-[var(--on-navy)] bg-[var(--navy-900)] hover:bg-[var(--navy-700)] border border-[var(--navy-700)] transition-colors"
+                  className="w-10 h-8 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] bg-[var(--ink-hover)] transition-colors"
                 >
                   <ArrowRightLeft size={14} />
                 </NavLink>
@@ -712,7 +712,7 @@ export default function Layout({ children }) {
               <NavLink
                 to="/billing"
                 title="New Bill (F2)"
-                className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-navy)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] transition-colors"
+                className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--slate-50)] transition-colors"
               >
                 <Plus size={18} />
               </NavLink>
@@ -734,16 +734,16 @@ export default function Layout({ children }) {
                     key={item.path}
                     to={item.path}
                     title={!sidebarOpen ? item.label : undefined}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-medium transition-colors duration-150 relative group ${
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs transition-colors duration-150 relative group ${
                       isActive
-                        ? "bg-[var(--navy-700)] text-[var(--on-navy)] font-bold border-l-[3px] border-[var(--on-navy)]"
-                        : "text-[var(--on-navy-muted)] hover:text-[var(--on-navy)] hover:bg-[var(--navy-700)]/60"
+                        ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                        : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                     } ${!sidebarOpen ? "justify-center px-0 py-2.5 border-l-0" : ""}`}
                   >
                     <Icon
                       size={16}
                       className={`shrink-0 transition-colors duration-150 ${
-                        isActive ? "text-[var(--on-navy)]" : "text-[var(--on-navy-muted)] group-hover:text-[var(--on-navy)]"
+                        isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)] group-hover:text-[var(--on-ink)]"
                       }`}
                       strokeWidth={isActive ? 2.2 : 1.8}
                     />
@@ -754,7 +754,7 @@ export default function Layout({ children }) {
             </nav>
 
             {/* Bottom navigation */}
-            <div className="pt-2.5 border-t border-[var(--navy-900)] mt-auto space-y-0.5 shrink-0">
+            <div className="pt-2.5 border-t border-[var(--ink-hover)] mt-auto space-y-0.5 shrink-0">
               {caBottomNavItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = isCaItemActive(item.path);
@@ -764,16 +764,16 @@ export default function Layout({ children }) {
                     key={item.path}
                     to={item.path}
                     title={!sidebarOpen ? item.label : undefined}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-medium transition-colors duration-150 relative group ${
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs transition-colors duration-150 relative group ${
                       isActive
-                        ? "bg-[var(--navy-700)] text-[var(--on-navy)] font-bold border-l-[3px] border-[var(--on-navy)]"
-                        : "text-[var(--on-navy-muted)] hover:text-[var(--on-navy)] hover:bg-[var(--navy-700)]/60"
+                        ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                        : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                     } ${!sidebarOpen ? "justify-center px-0 py-2.5 border-l-0" : ""}`}
                   >
                     <Icon
                       size={16}
                       className={`shrink-0 transition-colors duration-150 ${
-                        isActive ? "text-[var(--on-navy)]" : "text-[var(--on-navy-muted)] group-hover:text-[var(--on-navy)]"
+                        isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)] group-hover:text-[var(--on-ink)]"
                       }`}
                       strokeWidth={isActive ? 2.2 : 1.8}
                     />
@@ -793,18 +793,18 @@ export default function Layout({ children }) {
                   {sidebarOpen ? (
                     <button
                       onClick={() => toggleSection(section.key)}
-                      className="w-full flex items-center justify-between px-3 pt-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--on-navy-muted)] hover:text-[var(--on-navy)] transition cursor-pointer"
+                      className="w-full flex items-center justify-between px-3 pt-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] transition cursor-pointer"
                     >
                       <span className="truncate">{section.title}</span>
                       <ChevronDown
                         size={12}
-                        className={`text-[var(--on-navy-muted)] transition-transform duration-200 ${
+                        className={`text-[var(--on-ink-muted)] transition-transform duration-200 ${
                           isSectionCollapsed ? "-rotate-90" : ""
                         }`}
                       />
                     </button>
                   ) : (
-                    sIdx > 0 && <div className="mx-3 my-1.5 border-t border-[var(--navy-900)]" />
+                    sIdx > 0 && <div className="mx-3 my-1.5 border-t border-[var(--ink-hover)]" />
                   )}
 
                   {(!isSectionCollapsed || !sidebarOpen) && (
@@ -828,14 +828,14 @@ export default function Layout({ children }) {
                             title={!sidebarOpen ? item.label : undefined}
                             className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs transition-colors duration-150 relative group ${
                               isActive
-                                ? "bg-[var(--navy-700)] text-[var(--on-navy)] font-bold border-l-[3px] border-[var(--on-navy)]"
-                                : "text-[var(--on-navy-muted)] font-medium hover:text-[var(--on-navy)] hover:bg-[var(--navy-700)]/60"
+                                ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                                : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                             } ${!sidebarOpen ? "justify-center px-0 py-2.5 border-l-0" : ""}`}
                           >
                             <Icon
                               size={16}
                               className={`shrink-0 transition-colors duration-150 ${
-                                isActive ? "text-[var(--on-navy)]" : "text-[var(--on-navy-muted)] group-hover:text-[var(--on-navy)]"
+                                isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)] group-hover:text-[var(--on-ink)]"
                               }`}
                               strokeWidth={isActive ? 2.2 : 1.8}
                             />
@@ -853,15 +853,15 @@ export default function Layout({ children }) {
 
         {/* Admin Console & Vault — Only Bottom Item for non-CA */}
         {isAuthorizedAdmin && !isCA && (
-          <div className="p-2.5 border-t border-[var(--navy-900)] shrink-0">
+          <div className="p-2.5 border-t border-[var(--ink-hover)] shrink-0">
             {sidebarOpen ? (
               <NavLink
                 to="/admin"
                 className={({ isActive }) =>
-                  `flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-medium transition-colors duration-150 ${
+                  `flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs transition-colors duration-150 ${
                     isActive || location.pathname === "/app-admin"
-                      ? "bg-[var(--navy-700)] text-[var(--on-navy)] font-bold border-l-[3px] border-[var(--on-navy)]"
-                      : "text-[var(--on-navy-muted)] hover:text-[var(--on-navy)] hover:bg-[var(--navy-700)]/60"
+                      ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                      : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                   }`
                 }
               >
@@ -869,8 +869,8 @@ export default function Layout({ children }) {
                   size={16}
                   className={`shrink-0 transition-colors duration-150 ${
                     location.pathname === "/admin" || location.pathname === "/app-admin"
-                      ? "text-[var(--on-navy)]"
-                      : "text-[var(--on-navy-muted)]"
+                      ? "text-[var(--on-ink)]"
+                      : "text-[var(--on-ink-muted)]"
                   }`}
                 />
                 <span className="truncate">Admin Console &amp; Vault</span>
@@ -883,14 +883,14 @@ export default function Layout({ children }) {
                   className={({ isActive }) =>
                     `w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center transition-colors duration-150 ${
                       isActive || location.pathname === "/app-admin"
-                        ? "bg-[var(--surface-soft)] text-[var(--text-heading)]"
-                        : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)]"
+                        ? "bg-[var(--ink-hover)] text-[var(--on-ink)]"
+                        : "text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                     }`
                   }
                 >
                   <Shield size={18} />
                 </NavLink>
-                <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--indigo-600)] text-[var(--surface)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
+                <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--ink)] text-[var(--on-ink)] border border-[var(--ink-hover)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
                   Admin Console &amp; Vault
                 </div>
               </div>
@@ -905,17 +905,17 @@ export default function Layout({ children }) {
       {mobileDrawer && (
         <div className="fixed inset-0 z-50 md:hidden flex">
           <div
-            className="fixed inset-0 bg-[var(--indigo-600)]/60 backdrop-blur-[2px] animate-in fade-in duration-200"
+            className="fixed inset-0 bg-[var(--ink)]/60 backdrop-blur-[2px] animate-in fade-in duration-200"
             onClick={() => setMobileDrawer(false)}
           />
           <div
-            className="relative w-72 max-w-[85vw] h-full flex flex-col z-10 p-4 overflow-y-auto animate-in slide-in-from-left duration-200 shadow-[var(--shadow-overlay)] bg-[var(--navy-800)] text-[var(--on-navy)] border-r border-[var(--navy-900)]"
+            className="sidebar-dark relative w-72 max-w-[85vw] h-full flex flex-col z-10 p-4 overflow-y-auto animate-in slide-in-from-left duration-200 shadow-[var(--shadow-overlay)] bg-[var(--ink)] text-[var(--on-ink)] border-r border-[var(--ink-hover)]"
           >
-            <div className="flex items-center justify-between pb-3.5 border-b border-[var(--navy-900)]">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[var(--ink-hover)]">
               <Logo variant="full" theme="dark" size="md" />
               <button
                 onClick={() => setMobileDrawer(false)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--on-navy-muted)] hover:text-[var(--on-navy)] rounded-[var(--radius-control)] hover:bg-[var(--navy-700)] transition cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] rounded-[var(--radius-control)] hover:bg-[var(--ink-hover)] transition cursor-pointer"
                 aria-label="Close Navigation"
               >
                 <X size={18} />
@@ -925,16 +925,16 @@ export default function Layout({ children }) {
             <div className="pt-3 pb-2 shrink-0">
               {isCA ? (
                 <div className="space-y-1.5">
-                  <div className="w-full flex items-center justify-between px-3 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--text-heading)] bg-[var(--bg-page)] border border-[var(--border)]">
+                  <div className="w-full flex items-center justify-between px-3 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--ink)] bg-[var(--paper)]">
                     <div className="flex items-center gap-2">
-                      <ShieldCheck size={16} className="text-[var(--text-heading)] shrink-0" />
+                      <ShieldCheck size={16} className="text-[var(--ink)] shrink-0" />
                       <span>CA Audit Suite</span>
                     </div>
                   </div>
                   <NavLink
                     to="/dashboard"
                     onClick={() => setMobileDrawer(false)}
-                    className="w-full min-h-[44px] flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--indigo-600)] bg-[var(--surface)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition border border-[var(--border)]"
+                    className="w-full min-h-[44px] flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] bg-[var(--ink-hover)] rounded-[var(--radius-control)] transition"
                   >
                     <ArrowRightLeft size={13} />
                     <span>Exit to Shop Dashboard</span>
@@ -963,15 +963,15 @@ export default function Layout({ children }) {
                         key={item.path}
                         to={item.path}
                         onClick={() => setMobileDrawer(false)}
-                        className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs font-medium transition-colors ${
+                        className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs transition-colors ${
                           isActive
-                            ? "bg-[var(--surface-soft)] text-[var(--indigo-700)] font-semibold"
-                            : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)]"
+                            ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                            : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                         }`}
                       >
                         <Icon
                           size={16}
-                          className={isActive ? "text-[var(--text-heading)]" : "text-[var(--text-secondary)]"}
+                          className={isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)]"}
                           strokeWidth={isActive ? 2.2 : 1.8}
                         />
                         <span>{item.label}</span>
@@ -980,7 +980,7 @@ export default function Layout({ children }) {
                   })}
                 </nav>
 
-                <div className="pt-2.5 border-t border-[var(--border)] mt-auto space-y-0.5">
+                <div className="pt-2.5 border-t border-[var(--ink-hover)] mt-auto space-y-0.5">
                   {caBottomNavItems.map((item) => {
                     const Icon = item.icon;
                     const isActive = isCaItemActive(item.path);
@@ -990,15 +990,15 @@ export default function Layout({ children }) {
                         key={item.path}
                         to={item.path}
                         onClick={() => setMobileDrawer(false)}
-                        className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs font-medium transition-colors ${
+                        className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs transition-colors ${
                           isActive
-                            ? "bg-[var(--surface-soft)] text-[var(--indigo-700)] font-semibold"
-                            : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)]"
+                            ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                            : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                         }`}
                       >
                         <Icon
                           size={16}
-                          className={isActive ? "text-[var(--text-heading)]" : "text-[var(--text-secondary)]"}
+                          className={isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)]"}
                           strokeWidth={isActive ? 2.2 : 1.8}
                         />
                         <span>{item.label}</span>
@@ -1011,7 +1011,7 @@ export default function Layout({ children }) {
               <nav className="flex-1 overflow-y-auto py-2 space-y-1.5">
                 {displayedNavSections.map((section) => (
                   <div key={section.title} className="space-y-0.5">
-                    <div className="px-2.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    <div className="px-2.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--on-ink-muted)]">
                       {section.title}
                     </div>
                     {section.items.map((item) => {
@@ -1025,15 +1025,15 @@ export default function Layout({ children }) {
                           key={item.path}
                           to={item.path}
                           onClick={() => setMobileDrawer(false)}
-                          className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs font-medium transition-colors ${
+                          className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs transition-colors ${
                             isActive
-                              ? "bg-[var(--navy-700)] text-[var(--on-navy)] font-bold border-l-[3px] border-[var(--on-navy)]"
-                              : "text-[var(--on-navy-muted)] hover:text-[var(--on-navy)] hover:bg-[var(--navy-700)]/60"
+                              ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                              : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                           }`}
                         >
                           <Icon
                             size={16}
-                            className={isActive ? "text-[var(--on-navy)]" : "text-[var(--on-navy-muted)]"}
+                            className={isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)]"}
                             strokeWidth={isActive ? 2.2 : 1.8}
                           />
                           <span>{item.label}</span>
@@ -1046,14 +1046,14 @@ export default function Layout({ children }) {
             )}
 
             {/* User Profile Summary & Actions at bottom of Mobile Drawer */}
-            <div className="pt-2.5 border-t border-[var(--border)] shrink-0 space-y-2">
-              <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)]">
-                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--indigo-600)] text-[var(--surface)] font-semibold text-xs flex items-center justify-center shrink-0">
+            <div className="pt-2.5 border-t border-[var(--ink-hover)] shrink-0 space-y-2">
+              <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] bg-[var(--ink-hover)]">
+                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--ink)] font-semibold text-xs flex items-center justify-center shrink-0">
                   {userInitials}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-[var(--text-heading)] truncate">{displayName}</p>
-                  <p className="text-[11px] text-[var(--text-secondary)] truncate">{displayRole}</p>
+                  <p className="text-xs font-semibold text-[var(--on-ink)] truncate">{displayName}</p>
+                  <p className="text-[11px] text-[var(--on-ink-muted)] truncate">{displayRole}</p>
                 </div>
               </div>
 
@@ -1062,14 +1062,14 @@ export default function Layout({ children }) {
                   to="/admin"
                   onClick={() => setMobileDrawer(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs font-medium transition-colors ${
+                    `flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs transition-colors ${
                       isActive || location.pathname === "/app-admin"
-                        ? "bg-[var(--surface-soft)] text-[var(--indigo-700)] font-semibold"
-                        : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)]"
+                        ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                        : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                     }`
                   }
                 >
-                  <Shield size={15} className={location.pathname === "/admin" || location.pathname === "/app-admin" ? "text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} />
+                  <Shield size={15} className={location.pathname === "/admin" || location.pathname === "/app-admin" ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)]"} />
                   <span>Admin Console &amp; Vault</span>
                 </NavLink>
               )}
@@ -1080,7 +1080,7 @@ export default function Layout({ children }) {
                   setMobileDrawer(false);
                   handleLogout();
                 }}
-                className="w-full min-h-[44px] flex items-center gap-2.5 px-3 rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer"
+                className="w-full min-h-[44px] flex items-center gap-2.5 px-3 rounded-[var(--radius-control)] text-xs font-semibold text-[var(--on-ink)] hover:bg-[var(--ink-hover)] transition cursor-pointer"
               >
                 <LogOut size={15} />
                 <span>Log Out</span>
@@ -1095,14 +1095,14 @@ export default function Layout({ children }) {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
         {/* â”€â”€ Top Header Bar â”€â”€ */}
-        <header className="h-16 shrink-0 bg-[var(--surface)] border-b border-[var(--border)] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 z-20 max-w-full">
+        <header className="h-16 shrink-0 bg-[var(--paper)] border-b border-[var(--border)] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 z-20 max-w-full">
           {/* Left: Mobile trigger & Global Search with Ctrl+K */}
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0 md:flex-1 md:max-w-md">
             {/* Mobile Navigation Drawer Toggle (44x44 touch target) */}
             <button
               type="button"
               onClick={() => setMobileDrawer(true)}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[var(--radius-control)] text-[var(--text-heading)] bg-[var(--surface)] hover:bg-[var(--bg-page)] border border-[var(--border)] transition-colors cursor-pointer shrink-0"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[var(--radius-control)] text-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--canvas)] border border-[var(--border)] transition-colors cursor-pointer shrink-0"
               title="Open Navigation"
               aria-label="Open Navigation"
             >
@@ -1118,7 +1118,7 @@ export default function Layout({ children }) {
             <button
               type="button"
               onClick={toggleSidebar}
-              className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-[var(--radius-control)] text-[var(--text-heading)] bg-[var(--surface)] hover:bg-[var(--bg-page)] border border-[var(--border)] transition-colors cursor-pointer shrink-0"
+              className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-[var(--radius-control)] text-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--canvas)] border border-[var(--border)] transition-colors cursor-pointer shrink-0"
               title={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
               aria-label={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
             >
@@ -1127,7 +1127,7 @@ export default function Layout({ children }) {
 
             {/* Compact Global Search Bar with Ctrl+K (Desktop) */}
             <div className="hidden md:block relative w-full">
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] w-full focus-within:bg-[var(--surface)] focus-within:border-[var(--indigo-600)] focus-within:ring-2 focus-within:ring-[var(--surface-soft)] transition">
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] w-full focus-within:bg-[var(--paper)] focus-within:border-[var(--ink)] focus-within:ring-2 focus-within:ring-[var(--slate-50)] transition">
                 <Search size={14} className="text-[var(--text-muted)] shrink-0" />
                 <input
                   ref={searchInputRef}
@@ -1138,7 +1138,7 @@ export default function Layout({ children }) {
                     if (searchQuery.trim()) setSearchOpen(true);
                   }}
                   placeholder="Search customers, products, bills..."
-                  className="bg-transparent outline-none w-full text-[var(--text-heading)] text-xs placeholder:text-[var(--text-muted)] font-normal"
+                  className="bg-transparent outline-none w-full text-[var(--ink)] text-xs placeholder:text-[var(--text-muted)] font-normal"
                 />
                 {searchQuery ? (
                   <button
@@ -1147,13 +1147,13 @@ export default function Layout({ children }) {
                       setSearchQuery("");
                       setSearchOpen(false);
                     }}
-                    className="text-[var(--text-secondary)] hover:text-[var(--indigo-600)] p-0.5 cursor-pointer"
+                    className="text-[var(--text-secondary)] hover:text-[var(--ink)] p-0.5 cursor-pointer"
                     aria-label="Clear search"
                   >
                     <X size={13} />
                   </button>
                 ) : (
-                  <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-[var(--text-secondary)] bg-[var(--surface)] border border-[var(--border)] rounded shrink-0 select-none">
+                  <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-[var(--text-secondary)] bg-[var(--paper)] border border-[var(--border)] rounded shrink-0 select-none">
                     Ctrl K
                   </kbd>
                 )}
@@ -1166,10 +1166,10 @@ export default function Layout({ children }) {
                     className="fixed inset-0 z-30"
                     onClick={() => setSearchOpen(false)}
                   />
-                  <div className="absolute left-0 right-0 mt-2 bg-[var(--surface)] rounded-[var(--radius-panel)] p-3 shadow-[var(--shadow-overlay)] border border-[var(--border)] z-40 max-h-[80vh] overflow-y-auto animate-in fade-in zoom-in-95">
+                  <div className="absolute left-0 right-0 mt-2 bg-[var(--paper)] rounded-[var(--radius-panel)] p-3 shadow-[var(--shadow-overlay)] border border-[var(--border)] z-40 max-h-[80vh] overflow-y-auto animate-in fade-in zoom-in-95">
                     {searchLoading ? (
                       <div className="py-6 text-center text-xs text-[var(--text-secondary)] flex items-center justify-center gap-2">
-                        <RefreshCw size={14} className="animate-spin text-[var(--text-heading)]" />
+                        <RefreshCw size={14} className="animate-spin text-[var(--ink)]" />
                         <span>Searching records…</span>
                       </div>
                     ) : (
@@ -1188,18 +1188,18 @@ export default function Layout({ children }) {
                                     setSearchOpen(false);
                                     nav(`/customers`);
                                   }}
-                                  className="flex items-center justify-between p-2 rounded-[var(--radius-control)] hover:bg-[var(--bg-page)] cursor-pointer transition text-xs"
+                                  className="flex items-center justify-between p-2 rounded-[var(--radius-control)] hover:bg-[var(--canvas)] cursor-pointer transition text-xs"
                                 >
                                   <div className="flex items-center gap-2">
-                                    <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center font-semibold text-xs">
+                                    <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center font-semibold text-xs">
                                       {c.name?.[0] || "C"}
                                     </div>
                                     <div>
-                                      <p className="font-semibold text-[var(--text-heading)]">{c.name}</p>
+                                      <p className="font-semibold text-[var(--ink)]">{c.name}</p>
                                       <p className="text-[11px] text-[var(--text-secondary)]">{c.phone || "No phone"}</p>
                                     </div>
                                   </div>
-                                  <span className="text-xs font-medium tabular-nums text-[var(--text-heading)]">
+                                  <span className="text-xs font-medium tabular-nums text-[var(--ink)]">
                                     ₹{Number(c.balance || 0).toLocaleString("en-IN")}
                                   </span>
                                 </div>
@@ -1222,18 +1222,18 @@ export default function Layout({ children }) {
                                     setSearchOpen(false);
                                     nav(`/products`);
                                   }}
-                                  className="flex items-center justify-between p-2 rounded-[var(--radius-control)] hover:bg-[var(--bg-page)] cursor-pointer transition text-xs"
+                                  className="flex items-center justify-between p-2 rounded-[var(--radius-control)] hover:bg-[var(--canvas)] cursor-pointer transition text-xs"
                                 >
                                   <div className="flex items-center gap-2">
-                                    <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center">
+                                    <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center">
                                       <Package size={14} />
                                     </div>
                                     <div>
-                                      <p className="font-semibold text-[var(--text-heading)]">{p.name}</p>
+                                      <p className="font-semibold text-[var(--ink)]">{p.name}</p>
                                       <p className="text-[11px] text-[var(--text-secondary)]">Stock: {p.stock ?? 0} {p.unit || ""}</p>
                                     </div>
                                   </div>
-                                  <span className="text-xs font-medium tabular-nums text-[var(--text-heading)]">
+                                  <span className="text-xs font-medium tabular-nums text-[var(--ink)]">
                                     ₹{p.sellingPrice}
                                   </span>
                                 </div>
@@ -1256,18 +1256,18 @@ export default function Layout({ children }) {
                                     setSearchOpen(false);
                                     nav(`/invoices`);
                                   }}
-                                  className="flex items-center justify-between p-2 rounded-[var(--radius-control)] hover:bg-[var(--bg-page)] cursor-pointer transition text-xs"
+                                  className="flex items-center justify-between p-2 rounded-[var(--radius-control)] hover:bg-[var(--canvas)] cursor-pointer transition text-xs"
                                 >
                                   <div className="flex items-center gap-2">
-                                    <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center font-mono text-[9px] font-bold">
+                                    <div className="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center font-mono text-[9px] font-bold">
                                       INV
                                     </div>
                                     <div>
-                                      <p className="font-semibold text-[var(--text-heading)]">{inv.invoiceNumber}</p>
+                                      <p className="font-semibold text-[var(--ink)]">{inv.invoiceNumber}</p>
                                       <p className="text-[11px] text-[var(--text-secondary)]">{inv.customer?.name || "Walk-in"}</p>
                                     </div>
                                   </div>
-                                  <span className="text-xs font-medium tabular-nums text-[var(--text-heading)]">
+                                  <span className="text-xs font-medium tabular-nums text-[var(--ink)]">
                                     ₹{Number(inv.grandTotal || 0).toLocaleString("en-IN")}
                                   </span>
                                 </div>
@@ -1303,17 +1303,17 @@ export default function Layout({ children }) {
             {/* Online Status */}
             {connStatus === "online" ? (
               <div className="hidden lg:flex items-center gap-1.5 text-xs text-[var(--text-secondary)] select-none px-1">
-                <span className="w-2 h-2 rounded-full bg-[var(--indigo-600)] shrink-0" />
-                <span className="text-xs font-medium text-[var(--text-heading)]">Online</span>
+                <span className="w-2 h-2 rounded-full bg-[var(--ink)] shrink-0" />
+                <span className="text-xs font-medium text-[var(--ink)]">Online</span>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={checkConnection}
-                className="hidden lg:flex items-center gap-1.5 text-xs text-[var(--text-heading)] hover:underline px-1 cursor-pointer"
+                className="hidden lg:flex items-center gap-1.5 text-xs text-[var(--ink)] hover:underline px-1 cursor-pointer"
                 title="Click to retry server connection"
               >
-                <span className="w-2 h-2 rounded-full bg-[var(--indigo-600)] animate-ping shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[var(--ink)] animate-ping shrink-0" />
                 <span className="text-xs font-medium">Offline (Retry)</span>
               </button>
             )}
@@ -1326,7 +1326,7 @@ export default function Layout({ children }) {
               <button
                 type="button"
                 onClick={() => setHelpOpen(!helpOpen)}
-                className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--bg-page)] border border-[var(--border)] text-[var(--text-heading)] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] border border-[var(--border)] text-[var(--ink)] flex items-center justify-center transition-colors cursor-pointer"
                 title="Help & Support"
                 aria-label="Help & Support"
               >
@@ -1334,9 +1334,9 @@ export default function Layout({ children }) {
               </button>
 
               {helpOpen && (
-                <div className="absolute right-0 mt-2 w-64 bg-[var(--surface)] rounded-[var(--radius-panel)] p-2.5 shadow-[var(--shadow-overlay)] border border-[var(--border)] z-50 animate-in fade-in zoom-in-95 text-xs">
+                <div className="absolute right-0 mt-2 w-64 bg-[var(--paper)] rounded-[var(--radius-panel)] p-2.5 shadow-[var(--shadow-overlay)] border border-[var(--border)] z-50 animate-in fade-in zoom-in-95 text-xs">
                   <div className="px-2 py-1.5 border-b border-[var(--border)] mb-1.5">
-                    <p className="font-semibold text-[var(--text-heading)]">Help & GST Support</p>
+                    <p className="font-semibold text-[var(--ink)]">Help & GST Support</p>
                     <p className="text-[11px] text-[var(--text-secondary)]">BILZET Business Assistance</p>
                   </div>
                   <div className="space-y-1">
@@ -1344,9 +1344,9 @@ export default function Layout({ children }) {
                       href="https://wa.me/919876543210"
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] text-[var(--text-heading)] hover:bg-[var(--bg-page)] transition font-medium"
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] text-[var(--ink)] hover:bg-[var(--canvas)] transition font-medium"
                     >
-                      <MessageSquare size={14} className="text-[var(--text-heading)]" />
+                      <MessageSquare size={14} className="text-[var(--ink)]" />
                       <div>
                         <p className="leading-tight font-semibold">WhatsApp GST Helpline</p>
                         <p className="text-[11px] text-[var(--text-secondary)]">+91 98765 43210</p>
@@ -1358,9 +1358,9 @@ export default function Layout({ children }) {
                         setHelpOpen(false);
                         setShowShortcutsModal(true);
                       }}
-                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] text-[var(--text-heading)] hover:bg-[var(--bg-page)] transition font-medium text-left cursor-pointer"
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] text-[var(--ink)] hover:bg-[var(--canvas)] transition font-medium text-left cursor-pointer"
                     >
-                      <Keyboard size={14} className="text-[var(--text-heading)]" />
+                      <Keyboard size={14} className="text-[var(--ink)]" />
                       <div>
                         <p className="leading-tight font-semibold">Keyboard Shortcuts Guide</p>
                         <p className="text-[11px] text-[var(--text-secondary)]">Press Ctrl + / or ?</p>
@@ -1369,7 +1369,7 @@ export default function Layout({ children }) {
                     <NavLink
                       to="/support"
                       onClick={() => setHelpOpen(false)}
-                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] text-[var(--text-heading)] hover:bg-[var(--bg-page)] transition font-medium"
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-[var(--radius-control)] text-[var(--ink)] hover:bg-[var(--canvas)] transition font-medium"
                     >
                       <LifeBuoy size={14} className="text-[var(--text-secondary)]" />
                       <div>
@@ -1386,7 +1386,7 @@ export default function Layout({ children }) {
             <button
               type="button"
               onClick={() => setShowShortcutsModal(true)}
-              className="hidden lg:inline-flex w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--bg-page)] border border-[var(--border)] text-[var(--text-heading)] items-center justify-center transition-colors cursor-pointer"
+              className="hidden lg:inline-flex w-9 h-9 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] border border-[var(--border)] text-[var(--ink)] items-center justify-center transition-colors cursor-pointer"
               title="Keyboard Shortcuts (Ctrl + / or ?)"
               aria-label="Keyboard Shortcuts"
             >
@@ -1396,17 +1396,17 @@ export default function Layout({ children }) {
             {/* Subscription Plan Label (Desktop only) */}
             <div className="hidden md:flex items-center">
               {isPremium ? (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-heading)] shrink-0">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)] shrink-0">
                   <span>Premium</span>
                 </span>
               ) : isProOrHigher ? (
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-heading)]">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)]">
                     <span>Pro</span>
                   </span>
                   <NavLink
                     to="/plans?tier=PREMIUM&redirect=/dashboard"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-[var(--surface)] text-xs font-semibold transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
                     title="Upgrade to Premium"
                   >
                     <Crown size={12} />
@@ -1420,7 +1420,7 @@ export default function Layout({ children }) {
                   </span>
                   <NavLink
                     to="/plans?tier=PRO&redirect=/dashboard"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-[var(--surface)] text-xs font-semibold transition-colors shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
                     title="Upgrade to Pro"
                   >
                     <Sparkles size={13} />
@@ -1437,22 +1437,22 @@ export default function Layout({ children }) {
               <button
                 type="button"
                 onClick={() => setUserDropdown(!userDropdown)}
-                className="flex items-center gap-2 p-1 sm:px-2 py-1 rounded-[var(--radius-control)] hover:bg-[var(--bg-page)] transition-colors cursor-pointer text-left group border border-transparent hover:border-[var(--border)] min-h-[44px] sm:min-h-[36px] min-w-[44px] sm:min-w-[36px]"
+                className="flex items-center gap-2 p-1 sm:px-2 py-1 rounded-[var(--radius-control)] hover:bg-[var(--canvas)] transition-colors cursor-pointer text-left group border border-transparent hover:border-[var(--border)] min-h-[44px] sm:min-h-[36px] min-w-[44px] sm:min-w-[36px]"
                 title="Account & Profile"
                 aria-label="Account & Profile"
               >
-                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--indigo-600)] text-[var(--surface)] flex items-center justify-center font-semibold text-xs shrink-0">
+                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--ink)] text-[var(--paper)] flex items-center justify-center font-semibold text-xs shrink-0">
                   {userInitials}
                 </div>
                 <div className="hidden lg:flex flex-col text-left leading-tight">
-                  <span className="text-xs font-semibold text-[var(--text-heading)] truncate max-w-[120px]">
+                  <span className="text-xs font-semibold text-[var(--ink)] truncate max-w-[120px]">
                     {displayName}
                   </span>
                   <span className="text-[11px] text-[var(--text-secondary)] capitalize">
                     {displayRole}
                   </span>
                 </div>
-                <ChevronDown size={14} className="text-[var(--text-secondary)] group-hover:text-[var(--indigo-600)] transition shrink-0 hidden sm:block" />
+                <ChevronDown size={14} className="text-[var(--text-secondary)] group-hover:text-[var(--ink)] transition shrink-0 hidden sm:block" />
               </button>
 
               {userDropdown && (
@@ -1461,9 +1461,9 @@ export default function Layout({ children }) {
                     className="fixed inset-0 z-40"
                     onClick={() => setUserDropdown(false)}
                   />
-                  <div className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-[var(--surface)] rounded-[var(--radius-panel)] p-2.5 shadow-[var(--shadow-overlay)] border border-[var(--border)] z-50 animate-in fade-in zoom-in-95">
+                  <div className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-[var(--paper)] rounded-[var(--radius-panel)] p-2.5 shadow-[var(--shadow-overlay)] border border-[var(--border)] z-50 animate-in fade-in zoom-in-95">
                     <div className="px-3 py-2 border-b border-[var(--border)] mb-1">
-                      <p className="text-xs font-semibold text-[var(--text-heading)] truncate">{displayName}</p>
+                      <p className="text-xs font-semibold text-[var(--ink)] truncate">{displayName}</p>
                       <p className="text-[11px] text-[var(--text-secondary)] truncate">{user?.email || "owner@bilzet.com"}</p>
                       <p className="mt-0.5 text-[11px] font-medium text-[var(--text-secondary)] capitalize">
                         {displayRole}
@@ -1472,18 +1472,18 @@ export default function Layout({ children }) {
 
                     {/* Mobile Upgrade Banner if not on Premium */}
                     {!isPremium && (
-                      <div className="p-2.5 my-1.5 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] flex items-center justify-between gap-2 md:hidden">
+                      <div className="p-2.5 my-1.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] flex items-center justify-between gap-2 md:hidden">
                         <div className="flex items-center gap-2 min-w-0">
-                          <Crown size={15} className="text-[var(--text-heading)] shrink-0" />
+                          <Crown size={15} className="text-[var(--ink)] shrink-0" />
                           <div className="min-w-0">
-                            <p className="text-xs font-semibold text-[var(--text-heading)] truncate">Upgrade to Pro</p>
+                            <p className="text-xs font-semibold text-[var(--ink)] truncate">Upgrade to Pro</p>
                             <p className="text-[11px] text-[var(--text-secondary)]">Unlimited bills &amp; GST</p>
                           </div>
                         </div>
                         <NavLink
                           to="/plans?tier=PRO&redirect=/dashboard"
                           onClick={() => setUserDropdown(false)}
-                          className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-[var(--surface)] font-semibold text-[11px] shrink-0"
+                          className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-[var(--paper)] font-semibold text-[11px] shrink-0"
                         >
                           Upgrade
                         </NavLink>
@@ -1501,9 +1501,9 @@ export default function Layout({ children }) {
                       <NavLink
                         to="/ca-portal"
                         onClick={() => setUserDropdown(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)] font-medium transition"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] font-medium transition"
                       >
-                        <Shield size={14} className="text-[var(--text-heading)]" />
+                        <Shield size={14} className="text-[var(--ink)]" />
                         <span>CA Audit Portal</span>
                       </NavLink>
                     ) : (
@@ -1511,7 +1511,7 @@ export default function Layout({ children }) {
                         <NavLink
                           to="/settings"
                           onClick={() => setUserDropdown(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)] font-medium transition"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] font-medium transition"
                         >
                           <Settings size={14} />
                           <span>Business Settings</span>
@@ -1520,7 +1520,7 @@ export default function Layout({ children }) {
                         <NavLink
                           to="/subscription"
                           onClick={() => setUserDropdown(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)] font-medium transition"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] font-medium transition"
                         >
                           <CreditCard size={14} />
                           <span>Subscription &amp; Plans</span>
@@ -1531,7 +1531,7 @@ export default function Layout({ children }) {
                     <NavLink
                       to="/audit-logs"
                       onClick={() => setUserDropdown(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)] font-medium transition"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] font-medium transition"
                     >
                       <History size={14} />
                       <span>Security Logs</span>
@@ -1542,7 +1542,7 @@ export default function Layout({ children }) {
                       <NavLink
                         to="/admin"
                         onClick={() => setUserDropdown(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] bg-[var(--bg-page)] hover:bg-[var(--border)]/50 font-semibold transition mt-1 border border-[var(--border)]"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--ink)] bg-[var(--canvas)] hover:bg-[var(--border)]/50 font-semibold transition mt-1 border border-[var(--border)]"
                       >
                         <Shield size={14} />
                         <span>Admin Console &amp; Vault</span>
@@ -1557,11 +1557,11 @@ export default function Layout({ children }) {
                           toggleAdminReveal();
                           setUserDropdown(false);
                         }}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)] font-medium transition cursor-pointer"
+                        className="w-full flex items-center justify-between px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] font-medium transition cursor-pointer"
                       >
                         <span className="flex items-center gap-2.5">
                           {adminRevealed ? (
-                            <Unlock size={14} className="text-[var(--text-heading)]" />
+                            <Unlock size={14} className="text-[var(--ink)]" />
                           ) : (
                             <Lock size={14} className="text-[var(--text-secondary)]" />
                           )}
@@ -1580,15 +1580,15 @@ export default function Layout({ children }) {
                           setUserDropdown(false);
                         }}
                         disabled={headerPunching || Boolean(headerAttendance?.checkIn && headerAttendance?.checkOut)}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)] font-medium transition cursor-pointer"
+                        className="w-full flex items-center justify-between px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] font-medium transition cursor-pointer"
                       >
                         <span className="flex items-center gap-2.5">
                           <span className={`w-2 h-2 rounded-full ${
                             headerAttendance?.checkIn && !headerAttendance?.checkOut
-                              ? "bg-[var(--indigo-600)] animate-pulse"
+                              ? "bg-[var(--ink)] animate-pulse"
                               : headerAttendance?.checkIn && headerAttendance?.checkOut
                               ? "bg-[var(--text-muted)]"
-                              : "bg-[var(--indigo-600)]"
+                              : "bg-[var(--ink)]"
                           }`} />
                           <span>
                             {headerPunching
@@ -1610,7 +1610,7 @@ export default function Layout({ children }) {
                         setUserDropdown(false);
                         handleLogout();
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] hover:bg-[var(--surface)] font-semibold transition cursor-pointer"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--ink)] hover:bg-[var(--paper)] font-semibold transition cursor-pointer"
                     >
                       <LogOut size={14} />
                       <span>Log Out</span>
@@ -1623,13 +1623,13 @@ export default function Layout({ children }) {
         </header>
 
         {/* â”€â”€ Main Content Canvas with Independent Vertical Scroll â”€â”€ */}
-        <main key={storeRevision} className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5 lg:p-6 bg-[var(--bg-page)] min-w-0">
+        <main key={storeRevision} className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5 lg:p-6 bg-[var(--canvas)] min-w-0">
           <div className="max-w-[1440px] w-full mx-auto pb-4 md:pb-6 min-w-0">
             {/* Consistent Wayfinding Breadcrumb Strip */}
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] mb-3">
               <span>{currentBreadcrumb.category}</span>
               <ChevronRight size={13} className="text-[var(--text-muted)] shrink-0" />
-              <span className="font-medium text-[var(--text-heading)] truncate">{currentBreadcrumb.page}</span>
+              <span className="font-medium text-[var(--ink)] truncate">{currentBreadcrumb.page}</span>
             </nav>
             {children}
           </div>
@@ -1638,7 +1638,7 @@ export default function Layout({ children }) {
         {/* â”€â”€ Mobile Bottom Navigation Bar (<768px) â”€â”€ */}
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden h-14 shrink-0 bg-[var(--surface)] border-t border-[var(--border)] px-1 flex items-center justify-around z-20"
+          className="md:hidden h-14 shrink-0 bg-[var(--paper)] border-t border-[var(--border)] px-1 flex items-center justify-around z-20"
         >
           {(isCA
             ? [
@@ -1662,9 +1662,9 @@ export default function Layout({ children }) {
                 className={({ isActive }) =>
                   `min-w-[44px] min-h-[44px] px-2 flex flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] text-[11px] font-medium transition-colors ${
                     item.primary
-                      ? "bg-[var(--indigo-600)] text-[var(--surface)] px-3"
+                      ? "bg-[var(--ink)] text-[var(--paper)] px-3"
                       : isActive
-                      ? "text-[var(--text-heading)] font-semibold"
+                      ? "text-[var(--ink)] font-semibold"
                       : "text-[var(--text-secondary)]"
                   }`
                 }
@@ -1686,26 +1686,26 @@ export default function Layout({ children }) {
         </nav>
 
         {/* â”€â”€ Fixed Clean Footer (Desktop/Tablet) â”€â”€ */}
-        <footer className="hidden md:flex min-h-10 shrink-0 bg-[var(--surface)] border-t border-[var(--border)] px-4 sm:px-6 py-2 flex-wrap items-center justify-between gap-2 z-10">
+        <footer className="hidden md:flex min-h-10 shrink-0 bg-[var(--paper)] border-t border-[var(--border)] px-4 sm:px-6 py-2 flex-wrap items-center justify-between gap-2 z-10">
           <div className="flex items-center gap-2.5 sm:gap-3 text-xs">
-            <span className="font-semibold text-[var(--text-heading)] tracking-tight">{shopInfo?.shopName || "BILZET"}</span>
+            <span className="font-semibold text-[var(--ink)] tracking-tight">{shopInfo?.shopName || "BILZET"}</span>
             <span className="h-3.5 w-px bg-[var(--border)]" aria-hidden="true" />
             <span className="text-[var(--text-secondary)] font-normal">© 2026 BILZET ERP. All rights reserved.</span>
           </div>
           <nav className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-medium text-[var(--text-secondary)]">
-            <Link to="/about-us" className="hover:text-[var(--indigo-600)] transition">
+            <Link to="/about-us" className="hover:text-[var(--ink)] transition">
               About Us
             </Link>
-            <Link to="/contact-us" className="hover:text-[var(--indigo-600)] transition">
+            <Link to="/contact-us" className="hover:text-[var(--ink)] transition">
               Contact Us
             </Link>
-            <Link to="/privacy-policy" className="hover:text-[var(--indigo-600)] transition">
+            <Link to="/privacy-policy" className="hover:text-[var(--ink)] transition">
               Privacy Policy
             </Link>
-            <Link to="/terms-and-conditions" className="hover:text-[var(--indigo-600)] transition">
+            <Link to="/terms-and-conditions" className="hover:text-[var(--ink)] transition">
               Terms &amp; Conditions
             </Link>
-            <Link to="/refund-policy" className="hover:text-[var(--indigo-600)] transition">
+            <Link to="/refund-policy" className="hover:text-[var(--ink)] transition">
               Refund &amp; Cancellation Policy
             </Link>
           </nav>

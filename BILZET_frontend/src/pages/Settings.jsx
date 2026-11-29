@@ -635,7 +635,7 @@ export default function Settings({ defaultTab: initialTab }) {
   };
 
   const inputCls =
-    "w-full px-3.5 py-2.5 text-xs bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] transition placeholder:text-[var(--text-muted)] disabled:bg-[var(--bg-page)] disabled:text-[var(--text-secondary)] disabled:cursor-not-allowed";
+    "w-full px-3.5 py-2.5 text-xs bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)] transition placeholder:text-[var(--text-muted)] disabled:bg-[var(--canvas)] disabled:text-[var(--text-secondary)] disabled:cursor-not-allowed";
   const labelCls = "block text-xs font-semibold text-[var(--text-secondary)] mb-1.5";
 
   return (
@@ -697,7 +697,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
       {/* â”€â”€ ALERTS: CA READ-ONLY NOTICE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       {isCAUser && (
-        <div className="p-4 bg-[var(--surface)] border border-[var(--indigo-600)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fadeIn">
+        <div className="p-4 bg-[var(--surface)] border -[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fadeIn">
           <div className="flex items-center gap-2.5">
             <Shield size={18} className="text-[var(--text-heading)] shrink-0" />
             <span>
@@ -717,7 +717,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
       {/* â”€â”€ ALERTS: SUCCESS & ERROR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       {savedSuccess && (
-        <div className="p-4 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] font-semibold flex items-center justify-between animate-fadeIn">
+        <div className="p-4 bg-[var(--slate-50)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] font-semibold flex items-center justify-between animate-fadeIn">
           <div className="flex items-center gap-2">
             <CheckCircle2 size={16} className="text-[var(--text-secondary)] shrink-0" />
             <span>Settings saved successfully. All changes are active for your business.</span>
@@ -729,7 +729,7 @@ export default function Settings({ defaultTab: initialTab }) {
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-[var(--surface)] border border-[var(--indigo-600)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] font-semibold flex items-center justify-between animate-fadeIn">
+        <div className="p-4 bg-[var(--surface)] border -[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] font-semibold flex items-center justify-between animate-fadeIn">
           <div className="flex items-center gap-2">
             <AlertCircle size={16} className="text-[var(--text-heading)] shrink-0" />
             <span>{errorMessage}</span>
@@ -737,7 +737,7 @@ export default function Settings({ defaultTab: initialTab }) {
           <button
             type="button"
             onClick={() => setErrorMessage("")}
-            className="text-[var(--text-heading)] hover:text-[var(--indigo-600)] text-xs font-bold"
+            className="text-[var(--text-heading)] hover:-[var(--slate-600)] text-xs font-bold"
           >
             Dismiss
           </button>
@@ -764,8 +764,8 @@ export default function Settings({ defaultTab: initialTab }) {
                 onClick={() => handleTabChange(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer ${
                   isCurrent
-                    ? "bg-[var(--surface-soft)] text-[var(--indigo-700)] font-bold border border-[var(--indigo-600)]/30/80"
-                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-page)] hover:text-[var(--indigo-600)]"
+                    ? "bg-[var(--slate-50)] -[var(--slate-700)] font-bold border -[var(--ink)]/30/80"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--canvas)] hover:-[var(--slate-600)]"
                 }`}
               >
                 <Icon size={15} className={isCurrent ? "text-[var(--text-heading)]" : "text-[var(--text-muted)]"} />
@@ -800,7 +800,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 value={form.shopName || ""}
                 onChange={(e) => handleFieldChange("shopName", e.target.value)}
                 placeholder="e.g. BILZET Retail Mart"
-                className={`${inputCls} ${formErrors.shopName ? "border-[var(--indigo-600)] bg-[var(--surface)]" : ""}`}
+                className={`${inputCls} ${formErrors.shopName ? "-[var(--ink)] bg-[var(--surface)]" : ""}`}
               />
               {formErrors.shopName ? (
                 <span className="text-[11px] text-[var(--text-heading)] font-medium mt-1 block">
@@ -822,7 +822,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 value={form.ownerName || ""}
                 onChange={(e) => handleFieldChange("ownerName", e.target.value)}
                 placeholder="e.g. Karthi Kevan"
-                className={`${inputCls} ${formErrors.ownerName ? "border-[var(--indigo-600)] bg-[var(--surface)]" : ""}`}
+                className={`${inputCls} ${formErrors.ownerName ? "-[var(--ink)] bg-[var(--surface)]" : ""}`}
               />
               {formErrors.ownerName ? (
                 <span className="text-[11px] text-[var(--text-heading)] font-medium mt-1 block">
@@ -844,7 +844,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 value={form.phone || ""}
                 onChange={(e) => handleFieldChange("phone", e.target.value)}
                 placeholder="e.g. +91 9876543210"
-                className={`${inputCls} ${formErrors.phone ? "border-[var(--indigo-600)] bg-[var(--surface)]" : ""}`}
+                className={`${inputCls} ${formErrors.phone ? "-[var(--ink)] bg-[var(--surface)]" : ""}`}
               />
               {formErrors.phone ? (
                 <span className="text-[11px] text-[var(--text-heading)] font-medium mt-1 block">
@@ -866,7 +866,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 value={form.email || ""}
                 onChange={(e) => handleFieldChange("email", e.target.value)}
                 placeholder="e.g. billing@bilzet.app"
-                className={`${inputCls} ${formErrors.email ? "border-[var(--indigo-600)] bg-[var(--surface)]" : ""}`}
+                className={`${inputCls} ${formErrors.email ? "-[var(--ink)] bg-[var(--surface)]" : ""}`}
               />
               {formErrors.email ? (
                 <span className="text-[11px] text-[var(--text-heading)] font-medium mt-1 block">
@@ -889,7 +889,7 @@ export default function Settings({ defaultTab: initialTab }) {
                 onChange={(e) => handleFieldChange("address", e.target.value)}
                 placeholder="e.g. 123 Commercial Plaza, Main Market, Coimbatore, Tamil Nadu - 641001"
                 className={`${inputCls} leading-relaxed ${
-                  formErrors.address ? "border-[var(--indigo-600)] bg-[var(--surface)]" : ""
+                  formErrors.address ? "-[var(--ink)] bg-[var(--surface)]" : ""
                 }`}
               />
               {formErrors.address ? (
@@ -972,7 +972,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
           {/* Alert for Branding Actions */}
           {brandingSuccessMsg && (
-            <div className="p-4 bg-[var(--surface-soft)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] font-semibold flex items-center justify-between animate-fadeIn">
+            <div className="p-4 bg-[var(--slate-50)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] font-semibold flex items-center justify-between animate-fadeIn">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={16} className="text-[var(--text-secondary)] shrink-0" />
                 <span>{brandingSuccessMsg}</span>
@@ -1008,7 +1008,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
                 {/* Logo Preview or Upload Box */}
                 {form.logoUrl ? (
-                  <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[#F4F5FB] flex flex-col items-center justify-center space-y-3">
+                  <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[#EEF2F4] flex flex-col items-center justify-center space-y-3">
                     <div className="w-full h-32 flex items-center justify-center p-2 bg-white rounded-lg border border-[var(--border)]">
                       <img
                         src={resolveAssetUrl(form.logoUrl)}
@@ -1021,7 +1021,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         type="button"
                         onClick={() => logoInputRef.current?.click()}
                         disabled={uploadingLogo}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition cursor-pointer flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer flex items-center gap-1.5"
                       >
                         {uploadingLogo ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
                         <span>Replace Logo</span>
@@ -1030,7 +1030,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         type="button"
                         onClick={handleRemoveLogo}
                         disabled={uploadingLogo}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--indigo-600)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border -[var(--ink)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
                       >
                         <Trash2 size={13} />
                         <span>Remove</span>
@@ -1040,9 +1040,9 @@ export default function Settings({ defaultTab: initialTab }) {
                 ) : (
                   <div
                     onClick={() => logoInputRef.current?.click()}
-                    className="p-8 rounded-[var(--radius-control)] border-2 border-dashed border-[var(--border)] hover:border-[var(--indigo-600)] bg-[#F4F5FB] hover:bg-[var(--surface-soft)]/20 transition cursor-pointer text-center space-y-2"
+                    className="p-8 rounded-[var(--radius-control)] border-2 border-dashed border-[var(--border)] hover:-[var(--ink)] bg-[#EEF2F4] hover:bg-[var(--slate-50)]/20 transition cursor-pointer text-center space-y-2"
                   >
-                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] mx-auto flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] mx-auto flex items-center justify-center">
                       {uploadingLogo ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
                     </div>
                     <div>
@@ -1058,7 +1058,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
                 {/* Show on Invoices Toggle */}
                 <div className="pt-2">
-                  <label className="flex items-center justify-between p-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] cursor-pointer hover:bg-[var(--bg-page)] transition">
+                  <label className="flex items-center justify-between p-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] cursor-pointer hover:bg-[var(--canvas)] transition">
                     <div>
                       <span className="text-xs font-bold text-[var(--text-heading)] block">
                         Show company logo on invoices
@@ -1072,7 +1072,7 @@ export default function Settings({ defaultTab: initialTab }) {
                       checked={Boolean(form.showLogoOnInvoices)}
                       disabled={!form.logoUrl}
                       onChange={(e) => handleFieldChange("showLogoOnInvoices", e.target.checked)}
-                      className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)] disabled:opacity-50 cursor-pointer"
+                      className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)] disabled:opacity-50 cursor-pointer"
                     />
                   </label>
                   {!form.logoUrl && (
@@ -1101,7 +1101,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           step={4}
                           value={Number(form.logoWidth) || 120}
                           onChange={(e) => setForm((prev) => ({ ...prev, logoWidth: Number(e.target.value) }))}
-                          className="w-full accent-[var(--indigo-600)] cursor-pointer"
+                          className="w-full -[var(--slate-600)] cursor-pointer"
                         />
                       </div>
                       <div>
@@ -1116,7 +1116,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           step={2}
                           value={Number(form.logoHeight) || 52}
                           onChange={(e) => setForm((prev) => ({ ...prev, logoHeight: Number(e.target.value) }))}
-                          className="w-full accent-[var(--indigo-600)] cursor-pointer"
+                          className="w-full -[var(--slate-600)] cursor-pointer"
                         />
                       </div>
                     </div>
@@ -1124,7 +1124,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Left-Area Alignment</label>
-                        <div className="grid grid-cols-3 gap-1 bg-[var(--bg-page)] p-1 rounded-lg">
+                        <div className="grid grid-cols-3 gap-1 bg-[var(--canvas)] p-1 rounded-lg">
                           {[
                             { value: "left", label: "Left" },
                             { value: "center", label: "Center" },
@@ -1137,7 +1137,7 @@ export default function Settings({ defaultTab: initialTab }) {
                               className={`px-2 py-1 text-[11px] font-medium rounded-md transition ${
                                 (form.logoAlign || "left") === opt.value
                                   ? "bg-white text-[var(--text-heading)]"
-                                  : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                                  : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
                               }`}
                             >
                               {opt.label}
@@ -1147,7 +1147,7 @@ export default function Settings({ defaultTab: initialTab }) {
                       </div>
                       <div>
                         <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Header Arrangement</label>
-                        <div className="grid grid-cols-2 gap-1 bg-[var(--bg-page)] p-1 rounded-lg">
+                        <div className="grid grid-cols-2 gap-1 bg-[var(--canvas)] p-1 rounded-lg">
                           {[
                             { value: "side", label: "Side-by-Side" },
                             { value: "top", label: "Stacked" },
@@ -1159,7 +1159,7 @@ export default function Settings({ defaultTab: initialTab }) {
                               className={`px-2 py-1 text-[11px] font-medium rounded-md transition ${
                                 (form.logoLayout || "side") === opt.value
                                   ? "bg-white text-[var(--text-heading)]"
-                                  : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                                  : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
                               }`}
                             >
                               {opt.label}
@@ -1199,10 +1199,10 @@ export default function Settings({ defaultTab: initialTab }) {
 
                 {/* Signature Preview or Upload Box */}
                 {form.signatureUrl ? (
-                  <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[#F4F5FB] flex flex-col items-center justify-center space-y-3">
+                  <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[#EEF2F4] flex flex-col items-center justify-center space-y-3">
                     <div className="w-full h-32 flex items-center justify-center p-2 bg-white rounded-lg border border-[var(--border)] relative">
                       {/* Checkered pattern background to verify PNG transparency */}
-                      <div className="absolute inset-2 opacity-15 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:8px_8px]" />
+                      <div className="absolute inset-2 opacity-15 bg-[none] [background-size:8px_8px]" />
                       <img
                         src={resolveAssetUrl(form.signatureUrl)}
                         alt="Owner Signature Preview"
@@ -1214,7 +1214,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         type="button"
                         onClick={() => signatureInputRef.current?.click()}
                         disabled={uploadingSignature}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition cursor-pointer flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer flex items-center gap-1.5"
                       >
                         {uploadingSignature ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
                         <span>Replace Signature</span>
@@ -1223,7 +1223,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         type="button"
                         onClick={handleRemoveSignature}
                         disabled={uploadingSignature}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--indigo-600)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border -[var(--ink)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
                       >
                         <Trash2 size={13} />
                         <span>Remove</span>
@@ -1233,9 +1233,9 @@ export default function Settings({ defaultTab: initialTab }) {
                 ) : (
                   <div
                     onClick={() => signatureInputRef.current?.click()}
-                    className="p-8 rounded-[var(--radius-control)] border-2 border-dashed border-[var(--border)] hover:border-[var(--indigo-600)] bg-[#F4F5FB] hover:bg-[var(--surface-soft)]/20 transition cursor-pointer text-center space-y-2"
+                    className="p-8 rounded-[var(--radius-control)] border-2 border-dashed border-[var(--border)] hover:-[var(--ink)] bg-[#EEF2F4] hover:bg-[var(--slate-50)]/20 transition cursor-pointer text-center space-y-2"
                   >
-                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] mx-auto flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] mx-auto flex items-center justify-center">
                       {uploadingSignature ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
                     </div>
                     <div>
@@ -1251,7 +1251,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
                 {/* Show on Invoices Toggle */}
                 <div className="pt-2">
-                  <label className="flex items-center justify-between p-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] cursor-pointer hover:bg-[var(--bg-page)] transition">
+                  <label className="flex items-center justify-between p-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] cursor-pointer hover:bg-[var(--canvas)] transition">
                     <div>
                       <span className="text-xs font-bold text-[var(--text-heading)] block">
                         Show owner signature on invoices
@@ -1265,7 +1265,7 @@ export default function Settings({ defaultTab: initialTab }) {
                       checked={Boolean(form.showSignatureOnInvoices)}
                       disabled={!form.signatureUrl}
                       onChange={(e) => handleFieldChange("showSignatureOnInvoices", e.target.checked)}
-                      className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)] disabled:opacity-50 cursor-pointer"
+                      className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)] disabled:opacity-50 cursor-pointer"
                     />
                   </label>
                   {!form.signatureUrl && (
@@ -1293,7 +1293,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           step={4}
                           value={Number(form.signatureWidth) || 140}
                           onChange={(e) => setForm((prev) => ({ ...prev, signatureWidth: Number(e.target.value) }))}
-                          className="w-full accent-[var(--indigo-600)] cursor-pointer"
+                          className="w-full -[var(--slate-600)] cursor-pointer"
                         />
                       </div>
                       <div>
@@ -1308,14 +1308,14 @@ export default function Settings({ defaultTab: initialTab }) {
                           step={2}
                           value={Number(form.signatureHeight) || 48}
                           onChange={(e) => setForm((prev) => ({ ...prev, signatureHeight: Number(e.target.value) }))}
-                          className="w-full accent-[var(--indigo-600)] cursor-pointer"
+                          className="w-full -[var(--slate-600)] cursor-pointer"
                         />
                       </div>
                     </div>
 
                     <div>
                       <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Alignment in Bottom-Right Box</label>
-                      <div className="grid grid-cols-3 gap-1 bg-[var(--bg-page)] p-1 rounded-lg">
+                      <div className="grid grid-cols-3 gap-1 bg-[var(--canvas)] p-1 rounded-lg">
                         {[
                           { value: "left", label: "Left" },
                           { value: "center", label: "Center" },
@@ -1328,7 +1328,7 @@ export default function Settings({ defaultTab: initialTab }) {
                             className={`px-2 py-1 text-[11px] font-medium rounded-md transition ${
                               (form.signatureAlign || "right") === opt.value
                                 ? "bg-white text-[var(--text-heading)]"
-                                : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                                : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
                             }`}
                           >
                             {opt.label}
@@ -1345,7 +1345,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           value={form.authorizedPerson || ""}
                           onChange={(e) => setForm((prev) => ({ ...prev, authorizedPerson: e.target.value }))}
                           placeholder="e.g. Rajesh Kumar"
-                          className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--border)]"
+                          className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)]"
                         />
                       </div>
                       <div>
@@ -1355,7 +1355,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           value={form.signatoryLabel ?? "Authorized Signatory"}
                           onChange={(e) => setForm((prev) => ({ ...prev, signatoryLabel: e.target.value }))}
                           placeholder="Authorized Signatory"
-                          className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--border)]"
+                          className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)]"
                         />
                       </div>
                     </div>
@@ -1374,7 +1374,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   Instant preview of your Business Logo (Left), fixed BILZET Logo (Top-Right), and Authorized Signature (Bottom-Right).
                 </p>
               </div>
-              <div className="flex items-center gap-1 bg-[var(--bg-page)] p-1 rounded-lg self-start sm:self-auto">
+              <div className="flex items-center gap-1 bg-[var(--canvas)] p-1 rounded-lg self-start sm:self-auto">
                 {[
                   { value: "A4", label: "A4" },
                   { value: "A5", label: "A5" },
@@ -1387,7 +1387,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition ${
                       (form.paperSize || "A4") === opt.value
                         ? "bg-white text-[var(--text-heading)]"
-                        : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                        : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
                     }`}
                   >
                     {opt.label}
@@ -1397,7 +1397,7 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             {/* Live Master Invoice Frame */}
-            <div className="bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 sm:p-5 overflow-x-auto">
+            <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] p-3 sm:p-5 overflow-x-auto">
               <div className="mx-auto flex justify-center">
                 <TaxInvoice
                   invoice={{
@@ -1664,7 +1664,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     type="checkbox"
                     checked={form.enableGst}
                     onChange={(e) => handleFieldChange("enableGst", e.target.checked)}
-                    className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)]"
+                    className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)]"
                   />
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     Enable GST calculations on sales
@@ -1676,7 +1676,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     type="checkbox"
                     checked={form.showHsnSummary}
                     onChange={(e) => handleFieldChange("showHsnSummary", e.target.checked)}
-                    className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)]"
+                    className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)]"
                   />
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     Print HSN/SAC summary table on invoices
@@ -1742,9 +1742,9 @@ export default function Settings({ defaultTab: initialTab }) {
                       }}
                       className={`p-3.5 rounded-[var(--radius-control)] border transition relative flex items-start justify-between cursor-pointer ${
                         isSelected
-                          ? "border-[var(--indigo-600)] bg-[var(--surface-soft)]/50"
+                          ? "-[var(--ink)] bg-[var(--slate-50)]/50"
                           : isLocked
-                          ? "border-[var(--border)] bg-[var(--bg-page)] opacity-90 cursor-default"
+                          ? "border-[var(--border)] bg-[var(--canvas)] opacity-90 cursor-default"
                           : "border-[var(--border)] hover:border-[var(--border)] bg-white"
                       }`}
                     >
@@ -1754,10 +1754,10 @@ export default function Settings({ defaultTab: initialTab }) {
                           <span
                             className={`text-[9px] font-bold px-1.5 py-0.2 rounded border ${
                               paper.tier === "FREE"
-                                ? "bg-[var(--surface-soft)] text-[var(--text-heading)] border-[var(--border)]"
+                                ? "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)]"
                                 : paper.tier === "PRO"
-                                ? "bg-[var(--surface-soft)] text-[var(--indigo-700)] border-[var(--indigo-600)]/30"
-                                : "bg-[var(--surface)] text-[var(--text-heading)] border-[var(--indigo-600)]"
+                                ? "bg-[var(--slate-50)] -[var(--slate-700)] -[var(--ink)]/30"
+                                : "bg-[var(--surface)] text-[var(--text-heading)] -[var(--ink)]"
                             }`}
                           >
                             {paper.tier}
@@ -1777,7 +1777,7 @@ export default function Settings({ defaultTab: initialTab }) {
                               e.stopPropagation();
                               handleUpgrade(paper.tier);
                             }}
-                            className="text-[11px] font-bold text-[var(--text-heading)] hover:text-[var(--indigo-700)] underline"
+                            className="text-[11px] font-bold text-[var(--text-heading)] hover:-[var(--slate-700)] underline"
                           >
                             Upgrade to {paper.tier === "PREMIUM" ? "Premium" : "Pro"}
                           </button>
@@ -1800,7 +1800,7 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             {/* Watermark Removal (Pro Feature) */}
-            <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] space-y-2">
+            <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-2">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -1834,7 +1834,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         handleFieldChange("showWatermark", !e.target.checked);
                         handleFieldChange("removeWatermark", e.target.checked);
                       }}
-                      className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)]"
+                      className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)]"
                     />
                     <span className="text-xs font-bold text-[var(--text-secondary)]">Remove Watermark</span>
                   </label>
@@ -1876,7 +1876,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   <button
                     type="button"
                     onClick={() => setShowFullBankDetails(!showFullBankDetails)}
-                    className="text-xs font-semibold text-[var(--text-heading)] hover:text-[var(--indigo-700)] flex items-center gap-1"
+                    className="text-xs font-semibold text-[var(--text-heading)] hover:-[var(--slate-700)] flex items-center gap-1"
                   >
                     {showFullBankDetails ? <EyeOff size={13} /> : <Eye size={13} />}
                     <span>{showFullBankDetails ? "Mask Details" : "Reveal Numbers"}</span>
@@ -1886,7 +1886,7 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             {!isFeatureUnlocked("PRO") ? (
-              <div className="p-5 rounded-[var(--radius-control)] border border-dashed border-[var(--indigo-600)]/30 bg-[var(--surface-soft)]/40 text-center space-y-2">
+              <div className="p-5 rounded-[var(--radius-control)] border border-dashed -[var(--ink)]/30 bg-[var(--slate-50)]/40 text-center space-y-2">
                 <CreditCard size={28} className="mx-auto text-[var(--text-heading)]" />
                 <h3 className="text-xs font-bold text-[var(--text-heading)]">
                   Accept Direct Bank Payments &amp; UPI QR on Invoices
@@ -1999,7 +1999,7 @@ export default function Settings({ defaultTab: initialTab }) {
                       }}
                       className={`p-3 rounded-[var(--radius-control)] border text-left transition flex items-center gap-2.5 cursor-pointer ${
                         isSel
-                          ? "border-[var(--indigo-600)] bg-[var(--surface-soft)]/40"
+                          ? "-[var(--ink)] bg-[var(--slate-50)]/40"
                           : "border-[var(--border)] hover:border-[var(--border)] bg-white"
                       }`}
                     >
@@ -2014,7 +2014,7 @@ export default function Settings({ defaultTab: initialTab }) {
               </div>
 
               {/* Custom HEX Color (Premium Feature) */}
-              <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] space-y-3">
+              <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
@@ -2043,7 +2043,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
-                        value={form.customColor || "#1F2340"}
+                        value={form.customColor || "#0A0A0A"}
                         onChange={(e) => handleFieldChange("customColor", e.target.value)}
                         className="w-8 h-8 rounded-lg cursor-pointer border border-[var(--border)]"
                       />
@@ -2051,7 +2051,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         type="text"
                         value={form.customColor || ""}
                         onChange={(e) => handleFieldChange("customColor", e.target.value)}
-                        placeholder="#1F2340"
+                        placeholder="#0A0A0A"
                         className={`${inputCls} w-28 font-mono`}
                       />
                     </div>
@@ -2124,7 +2124,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* 1. Business Logo Upload */}
-                <div className="space-y-3 bg-[#F4F5FB] p-4 rounded-[var(--radius-control)] border border-[var(--border)]">
+                <div className="space-y-3 bg-[#EEF2F4] p-4 rounded-[var(--radius-control)] border border-[var(--border)]">
                   <div className="flex items-center justify-between">
                     <div>
                       <label className="text-xs font-bold text-[var(--text-heading)] block">
@@ -2151,7 +2151,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
                   {form.logoUrl ? (
                     <div className="p-3 rounded-lg border border-[var(--border)] bg-white flex flex-col items-center justify-center space-y-2.5">
-                      <div className="w-full h-24 flex items-center justify-center p-2 rounded bg-[var(--bg-page)] border border-[var(--border)]">
+                      <div className="w-full h-24 flex items-center justify-center p-2 rounded bg-[var(--canvas)] border border-[var(--border)]">
                         <img
                           src={resolveAssetUrl(form.logoUrl)}
                           alt="Business Logo Preview"
@@ -2163,7 +2163,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           type="button"
                           onClick={() => logoInputRef.current?.click()}
                           disabled={uploadingLogo}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition cursor-pointer flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer flex items-center gap-1.5"
                         >
                           {uploadingLogo ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
                           <span>Replace Logo</span>
@@ -2172,7 +2172,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           type="button"
                           onClick={handleRemoveLogo}
                           disabled={uploadingLogo}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--indigo-600)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border -[var(--ink)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
                         >
                           <Trash2 size={13} />
                           <span>Remove</span>
@@ -2182,9 +2182,9 @@ export default function Settings({ defaultTab: initialTab }) {
                   ) : (
                     <div
                       onClick={() => logoInputRef.current?.click()}
-                      className="p-6 rounded-lg border-2 border-dashed border-[var(--border)] hover:border-[var(--indigo-600)] bg-white hover:bg-[var(--surface-soft)]/20 transition cursor-pointer text-center space-y-1.5"
+                      className="p-6 rounded-lg border-2 border-dashed border-[var(--border)] hover:-[var(--ink)] bg-white hover:bg-[var(--slate-50)]/20 transition cursor-pointer text-center space-y-1.5"
                     >
-                      <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] mx-auto flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] mx-auto flex items-center justify-center">
                         {uploadingLogo ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                       </div>
                       <p className="text-xs font-bold text-[var(--text-heading)]">
@@ -2197,7 +2197,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   )}
 
                   {/* Show Logo Toggle */}
-                  <label className="flex items-center justify-between p-2.5 rounded-lg border border-[var(--border)] bg-white cursor-pointer hover:bg-[var(--bg-page)] transition">
+                  <label className="flex items-center justify-between p-2.5 rounded-lg border border-[var(--border)] bg-white cursor-pointer hover:bg-[var(--canvas)] transition">
                     <div>
                       <span className="text-xs font-semibold text-[var(--text-heading)] block">
                         Display logo on invoices &amp; quotations
@@ -2211,13 +2211,13 @@ export default function Settings({ defaultTab: initialTab }) {
                       checked={Boolean(form.showLogoOnInvoices)}
                       disabled={!form.logoUrl}
                       onChange={(e) => handleFieldChange("showLogoOnInvoices", e.target.checked)}
-                      className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)] disabled:opacity-50 cursor-pointer"
+                      className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)] disabled:opacity-50 cursor-pointer"
                     />
                   </label>
                 </div>
 
                 {/* 2. Authorized Signature Upload */}
-                <div className="space-y-3 bg-[#F4F5FB] p-4 rounded-[var(--radius-control)] border border-[var(--border)]">
+                <div className="space-y-3 bg-[#EEF2F4] p-4 rounded-[var(--radius-control)] border border-[var(--border)]">
                   <div className="flex items-center justify-between">
                     <div>
                       <label className="text-xs font-bold text-[var(--text-heading)] block">
@@ -2244,8 +2244,8 @@ export default function Settings({ defaultTab: initialTab }) {
 
                   {form.signatureUrl ? (
                     <div className="p-3 rounded-lg border border-[var(--border)] bg-white flex flex-col items-center justify-center space-y-2.5">
-                      <div className="w-full h-24 flex items-center justify-center p-2 rounded bg-[var(--bg-page)] border border-[var(--border)] relative">
-                        <div className="absolute inset-1 opacity-15 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:6px_6px]" />
+                      <div className="w-full h-24 flex items-center justify-center p-2 rounded bg-[var(--canvas)] border border-[var(--border)] relative">
+                        <div className="absolute inset-1 opacity-15 bg-[none] [background-size:6px_6px]" />
                         <img
                           src={resolveAssetUrl(form.signatureUrl)}
                           alt="Authorized Signature Preview"
@@ -2257,7 +2257,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           type="button"
                           onClick={() => signatureInputRef.current?.click()}
                           disabled={uploadingSignature}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition cursor-pointer flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer flex items-center gap-1.5"
                         >
                           {uploadingSignature ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
                           <span>Replace Signature</span>
@@ -2266,7 +2266,7 @@ export default function Settings({ defaultTab: initialTab }) {
                           type="button"
                           onClick={handleRemoveSignature}
                           disabled={uploadingSignature}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--indigo-600)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border -[var(--ink)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
                         >
                           <Trash2 size={13} />
                           <span>Remove</span>
@@ -2276,9 +2276,9 @@ export default function Settings({ defaultTab: initialTab }) {
                   ) : (
                     <div
                       onClick={() => signatureInputRef.current?.click()}
-                      className="p-6 rounded-lg border-2 border-dashed border-[var(--border)] hover:border-[var(--indigo-600)] bg-white hover:bg-[var(--surface-soft)]/20 transition cursor-pointer text-center space-y-1.5"
+                      className="p-6 rounded-lg border-2 border-dashed border-[var(--border)] hover:-[var(--ink)] bg-white hover:bg-[var(--slate-50)]/20 transition cursor-pointer text-center space-y-1.5"
                     >
-                      <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] mx-auto flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] mx-auto flex items-center justify-center">
                         {uploadingSignature ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                       </div>
                       <p className="text-xs font-bold text-[var(--text-heading)]">
@@ -2292,7 +2292,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
                   {/* Independent Toggles: Invoices vs Quotations */}
                   <div className="space-y-2">
-                    <label className="flex items-center justify-between p-2 rounded-lg border border-[var(--border)] bg-white cursor-pointer hover:bg-[var(--bg-page)] transition">
+                    <label className="flex items-center justify-between p-2 rounded-lg border border-[var(--border)] bg-white cursor-pointer hover:bg-[var(--canvas)] transition">
                       <div>
                         <span className="text-xs font-semibold text-[var(--text-heading)] block">
                           Enable signature on Invoices
@@ -2306,11 +2306,11 @@ export default function Settings({ defaultTab: initialTab }) {
                         checked={Boolean(form.showSignatureOnInvoices)}
                         disabled={!form.signatureUrl}
                         onChange={(e) => handleFieldChange("showSignatureOnInvoices", e.target.checked)}
-                        className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)] disabled:opacity-50 cursor-pointer"
+                        className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)] disabled:opacity-50 cursor-pointer"
                       />
                     </label>
 
-                    <label className="flex items-center justify-between p-2 rounded-lg border border-[var(--border)] bg-white cursor-pointer hover:bg-[var(--bg-page)] transition">
+                    <label className="flex items-center justify-between p-2 rounded-lg border border-[var(--border)] bg-white cursor-pointer hover:bg-[var(--canvas)] transition">
                       <div>
                         <span className="text-xs font-semibold text-[var(--text-heading)] block">
                           Enable signature on Quotations
@@ -2324,7 +2324,7 @@ export default function Settings({ defaultTab: initialTab }) {
                         checked={Boolean(form.showSignatureOnQuotations)}
                         disabled={!form.signatureUrl}
                         onChange={(e) => handleFieldChange("showSignatureOnQuotations", e.target.checked)}
-                        className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)] disabled:opacity-50 cursor-pointer"
+                        className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)] disabled:opacity-50 cursor-pointer"
                       />
                     </label>
                   </div>
@@ -2373,8 +2373,8 @@ export default function Settings({ defaultTab: initialTab }) {
               onClick={() => setUsersSubTab("staff")}
               className={`px-4 py-2 rounded-[var(--radius-control)] text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
                 usersSubTab === "staff"
-                  ? "bg-[var(--indigo-600)] text-white"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-page)]"
+                  ? "-[var(--ink)] text-white"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
               }`}
             >
               <Users size={14} />
@@ -2386,8 +2386,8 @@ export default function Settings({ defaultTab: initialTab }) {
               onClick={() => setUsersSubTab("roles")}
               className={`px-4 py-2 rounded-[var(--radius-control)] text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
                 usersSubTab === "roles"
-                  ? "bg-[var(--indigo-600)] text-white"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-page)]"
+                  ? "-[var(--ink)] text-white"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
               }`}
             >
               <Shield size={14} />
@@ -2422,12 +2422,12 @@ export default function Settings({ defaultTab: initialTab }) {
             </div>
 
             <div className="space-y-4">
-              <label className="flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] hover:bg-[var(--bg-page)] cursor-pointer">
+              <label className="flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] hover:bg-[var(--canvas)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.notifyWhatsApp}
                   onChange={(e) => handleFieldChange("notifyWhatsApp", e.target.checked)}
-                  className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)] mt-0.5"
+                  className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)] mt-0.5"
                 />
                 <div className="space-y-0.5">
                   <span className="text-xs font-bold text-[var(--text-heading)] block">
@@ -2439,12 +2439,12 @@ export default function Settings({ defaultTab: initialTab }) {
                 </div>
               </label>
 
-              <label className="flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] hover:bg-[var(--bg-page)] cursor-pointer">
+              <label className="flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] hover:bg-[var(--canvas)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.notifySms}
                   onChange={(e) => handleFieldChange("notifySms", e.target.checked)}
-                  className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)] mt-0.5"
+                  className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)] mt-0.5"
                 />
                 <div className="space-y-0.5">
                   <span className="text-xs font-bold text-[var(--text-heading)] block">
@@ -2456,12 +2456,12 @@ export default function Settings({ defaultTab: initialTab }) {
                 </div>
               </label>
 
-              <label className="flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] hover:bg-[var(--bg-page)] cursor-pointer">
+              <label className="flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] hover:bg-[var(--canvas)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.notifyEmail}
                   onChange={(e) => handleFieldChange("notifyEmail", e.target.checked)}
-                  className="w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)] mt-0.5"
+                  className="w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)] mt-0.5"
                 />
                 <div className="space-y-0.5">
                   <span className="text-xs font-bold text-[var(--text-heading)] block">
@@ -2602,8 +2602,8 @@ export default function Settings({ defaultTab: initialTab }) {
                         }}
                         className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                           isChecked
-                            ? "bg-[var(--indigo-600)] text-white"
-                            : "bg-[var(--bg-page)] text-[var(--text-secondary)] hover:bg-[var(--indigo-100)]"
+                            ? "-[var(--ink)] text-white"
+                            : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-50)]"
                         }`}
                       >
                         <span>{day}</span>
@@ -2648,7 +2648,7 @@ export default function Settings({ defaultTab: initialTab }) {
             {/* Subsection 5.3: Refer & Earn Partner Program */}
             <div className="bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 rounded-[var(--radius-panel)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center shrink-0">
                   <Star size={18} />
                 </div>
                 <div>
@@ -2661,7 +2661,7 @@ export default function Settings({ defaultTab: initialTab }) {
               <button
                 type="button"
                 onClick={() => navigate("/referral")}
-                className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[#1F2340] text-white text-xs font-bold shrink-0 transition-colors cursor-pointer flex items-center justify-center gap-2 self-start sm:self-center"
+                className="px-5 py-2.5 rounded-[var(--radius-control)] -[var(--ink)] hover:bg-[#0A0A0A] text-white text-xs font-bold shrink-0 transition-colors cursor-pointer flex items-center justify-center gap-2 self-start sm:self-center"
               >
                 <span>View Refer &amp; Earn</span>
                 <ArrowRight size={13} className="text-[var(--text-heading)]" />

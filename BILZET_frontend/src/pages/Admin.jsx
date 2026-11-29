@@ -143,7 +143,7 @@ export default function Admin() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-[var(--radius-control)] border border-[var(--indigo-600)]/30 grid place-items-center text-[var(--indigo-700)] bg-[var(--surface-soft)] shrink-0">
+          <div className="w-11 h-11 rounded-[var(--radius-control)] border -[var(--ink)]/30 grid place-items-center -[var(--slate-700)] bg-[var(--slate-50)] shrink-0">
             <Shield size={22} />
           </div>
           <div>
@@ -168,8 +168,8 @@ export default function Admin() {
             onClick={toggleAdminReveal}
             className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold transition ${
               adminRevealed
-                ? "bg-[var(--surface-soft)] hover:bg-[var(--indigo-600)] text-white"
-                : "bg-[var(--navy-800)] hover:bg-[var(--navy-700)] text-white"
+                ? "bg-[var(--slate-50)] hover:-[var(--ink)] text-white"
+                : "bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white"
             }`}
             title="Toggle sensitive data masking across the entire application"
           >
@@ -179,7 +179,7 @@ export default function Admin() {
 
           <button
             onClick={loadData}
-            className="p-2 border border-[var(--border)] rounded-[var(--radius-control)] hover:bg-[var(--bg-page)] text-[var(--text-secondary)] transition"
+            className="p-2 border border-[var(--border)] rounded-[var(--radius-control)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] transition"
             title="Refresh admin telemetry"
           >
             <RefreshCw size={14} className={loading ? "animate-spin text-[var(--text-heading)]" : ""} />
@@ -195,8 +195,8 @@ export default function Admin() {
           onClick={() => setActiveTab("overview")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "overview"
-              ? "border-[var(--indigo-600)] text-[var(--indigo-700)]"
-              : "border-transparent hover:text-[var(--indigo-600)]"
+              ? "-[var(--ink)] -[var(--slate-700)]"
+              : "border-transparent hover:-[var(--slate-600)]"
           }`}
         >
           <TrendingUp size={14} />
@@ -207,8 +207,8 @@ export default function Admin() {
           onClick={() => setActiveTab("vault")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "vault"
-              ? "border-[var(--indigo-600)] text-[var(--indigo-700)]"
-              : "border-transparent hover:text-[var(--indigo-600)]"
+              ? "-[var(--ink)] -[var(--slate-700)]"
+              : "border-transparent hover:-[var(--slate-600)]"
           }`}
         >
           <Lock size={14} />
@@ -219,8 +219,8 @@ export default function Admin() {
           onClick={() => setActiveTab("payroll")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "payroll"
-              ? "border-[var(--indigo-600)] text-[var(--indigo-700)]"
-              : "border-transparent hover:text-[var(--indigo-600)]"
+              ? "-[var(--ink)] -[var(--slate-700)]"
+              : "border-transparent hover:-[var(--slate-600)]"
           }`}
         >
           <DollarSign size={14} />
@@ -231,8 +231,8 @@ export default function Admin() {
           onClick={() => setActiveTab("users")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "users"
-              ? "border-[var(--indigo-600)] text-[var(--indigo-700)]"
-              : "border-transparent hover:text-[var(--indigo-600)]"
+              ? "-[var(--ink)] -[var(--slate-700)]"
+              : "border-transparent hover:-[var(--slate-600)]"
           }`}
         >
           <Users size={14} />
@@ -243,8 +243,8 @@ export default function Admin() {
           onClick={() => setActiveTab("referrals")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap cursor-pointer ${
             activeTab === "referrals"
-              ? "border-[var(--indigo-600)] text-[var(--indigo-700)] font-bold"
-              : "border-transparent hover:text-[var(--indigo-600)]"
+              ? "-[var(--ink)] -[var(--slate-700)] font-bold"
+              : "border-transparent hover:-[var(--slate-600)]"
           }`}
         >
           <Gift size={14} className="text-[var(--text-heading)]" />
@@ -264,7 +264,7 @@ export default function Admin() {
                 <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   Total Registered Users
                 </span>
-                <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center">
                   <Users size={18} />
                 </div>
               </div>
@@ -281,7 +281,7 @@ export default function Admin() {
                 <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   Platform MRR
                 </span>
-                <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-secondary)] border border-[var(--border)] flex items-center justify-center">
                   <TrendingUp size={18} />
                 </div>
               </div>
@@ -300,7 +300,7 @@ export default function Admin() {
                 <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   Total Invoices Created
                 </span>
-                <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-secondary)] border border-[var(--border)] flex items-center justify-center">
                   <Receipt size={18} />
                 </div>
               </div>
@@ -317,7 +317,7 @@ export default function Admin() {
                 <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   Global Customers Directory
                 </span>
-                <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center">
                   <Contact size={18} />
                 </div>
               </div>
@@ -345,9 +345,9 @@ export default function Admin() {
               </div>
 
               <div className="space-y-3">
-                <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] flex items-center justify-between">
+                <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--slate-600)]" />
                     <div>
                       <p className="font-bold text-xs text-[var(--text-heading)]">Free Starter</p>
                       <p className="text-[11px] text-[var(--text-muted)]">₹0 / mo</p>
@@ -356,9 +356,9 @@ export default function Admin() {
                   <span className="text-xs font-bold text-[var(--text-secondary)]">2 shops</span>
                 </div>
 
-                <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] flex items-center justify-between">
+                <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--indigo-600)]" />
+                    <span className="w-2.5 h-2.5 rounded-full -[var(--ink)]" />
                     <div>
                       <p className="font-bold text-xs text-[var(--text-heading)]">Pro Suite</p>
                       <p className="text-[11px] text-[var(--text-muted)]">₹999 / mo</p>
@@ -367,9 +367,9 @@ export default function Admin() {
                   <span className="text-xs font-bold text-[var(--text-secondary)]">0 shops</span>
                 </div>
 
-                <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] flex items-center justify-between">
+                <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--indigo-600)]" />
+                    <span className="w-2.5 h-2.5 rounded-full -[var(--ink)]" />
                     <div>
                       <p className="font-bold text-xs text-[var(--text-heading)]">Enterprise Business</p>
                       <p className="text-[11px] text-[var(--text-muted)]">₹2,499 / mo</p>
@@ -404,7 +404,7 @@ export default function Admin() {
                   </thead>
                   <tbody className="divide-y divide-[var(--border)]">
                     {usersList.slice(0, 4).map((u) => (
-                      <tr key={u.id || u._id} className="hover:bg-[var(--bg-page)]">
+                      <tr key={u.id || u._id} className="hover:bg-[var(--canvas)]">
                         <td className="py-2.5">
                           <p className="font-semibold text-[var(--text-heading)]">{u.name}</p>
                           <p className="text-[10px] text-[var(--text-muted)] font-mono">{u.email}</p>
@@ -433,7 +433,7 @@ export default function Admin() {
           {/* CA Connect & Auditor Governance Bridge */}
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <FileText size={20} />
               </div>
               <div>
@@ -450,7 +450,7 @@ export default function Admin() {
             </div>
             <Link
               to="/ca-connect"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white text-xs font-bold transition shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink)] text-white text-xs font-bold transition shrink-0 self-start sm:self-auto"
             >
               <span>Manage CA Access &amp; Audit Logs</span>
               <ArrowUpRight size={14} />
@@ -460,7 +460,7 @@ export default function Admin() {
           {/* PostgreSQL NeonDB Infrastructure Telemetry */}
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-secondary)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <Database size={20} />
               </div>
               <div>
@@ -478,7 +478,7 @@ export default function Admin() {
 
             <button
               onClick={() => setActiveTab("vault")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--navy-800)] hover:bg-[var(--navy-700)] text-white transition self-start sm:self-center shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white transition self-start sm:self-center shrink-0"
             >
               <span>View Database Secrets</span>
               <ArrowUpRight size={13} />
@@ -504,7 +504,7 @@ export default function Admin() {
             </div>
             <div className="shrink-0 flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-heading)]">
-                <CheckCircle2 size={13} className="text-[var(--indigo-700)]" />
+                <CheckCircle2 size={13} className="-[var(--slate-700)]" />
                 <span>Admin Cleared</span>
               </span>
             </div>
@@ -514,7 +514,7 @@ export default function Admin() {
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[var(--surface-soft)] text-[var(--text-heading)] flex items-center justify-center border border-[var(--border)]">
+                <div className="w-8 h-8 rounded-lg bg-[var(--slate-50)] text-[var(--text-heading)] flex items-center justify-center border border-[var(--border)]">
                   <CreditCard size={16} />
                 </div>
                 <div>
@@ -524,7 +524,7 @@ export default function Admin() {
               </div>
               <Link
                 to="/settings"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--text-heading)] hover:text-[var(--indigo-700)]"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--text-heading)] hover:-[var(--slate-700)]"
               >
                 <span>Edit in Settings</span>
                 <ExternalLink size={12} />
@@ -532,19 +532,19 @@ export default function Admin() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-              <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] space-y-1">
+              <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-1">
                 <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Bank Name</span>
                 <p className="font-bold text-[var(--text-heading)] text-sm">{shopSettings?.bankName || "HDFC Bank"}</p>
                 <span className="text-[10px] text-[var(--text-muted)]">Authorized Commercial Branch</span>
               </div>
 
-              <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] space-y-1">
+              <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-1">
                 <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Account Holder Name</span>
                 <p className="font-bold text-[var(--text-heading)] text-sm">{shopSettings?.accountHolder || shopSettings?.ownerName || "BILZET Retail Mart"}</p>
                 <span className="text-[10px] text-[var(--text-muted)]">Primary Commercial Beneficiary</span>
               </div>
 
-              <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] space-y-1">
+              <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Full Account Number</span>
                   <div className="flex items-center gap-1">
@@ -574,7 +574,7 @@ export default function Admin() {
                 <span className="text-[10px] text-[var(--text-secondary)] font-semibold">Active &middot; High Priority</span>
               </div>
 
-              <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] space-y-1">
+              <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">IFSC Code</span>
                   <div className="flex items-center gap-1">
@@ -602,7 +602,7 @@ export default function Admin() {
                 <span className="text-[10px] text-[var(--text-muted)]">NEFT / RTGS / IMPS Routing</span>
               </div>
 
-              <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] space-y-1 sm:col-span-2">
+              <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-1 sm:col-span-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Shop UPI VPA ID</span>
                   <button
@@ -625,7 +625,7 @@ export default function Admin() {
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[var(--surface-soft)] text-[var(--indigo-700)] flex items-center justify-center border border-[var(--indigo-600)]/20">
+                <div className="w-8 h-8 rounded-lg bg-[var(--slate-50)] -[var(--slate-700)] flex items-center justify-center border -[var(--ink)]/20">
                   <Key size={16} />
                 </div>
                 <div>
@@ -636,7 +636,7 @@ export default function Admin() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] space-y-2">
+              <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[var(--text-secondary)] flex items-center gap-1.5">
                     <Shield size={14} className="text-[var(--text-heading)]" />
@@ -670,12 +670,12 @@ export default function Admin() {
                     : maskSecret("pk_test_dW5pdGVkLWJlZGJ1Zy03NTkzLmNsZXJrLmFjY291bnRzLmRldiQ", false)}
                 </p>
                 <div className="flex items-center gap-2 text-[10px] text-[var(--text-secondary)]">
-                  <span className="w-2 h-2 rounded-full bg-[var(--surface-soft)]" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--slate-50)]" />
                   <span>Google OAuth Active &middot; Multi-Session Enabled</span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] space-y-2">
+              <div className="p-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[var(--text-secondary)] flex items-center gap-1.5">
                     <Database size={14} className="text-[var(--text-secondary)]" />
@@ -697,7 +697,7 @@ export default function Admin() {
                     : "postgresql://neondb_owner:••••••••@ep-cool-mountain.neon.tech/neondb?sslmode=require"}
                 </p>
                 <div className="flex items-center gap-2 text-[10px] text-[var(--text-secondary)]">
-                  <span className="w-2 h-2 rounded-full bg-[var(--surface-soft)] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--slate-50)] animate-pulse" />
                   <span>Status: Connected &middot; Resilient In-Memory Fallback Active</span>
                 </div>
               </div>
@@ -713,7 +713,7 @@ export default function Admin() {
         <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[var(--surface-soft)] text-[var(--indigo-700)] flex items-center justify-center border border-[var(--indigo-600)]/20">
+              <div className="w-8 h-8 rounded-lg bg-[var(--slate-50)] -[var(--slate-700)] flex items-center justify-center border -[var(--ink)]/20">
                 <DollarSign size={16} />
               </div>
               <div>
@@ -723,7 +723,7 @@ export default function Admin() {
             </div>
             <Link
               to="/staff"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[var(--text-heading)] hover:text-[var(--indigo-700)]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[var(--text-heading)] hover:-[var(--slate-700)]"
             >
               <span>Manage Staff</span>
               <ExternalLink size={12} />
@@ -731,23 +731,23 @@ export default function Admin() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)]">
+            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)]">
               <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Active Staff Count</p>
               <p className="text-xl font-bold text-[var(--text-heading)] mt-1">{staffList.length} Members</p>
             </div>
-            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)]">
+            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)]">
               <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Total Monthly Payroll Burden</p>
               <p className="text-xl font-bold text-[var(--text-heading)] mt-1">₹{totalMonthlyPayroll.toLocaleString("en-IN")}</p>
             </div>
-            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)]">
+            <div className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)]">
               <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Payroll Run Status</p>
-              <p className="text-xl font-bold text-[var(--indigo-700)] mt-1">{payrollList.length > 0 ? "Disbursed" : "Ready for Run"}</p>
+              <p className="text-xl font-bold -[var(--slate-700)] mt-1">{payrollList.length > 0 ? "Disbursed" : "Ready for Run"}</p>
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+              <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 <tr>
                   <th className="py-2.5 px-3">Staff Name</th>
                   <th className="py-2.5 px-3">Role / Department</th>
@@ -765,7 +765,7 @@ export default function Admin() {
                   </tr>
                 ) : (
                   staffList.map((st) => (
-                    <tr key={st.id} className="hover:bg-[var(--bg-page)]">
+                    <tr key={st.id} className="hover:bg-[var(--canvas)]">
                       <td className="py-2.5 px-3 font-semibold text-[var(--text-heading)]">{st.name}</td>
                       <td className="py-2.5 px-3 text-[var(--text-secondary)]">{st.role || "Staff"}</td>
                       <td className="py-2.5 px-3 text-right font-bold text-[var(--text-heading)] font-mono">
@@ -795,7 +795,7 @@ export default function Admin() {
         <div className="space-y-4">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
             <div className="card p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center shrink-0">
                 <Users size={18} />
               </div>
               <div>
@@ -805,7 +805,7 @@ export default function Admin() {
             </div>
 
             <div className="card p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-secondary)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <UserCheck size={18} />
               </div>
               <div>
@@ -815,7 +815,7 @@ export default function Admin() {
             </div>
 
             <div className="card p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <Shield size={18} />
               </div>
               <div>
@@ -838,7 +838,7 @@ export default function Admin() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search by name, email, or role…"
-                  className="w-full pl-9 pr-3.5 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--indigo-600)] focus:ring-2 focus:ring-[var(--indigo-600)] font-medium bg-[var(--bg-page)]"
+                  className="w-full pl-9 pr-3.5 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-medium bg-[var(--canvas)]"
                 />
               </div>
               <span className="text-xs text-[var(--text-muted)] font-medium">
@@ -848,7 +848,7 @@ export default function Admin() {
 
             {loading ? (
               <div className="py-16 flex flex-col items-center justify-center text-[var(--text-muted)] gap-2">
-                <div className="w-7 h-7 rounded-full border-2 border-[var(--indigo-600)] border-t-transparent animate-spin" />
+                <div className="w-7 h-7 rounded-full border-2 -[var(--ink)] border-t-transparent animate-spin" />
                 <p className="text-xs font-medium">Loading user accounts...</p>
               </div>
             ) : !usersList.length ? (
@@ -860,7 +860,7 @@ export default function Admin() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
+                  <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
                     <tr>
                       <th className="px-4 py-3">User</th>
                       <th className="px-4 py-3">Email Address</th>
@@ -870,10 +870,10 @@ export default function Admin() {
                   </thead>
                   <tbody className="divide-y divide-[var(--border)]">
                     {filteredUsers.map((u) => (
-                      <tr key={u.id || u._id} className="hover:bg-[var(--bg-page)] transition">
+                      <tr key={u.id || u._id} className="hover:bg-[var(--canvas)] transition">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-[var(--surface-soft)] text-[var(--indigo-700)] font-bold text-xs flex items-center justify-center border border-[var(--indigo-600)]/20 uppercase">
+                            <div className="w-7 h-7 rounded-lg bg-[var(--slate-50)] -[var(--slate-700)] font-bold text-xs flex items-center justify-center border -[var(--ink)]/20 uppercase">
                               {u.name ? u.name.charAt(0) : "U"}
                             </div>
                             <span className="font-semibold text-[var(--text-heading)]">{u.name}</span>
@@ -920,7 +920,7 @@ export default function Admin() {
           TAB 5: CA REFERRALS & PAYOUTS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "referrals" && (
-        <div className="bg-[#F4F5FB] -mx-4 sm:-mx-6 -mb-6 p-4 rounded-[var(--radius-panel)] border border-[#F8F9FE]">
+        <div className="bg-[#EEF2F4] -mx-4 sm:-mx-6 -mb-6 p-4 rounded-[var(--radius-panel)] border border-[#FAFAFA]">
           <SuperAdminReferrals />
         </div>
       )}

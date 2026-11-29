@@ -27,7 +27,7 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#F8F9FE",
+        background: "#FAFAFA",
         fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         padding: "16px",
       }}
@@ -57,15 +57,15 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
             height: "36px",
             borderRadius: "50%",
             border: "3px solid var(--border)",
-            borderTopColor: "var(--indigo-600)",
+            borderTopColor: "var(--slate-600)",
             animation: "spin 0.8s linear infinite",
           }}
         />
         <style>{"@keyframes spin { to { transform: rotate(360deg); } }"}</style>
-        <p style={{ fontSize: "14px", fontWeight: "700", color: "#2D3150", margin: "4px 0 0" }}>
+        <p style={{ fontSize: "14px", fontWeight: "700", color: "#27272A", margin: "4px 0 0" }}>
           {message}
         </p>
-        <p style={{ fontSize: "12px", color: "#C9CDE8", margin: 0 }}>
+        <p style={{ fontSize: "12px", color: "#CBD5DC", margin: 0 }}>
           Synchronizing role profile and business data
         </p>
 
@@ -84,7 +84,7 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
               onClick={handleReload}
               style={{
                 padding: "8px 16px",
-                background: "var(--indigo-600)",
+                background: "var(--slate-600)",
                 color: "#FFFFFF",
                 border: "none",
                 borderRadius: "999px",
@@ -100,7 +100,7 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
               href="/sign-in"
               style={{
                 fontSize: "11px",
-                color: "#C9CDE8",
+                color: "#CBD5DC",
                 textDecoration: "underline",
                 marginTop: "4px",
               }}

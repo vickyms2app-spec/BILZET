@@ -63,7 +63,7 @@ export default function Referral() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--indigo-600)] grid place-items-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)] grid place-items-center shrink-0">
             <Star size={20} />
           </div>
           <div>
@@ -90,7 +90,7 @@ export default function Referral() {
       {/* Main Referral Box */}
       <div className="card p-6 border border-[var(--border)]">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--indigo-600)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)] flex items-center justify-center shrink-0">
             <Gift size={20} />
           </div>
           <div>
@@ -106,7 +106,7 @@ export default function Referral() {
             <label className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Referral Code
             </label>
-            <div className="flex items-center gap-2 p-2.5 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)]">
+            <div className="flex items-center gap-2 p-2.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)]">
               <span className="font-mono text-base font-bold text-[var(--text-heading)] tracking-wider flex-1 px-2">
                 {referralCode}
               </span>
@@ -124,7 +124,7 @@ export default function Referral() {
             <label className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
               Referral Link
             </label>
-            <div className="flex items-center gap-2 p-2.5 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)]">
+            <div className="flex items-center gap-2 p-2.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)]">
               <span className="text-xs text-[var(--text-secondary)] truncate flex-1 px-1 font-mono">
                 {referralLink}
               </span>
@@ -142,7 +142,7 @@ export default function Referral() {
         <div className="mt-5 pt-5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={handleShareWhatsApp}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold -[var(--ink)] hover:-[var(--ink)] text-white transition-colors"
           >
             <MessageCircle size={15} />
             <span>Share via WhatsApp</span>

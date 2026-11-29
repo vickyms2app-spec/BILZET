@@ -342,11 +342,11 @@ export default function SuperAdminSubscriptions() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-[#1F2340] tracking-tight flex items-center gap-2">
-            <CreditCard className="text-[#1F2340]" />
+          <h1 className="text-2xl font-black text-[#0A0A0A] tracking-tight flex items-center gap-2">
+            <CreditCard className="text-[#0A0A0A]" />
             Subscriptions &amp; Dealer Offers Management
           </h1>
-          <p className="text-xs text-[#1F2340] mt-1">
+          <p className="text-xs text-[#0A0A0A] mt-1">
             Super admin controls to grant plans, adjust entitlements, and manage dealer discount offers.
           </p>
         </div>
@@ -355,7 +355,7 @@ export default function SuperAdminSubscriptions() {
           {activeTab === "dealerOffers" && (
             <button
               onClick={openCreateOffer}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white text-xs font-bold transition cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink-hover)] text-white text-xs font-bold transition cursor-pointer"
             >
               <Plus size={14} />
               <span>Create Offer</span>
@@ -367,7 +367,7 @@ export default function SuperAdminSubscriptions() {
               if (activeTab === "subscribers") loadSubscriptions();
               else loadDealerOffers();
             }}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[#F4F5FB] hover:bg-[#F8F9FE] text-xs font-bold text-[#1F2340] transition w-fit border border-[#F8F9FE] cursor-pointer"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[#EEF2F4] hover:bg-[#FAFAFA] text-xs font-bold text-[#0A0A0A] transition w-fit border border-[#FAFAFA] cursor-pointer"
           >
             <RefreshCw size={14} className={loading || loadingOffers ? "animate-spin" : ""} />
             <span>Refresh</span>
@@ -376,14 +376,14 @@ export default function SuperAdminSubscriptions() {
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-3 border-b border-[#F8F9FE] pb-1">
+      <div className="flex items-center gap-3 border-b border-[#FAFAFA] pb-1">
         <button
           type="button"
           onClick={() => setActiveTab("subscribers")}
           className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer ${
             activeTab === "subscribers"
-              ? "bg-[#F8F9FE] text-[#1F2340]"
-              : "text-[#1F2340] hover:text-[#1F2340] hover:bg-[#F4F5FB]"
+              ? "bg-[#FAFAFA] text-[#0A0A0A]"
+              : "text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#EEF2F4]"
           }`}
         >
           <Users size={14} />
@@ -398,8 +398,8 @@ export default function SuperAdminSubscriptions() {
           onClick={() => setActiveTab("dealerOffers")}
           className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer ${
             activeTab === "dealerOffers"
-              ? "bg-[#F8F9FE] text-[#1F2340]"
-              : "text-[#1F2340] hover:text-[#1F2340] hover:bg-[#F4F5FB]"
+              ? "bg-[#FAFAFA] text-[#0A0A0A]"
+              : "text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#EEF2F4]"
           }`}
         >
           <Tag size={14} />
@@ -415,8 +415,8 @@ export default function SuperAdminSubscriptions() {
         <div
           className={`p-3.5 rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-between ${
             msg.type === "success"
-              ? "bg-[#F4F5FB] border border-[#F8F9FE] text-[#1F2340]"
-              : "bg-[#F8F9FE] border border-[#E6E8F4] text-[#1F2340]"
+              ? "bg-[#EEF2F4] border border-[#FAFAFA] text-[#0A0A0A]"
+              : "bg-[#FAFAFA] border border-[#E4E4E7] text-[#0A0A0A]"
           }`}
         >
           <span>{msg.text}</span>
@@ -429,24 +429,24 @@ export default function SuperAdminSubscriptions() {
       {activeTab === "subscribers" ? (
         <>
           {/* Filter / Search Bar */}
-          <div className="p-4 rounded-[var(--radius-panel)] bg-white border border-[#F8F9FE] flex flex-col md:flex-row gap-4 items-center justify-between">
+          <div className="p-4 rounded-[var(--radius-panel)] bg-white border border-[#FAFAFA] flex flex-col md:flex-row gap-4 items-center justify-between">
             <div className="relative w-full md:w-96">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#1F2340]" />
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0A0A0A]" />
               <input
                 type="text"
                 placeholder="Search by subscriber name or email…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340] placeholder-[#C9CDE8] focus:outline-none focus:border-[#1F2340]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A] placeholder-[#CBD5DC] focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
 
             <div className="flex items-center gap-2 w-full md:w-auto">
-              <span className="text-xs font-bold text-[#1F2340]">Filter Tier:</span>
+              <span className="text-xs font-bold text-[#0A0A0A]">Filter Tier:</span>
               <select
                 value={tierFilter}
                 onChange={(e) => setTierFilter(e.target.value)}
-                className="px-3 py-2 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340] focus:outline-none focus:border-[#1F2340]"
+                className="px-3 py-2 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               >
                 <option value="">All Tiers</option>
                 <option value="FREE">Free Starter</option>
@@ -457,10 +457,10 @@ export default function SuperAdminSubscriptions() {
           </div>
 
           {/* Subscriptions Table */}
-          <div className="rounded-[var(--radius-panel)] bg-white border border-[#F8F9FE] overflow-hidden">
+          <div className="rounded-[var(--radius-panel)] bg-white border border-[#FAFAFA] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F8F9FE] text-[11px] uppercase tracking-wider text-[#1F2340] font-bold border-b border-[#F8F9FE]">
+                <thead className="bg-[#FAFAFA] text-[11px] uppercase tracking-wider text-[#0A0A0A] font-bold border-b border-[#FAFAFA]">
                   <tr>
                     <th className="py-3.5 px-4">Subscriber</th>
                     <th className="py-3.5 px-4">Current Plan</th>
@@ -470,17 +470,17 @@ export default function SuperAdminSubscriptions() {
                     <th className="py-3.5 px-4 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F8F9FE]">
+                <tbody className="divide-y divide-[#FAFAFA]">
                   {loading ? (
                     <tr>
-                      <td colSpan={6} className="py-12 text-center text-[#1F2340]">
+                      <td colSpan={6} className="py-12 text-center text-[#0A0A0A]">
                         <RefreshCw className="animate-spin inline-block mr-2" size={16} />
                         Loading subscriptions…
                       </td>
                     </tr>
                   ) : !filtered.length ? (
                     <tr>
-                      <td colSpan={6} className="py-12 text-center text-[#C9CDE8]">
+                      <td colSpan={6} className="py-12 text-center text-[#CBD5DC]">
                         No subscriptions found.
                       </td>
                     </tr>
@@ -490,48 +490,48 @@ export default function SuperAdminSubscriptions() {
                       const isMaster = (s.user?.email || "").toLowerCase() === "vickyms2app@gmail.com";
 
                       return (
-                        <tr key={s.id} className="hover:bg-[#F4F5FB] transition">
+                        <tr key={s.id} className="hover:bg-[#EEF2F4] transition">
                           <td className="py-3.5 px-4">
-                            <p className="font-bold text-[#1F2340] flex items-center gap-1.5">
+                            <p className="font-bold text-[#0A0A0A] flex items-center gap-1.5">
                               {s.user?.name || "Unknown"}
                               {isMaster && (
-                                <span className="px-1.5 py-0.2 rounded text-[9px] font-black bg-[#F8F9FE] text-[#1F2340] border border-[#F8F9FE]">
+                                <span className="px-1.5 py-0.2 rounded text-[9px] font-black bg-[#FAFAFA] text-[#0A0A0A] border border-[#FAFAFA]">
                                   SUPER ADMIN
                                 </span>
                               )}
                             </p>
-                            <p className="text-[11px] text-[#1F2340] font-mono">{s.user?.email || "N/A"}</p>
+                            <p className="text-[11px] text-[#0A0A0A] font-mono">{s.user?.email || "N/A"}</p>
                           </td>
 
                           <td className="py-3.5 px-4">
                             <span
-                              className={`inline-flex items-center gap-1.5 text-[10px] font-black tracking-wide ${ tier === "ENTERPRISE" ? "text-[#1F2340]" : tier === "PRO" ? "text-[#1F2340]" : "text-[#1F2340]" }`}
+                              className={`inline-flex items-center gap-1.5 text-[10px] font-black tracking-wide ${ tier === "ENTERPRISE" ? "text-[#0A0A0A]" : tier === "PRO" ? "text-[#0A0A0A]" : "text-[#0A0A0A]" }`}
                             >
                               <Sparkles size={11} />
                               {s.planName}
                             </span>
                           </td>
 
-                          <td className="py-3.5 px-4 font-mono font-bold text-[#1F2340]">
+                          <td className="py-3.5 px-4 font-mono font-bold text-[#0A0A0A]">
                             ₹{Number(s.amount || 0).toLocaleString("en-IN")} / mo
                           </td>
 
                           <td className="py-3.5 px-4">
                             <span
-                              className={`text-[10px] font-bold ${ s.status === "ACTIVE" ? "text-[#1F2340]" : "text-[#1F2340]" }`}
+                              className={`text-[10px] font-bold ${ s.status === "ACTIVE" ? "text-[#0A0A0A]" : "text-[#0A0A0A]" }`}
                             >
                               {s.status}
                             </span>
                           </td>
 
-                          <td className="py-3.5 px-4 text-[#1F2340] text-[11px]">
+                          <td className="py-3.5 px-4 text-[#0A0A0A] text-[11px]">
                             {s.expiresAt ? new Date(s.expiresAt).toLocaleDateString() : "Lifetime / Never"}
                           </td>
 
                           <td className="py-3.5 px-4 text-right">
                             <button
                               onClick={() => openEdit(s)}
-                              className="px-3 py-1.5 rounded-lg bg-[#F8F9FE] hover:bg-[#F8F9FE] text-[#1F2340] border border-[#F8F9FE] text-xs font-bold transition flex items-center gap-1.5 ml-auto cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-[#FAFAFA] hover:bg-[#FAFAFA] text-[#0A0A0A] border border-[#FAFAFA] text-xs font-bold transition flex items-center gap-1.5 ml-auto cursor-pointer"
                             >
                               <Edit2 size={12} />
                               Modify Plan
@@ -551,10 +551,10 @@ export default function SuperAdminSubscriptions() {
             DEALER SPECIAL OFFERS TAB
         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
         <div className="space-y-4">
-          <div className="rounded-[var(--radius-panel)] bg-white border border-[#F8F9FE] overflow-hidden">
+          <div className="rounded-[var(--radius-panel)] bg-white border border-[#FAFAFA] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F8F9FE] text-[11px] uppercase tracking-wider text-[#1F2340] font-bold border-b border-[#F8F9FE]">
+                <thead className="bg-[#FAFAFA] text-[11px] uppercase tracking-wider text-[#0A0A0A] font-bold border-b border-[#FAFAFA]">
                   <tr>
                     <th className="py-3.5 px-4">Offer Code &amp; Plan</th>
                     <th className="py-3.5 px-4">Monthly Pricing</th>
@@ -566,17 +566,17 @@ export default function SuperAdminSubscriptions() {
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F8F9FE]">
+                <tbody className="divide-y divide-[#FAFAFA]">
                   {loadingOffers ? (
                     <tr>
-                      <td colSpan={8} className="py-12 text-center text-[#1F2340]">
+                      <td colSpan={8} className="py-12 text-center text-[#0A0A0A]">
                         <RefreshCw className="animate-spin inline-block mr-2" size={16} />
                         Loading dealer offers…
                       </td>
                     </tr>
                   ) : !dealerOffers.length ? (
                     <tr>
-                      <td colSpan={8} className="py-12 text-center text-[#C9CDE8]">
+                      <td colSpan={8} className="py-12 text-center text-[#CBD5DC]">
                         No dealer promotional offers found. Click "Create Offer" to add one.
                       </td>
                     </tr>
@@ -592,21 +592,21 @@ export default function SuperAdminSubscriptions() {
                       const yFinal = offer.yearlyPrice || Math.round(yOrig * (1 - disc / 100));
 
                       return (
-                        <tr key={offer.code} className="hover:bg-[#F4F5FB] transition">
+                        <tr key={offer.code} className="hover:bg-[#EEF2F4] transition">
                           <td className="py-3.5 px-4">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono font-bold text-[#1F2340] text-xs">
+                              <span className="font-mono font-bold text-[#0A0A0A] text-xs">
                                 {offer.code}
                               </span>
-                              <span className="font-bold text-[#1F2340]">{planName}</span>
+                              <span className="font-bold text-[#0A0A0A]">{planName}</span>
                               {offer.badge && (
-                                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--indigo-600)]">
+                                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)]">
                                   {offer.badge}
                                 </span>
                               )}
                             </div>
                             {offer.description && (
-                              <p className="text-[11px] text-[#1F2340] mt-1 line-clamp-1">
+                              <p className="text-[11px] text-[#0A0A0A] mt-1 line-clamp-1">
                                 {offer.description}
                               </p>
                             )}
@@ -614,27 +614,27 @@ export default function SuperAdminSubscriptions() {
 
                           <td className="py-3.5 px-4 font-mono">
                             <span className="text-[var(--text-muted)] line-through text-[11px] mr-1.5">₹{mOrig}</span>
-                            <span className="font-bold text-[#1F2340]">₹{mFinal}/mo</span>
+                            <span className="font-bold text-[#0A0A0A]">₹{mFinal}/mo</span>
                           </td>
 
                           <td className="py-3.5 px-4 font-mono">
                             <span className="text-[var(--text-muted)] line-through text-[11px] mr-1.5">₹{yOrig.toLocaleString("en-IN")}</span>
-                            <span className="font-bold text-[#1F2340]">₹{yFinal.toLocaleString("en-IN")}/yr</span>
+                            <span className="font-bold text-[#0A0A0A]">₹{yFinal.toLocaleString("en-IN")}/yr</span>
                           </td>
 
-                          <td className="py-3.5 px-4 font-mono font-bold text-[#1F2340]">
+                          <td className="py-3.5 px-4 font-mono font-bold text-[#0A0A0A]">
                             {offer.discountType === "PERCENTAGE"
                               ? `${offer.discountValue}% OFF`
                               : `₹${Number(offer.discountValue).toLocaleString("en-IN")} FLAT OFF`}
                           </td>
 
-                          <td className="py-3.5 px-4 text-[#1F2340] text-[11px]">
+                          <td className="py-3.5 px-4 text-[#0A0A0A] text-[11px]">
                             {offer.validUntil
                               ? new Date(offer.validUntil).toLocaleDateString()
                               : "Ongoing"}
                           </td>
 
-                          <td className="py-3.5 px-4 font-mono text-[11px] text-[#1F2340]">
+                          <td className="py-3.5 px-4 font-mono text-[11px] text-[#0A0A0A]">
                             {offer.timesRedeemed || offer.redemptionsCount || 0}
                             {offer.maxRedemptions ? ` / ${offer.maxRedemptions}` : " uses"}
                           </td>
@@ -645,8 +645,8 @@ export default function SuperAdminSubscriptions() {
                               onClick={() => handleToggleOfferStatus(offer)}
                               className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold cursor-pointer transition ${
                                 offer.isActive
-                                  ? "bg-[#F4F5FB] text-[#1F2340] border border-[#F8F9FE]"
-                                  : "bg-[var(--bg-page)] text-[var(--text-secondary)] border border-[var(--border)]"
+                                  ? "bg-[#EEF2F4] text-[#0A0A0A] border border-[#FAFAFA]"
+                                  : "bg-[var(--canvas)] text-[var(--text-secondary)] border border-[var(--border)]"
                               }`}
                             >
                               {offer.isActive ? "ACTIVE" : "INACTIVE"}
@@ -657,7 +657,7 @@ export default function SuperAdminSubscriptions() {
                             <div className="inline-flex items-center gap-1.5">
                               <button
                                 onClick={() => openEditOffer(offer)}
-                                className="p-1.5 rounded-lg bg-[#F8F9FE] hover:bg-[#F8F9FE] text-[#1F2340] transition cursor-pointer"
+                                className="p-1.5 rounded-lg bg-[#FAFAFA] hover:bg-[#FAFAFA] text-[#0A0A0A] transition cursor-pointer"
                                 title="Edit Offer"
                               >
                                 <Edit2 size={13} />
@@ -684,30 +684,30 @@ export default function SuperAdminSubscriptions() {
 
       {/* Edit Subscription Modal */}
       {editSub && (
-        <div className="fixed inset-0 bg-[#1F2340]/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="max-w-md w-full rounded-[var(--radius-panel)] bg-white border border-[#F8F9FE] p-6 shadow-xl">
+        <div className="fixed inset-0 bg-[#0A0A0A]/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="max-w-md w-full rounded-[var(--radius-panel)] bg-white border border-[#FAFAFA] p-6 shadow-xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-bold text-[#1F2340] flex items-center gap-2">
-                <CreditCard size={16} className="text-[#1F2340]" />
+              <h3 className="text-base font-bold text-[#0A0A0A] flex items-center gap-2">
+                <CreditCard size={16} className="text-[#0A0A0A]" />
                 Modify Subscription
               </h3>
-              <button onClick={() => setEditSub(null)} className="text-[#C9CDE8] hover:text-[#1F2340]">
+              <button onClick={() => setEditSub(null)} className="text-[#CBD5DC] hover:text-[#0A0A0A]">
                 <X size={18} />
               </button>
             </div>
 
-            <p className="text-xs text-[#1F2340] mb-5">
-              Subscriber: <strong className="text-[#1F2340]">{editSub.user?.name}</strong> ({editSub.user?.email})
+            <p className="text-xs text-[#0A0A0A] mb-5">
+              Subscriber: <strong className="text-[#0A0A0A]">{editSub.user?.name}</strong> ({editSub.user?.email})
             </p>
 
             <form onSubmit={handleSaveSub} className="space-y-4">
               {/* Plan Tier Dropdown */}
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#1F2340]">Plan Tier</label>
+                <label className="text-xs font-semibold text-[#0A0A0A]">Plan Tier</label>
                 <select
                   value={formTier}
                   onChange={(e) => setFormTier(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340] focus:outline-none focus:border-[#1F2340]"
+                  className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
                 >
                   <option value="FREE">Free Starter (₹0/mo)</option>
                   <option value="PRO">Pro Suite (₹999/mo)</option>
@@ -717,11 +717,11 @@ export default function SuperAdminSubscriptions() {
 
               {/* Status */}
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#1F2340]">Status</label>
+                <label className="text-xs font-semibold text-[#0A0A0A]">Status</label>
                 <select
                   value={formStatus}
                   onChange={(e) => setFormStatus(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340] focus:outline-none focus:border-[#1F2340]"
+                  className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
                 >
                   <option value="ACTIVE">ACTIVE</option>
                   <option value="EXPIRED">EXPIRED</option>
@@ -731,12 +731,12 @@ export default function SuperAdminSubscriptions() {
 
               {/* Expiry Date */}
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#1F2340]">Validity Expiry Date</label>
+                <label className="text-xs font-semibold text-[#0A0A0A]">Validity Expiry Date</label>
                 <input
                   type="date"
                   value={formExpiry}
                   onChange={(e) => setFormExpiry(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340] focus:outline-none focus:border-[#1F2340]"
+                  className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
                 />
               </div>
 
@@ -744,14 +744,14 @@ export default function SuperAdminSubscriptions() {
                 <button
                   type="button"
                   onClick={() => setEditSub(null)}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#F4F5FB] text-xs font-semibold text-[#1F2340] hover:bg-[#F8F9FE] transition cursor-pointer"
+                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#EEF2F4] text-xs font-semibold text-[#0A0A0A] hover:bg-[#FAFAFA] transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={modalBusy}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#F8F9FE] hover:bg-[#F8F9FE] text-[#1F2340] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#FAFAFA] hover:bg-[#FAFAFA] text-[#0A0A0A] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                 >
                   {modalBusy ? "Saving…" : "Update Subscription"}
                 </button>
@@ -763,16 +763,16 @@ export default function SuperAdminSubscriptions() {
 
       {/* Create / Edit Dealer Offer Modal */}
       {offerModalOpen && (
-        <div className="fixed inset-0 bg-[#1F2340]/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="max-w-lg w-full rounded-[var(--radius-panel)] bg-white border border-[#F8F9FE] p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-[#0A0A0A]/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="max-w-lg w-full rounded-[var(--radius-panel)] bg-white border border-[#FAFAFA] p-6 shadow-xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-bold text-[#1F2340] flex items-center gap-2">
-                <Tag size={16} className="text-[#1F2340]" />
+              <h3 className="text-base font-bold text-[#0A0A0A] flex items-center gap-2">
+                <Tag size={16} className="text-[#0A0A0A]" />
                 {editingOffer ? `Edit Dealer Offer: ${editingOffer.code}` : "Create Dealer Special Offer"}
               </h3>
               <button
                 onClick={() => setOfferModalOpen(false)}
-                className="text-[#C9CDE8] hover:text-[#1F2340] cursor-pointer"
+                className="text-[#CBD5DC] hover:text-[#0A0A0A] cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -781,11 +781,11 @@ export default function SuperAdminSubscriptions() {
             <form onSubmit={handleSaveOffer} className="space-y-3 text-xs">
               {/* Target Plan Tier Selector */}
               <div>
-                <label className="font-semibold text-[#1F2340]">Target Dealer Plan *</label>
+                <label className="font-semibold text-[#0A0A0A]">Target Dealer Plan *</label>
                 <select
                   value={offerForm.dealerPlan}
                   onChange={(e) => handlePlanSelectionChange(e.target.value)}
-                  className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs font-bold text-[#1F2340]"
+                  className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs font-bold text-[#0A0A0A]"
                 >
                   <option value="Dealer Basic">Dealer Basic (Target: ₹159/mo | ₹1,910/yr)</option>
                   <option value="Dealer Pro">Dealer Pro (Target: ₹244/mo | ₹2,932/yr)</option>
@@ -795,7 +795,7 @@ export default function SuperAdminSubscriptions() {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-semibold text-[#1F2340]">Offer Promo Code *</label>
+                  <label className="font-semibold text-[#0A0A0A]">Offer Promo Code *</label>
                   <input
                     type="text"
                     required
@@ -803,35 +803,35 @@ export default function SuperAdminSubscriptions() {
                     value={offerForm.code}
                     onChange={(e) => setOfferForm({ ...offerForm, code: e.target.value.toUpperCase() })}
                     placeholder="e.g. DEALER30"
-                    className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] font-mono font-bold text-xs text-[#1F2340] uppercase focus:outline-none focus:border-[#1F2340] disabled:bg-[var(--bg-page)]"
+                    className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] font-mono font-bold text-xs text-[#0A0A0A] uppercase focus:outline-none focus:border-[#0A0A0A] disabled:bg-[var(--canvas)]"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-[#1F2340]">Badge Text</label>
+                  <label className="font-semibold text-[#0A0A0A]">Badge Text</label>
                   <input
                     type="text"
                     value={offerForm.badge}
                     onChange={(e) => setOfferForm({ ...offerForm, badge: e.target.value })}
                     placeholder="e.g. Most Popular"
-                    className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340]"
+                    className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="font-semibold text-[#1F2340]">Offer Title *</label>
+                <label className="font-semibold text-[#0A0A0A]">Offer Title *</label>
                 <input
                   type="text"
                   required
                   value={offerForm.title}
                   onChange={(e) => setOfferForm({ ...offerForm, title: e.target.value })}
                   placeholder="e.g. Dealer Pro Plan"
-                  className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340] focus:outline-none focus:border-[#1F2340]"
+                  className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
                 />
               </div>
 
               {/* Monthly & Yearly Original Pricing */}
-              <div className="p-3 rounded-[var(--radius-control)] bg-[var(--bg-page)] border border-[var(--border)] space-y-2">
+              <div className="p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] space-y-2">
                 <p className="font-bold text-[var(--text-heading)] text-[11px]">Base Pricing &amp; Dealer Discount</p>
                 <div className="grid grid-cols-3 gap-2">
                   <div>
@@ -894,46 +894,46 @@ export default function SuperAdminSubscriptions() {
               </div>
 
               <div>
-                <label className="font-semibold text-[#1F2340]">Description</label>
+                <label className="font-semibold text-[#0A0A0A]">Description</label>
                 <input
                   type="text"
                   value={offerForm.description}
                   onChange={(e) => setOfferForm({ ...offerForm, description: e.target.value })}
                   placeholder="e.g. Exclusive wholesale rebate for partners"
-                  className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340] focus:outline-none focus:border-[#1F2340]"
+                  className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
                 />
               </div>
 
               <div>
-                <label className="font-semibold text-[#1F2340]">Included Features (One per line)</label>
+                <label className="font-semibold text-[#0A0A0A]">Included Features (One per line)</label>
                 <textarea
                   rows={4}
                   value={offerForm.dealerBenefits}
                   onChange={(e) => setOfferForm({ ...offerForm, dealerBenefits: e.target.value })}
                   placeholder="Enter features, one per line..."
-                  className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340] font-sans leading-relaxed focus:outline-none focus:border-[#1F2340]"
+                  className="w-full px-3.5 py-2 mt-1 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A] font-sans leading-relaxed focus:outline-none focus:border-[#0A0A0A]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-semibold text-[#1F2340]">Valid Until Date</label>
+                  <label className="font-semibold text-[#0A0A0A]">Valid Until Date</label>
                   <input
                     type="date"
                     value={offerForm.validUntil}
                     onChange={(e) => setOfferForm({ ...offerForm, validUntil: e.target.value })}
-                    className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340]"
+                    className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A]"
                   />
                 </div>
 
                 <div>
-                  <label className="font-semibold text-[#1F2340]">Max Redemptions</label>
+                  <label className="font-semibold text-[#0A0A0A]">Max Redemptions</label>
                   <input
                     type="number"
                     value={offerForm.maxRedemptions}
                     onChange={(e) => setOfferForm({ ...offerForm, maxRedemptions: e.target.value })}
                     placeholder="Unlimited"
-                    className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] bg-[#F4F5FB] border border-[#F8F9FE] text-xs text-[#1F2340]"
+                    className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs text-[#0A0A0A]"
                   />
                 </div>
               </div>
@@ -946,7 +946,7 @@ export default function SuperAdminSubscriptions() {
                   onChange={(e) => setOfferForm({ ...offerForm, isActive: e.target.checked })}
                   className="rounded border-[var(--border)] text-[var(--text-heading)]"
                 />
-                <label htmlFor="offerActiveCheck" className="font-semibold text-[#1F2340]">
+                <label htmlFor="offerActiveCheck" className="font-semibold text-[#0A0A0A]">
                   Offer is currently Active &amp; Redeemable
                 </label>
               </div>
@@ -955,14 +955,14 @@ export default function SuperAdminSubscriptions() {
                 <button
                   type="button"
                   onClick={() => setOfferModalOpen(false)}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#F4F5FB] text-xs font-semibold text-[#1F2340] hover:bg-[#F8F9FE] transition cursor-pointer"
+                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#EEF2F4] text-xs font-semibold text-[#0A0A0A] hover:bg-[#FAFAFA] transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={offerModalBusy}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink-hover)] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                 >
                   {offerModalBusy ? "Saving…" : editingOffer ? "Save Changes" : "Create Offer"}
                 </button>

@@ -448,9 +448,9 @@ export default function RegisterShop() {
   // Staff / CA Access Restricted View
   if (isStaffOrCA) {
     return (
-      <div className="min-h-screen bg-[var(--bg-page)] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[var(--canvas)] flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-white border border-[var(--border)] rounded-[var(--radius-panel)] p-8 shadow-xl text-center">
-          <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--indigo-600)] text-[var(--text-heading)] mx-auto flex items-center justify-center mb-4">
+          <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)] mx-auto flex items-center justify-center mb-4">
             <ShieldAlert size={28} />
           </div>
           <h2 className="text-xl font-bold text-[var(--text-heading)] font-heading">Store Registration Restricted</h2>
@@ -461,7 +461,7 @@ export default function RegisterShop() {
           <div className="mt-6">
             <button
               onClick={() => navigate(getWorkspaceRedirectPath(user), { replace: true })}
-              className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[#1F2340] text-white font-semibold text-xs transition cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-[var(--radius-control)] -[var(--ink)] hover:bg-[#0A0A0A] text-white font-semibold text-xs transition cursor-pointer"
             >
               Return to Your Assigned Workspace
             </button>
@@ -474,10 +474,10 @@ export default function RegisterShop() {
   // Success Confirmation Screen
   if (registrationSuccess) {
     return (
-      <div className="min-h-screen bg-[#F8F9FE] flex items-center justify-center p-4 selection:bg-[var(--indigo-600)] selection:text-[var(--indigo-700)]">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4 selection:-[var(--ink)] selection:-[var(--slate-700)]">
         <div className="max-w-lg w-full bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-8 sm:p-10 text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-full bg-[var(--surface-soft)] border border-[var(--indigo-600)]/30 text-[var(--indigo-700)] mx-auto flex items-center justify-center">
-            <CheckCircle2 size={36} className="text-[var(--indigo-700)]" />
+          <div className="w-16 h-16 rounded-full bg-[var(--slate-50)] border -[var(--ink)]/30 -[var(--slate-700)] mx-auto flex items-center justify-center">
+            <CheckCircle2 size={36} className="-[var(--slate-700)]" />
           </div>
           <h2 className="text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
             Store Registration Completed!
@@ -500,20 +500,20 @@ export default function RegisterShop() {
     INDIAN_STATES.find((s) => s.name === formData.state)?.label || `${formData.stateCode} - ${formData.state}`;
 
   return (
-    <div className="min-h-screen bg-[#F8F9FE] text-[var(--text-heading)] flex flex-col justify-between selection:bg-[var(--indigo-600)] selection:text-[var(--indigo-700)] font-sans">
+    <div className="min-h-screen bg-[#FAFAFA] text-[var(--text-heading)] flex flex-col justify-between selection:-[var(--ink)] selection:-[var(--slate-700)] font-sans">
       {/* â”€â”€ 1. CLEAN HEADER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <header className="bg-[var(--bg-page)] border-b border-[#F8F9FE] sticky top-0 z-30">
+      <header className="bg-[var(--canvas)] border-b border-[#FAFAFA] sticky top-0 z-30">
         <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Logo theme="light" size="sm" />
-            <span className="hidden sm:inline-block text-xs font-medium text-[var(--text-secondary)] pl-3 border-l border-[#F8F9FE]">
+            <span className="hidden sm:inline-block text-xs font-medium text-[var(--text-secondary)] pl-3 border-l border-[#FAFAFA]">
               Store Owner Onboarding
             </span>
           </div>
 
           <Link
             to="/onboarding"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--text-heading)] bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--bg-page)] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--text-heading)] bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--canvas)] transition cursor-pointer"
           >
             <ChevronLeft size={14} />
             <span>Back to Onboarding</span>
@@ -525,7 +525,7 @@ export default function RegisterShop() {
       <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 flex flex-col justify-center">
         <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden flex flex-col lg:flex-row">
           {/* â”€â”€ LEFT PROMOTIONAL PANEL (Keel Dark Contrast Bento Panel) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-          <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-8 xl:p-10 bg-[var(--indigo-600)] text-[var(--surface)] border-r border-[#1F2340]">
+          <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-8 xl:p-10 -[var(--ink)] text-[var(--surface)] border-r border-[#0A0A0A]">
             <div className="space-y-7">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[var(--text-heading)] text-xs font-semibold">
@@ -587,7 +587,7 @@ export default function RegisterShop() {
                 <div className="bg-white/90 border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-3">
                   <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border)]">
                     <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-[var(--surface-soft)] animate-pulse" />
+                      <div className="w-2 h-2 rounded-full bg-[var(--slate-50)] animate-pulse" />
                       <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                         POS Cash Register
                       </span>
@@ -633,10 +633,10 @@ export default function RegisterShop() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 ${
                         completedSteps.has(1) && currentStep !== 1
-                          ? "bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20"
+                          ? "bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20"
                           : currentStep === 1
-                          ? "bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 ring-4 ring-[var(--indigo-600)]/15"
-                          : "bg-[var(--bg-page)] border border-[var(--border)] text-[var(--text-secondary)]"
+                          ? "bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 ring-4 -[var(--slate-600)]/15"
+                          : "bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
                       {completedSteps.has(1) && currentStep !== 1 ? <Check size={13} strokeWidth={3} className="text-[var(--text-heading)]" /> : "1"}
@@ -660,7 +660,7 @@ export default function RegisterShop() {
                   {/* Connecting Line 1 */}
                   <div
                     className={`flex-1 h-0.5 mx-3 sm:mx-4 transition-colors duration-300 ${
-                      completedSteps.has(1) ? "bg-[var(--indigo-600)]" : "bg-[var(--border)]"
+                      completedSteps.has(1) ? "-[var(--ink)]" : "bg-[var(--border)]"
                     }`}
                   />
 
@@ -676,10 +676,10 @@ export default function RegisterShop() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 ${
                         completedSteps.has(2) && currentStep !== 2
-                          ? "bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20"
+                          ? "bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20"
                           : currentStep === 2
-                          ? "bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 ring-4 ring-[var(--indigo-600)]/15"
-                          : "bg-[var(--bg-page)] border border-[var(--border)] text-[var(--text-secondary)]"
+                          ? "bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 ring-4 -[var(--slate-600)]/15"
+                          : "bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
                       {completedSteps.has(2) && currentStep !== 2 ? <Check size={13} strokeWidth={3} className="text-[var(--text-heading)]" /> : "2"}
@@ -703,7 +703,7 @@ export default function RegisterShop() {
                   {/* Connecting Line 2 */}
                   <div
                     className={`flex-1 h-0.5 mx-3 sm:mx-4 transition-colors duration-300 ${
-                      completedSteps.has(2) ? "bg-[var(--indigo-600)]" : "bg-[var(--border)]"
+                      completedSteps.has(2) ? "-[var(--ink)]" : "bg-[var(--border)]"
                     }`}
                   />
 
@@ -712,10 +712,10 @@ export default function RegisterShop() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 ${
                         completedSteps.has(3)
-                          ? "bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20"
+                          ? "bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20"
                           : currentStep === 3
-                          ? "bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 ring-4 ring-[var(--indigo-600)]/15"
-                          : "bg-[var(--bg-page)] border border-[var(--border)] text-[var(--text-secondary)]"
+                          ? "bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 ring-4 -[var(--slate-600)]/15"
+                          : "bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
                       {completedSteps.has(3) ? <Check size={13} strokeWidth={3} className="text-[var(--text-heading)]" /> : "3"}
@@ -736,7 +736,7 @@ export default function RegisterShop() {
 
               {/* Global Server Error Alert */}
               {serverError && (
-                <div className="mb-6 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--indigo-600)] text-[var(--text-heading)] text-xs font-semibold flex items-center gap-2.5">
+                <div className="mb-6 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)] text-xs font-semibold flex items-center gap-2.5">
                   <AlertCircle size={16} className="text-[var(--text-heading)] shrink-0" />
                   <span>{serverError}</span>
                 </div>
@@ -767,8 +767,8 @@ export default function RegisterShop() {
                         value={formData.shopName}
                         onChange={(e) => handleChange("shopName", e.target.value)}
                         placeholder="e.g. Apollo Supermarket or Apex Retail"
-                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] transition ${
-                          errors.shopName ? "border-[var(--indigo-600)] bg-[var(--surface)] focus:border-[var(--indigo-600)]" : "border-[var(--border)] focus:border-[var(--indigo-600)] bg-white"
+                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] transition ${
+                          errors.shopName ? "-[var(--ink)] bg-[var(--surface)] focus:-[var(--ink)]" : "border-[var(--border)] focus:-[var(--ink)] bg-white"
                         }`}
                       />
                     </div>
@@ -792,7 +792,7 @@ export default function RegisterShop() {
                           id="field-businessType"
                           value={formData.businessType}
                           onChange={(e) => handleChange("businessType", e.target.value)}
-                          className="w-full pl-10 pr-8 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] transition appearance-none cursor-pointer"
+                          className="w-full pl-10 pr-8 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)] transition appearance-none cursor-pointer"
                         >
                           {BUSINESS_TYPES.map((bt) => (
                             <option key={bt.value} value={bt.value}>
@@ -813,7 +813,7 @@ export default function RegisterShop() {
                           id="field-state"
                           value={formData.state}
                           onChange={(e) => handleStateChange(e.target.value)}
-                          className="w-full pl-10 pr-8 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] transition appearance-none cursor-pointer"
+                          className="w-full pl-10 pr-8 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)] transition appearance-none cursor-pointer"
                         >
                           {INDIAN_STATES.map((st) => (
                             <option key={st.code} value={st.name}>
@@ -839,8 +839,8 @@ export default function RegisterShop() {
                           value={formData.ownerName}
                           onChange={(e) => handleChange("ownerName", e.target.value)}
                           placeholder="e.g. Karthi Kevan"
-                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] transition ${
-                            errors.ownerName ? "border-[var(--indigo-600)] bg-[var(--surface)] focus:border-[var(--indigo-600)]" : "border-[var(--border)] focus:border-[var(--indigo-600)] bg-white"
+                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] transition ${
+                            errors.ownerName ? "-[var(--ink)] bg-[var(--surface)] focus:-[var(--ink)]" : "border-[var(--border)] focus:-[var(--ink)] bg-white"
                           }`}
                         />
                       </div>
@@ -864,8 +864,8 @@ export default function RegisterShop() {
                           value={formData.phone}
                           onChange={(e) => handleChange("phone", e.target.value)}
                           placeholder="9876543210"
-                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] transition ${
-                            errors.phone ? "border-[var(--indigo-600)] bg-[var(--surface)] focus:border-[var(--indigo-600)]" : "border-[var(--border)] focus:border-[var(--indigo-600)] bg-white"
+                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] transition ${
+                            errors.phone ? "-[var(--ink)] bg-[var(--surface)] focus:-[var(--ink)]" : "border-[var(--border)] focus:-[var(--ink)] bg-white"
                           }`}
                         />
                       </div>
@@ -891,8 +891,8 @@ export default function RegisterShop() {
                         value={formData.email}
                         onChange={(e) => handleChange("email", e.target.value)}
                         placeholder="store@business.com"
-                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] transition ${
-                          errors.email ? "border-[var(--indigo-600)] bg-[var(--surface)] focus:border-[var(--indigo-600)]" : "border-[var(--border)] focus:border-[var(--indigo-600)] bg-white"
+                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] transition ${
+                          errors.email ? "-[var(--ink)] bg-[var(--surface)] focus:-[var(--ink)]" : "border-[var(--border)] focus:-[var(--ink)] bg-white"
                         }`}
                       />
                     </div>
@@ -908,7 +908,7 @@ export default function RegisterShop() {
                   <div className="pt-4 flex items-center justify-end">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[#1F2340] text-white font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                      className="w-full sm:w-auto px-6 py-2.5 rounded-[var(--radius-control)] -[var(--ink)] hover:bg-[#0A0A0A] text-white font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                     >
                       <span>Continue to Business Information</span>
                       <ArrowRight size={14} className="text-[var(--text-heading)]" />
@@ -939,7 +939,7 @@ export default function RegisterShop() {
                         onClick={() => handleChange("isGstRegistered", true)}
                         className={`p-3.5 rounded-[var(--radius-control)] border text-left transition cursor-pointer flex items-start gap-3 ${
                           formData.isGstRegistered
-                            ? "border-[var(--indigo-600)] bg-[var(--surface-soft)]/40"
+                            ? "-[var(--ink)] bg-[var(--slate-50)]/40"
                             : "border-[var(--border)] hover:border-[var(--border)] bg-white"
                         }`}
                       >
@@ -965,7 +965,7 @@ export default function RegisterShop() {
                         }}
                         className={`p-3.5 rounded-[var(--radius-control)] border text-left transition cursor-pointer flex items-start gap-3 ${
                           !formData.isGstRegistered
-                            ? "border-[var(--indigo-600)] bg-[var(--surface-soft)]/40"
+                            ? "-[var(--ink)] bg-[var(--slate-50)]/40"
                             : "border-[var(--border)] hover:border-[var(--border)] bg-white"
                         }`}
                       >
@@ -1003,8 +1003,8 @@ export default function RegisterShop() {
                         value={formData.gstin}
                         onChange={(e) => handleChange("gstin", e.target.value.toUpperCase())}
                         placeholder={`e.g. ${formData.stateCode}AAAAA0000A1Z5`}
-                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs font-mono tracking-wider text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] uppercase transition ${
-                          errors.gstin ? "border-[var(--indigo-600)] bg-[var(--surface)] focus:border-[var(--indigo-600)]" : "border-[var(--border)] focus:border-[var(--indigo-600)] bg-white"
+                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs font-mono tracking-wider text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] uppercase transition ${
+                          errors.gstin ? "-[var(--ink)] bg-[var(--surface)] focus:-[var(--ink)]" : "border-[var(--border)] focus:-[var(--ink)] bg-white"
                         }`}
                       />
                     </div>
@@ -1032,8 +1032,8 @@ export default function RegisterShop() {
                         value={formData.address}
                         onChange={(e) => handleChange("address", e.target.value)}
                         placeholder="Shop No., Street Name, Commercial Complex / Area"
-                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] transition ${
-                          errors.address ? "border-[var(--indigo-600)] bg-[var(--surface)] focus:border-[var(--indigo-600)]" : "border-[var(--border)] focus:border-[var(--indigo-600)] bg-white"
+                        className={`w-full pl-10 pr-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] transition ${
+                          errors.address ? "-[var(--ink)] bg-[var(--surface)] focus:-[var(--ink)]" : "border-[var(--border)] focus:-[var(--ink)] bg-white"
                         }`}
                       />
                     </div>
@@ -1057,8 +1057,8 @@ export default function RegisterShop() {
                         value={formData.city}
                         onChange={(e) => handleChange("city", e.target.value)}
                         placeholder="e.g. Coimbatore"
-                        className={`w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] transition ${
-                          errors.city ? "border-[var(--indigo-600)] bg-[var(--surface)] focus:border-[var(--indigo-600)]" : "border-[var(--border)] focus:border-[var(--indigo-600)] bg-white"
+                        className={`w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] transition ${
+                          errors.city ? "-[var(--ink)] bg-[var(--surface)] focus:-[var(--ink)]" : "border-[var(--border)] focus:-[var(--ink)] bg-white"
                         }`}
                       />
                       {errors.city && (
@@ -1078,7 +1078,7 @@ export default function RegisterShop() {
                         value={formData.district}
                         onChange={(e) => handleChange("district", e.target.value)}
                         placeholder="e.g. Coimbatore"
-                        className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] focus:border-[var(--indigo-600)] transition"
+                        className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)] transition"
                       />
                     </div>
 
@@ -1093,8 +1093,8 @@ export default function RegisterShop() {
                         value={formData.pinCode}
                         onChange={(e) => handleChange("pinCode", e.target.value.replace(/\D/g, ""))}
                         placeholder="641001"
-                        className={`w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs font-mono text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--indigo-600)] transition ${
-                          errors.pinCode ? "border-[var(--indigo-600)] bg-[var(--surface)] focus:border-[var(--indigo-600)]" : "border-[var(--border)] focus:border-[var(--indigo-600)] bg-white"
+                        className={`w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border text-xs font-mono text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] transition ${
+                          errors.pinCode ? "-[var(--ink)] bg-[var(--surface)] focus:-[var(--ink)]" : "border-[var(--border)] focus:-[var(--ink)] bg-white"
                         }`}
                       />
                       {errors.pinCode && (
@@ -1110,14 +1110,14 @@ export default function RegisterShop() {
                     <button
                       type="button"
                       onClick={() => handleGoBack(1)}
-                      className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] hover:bg-[var(--bg-page)] text-[var(--text-heading)] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--canvas)] text-[var(--text-heading)] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <ChevronLeft size={14} />
                       <span>Back to Shop Details</span>
                     </button>
                     <button
                       type="submit"
-                      className="px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[#1F2340] text-white font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                      className="px-6 py-2.5 rounded-[var(--radius-control)] -[var(--ink)] hover:bg-[#0A0A0A] text-white font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                     >
                       <span>Continue to Review</span>
                       <ArrowRight size={14} className="text-[var(--text-heading)]" />
@@ -1141,7 +1141,7 @@ export default function RegisterShop() {
                   {/* Summary Cards */}
                   <div className="space-y-3.5">
                     {/* Block A: Shop Details */}
-                    <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--bg-page)] space-y-2">
+                    <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--canvas)] space-y-2">
                       <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
                         <div className="flex items-center gap-2">
                           <Store size={15} className="text-[var(--text-heading)]" />
@@ -1152,7 +1152,7 @@ export default function RegisterShop() {
                         <button
                           type="button"
                           onClick={() => handleGoBack(1)}
-                          className="text-[11px] font-semibold text-[var(--text-heading)] hover:text-[var(--indigo-700)] flex items-center gap-1 cursor-pointer"
+                          className="text-[11px] font-semibold text-[var(--text-heading)] hover:-[var(--slate-700)] flex items-center gap-1 cursor-pointer"
                         >
                           <Edit3 size={11} />
                           <span>Edit</span>
@@ -1175,7 +1175,7 @@ export default function RegisterShop() {
                     </div>
 
                     {/* Block B: Owner & Contact Details */}
-                    <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--bg-page)] space-y-2">
+                    <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--canvas)] space-y-2">
                       <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
                         <div className="flex items-center gap-2">
                           <User size={15} className="text-[var(--text-heading)]" />
@@ -1186,7 +1186,7 @@ export default function RegisterShop() {
                         <button
                           type="button"
                           onClick={() => handleGoBack(1)}
-                          className="text-[11px] font-semibold text-[var(--text-heading)] hover:text-[var(--indigo-700)] flex items-center gap-1 cursor-pointer"
+                          className="text-[11px] font-semibold text-[var(--text-heading)] hover:-[var(--slate-700)] flex items-center gap-1 cursor-pointer"
                         >
                           <Edit3 size={11} />
                           <span>Edit</span>
@@ -1209,7 +1209,7 @@ export default function RegisterShop() {
                     </div>
 
                     {/* Block C: Business & Tax Information */}
-                    <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--bg-page)] space-y-2">
+                    <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--canvas)] space-y-2">
                       <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
                         <div className="flex items-center gap-2">
                           <MapPin size={15} className="text-[var(--text-heading)]" />
@@ -1220,7 +1220,7 @@ export default function RegisterShop() {
                         <button
                           type="button"
                           onClick={() => handleGoBack(2)}
-                          className="text-[11px] font-semibold text-[var(--text-heading)] hover:text-[var(--indigo-700)] flex items-center gap-1 cursor-pointer"
+                          className="text-[11px] font-semibold text-[var(--text-heading)] hover:-[var(--slate-700)] flex items-center gap-1 cursor-pointer"
                         >
                           <Edit3 size={11} />
                           <span>Edit</span>
@@ -1258,9 +1258,9 @@ export default function RegisterShop() {
                       htmlFor="field-termsAccepted"
                       className={`flex items-start gap-3 p-3.5 rounded-[var(--radius-control)] border transition cursor-pointer ${
                         errors.termsAccepted
-                          ? "border-[var(--indigo-600)] bg-[var(--surface)]"
+                          ? "-[var(--ink)] bg-[var(--surface)]"
                           : formData.termsAccepted
-                          ? "border-[var(--indigo-600)]/30 bg-[var(--surface-soft)]/20"
+                          ? "-[var(--ink)]/30 bg-[var(--slate-50)]/20"
                           : "border-[var(--border)] hover:border-[var(--border)] bg-white"
                       }`}
                     >
@@ -1269,7 +1269,7 @@ export default function RegisterShop() {
                         type="checkbox"
                         checked={formData.termsAccepted}
                         onChange={(e) => handleChange("termsAccepted", e.target.checked)}
-                        className="mt-0.5 w-4 h-4 rounded text-[var(--text-heading)] focus:ring-[var(--indigo-600)] border-[var(--border)] cursor-pointer"
+                        className="mt-0.5 w-4 h-4 rounded text-[var(--text-heading)] focus:-[var(--slate-600)] border-[var(--border)] cursor-pointer"
                       />
                       <span className="text-xs text-[var(--text-secondary)] leading-relaxed">
                         I confirm these store and business details are accurate and agree to BILZET's{" "}
@@ -1291,7 +1291,7 @@ export default function RegisterShop() {
                       type="button"
                       disabled={loading}
                       onClick={() => handleGoBack(2)}
-                      className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)] hover:bg-[var(--bg-page)] text-[var(--text-heading)] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--canvas)] text-[var(--text-heading)] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       <ChevronLeft size={14} />
                       <span>Back to Business Info</span>
@@ -1299,11 +1299,11 @@ export default function RegisterShop() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="px-7 py-3 rounded-full bg-[var(--indigo-600)] hover:bg-[#E6E8F4] text-[var(--indigo-700)] font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 active:scale-95"
+                      className="px-7 py-3 rounded-full -[var(--ink)] hover:bg-[#E4E4E7] -[var(--slate-700)] font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 active:scale-95"
                     >
                       {loading ? (
                         <>
-                          <Loader2 size={16} className="animate-spin text-[var(--indigo-700)]" />
+                          <Loader2 size={16} className="animate-spin -[var(--slate-700)]" />
                           <span>Creating Your Store…</span>
                         </>
                       ) : (

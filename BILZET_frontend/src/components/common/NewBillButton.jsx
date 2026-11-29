@@ -46,7 +46,7 @@ export default function NewBillButton({
       type="button"
       onClick={handleClick}
       aria-label={label}
-      className={`group relative inline-flex items-center justify-center font-semibold tracking-tight text-[var(--surface)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-700)] transition-colors duration-150 cursor-pointer select-none border border-[var(--indigo-600)] hover:border-[var(--indigo-700)] ${
+      className={`group relative inline-flex items-center justify-center font-semibold tracking-tight text-[var(--surface)] -[var(--ink)] hover:-[var(--ink-hover)] transition-colors duration-150 cursor-pointer select-none border -[var(--ink)] hover:-[var(--ink-hover)] ${
         sizeClasses[size] || sizeClasses.md
       } ${fullWidth ? "w-full" : ""} ${className}`}
       {...props}

@@ -382,7 +382,7 @@ export default function CaGstReview({
           {/* Client & Period Controls */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             {/* Client Selector */}
-            <div className="flex items-center gap-2 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
+            <div className="flex items-center gap-2 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
               <Building2 size={16} className="text-[var(--text-secondary)] shrink-0" />
               <div className="flex flex-col text-left">
                 <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
@@ -407,7 +407,7 @@ export default function CaGstReview({
             </div>
 
             {/* GSTIN Badge */}
-            <div className="bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
+            <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
               <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">
                 GSTIN
               </span>
@@ -417,7 +417,7 @@ export default function CaGstReview({
             </div>
 
             {/* Financial Year Selector */}
-            <div className="flex items-center gap-1.5 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
+            <div className="flex items-center gap-1.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
               <Calendar size={14} className="text-[var(--text-secondary)] shrink-0" />
               <div className="flex flex-col text-left">
                 <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
@@ -438,7 +438,7 @@ export default function CaGstReview({
             </div>
 
             {/* Tax Period Selector */}
-            <div className="bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
+            <div className="bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
               <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">
                 Tax Period
               </span>
@@ -462,7 +462,7 @@ export default function CaGstReview({
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    returnStatus === "READY_FOR_REVIEW" ? "bg-[var(--surface-soft)]" : "bg-[var(--indigo-600)]"
+                    returnStatus === "READY_FOR_REVIEW" ? "bg-[var(--slate-50)]" : "-[var(--ink)]"
                   }`}
                 />
                 {returnStatus === "READY_FOR_REVIEW" ? "Ready for Review" : "Draft Return"}
@@ -475,7 +475,7 @@ export default function CaGstReview({
             {/* Exceptions Inbox */}
             <button
               onClick={() => onNavigateTab("exceptions")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--indigo-600)]/30 bg-[var(--surface-soft)] text-[var(--indigo-700)] hover:bg-[var(--surface-soft)] transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border -[var(--ink)]/30 bg-[var(--slate-50)] -[var(--slate-700)] hover:bg-[var(--slate-50)] transition"
               title="Open CA Exceptions Inbox"
             >
               <AlertTriangle size={14} className="text-[var(--text-heading)]" />
@@ -485,13 +485,13 @@ export default function CaGstReview({
             {/* Review Errors */}
             <button
               onClick={() => setErrorsModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--indigo-600)] bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border -[var(--ink)] bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition"
               title="Review potential GST reporting errors"
             >
               <AlertTriangle size={14} className="text-[var(--text-heading)]" />
               Review Errors
               {validationErrors.length > 0 && (
-                <span className="ml-0.5 px-1.5 py-0.2 bg-[var(--surface-soft)] text-[var(--text-heading)] rounded-full text-[10px] font-black">
+                <span className="ml-0.5 px-1.5 py-0.2 bg-[var(--slate-50)] text-[var(--text-heading)] rounded-full text-[10px] font-black">
                   {validationErrors.length}
                 </span>
               )}
@@ -500,7 +500,7 @@ export default function CaGstReview({
             {/* Export Report */}
             <button
               onClick={handleExportReport}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition"
               title="Export complete GST Review Report"
             >
               <Download size={14} className="text-[var(--text-secondary)]" />
@@ -512,8 +512,8 @@ export default function CaGstReview({
               onClick={handleMarkReadyForReview}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold transition ${
                 returnStatus === "READY_FOR_REVIEW"
-                  ? "bg-[var(--navy-800)] text-white hover:bg-[var(--navy-700)]"
-                  : "bg-[var(--indigo-600)] text-white hover:bg-[var(--indigo-700)]"
+                  ? "bg-[var(--ink)] text-white hover:bg-[var(--ink-hover)]"
+                  : "-[var(--ink)] text-white hover:-[var(--ink-hover)]"
               }`}
             >
               <CheckCircle2 size={14} />
@@ -524,7 +524,7 @@ export default function CaGstReview({
             <button
               onClick={loadGstData}
               title="Reload GST Data"
-              className="p-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)] transition"
+              className="p-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)] hover:-[var(--slate-600)] hover:bg-[var(--canvas)] transition"
             >
               <RefreshCw size={15} className={loading ? "animate-spin text-[var(--text-heading)]" : ""} />
             </button>
@@ -533,7 +533,7 @@ export default function CaGstReview({
 
         {/* Feedback message */}
         {statusMessage && (
-          <div className="mt-3 p-2.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-heading)] text-xs font-semibold flex items-center justify-between animate-in fade-in">
+          <div className="mt-3 p-2.5 rounded-[var(--radius-control)] bg-[var(--slate-50)] border border-[var(--border)] text-[var(--text-heading)] text-xs font-semibold flex items-center justify-between animate-in fade-in">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 size={15} className="text-[var(--text-secondary)]" /> {statusMessage}
             </span>
@@ -565,14 +565,14 @@ export default function CaGstReview({
         </div>
 
         {/* Card 2: Output GST */}
-        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--indigo-600)]/30/80 bg-[var(--surface-soft)]/20">
-          <div className="flex items-center justify-between text-[var(--indigo-700)]">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border -[var(--ink)]/30/80 bg-[var(--slate-50)]/20">
+          <div className="flex items-center justify-between -[var(--slate-700)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               2. Output GST
             </span>
             <Percent size={16} className="text-[var(--text-heading)]" />
           </div>
-          <div className="text-2xl font-black text-[var(--indigo-700)] mt-2 font-mono">
+          <div className="text-2xl font-black -[var(--slate-700)] mt-2 font-mono">
             ₹{summaryMetrics.outputGst.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
           <span className="text-[11px] text-[var(--text-heading)]/80 mt-1 block">
@@ -581,7 +581,7 @@ export default function CaGstReview({
         </div>
 
         {/* Card 3: Eligible Input Tax Credit (ITC) */}
-        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--surface-soft)]">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--slate-50)]">
           <div className="flex items-center justify-between text-[var(--text-heading)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               3. Eligible Input Tax Credit (ITC)
@@ -597,7 +597,7 @@ export default function CaGstReview({
         </div>
 
         {/* Card 4: Net GST Payable */}
-        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--border)]/80 bg-[var(--surface-soft)]/20">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--border)]/80 bg-[var(--slate-50)]/20">
           <div className="flex items-center justify-between text-[var(--text-heading)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               4. Net GST Payable
@@ -623,13 +623,13 @@ export default function CaGstReview({
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
         {/* Tab Navigation Header */}
-        <div className="flex items-center border-b border-[var(--border)] px-4 bg-[var(--bg-page)]">
+        <div className="flex items-center border-b border-[var(--border)] px-4 bg-[var(--canvas)]">
           <button
             onClick={() => setActiveTab("sales")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "sales"
-                ? "border-[var(--indigo-600)] text-[var(--indigo-700)] bg-white"
-                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                ? "-[var(--ink)] -[var(--slate-700)] bg-white"
+                : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
             }`}
           >
             <FileText size={15} />
@@ -640,8 +640,8 @@ export default function CaGstReview({
             onClick={() => setActiveTab("purchases")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "purchases"
-                ? "border-[var(--indigo-600)] text-[var(--indigo-700)] bg-white"
-                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                ? "-[var(--ink)] -[var(--slate-700)] bg-white"
+                : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
             }`}
           >
             <ShoppingBag size={15} />
@@ -652,8 +652,8 @@ export default function CaGstReview({
             onClick={() => setActiveTab("reconciliation")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "reconciliation"
-                ? "border-[var(--indigo-600)] text-[var(--indigo-700)] bg-white"
-                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                ? "-[var(--ink)] -[var(--slate-700)] bg-white"
+                : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
             }`}
           >
             <Scale size={15} />
@@ -675,7 +675,7 @@ export default function CaGstReview({
                   placeholder="Search invoice #, customer, GSTIN..."
                   value={salesSearch}
                   onChange={(e) => setSalesSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)] bg-[var(--bg-page)]"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)] bg-[var(--canvas)]"
                 />
               </div>
 
@@ -691,8 +691,8 @@ export default function CaGstReview({
                     onClick={() => setSalesFilter(f.id)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
                       salesFilter === f.id
-                        ? "bg-[var(--navy-800)] text-white"
-                        : "bg-[var(--bg-page)] text-[var(--text-secondary)] hover:bg-[var(--indigo-100)]"
+                        ? "bg-[var(--ink)] text-white"
+                        : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-50)]"
                     }`}
                   >
                     {f.label}
@@ -705,7 +705,7 @@ export default function CaGstReview({
             <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
+                  <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
                     <th className="py-3 px-4">Invoice #</th>
                     <th className="py-3 px-4">Date</th>
                     <th className="py-3 px-4">Customer &amp; GSTIN</th>
@@ -731,7 +731,7 @@ export default function CaGstReview({
                       const tax = Number(inv.taxTotal || 0);
 
                       return (
-                        <tr key={inv.id} className="hover:bg-[var(--bg-page)] transition">
+                        <tr key={inv.id} className="hover:bg-[var(--canvas)] transition">
                           <td className="py-3 px-4 font-mono font-bold text-[var(--text-heading)]">
                             {inv.invoiceNumber}
                           </td>
@@ -778,7 +778,7 @@ export default function CaGstReview({
                           <td className="py-3 px-4 text-center">
                             <button
                               onClick={() => setSelectedInvoice(inv)}
-                              className="p-1 rounded-lg hover:bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition"
+                              className="p-1 rounded-lg hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] transition"
                               title="View Invoice Details"
                             >
                               <Eye size={15} />
@@ -805,7 +805,7 @@ export default function CaGstReview({
                     {Number(financialSummary?.metrics?.totalReturnsAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </span>
                 </div>
-                <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-page)]/20">
+                <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)]/20">
                   <table className="w-full text-left text-xs">
                     <thead>
                       <tr className="border-b border-[var(--border)] text-[var(--text-heading)] font-bold text-[11px]">
@@ -852,7 +852,7 @@ export default function CaGstReview({
                   placeholder="Search bill #, supplier, GSTIN..."
                   value={purchasesSearch}
                   onChange={(e) => setPurchasesSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)] bg-[var(--bg-page)]"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)] bg-[var(--canvas)]"
                 />
               </div>
 
@@ -868,8 +868,8 @@ export default function CaGstReview({
                     onClick={() => setPurchasesFilter(f.id)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
                       purchasesFilter === f.id
-                        ? "bg-[var(--navy-800)] text-white"
-                        : "bg-[var(--bg-page)] text-[var(--text-secondary)] hover:bg-[var(--indigo-100)]"
+                        ? "bg-[var(--ink)] text-white"
+                        : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-50)]"
                     }`}
                   >
                     {f.label}
@@ -882,7 +882,7 @@ export default function CaGstReview({
             <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
+                  <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
                     <th className="py-3 px-4">Bill / Ref #</th>
                     <th className="py-3 px-4">Date</th>
                     <th className="py-3 px-4">Supplier &amp; GSTIN</th>
@@ -906,7 +906,7 @@ export default function CaGstReview({
                       const itcAmount = Number(p.taxTotal || 0);
 
                       return (
-                        <tr key={p.id} className="hover:bg-[var(--bg-page)] transition">
+                        <tr key={p.id} className="hover:bg-[var(--canvas)] transition">
                           <td className="py-3 px-4 font-mono font-bold text-[var(--text-heading)]">
                             {p.invoiceNumber || p.poNumber || "BILL-REF"}
                           </td>
@@ -944,7 +944,7 @@ export default function CaGstReview({
                           <td className="py-3 px-4 text-center">
                             <button
                               onClick={() => setSelectedPurchase(p)}
-                              className="p-1 rounded-lg hover:bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition"
+                              className="p-1 rounded-lg hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] transition"
                               title="View Purchase Details"
                             >
                               <Eye size={15} />
@@ -968,7 +968,7 @@ export default function CaGstReview({
             <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
+                  <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
                     <th className="py-3 px-4">Verification Area</th>
                     <th className="py-3 px-4">Audit Description</th>
                     <th className="py-3 px-4 text-right">Book Value</th>
@@ -980,7 +980,7 @@ export default function CaGstReview({
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">
                   {reconciliationItems.map((rec) => (
-                    <tr key={rec.id} className="hover:bg-[var(--bg-page)] transition">
+                    <tr key={rec.id} className="hover:bg-[var(--canvas)] transition">
                       <td className="py-3 px-4 font-bold text-[var(--text-heading)]">
                         {rec.area}
                       </td>
@@ -1012,7 +1012,7 @@ export default function CaGstReview({
                       <td className="py-3 px-4 text-center">
                         <button
                           onClick={() => setSelectedReconcileItem(rec)}
-                          className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--bg-page)] hover:bg-[var(--indigo-100)] text-[var(--text-secondary)] transition"
+                          className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--canvas)] hover:bg-[var(--slate-50)] text-[var(--text-secondary)] transition"
                         >
                           Notes
                         </button>
@@ -1030,9 +1030,9 @@ export default function CaGstReview({
           DETAIL VIEW: INVOICE DRAWER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedInvoice && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--bg-page)]">
+            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--canvas)]">
               <div>
                 <h3 className="font-bold text-[var(--text-heading)] text-base flex items-center gap-2">
                   <FileText size={18} className="text-[var(--text-heading)]" />
@@ -1044,14 +1044,14 @@ export default function CaGstReview({
               </div>
               <button
                 onClick={() => setSelectedInvoice(null)}
-                className="p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--indigo-100)] text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition"
+                className="p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--slate-50)] text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition"
               >
                 <X size={18} />
               </button>
             </div>
 
             <div className="p-5 overflow-y-auto space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-4 bg-[var(--bg-page)] p-4 rounded-[var(--radius-control)] border border-[var(--border)]">
+              <div className="grid grid-cols-2 gap-4 bg-[var(--canvas)] p-4 rounded-[var(--radius-control)] border border-[var(--border)]">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block">Customer</span>
                   <strong className="text-[var(--text-heading)] text-sm">{selectedInvoice.customer?.name || "Walk-in Buyer"}</strong>
@@ -1075,7 +1075,7 @@ export default function CaGstReview({
                 <h4 className="font-bold text-[var(--text-heading)] mb-2">Itemized Products &amp; GST</h4>
                 <div className="rounded-[var(--radius-control)] border border-[var(--border)] overflow-hidden">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[var(--bg-page)] text-[var(--text-secondary)] font-bold border-b border-[var(--border)]">
+                    <thead className="bg-[var(--canvas)] text-[var(--text-secondary)] font-bold border-b border-[var(--border)]">
                       <tr>
                         <th className="py-2 px-3">Item</th>
                         <th className="py-2 px-3 text-right">Qty</th>
@@ -1104,7 +1104,7 @@ export default function CaGstReview({
               </div>
 
               {/* Total summary */}
-              <div className="bg-[var(--bg-page)] p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5 font-mono text-xs">
+              <div className="bg-[var(--canvas)] p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5 font-mono text-xs">
                 <div className="flex justify-between text-[var(--text-secondary)]">
                   <span>Subtotal Taxable:</span>
                   <strong>₹{Number(selectedInvoice.subtotal || 0).toFixed(2)}</strong>
@@ -1120,7 +1120,7 @@ export default function CaGstReview({
               </div>
             </div>
 
-            <div className="p-4 border-t border-[var(--border)] bg-[var(--bg-page)] flex justify-end">
+            <div className="p-4 border-t border-[var(--border)] bg-[var(--canvas)] flex justify-end">
               <Button variant="secondary" size="sm" onClick={() => setSelectedInvoice(null)}>
                 Close
               </Button>
@@ -1133,9 +1133,9 @@ export default function CaGstReview({
           DETAIL VIEW: PURCHASE DRAWER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedPurchase && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--bg-page)]">
+            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--canvas)]">
               <div>
                 <h3 className="font-bold text-[var(--text-heading)] text-base flex items-center gap-2">
                   <ShoppingBag size={18} className="text-[var(--text-secondary)]" />
@@ -1147,14 +1147,14 @@ export default function CaGstReview({
               </div>
               <button
                 onClick={() => setSelectedPurchase(null)}
-                className="p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--indigo-100)] text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition"
+                className="p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--slate-50)] text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition"
               >
                 <X size={18} />
               </button>
             </div>
 
             <div className="p-5 overflow-y-auto space-y-4 text-xs">
-              <div className="bg-[var(--bg-page)] p-4 rounded-[var(--radius-control)] border border-[var(--border)] space-y-2">
+              <div className="bg-[var(--canvas)] p-4 rounded-[var(--radius-control)] border border-[var(--border)] space-y-2">
                 <div className="flex justify-between">
                   <span className="text-[var(--text-secondary)]">Supplier Name:</span>
                   <strong className="text-[var(--text-heading)]">{selectedPurchase.supplierName}</strong>
@@ -1171,7 +1171,7 @@ export default function CaGstReview({
                 </div>
               </div>
 
-              <div className="bg-[var(--bg-page)] p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5 font-mono text-xs">
+              <div className="bg-[var(--canvas)] p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5 font-mono text-xs">
                 <div className="flex justify-between text-[var(--text-secondary)]">
                   <span>Taxable Subtotal:</span>
                   <strong>₹{Number(selectedPurchase.subtotal || 0).toFixed(2)}</strong>
@@ -1187,7 +1187,7 @@ export default function CaGstReview({
               </div>
             </div>
 
-            <div className="p-4 border-t border-[var(--border)] bg-[var(--bg-page)] flex justify-end">
+            <div className="p-4 border-t border-[var(--border)] bg-[var(--canvas)] flex justify-end">
               <Button variant="secondary" size="sm" onClick={() => setSelectedPurchase(null)}>
                 Close
               </Button>
@@ -1200,7 +1200,7 @@ export default function CaGstReview({
           DETAIL VIEW: RECONCILIATION NOTES
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedReconcileItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-lg p-6 space-y-4 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <h3 className="font-bold text-[var(--text-heading)] text-sm flex items-center gap-2">
@@ -1214,7 +1214,7 @@ export default function CaGstReview({
 
             <div className="space-y-3 text-xs">
               <p className="text-[var(--text-secondary)]">{selectedReconcileItem.description}</p>
-              <div className="bg-[var(--bg-page)] p-3 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5 font-mono">
+              <div className="bg-[var(--canvas)] p-3 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5 font-mono">
                 <div className="flex justify-between">
                   <span>Internal Books:</span>
                   <strong>₹{selectedReconcileItem.bookValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
@@ -1228,7 +1228,7 @@ export default function CaGstReview({
                   <span>{selectedReconcileItem.status}</span>
                 </div>
               </div>
-              <div className="p-3 bg-[var(--surface-soft)]/50 rounded-[var(--radius-control)] text-[var(--text-heading)] text-xs font-medium">
+              <div className="p-3 bg-[var(--slate-50)]/50 rounded-[var(--radius-control)] text-[var(--text-heading)] text-xs font-medium">
                 {selectedReconcileItem.notes}
               </div>
             </div>
@@ -1246,7 +1246,7 @@ export default function CaGstReview({
           PRIMARY ACTION MODAL: REVIEW ERRORS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {errorsModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
             <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--surface)]">
               <div className="flex items-center gap-2">
@@ -1280,7 +1280,7 @@ export default function CaGstReview({
                 validationErrors.map((err, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 rounded-[var(--radius-control)] border border-[var(--indigo-600)] bg-[var(--surface)] space-y-1.5"
+                    className="p-3.5 rounded-[var(--radius-control)] border -[var(--ink)] bg-[var(--surface)] space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold font-mono text-[var(--text-heading)]">{err.reference}</span>
@@ -1289,7 +1289,7 @@ export default function CaGstReview({
                       </span>
                     </div>
                     <div className="text-[var(--text-secondary)] font-medium">{err.message}</div>
-                    <div className="flex justify-between text-[11px] text-[var(--text-secondary)] pt-1 border-t border-[var(--indigo-600)]">
+                    <div className="flex justify-between text-[11px] text-[var(--text-secondary)] pt-1 border-t -[var(--ink)]">
                       <span>Party: {err.party}</span>
                       <span className="font-mono font-bold text-[var(--text-secondary)]">₹{Number(err.amount).toFixed(2)}</span>
                     </div>
@@ -1298,7 +1298,7 @@ export default function CaGstReview({
               )}
             </div>
 
-            <div className="p-4 border-t border-[var(--border)] bg-[var(--bg-page)] flex justify-end">
+            <div className="p-4 border-t border-[var(--border)] bg-[var(--canvas)] flex justify-end">
               <Button variant="secondary" size="sm" onClick={() => setErrorsModalOpen(false)}>
                 Done Reviewing
               </Button>

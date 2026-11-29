@@ -5,9 +5,9 @@ export default function NotFound() {
   const nav = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] flex items-center justify-center p-6 antialiased">
+    <div className="min-h-screen bg-[var(--canvas)] flex items-center justify-center p-6 antialiased">
       <div className="max-w-md w-full bg-white rounded-[var(--radius-panel)] p-8 border border-[var(--border)] shadow-xl text-center space-y-6">
-        <div className="w-16 h-16 rounded-[var(--radius-panel)] bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--indigo-600)]/20 flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center mx-auto">
           <AlertCircle size={32} />
         </div>
 

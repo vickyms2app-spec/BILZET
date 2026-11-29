@@ -647,7 +647,7 @@ export default function CaAuditWorkspace({
           {/* Client & FY Controls */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             {/* Client Selector */}
-            <div className="flex items-center gap-2 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
+            <div className="flex items-center gap-2 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
               <Building2 size={16} className="text-[var(--text-secondary)] shrink-0" />
               <div className="flex flex-col text-left">
                 <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
@@ -672,7 +672,7 @@ export default function CaAuditWorkspace({
             </div>
 
             {/* Financial Year Selector */}
-            <div className="flex items-center gap-1.5 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
+            <div className="flex items-center gap-1.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] px-3 py-2">
               <Calendar size={14} className="text-[var(--text-secondary)] shrink-0" />
               <div className="flex flex-col text-left">
                 <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
@@ -703,7 +703,7 @@ export default function CaAuditWorkspace({
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    engagementStatus === "COMPLETED" ? "bg-[var(--surface-soft)]" : "bg-[var(--indigo-600)]"
+                    engagementStatus === "COMPLETED" ? "bg-[var(--slate-50)]" : "-[var(--ink)]"
                   }`}
                 />
                 {engagementStatus === "COMPLETED" ? "Audit Signed Off" : "Fieldwork In Progress"}
@@ -716,7 +716,7 @@ export default function CaAuditWorkspace({
             {/* Exceptions Inbox */}
             <button
               onClick={() => onNavigateTab("exceptions")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--indigo-600)]/30 bg-[var(--surface-soft)] text-[var(--indigo-700)] hover:bg-[var(--surface-soft)] transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border -[var(--ink)]/30 bg-[var(--slate-50)] -[var(--slate-700)] hover:bg-[var(--slate-50)] transition"
             >
               <ShieldAlert size={14} className="text-[var(--text-heading)]" />
               <span>Exceptions Inbox</span>
@@ -725,7 +725,7 @@ export default function CaAuditWorkspace({
             {/* Add Working Paper */}
             <button
               onClick={() => setAddWpModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--bg-page)] transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition"
             >
               <Plus size={14} className="text-[var(--text-heading)]" />
               Add Working Paper
@@ -734,7 +734,7 @@ export default function CaAuditWorkspace({
             {/* Add Finding */}
             <button
               onClick={() => setAddFindingModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--indigo-600)] bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border -[var(--ink)] bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition"
             >
               <AlertTriangle size={14} className="text-[var(--text-heading)]" />
               Add Finding
@@ -743,7 +743,7 @@ export default function CaAuditWorkspace({
             {/* Export Audit Report */}
             <button
               onClick={handleExportAuditReport}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--navy-800)] text-white hover:bg-[var(--navy-700)] transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--ink)] text-white hover:bg-[var(--ink-hover)] transition"
             >
               <Download size={14} />
               Export Audit Report
@@ -753,7 +753,7 @@ export default function CaAuditWorkspace({
             <button
               onClick={loadWorkspaceData}
               title="Reload Workspace"
-              className="p-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] hover:bg-[var(--bg-page)] transition"
+              className="p-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)] hover:-[var(--slate-600)] hover:bg-[var(--canvas)] transition"
             >
               <RefreshCw size={15} className={loading ? "animate-spin text-[var(--text-heading)]" : ""} />
             </button>
@@ -762,7 +762,7 @@ export default function CaAuditWorkspace({
 
         {/* Feedback message */}
         {statusNotification && (
-          <div className="mt-3 p-2.5 rounded-[var(--radius-control)] bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-heading)] text-xs font-semibold flex items-center justify-between animate-in fade-in">
+          <div className="mt-3 p-2.5 rounded-[var(--radius-control)] bg-[var(--slate-50)] border border-[var(--border)] text-[var(--text-heading)] text-xs font-semibold flex items-center justify-between animate-in fade-in">
             <span className="flex items-center gap-1.5">
               <Check size={15} className="text-[var(--text-secondary)]" /> {statusNotification}
             </span>
@@ -801,14 +801,14 @@ export default function CaAuditWorkspace({
         </div>
 
         {/* Card 2: Working Papers Under Review */}
-        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--indigo-600)]/30/80 bg-[var(--surface-soft)]/20">
-          <div className="flex items-center justify-between text-[var(--indigo-700)]">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border -[var(--ink)]/30/80 bg-[var(--slate-50)]/20">
+          <div className="flex items-center justify-between -[var(--slate-700)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               2. Working Papers Under Review
             </span>
             <FileSpreadsheet size={16} className="text-[var(--text-heading)]" />
           </div>
-          <div className="text-2xl font-black text-[var(--indigo-700)] mt-2">
+          <div className="text-2xl font-black -[var(--slate-700)] mt-2">
             {summaryMetrics.wpUnderReview}
             <span className="text-xs font-medium text-[var(--text-heading)] ml-1.5">
               / {workingPapers.length} active
@@ -820,7 +820,7 @@ export default function CaAuditWorkspace({
         </div>
 
         {/* Card 3: Open Findings */}
-        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--indigo-600)] bg-[var(--surface)]">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border -[var(--ink)] bg-[var(--surface)]">
           <div className="flex items-center justify-between text-[var(--text-heading)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               3. Open Findings
@@ -836,7 +836,7 @@ export default function CaAuditWorkspace({
         </div>
 
         {/* Card 4: Overdue Tasks */}
-        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--indigo-600)] bg-[var(--surface)]">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border -[var(--ink)] bg-[var(--surface)]">
           <div className="flex items-center justify-between text-[var(--text-heading)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               4. Overdue Tasks
@@ -860,13 +860,13 @@ export default function CaAuditWorkspace({
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
         {/* Tab Navigation Header */}
-        <div className="flex items-center border-b border-[var(--border)] px-4 bg-[var(--bg-page)]">
+        <div className="flex items-center border-b border-[var(--border)] px-4 bg-[var(--canvas)]">
           <button
             onClick={() => setActiveTab("checklist")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "checklist"
-                ? "border-[var(--indigo-600)] text-[var(--indigo-700)] bg-white"
-                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                ? "-[var(--ink)] -[var(--slate-700)] bg-white"
+                : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
             }`}
           >
             <CheckSquare size={15} />
@@ -877,8 +877,8 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("working_papers")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "working_papers"
-                ? "border-[var(--indigo-600)] text-[var(--indigo-700)] bg-white"
-                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                ? "-[var(--ink)] -[var(--slate-700)] bg-white"
+                : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
             }`}
           >
             <FileSpreadsheet size={15} />
@@ -889,8 +889,8 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("findings")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "findings"
-                ? "border-[var(--indigo-600)] text-[var(--indigo-700)] bg-white"
-                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                ? "-[var(--ink)] -[var(--slate-700)] bg-white"
+                : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
             }`}
           >
             <AlertTriangle size={15} />
@@ -920,8 +920,8 @@ export default function CaAuditWorkspace({
                   onClick={() => setChecklistFilter(c.id)}
                   className={`px-3 py-1 rounded-lg font-semibold transition whitespace-nowrap ${
                     checklistFilter === c.id
-                      ? "bg-[var(--navy-800)] text-white"
-                      : "bg-[var(--bg-page)] text-[var(--text-secondary)] hover:bg-[var(--indigo-100)]"
+                      ? "bg-[var(--ink)] text-white"
+                      : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-50)]"
                   }`}
                 >
                   {c.label}
@@ -933,7 +933,7 @@ export default function CaAuditWorkspace({
             <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
+                  <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
                     <th className="py-3 px-4">Code</th>
                     <th className="py-3 px-4">Procedure Description</th>
                     <th className="py-3 px-4">Area</th>
@@ -945,7 +945,7 @@ export default function CaAuditWorkspace({
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">
                   {filteredChecklist.map((proc) => (
-                    <tr key={proc.id} className="hover:bg-[var(--bg-page)] transition">
+                    <tr key={proc.id} className="hover:bg-[var(--canvas)] transition">
                       <td className="py-3 px-4 font-mono font-bold text-[var(--text-heading)]">
                         {proc.id}
                       </td>
@@ -964,10 +964,10 @@ export default function CaAuditWorkspace({
                           onClick={() => handleToggleProcedureStatus(proc.id)}
                           className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold transition ${
                             proc.status === "VERIFIED"
-                              ? "bg-[var(--surface-soft)] text-[var(--text-heading)] border border-[var(--border)] hover:bg-[var(--surface-soft)]"
+                              ? "bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--border)] hover:bg-[var(--slate-50)]"
                               : proc.status === "IN_PROGRESS"
-                              ? "bg-[var(--surface-soft)] text-[var(--indigo-700)] border border-[var(--indigo-600)]/30 hover:bg-[var(--surface-soft)]"
-                              : "bg-[var(--bg-page)] text-[var(--text-secondary)] hover:bg-[var(--indigo-100)]"
+                              ? "bg-[var(--slate-50)] -[var(--slate-700)] border -[var(--ink)]/30 hover:bg-[var(--slate-50)]"
+                              : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-50)]"
                           }`}
                           title="Click to toggle verification status"
                         >
@@ -978,7 +978,7 @@ export default function CaAuditWorkspace({
                       <td className="py-3 px-4 text-center">
                         <button
                           onClick={() => setSelectedProcedure(proc)}
-                          className="p-1 rounded-lg hover:bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition"
+                          className="p-1 rounded-lg hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] transition"
                           title="Open Procedure Drawer"
                         >
                           <Eye size={15} />
@@ -1006,7 +1006,7 @@ export default function CaAuditWorkspace({
                   placeholder="Search WP reference, title, area..."
                   value={wpSearch}
                   onChange={(e) => setWpSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)] bg-[var(--bg-page)]"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)] bg-[var(--canvas)]"
                 />
               </div>
             </div>
@@ -1015,7 +1015,7 @@ export default function CaAuditWorkspace({
             <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
+                  <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
                     <th className="py-3 px-4">WP Reference</th>
                     <th className="py-3 px-4">Title &amp; Scope</th>
                     <th className="py-3 px-4">Audit Area</th>
@@ -1035,7 +1035,7 @@ export default function CaAuditWorkspace({
                     </tr>
                   ) : (
                     filteredWorkingPapers.map((wp) => (
-                      <tr key={wp.id} className="hover:bg-[var(--bg-page)] transition">
+                      <tr key={wp.id} className="hover:bg-[var(--canvas)] transition">
                         <td className="py-3 px-4 font-mono font-bold text-[var(--text-heading)]">
                           {wp.id}
                         </td>
@@ -1065,7 +1065,7 @@ export default function CaAuditWorkspace({
                         <td className="py-3 px-4 text-center">
                           <button
                             onClick={() => setSelectedWorkingPaper(wp)}
-                            className="p-1 rounded-lg hover:bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition"
+                            className="p-1 rounded-lg hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] transition"
                             title="Open Working Paper Drawer"
                           >
                             <Eye size={15} />
@@ -1094,7 +1094,7 @@ export default function CaAuditWorkspace({
                   placeholder="Search finding #, issue, person..."
                   value={findingSearch}
                   onChange={(e) => setFindingSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)] bg-[var(--bg-page)]"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)] bg-[var(--canvas)]"
                 />
               </div>
 
@@ -1110,8 +1110,8 @@ export default function CaAuditWorkspace({
                     onClick={() => setFindingStatusFilter(s.id)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
                       findingStatusFilter === s.id
-                        ? "bg-[var(--navy-800)] text-white"
-                        : "bg-[var(--bg-page)] text-[var(--text-secondary)] hover:bg-[var(--indigo-100)]"
+                        ? "bg-[var(--ink)] text-white"
+                        : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-50)]"
                     }`}
                   >
                     {s.label}
@@ -1124,7 +1124,7 @@ export default function CaAuditWorkspace({
             <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
+                  <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] font-bold uppercase tracking-wider">
                     <th className="py-3 px-4">Finding ID</th>
                     <th className="py-3 px-4">Discrepancy Title &amp; Details</th>
                     <th className="py-3 px-4 text-right">Financial Impact</th>
@@ -1143,7 +1143,7 @@ export default function CaAuditWorkspace({
                     </tr>
                   ) : (
                     filteredFindings.map((f) => (
-                      <tr key={f.id} className="hover:bg-[var(--bg-page)] transition">
+                      <tr key={f.id} className="hover:bg-[var(--canvas)] transition">
                         <td className="py-3 px-4 font-mono font-bold text-[var(--text-heading)]">
                           {f.id}
                         </td>
@@ -1172,7 +1172,7 @@ export default function CaAuditWorkspace({
                         <td className="py-3 px-4 text-center">
                           <button
                             onClick={() => setSelectedFinding(f)}
-                            className="p-1 rounded-lg hover:bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--indigo-600)] transition"
+                            className="p-1 rounded-lg hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] transition"
                             title="Open Finding Drawer"
                           >
                             <Eye size={15} />
@@ -1192,9 +1192,9 @@ export default function CaAuditWorkspace({
           DETAIL VIEW: PROCEDURE DRAWER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedProcedure && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--bg-page)]">
+            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--canvas)]">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-[var(--text-heading)]">
@@ -1210,7 +1210,7 @@ export default function CaAuditWorkspace({
               </div>
               <button
                 onClick={() => setSelectedProcedure(null)}
-                className="p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--indigo-100)] text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition"
+                className="p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--slate-50)] text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition"
               >
                 <X size={18} />
               </button>
@@ -1221,12 +1221,12 @@ export default function CaAuditWorkspace({
                 <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Audit Objective
                 </span>
-                <p className="text-[var(--text-secondary)] bg-[var(--bg-page)] p-3 rounded-[var(--radius-control)] border border-[var(--border)]">
+                <p className="text-[var(--text-secondary)] bg-[var(--canvas)] p-3 rounded-[var(--radius-control)] border border-[var(--border)]">
                   {selectedProcedure.objective}
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 bg-[var(--bg-page)] p-3 rounded-[var(--radius-control)] border border-[var(--border)]">
+              <div className="grid grid-cols-2 gap-3 bg-[var(--canvas)] p-3 rounded-[var(--radius-control)] border border-[var(--border)]">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block">Sample Criteria</span>
                   <strong className="text-[var(--text-heading)]">{selectedProcedure.sampleSize}</strong>
@@ -1241,7 +1241,7 @@ export default function CaAuditWorkspace({
                 <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Linked Supporting Evidence
                 </span>
-                <div className="p-3 bg-[var(--bg-page)] rounded-[var(--radius-control)] border border-[var(--border)] flex items-center gap-2 text-[var(--text-secondary)]">
+                <div className="p-3 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] flex items-center gap-2 text-[var(--text-secondary)]">
                   <Paperclip size={14} className="text-[var(--text-muted)]" />
                   <span>{selectedProcedure.evidence}</span>
                 </div>
@@ -1251,7 +1251,7 @@ export default function CaAuditWorkspace({
                 <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Reviewer Notes &amp; Observations
                 </span>
-                <p className="text-[var(--text-secondary)] bg-[var(--surface-soft)]/40 p-3 rounded-[var(--radius-control)] border border-[var(--indigo-600)]/20">
+                <p className="text-[var(--text-secondary)] bg-[var(--slate-50)]/40 p-3 rounded-[var(--radius-control)] border -[var(--ink)]/20">
                   {selectedProcedure.notes}
                 </p>
               </div>
@@ -1264,7 +1264,7 @@ export default function CaAuditWorkspace({
                   </span>
                   <div className="space-y-1.5">
                     {selectedProcedure.history.map((h, i) => (
-                      <div key={i} className="flex justify-between text-[var(--text-secondary)] text-[11px] p-2 bg-[var(--bg-page)] rounded-lg">
+                      <div key={i} className="flex justify-between text-[var(--text-secondary)] text-[11px] p-2 bg-[var(--canvas)] rounded-lg">
                         <span>{h.action} ({h.by})</span>
                         <span className="font-mono">{h.date}</span>
                       </div>
@@ -1274,13 +1274,13 @@ export default function CaAuditWorkspace({
               )}
             </div>
 
-            <div className="p-4 border-t border-[var(--border)] bg-[var(--bg-page)] flex items-center justify-between">
+            <div className="p-4 border-t border-[var(--border)] bg-[var(--canvas)] flex items-center justify-between">
               <button
                 onClick={() => handleToggleProcedureStatus(selectedProcedure.id)}
                 className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-bold transition ${
                   selectedProcedure.status === "VERIFIED"
-                    ? "bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--surface-soft)]"
-                    : "bg-[var(--indigo-600)] text-white hover:bg-[var(--indigo-600)]"
+                    ? "bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--slate-50)]"
+                    : "-[var(--ink)] text-white hover:-[var(--ink)]"
                 }`}
               >
                 {selectedProcedure.status === "VERIFIED" ? "Re-open Procedure" : "Mark as Verified ✓"}
@@ -1298,9 +1298,9 @@ export default function CaAuditWorkspace({
           DETAIL VIEW: WORKING PAPER DRAWER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedWorkingPaper && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--bg-page)]">
+            <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--canvas)]">
               <div>
                 <span className="font-mono text-xs font-bold text-[var(--text-heading)]">{selectedWorkingPaper.id}</span>
                 <h3 className="font-bold text-[var(--text-heading)] text-base">{selectedWorkingPaper.title}</h3>
@@ -1311,7 +1311,7 @@ export default function CaAuditWorkspace({
             </div>
 
             <div className="p-5 overflow-y-auto space-y-4 text-xs">
-              <div className="bg-[var(--bg-page)] p-3 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5">
+              <div className="bg-[var(--canvas)] p-3 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5">
                 <div className="flex justify-between">
                   <span className="text-[var(--text-secondary)]">Audit Area:</span>
                   <strong className="text-[var(--text-heading)]">{selectedWorkingPaper.area}</strong>
@@ -1334,7 +1334,7 @@ export default function CaAuditWorkspace({
                 <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Scope &amp; Procedures Executed
                 </span>
-                <p className="p-3 bg-[var(--bg-page)] rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)]">
+                <p className="p-3 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)]">
                   {selectedWorkingPaper.scope}
                 </p>
               </div>
@@ -1364,7 +1364,7 @@ export default function CaAuditWorkspace({
               </div>
             </div>
 
-            <div className="p-4 border-t border-[var(--border)] bg-[var(--bg-page)] flex justify-end">
+            <div className="p-4 border-t border-[var(--border)] bg-[var(--canvas)] flex justify-end">
               <Button variant="secondary" size="sm" onClick={() => setSelectedWorkingPaper(null)}>
                 Close
               </Button>
@@ -1377,7 +1377,7 @@ export default function CaAuditWorkspace({
           DETAIL VIEW: FINDING DRAWER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedFinding && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
             <div className="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--surface)]">
               <div>
@@ -1390,7 +1390,7 @@ export default function CaAuditWorkspace({
             </div>
 
             <div className="p-5 overflow-y-auto space-y-4 text-xs">
-              <div className="bg-[var(--bg-page)] p-3 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5">
+              <div className="bg-[var(--canvas)] p-3 rounded-[var(--radius-control)] border border-[var(--border)] space-y-1.5">
                 <div className="flex justify-between">
                   <span className="text-[var(--text-secondary)]">Financial Impact:</span>
                   <strong className="font-mono text-[var(--text-heading)]">
@@ -1417,7 +1417,7 @@ export default function CaAuditWorkspace({
                 <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Discrepancy Description
                 </span>
-                <p className="p-3 bg-[var(--bg-page)] rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)]">
+                <p className="p-3 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)]">
                   {selectedFinding.description}
                 </p>
               </div>
@@ -1426,13 +1426,13 @@ export default function CaAuditWorkspace({
                 <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-1">
                   Resolution History &amp; Actions
                 </span>
-                <p className="p-3 bg-[var(--surface-soft)]/40 rounded-[var(--radius-control)] border border-[var(--indigo-600)]/20 text-[var(--text-heading)] font-medium">
+                <p className="p-3 bg-[var(--slate-50)]/40 rounded-[var(--radius-control)] border -[var(--ink)]/20 text-[var(--text-heading)] font-medium">
                   {selectedFinding.resolutionNotes}
                 </p>
               </div>
             </div>
 
-            <div className="p-4 border-t border-[var(--border)] bg-[var(--bg-page)] flex items-center justify-between">
+            <div className="p-4 border-t border-[var(--border)] bg-[var(--canvas)] flex items-center justify-between">
               <button
                 onClick={() => {
                   setFindings((prev) =>
@@ -1449,8 +1449,8 @@ export default function CaAuditWorkspace({
                 }}
                 className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-bold transition ${
                   selectedFinding.status === "RESOLVED"
-                    ? "bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--surface-soft)]"
-                    : "bg-[var(--indigo-600)] text-white hover:bg-[var(--indigo-600)]"
+                    ? "bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--slate-50)]"
+                    : "-[var(--ink)] text-white hover:-[var(--ink)]"
                 }`}
               >
                 {selectedFinding.status === "RESOLVED" ? "Reopen Finding" : "Mark Resolved ✓"}
@@ -1468,7 +1468,7 @@ export default function CaAuditWorkspace({
           PRIMARY ACTION MODAL: ADD WORKING PAPER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {addWpModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-md p-6 space-y-4 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <h3 className="font-bold text-[var(--text-heading)] text-sm flex items-center gap-2">
@@ -1488,7 +1488,7 @@ export default function CaAuditWorkspace({
                   placeholder="e.g. WP-REV-02"
                   value={wpForm.code}
                   onChange={(e) => setWpForm({ ...wpForm, code: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)] font-mono"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)] font-mono"
                 />
               </div>
 
@@ -1500,7 +1500,7 @@ export default function CaAuditWorkspace({
                   placeholder="e.g. Substantive Testing of Debtor Balances"
                   value={wpForm.title}
                   onChange={(e) => setWpForm({ ...wpForm, title: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)]"
                 />
               </div>
 
@@ -1509,7 +1509,7 @@ export default function CaAuditWorkspace({
                 <select
                   value={wpForm.area}
                   onChange={(e) => setWpForm({ ...wpForm, area: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)]"
                 >
                   <option value="Sales">Sales &amp; Revenue</option>
                   <option value="Purchases">Purchases &amp; Expenses</option>
@@ -1526,7 +1526,7 @@ export default function CaAuditWorkspace({
                   type="text"
                   value={wpForm.preparer}
                   onChange={(e) => setWpForm({ ...wpForm, preparer: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)]"
                 />
               </div>
 
@@ -1537,7 +1537,7 @@ export default function CaAuditWorkspace({
                   placeholder="Enter audit testing scope, sample selection method, or observations..."
                   value={wpForm.description}
                   onChange={(e) => setWpForm({ ...wpForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)]"
                 />
               </div>
 
@@ -1558,7 +1558,7 @@ export default function CaAuditWorkspace({
           PRIMARY ACTION MODAL: ADD AUDIT FINDING
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {addFindingModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--navy-800)]/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/50 backdrop-blur-xs">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl w-full max-w-md p-6 space-y-4 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <h3 className="font-bold text-[var(--text-heading)] text-sm flex items-center gap-2">
@@ -1579,7 +1579,7 @@ export default function CaAuditWorkspace({
                   placeholder="e.g. Unreconciled bank debit of ₹15,000"
                   value={findingForm.title}
                   onChange={(e) => setFindingForm({ ...findingForm, title: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)]"
                 />
               </div>
 
@@ -1589,7 +1589,7 @@ export default function CaAuditWorkspace({
                   <select
                     value={findingForm.category}
                     onChange={(e) => setFindingForm({ ...findingForm, category: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)]"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)]"
                   >
                     <option value="TAX_MISMATCH">Tax Mismatch</option>
                     <option value="COMPLIANCE">Statutory Compliance</option>
@@ -1605,7 +1605,7 @@ export default function CaAuditWorkspace({
                     placeholder="0.00"
                     value={findingForm.financialImpact}
                     onChange={(e) => setFindingForm({ ...findingForm, financialImpact: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)] font-mono"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)] font-mono"
                   />
                 </div>
               </div>
@@ -1618,7 +1618,7 @@ export default function CaAuditWorkspace({
                     placeholder="e.g. Finance Head"
                     value={findingForm.responsiblePerson}
                     onChange={(e) => setFindingForm({ ...findingForm, responsiblePerson: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)]"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)]"
                   />
                 </div>
                 <div>
@@ -1627,7 +1627,7 @@ export default function CaAuditWorkspace({
                     type="date"
                     value={findingForm.dueDate}
                     onChange={(e) => setFindingForm({ ...findingForm, dueDate: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)]"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)]"
                   />
                 </div>
               </div>
@@ -1639,7 +1639,7 @@ export default function CaAuditWorkspace({
                   placeholder="Detail the audit exception, root cause, and recommendation..."
                   value={findingForm.description}
                   onChange={(e) => setFindingForm({ ...findingForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--indigo-600)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)]"
                 />
               </div>
 

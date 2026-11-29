@@ -68,14 +68,14 @@ const DEFAULT_ATTENDANCE_SETTINGS = {
 
 // Predefined palette of soft, professional colors for deterministic avatar assignment
 const STAFF_AVATAR_PALETTES = [
-  { bg: "var(--surface-soft)", text: "#1F2340", border: "var(--indigo-600)" }, // Mint
-  { bg: "#F8F9FE", text: "#1F2340", border: "#F8F9FE" }, // Purple
-  { bg: "#F4F5FB", text: "#1F2340", border: "#F8F9FE" }, // Teal
-  { bg: "#F4F5FB", text: "#1F2340", border: "#F8F9FE" }, // Green
-  { bg: "#F4F5FB", text: "#1F2340", border: "#F8F9FE" }, // Orange
-  { bg: "#F8F9FE", text: "#1F2340", border: "#F8F9FE" }, // Pink
-  { bg: "#F8F9FE", text: "#1F2340", border: "#F8F9FE" }, // Indigo
-  { bg: "#F8F9FE", text: "#1F2340", border: "#E6E8F4" }, // Rose
+  { bg: "var(--slate-50)", text: "#0A0A0A", border: "var(--slate-600)" }, // Mint
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Purple
+  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Teal
+  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Green
+  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Orange
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Pink
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Indigo
+  { bg: "#FAFAFA", text: "#0A0A0A", border: "#E4E4E7" }, // Rose
 ];
 
 const getStaffAvatarPalette = (idOrName) => {
@@ -794,38 +794,38 @@ export default function StaffManagement({ defaultTab = "directory" }) {
     switch (status?.toUpperCase()) {
       case "PRESENT":
         return {
-          bg: "bg-[var(--surface-soft)] text-[var(--text-heading)] border-[var(--border)]",
-          dot: "bg-[var(--surface-soft)]",
+          bg: "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)]",
+          dot: "bg-[var(--slate-50)]",
           label: "Present",
         };
       case "ABSENT":
         return {
-          bg: "bg-[var(--surface)] text-[var(--text-heading)] border-[var(--indigo-600)]",
-          dot: "bg-[var(--surface-soft)]",
+          bg: "bg-[var(--surface)] text-[var(--text-heading)] -[var(--ink)]",
+          dot: "bg-[var(--slate-50)]",
           label: "Absent",
         };
       case "LATE":
         return {
-          bg: "bg-[var(--surface)] text-[var(--text-heading)] border-[var(--indigo-600)]",
-          dot: "bg-[var(--surface-soft)]",
+          bg: "bg-[var(--surface)] text-[var(--text-heading)] -[var(--ink)]",
+          dot: "bg-[var(--slate-50)]",
           label: "Late",
         };
       case "HALF_DAY":
         return {
-          bg: "bg-[var(--surface)] text-[var(--text-heading)] border-[var(--indigo-600)]",
-          dot: "bg-[var(--surface-soft)]",
+          bg: "bg-[var(--surface)] text-[var(--text-heading)] -[var(--ink)]",
+          dot: "bg-[var(--slate-50)]",
           label: "Half Day",
         };
       case "LEAVE":
         return {
-          bg: "bg-[var(--surface-soft)] text-[var(--indigo-700)] border-[var(--indigo-600)]/30",
-          dot: "bg-[var(--indigo-600)]",
+          bg: "bg-[var(--slate-50)] -[var(--slate-700)] -[var(--ink)]/30",
+          dot: "-[var(--ink)]",
           label: "On Leave",
         };
       default:
         return {
-          bg: "bg-[var(--bg-page)] text-[var(--text-secondary)] border-[var(--border)]",
-          dot: "bg-slate-400",
+          bg: "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)]",
+          dot: "bg-[var(--slate-600)]",
           label: status || "Present",
         };
     }
@@ -850,7 +850,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 : "Staff Management"}
             </h1>
             <span className="text-[11px] font-semibold text-[var(--text-heading)] flex items-center gap-1 uppercase tracking-wider">
-              <Building2 size={11} className="text-[var(--indigo-700)]" />
+              <Building2 size={11} className="-[var(--slate-700)]" />
               <span>{activeStoreName}</span>
             </span>
           </div>
@@ -871,7 +871,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             <button
               type="button"
               onClick={() => setShowAddModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold -[var(--ink)] hover:-[var(--ink)] text-white transition cursor-pointer"
             >
               <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" />
               <span>Add Staff</span>
@@ -882,7 +882,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             <button
               type="button"
               onClick={() => setShowSettingsModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer"
             >
               <SettingsIcon size={14} className="text-[var(--text-secondary)]" />
               <span>Attendance Settings</span>
@@ -895,7 +895,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <button
                   type="button"
                   onClick={() => setShowSalaries(!showSalaries)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer"
                   title="Toggle confidential salary visibility"
                 >
                   {revealSalaries ? <EyeOff size={14} className="text-[var(--text-secondary)]" /> : <Eye size={14} className="text-[var(--text-secondary)]" />}
@@ -906,7 +906,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               <button
                 type="button"
                 onClick={() => setShowPayrollModal(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold -[var(--ink)] hover:-[var(--ink)] text-white transition cursor-pointer"
               >
                 <DollarSign size={14} className="text-[var(--text-heading)]" />
                 <span>Process Payroll</span>
@@ -921,21 +921,21 @@ export default function StaffManagement({ defaultTab = "directory" }) {
         <div
           className={`p-3 rounded-[var(--radius-control)] border text-xs font-medium flex items-center justify-between transition ${
             message.type === "success"
-              ? "bg-[#F4F5FB] text-[#1F2340] border-[#F8F9FE]"
-              : "bg-[#F8F9FE] text-[#1F2340] border-[#E6E8F4]"
+              ? "bg-[#EEF2F4] text-[#0A0A0A] border-[#FAFAFA]"
+              : "bg-[#FAFAFA] text-[#0A0A0A] border-[#E4E4E7]"
           }`}
         >
           <div className="flex items-center gap-2">
             {message.type === "success" ? (
-              <CheckCircle2 size={15} className="text-[#1F2340] shrink-0" />
+              <CheckCircle2 size={15} className="text-[#0A0A0A] shrink-0" />
             ) : (
-              <AlertTriangle size={15} className="text-[#1F2340] shrink-0" />
+              <AlertTriangle size={15} className="text-[#0A0A0A] shrink-0" />
             )}
             <span>{message.text}</span>
           </div>
           <button
             onClick={() => setMessage({ text: "", type: "" })}
-            className="text-[#8A8FB0] hover:text-[#6B7094] p-1 cursor-pointer"
+            className="text-[#71717A] hover:text-[#4A5D6B] p-1 cursor-pointer"
           >
             <X size={14} />
           </button>
@@ -944,7 +944,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
 
       {/* â”€â”€ Main Module Navigation Tabs â”€â”€ */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--surface)] p-3 rounded-[var(--radius-panel)] border border-[var(--border)]">
-        <div className="flex items-center gap-1 p-1 bg-[var(--bg-page)] rounded-[var(--radius-control)] border border-[var(--border)] w-full sm:w-auto overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] w-full sm:w-auto overflow-x-auto">
           <button
             type="button"
             onClick={() => {
@@ -953,8 +953,8 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
               activeTab === "directory"
-                ? "bg-[var(--indigo-600)] text-[var(--surface)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                ? "-[var(--ink)] text-[var(--surface)]"
+                : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
             }`}
           >
             <Users size={14} className={activeTab === "directory" ? "text-[var(--text-heading)]" : ""} />
@@ -969,8 +969,8 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
               activeTab === "attendance"
-                ? "bg-[var(--indigo-600)] text-[var(--surface)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                ? "-[var(--ink)] text-[var(--surface)]"
+                : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
             }`}
           >
             <CalendarCheck2 size={14} className={activeTab === "attendance" ? "text-[var(--text-heading)]" : ""} />
@@ -985,8 +985,8 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
               activeTab === "payroll"
-                ? "bg-[var(--indigo-600)] text-[var(--surface)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                ? "-[var(--ink)] text-[var(--surface)]"
+                : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
             }`}
           >
             <DollarSign size={14} className={activeTab === "payroll" ? "text-[var(--text-heading)]" : ""} />
@@ -1001,8 +1001,8 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
               activeTab === "invitations"
-                ? "bg-[var(--indigo-600)] text-[var(--surface)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                ? "-[var(--ink)] text-[var(--surface)]"
+                : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
             }`}
           >
             <Mail size={14} className={activeTab === "invitations" ? "text-[var(--text-heading)]" : ""} />
@@ -1035,15 +1035,15 @@ export default function StaffManagement({ defaultTab = "directory" }) {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <h2 className="text-sm font-semibold text-[#6B7094]">
+              <h2 className="text-sm font-semibold text-[#4A5D6B]">
                 Staff Roster ({staffList.length})
               </h2>
               <div className="flex items-center gap-1.5 text-xs">
-                <span className="text-[#C9CDE8] font-medium">Status:</span>
+                <span className="text-[#CBD5DC] font-medium">Status:</span>
                 <select
                   value={staffStatusFilter}
                   onChange={(e) => setStaffStatusFilter(e.target.value)}
-                  className="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--text-heading)] bg-white text-xs outline-none cursor-pointer focus:border-[var(--indigo-600)]"
+                  className="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--text-heading)] bg-white text-xs outline-none cursor-pointer focus:-[var(--ink)]"
                 >
                   <option value="ALL">All ({staffList.length})</option>
                   <option value="ACTIVE">Active ({staffList.filter((s) => (s.status || "ACTIVE") === "ACTIVE").length})</option>
@@ -1073,7 +1073,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 return (
                   <div
                     key={staff.id}
-                    className="bg-white rounded-[var(--radius-control)] border border-[#F8F9FE] p-4 hover:border-[#E6E8F4] transition flex flex-col justify-between"
+                    className="bg-white rounded-[var(--radius-control)] border border-[#FAFAFA] p-4 hover:border-[#E4E4E7] transition flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3 mb-3">
@@ -1089,15 +1089,15 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                             {staff.name.charAt(0).toUpperCase()}
                           </div>
                           <div>
-                            <h3 className="font-semibold text-[#6B7094] text-sm leading-tight">
+                            <h3 className="font-semibold text-[#4A5D6B] text-sm leading-tight">
                               {staff.name}
                             </h3>
                             <div className="flex items-center gap-1.5 mt-0.5">
-                              <span className="text-[11px] font-mono font-medium text-[#C9CDE8]">
+                              <span className="text-[11px] font-mono font-medium text-[#CBD5DC]">
                                 {staff.staffId || "EMP-001"}
                               </span>
-                              <span className="text-[#E6E8F4]">•</span>
-                              <span className="text-[11px] font-medium text-[#8A8FB0]">
+                              <span className="text-[#E4E4E7]">•</span>
+                              <span className="text-[11px] font-medium text-[#71717A]">
                                 {staff.department || "Operations"}
                               </span>
                             </div>
@@ -1105,7 +1105,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         </div>
 
                         <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                          <span className="inline-block text-[10px] font-semibold text-[#6B7094]">
+                          <span className="inline-block text-[10px] font-semibold text-[#4A5D6B]">
                             {staff.role}
                           </span>
                           <span
@@ -1116,21 +1116,21 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         </div>
                       </div>
 
-                      <div className="space-y-1.5 py-2.5 border-y border-[#F8F9FE] text-xs text-[#8A8FB0]">
+                      <div className="space-y-1.5 py-2.5 border-y border-[#FAFAFA] text-xs text-[#71717A]">
                         {staff.phone && (
                           <div className="flex items-center gap-2">
-                            <Phone size={13} className="text-[#C9CDE8] shrink-0" />
+                            <Phone size={13} className="text-[#CBD5DC] shrink-0" />
                             <span>{staff.phone}</span>
                           </div>
                         )}
                         {staff.email && (
                           <div className="flex items-center gap-2">
-                            <Mail size={13} className="text-[#C9CDE8] shrink-0" />
+                            <Mail size={13} className="text-[#CBD5DC] shrink-0" />
                             <span className="truncate">{staff.email}</span>
                           </div>
                         )}
                         <div className="flex items-center gap-2">
-                          <Briefcase size={13} className="text-[#C9CDE8] shrink-0" />
+                          <Briefcase size={13} className="text-[#CBD5DC] shrink-0" />
                           <span>
                             Joined:{" "}
                             {staff.joiningDate
@@ -1142,9 +1142,9 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     </div>
 
                     <div className="mt-3.5 pt-2.5 flex items-center justify-between gap-2 flex-wrap">
-                      <div className="text-[11px] text-[#C9CDE8]">
+                      <div className="text-[11px] text-[#CBD5DC]">
                         Salary:{" "}
-                        <strong className={`font-mono ${revealSalaries ? "text-[#6B7094]" : "text-[#C9CDE8]"}`}>
+                        <strong className={`font-mono ${revealSalaries ? "text-[#4A5D6B]" : "text-[#CBD5DC]"}`}>
                           {maskSalary(staff.salary, revealSalaries, "/mo")}
                         </strong>
                       </div>
@@ -1153,7 +1153,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         <button
                           type="button"
                           onClick={() => setDetailsStaff(staff)}
-                          className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#F8F9FE] bg-white hover:bg-[#F4F5FB] text-[#6B7094] transition cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#FAFAFA] bg-white hover:bg-[#EEF2F4] text-[#4A5D6B] transition cursor-pointer"
                           title="View dossier"
                         >
                           Details
@@ -1162,7 +1162,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                           <button
                             type="button"
                             onClick={() => openEditModal(staff)}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#F8F9FE] bg-white hover:bg-[#F4F5FB] text-[#6B7094] transition cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#FAFAFA] bg-white hover:bg-[#EEF2F4] text-[#4A5D6B] transition cursor-pointer"
                             title="Edit employee"
                           >
                             Edit
@@ -1171,7 +1171,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         <button
                           type="button"
                           onClick={() => setHistoryStaff(staff)}
-                          className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#F8F9FE] bg-white hover:bg-[#F4F5FB] text-[#6B7094] transition cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#FAFAFA] bg-white hover:bg-[#EEF2F4] text-[#4A5D6B] transition cursor-pointer"
                           title="View attendance"
                         >
                           Attendance
@@ -1180,7 +1180,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                           <button
                             type="button"
                             onClick={() => setDeleteTarget(staff)}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--indigo-600)] bg-[var(--surface)] hover:bg-[var(--surface)] text-[var(--text-heading)] transition cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg text-xs font-medium border -[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface)] text-[var(--text-heading)] transition cursor-pointer"
                             title="Delete employee"
                           >
                             Delete
@@ -1199,15 +1199,15 @@ export default function StaffManagement({ defaultTab = "directory" }) {
         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
         <div className="space-y-4">
           {/* Sub-view Segmented Control: Daily Attendance | Calendar | Monthly Report */}
-          <div className="flex items-center justify-between gap-3 border-b border-[#F8F9FE] pb-3">
-            <div className="inline-flex p-1 bg-[#F8F9FE] rounded-[var(--radius-control)] gap-1 border border-[#F8F9FE]">
+          <div className="flex items-center justify-between gap-3 border-b border-[#FAFAFA] pb-3">
+            <div className="inline-flex p-1 bg-[#FAFAFA] rounded-[var(--radius-control)] gap-1 border border-[#FAFAFA]">
               <button
                 type="button"
                 onClick={() => setAttendanceView("dashboard")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
                   attendanceView === "dashboard"
-                    ? "bg-white text-[#6B7094] font-semibold"
-                    : "text-[#8A8FB0] hover:text-[#6B7094]"
+                    ? "bg-white text-[#4A5D6B] font-semibold"
+                    : "text-[#71717A] hover:text-[#4A5D6B]"
                 }`}
               >
                 Daily Attendance
@@ -1217,8 +1217,8 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 onClick={() => setAttendanceView("calendar")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
                   attendanceView === "calendar"
-                    ? "bg-white text-[#6B7094] font-semibold"
-                    : "text-[#8A8FB0] hover:text-[#6B7094]"
+                    ? "bg-white text-[#4A5D6B] font-semibold"
+                    : "text-[#71717A] hover:text-[#4A5D6B]"
                 }`}
               >
                 Calendar
@@ -1228,8 +1228,8 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 onClick={() => setAttendanceView("report")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
                   attendanceView === "report"
-                    ? "bg-white text-[#6B7094] font-semibold"
-                    : "text-[#8A8FB0] hover:text-[#6B7094]"
+                    ? "bg-white text-[#4A5D6B] font-semibold"
+                    : "text-[#71717A] hover:text-[#4A5D6B]"
                 }`}
               >
                 Monthly Report
@@ -1240,10 +1240,10 @@ export default function StaffManagement({ defaultTab = "directory" }) {
           {attendanceView === "dashboard" && (
             <>
               {/* Date Navigation & Summary Row */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3.5 rounded-[var(--radius-control)] border border-[#F8F9FE]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3.5 rounded-[var(--radius-control)] border border-[#FAFAFA]">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-[#8A8FB0]">Date:</span>
-                  <span className="text-xs font-semibold text-[#6B7094]">
+                  <span className="text-xs font-medium text-[#71717A]">Date:</span>
+                  <span className="text-xs font-semibold text-[#4A5D6B]">
                     {new Date(selectedDate + "T00:00:00").toLocaleDateString("en-US", {
                       weekday: "short",
                       month: "short",
@@ -1261,7 +1261,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                       d.setDate(d.getDate() - 1);
                       setSelectedDate(d.toISOString().split("T")[0]);
                     }}
-                    className="p-1.5 rounded-lg border border-[#F8F9FE] bg-white hover:bg-[#F4F5FB] text-[#6B7094] transition cursor-pointer"
+                    className="p-1.5 rounded-lg border border-[#FAFAFA] bg-white hover:bg-[#EEF2F4] text-[#4A5D6B] transition cursor-pointer"
                     title="Previous Day"
                   >
                     <ChevronLeft size={14} />
@@ -1270,7 +1270,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     type="date"
                     value={selectedDate}
                     onChange={(e) => setSelectedDate(e.target.value)}
-                    className="px-2.5 py-1 text-xs font-medium rounded-lg border border-[var(--border)] bg-white text-[var(--text-heading)] cursor-pointer outline-none focus:border-[var(--indigo-600)]"
+                    className="px-2.5 py-1 text-xs font-medium rounded-lg border border-[var(--border)] bg-white text-[var(--text-heading)] cursor-pointer outline-none focus:-[var(--ink)]"
                   />
                   <button
                     type="button"
@@ -1279,7 +1279,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                       d.setDate(d.getDate() + 1);
                       setSelectedDate(d.toISOString().split("T")[0]);
                     }}
-                    className="p-1.5 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--bg-page)] text-[var(--text-heading)] transition cursor-pointer"
+                    className="p-1.5 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--text-heading)] transition cursor-pointer"
                     title="Next Day"
                   >
                     <ChevronRight size={14} />
@@ -1287,7 +1287,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   <button
                     type="button"
                     onClick={() => setSelectedDate(new Date().toISOString().split("T")[0])}
-                    className="px-2.5 py-1 text-xs font-medium rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--bg-page)] text-[var(--text-heading)] transition cursor-pointer"
+                    className="px-2.5 py-1 text-xs font-medium rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--text-heading)] transition cursor-pointer"
                   >
                     Today
                   </button>
@@ -1297,7 +1297,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   <button
                     type="button"
                     onClick={() => setShowMoreStats(!showMoreStats)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--text-heading)] hover:bg-[var(--bg-page)] transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
                   >
                     <span>{showMoreStats ? "Less Stats" : "More Statistics"}</span>
                     <ChevronRight
@@ -1316,53 +1316,53 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     <span className="text-[12px] font-semibold">Total Staff</span>
                     <Users size={15} className="text-[var(--text-heading)]" />
                   </div>
-                  <div className="text-2xl font-semibold text-[#6B7094] font-mono tracking-tight">
+                  <div className="text-2xl font-semibold text-[#4A5D6B] font-mono tracking-tight">
                     {dashboardKpis.totalStaff}
                   </div>
-                  <div className="text-[11px] text-[#C9CDE8] mt-0.5">Registered on roster</div>
+                  <div className="text-[11px] text-[#CBD5DC] mt-0.5">Registered on roster</div>
                 </div>
 
                 {/* 2. Present Today */}
-                <div className="bg-white rounded-[var(--radius-control)] border border-[#F8F9FE] p-3.5">
-                  <div className="flex items-center justify-between text-[#C9CDE8] mb-1">
+                <div className="bg-white rounded-[var(--radius-control)] border border-[#FAFAFA] p-3.5">
+                  <div className="flex items-center justify-between text-[#CBD5DC] mb-1">
                     <span className="text-[12px] font-medium">Present Today</span>
-                    <CheckCircle2 size={15} className="text-[#1F2340]" />
+                    <CheckCircle2 size={15} className="text-[#0A0A0A]" />
                   </div>
-                  <div className="text-2xl font-semibold text-[#1F2340] font-mono tracking-tight">
+                  <div className="text-2xl font-semibold text-[#0A0A0A] font-mono tracking-tight">
                     {dashboardKpis.present}
                   </div>
-                  <div className="text-[11px] text-[#C9CDE8] mt-0.5">Marked present</div>
+                  <div className="text-[11px] text-[#CBD5DC] mt-0.5">Marked present</div>
                 </div>
 
                 {/* 3. Absent Today */}
-                <div className="bg-white rounded-[var(--radius-control)] border border-[#F8F9FE] p-3.5">
-                  <div className="flex items-center justify-between text-[#C9CDE8] mb-1">
+                <div className="bg-white rounded-[var(--radius-control)] border border-[#FAFAFA] p-3.5">
+                  <div className="flex items-center justify-between text-[#CBD5DC] mb-1">
                     <span className="text-[12px] font-medium">Absent Today</span>
-                    <XCircle size={15} className="text-[#1F2340]" />
+                    <XCircle size={15} className="text-[#0A0A0A]" />
                   </div>
-                  <div className="text-2xl font-semibold text-[#1F2340] font-mono tracking-tight">
+                  <div className="text-2xl font-semibold text-[#0A0A0A] font-mono tracking-tight">
                     {dashboardKpis.absent}
                   </div>
-                  <div className="text-[11px] text-[#C9CDE8] mt-0.5">Unrecorded or absent</div>
+                  <div className="text-[11px] text-[#CBD5DC] mt-0.5">Unrecorded or absent</div>
                 </div>
               </div>
 
               {/* Collapsible Secondary Attendance Metrics */}
               {showMoreStats && (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 bg-[#F4F5FB] rounded-[var(--radius-control)] border border-[#F8F9FE] animate-in fade-in slide-in-from-top-1 duration-150">
-                  <div className="bg-white rounded-lg border border-[#F8F9FE] p-3">
-                    <div className="text-[11px] font-medium text-[#C9CDE8]">Late Today</div>
-                    <div className="text-lg font-semibold text-[#1F2340] font-mono mt-0.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 bg-[#EEF2F4] rounded-[var(--radius-control)] border border-[#FAFAFA] animate-in fade-in slide-in-from-top-1 duration-150">
+                  <div className="bg-white rounded-lg border border-[#FAFAFA] p-3">
+                    <div className="text-[11px] font-medium text-[#CBD5DC]">Late Today</div>
+                    <div className="text-lg font-semibold text-[#0A0A0A] font-mono mt-0.5">
                       {dashboardKpis.late}
                     </div>
-                    <div className="text-[10px] text-[#C9CDE8] mt-0.5">After {attendanceSettings.lateThreshold}</div>
+                    <div className="text-[10px] text-[#CBD5DC] mt-0.5">After {attendanceSettings.lateThreshold}</div>
                   </div>
-                  <div className="bg-white rounded-lg border border-[#F8F9FE] p-3">
-                    <div className="text-[11px] font-medium text-[#C9CDE8]">Half Day</div>
-                    <div className="text-lg font-semibold text-[#1F2340] font-mono mt-0.5">
+                  <div className="bg-white rounded-lg border border-[#FAFAFA] p-3">
+                    <div className="text-[11px] font-medium text-[#CBD5DC]">Half Day</div>
+                    <div className="text-lg font-semibold text-[#0A0A0A] font-mono mt-0.5">
                       {dashboardKpis.halfDay}
                     </div>
-                    <div className="text-[10px] text-[#C9CDE8] mt-0.5">&lt; {attendanceSettings.halfDayThreshold}h shift</div>
+                    <div className="text-[10px] text-[#CBD5DC] mt-0.5">&lt; {attendanceSettings.halfDayThreshold}h shift</div>
                   </div>
                   <div className="bg-white rounded-lg border border-[var(--border)] p-3">
                     <div className="text-[11px] font-semibold text-[var(--text-secondary)]">On Leave</div>
@@ -1384,7 +1384,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               {/* Attendance Table & Toolbar */}
               <div className="bg-white rounded-[var(--radius-control)] border border-[var(--border)] overflow-hidden">
                 {/* Compact Toolbar */}
-                <div className="p-3 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--bg-page)]">
+                <div className="p-3 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--canvas)]">
                   <div className="flex flex-wrap items-center gap-2 flex-1">
                     {/* Search */}
                     <div className="relative min-w-44 max-w-xs flex-1">
@@ -1394,7 +1394,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Filter employee or ID…"
-                        className="w-full pl-7 pr-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-white text-[var(--text-heading)] outline-none focus:border-[var(--indigo-600)]"
+                        className="w-full pl-7 pr-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-white text-[var(--text-heading)] outline-none focus:-[var(--ink)]"
                       />
                     </div>
 
@@ -1402,7 +1402,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     <select
                       value={filterDepartment}
                       onChange={(e) => setFilterDepartment(e.target.value)}
-                      className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs font-semibold text-[var(--text-heading)] cursor-pointer outline-none focus:border-[var(--indigo-600)]"
+                      className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs font-semibold text-[var(--text-heading)] cursor-pointer outline-none focus:-[var(--ink)]"
                     >
                       <option value="ALL">All Departments</option>
                       {departmentsList.map((d) => (
@@ -1416,7 +1416,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     <select
                       value={filterStatus}
                       onChange={(e) => setFilterStatus(e.target.value)}
-                      className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs font-semibold text-[var(--text-heading)] cursor-pointer outline-none focus:border-[var(--indigo-600)]"
+                      className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs font-semibold text-[var(--text-heading)] cursor-pointer outline-none focus:-[var(--ink)]"
                     >
                       <option value="ALL">All Statuses</option>
                       <option value="PRESENT">Present</option>
@@ -1445,9 +1445,9 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                           setDailyDrafts(updated);
                           notify("success", "Marked all staff as Present in draft!");
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--bg-page)] text-xs font-semibold text-[var(--text-heading)] transition cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-xs font-semibold text-[var(--text-heading)] transition cursor-pointer"
                       >
-                        <Check size={13} className="text-[var(--indigo-700)]" />
+                        <Check size={13} className="-[var(--slate-700)]" />
                         <span>Mark All Present</span>
                       </button>
                     )}
@@ -1457,7 +1457,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         type="button"
                         disabled={submitting}
                         onClick={handleSaveAllDailyAttendance}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg -[var(--ink)] hover:-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
                       >
                         {submitting ? (
                           <RefreshCw size={13} className="animate-spin text-[var(--text-heading)]" />
@@ -1474,7 +1474,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="bg-[#F4F5FB] border-b border-[#F8F9FE] text-[11px] font-semibold text-[#C9CDE8] uppercase tracking-wider">
+                      <tr className="bg-[#EEF2F4] border-b border-[#FAFAFA] text-[11px] font-semibold text-[#CBD5DC] uppercase tracking-wider">
                         <th className="py-2.5 px-3.5">Staff ID</th>
                         <th className="py-2.5 px-3.5">Employee Name</th>
                         <th className="py-2.5 px-3.5">Department</th>
@@ -1485,10 +1485,10 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         <th className="py-2.5 px-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F8F9FE]">
+                    <tbody className="divide-y divide-[#FAFAFA]">
                       {filteredDailyStaff.length === 0 ? (
                         <tr>
-                          <td colSpan={8} className="py-12 text-center text-[#C9CDE8]">
+                          <td colSpan={8} className="py-12 text-center text-[#CBD5DC]">
                             No staff records found matching the selected filters.
                           </td>
                         </tr>
@@ -1505,9 +1505,9 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                           const palette = getStaffAvatarPalette(staff.id || staff.name);
 
                           return (
-                            <tr key={staff.id} className="hover:bg-[#F4F5FB] transition">
+                            <tr key={staff.id} className="hover:bg-[#EEF2F4] transition">
                               {/* 1. Staff ID */}
-                              <td className="py-2.5 px-3.5 font-mono text-[11px] font-medium text-[#8A8FB0]">
+                              <td className="py-2.5 px-3.5 font-mono text-[11px] font-medium text-[#71717A]">
                                 {staff.staffId || "EMP-001"}
                               </td>
 
@@ -1525,10 +1525,10 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                                     {staff.name.charAt(0).toUpperCase()}
                                   </div>
                                   <div className="min-w-0">
-                                    <div className="font-medium text-[#6B7094] truncate text-xs">
+                                    <div className="font-medium text-[#4A5D6B] truncate text-xs">
                                       {staff.name}
                                     </div>
-                                    <div className="text-[11px] text-[#C9CDE8] truncate">
+                                    <div className="text-[11px] text-[#CBD5DC] truncate">
                                       {staff.role}
                                     </div>
                                   </div>
@@ -1536,7 +1536,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                               </td>
 
                               {/* 3. Department */}
-                              <td className="py-2.5 px-3.5 text-[#6B7094] text-xs">
+                              <td className="py-2.5 px-3.5 text-[#4A5D6B] text-xs">
                                 {staff.department || "Operations"}
                               </td>
 
@@ -1549,7 +1549,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                                   onChange={(e) =>
                                     handleDraftFieldChange(staff.id, "checkIn", e.target.value)
                                   }
-                                  className="w-20 px-2 py-1 text-xs rounded-md border border-[var(--border)] bg-white text-[var(--text-heading)] disabled:bg-[var(--bg-page)] disabled:text-[var(--text-secondary)] outline-none focus:border-[var(--indigo-600)]"
+                                  className="w-20 px-2 py-1 text-xs rounded-md border border-[var(--border)] bg-white text-[var(--text-heading)] disabled:bg-[var(--canvas)] disabled:text-[var(--text-secondary)] outline-none focus:-[var(--ink)]"
                                 />
                               </td>
 
@@ -1562,7 +1562,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                                   onChange={(e) =>
                                     handleDraftFieldChange(staff.id, "checkOut", e.target.value)
                                   }
-                                  className="w-20 px-2 py-1 text-xs rounded-md border border-[var(--border)] bg-white text-[var(--text-heading)] disabled:bg-[var(--bg-page)] disabled:text-[var(--text-secondary)] outline-none focus:border-[var(--indigo-600)]"
+                                  className="w-20 px-2 py-1 text-xs rounded-md border border-[var(--border)] bg-white text-[var(--text-heading)] disabled:bg-[var(--canvas)] disabled:text-[var(--text-secondary)] outline-none focus:-[var(--ink)]"
                                 />
                               </td>
 
@@ -1578,7 +1578,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                                   onChange={(e) =>
                                     handleDraftFieldChange(staff.id, "hours", e.target.value)
                                   }
-                                  className="w-16 px-2 py-1 text-xs font-mono rounded-md border border-[var(--border)] bg-white text-[var(--text-heading)] disabled:bg-[var(--bg-page)] disabled:text-[var(--text-secondary)] outline-none focus:border-[var(--indigo-600)]"
+                                  className="w-16 px-2 py-1 text-xs font-mono rounded-md border border-[var(--border)] bg-white text-[var(--text-heading)] disabled:bg-[var(--canvas)] disabled:text-[var(--text-secondary)] outline-none focus:-[var(--ink)]"
                                 />
                               </td>
 
@@ -1618,7 +1618,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                                         remarks: draft.remarks || "",
                                       })
                                     }
-                                    className="p-1.5 rounded-md hover:bg-[#F8F9FE] text-[#8A8FB0] hover:text-[#6B7094] transition cursor-pointer"
+                                    className="p-1.5 rounded-md hover:bg-[#FAFAFA] text-[#71717A] hover:text-[#4A5D6B] transition cursor-pointer"
                                     title="Edit details & remarks"
                                   >
                                     <Edit2 size={13} />
@@ -1626,7 +1626,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                                   <button
                                     type="button"
                                     onClick={() => setHistoryStaff(staff)}
-                                    className="p-1.5 rounded-md hover:bg-[#F8F9FE] text-[#8A8FB0] hover:text-[#6B7094] transition cursor-pointer"
+                                    className="p-1.5 rounded-md hover:bg-[#FAFAFA] text-[#71717A] hover:text-[#4A5D6B] transition cursor-pointer"
                                     title="View staff attendance history"
                                   >
                                     <CalendarCheck2 size={13} />
@@ -1642,24 +1642,24 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 </div>
 
                 {/* Table Footer Summary & Save CTA */}
-                <div className="p-3 bg-[#F4F5FB] border-t border-[#F8F9FE] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#C9CDE8]">
+                <div className="p-3 bg-[#EEF2F4] border-t border-[#FAFAFA] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#CBD5DC]">
                   <div>
-                    Showing <strong className="text-[#6B7094]">{filteredDailyStaff.length}</strong> of{" "}
-                    <strong className="text-[#6B7094]">{staffList.length}</strong> staff members for{" "}
-                    <span className="font-mono text-[#6B7094]">{selectedDate}</span>
+                    Showing <strong className="text-[#4A5D6B]">{filteredDailyStaff.length}</strong> of{" "}
+                    <strong className="text-[#4A5D6B]">{staffList.length}</strong> staff members for{" "}
+                    <span className="font-mono text-[#4A5D6B]">{selectedDate}</span>
                   </div>
 
                   {hasUnsavedChanges && (
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] text-[#1F2340] font-medium flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#1F2340] animate-pulse" />
+                      <span className="text-[11px] text-[#0A0A0A] font-medium flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A] animate-pulse" />
                         Unsaved changes
                       </span>
                       <button
                         type="button"
                         disabled={submitting}
                         onClick={handleSaveAllDailyAttendance}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg -[var(--ink)] hover:-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
                       >
                         {submitting ? (
                           <RefreshCw size={13} className="animate-spin text-[var(--text-heading)]" />
@@ -1690,7 +1690,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         d.setMonth(d.getMonth() - 1);
                         setCalendarDate(d);
                       }}
-                      className="p-1.5 rounded-[6px] border border-[var(--border)] hover:bg-[var(--bg-page)] text-[var(--text-secondary)] cursor-pointer"
+                      className="p-1.5 rounded-[6px] border border-[var(--border)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] cursor-pointer"
                     >
                       <ChevronLeft size={16} />
                     </button>
@@ -1704,7 +1704,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         d.setMonth(d.getMonth() + 1);
                         setCalendarDate(d);
                       }}
-                      className="p-1.5 rounded-[6px] border border-[var(--border)] hover:bg-[var(--bg-page)] text-[var(--text-secondary)] cursor-pointer"
+                      className="p-1.5 rounded-[6px] border border-[var(--border)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] cursor-pointer"
                     >
                       <ChevronRight size={16} />
                     </button>
@@ -1720,7 +1720,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 </div>
 
                 {/* Calendar View Toggle: Daily / Weekly / Monthly */}
-                <div className="flex items-center gap-1 bg-[var(--bg-page)] p-1 rounded-[6px] border border-[var(--border)]">
+                <div className="flex items-center gap-1 bg-[var(--canvas)] p-1 rounded-[6px] border border-[var(--border)]">
                   {["daily", "weekly", "monthly"].map((mode) => (
                     <button
                       key={mode}
@@ -1728,8 +1728,8 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                       onClick={() => setCalendarMode(mode)}
                       className={`px-3 py-1 rounded-[5px] text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${
                         calendarMode === mode
-                          ? "bg-white text-[var(--indigo-700)] font-bold"
-                          : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                          ? "bg-white -[var(--slate-700)] font-bold"
+                          : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
                       }`}
                     >
                       {mode}
@@ -1739,22 +1739,22 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               </div>
 
               {/* Status Indicator Legend */}
-              <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--text-secondary)] py-1 bg-[var(--bg-page)] px-3 rounded-[6px]">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--text-secondary)] py-1 bg-[var(--canvas)] px-3 rounded-[6px]">
                 <span className="font-semibold text-[var(--text-secondary)]">Indicators:</span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--indigo-600)]" /> Present (Green)
+                  <span className="w-2.5 h-2.5 rounded-full -[var(--ink)]" /> Present (Green)
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--indigo-600)]" /> Absent (Red)
+                  <span className="w-2.5 h-2.5 rounded-full -[var(--ink)]" /> Absent (Red)
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--surface-soft)]" /> Late (Orange)
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--slate-50)]" /> Late (Orange)
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--indigo-600)]" /> Leave (Blue)
+                  <span className="w-2.5 h-2.5 rounded-full -[var(--ink)]" /> Leave (Blue)
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--surface-soft)]" /> Half Day (Yellow)
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--slate-50)]" /> Half Day (Yellow)
                 </span>
               </div>
 
@@ -1764,7 +1764,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
                     <div
                       key={day}
-                      className="text-center font-bold text-[var(--text-secondary)] text-xs py-2 bg-[var(--bg-page)] rounded-[6px] uppercase tracking-wider"
+                      className="text-center font-bold text-[var(--text-secondary)] text-xs py-2 bg-[var(--canvas)] rounded-[6px] uppercase tracking-wider"
                     >
                       {day}
                     </div>
@@ -1783,7 +1783,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                       cells.push(
                         <div
                           key={`empty-${i}`}
-                          className="min-h-24 p-2 bg-[var(--bg-page)] rounded-[6px] border border-dashed border-[var(--border)]"
+                          className="min-h-24 p-2 bg-[var(--canvas)] rounded-[6px] border border-dashed border-[var(--border)]"
                         />
                       );
                     }
@@ -1822,11 +1822,11 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                             setSelectedDate(dateStr);
                             setAttendanceView("dashboard");
                           }}
-                          className={`min-h-24 p-2 rounded-[6px] border transition cursor-pointer flex flex-col justify-between hover:border-[var(--indigo-600)] hover: ${
+                          className={`min-h-24 p-2 rounded-[6px] border transition cursor-pointer flex flex-col justify-between hover:-[var(--ink)] hover: ${
                             isSelected
-                              ? "border-[var(--indigo-600)] bg-[var(--surface-soft)]/20"
+                              ? "-[var(--ink)] bg-[var(--slate-50)]/20"
                               : isToday
-                              ? "border-[var(--indigo-600)]/30 bg-[var(--surface-soft)]/10"
+                              ? "-[var(--ink)]/30 bg-[var(--slate-50)]/10"
                               : "border-[var(--border)] bg-white"
                           }`}
                         >
@@ -1834,7 +1834,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                             <span
                               className={`text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center ${
                                 isToday
-                                  ? "bg-[var(--indigo-600)] text-white"
+                                  ? "-[var(--ink)] text-white"
                                   : "text-[var(--text-heading)]"
                               }`}
                             >
@@ -1849,7 +1849,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
 
                           <div className="space-y-1 mt-1 text-[10px]">
                             {pCount > 0 && (
-                              <div className="flex items-center justify-between px-1.5 py-0.5 rounded bg-[var(--surface-soft)] text-[var(--text-heading)] font-semibold">
+                              <div className="flex items-center justify-between px-1.5 py-0.5 rounded bg-[var(--slate-50)] text-[var(--text-heading)] font-semibold">
                                 <span>Present</span>
                                 <span>{pCount}</span>
                               </div>
@@ -1887,7 +1887,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="bg-[var(--bg-page)] border-b border-[var(--border)]">
+                      <tr className="bg-[var(--canvas)] border-b border-[var(--border)]">
                         <th className="p-3 font-bold text-[var(--text-secondary)]">Staff Member</th>
                         {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
                           <th key={d} className="p-3 font-bold text-[var(--text-secondary)] text-center">
@@ -1898,7 +1898,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     </thead>
                     <tbody className="divide-y divide-[var(--border)]">
                       {staffList.map((s) => (
-                        <tr key={s.id} className="hover:bg-[var(--bg-page)]">
+                        <tr key={s.id} className="hover:bg-[var(--canvas)]">
                           <td className="p-3 font-semibold text-[var(--text-heading)]">{s.name}</td>
                           {[1, 2, 3, 4, 5, 6, 7].map((offset) => {
                             const badge = getStatusBadge(offset % 2 === 0 ? "PRESENT" : "PRESENT");
@@ -1920,7 +1920,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               {/* Daily View */}
               {calendarMode === "daily" && (
                 <div className="space-y-3">
-                  <div className="p-3 bg-[var(--bg-page)] rounded-[6px] border border-[var(--border)] text-xs text-[var(--text-secondary)] font-medium">
+                  <div className="p-3 bg-[var(--canvas)] rounded-[6px] border border-[var(--border)] text-xs text-[var(--text-secondary)] font-medium">
                     Showing daily schedule for{" "}
                     <strong>{calendarDate.toDateString()}</strong>. Switch to the Daily Attendance tab to update records.
                   </div>
@@ -2033,10 +2033,10 @@ export default function StaffManagement({ defaultTab = "directory" }) {
 
               {/* Monthly Aggregate Table */}
               <div className="bg-white rounded-[8px] border border-[var(--border)] overflow-hidden">
-                <div className="p-3.5 bg-[var(--bg-page)] border-b border-[var(--border)] flex items-center justify-between">
+                <div className="p-3.5 bg-[var(--canvas)] border-b border-[var(--border)] flex items-center justify-between">
                   <div className="text-xs font-bold text-[var(--text-heading)]">
                     Monthly Performance Summary • Total Standard Working Days:{" "}
-                    <strong className="text-[var(--indigo-700)] font-mono">
+                    <strong className="-[var(--slate-700)] font-mono">
                       {monthlyReportData.totalWorkingDays}
                     </strong>
                   </div>
@@ -2048,7 +2048,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+                      <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                         <th className="py-3 px-3.5">Staff ID</th>
                         <th className="py-3 px-3.5">Staff Name</th>
                         <th className="py-3 px-3.5">Dept</th>
@@ -2057,7 +2057,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         <th className="py-3 px-3.5 text-center text-[var(--text-heading)]">Absent</th>
                         <th className="py-3 px-3.5 text-center text-[var(--text-heading)]">Late</th>
                         <th className="py-3 px-3.5 text-center text-[var(--text-heading)]">Half Day</th>
-                        <th className="py-3 px-3.5 text-center text-[var(--indigo-700)]">Leave</th>
+                        <th className="py-3 px-3.5 text-center -[var(--slate-700)]">Leave</th>
                         <th className="py-3 px-3.5 text-center">Total Hours</th>
                         <th className="py-3 px-3.5 text-center">Attendance %</th>
                         <th className="py-3 px-3.5 text-right">Actions</th>
@@ -2072,7 +2072,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         </tr>
                       ) : (
                         monthlyReportData.rows.map((row) => (
-                          <tr key={row.staff.id} className="hover:bg-[var(--bg-page)] transition">
+                          <tr key={row.staff.id} className="hover:bg-[var(--canvas)] transition">
                             <td className="py-3 px-3.5 font-mono font-medium text-[var(--text-secondary)]">
                               {row.staff.staffId || "EMP-001"}
                             </td>
@@ -2085,7 +2085,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                             <td className="py-3 px-3.5 text-center font-mono font-semibold">
                               {row.totalWorkingDays}
                             </td>
-                            <td className="py-3 px-3.5 text-center font-mono font-bold text-[var(--text-heading)] bg-[var(--surface-soft)]">
+                            <td className="py-3 px-3.5 text-center font-mono font-bold text-[var(--text-heading)] bg-[var(--slate-50)]">
                               {row.presentDays}
                             </td>
                             <td className="py-3 px-3.5 text-center font-mono font-bold text-[var(--text-heading)] bg-[var(--surface)]">
@@ -2097,7 +2097,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                             <td className="py-3 px-3.5 text-center font-mono font-semibold text-[var(--text-heading)]">
                               {row.halfDays}
                             </td>
-                            <td className="py-3 px-3.5 text-center font-mono font-semibold text-[var(--indigo-700)]">
+                            <td className="py-3 px-3.5 text-center font-mono font-semibold -[var(--slate-700)]">
                               {row.leaveDays}
                             </td>
                             <td className="py-3 px-3.5 text-center font-mono">
@@ -2152,7 +2152,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   <button
                     type="button"
                     onClick={() => setShowSalaries(!showSalaries)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--bg-page)] rounded-[var(--radius-control)] transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer"
                   >
                     {revealSalaries ? <EyeOff size={13} className="text-[var(--text-secondary)]" /> : <Eye size={13} className="text-[var(--text-secondary)]" />}
                     <span>{revealSalaries ? "Mask" : "Reveal"}</span>
@@ -2161,7 +2161,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <button
                   type="button"
                   onClick={() => setShowPayrollModal(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--indigo-600)] hover:bg-[var(--indigo-600)] text-white text-xs font-semibold transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer"
                 >
                   <DollarSign size={13} className="text-[var(--text-heading)]" />
                   <span>Process Payroll</span>
@@ -2172,7 +2172,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F4F5FB] border-b border-[#F8F9FE] text-[11px] font-semibold text-[#C9CDE8] uppercase tracking-wider">
+                  <tr className="bg-[#EEF2F4] border-b border-[#FAFAFA] text-[11px] font-semibold text-[#CBD5DC] uppercase tracking-wider">
                     <th className="py-2.5 px-3.5">Period</th>
                     <th className="py-2.5 px-3.5">Staff Member</th>
                     <th className="py-2.5 px-3.5">Role</th>
@@ -2184,35 +2184,35 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     <th className="py-2.5 px-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F8F9FE]">
+                <tbody className="divide-y divide-[#FAFAFA]">
                   {payrolls.length === 0 ? (
                     <tr>
-                      <td colSpan={9} className="py-12 text-center text-[#C9CDE8]">
+                      <td colSpan={9} className="py-12 text-center text-[#CBD5DC]">
                         No payroll disbursements calculated yet. Click &quot;Process Payroll&quot; to calculate.
                       </td>
                     </tr>
                   ) : (
                     payrolls.map((p) => (
-                      <tr key={p.id} className="hover:bg-[#F4F5FB] transition">
-                        <td className="py-2.5 px-3.5 font-medium text-[#6B7094]">
+                      <tr key={p.id} className="hover:bg-[#EEF2F4] transition">
+                        <td className="py-2.5 px-3.5 font-medium text-[#4A5D6B]">
                           {p.month} {p.year}
                         </td>
-                        <td className="py-2.5 px-3.5 font-medium text-[#6B7094]">
+                        <td className="py-2.5 px-3.5 font-medium text-[#4A5D6B]">
                           {p.staff?.name || "Staff Member"}
                         </td>
-                        <td className="py-2.5 px-3.5 text-[#8A8FB0]">
+                        <td className="py-2.5 px-3.5 text-[#71717A]">
                           {p.staff?.role || "Staff"}
                         </td>
-                        <td className="py-2.5 px-3.5 text-right text-[#6B7094] font-mono">
+                        <td className="py-2.5 px-3.5 text-right text-[#4A5D6B] font-mono">
                           {maskCurrency(p.basicSalary || p.baseSalary, revealSalaries)}
                         </td>
-                        <td className="py-2.5 px-3.5 text-right text-[#1F2340] font-mono">
+                        <td className="py-2.5 px-3.5 text-right text-[#0A0A0A] font-mono">
                           -{maskCurrency(p.deductions || 0, revealSalaries)}
                         </td>
-                        <td className="py-2.5 px-3.5 text-right text-[#1F2340] font-mono">
+                        <td className="py-2.5 px-3.5 text-right text-[#0A0A0A] font-mono">
                           +{maskCurrency(p.overtimePay || 0, revealSalaries)}
                         </td>
-                        <td className="py-2.5 px-3.5 text-right font-semibold text-[#1F2340] font-mono">
+                        <td className="py-2.5 px-3.5 text-right font-semibold text-[#0A0A0A] font-mono">
                           {maskCurrency(p.netSalary, revealSalaries)}
                         </td>
                         <td className="py-2.5 px-3.5">
@@ -2224,9 +2224,9 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                           <button
                             type="button"
                             onClick={() => setPayslipModalData(p)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#F8F9FE] bg-white hover:bg-[#F4F5FB] text-xs font-medium text-[#6B7094] transition cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#FAFAFA] bg-white hover:bg-[#EEF2F4] text-xs font-medium text-[#4A5D6B] transition cursor-pointer"
                           >
-                            <FileText size={12} className="text-[#8A8FB0]" />
+                            <FileText size={12} className="text-[#71717A]" />
                             <span>Payslip</span>
                           </button>
                         </td>
@@ -2244,11 +2244,11 @@ export default function StaffManagement({ defaultTab = "directory" }) {
           5. STAFF ATTENDANCE HISTORY MODAL / DRAWER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {historyStaff && (
-        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-[var(--indigo-600)]/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center -[var(--ink)]/60 backdrop-blur-xs">
           <div className="relative w-full max-w-3xl my-auto bg-white rounded-[8px] p-6 shadow-xl border border-[var(--border)] animate-in fade-in zoom-in-95 max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-[6px] bg-[var(--surface-soft)] text-[var(--indigo-700)] font-bold flex items-center justify-center text-sm border border-[var(--indigo-600)]/20">
+                <div className="w-9 h-9 rounded-[6px] bg-[var(--slate-50)] -[var(--slate-700)] font-bold flex items-center justify-center text-sm border -[var(--ink)]/20">
                   {historyStaff.name.charAt(0).toUpperCase()}
                 </div>
                 <div>
@@ -2293,27 +2293,27 @@ export default function StaffManagement({ defaultTab = "directory" }) {
 
                 return (
                   <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
-                    <div className="p-2.5 bg-[var(--bg-page)] rounded-[6px] border border-[var(--border)] text-center">
+                    <div className="p-2.5 bg-[var(--canvas)] rounded-[6px] border border-[var(--border)] text-center">
                       <div className="text-[10px] text-[var(--text-secondary)] font-semibold">Total Logs</div>
                       <div className="text-base font-bold text-[var(--text-heading)] font-mono">{totalLogs}</div>
                     </div>
-                    <div className="p-2.5 bg-[var(--surface-soft)] rounded-[6px] border border-[var(--border)] text-center">
+                    <div className="p-2.5 bg-[var(--slate-50)] rounded-[6px] border border-[var(--border)] text-center">
                       <div className="text-[10px] text-[var(--text-heading)] font-semibold">Present</div>
                       <div className="text-base font-bold text-[var(--text-heading)] font-mono">{p}</div>
                     </div>
-                    <div className="p-2.5 bg-[var(--surface)] rounded-[6px] border border-[var(--indigo-600)] text-center">
+                    <div className="p-2.5 bg-[var(--surface)] rounded-[6px] border -[var(--ink)] text-center">
                       <div className="text-[10px] text-[var(--text-heading)] font-semibold">Absent</div>
                       <div className="text-base font-bold text-[var(--text-heading)] font-mono">{a}</div>
                     </div>
-                    <div className="p-2.5 bg-[var(--surface)] rounded-[6px] border border-[var(--indigo-600)] text-center">
+                    <div className="p-2.5 bg-[var(--surface)] rounded-[6px] border -[var(--ink)] text-center">
                       <div className="text-[10px] text-[var(--text-heading)] font-semibold">Late</div>
                       <div className="text-base font-bold text-[var(--text-heading)] font-mono">{l}</div>
                     </div>
-                    <div className="p-2.5 bg-[var(--surface)] rounded-[6px] border border-[var(--indigo-600)] text-center">
+                    <div className="p-2.5 bg-[var(--surface)] rounded-[6px] border -[var(--ink)] text-center">
                       <div className="text-[10px] text-[var(--text-heading)] font-semibold">Half Day</div>
                       <div className="text-base font-bold text-[var(--text-heading)] font-mono">{h}</div>
                     </div>
-                    <div className="p-2.5 bg-[var(--surface-soft)] rounded-[6px] border border-[var(--border)] text-center">
+                    <div className="p-2.5 bg-[var(--slate-50)] rounded-[6px] border border-[var(--border)] text-center">
                       <div className="text-[10px] text-[var(--text-heading)] font-semibold">Attendance %</div>
                       <div className="text-base font-bold text-[var(--text-heading)] font-mono">{attRate}%</div>
                     </div>
@@ -2325,7 +2325,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               <div className="border border-[var(--border)] rounded-[6px] overflow-hidden">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)]">
+                    <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)]">
                       <th className="py-2.5 px-3">Date</th>
                       <th className="py-2.5 px-3">Shift Log</th>
                       <th className="py-2.5 px-3">Hours</th>
@@ -2347,7 +2347,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         .map((att) => {
                           const badge = getStatusBadge(att.status);
                           return (
-                            <tr key={att.id} className="hover:bg-[var(--bg-page)]">
+                            <tr key={att.id} className="hover:bg-[var(--canvas)]">
                               <td className="py-2 px-3 font-mono font-semibold text-[var(--text-heading)]">
                                 {new Date(att.date).toLocaleDateString()}
                               </td>
@@ -2409,7 +2409,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
           6. ATTENDANCE CORRECTION / EDIT MODAL
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {editingAttendance && (
-        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-[var(--indigo-600)]/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center -[var(--ink)]/60 backdrop-blur-xs">
           <div className="relative w-full max-w-md my-auto bg-white rounded-[8px] p-6 shadow-xl border border-[var(--border)] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <div>
@@ -2536,7 +2536,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
           7. ATTENDANCE CONFIGURATION & POLICY MODAL
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {showSettingsModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-[var(--indigo-600)]/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center -[var(--ink)]/60 backdrop-blur-xs">
           <div className="relative w-full max-w-lg my-auto bg-white rounded-[8px] p-6 shadow-xl border border-[var(--border)] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <div className="flex items-center gap-2">
@@ -2679,7 +2679,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         }}
                         className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold border cursor-pointer ${
                           isChecked
-                            ? "bg-[var(--surface-soft)] text-[var(--indigo-700)] border-[var(--indigo-600)]/30"
+                            ? "bg-[var(--slate-50)] -[var(--slate-700)] -[var(--ink)]/30"
                             : "bg-white text-[var(--text-secondary)] border-[var(--border)]"
                         }`}
                       >
@@ -2747,7 +2747,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
           8. ADD STAFF MODAL
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-[var(--indigo-600)]/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center -[var(--ink)]/60 backdrop-blur-xs">
           <div className="relative w-full max-w-lg my-auto bg-white rounded-[8px] p-6 shadow-xl border border-[var(--border)] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <h3 className="font-bold text-[var(--text-heading)] text-sm">Add New Staff Member</h3>
@@ -2879,14 +2879,14 @@ export default function StaffManagement({ defaultTab = "directory" }) {
           9. PAYROLL GENERATOR MODAL
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {showPayrollModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-[var(--indigo-600)]/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center -[var(--ink)]/60 backdrop-blur-xs">
           <div className="relative w-full max-w-md my-auto bg-[var(--surface)] rounded-[var(--radius-panel)] p-6 border border-[var(--border)] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <h3 className="font-bold text-[var(--text-heading)] text-sm">Process Attendance-Linked Payroll</h3>
               <button
                 type="button"
                 onClick={() => setShowPayrollModal(false)}
-                className="text-[var(--text-secondary)] hover:text-[var(--indigo-600)] p-1 cursor-pointer"
+                className="text-[var(--text-secondary)] hover:-[var(--slate-600)] p-1 cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -2906,7 +2906,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <select
                   value={payrollForm.month}
                   onChange={(e) => setPayrollForm({ ...payrollForm, month: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white font-semibold text-[var(--text-heading)] outline-none focus:border-[var(--indigo-600)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white font-semibold text-[var(--text-heading)] outline-none focus:-[var(--ink)]"
                 >
                   {[
                     "January", "February", "March", "April", "May", "June",
@@ -2925,7 +2925,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   type="number"
                   value={payrollForm.year}
                   onChange={(e) => setPayrollForm({ ...payrollForm, year: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white font-mono text-[var(--text-heading)] outline-none focus:border-[var(--indigo-600)]"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white font-mono text-[var(--text-heading)] outline-none focus:-[var(--ink)]"
                 />
               </div>
 
@@ -2956,7 +2956,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
           10. DETAILED PAYSLIP MODAL
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {payslipModalData && (
-        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-[var(--indigo-600)]/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center -[var(--ink)]/60 backdrop-blur-xs">
           <div className="relative w-full max-w-lg my-auto bg-white rounded-[8px] p-6 shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95 text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <div className="flex items-center gap-2">
@@ -2975,7 +2975,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             </div>
 
             <div className="py-4 space-y-3.5">
-              <div className="flex items-center justify-between p-3 bg-[var(--bg-page)] rounded-[6px] border border-[var(--border)]">
+              <div className="flex items-center justify-between p-3 bg-[var(--canvas)] rounded-[6px] border border-[var(--border)]">
                 <div>
                   <div className="font-bold text-[var(--text-heading)] text-sm">{payslipModalData.staff?.name}</div>
                   <div className="text-[11px] text-[var(--text-secondary)]">
@@ -3006,7 +3006,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     +{maskCurrency(payslipModalData.overtimePay || 0, revealSalaries)}
                   </span>
                 </div>
-                <div className="flex justify-between py-1.5 pt-2 text-sm font-bold bg-[var(--bg-page)] px-2 rounded">
+                <div className="flex justify-between py-1.5 pt-2 text-sm font-bold bg-[var(--canvas)] px-2 rounded">
                   <span className="text-[var(--text-heading)]">Net Disbursed Amount</span>
                   <span className="font-mono text-[var(--text-heading)]">
                     {maskCurrency(payslipModalData.netSalary, revealSalaries)}
@@ -3038,10 +3038,10 @@ export default function StaffManagement({ defaultTab = "directory" }) {
 
       {/* â”€â”€ Delete / Deactivate Employee Confirmation Dialog â”€â”€ */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--navy-800)]/60 backdrop-blur-xs p-4 animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink)]/60 backdrop-blur-xs p-4 animate-in fade-in">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-md w-full p-6 space-y-4 animate-in zoom-in-95">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--indigo-600)] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)] flex items-center justify-center shrink-0">
                 <Trash2 size={22} />
               </div>
               <div className="flex-1 min-w-0">
@@ -3049,7 +3049,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <p className="text-xs text-[var(--text-secondary)] mt-2 leading-relaxed">
                   Are you sure you want to delete or deactivate <strong className="text-[var(--text-heading)] font-bold">{deleteTarget.name}</strong> ({deleteTarget.role})?
                 </p>
-                <div className="mt-3 p-3 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--indigo-600)] text-[var(--text-heading)] text-[11px] leading-relaxed">
+                <div className="mt-3 p-3 rounded-[var(--radius-control)] bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)] text-[11px] leading-relaxed">
                   This action may affect future access to the application. Historical attendance and payroll records will be preserved where required.
                 </div>
               </div>
@@ -3080,11 +3080,11 @@ export default function StaffManagement({ defaultTab = "directory" }) {
 
       {/* â”€â”€ Edit Staff Profile Modal â”€â”€ */}
       {editingStaff && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--navy-800)]/60 backdrop-blur-xs p-4 animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink)]/60 backdrop-blur-xs p-4 animate-in fade-in">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-lg w-full p-6 space-y-4 animate-in zoom-in-95">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[var(--surface-soft)] text-[var(--text-heading)] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[var(--slate-50)] text-[var(--text-heading)] flex items-center justify-center">
                   <Edit2 size={16} />
                 </div>
                 <div>
@@ -3095,7 +3095,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               <button
                 type="button"
                 onClick={() => setEditingStaff(null)}
-                className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] p-1 rounded-lg hover:bg-[var(--bg-page)] cursor-pointer"
+                className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] p-1 rounded-lg hover:bg-[var(--canvas)] cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -3110,7 +3110,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     required
                     value={editForm.name}
                     onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:border-[var(--indigo-600)] outline-none"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:-[var(--ink)] outline-none"
                   />
                 </div>
                 <div>
@@ -3118,7 +3118,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   <select
                     value={editForm.role}
                     onChange={(e) => setEditForm({ ...editForm, role: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:border-[var(--indigo-600)] outline-none"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:-[var(--ink)] outline-none"
                   >
                     <option value="Manager">Manager</option>
                     <option value="Cashier">Cashier</option>
@@ -3136,7 +3136,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     type="text"
                     value={editForm.department}
                     onChange={(e) => setEditForm({ ...editForm, department: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:border-[var(--indigo-600)] outline-none"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:-[var(--ink)] outline-none"
                   />
                 </div>
                 <div>
@@ -3144,7 +3144,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   <select
                     value={editForm.status}
                     onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:border-[var(--indigo-600)] outline-none"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:-[var(--ink)] outline-none"
                   >
                     <option value="ACTIVE">Active</option>
                     <option value="INACTIVE">Inactive / Deactivated</option>
@@ -3159,7 +3159,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     type="tel"
                     value={editForm.phone}
                     onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:border-[var(--indigo-600)] outline-none"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:-[var(--ink)] outline-none"
                   />
                 </div>
                 <div>
@@ -3168,7 +3168,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     type="email"
                     value={editForm.email}
                     onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:border-[var(--indigo-600)] outline-none"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:-[var(--ink)] outline-none"
                   />
                 </div>
               </div>
@@ -3181,7 +3181,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     min="0"
                     value={editForm.salary}
                     onChange={(e) => setEditForm({ ...editForm, salary: e.target.value })}
-                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:border-[var(--indigo-600)] outline-none font-mono"
+                    className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] focus:-[var(--ink)] outline-none font-mono"
                   />
                 </div>
               )}
@@ -3213,11 +3213,11 @@ export default function StaffManagement({ defaultTab = "directory" }) {
 
       {/* â”€â”€ View Employee Details Dossier Modal â”€â”€ */}
       {detailsStaff && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--navy-800)]/60 backdrop-blur-xs p-4 animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink)]/60 backdrop-blur-xs p-4 animate-in fade-in">
           <div className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-lg w-full p-6 space-y-4 animate-in zoom-in-95">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface-soft)] text-[var(--text-heading)] font-bold flex items-center justify-center text-sm border border-[var(--indigo-600)]/20">
+                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] font-bold flex items-center justify-center text-sm border -[var(--ink)]/20">
                   {detailsStaff.name.charAt(0).toUpperCase()}
                 </div>
                 <div>
@@ -3228,13 +3228,13 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               <button
                 type="button"
                 onClick={() => setDetailsStaff(null)}
-                className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] p-1 rounded-lg hover:bg-[var(--bg-page)] cursor-pointer"
+                className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] p-1 rounded-lg hover:bg-[var(--canvas)] cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-xs bg-[var(--bg-page)] p-3.5 rounded-[var(--radius-control)] border border-[var(--border)]">
+            <div className="grid grid-cols-2 gap-3 text-xs bg-[var(--canvas)] p-3.5 rounded-[var(--radius-control)] border border-[var(--border)]">
               <div>
                 <span className="text-[var(--text-muted)] block text-[10px] font-medium">Department</span>
                 <span className="font-semibold text-[var(--text-heading)]">{detailsStaff.department || "Operations"}</span>

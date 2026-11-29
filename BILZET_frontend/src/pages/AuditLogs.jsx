@@ -50,7 +50,7 @@ export default function AuditLogs() {
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--bg-page)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center shrink-0">
             <History size={22} />
           </div>
           <div>
@@ -76,7 +76,7 @@ export default function AuditLogs() {
 
       {/* â”€â”€ Filter & Search Bar â”€â”€ */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-[var(--bg-page)] rounded-[var(--radius-control)] border border-[var(--border)]">
+        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)]">
           {[
             { id: "ALL", label: "All Modules" },
             { id: "SALES", label: "Billing & Sales" },
@@ -91,7 +91,7 @@ export default function AuditLogs() {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
                 filterModule === m.id
                   ? "bg-white text-[var(--text-heading)] font-bold"
-                  : "text-[var(--text-secondary)] hover:text-[var(--indigo-600)]"
+                  : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
               }`}
             >
               {m.label}
@@ -119,7 +119,7 @@ export default function AuditLogs() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[var(--bg-page)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+                <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   <th className="py-3 px-4">Timestamp</th>
                   <th className="py-3 px-4">Operator / User</th>
                   <th className="py-3 px-4">Module</th>
@@ -137,13 +137,13 @@ export default function AuditLogs() {
                   </tr>
                 ) : (
                   filteredLogs.map((log) => (
-                    <tr key={log.id} className="hover:bg-[var(--bg-page)] transition">
+                    <tr key={log.id} className="hover:bg-[var(--canvas)] transition">
                       <td className="py-3 px-4 font-mono text-[var(--text-secondary)] whitespace-nowrap">
                         {new Date(log.createdAt).toLocaleString()}
                       </td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-[var(--bg-page)] text-[var(--text-secondary)] font-bold flex items-center justify-center text-[10px]">
+                          <div className="w-6 h-6 rounded-full bg-[var(--canvas)] text-[var(--text-secondary)] font-bold flex items-center justify-center text-[10px]">
                             {(log.userName || "U").charAt(0).toUpperCase()}
                           </div>
                           <span className="font-semibold text-[var(--text-heading)]">
