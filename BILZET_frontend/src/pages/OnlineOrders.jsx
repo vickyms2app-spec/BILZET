@@ -244,25 +244,13 @@ export default function OnlineOrders() {
                         ₹{Number(ord.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EDEDEF] text-[var(--black)]">
+                        <span className="text-[10px] font-bold text-[var(--black)]">
                           {ord.paymentMethod || "PAID ONLINE"}
                         </span>
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                            ord.status === "DELIVERED"
-                              ? "bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                              : ord.status === "SHIPPED"
-                              ? "bg-[var(--green-700)] text-[var(--white)]"
-                              : ord.status === "PACKED"
-                              ? "bg-[#EDEDEF] text-[var(--black)] border border-[var(--border)]"
-                              : ord.status === "CONFIRMED"
-                              ? "bg-[#E2F6F3] text-[var(--green-800)] border border-[#A9DAD3]"
-                              : ord.status === "CANCELLED"
-                              ? "bg-rose-50 text-rose-700 border border-rose-200"
-                              : "bg-amber-50 text-amber-700 border border-amber-200"
-                          }`}
+                          className={`inline-flex items-center text-[10px] font-bold ${ ord.status === "DELIVERED" ? "text-[var(--black)]" : ord.status === "SHIPPED" ? "text-[var(--black)]" : ord.status === "PACKED" ? "text-[var(--black)]" : ord.status === "CONFIRMED" ? "text-[var(--black)]" : ord.status === "CANCELLED" ? "text-rose-700" : "text-amber-700" }`}
                         >
                           {ord.status || "PENDING"}
                         </span>

@@ -332,7 +332,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                         {ch.vehicleNumber || "Local Dispatch"}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-700)] text-[var(--white)]">
+                        <span className="inline-flex items-center text-[10px] font-bold text-[var(--black)]">
                           {ch.status || "DISPATCHED"}
                         </span>
                       </td>
@@ -388,7 +388,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                         {ret.reason || "Customer Return"}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E2F6F3] text-[var(--green-800)] border border-[#A9DAD3]">
+                        <span className="inline-flex items-center text-[10px] font-bold text-[var(--black)]">
                           {ret.refundStatus || "COMPLETED"}
                         </span>
                       </td>
@@ -507,7 +507,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                           </td>
                           <td className="py-3 px-4">
                             {p.sale?.invoiceNumber ? (
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#EDEDEF] text-[var(--black)] border border-[var(--border)]">
+                              <span className="text-[10px] font-bold text-[var(--black)]">
                                 {p.sale.invoiceNumber}
                               </span>
                             ) : (
@@ -515,7 +515,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
                             )}
                           </td>
                           <td className="py-3 px-4">
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#EDEDEF] text-[var(--black)] border border-[var(--border)]">
+                            <span className="text-[10px] font-bold text-[var(--black)]">
                               {p.method || "CASH"}
                             </span>
                           </td>

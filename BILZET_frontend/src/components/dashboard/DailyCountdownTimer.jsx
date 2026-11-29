@@ -188,11 +188,11 @@ export default function DailyCountdownTimer({
         </span>
 
         <span className="font-mono font-semibold text-[var(--black)] tabular-nums tracking-tight text-xs flex items-center gap-0.5">
-          <span className="bg-[var(--surface-soft)] px-1 py-0.5 rounded text-[11px]">{pad(hours)}</span>
+          <span className="text-[11px]">{pad(hours)}</span>
           <span className="text-[var(--text-muted)] text-[10px]">:</span>
-          <span className="bg-[var(--surface-soft)] px-1 py-0.5 rounded text-[11px]">{pad(minutes)}</span>
+          <span className="text-[11px]">{pad(minutes)}</span>
           <span className="text-[var(--text-muted)] text-[10px]">:</span>
-          <span className="bg-[var(--surface-soft)] px-1 py-0.5 rounded text-[11px]">{pad(seconds)}</span>
+          <span className="text-[11px]">{pad(seconds)}</span>
         </span>
       </div>
     </div>

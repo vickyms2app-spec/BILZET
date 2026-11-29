@@ -567,7 +567,7 @@ export default function Quotations() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-[var(--black)] font-heading">Quotations & Estimates</h1>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
+                <span className="text-xs font-semibold text-[var(--black)]">
                   {quotations.length} Active
                 </span>
               </div>
@@ -768,7 +768,7 @@ export default function Quotations() {
 
                       {/* Items */}
                       <td className="py-3.5 px-4 text-center">
-                        <span className="px-2 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">
+                        <span className="text-slate-700 text-xs font-semibold">
                           {quote.items?.length || 0} items
                         </span>
                       </td>
@@ -793,7 +793,7 @@ export default function Quotations() {
                                borderColor: "currentColor",
                              }}
                         >
-                          <span className={`px-2 py-0.5 rounded-full text-xs font-medium border ${statusConf.bg}`}>
+                          <span className={`text-xs font-medium ${statusConf.bg}`}>
                             {statusConf.label}
                           </span>
                         </div>
@@ -1402,7 +1402,7 @@ export default function Quotations() {
             {/* Modal Sub-Header with Status & Conversion Option */}
             <div className="flex items-center justify-between px-6 py-3.5 border-b border-slate-200 bg-slate-50">
               <div className="flex items-center gap-3">
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--black)]">
                   Quotation Preview
                 </span>
                 <span className="text-xs text-slate-500 font-medium">

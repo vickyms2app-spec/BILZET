@@ -133,7 +133,7 @@ export default function SuperAdminCustomers() {
 
                     <td className="py-3.5 px-4">
                       {c.gstin ? (
-                        <span className="font-mono text-[#2563EB] bg-[#EEF7FF] px-2 py-0.5 rounded border border-[#D8EBFF] text-[10px] font-bold">
+                        <span className="font-mono text-[#2563EB] text-[10px] font-bold">
                           {c.gstin}
                         </span>
                       ) : (

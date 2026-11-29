@@ -118,7 +118,7 @@ export default function Warehouses() {
               <h1 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight">
                 Godown &amp; Warehouse Management
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 uppercase tracking-wider flex items-center gap-1">
+              <span className="text-[11px] font-semibold text-[var(--black)] uppercase tracking-wider flex items-center gap-1">
                 <Building2 size={11} />
                 <span>{activeStoreName}</span>
               </span>
@@ -222,7 +222,7 @@ export default function Warehouses() {
                       {wh.code || "WH-MAIN"}
                     </p>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                  <span className="text-[10px] font-bold text-[var(--black)]">
                     Active Hub
                   </span>
                 </div>

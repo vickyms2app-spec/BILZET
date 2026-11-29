@@ -151,7 +151,7 @@ export default function Admin() {
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Enterprise Admin &amp; Security Vault
               </h1>
-              <span className="text-[11px] font-bold text-[var(--green-800)] bg-[var(--green-50)] border border-[var(--green-600)]/30/80 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-[var(--black)] uppercase tracking-wider">
                 Restricted Admin Access
               </span>
             </div>
@@ -410,12 +410,12 @@ export default function Admin() {
                           <p className="text-[10px] text-slate-400 font-mono">{u.email}</p>
                         </td>
                         <td className="py-2.5">
-                          <span className="text-[10px] font-bold text-[var(--green-800)] bg-[var(--green-50)] border border-[var(--green-600)]/30 px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] font-bold text-[var(--black)]">
                             {u.role || "USER"}
                           </span>
                         </td>
                         <td className="py-2.5">
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] font-bold text-[var(--black)]">
                             {u.isActive ? "Active" : "Inactive"}
                           </span>
                         </td>
@@ -439,7 +439,7 @@ export default function Admin() {
               <div>
                 <div className="flex items-center gap-2">
                   <h4 className="text-sm font-bold text-slate-900">CA Connect &amp; Auditor Governance</h4>
-                  <span className="text-[10px] font-bold text-[var(--black)] bg-[var(--green-50)] border border-[var(--border)] px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[var(--black)]">
                     Compliance Active
                   </span>
                 </div>
@@ -466,7 +466,7 @@ export default function Admin() {
               <div>
                 <div className="flex items-center gap-2">
                   <h4 className="text-sm font-bold text-slate-900">PostgreSQL NeonDB Infrastructure</h4>
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[var(--black)]">
                     Online &amp; Healthy
                   </span>
                 </div>
@@ -503,7 +503,7 @@ export default function Admin() {
               </p>
             </div>
             <div className="shrink-0 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--black)]">
                 <CheckCircle2 size={13} className="text-[var(--green-800)]" />
                 <span>Admin Cleared</span>
               </span>
@@ -775,7 +775,7 @@ export default function Admin() {
                         {st.bankAccount ? st.bankAccount : "Direct Cash Payout"}
                       </td>
                       <td className="py-2.5 px-3">
-                        <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="inline-block text-[10px] font-bold text-[var(--black)]">
                           Active
                         </span>
                       </td>
@@ -884,22 +884,14 @@ export default function Admin() {
                         </td>
                         <td className="px-4 py-3">
                           <span
-                            className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                              u.role === "ADMIN"
-                                ? "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]"
-                                : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                            }`}
+                            className={`inline-block text-[10px] font-bold uppercase tracking-wider ${ u.role === "ADMIN" ? "text-[var(--black)]" : "text-[var(--black)]" }`}
                           >
                             {u.role || "USER"}
                           </span>
                         </td>
                         <td className="px-4 py-3">
                           <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
-                              u.isActive
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : "bg-slate-100 text-slate-500 border border-slate-200"
-                            }`}
+                            className={`inline-flex items-center gap-1 text-[10px] font-semibold ${ u.isActive ? "text-[var(--black)]" : "text-slate-500" }`}
                           >
                             {u.isActive ? (
                               <>

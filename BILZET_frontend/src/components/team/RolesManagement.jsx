@@ -358,7 +358,7 @@ export default function RolesManagement() {
             <div>
               <div className="flex items-center gap-2">
                 <h4 className="font-bold text-sm text-[var(--black)] font-heading">Custom Roles &amp; Permissions Studio</h4>
-                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 uppercase tracking-wide">
+                <span className="text-[10px] font-bold text-[var(--black)] uppercase tracking-wide">
                   Premium Feature
                 </span>
               </div>
@@ -429,7 +429,7 @@ export default function RolesManagement() {
                         <Lock className="w-3.5 h-3.5" />
                       </span>
                     ) : (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--green-50)] text-[var(--black)] border border-[var(--border)]">
+                      <span className="text-[10px] font-bold text-[var(--black)]">
                         Custom
                       </span>
                     )}
@@ -439,7 +439,7 @@ export default function RolesManagement() {
                   </p>
                 </div>
 
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">
+                <span className="text-[11px] font-bold text-slate-600">
                   {role.permissionsCount || role.permissions?.length || 0} Actions
                 </span>
               </div>

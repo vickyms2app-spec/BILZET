@@ -12,7 +12,7 @@ export default function NotFound() {
         </div>
 
         <div>
-          <span className="text-xs font-mono font-bold tracking-widest text-[var(--green-700)] uppercase bg-[var(--green-50)] px-3 py-1 rounded-full border border-[var(--green-600)]/30/60">
+          <span className="text-xs font-mono font-bold tracking-widest text-[var(--black)] uppercase">
             Error 404
           </span>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight mt-3">

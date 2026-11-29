@@ -1687,7 +1687,7 @@ export default function Billing() {
                 {billCredits.totalRemaining} bills remaining ({billCredits.includedRemaining}/100 included{billCredits.purchasedRemaining > 0 ? ` + ${billCredits.purchasedRemaining} extra pack` : ''})
               </span>
               {billCredits.totalRemaining <= 0 && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--red-50)] text-[var(--red-600)] ml-1">
+                <span className="text-[10px] font-bold text-[var(--red-600)] ml-1">
                   Allowance Exhausted
                 </span>
               )}
@@ -1877,7 +1877,7 @@ export default function Billing() {
                     ))}
                   </select>
                   {isInterState && (
-                    <span className="text-[10px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] border border-[var(--green-600)]/30 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold text-[var(--black)]">
                       Inter-State (IGST)
                     </span>
                   )}
@@ -2489,7 +2489,7 @@ export default function Billing() {
                       Configure proposal validity period, customer notes, and commercial terms
                     </p>
                   </div>
-                  <span className="text-[11px] font-semibold text-[var(--black)] bg-[#EDEDEF] border border-[var(--border)] px-2.5 py-1 rounded-xl">
+                  <span className="text-[11px] font-semibold text-[var(--black)]">
                     Status: {quotationStatus}
                   </span>
                 </div>
@@ -3376,7 +3376,7 @@ export default function Billing() {
                 </div>
                 <div className="flex justify-between text-purple-950">
                   <span className="font-medium">Current Status:</span>
-                  <span className="font-semibold px-2 py-0.5 rounded bg-[var(--surface-soft)] text-[var(--black)] text-[10px]">
+                  <span className="font-semibold text-[var(--black)] text-[10px]">
                     {quotationStatus}
                   </span>
                 </div>

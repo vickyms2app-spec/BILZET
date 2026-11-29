@@ -332,7 +332,7 @@ export default function AcceptCaInvitation() {
                   </h3>
                   {invitationData.business?.gstin && (
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="text-[11px] font-mono text-slate-300">
                         GSTIN: {invitationData.business.gstin}
                       </span>
                     </div>

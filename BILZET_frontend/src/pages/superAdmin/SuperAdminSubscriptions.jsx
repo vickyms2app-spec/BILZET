@@ -505,13 +505,7 @@ export default function SuperAdminSubscriptions() {
 
                           <td className="py-3.5 px-4">
                             <span
-                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black tracking-wide ${
-                                tier === "ENTERPRISE"
-                                  ? "bg-[#D4C2FF]/20 text-[#6D28D9] border border-[#D4C2FF]"
-                                  : tier === "PRO"
-                                  ? "bg-[#D8EBFF] text-[#2563EB] border border-[#C7E1FF]"
-                                  : "bg-[#F0F7FF] text-[#7188A3] border border-[#E3EDF8]"
-                              }`}
+                              className={`inline-flex items-center gap-1.5 text-[10px] font-black tracking-wide ${ tier === "ENTERPRISE" ? "text-[#6D28D9]" : tier === "PRO" ? "text-[#2563EB]" : "text-[#7188A3]" }`}
                             >
                               <Sparkles size={11} />
                               {s.planName}
@@ -524,11 +518,7 @@ export default function SuperAdminSubscriptions() {
 
                           <td className="py-3.5 px-4">
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                s.status === "ACTIVE"
-                                  ? "bg-[#ECF9F1] text-[#166534] border border-[#C8E6C9]"
-                                  : "bg-[#FFF6E9] text-[#B45309] border border-[#FDE68A]"
-                              }`}
+                              className={`text-[10px] font-bold ${ s.status === "ACTIVE" ? "text-[#166534]" : "text-[#B45309]" }`}
                             >
                               {s.status}
                             </span>
@@ -605,7 +595,7 @@ export default function SuperAdminSubscriptions() {
                         <tr key={offer.code} className="hover:bg-[#F4F9FF] transition">
                           <td className="py-3.5 px-4">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono font-bold text-[#2563EB] bg-[#D8EBFF] border border-[#C7E1FF] px-2 py-0.5 rounded text-xs">
+                              <span className="font-mono font-bold text-[#2563EB] text-xs">
                                 {offer.code}
                               </span>
                               <span className="font-bold text-[#526B87]">{planName}</span>

@@ -551,7 +551,7 @@ export default function Signup() {
                 <span>
                   Referral code applied: <strong>{referralCode}</strong>
                 </span>
-                <span className="bg-[var(--green-700)] text-[var(--green-600)] text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">
+                <span className="text-[var(--black)] text-[10px] font-bold uppercase">
                   10% Discount
                 </span>
               </div>

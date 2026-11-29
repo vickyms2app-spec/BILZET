@@ -63,7 +63,7 @@ export default function LiveBrandingEditor({
 
         <div className="flex items-center gap-2">
           {hasUnsavedChanges && (
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">
+            <span className="text-[10px] font-semibold text-amber-800">
               Unsaved Draft
             </span>
           )}

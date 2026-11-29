@@ -373,7 +373,7 @@ export default function Expenses() {
               Business Expenses
             </h1>
             {shopSettings?.name || shopSettings?.shopName ? (
-              <span className="text-[10px] font-bold text-[var(--black)] bg-[var(--surface-soft)] border border-[var(--border)] px-3 py-0.5 rounded-full flex items-center gap-1.5 uppercase tracking-wider shadow-2xs">
+              <span className="text-[10px] font-bold text-[var(--black)] flex items-center gap-1.5 uppercase tracking-wider">
                 <Building2 size={11} className="text-[var(--green-600)]" />
                 <span>{shopSettings?.name || shopSettings?.shopName}</span>
               </span>
@@ -653,7 +653,7 @@ export default function Expenses() {
 
                       {/* Category */}
                       <td className="py-2.5 px-3.5">
-                        <span className="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F2F2F7] text-[#1D1D1F] border border-[#E5E5EA]">
+                        <span className="inline-block text-[11px] font-medium text-[#1D1D1F]">
                           {catLabel}
                         </span>
                       </td>

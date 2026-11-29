@@ -191,11 +191,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                       </div>
                       <div className="text-right">
                         <span
-                          className={`px-2 py-0.5 rounded text-[11px] font-bold ${
-                            pStock <= 5
-                              ? "bg-rose-100 text-rose-700"
-                              : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          }`}
+                          className={`text-[11px] font-bold ${ pStock <= 5 ? "text-rose-700" : "text-[var(--black)]" }`}
                         >
                           {pStock} in stock
                         </span>
@@ -285,7 +281,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               <ArrowRight className="w-4 h-4 text-slate-400" />
               <div className="flex items-center gap-1.5">
                 <span className="text-slate-500">New Level:</span>
-                <span className="px-2 py-0.5 bg-[var(--green-50)] text-[var(--green-800)] rounded font-bold text-xs">
+                <span className="text-[var(--black)] font-bold text-xs">
                   {newStock}
                 </span>
                 <span

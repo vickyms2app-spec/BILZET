@@ -218,7 +218,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">
                   Product Return &amp; Credit Note
                 </h2>
-                <span className="font-mono font-bold text-xs px-2.5 py-0.5 rounded-full bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                <span className="font-mono font-bold text-xs text-[var(--black)]">
                   {invNumber}
                 </span>
               </div>

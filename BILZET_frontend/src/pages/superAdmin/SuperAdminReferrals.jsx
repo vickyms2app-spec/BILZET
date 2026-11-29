@@ -331,19 +331,19 @@ export default function SuperAdminReferrals() {
                           </td>
                           <td className="px-5 py-3.5">
                             {isPaid ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ECF9F1] text-[#166534] border border-[#C8E6C9]">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#166534]">
                                 <CheckCircle2 size={11} /> PAID
                               </span>
                             ) : isApproved ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EEF7FF] text-[#2563EB] border border-[#D8EBFF]">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2563EB]">
                                 <Clock size={11} /> APPROVED (READY FOR PAYOUT)
                               </span>
                             ) : isPending ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF6E9] text-[#B45309] border border-[#FDE68A]">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#B45309]">
                                 <Clock size={11} /> PENDING REVIEW
                               </span>
                             ) : isRejected ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF0F2] text-[#991B1B] border border-[#FECDD3]">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#991B1B]">
                                 <XCircle size={11} /> REJECTED
                               </span>
                             ) : (
@@ -352,7 +352,7 @@ export default function SuperAdminReferrals() {
                           </td>
                           <td className="px-5 py-3.5 font-mono text-[11px]">
                             {r.paymentReference ? (
-                              <span className="text-[#166534] bg-[#ECF9F1] px-2 py-0.5 rounded border border-[#C8E6C9]">
+                              <span className="text-[#166534]">
                                 {r.paymentReference}
                               </span>
                             ) : (
@@ -537,22 +537,22 @@ export default function SuperAdminReferrals() {
                           </td>
                           <td className="px-5 py-3.5">
                             {isEligible ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ECF9F1] text-[#166534] border border-[#C8E6C9]">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#166534]">
                                 <CheckCircle2 size={11} /> ELIGIBLE / CREDITED
                               </span>
                             ) : isPending ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF6E9] text-[#B45309] border border-[#FDE68A]">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#B45309]">
                                 <Clock size={11} /> REGISTERED (AWAITING 1ST PAYMENT)
                               </span>
                             ) : (
-                              <span className="px-2 py-0.5 rounded text-[10px] bg-[#F4F9FF] text-[#94A8BE] border border-[#E3EDF8]">
+                              <span className="text-[10px] text-[#94A8BE]">
                                 {rf.status}
                               </span>
                             )}
                           </td>
                           <td className="px-5 py-3.5 font-mono text-[11px]">
                             {rf.qualifyingPaymentRef ? (
-                              <span className="text-[#166534] bg-[#ECF9F1] px-2 py-0.5 rounded border border-[#C8E6C9]">
+                              <span className="text-[#166534]">
                                 {rf.qualifyingPaymentRef}
                               </span>
                             ) : (

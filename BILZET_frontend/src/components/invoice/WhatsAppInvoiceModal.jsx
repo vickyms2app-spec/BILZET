@@ -14,14 +14,14 @@ import {
 import { whatsappApi } from "../../api";
 
 const STATUS_META = {
-  NOT_CONNECTED: { label: "Not Connected", badgeClass: "bg-slate-100 text-slate-700 border-slate-200" },
-  CONNECTING: { label: "Connecting", badgeClass: "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30" },
-  WAITING_FOR_QR: { label: "Waiting for QR Scan", badgeClass: "bg-amber-50 text-amber-800 border-amber-200" },
-  CONNECTED: { label: "Connected", badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-  RECONNECTING: { label: "Reconnecting", badgeClass: "bg-amber-50 text-amber-700 border-amber-200" },
-  DISCONNECTED: { label: "Disconnected", badgeClass: "bg-slate-100 text-slate-700 border-slate-200" },
-  AUTH_FAILED: { label: "Authentication Failed", badgeClass: "bg-rose-50 text-rose-700 border-rose-200" },
-  CONNECTION_ERROR: { label: "Connection Error", badgeClass: "bg-rose-50 text-rose-700 border-rose-200" },
+  NOT_CONNECTED: { label: "Not Connected", badgeClass: "text-[var(--text-secondary)]" },
+  CONNECTING: { label: "Connecting", badgeClass: "text-[var(--black)]" },
+  WAITING_FOR_QR: { label: "Waiting for QR Scan", badgeClass: "text-[var(--amber-700)]" },
+  CONNECTED: { label: "Connected", badgeClass: "text-[var(--black)]" },
+  RECONNECTING: { label: "Reconnecting", badgeClass: "text-[var(--amber-700)]" },
+  DISCONNECTED: { label: "Disconnected", badgeClass: "text-[var(--text-secondary)]" },
+  AUTH_FAILED: { label: "Authentication Failed", badgeClass: "text-[var(--red-600)]" },
+  CONNECTION_ERROR: { label: "Connection Error", badgeClass: "text-[var(--red-600)]" },
 };
 
 export default function WhatsAppInvoiceModal({
@@ -297,7 +297,7 @@ export default function WhatsAppInvoiceModal({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${statusMeta.badgeClass}`}>
+            <span className={`text-[11px] font-semibold ${statusMeta.badgeClass}`}>
               {statusMeta.label}
             </span>
             <button
@@ -548,13 +548,7 @@ export default function WhatsAppInvoiceModal({
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                m.messageStatus === "SENT"
-                                  ? "bg-emerald-100 text-emerald-800"
-                                  : m.messageStatus === "FAILED"
-                                  ? "bg-rose-100 text-rose-700"
-                                  : "bg-slate-200 text-slate-700"
-                              }`}
+                              className={`text-[10px] font-bold ${ m.messageStatus === "SENT" ? "text-[var(--black)]" : m.messageStatus === "FAILED" ? "text-rose-700" : "text-slate-700" }`}
                             >
                               {m.messageStatus === "SENT" ? "Sent" : m.messageStatus}
                             </span>

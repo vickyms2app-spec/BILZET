@@ -458,11 +458,7 @@ export default function CaGstReview({
             {/* Return Status Badge */}
             <div className="flex items-center gap-1.5 pl-1">
               <span
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${
-                  returnStatus === "READY_FOR_REVIEW"
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                }`}
+                className={`inline-flex items-center gap-1 text-xs font-bold ${ returnStatus === "READY_FOR_REVIEW" ? "text-[var(--black)]" : "text-[var(--black)]" }`}
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
@@ -758,11 +754,7 @@ export default function CaGstReview({
                           </td>
                           <td className="py-3 px-4">
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                isB2B
-                                  ? "bg-[var(--green-50)] text-[var(--green-800)]"
-                                  : "bg-slate-100 text-slate-700"
-                              }`}
+                              className={`text-[10px] font-bold ${ isB2B ? "text-[var(--black)]" : "text-slate-700" }`}
                             >
                               {isB2B ? "B2B (Table 4)" : "B2C (Table 7)"}
                             </span>
@@ -778,13 +770,7 @@ export default function CaGstReview({
                           </td>
                           <td className="py-3 px-4 text-center">
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                inv.paymentStatus === "PAID"
-                                  ? "bg-emerald-50 text-emerald-700"
-                                  : inv.paymentStatus === "PARTIAL"
-                                  ? "bg-amber-50 text-amber-700"
-                                  : "bg-rose-50 text-rose-700"
-                              }`}
+                              className={`text-[10px] font-bold ${ inv.paymentStatus === "PAID" ? "text-[var(--black)]" : inv.paymentStatus === "PARTIAL" ? "text-amber-700" : "text-rose-700" }`}
                             >
                               {inv.paymentStatus || "UNPAID"}
                             </span>
@@ -950,11 +936,7 @@ export default function CaGstReview({
                           </td>
                           <td className="py-3 px-4 text-center">
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                hasValidGstin
-                                  ? "bg-emerald-50 text-emerald-700"
-                                  : "bg-amber-50 text-amber-700"
-                              }`}
+                              className={`text-[10px] font-bold ${ hasValidGstin ? "text-[var(--black)]" : "text-amber-700" }`}
                             >
                               {hasValidGstin ? "Eligible (Sec 16)" : "Missing GSTIN / Unclaimed"}
                             </span>
@@ -1022,11 +1004,7 @@ export default function CaGstReview({
                       </td>
                       <td className="py-3 px-4 text-center">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                            rec.status === "MATCHED"
-                              ? "bg-emerald-50 text-emerald-700"
-                              : "bg-amber-50 text-amber-700"
-                          }`}
+                          className={`text-[10px] font-bold ${ rec.status === "MATCHED" ? "text-[var(--black)]" : "text-amber-700" }`}
                         >
                           {rec.status === "MATCHED" ? "Reconciled" : "Discrepancy Detected"}
                         </span>
@@ -1085,7 +1063,7 @@ export default function CaGstReview({
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">Payment Method</span>
                   <strong className="text-slate-800">{selectedInvoice.paymentMethod || "CASH"}</strong>
                   <div className="mt-1">
-                    <span className="px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 text-[10px]">
+                    <span className="font-bold text-[var(--black)] text-[10px]">
                       {selectedInvoice.paymentStatus || "PAID"}
                     </span>
                   </div>
@@ -1306,7 +1284,7 @@ export default function CaGstReview({
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold font-mono text-slate-900">{err.reference}</span>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
+                      <span className="text-[10px] font-bold text-amber-800">
                         {err.severity} PRIORITY
                       </span>
                     </div>

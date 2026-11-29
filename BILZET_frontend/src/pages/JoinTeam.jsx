@@ -353,7 +353,7 @@ export default function JoinTeam() {
 
         {/* 3. Welcome Section */}
         <section className="text-center mb-6 sm:mb-8">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#EDEDEF] border border-[#D8D9DE] text-[var(--text-secondary)] mb-2 uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-secondary)] mb-2 uppercase tracking-wider">
             BILZET Workspace Onboarding
           </span>
           <h1 className="text-[32px] sm:text-[38px] font-bold text-[var(--black)] tracking-tight leading-tight font-heading">
@@ -379,7 +379,7 @@ export default function JoinTeam() {
                   <span className="text-[13px] font-semibold text-[var(--black)]">
                     Verified email address
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 shadow-2xs">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--black)]">
                     <CheckCircle2 size={11} className="text-[var(--green-800)]" />
                     <span>Verified</span>
                   </span>
@@ -539,11 +539,11 @@ export default function JoinTeam() {
                 Pending Store Invitations
               </h2>
               {invitations.length > 0 ? (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 shadow-2xs">
+                <span className="text-[11px] font-semibold text-[var(--black)]">
                   {invitations.length} {invitations.length === 1 ? "invite" : "invites"}
                 </span>
               ) : (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)]">
+                <span className="text-[11px] font-medium text-[var(--text-secondary)]">
                   0
                 </span>
               )}
@@ -581,7 +581,7 @@ export default function JoinTeam() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 mt-2">
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                      <span className="text-[11px] font-semibold text-[var(--black)]">
                         Role: {inv.role}
                       </span>
                       {inv.department && (

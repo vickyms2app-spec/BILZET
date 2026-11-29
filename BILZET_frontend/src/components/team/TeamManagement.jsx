@@ -727,7 +727,7 @@ export default function TeamManagement() {
                 {isUnlimited ? "Unlimited" : isFree ? "0" : `${effectiveUsedSeats} / ${effectiveMaxSeats}`}
               </p>
               {isFree && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700">
                   <Lock className="w-2.5 h-2.5" /> Pro Feature
                 </span>
               )}
@@ -928,7 +928,7 @@ export default function TeamManagement() {
                             <div className="font-semibold text-[#526B87] flex items-center gap-1.5 truncate">
                               <span>{u.name}</span>
                               {u.isOwner && (
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
+                                <span className="text-[10px] font-semibold text-amber-700 shrink-0">
                                   Owner
                                 </span>
                               )}
@@ -945,7 +945,7 @@ export default function TeamManagement() {
 
                       {/* Role Column */}
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F4F9FF] text-[#526B87] border border-[#E3EDF8]">
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#526B87]">
                           <Shield className="w-3 h-3 text-[#8AAED8]" />
                           {u.roleName || u.role}
                         </span>
@@ -954,7 +954,7 @@ export default function TeamManagement() {
                       {/* Permissions Column */}
                       <td className="py-3 px-4">
                         {u.isOwner ? (
-                          <span className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                          <span className="text-xs font-medium text-[var(--black)]">
                             Full Access
                           </span>
                         ) : (
@@ -979,11 +979,7 @@ export default function TeamManagement() {
                       {/* Status Column */}
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium ${
-                            u.isActive !== false
-                              ? "bg-[#ECF9F1] text-[#166534] border border-[#BBF7D0]"
-                              : "bg-[#FFF0F2] text-[#991B1B] border border-[#FECDD3]"
-                          }`}
+                          className={`inline-flex items-center gap-1.5 text-xs font-medium ${ u.isActive !== false ? "text-[#166534]" : "text-[#991B1B]" }`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
@@ -1212,7 +1208,7 @@ export default function TeamManagement() {
                     <Shield className="w-3.5 h-3.5 text-[var(--green-700)]" />
                     {ROLE_PREVIEWS[formData.role]?.title || formData.role} Role Permissions
                   </span>
-                  <span className="text-[10px] font-bold text-[var(--black)] uppercase bg-[var(--surface-soft)]/80 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[var(--black)] uppercase">
                     Default Profile
                   </span>
                 </div>
@@ -1221,7 +1217,7 @@ export default function TeamManagement() {
                 </p>
                 <div className="flex flex-wrap gap-1 pt-0.5">
                   {(ROLE_PREVIEWS[formData.role]?.badges || ["View", "Create", "Print"]).map((b, i) => (
-                    <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-white text-slate-700 border border-[var(--border)]/80 font-medium shadow-2xs">
+                    <span key={i} className="text-[10px] text-slate-700 font-medium">
                       ✓ {b}
                     </span>
                   ))}
@@ -1685,7 +1681,7 @@ export default function TeamManagement() {
               </div>
               <div className="flex items-center justify-between pt-1 border-t border-slate-200">
                 <span className="text-slate-500 font-medium">Login Password:</span>
-                <span className="font-mono font-bold text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-300">
+                <span className="font-mono font-bold text-[var(--black)]">
                   {createdCredentials.password}
                 </span>
               </div>

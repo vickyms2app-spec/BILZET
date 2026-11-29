@@ -867,11 +867,11 @@ export default function Reports() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-[var(--black)] border border-[var(--border)] shadow-xs">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--black)]">
                 <BarChart3 size={13} className="text-[var(--black)]" />
                 <span>BILZET Enterprise Analytics</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 shadow-xs">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--black)]">
                 <span className="w-2 h-2 rounded-full bg-[var(--green-600)] animate-pulse" />
                 <span>Period: {dateRange.displayPeriod}</span>
               </span>
@@ -1050,7 +1050,7 @@ export default function Reports() {
                       <div className="w-12 h-12 rounded-full bg-white text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-bold shadow-xs group-hover:bg-[var(--green-700)] group-hover:text-[var(--green-600)] transition-colors">
                         <Icon size={22} />
                       </div>
-                      <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white text-[var(--black)] border border-[var(--border)] shadow-xs">
+                      <span className="text-[11px] font-bold text-[var(--black)]">
                         {cat.badge}
                       </span>
                     </div>
@@ -1076,7 +1076,7 @@ export default function Reports() {
                       {cat.id === "profit_loss" && (
                         <div className="flex items-center justify-between">
                           <span className="text-[var(--text-secondary)]">Net Margin:</span>
-                          <span className="font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2 py-0.5 rounded-full">{grossMargin}% Yield</span>
+                          <span className="font-bold text-[var(--black)]">{grossMargin}% Yield</span>
                         </div>
                       )}
                       {cat.id === "financial" && (
@@ -1204,7 +1204,7 @@ export default function Reports() {
                   <h2 className="text-lg sm:text-xl font-bold text-[var(--black)] tabular-nums">
                     {currentCategoryObj?.name} Analytics Visualization
                   </h2>
-                  <span className="px-3 py-0.5 rounded-full text-[10px] font-bold bg-white text-[var(--black)] border border-[var(--border)]">
+                  <span className="text-[10px] font-bold text-[var(--black)]">
                     Live Synced
                   </span>
                 </div>
@@ -1370,13 +1370,7 @@ export default function Reports() {
                         <td className="py-3.5 px-4 text-[var(--text-secondary)]">{row.col4}</td>
                         <td className="py-3.5 px-4">
                           <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                              row.col5 === "PAID" || row.col5 === "SETTLED" || row.col5 === "IN STOCK" || row.col5 === "RECONCILED"
-                                ? "bg-[var(--green-100)] text-[var(--green-800)]"
-                                : row.col5 === "UNPAID" || row.col5 === "DUE" || row.col5 === "OVERDUE" || row.col5 === "LOW STOCK"
-                                ? "bg-[var(--red-50)] text-[var(--red-600)]"
-                                : "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]"
-                            }`}
+                            className={`inline-flex items-center gap-1 text-[10px] font-bold ${ row.col5 === "PAID" || row.col5 === "SETTLED" || row.col5 === "IN STOCK" || row.col5 === "RECONCILED" ? "text-[var(--black)]" : row.col5 === "UNPAID" || row.col5 === "DUE" || row.col5 === "OVERDUE" || row.col5 === "LOW STOCK" ? "text-[var(--red-600)]" : "text-[var(--black)]" }`}
                           >
                             {row.col5}
                           </span>
@@ -1408,7 +1402,7 @@ export default function Reports() {
                   >
                     <ChevronLeft size={14} />
                   </button>
-                  <span className="px-3 py-1 rounded-full bg-white border border-[var(--border)] font-semibold text-[var(--black)] shadow-xs">
+                  <span className="font-semibold text-[var(--black)]">
                     Page {currentPage} of {totalPages}
                   </span>
                   <button

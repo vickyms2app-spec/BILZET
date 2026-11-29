@@ -53,7 +53,7 @@ export default function SuperAdminLayout({ children }) {
           {/* Logo */}
           <div className="flex items-center gap-3">
             <Logo variant="full" theme="light" size="sm" />
-            <span className="text-[10px] font-black tracking-widest uppercase px-2 py-0.5 rounded bg-[#EEF7FF] text-[#2563EB] border border-[#D8EBFF]">
+            <span className="text-[10px] font-black tracking-widest uppercase text-[#2563EB]">
               SUPER ADMIN
             </span>
           </div>

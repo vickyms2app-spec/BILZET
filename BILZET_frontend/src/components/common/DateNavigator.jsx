@@ -389,7 +389,7 @@ export default function DateNavigator({
             </button>
           </div>
 
-          <span className="text-xs text-[#7C7F8A] bg-white px-3 py-1 rounded-full border border-[var(--border)] shadow-xs">
+          <span className="text-xs text-[#7C7F8A]">
             Total Days:{" "}
             <strong className="text-[#111318]">
               {getDaysInMonth(selectedYear, selectedMonth)} days

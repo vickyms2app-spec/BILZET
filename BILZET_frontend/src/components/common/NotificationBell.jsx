@@ -360,7 +360,7 @@ export default function NotificationBell({ theme = "light" }) {
                             {inv.business?.name || "Business Workspace"}
                           </p>
                           <div className="flex items-center gap-1.5 mt-0.5">
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                            <span className="text-[10px] font-bold text-[var(--black)]">
                               {inv.role}
                             </span>
                             {inv.department && (

@@ -153,7 +153,7 @@ export default function MobileScannerPairingModal({
                     <h4 className="text-sm font-bold text-[var(--black)]">{activeDevice.deviceName}</h4>
                     <p className="text-[11px] text-[var(--text-secondary)]">
                       Platform: {activeDevice.platform || "Mobile"} Â· Status:{" "}
-                      <span className="font-semibold text-[var(--green-800)] bg-[var(--green-100)] px-1.5 py-0.5 rounded">
+                      <span className="font-semibold text-[var(--black)]">
                         Authorized
                       </span>
                     </p>

@@ -1273,7 +1273,7 @@ export default function CaPortal() {
               <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                 Chartered Accountant (CA) Portal
               </h1>
-              <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center gap-1 print:hidden">
+              <span className="text-[11px] font-medium text-[var(--black)] flex items-center gap-1 print:hidden">
                 <CheckCircle2 size={11} /> Certified CA Auditor Workspace
               </span>
             </div>
@@ -2123,11 +2123,7 @@ export default function CaPortal() {
                         <span className="font-semibold text-slate-900 block">GSTR-1 Monthly Return</span>
                         <span className="text-[10px] text-slate-500">Outward B2B &amp; B2C supplies</span>
                       </div>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                        getNextDeadline(11).isUrgent
-                          ? "bg-rose-100 text-rose-800"
-                          : "bg-amber-100 text-amber-800"
-                      }`}>
+                      <span className={`text-[10px] font-semibold ${ getNextDeadline(11).isUrgent ? "text-rose-800" : "text-amber-800" }`}>
                         {getNextDeadline(11).label}
                       </span>
                     </div>
@@ -2136,11 +2132,7 @@ export default function CaPortal() {
                         <span className="font-semibold text-slate-900 block">GSTR-3B Summary Return</span>
                         <span className="text-[10px] text-slate-500">Tax settlement &amp; ITC</span>
                       </div>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                        getNextDeadline(20).isUrgent
-                          ? "bg-rose-100 text-rose-800"
-                          : "bg-[var(--green-50)] text-[var(--green-800)]"
-                      }`}>
+                      <span className={`text-[10px] font-semibold ${ getNextDeadline(20).isUrgent ? "text-rose-800" : "text-[var(--black)]" }`}>
                         {getNextDeadline(20).label}
                       </span>
                     </div>
@@ -2376,26 +2368,18 @@ export default function CaPortal() {
                             </td>
                             <td className="py-3 px-4 text-center">
                               <span
-                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                                  isPaid
-                                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                    : isPartial
-                                    ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                                    : isPending
-                                    ? "bg-amber-50 text-amber-700 border border-amber-200"
-                                    : "bg-rose-50 text-rose-700 border border-rose-200"
-                                }`}
+                                className={`text-[10px] font-bold uppercase tracking-wider ${ isPaid ? "text-[var(--black)]" : isPartial ? "text-[var(--black)]" : isPending ? "text-amber-700" : "text-rose-700" }`}
                               >
                                 {isPaid ? "Paid" : isPartial ? "Partial" : isPending ? "Pending" : "Unpaid"}
                               </span>
                             </td>
                             <td className="py-3 px-4 text-center">
                               {retStatus === "RETURNED" ? (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--black)]">
                                   Returned
                                 </span>
                               ) : retStatus === "PARTIALLY_RETURNED" ? (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
                                   Partial Ret.
                                 </span>
                               ) : (
@@ -2523,7 +2507,7 @@ export default function CaPortal() {
                               )}
                             </td>
                             <td className="py-3 px-4 text-center">
-                              <span className="px-2 py-0.5 rounded-md bg-[var(--surface-soft)] text-[var(--black)] font-bold border border-[var(--border)]">
+                              <span className="text-[var(--black)] font-bold">
                                 {itemsCount} units ({cn.items?.length || 0} items)
                               </span>
                             </td>
@@ -2543,7 +2527,7 @@ export default function CaPortal() {
                               ₹{Number(cn.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-center">
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--black)]">
                                 {cn.settlementDetails?.method || "CASH"} / {cn.refundStatus || "COMPLETED"}
                               </span>
                             </td>
@@ -2578,7 +2562,7 @@ export default function CaPortal() {
                     <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
                       <Building2 size={16} className="text-[var(--green-700)]" /> B2B Supplies (Registered)
                     </h3>
-                    <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--green-50)] text-[var(--black)]">
+                    <span className="text-xs font-semibold text-[var(--black)]">
                       GSTR-1 Table 4A, 4B, 4C
                     </span>
                   </div>
@@ -2607,7 +2591,7 @@ export default function CaPortal() {
                     <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
                       <CreditCard size={16} className="text-[var(--green-700)]" /> B2C Supplies (Retail &amp; Walk-ins)
                     </h3>
-                    <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--green-50)] text-[var(--green-800)]">
+                    <span className="text-xs font-semibold text-[var(--black)]">
                       GSTR-1 Table 7
                     </span>
                   </div>
@@ -2641,7 +2625,7 @@ export default function CaPortal() {
                       Statutory tax breakdown by GST slab for direct input into GSTR-3B and GSTR-1
                     </p>
                   </div>
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+                  <span className="text-xs font-semibold text-slate-700">
                     Tax-component Totals
                   </span>
                 </div>
@@ -2703,10 +2687,10 @@ export default function CaPortal() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--green-50)] text-[var(--black)] border border-[var(--border)]">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--black)]">
                     <ShieldCheck size={13} /> Authoritative PostgreSQL Ledger
                   </span>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-mono">
+                  <span className="text-xs font-semibold text-slate-700 font-mono">
                     {activityList.length} Events
                   </span>
                 </div>
@@ -2754,17 +2738,7 @@ export default function CaPortal() {
                           <tr key={log.id} className="hover:bg-slate-50/70 transition">
                             <td className="py-3.5 px-4">
                               <span
-                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                                  isCreate
-                                    ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                                    : isPay
-                                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                    : isRet
-                                    ? "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]"
-                                    : isVoid
-                                    ? "bg-rose-50 text-rose-700 border border-rose-200"
-                                    : "bg-slate-100 text-slate-700 border border-slate-200"
-                                }`}
+                                className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${ isCreate ? "text-[var(--black)]" : isPay ? "text-[var(--black)]" : isRet ? "text-[var(--black)]" : isVoid ? "text-rose-700" : "text-slate-700" }`}
                               >
                                 {isCreate && <FileText size={11} />}
                                 {isPay && <CreditCard size={11} />}
@@ -2937,16 +2911,10 @@ export default function CaPortal() {
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-slate-900 text-sm">{t.title}</span>
-                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                              t.priority === "URGENT" || t.priority === "HIGH"
-                                ? "bg-rose-100 text-rose-800"
-                                : t.priority === "MEDIUM"
-                                ? "bg-[var(--green-50)] text-[var(--green-800)]"
-                                : "bg-slate-100 text-slate-700"
-                            }`}>
+                            <span className={`text-[10px] font-bold uppercase tracking-wider ${ t.priority === "URGENT" || t.priority === "HIGH" ? "text-rose-800" : t.priority === "MEDIUM" ? "text-[var(--black)]" : "text-slate-700" }`}>
                               {t.priority}
                             </span>
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-600">
+                            <span className="text-[10px] font-semibold text-slate-600">
                               {t.category}
                             </span>
                           </div>
@@ -3003,7 +2971,7 @@ export default function CaPortal() {
                     Review vendor purchase bills, supplier GSTINs, input tax credits, and accounts payable.
                   </p>
                 </div>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800">
+                <span className="text-xs font-bold text-slate-800">
                   {purchasesList.length} Purchase Bills
                 </span>
               </div>
@@ -3044,11 +3012,7 @@ export default function CaPortal() {
                             <td className="py-3 px-4 text-right text-emerald-600">₹{p.paidAmount?.toFixed(2)}</td>
                             <td className="py-3 px-4 text-right text-rose-600 font-bold">₹{p.balanceDue?.toFixed(2)}</td>
                             <td className="py-3 px-4 text-center font-sans">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                p.paymentStatus === "PAID"
-                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                  : "bg-rose-50 text-rose-700 border border-rose-200"
-                              }`}>
+                              <span className={`text-[10px] font-bold ${ p.paymentStatus === "PAID" ? "text-[var(--black)]" : "text-rose-700" }`}>
                                 {p.paymentStatus}
                               </span>
                             </td>
@@ -3077,7 +3041,7 @@ export default function CaPortal() {
                     Compare recorded payments, transaction IDs, payment methods, and ledger settlement status.
                   </p>
                 </div>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-mono">
+                <span className="text-xs font-bold text-[var(--black)] font-mono">
                   {paymentsList.length} Payment Receipts
                 </span>
               </div>
@@ -3109,18 +3073,14 @@ export default function CaPortal() {
                               <div className="text-[11px] text-slate-500">{p.customerName}</div>
                             </td>
                             <td className="py-3 px-4">
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-800">
+                              <span className="text-[10px] font-bold text-slate-800">
                                 {p.method}
                               </span>
                             </td>
                             <td className="py-3 px-4 font-mono text-slate-500">{p.transactionId || "—"}</td>
                             <td className="py-3 px-4 text-right font-mono font-bold text-emerald-700">₹{p.amount?.toFixed(2)}</td>
                             <td className="py-3 px-4 text-center">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                p.reconciliationStatus === "MATCHED"
-                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                  : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                              }`}>
+                              <span className={`text-[10px] font-bold ${ p.reconciliationStatus === "MATCHED" ? "text-[var(--black)]" : "text-[var(--black)]" }`}>
                                 {p.reconciliationStatus}
                               </span>
                             </td>
@@ -3179,7 +3139,7 @@ export default function CaPortal() {
                             <td className="py-3 px-4 font-mono text-slate-600">{new Date(e.date).toLocaleDateString("en-IN")}</td>
                             <td className="py-3 px-4 font-bold text-slate-900">{e.title}</td>
                             <td className="py-3 px-4">
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
+                              <span className="text-[10px] font-semibold text-[var(--black)]">
                                 {e.category}
                               </span>
                             </td>
@@ -3295,13 +3255,7 @@ export default function CaPortal() {
                             <td className="py-2 px-4 text-slate-500">{new Date(m.createdAt).toLocaleString("en-IN")}</td>
                             <td className="py-2 px-4 font-sans font-semibold text-slate-800">{m.productName}</td>
                             <td className="py-2 px-4">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                m.type === "RETURN"
-                                  ? "bg-[var(--surface-soft)] text-[var(--black)]"
-                                  : m.type === "SALE"
-                                  ? "bg-[var(--green-50)] text-[var(--green-800)]"
-                                  : "bg-slate-100 text-slate-700"
-                              }`}>
+                              <span className={`text-[10px] font-bold ${ m.type === "RETURN" ? "text-[var(--black)]" : m.type === "SALE" ? "text-[var(--black)]" : "text-slate-700" }`}>
                                 {m.type}
                               </span>
                             </td>
@@ -3359,16 +3313,10 @@ export default function CaPortal() {
                         <div className="space-y-1.5 max-w-3xl">
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-slate-900 text-sm">{d.title}</span>
-                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                              d.status === "VERIFIED"
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : d.status === "RESOLVED"
-                                ? "bg-teal-50 text-teal-700 border border-teal-200"
-                                : "bg-rose-50 text-rose-700 border border-rose-200"
-                            }`}>
+                            <span className={`text-[10px] font-bold ${ d.status === "VERIFIED" ? "text-[var(--black)]" : d.status === "RESOLVED" ? "text-teal-700" : "text-rose-700" }`}>
                               {d.status}
                             </span>
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700">
+                            <span className="text-[10px] font-semibold text-slate-700">
                               {d.discrepancyType}
                             </span>
                             {d.referenceNumber && (
@@ -3463,7 +3411,7 @@ export default function CaPortal() {
                     <div key={doc.id} className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 text-xs">{doc.title}</span>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--green-50)] text-[var(--black)]">
+                        <span className="text-[10px] font-bold text-[var(--black)]">
                           {doc.fileType}
                         </span>
                       </div>
@@ -3523,11 +3471,7 @@ export default function CaPortal() {
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
                             <span className="font-black text-slate-900 font-mono text-sm">Period: {p.period}</span>
-                            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                              p.status === "SIGNED_OFF"
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                            }`}>
+                            <span className={`text-[10px] font-bold ${ p.status === "SIGNED_OFF" ? "text-[var(--black)]" : "text-[var(--black)]" }`}>
                               {p.status}
                             </span>
                           </div>
@@ -3675,19 +3619,13 @@ export default function CaPortal() {
                               {row.credit > 0 ? `₹${row.credit.toFixed(2)}` : "-"}
                             </td>
                             <td className="py-3 px-4 text-center">
-                              <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
-                                row.matchStatus === "RECONCILED"
-                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                  : row.matchStatus === "SUGGESTED_MATCH"
-                                  ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                                  : "bg-amber-50 text-amber-700 border border-amber-200"
-                              }`}>
+                              <span className={`text-[10px] font-bold ${ row.matchStatus === "RECONCILED" ? "text-[var(--black)]" : row.matchStatus === "SUGGESTED_MATCH" ? "text-[var(--black)]" : "text-amber-700" }`}>
                                 {row.matchStatus}
                               </span>
                             </td>
                             <td className="py-3 px-4 text-slate-600">
                               {row.matchedTransaction ? (
-                                <span className="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded-md">
+                                <span className="font-mono text-[11px]">
                                   {row.matchedTransaction.invoiceNumber || row.matchedTransaction.reference} (₹{row.matchedTransaction.amount})
                                 </span>
                               ) : (
@@ -3860,9 +3798,7 @@ export default function CaPortal() {
                           <td className="p-2 text-right">₹{Number(p.grandTotal || 0).toFixed(2)}</td>
                           <td className="p-2 text-right text-emerald-600">₹{Number(p.taxTotal || 0).toFixed(2)}</td>
                           <td className="p-2 text-center font-sans">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                              p.itcEligible ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
-                            }`}>
+                            <span className={`text-[10px] font-bold ${ p.itcEligible ? "text-[var(--black)]" : "text-slate-500" }`}>
                               {p.itcEligible ? "YES" : "NO"}
                             </span>
                           </td>
@@ -3933,7 +3869,7 @@ export default function CaPortal() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Audit Status:</span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="text-[10px] font-bold text-[var(--black)]">
                         AUTHORIZED &amp; ACTIVE
                       </span>
                     </div>
@@ -3969,7 +3905,7 @@ export default function CaPortal() {
                     <div key={rule.id} className="p-3 rounded-xl border border-slate-100 bg-slate-50/70 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900">{rule.name}</span>
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700">
+                        <span className="text-[10px] font-bold text-slate-700">
                           {rule.severity}
                         </span>
                       </div>
@@ -3990,7 +3926,7 @@ export default function CaPortal() {
                             <span className="font-bold text-slate-900">{exc.title}</span>
                             <p className="text-[11px] text-slate-600">{exc.description}</p>
                           </div>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 shrink-0">
+                          <span className="text-[10px] font-bold text-rose-700 shrink-0">
                             {exc.severity}
                           </span>
                         </div>
@@ -4041,7 +3977,7 @@ export default function CaPortal() {
                   >
                     <div className="flex items-start justify-between">
                       <div className="space-y-1">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1 w-max">
+                        <span className="text-[10px] font-bold text-[var(--black)] flex items-center gap-1 w-max">
                           <CheckCircle2 size={11} /> Authorized Client
                         </span>
                         <h4 className="font-bold text-slate-900 text-base">{s.name}</h4>
@@ -4151,14 +4087,10 @@ export default function CaPortal() {
                           colTasks.map((task) => (
                             <div key={task.id} className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-2">
                               <div className="flex items-center justify-between">
-                                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-100 text-slate-700 uppercase">
+                                <span className="text-[9px] font-bold text-slate-700 uppercase">
                                   {task.category || "GENERAL"}
                                 </span>
-                                <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
-                                  task.priority === "URGENT" || task.priority === "HIGH"
-                                    ? "bg-rose-100 text-rose-700"
-                                    : "bg-[var(--green-50)] text-[var(--green-800)]"
-                                }`}>
+                                <span className={`text-[9px] font-bold ${ task.priority === "URGENT" || task.priority === "HIGH" ? "text-rose-700" : "text-[var(--black)]" }`}>
                                   {task.priority || "MEDIUM"}
                                 </span>
                               </div>
@@ -4304,10 +4236,10 @@ export default function CaPortal() {
                 ].map((dl, idx) => (
                   <div key={idx} className={`p-5 rounded-2xl border space-y-3 ${dl.color}`}>
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white shadow-2xs">
+                      <span className="font-mono text-[10px] font-bold">
                         {dl.form}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white text-slate-800 shadow-2xs">
+                      <span className="text-[10px] font-bold text-slate-800">
                         {dl.status}
                       </span>
                     </div>
@@ -4358,14 +4290,10 @@ export default function CaPortal() {
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <span className="font-mono text-xs font-bold text-[var(--green-700)]">{q.id}</span>
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                            q.status === "RESOLVED"
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                              : "bg-amber-50 text-amber-700 border border-amber-200"
-                          }`}>
+                          <span className={`text-[10px] font-bold ${ q.status === "RESOLVED" ? "text-[var(--black)]" : "text-amber-700" }`}>
                             {q.status === "RESOLVED" ? "RESOLVED" : "WAITING FOR CLIENT"}
                           </span>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">
+                          <span className="text-[10px] font-bold text-slate-600">
                             REF: {q.referenceNumber}
                           </span>
                         </div>
@@ -4440,7 +4368,7 @@ export default function CaPortal() {
                         <h4 className="font-bold text-slate-900 text-sm">{tm.name}</h4>
                         <span className="text-xs text-slate-500">{tm.email}</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="text-[10px] font-bold text-[var(--black)]">
                         {tm.status}
                       </span>
                     </div>
@@ -4603,13 +4531,7 @@ export default function CaPortal() {
                   <div key={r.id} className="p-4 bg-white rounded-2xl border border-slate-200 space-y-2 shadow-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900 text-xs">{r.name}</span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                        r.severity === "CRITICAL"
-                          ? "bg-rose-100 text-rose-700"
-                          : r.severity === "HIGH"
-                          ? "bg-amber-100 text-amber-700"
-                          : "bg-[var(--green-50)] text-[var(--green-800)]"
-                      }`}>
+                      <span className={`text-[10px] font-bold ${ r.severity === "CRITICAL" ? "text-rose-700" : r.severity === "HIGH" ? "text-amber-700" : "text-[var(--black)]" }`}>
                         {r.severity}
                       </span>
                     </div>

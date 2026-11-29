@@ -699,11 +699,7 @@ export default function CaAuditWorkspace({
             {/* Audit Engagement Status */}
             <div className="flex items-center gap-1.5 pl-1">
               <span
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold ${
-                  engagementStatus === "COMPLETED"
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                }`}
+                className={`inline-flex items-center gap-1 text-xs font-bold ${ engagementStatus === "COMPLETED" ? "text-[var(--black)]" : "text-[var(--black)]" }`}
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
@@ -957,7 +953,7 @@ export default function CaAuditWorkspace({
                         {proc.name}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">
+                        <span className="text-[10px] font-bold text-slate-700">
                           {proc.category}
                         </span>
                       </td>
@@ -1048,7 +1044,7 @@ export default function CaAuditWorkspace({
                           <div className="text-[10px] text-slate-400 line-clamp-1">{wp.scope}</div>
                         </td>
                         <td className="py-3 px-4">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">
+                          <span className="text-[10px] font-bold text-slate-700">
                             {wp.area}
                           </span>
                         </td>
@@ -1061,13 +1057,7 @@ export default function CaAuditWorkspace({
                         <td className="py-3 px-4 text-slate-600">{wp.reviewer}</td>
                         <td className="py-3 px-4 text-center">
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                              wp.status === "APPROVED"
-                                ? "bg-emerald-50 text-emerald-700"
-                                : wp.status === "UNDER_REVIEW"
-                                ? "bg-[var(--green-50)] text-[var(--green-800)]"
-                                : "bg-slate-100 text-slate-600"
-                            }`}
+                            className={`text-[10px] font-bold ${ wp.status === "APPROVED" ? "text-[var(--black)]" : wp.status === "UNDER_REVIEW" ? "text-[var(--black)]" : "text-slate-600" }`}
                           >
                             {wp.status}
                           </span>
@@ -1174,13 +1164,7 @@ export default function CaAuditWorkspace({
                         <td className="py-3 px-4 text-slate-600 whitespace-nowrap">{f.dueDate}</td>
                         <td className="py-3 px-4 text-center">
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                              f.status === "RESOLVED"
-                                ? "bg-emerald-50 text-emerald-700"
-                                : f.status === "IN_REVIEW"
-                                ? "bg-amber-50 text-amber-700"
-                                : "bg-rose-50 text-rose-700"
-                            }`}
+                            className={`text-[10px] font-bold ${ f.status === "RESOLVED" ? "text-[var(--black)]" : f.status === "IN_REVIEW" ? "text-amber-700" : "text-rose-700" }`}
                           >
                             {f.status}
                           </span>
@@ -1213,7 +1197,7 @@ export default function CaAuditWorkspace({
             <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800">
+                  <span className="font-mono text-xs font-bold text-slate-800">
                     {selectedProcedure.id}
                   </span>
                   <span className="text-xs font-bold text-[var(--green-700)] uppercase">

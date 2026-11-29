@@ -1230,11 +1230,7 @@ export default function RegisterShop() {
                         <div>
                           <span className="text-[11px] text-slate-400 block">GST Status</span>
                           <span
-                            className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold ${
-                              formData.isGstRegistered
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : "bg-slate-100 text-slate-700 border border-slate-200"
-                            }`}
+                            className={`inline-block text-[11px] font-bold ${ formData.isGstRegistered ? "text-[var(--black)]" : "text-slate-700" }`}
                           >
                             {formData.isGstRegistered ? "GST Registered" : "Not Registered"}
                           </span>

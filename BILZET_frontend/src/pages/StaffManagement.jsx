@@ -849,7 +849,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 ? "Invitations & Roles"
                 : "Staff Management"}
             </h1>
-            <span className="text-[11px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] border border-[var(--green-600)]/30 px-2.5 py-0.5 rounded-full flex items-center gap-1 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-[var(--black)] flex items-center gap-1 uppercase tracking-wider">
               <Building2 size={11} className="text-[var(--green-800)]" />
               <span>{activeStoreName}</span>
             </span>
@@ -1105,15 +1105,11 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         </div>
 
                         <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#F2F2F7] text-[#1D1D1F] border border-[#E5E5EA]">
+                          <span className="inline-block text-[10px] font-semibold text-[#1D1D1F]">
                             {staff.role}
                           </span>
                           <span
-                            className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
-                              staff.status === "ACTIVE"
-                                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                : "bg-amber-50 text-amber-700 border-amber-200"
-                            }`}
+                            className={`inline-block text-[10px] font-semibold ${ staff.status === "ACTIVE" ? "text-[var(--black)]" : "text-amber-700" }`}
                           >
                             {staff.status || "ACTIVE"}
                           </span>
@@ -1908,7 +1904,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                             const badge = getStatusBadge(offset % 2 === 0 ? "PRESENT" : "PRESENT");
                             return (
                               <td key={offset} className="p-2 text-center">
-                                <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${badge.bg}`}>
+                                <span className={`inline-block text-[10px] font-bold ${badge.bg}`}>
                                   {badge.label}
                                 </span>
                               </td>
@@ -2109,13 +2105,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                             </td>
                             <td className="py-3 px-3.5 text-center">
                               <span
-                                className={`inline-block px-2 py-0.5 rounded-[5px] text-[11px] font-bold font-mono ${
-                                  row.attendanceRate >= 90
-                                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                    : row.attendanceRate >= 75
-                                    ? "bg-amber-50 text-amber-700 border border-amber-200"
-                                    : "bg-rose-50 text-rose-700 border border-rose-200"
-                                }`}
+                                className={`inline-block text-[11px] font-bold font-mono ${ row.attendanceRate >= 90 ? "text-[var(--black)]" : row.attendanceRate >= 75 ? "text-amber-700" : "text-rose-700" }`}
                               >
                                 {row.attendanceRate}%
                               </span>
@@ -2226,7 +2216,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                           {maskCurrency(p.netSalary, revealSalaries)}
                         </td>
                         <td className="py-2.5 px-3.5">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center text-[10px] font-semibold text-[var(--black)]">
                             {p.paymentStatus || p.status || "DISBURSED"}
                           </span>
                         </td>
@@ -2368,7 +2358,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                               </td>
                               <td className="py-2 px-3 font-mono font-medium">{att.hours} hrs</td>
                               <td className="py-2 px-3">
-                                <span className={`inline-block px-2 py-0.5 rounded-[5px] text-[10px] font-bold ${badge.bg}`}>
+                                <span className={`inline-block text-[10px] font-bold ${badge.bg}`}>
                                   {badge.label}
                                 </span>
                               </td>
@@ -2992,7 +2982,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                     ID: {payslipModalData.staff?.staffId} • {payslipModalData.staff?.role}
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-[5px] text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                <span className="text-[10px] font-bold text-[var(--black)]">
                   {payslipModalData.paymentStatus || "PAID"}
                 </span>
               </div>
@@ -3252,9 +3242,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               <div>
                 <span className="text-slate-400 block text-[10px] font-medium">Status</span>
                 <span
-                  className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
-                    detailsStaff.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
-                  }`}
+                  className={`inline-block text-[10px] font-bold ${ detailsStaff.status === "ACTIVE" ? "text-[var(--black)]" : "text-amber-800" }`}
                 >
                   {detailsStaff.status || "ACTIVE"}
                 </span>

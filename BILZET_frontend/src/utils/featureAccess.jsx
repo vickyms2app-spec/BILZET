@@ -434,11 +434,7 @@ export function PlanLockBadge({ requiredTier = "PRO", className = "" }) {
   const isPremium = requiredTier.toUpperCase() === "PREMIUM";
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-        isPremium
-          ? "bg-amber-50 text-amber-700 border-amber-200"
-          : "bg-[var(--green-50)] text-[var(--green-700)] border-[var(--green-600)]/30"
-      } ${className}`}
+      className={`inline-flex items-center gap-1 text-[10px] font-bold ${ isPremium ? "text-amber-700" : "text-[var(--black)]" } ${className}`}
     >
       <Lock size={10} />
       <span>{requiredTier.toUpperCase()}</span>

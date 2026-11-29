@@ -494,11 +494,7 @@ export default function Products() {
           <Package size={15} />
           <span>Product Inventory</span>
           <span
-            className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
-              activeTab === "products"
-                ? "bg-[var(--green-800)]/60 text-white"
-                : "bg-slate-100 text-slate-600"
-            }`}
+            className={`text-[10px] font-bold ${ activeTab === "products" ? "text-[var(--black)]" : "text-slate-600" }`}
           >
             {totalProducts}
           </span>
@@ -515,11 +511,7 @@ export default function Products() {
           <Layers size={15} />
           <span>Category Index</span>
           <span
-            className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
-              activeTab === "categories"
-                ? "bg-[var(--green-800)]/60 text-white"
-                : "bg-slate-100 text-slate-600"
-            }`}
+            className={`text-[10px] font-bold ${ activeTab === "categories" ? "text-[var(--black)]" : "text-slate-600" }`}
           >
             {cats.length}
           </span>
@@ -688,7 +680,7 @@ export default function Products() {
 
               <div className="flex items-center gap-3">
                 {selectedCategory && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30 text-xs font-semibold">
+                  <span className="inline-flex items-center gap-1 text-[var(--black)] text-xs font-semibold">
                     <span>Filtering: {cats.find((c) => (c.id || c._id) === selectedCategory)?.name}</span>
                     <button onClick={() => setSelectedCategory("")} className="hover:text-blue-900">
                       <X size={12} />
@@ -771,7 +763,7 @@ export default function Products() {
                           </td>
                           {/* 3. Category */}
                           <td className="px-4 py-3 text-slate-600">
-                            <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">
+                            <span className="inline-block text-slate-700 text-[11px] font-medium">
                               {p.category?.name || p.category || "General"}
                             </span>
                           </td>
@@ -782,13 +774,7 @@ export default function Products() {
                           {/* 4. Available Stock */}
                           <td className="px-4 py-3 text-right">
                             <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-mono ${
-                                isOutOfStock
-                                  ? "bg-rose-50 text-rose-700 border border-rose-200"
-                                  : isLowStock
-                                  ? "bg-amber-50 text-amber-700 border border-amber-200"
-                                  : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                              }`}
+                              className={`inline-flex items-center gap-1 text-[11px] font-semibold font-mono ${ isOutOfStock ? "text-rose-700" : isLowStock ? "text-amber-700" : "text-[var(--black)]" }`}
                             >
                               {availStock} {p.unit || "pcs"}
                             </span>
@@ -800,19 +786,19 @@ export default function Products() {
                           {/* 6. Low Stock Status */}
                           <td className="px-4 py-3 text-center">
                             {p.isActive === false ? (
-                              <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 border border-slate-200">
+                              <span className="inline-block text-[10px] font-semibold text-slate-500">
                                 Inactive
                               </span>
                             ) : isOutOfStock ? (
-                              <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                              <span className="inline-block text-[10px] font-semibold text-rose-700">
                                 Out of Stock
                               </span>
                             ) : isLowStock ? (
-                              <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                              <span className="inline-block text-[10px] font-semibold text-amber-700">
                                 Low Stock
                               </span>
                             ) : (
-                              <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <span className="inline-block text-[10px] font-semibold text-[var(--black)]">
                                 In Stock
                               </span>
                             )}
@@ -958,17 +944,13 @@ export default function Products() {
                             {c.description || "—"}
                           </td>
                           <td className="px-4 py-3">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] text-[11px] font-semibold">
+                            <span className="inline-flex items-center text-[var(--black)] text-[11px] font-semibold">
                               {c.defaultGstRate !== undefined && c.defaultGstRate !== null ? c.defaultGstRate : 18}% GST
                             </span>
                           </td>
                           <td className="px-4 py-3 text-center">
                             <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                                productCount > 0
-                                  ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                                  : "bg-slate-100 text-slate-600 border border-slate-200"
-                              }`}
+                              className={`inline-flex items-center gap-1 text-[11px] font-semibold ${ productCount > 0 ? "text-[var(--black)]" : "text-slate-600" }`}
                             >
                               <Package size={12} />
                               <span>{productCount} items</span>
@@ -976,11 +958,7 @@ export default function Products() {
                           </td>
                           <td className="px-4 py-3">
                             <span
-                              className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                                c.isActive !== false
-                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                  : "bg-slate-100 text-slate-500 border border-slate-200"
-                              }`}
+                              className={`inline-block text-[10px] font-semibold ${ c.isActive !== false ? "text-[var(--black)]" : "text-slate-500" }`}
                             >
                               {c.isActive !== false ? "Active" : "Inactive"}
                             </span>
@@ -1108,7 +1086,7 @@ export default function Products() {
             <div className="flex items-center justify-between mb-1">
               <label className="block font-semibold text-slate-700">Category *</label>
               {modalCategoryId && (
-                <span className="text-[10px] font-semibold text-[var(--black)] bg-[var(--surface-soft)] px-1.5 py-0.5 rounded border border-[var(--border)]">
+                <span className="text-[10px] font-semibold text-[var(--black)]">
                   {cats.find((c) => (c.id || c._id) === modalCategoryId)?.defaultGstRate ?? 18}% default
                 </span>
               )}
@@ -1199,7 +1177,7 @@ export default function Products() {
               <label className="block font-semibold text-slate-700">
                 {editProduct ? "Quantity (Current Stock)" : "Quantity (Opening Stock) *"}
               </label>
-              <span className="text-[10px] font-semibold text-[var(--green-700)] uppercase tracking-wide px-1.5 py-0.5 rounded bg-[var(--green-50)] border border-[var(--green-600)]/20">
+              <span className="text-[10px] font-semibold text-[var(--black)] uppercase tracking-wide">
                 {modalUnit}
               </span>
             </div>
@@ -1245,11 +1223,7 @@ export default function Products() {
             <div className="flex items-center justify-between mb-1">
               <label className="block font-semibold text-slate-700">Selling Price (₹) *</label>
               <span
-                className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                  productPriceMode === "INCLUSIVE"
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                }`}
+                className={`text-[10px] font-bold ${ productPriceMode === "INCLUSIVE" ? "text-[var(--black)]" : "text-[var(--black)]" }`}
               >
                 {productPriceMode === "INCLUSIVE" ? "GST Inclusive (MRP)" : "GST Exclusive (+Tax)"}
               </span>
@@ -1300,7 +1274,7 @@ export default function Products() {
                       );
                     }
                     return (
-                      <span className="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 font-medium">
+                      <span className="text-[10px] text-[var(--black)] font-medium">
                         Category Default ({catRate}%)
                       </span>
                     );
@@ -1529,7 +1503,7 @@ export default function Products() {
               <label htmlFor="cat-default-gst" className="block font-semibold text-slate-700">
                 Default GST Tax Rate (%) *
               </label>
-              <span className="text-[10px] font-bold text-[var(--green-700)] bg-[var(--green-50)] px-1.5 py-0.5 rounded border border-[var(--green-600)]/20">
+              <span className="text-[10px] font-bold text-[var(--black)]">
                 Category Default
               </span>
             </div>

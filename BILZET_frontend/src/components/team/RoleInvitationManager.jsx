@@ -427,13 +427,7 @@ export default function RoleInvitationManager() {
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold border ${
-                            inv.role === "MANAGER"
-                              ? "bg-[var(--surface-soft)] text-[var(--black)] border-[var(--border)]"
-                              : inv.role === "CA"
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                              : "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
-                          }`}
+                          className={`inline-flex items-center text-[10px] font-extrabold ${ inv.role === "MANAGER" ? "text-[var(--black)]" : inv.role === "CA" ? "text-[var(--black)]" : "text-[var(--black)]" }`}
                         >
                           {inv.role}
                         </span>
@@ -446,26 +440,14 @@ export default function RoleInvitationManager() {
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                            inv.deliveryStatus === "SENT"
-                              ? "bg-emerald-50 text-emerald-700"
-                              : "bg-slate-100 text-slate-600"
-                          }`}
+                          className={`text-[10px] font-semibold ${ inv.deliveryStatus === "SENT" ? "text-[var(--black)]" : "text-slate-600" }`}
                         >
                           {inv.deliveryStatus === "SENT" ? "Email Delivered" : "In-App Only"}
                         </span>
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                            inv.status === "PENDING"
-                              ? "bg-amber-50 text-amber-700 border border-amber-200"
-                              : inv.status === "ACCEPTED"
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                              : inv.status === "REJECTED"
-                              ? "bg-rose-50 text-rose-700 border border-rose-200"
-                              : "bg-slate-100 text-slate-600 border border-slate-200"
-                          }`}
+                          className={`inline-flex items-center gap-1 text-[10px] font-bold ${ inv.status === "PENDING" ? "text-amber-700" : inv.status === "ACCEPTED" ? "text-[var(--black)]" : inv.status === "REJECTED" ? "text-rose-700" : "text-slate-600" }`}
                         >
                           {inv.status === "PENDING" && <Clock size={10} />}
                           {inv.status === "ACCEPTED" && <CheckCircle2 size={10} />}
@@ -565,13 +547,7 @@ export default function RoleInvitationManager() {
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold border ${
-                            m.role === "MANAGER"
-                              ? "bg-[var(--surface-soft)] text-[var(--black)] border-[var(--border)]"
-                              : m.role === "CA"
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                              : "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
-                          }`}
+                          className={`inline-flex items-center text-[10px] font-extrabold ${ m.role === "MANAGER" ? "text-[var(--black)]" : m.role === "CA" ? "text-[var(--black)]" : "text-[var(--black)]" }`}
                         >
                           {m.role}
                         </span>
@@ -581,7 +557,7 @@ export default function RoleInvitationManager() {
                         {m.designation && <span className="text-slate-400"> • {m.designation}</span>}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
                           <CheckCircle2 size={10} />
                           {m.status}
                         </span>

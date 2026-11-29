@@ -437,13 +437,7 @@ export default function MobileScanner() {
         {/* Live Status Badge */}
         <div className="flex items-center gap-2">
           <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${
-              connectionStatus === "connected"
-                ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
-                : connectionStatus === "connecting" || connectionStatus === "reconnecting"
-                ? "bg-amber-100 text-amber-900 border-amber-300"
-                : "bg-rose-100 text-[var(--red-600)] border-rose-300"
-            }`}
+            className={`inline-flex items-center gap-1.5 text-[11px] font-bold ${ connectionStatus === "connected" ? "text-[var(--black)]" : connectionStatus === "connecting" || connectionStatus === "reconnecting" ? "text-amber-900" : "text-[var(--red-600)]" }`}
           >
             <span
               className={`w-2 h-2 rounded-full ${

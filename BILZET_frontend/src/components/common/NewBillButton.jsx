@@ -60,7 +60,7 @@ export default function NewBillButton({
       <span className={fullWidth ? "truncate" : "hidden sm:inline truncate"}>{label}</span>
 
       {showShortcut && (
-        <span className="hidden md:inline ml-1 px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-mono font-semibold tracking-wider text-[var(--white)]">
+        <span className="hidden md:inline ml-1 text-[10px] font-mono font-semibold tracking-wider text-[var(--white)]/85">
           {shortcutText}
         </span>
       )}

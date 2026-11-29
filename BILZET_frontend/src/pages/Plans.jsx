@@ -846,13 +846,7 @@ export default function Plans() {
               Active Plan: {subData.currentPlan}
             </h2>
             <span
-              className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border shadow-2xs ${
-                subData.currentPlan.toUpperCase() === "PREMIUM"
-                  ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
-                  : subData.currentPlan.toUpperCase() === "PRO"
-                  ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
-                  : "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)]"
-              }`}
+              className={`text-[10px] font-bold ${ subData.currentPlan.toUpperCase() === "PREMIUM" ? "text-[var(--black)]" : subData.currentPlan.toUpperCase() === "PRO" ? "text-[var(--black)]" : "text-[var(--text-secondary)]" }`}
             >
               {subData.status.toUpperCase()}
             </span>
@@ -863,13 +857,13 @@ export default function Plans() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)]">
+          <span className="inline-flex items-center text-xs font-semibold text-[var(--black)]">
             {subData.usedBills} / {subData.totalBills} included bills used
           </span>
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)]">
+          <span className="inline-flex items-center text-xs font-semibold text-[var(--black)]">
             {subData.extraBills} extra bills available
           </span>
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--black)]">
+          <span className="inline-flex items-center text-xs font-semibold text-[var(--black)]">
             Annual billing cycle
           </span>
           {["PREMIUM", "PRO"].includes(subData.currentPlan?.toUpperCase()) && (
@@ -919,19 +913,19 @@ export default function Plans() {
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
                       <h3 className="text-xl font-bold text-[var(--black)] font-heading">{p.name}</h3>
-                      <span className="text-[10px] font-bold text-[var(--text-secondary)] bg-[#EDEDEF] px-2.5 py-0.5 rounded-full border border-[var(--border)]">
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)]">
                         {p.badge}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
                       {isTarget && (
-                        <span className="text-[11px] font-bold text-[var(--green-800)] bg-[var(--green-100)] border border-[var(--green-600)]/30 px-3 py-0.5 rounded-full flex items-center gap-1 shadow-2xs">
+                        <span className="text-[11px] font-bold text-[var(--black)] flex items-center gap-1">
                           <Sparkles className="w-3 h-3 text-[var(--green-800)]" /> Target Plan
                         </span>
                       )}
                       {isCurrent && (
-                        <span className="text-[11px] font-bold text-[var(--green-600)] bg-[var(--green-700)] px-3 py-0.5 rounded-full shadow-2xs">
+                        <span className="text-[11px] font-bold text-[var(--black)]">
                           Current
                         </span>
                       )}
@@ -1028,7 +1022,7 @@ export default function Plans() {
               Side-by-side feature access across Free, Pro, and Premium tiers.
             </p>
           </div>
-          <span className="text-[11px] font-semibold text-[var(--text-secondary)] bg-[var(--surface-soft)] px-3.5 py-1 rounded-full border border-[var(--border)]">
+          <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
             Updated for 2026 Release
           </span>
         </div>
@@ -1068,7 +1062,7 @@ export default function Plans() {
                       {/* Free Column */}
                       <td className="py-3.5 px-6 text-center text-[var(--text-secondary)]">
                         {row.free === "Included" ? (
-                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[var(--green-600)]/30">
+                          <span className="inline-flex items-center gap-1 font-bold text-[var(--black)]">
                             <Check size={12} className="text-[var(--green-800)]" /> Included
                           </span>
                         ) : row.free === "Locked" ? (
@@ -1083,7 +1077,7 @@ export default function Plans() {
                       {/* Pro Column */}
                       <td className="py-3.5 px-6 text-center text-[var(--black)] bg-[#EDEDEF]/20">
                         {row.pro === "Included" ? (
-                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[var(--green-600)]/30">
+                          <span className="inline-flex items-center gap-1 font-bold text-[var(--black)]">
                             <Check size={12} className="text-[var(--green-800)]" /> Included
                           </span>
                         ) : row.pro === "Locked" ? (
@@ -1098,7 +1092,7 @@ export default function Plans() {
                       {/* Premium Column */}
                       <td className="py-3.5 px-6 text-center text-[var(--black)] bg-[#EDEDEF]/40">
                         {row.premium.includes("Included") ? (
-                          <span className="inline-flex items-center gap-1 font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[var(--green-600)]/30">
+                          <span className="inline-flex items-center gap-1 font-bold text-[var(--black)]">
                             <Check size={12} className="text-[var(--green-800)]" /> {row.premium}
                           </span>
                         ) : (
@@ -1146,7 +1140,7 @@ export default function Plans() {
                     <td className="py-2.5 px-4 text-right font-bold text-[var(--black)] font-mono">{p.amount}</td>
                     <td className="py-2.5 px-4 text-[var(--text-secondary)]">{p.date}</td>
                     <td className="py-2.5 px-4">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                      <span className="inline-flex items-center text-[10px] font-bold text-[var(--black)]">
                         {p.status}
                       </span>
                     </td>
@@ -1248,7 +1242,7 @@ export default function Plans() {
                   <div className="flex items-center gap-1.5">
                     <p className="font-bold text-[var(--black)]">{checkoutModal.plan.name}</p>
                     {checkoutModal.plan.tier && checkoutModal.plan.tier !== "FREE" && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EDEDEF] text-[var(--text-secondary)]">
+                      <span className="text-[10px] font-mono text-[var(--text-secondary)]">
                         {checkoutModal.plan.tier === "PREMIUM" ? "plan_bilzet_premium_annual" : "plan_bilzet_pro_annual"}
                       </span>
                     )}
@@ -1259,7 +1253,7 @@ export default function Plans() {
                 </div>
                 <div className="text-right">
                   <p className="text-base font-black text-[var(--black)] font-mono">{checkoutModal.plan.price}</p>
-                  <span className="text-[10px] text-[var(--green-800)] font-bold bg-[var(--green-100)] px-2 py-0.5 rounded-full inline-block mt-0.5">18% GST Included</span>
+                  <span className="text-[10px] text-[var(--black)] font-bold inline-block mt-0.5">18% GST Included</span>
                 </div>
               </div>
 

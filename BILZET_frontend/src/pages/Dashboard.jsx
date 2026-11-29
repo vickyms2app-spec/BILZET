@@ -797,14 +797,9 @@ export default function Dashboard() {
         <div className="lg:col-span-8 bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 space-y-5 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-semibold text-[var(--black)]">
-                  Sales Performance
-                </h2>
-                <span className="px-2 py-0.5 rounded-[var(--radius-control)] text-[11px] font-medium bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/20">
-                  Live Stream
-                </span>
-              </div>
+              <h2 className="text-base sm:text-lg font-semibold text-[var(--black)]">
+                Sales Performance
+              </h2>
               <p className="text-xs text-[var(--text-secondary)]">
                 Revenue, collections, and expense trends across active cycle
               </p>
@@ -973,18 +968,13 @@ export default function Dashboard() {
         {/* Recent Activity Panel (Col 4) */}
         <div className="lg:col-span-4 bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 space-y-4 min-w-0 flex flex-col justify-between">
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="font-semibold text-[var(--black)] text-base">
-                  Recent Activity
-                </h3>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Live transactions &amp; system audit stream
-                </p>
-              </div>
-              <span className="px-2 py-0.5 rounded-[var(--radius-control)] text-[11px] font-medium bg-[var(--green-100)] text-[var(--green-800)]">
-                Live
-              </span>
+            <div>
+              <h3 className="font-semibold text-[var(--black)] text-base">
+                Recent Activity
+              </h3>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Live transactions &amp; system audit stream
+              </p>
             </div>
 
             <div className="space-y-2">
@@ -999,7 +989,13 @@ export default function Dashboard() {
                       <div className="flex items-center justify-between gap-1">
                         <p className="text-xs font-semibold text-[var(--black)] truncate">{item.title}</p>
                         {item.status && (
-                          <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-[4px] shrink-0 ${item.statusBadge || "bg-[var(--surface-soft)] text-[var(--text-secondary)]"}`}>
+                          <span className={`text-[11px] font-medium shrink-0 ${
+                            item.status === "LOW STOCK" || item.status === "PARTIALLY_PAID"
+                              ? "text-[var(--amber-700)]"
+                              : item.status === "UNPAID" || item.status === "OVERDUE" || item.status === "DUE"
+                              ? "text-[var(--red-600)]"
+                              : "text-[var(--text-secondary)]"
+                          }`}>
                             {item.status}
                           </span>
                         )}
@@ -1107,7 +1103,7 @@ export default function Dashboard() {
                   <h2 className="text-lg sm:text-xl font-bold text-[var(--black)] tabular-nums">
                     GST Summary &amp; Compliance Center
                   </h2>
-                  <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-white text-[var(--black)] border border-[var(--border)]">
+                  <span className="text-[10px] font-bold text-[var(--black)]">
                     GSTIN: {storeDisplayGstin}
                   </span>
                 </div>
@@ -1220,7 +1216,7 @@ export default function Dashboard() {
                       <p className="text-[11px] text-[var(--text-secondary)]">{gstData.activeInvoiceCount} B2B/B2C invoices in {gstPeriod === "daily" ? "today's" : "this month's"} ledger</p>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)]">
+                  <span className="text-[10px] font-bold text-[var(--black)]">
                     Ready to File
                   </span>
                 </div>
@@ -1235,7 +1231,7 @@ export default function Dashboard() {
                       <p className="text-[11px] text-[var(--text-secondary)]">Net GST collected: {fmtGst(gstData.totalGstCollected)}</p>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[var(--green-700)] text-[var(--white)]">
+                  <span className="text-[10px] font-bold text-[var(--black)]">
                     Draft Prepared
                   </span>
                 </div>
@@ -1443,22 +1439,22 @@ export default function Dashboard() {
                       </td>
                       <td className="py-3.5 px-4">
                         {status === "PAID" && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
                             <CheckCircle2 size={11} /> Paid
                           </span>
                         )}
                         {status === "PARTIALLY_PAID" && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
                             <Clock size={11} /> Partially Paid
                           </span>
                         )}
                         {(status === "UNPAID" || status === "PENDING") && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--red-50)] text-[var(--red-600)]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--red-600)]">
                             <AlertTriangle size={11} /> Unpaid
                           </span>
                         )}
                         {status === "RETURNED" && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--surface-soft)] text-[var(--text-secondary)] border border-[var(--border)]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--text-secondary)]">
                             Returned / Void
                           </span>
                         )}
@@ -1516,7 +1512,7 @@ export default function Dashboard() {
       <section className="bg-[var(--white)] text-[var(--black)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-8 relative overflow-hidden min-w-0">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--radius-control)] text-xs font-medium bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/20">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--black)]">
               <ShieldCheck size={13} className="text-[var(--green-700)]" />
               <span>Real-Time Auditor Synchronization</span>
             </span>
@@ -1635,7 +1631,7 @@ export default function Dashboard() {
             <h3 className="font-bold text-[var(--black)] tabular-nums text-base">
               Inventory &amp; Warehouses
             </h3>
-            <span className="text-[10px] font-bold text-[var(--black)] bg-white px-2.5 py-0.5 rounded-full border border-[var(--border)]">
+            <span className="text-[10px] font-bold text-[var(--black)]">
               2 Godowns
             </span>
           </div>

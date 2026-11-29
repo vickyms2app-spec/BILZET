@@ -574,7 +574,7 @@ export default function Inventory() {
             <h1 className="text-lg sm:text-xl font-bold text-[var(--black)] tracking-tight">
               Stock Overview
             </h1>
-            <span className="text-[11px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] border border-[var(--green-600)]/30 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-[var(--black)] uppercase tracking-wider">
               Inventory
             </span>
           </div>
@@ -914,7 +914,7 @@ export default function Inventory() {
 
                           {/* 3. Category */}
                           <td className="py-3 px-3">
-                            <span className="inline-block px-2 py-0.5 rounded-md bg-[#F5F5F7] text-[#1D1D1F] text-[11px] font-medium border border-[#E5E5EA]">
+                            <span className="inline-block text-[#1D1D1F] text-[11px] font-medium">
                               {getCategoryName(item.category)}
                             </span>
                           </td>
@@ -966,15 +966,15 @@ export default function Inventory() {
                           {/* 9. Stock Status */}
                           <td className="py-3 px-3.5 text-center">
                             {isOut ? (
-                              <span className="inline-flex px-2 py-0.5 text-[10px] font-semibold text-[#8E8E93] bg-[#F5F5F7] border border-[#E5E5EA] rounded uppercase tracking-wider">
+                              <span className="inline-flex text-[10px] font-semibold text-[#8E8E93] uppercase tracking-wider">
                                 Out of Stock
                               </span>
                             ) : isLow ? (
-                              <span className="inline-flex px-2 py-0.5 text-[10px] font-semibold text-[#D70015] bg-[#FFF1F2] border border-[#FECDD3] rounded uppercase tracking-wider">
+                              <span className="inline-flex text-[10px] font-semibold text-[#D70015] uppercase tracking-wider">
                                 Low Stock
                               </span>
                             ) : (
-                              <span className="inline-flex px-2 py-0.5 text-[10px] font-semibold text-[#248A3D] bg-[#EDF8F0] border border-[#CCE8D4] rounded uppercase tracking-wider">
+                              <span className="inline-flex text-[10px] font-semibold text-[#248A3D] uppercase tracking-wider">
                                 In Stock
                               </span>
                             )}
@@ -1100,11 +1100,7 @@ export default function Inventory() {
                         </td>
                         <td className="py-3 px-3.5">
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
-                              isPositive
-                                ? "bg-[#EDF8F0] text-[#248A3D] border-[#CCE8D4]"
-                                : "bg-[#FFF1F2] text-[#D70015] border-[#FECDD3]"
-                            }`}
+                            className={`inline-flex items-center gap-1 text-[10px] font-semibold ${ isPositive ? "text-[#248A3D]" : "text-[#D70015]" }`}
                           >
                             {isPositive ? <ArrowUpRight size={11} /> : <ArrowDownRight size={11} />}
                             {tx.type || "ADJUST"}

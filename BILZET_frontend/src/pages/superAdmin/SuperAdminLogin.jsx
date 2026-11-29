@@ -50,7 +50,7 @@ export default function SuperAdminLogin() {
       <div className="flex items-center justify-between max-w-6xl w-full mx-auto z-10">
         <div className="flex items-center gap-3">
           <Logo variant="full" theme="light" size="md" />
-          <span className="text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full bg-[#EEF7FF] text-[#2563EB] border border-[#D8EBFF]">
+          <span className="text-[10px] font-bold tracking-widest uppercase text-[#2563EB]">
             Master Admin
           </span>
         </div>

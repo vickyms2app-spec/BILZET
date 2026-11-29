@@ -305,7 +305,7 @@ export default function WhatsAppQuotationShareModal({
                 <FileText size={14} className="text-[#1E3A8A]" />
                 <span>Quotation Document Preview (Billing Template)</span>
               </div>
-              <span className="text-[10px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] px-2 py-0.5 rounded-full border border-[var(--green-600)]/30">
+              <span className="text-[10px] font-semibold text-[var(--black)]">
                 A4 Layout &middot; Heading: QUOTATION
               </span>
             </div>
@@ -333,7 +333,7 @@ export default function WhatsAppQuotationShareModal({
                   <span className="text-xs font-bold text-[var(--black)]">
                     {normalizedQuotation.quotationNumber}
                   </span>
-                  <span className="font-mono font-bold text-xs text-[var(--green-800)] bg-[var(--green-100)] px-2 py-0.5 rounded-full">
+                  <span className="font-mono font-bold text-xs text-[var(--black)]">
                     ₹{Number(normalizedQuotation.grandTotal || normalizedQuotation.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </span>
                 </div>

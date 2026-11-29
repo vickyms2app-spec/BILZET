@@ -496,7 +496,7 @@ export default function CaConnect() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="page-title">CA Connect</h1>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800">
                   <Lock size={11} /> Premium Feature
                 </span>
               </div>
@@ -505,7 +505,7 @@ export default function CaConnect() {
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 self-start sm:self-center">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 self-start sm:self-center">
             <Lock size={13} className="text-slate-500" />
             <span>Plan Locked</span>
           </span>
@@ -695,7 +695,7 @@ export default function CaConnect() {
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="page-title">CA Connect Workspace</h1>
               <span className="badge badge-info uppercase tracking-wider text-[10px]">Compliance &amp; Audit</span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700">
                 <Sparkles size={11} className="text-amber-500" /> Premium Active
               </span>
             </div>
@@ -897,7 +897,7 @@ export default function CaConnect() {
                   Professionals with authorized, real-time access to your store's sales, purchases, and GST returns.
                 </p>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="text-xs font-semibold text-[var(--black)]">
                 {connectedCas.length} Active Connection{connectedCas.length !== 1 ? "s" : ""}
               </span>
             </div>
@@ -932,7 +932,7 @@ export default function CaConnect() {
                           <div>
                             <div className="flex items-center gap-2">
                               <h3 className="text-xs font-bold text-slate-900">{caUser.name || "Chartered Accountant"}</h3>
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                 Connected
                               </span>
@@ -979,14 +979,14 @@ export default function CaConnect() {
                         </span>
                         <div className="flex flex-wrap gap-1">
                           {perms.length === 0 ? (
-                            <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-700 font-semibold">
+                            <span className="text-[10px] text-slate-700 font-semibold">
                               Full CA Audit Access
                             </span>
                           ) : (
                             perms.map((p) => (
                               <span
                                 key={p}
-                                className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--green-50)] border border-[var(--border)] text-[var(--black)] font-medium capitalize"
+                                className="text-[10px] text-[var(--black)] font-medium capitalize"
                               >
                                 {p}
                               </span>
@@ -1013,7 +1013,7 @@ export default function CaConnect() {
                   Track cryptographic single-use invitation tokens, delivery status, and verification history.
                 </p>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+              <span className="text-xs font-semibold text-slate-700">
                 {invitations.length} Total Invitation{invitations.length !== 1 ? "s" : ""}
               </span>
             </div>
@@ -1054,32 +1054,32 @@ export default function CaConnect() {
                       const isOperating = actionLoadingId === inv.id;
 
                       let statusBadge = (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800">
                           <Clock size={11} /> Invitation Pending
                         </span>
                       );
 
                       if (isAccepted) {
                         statusBadge = (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
                             <CheckCircle2 size={11} /> Accepted
                           </span>
                         );
                       } else if (isRevoked) {
                         statusBadge = (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-800">
                             <X size={11} /> Revoked
                           </span>
                         );
                       } else if (isDeclined) {
                         statusBadge = (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
                             Declined
                           </span>
                         );
                       } else if (isExpired) {
                         statusBadge = (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-700">
                             Expired
                           </span>
                         );
@@ -1103,13 +1103,7 @@ export default function CaConnect() {
 
                           <td className="py-3 px-4">
                             <span
-                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold ${
-                                inv.deliveryStatus === "SENT"
-                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-100"
-                                  : inv.deliveryStatus === "FAILED"
-                                  ? "bg-rose-50 text-rose-700 border border-rose-100"
-                                  : "bg-slate-100 text-slate-600"
-                              }`}
+                              className={`inline-flex items-center gap-1 text-[10px] font-semibold ${ inv.deliveryStatus === "SENT" ? "text-[var(--black)]" : inv.deliveryStatus === "FAILED" ? "text-rose-700" : "text-slate-600" }`}
                             >
                               {inv.deliveryStatus || "SENT"}
                             </span>
@@ -1211,7 +1205,7 @@ export default function CaConnect() {
                 Every bill movement, partial payment, product return, credit note, and GST adjustment is permanently logged and visible to your authorized CA.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--green-50)] text-[var(--black)] border border-[var(--border)]">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--black)]">
               <ShieldCheck size={13} /> PostgreSQL Immutable Ledger
             </span>
           </div>
@@ -1254,17 +1248,7 @@ export default function CaConnect() {
                       <tr key={log.id} className="hover:bg-slate-50/60 transition">
                         <td className="py-3.5 px-4">
                           <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                              isCreate
-                                ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                                : isPay
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : isRet
-                                ? "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]"
-                                : isVoid
-                                ? "bg-rose-50 text-rose-700 border border-rose-200"
-                                : "bg-slate-100 text-slate-700 border border-slate-200"
-                            }`}
+                            className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${ isCreate ? "text-[var(--black)]" : isPay ? "text-[var(--black)]" : isRet ? "text-[var(--black)]" : isVoid ? "text-rose-700" : "text-slate-700" }`}
                           >
                             {isCreate && <FileText size={11} />}
                             {isPay && <CreditCard size={11} />}
@@ -1383,7 +1367,7 @@ export default function CaConnect() {
                 Review issues flagged by your auditor (missing bills, tax rate mismatches, over-returns) and submit clarification notes or corrections.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-800">
               {discrepanciesList.filter((d) => d.status === "CORRECTION_REQUESTED").length} Action Required
             </span>
           </div>
@@ -1403,17 +1387,11 @@ export default function CaConnect() {
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-slate-900 text-sm">{d.title}</span>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                            d.status === "VERIFIED"
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                              : d.status === "RESOLVED"
-                              ? "bg-teal-50 text-teal-700 border border-teal-200"
-                              : "bg-rose-50 text-rose-700 border border-rose-200"
-                          }`}
+                          className={`text-[10px] font-bold ${ d.status === "VERIFIED" ? "text-[var(--black)]" : d.status === "RESOLVED" ? "text-teal-700" : "text-rose-700" }`}
                         >
                           {d.status}
                         </span>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700">
+                        <span className="text-[10px] font-semibold text-slate-700">
                           {d.discrepancyType}
                         </span>
                         {d.referenceNumber && (

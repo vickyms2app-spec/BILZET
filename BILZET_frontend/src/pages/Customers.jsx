@@ -307,7 +307,7 @@ export default function Customers() {
               <h1 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight font-heading">
                 Customer Details
               </h1>
-              <span className="text-[10px] font-bold text-[var(--black)] bg-[var(--surface-soft)] border border-[var(--border)] px-3 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">
+              <span className="text-[10px] font-bold text-[var(--black)] uppercase tracking-wider">
                 Directory
               </span>
             </div>
@@ -571,7 +571,7 @@ export default function Customers() {
 
                       {/* Orders Column */}
                       <td className="py-3 px-3 text-center">
-                        <span className="inline-block px-2 py-0.5 bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] rounded-md text-[11px] font-medium tabular-nums">
+                        <span className="inline-block text-[#1D1D1F] text-[11px] font-medium tabular-nums">
                           {c.totalOrders || 0} {(c.totalOrders === 1) ? "bill" : "bills"}
                         </span>
                       </td>
@@ -842,7 +842,7 @@ export default function Customers() {
                               : "—"}
                           </td>
                           <td className="py-2.5 px-3">
-                            <span className="inline-block px-2 py-0.5 rounded bg-[#F5F5F7] text-[#1D1D1F] text-[10px] font-medium border border-[#E5E5EA]">
+                            <span className="inline-block text-[#1D1D1F] text-[10px] font-medium">
                               {inv.paymentMethod || "CASH"}
                             </span>
                           </td>
@@ -850,7 +850,7 @@ export default function Customers() {
                             ₹{Number(inv.totalAmount || inv.total || 0).toLocaleString("en-IN")}
                           </td>
                           <td className="py-2.5 px-3 text-center">
-                            <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EDF8F0] text-[#248A3D] border border-[#CCE8D4]">
+                            <span className="inline-block text-[10px] font-semibold text-[#248A3D]">
                               {inv.status || "COMPLETED"}
                             </span>
                           </td>

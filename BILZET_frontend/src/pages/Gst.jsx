@@ -197,11 +197,7 @@ export default function Gst() {
             <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
           </button>
           <span
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border ${
-              readiness >= 80
-                ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
-                : "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)]"
-            }`}
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold ${ readiness >= 80 ? "text-[var(--black)]" : "text-[var(--text-secondary)]" }`}
           >
             <ShieldCheck size={14} className={readiness >= 80 ? "text-[var(--green-800)]" : "text-[var(--text-secondary)]"} />
             <span>Data Readiness: {readiness}/100</span>
@@ -389,11 +385,7 @@ export default function Gst() {
                       </td>
                       <td className="py-2.5 px-3">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                            inv.customer?.gstin
-                              ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30/60"
-                              : "bg-slate-100 text-slate-600"
-                          }`}
+                          className={`text-[10px] font-bold ${ inv.customer?.gstin ? "text-[var(--black)]" : "text-slate-600" }`}
                         >
                           {inv.customer?.gstin ? "B2B" : "B2C"}
                         </span>

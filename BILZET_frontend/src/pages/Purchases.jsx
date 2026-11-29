@@ -963,13 +963,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                         {/* Status */}
                         <td className="py-3 px-4">
                           <span
-                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold border ${
-                              status === "PAID"
-                                ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
-                                : status === "PARTIAL"
-                                ? "bg-[#FFF8EB] text-[#9A6700] border-[#FBE3B5]"
-                                : "bg-[var(--red-50)] text-[var(--red-600)] border-[#E5484D]/40"
-                            }`}
+                            className={`inline-flex items-center text-[12px] font-semibold ${ status === "PAID" ? "text-[var(--black)]" : status === "PARTIAL" ? "text-[#9A6700]" : "text-[var(--red-600)]" }`}
                           >
                             {status}
                           </span>
@@ -1114,7 +1108,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                         ₹{Number(po.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EDEDEF] text-[var(--black)] border border-[var(--border)]">
+                        <span className="inline-flex items-center text-[10px] font-bold text-[var(--black)]">
                           {po.status || "PENDING"}
                         </span>
                       </td>

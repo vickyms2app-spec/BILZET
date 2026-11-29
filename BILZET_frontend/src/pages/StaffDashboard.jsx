@@ -376,7 +376,7 @@ export default function StaffDashboard({ defaultTab }) {
                           In: {att.checkIn ? new Date(att.checkIn).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"} | Out: {att.checkOut ? new Date(att.checkOut).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"}
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="text-[10px] font-bold text-[var(--black)]">
                         {att.workingHours ? `${att.workingHours} hrs` : "PRESENT"}
                       </span>
                     </div>
@@ -494,11 +494,7 @@ export default function StaffDashboard({ defaultTab }) {
                       <td className="py-3 px-4 text-slate-700">{s.customer?.name || "Walk-in Customer"}</td>
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
-                            s.paymentStatus === "PAID"
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                              : "bg-amber-50 text-amber-700 border border-amber-200"
-                          }`}
+                          className={`inline-block text-[10px] font-bold ${ s.paymentStatus === "PAID" ? "text-[var(--black)]" : "text-amber-700" }`}
                         >
                           {s.paymentStatus || "PAID"}
                         </span>
@@ -540,7 +536,7 @@ export default function StaffDashboard({ defaultTab }) {
             <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1">
               <span className="font-bold text-slate-800">Billing &amp; Invoicing</span>
               <p className="text-[11px] text-slate-500">Create, view, and print sales invoices</p>
-              <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 mt-1">
+              <span className="inline-block text-[10px] font-bold text-[var(--black)] mt-1">
                 ✓ Allowed
               </span>
             </div>
@@ -548,7 +544,7 @@ export default function StaffDashboard({ defaultTab }) {
             <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1">
               <span className="font-bold text-slate-800">Product &amp; Price Lookup</span>
               <p className="text-[11px] text-slate-500">Scan barcodes and view item prices</p>
-              <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 mt-1">
+              <span className="inline-block text-[10px] font-bold text-[var(--black)] mt-1">
                 ✓ Allowed
               </span>
             </div>
@@ -556,7 +552,7 @@ export default function StaffDashboard({ defaultTab }) {
             <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1">
               <span className="font-bold text-slate-800">Customer Directory</span>
               <p className="text-[11px] text-slate-500">Add walk-in clients during billing checkout</p>
-              <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 mt-1">
+              <span className="inline-block text-[10px] font-bold text-[var(--black)] mt-1">
                 ✓ Allowed
               </span>
             </div>

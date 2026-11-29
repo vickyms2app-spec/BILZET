@@ -75,12 +75,12 @@ export default function Referral() {
         </div>
         <div className="flex items-center gap-2 self-start sm:self-center">
           {serverInfo?.stats?.bonusMonthsEarned > 0 && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--black)]">
               <Gift size={14} className="text-emerald-600" />
               <span>{serverInfo.stats.bonusMonthsEarned} Mo Free Earned</span>
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800">
             <Award size={14} />
             <span>BILZET Partner Rewards</span>
           </span>

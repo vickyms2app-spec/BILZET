@@ -646,13 +646,7 @@ export default function Settings({ defaultTab: initialTab }) {
           <div className="flex items-center gap-2 mb-1">
             <h1 className="text-xl font-bold text-slate-900">Business Settings</h1>
             <span
-              className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
-                activePlan === "PREMIUM"
-                  ? "bg-amber-50 text-amber-800 border-amber-300"
-                  : activePlan === "PRO"
-                  ? "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
-                  : "bg-slate-100 text-slate-700 border-slate-300"
-              }`}
+              className={`text-[11px] font-bold ${ activePlan === "PREMIUM" ? "text-amber-800" : activePlan === "PRO" ? "text-[var(--black)]" : "text-slate-700" }`}
             >
               {activePlan} PLAN
             </span>
@@ -728,7 +722,7 @@ export default function Settings({ defaultTab: initialTab }) {
             <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
             <span>Settings saved successfully. All changes are active for your business.</span>
           </div>
-          <span className="text-[10px] bg-emerald-200/70 text-emerald-900 px-2 py-0.5 rounded font-bold uppercase">
+          <span className="text-[10px] text-[var(--black)] font-bold uppercase">
             Updated
           </span>
         </div>
@@ -937,7 +931,7 @@ export default function Settings({ defaultTab: initialTab }) {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold text-slate-900">Invoice Branding</h2>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                <span className="text-[10px] font-bold text-[var(--black)]">
                   STORE CUSTOMIZATION
                 </span>
               </div>
@@ -1601,7 +1595,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   Goods and Services Tax identification, place of supply, and default calculation rules.
                 </p>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="text-[10px] font-bold text-[var(--black)]">
                 FREE INCLUDED
               </span>
             </div>
@@ -1774,7 +1768,7 @@ export default function Settings({ defaultTab: initialTab }) {
 
                       {isLocked ? (
                         <div className="shrink-0 flex flex-col items-end gap-1.5">
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-600 bg-slate-200 px-2 py-0.5 rounded">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-600">
                             <Lock size={10} /> Locked
                           </span>
                           <button
@@ -1812,7 +1806,7 @@ export default function Settings({ defaultTab: initialTab }) {
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-slate-900">Remove BILZET Watermark</span>
                     {!isFeatureUnlocked("PRO") && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30 inline-flex items-center gap-1">
+                      <span className="text-[10px] font-bold text-[var(--black)] inline-flex items-center gap-1">
                         <Lock size={10} /> PRO FEATURE
                       </span>
                     )}
@@ -1858,7 +1852,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     Bank Settlement &amp; UPI QR Code
                   </h2>
                   {!isFeatureUnlocked("PRO") && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30 inline-flex items-center gap-1">
+                    <span className="text-[10px] font-bold text-[var(--black)] inline-flex items-center gap-1">
                       <Lock size={10} /> PRO FEATURE
                     </span>
                   )}
@@ -2026,7 +2020,7 @@ export default function Settings({ defaultTab: initialTab }) {
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold text-slate-900">Custom Brand HEX Color</span>
                       {!isFeatureUnlocked("PREMIUM") && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 inline-flex items-center gap-1">
+                        <span className="text-[10px] font-bold text-amber-700 inline-flex items-center gap-1">
                           <Lock size={10} /> PREMIUM FEATURE
                         </span>
                       )}
@@ -2141,7 +2135,7 @@ export default function Settings({ defaultTab: initialTab }) {
                       </span>
                     </div>
                     {form.logoUrl && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
                         <Check size={10} /> Uploaded
                       </span>
                     )}
@@ -2234,7 +2228,7 @@ export default function Settings({ defaultTab: initialTab }) {
                       </span>
                     </div>
                     {form.signatureUrl && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
                         <Check size={10} /> Uploaded
                       </span>
                     )}

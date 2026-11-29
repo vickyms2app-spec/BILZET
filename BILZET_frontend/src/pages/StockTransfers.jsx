@@ -172,7 +172,7 @@ export default function StockTransfers() {
               <h1 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight">
                 Stock Transfers
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 uppercase tracking-wider flex items-center gap-1">
+              <span className="text-[11px] font-semibold text-[var(--black)] uppercase tracking-wider flex items-center gap-1">
                 <Building2 size={11} />
                 <span>{activeStoreName}</span>
               </span>
@@ -294,13 +294,13 @@ export default function StockTransfers() {
                       {t.product?.name || "Product"}
                     </td>
                     <td className="py-3 px-4 text-[var(--text-secondary)]">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--surface-soft)] border border-[var(--border)] font-semibold text-[11px] text-[var(--black)]">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-[11px] text-[var(--black)]">
                         <Building2 size={11} className="text-[var(--text-secondary)]" />
                         <span>{t.fromWarehouse?.name || "Godown"}</span>
                       </span>
                     </td>
                     <td className="py-3 px-4 text-[var(--text-secondary)]">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 font-semibold text-[11px]">
+                      <span className="inline-flex items-center gap-1.5 text-[var(--black)] font-semibold text-[11px]">
                         <Building2 size={11} className="text-[var(--green-800)]" />
                         <span>{t.toWarehouse?.name || "Godown"}</span>
                       </span>
@@ -309,7 +309,7 @@ export default function StockTransfers() {
                       {t.quantity} {t.product?.unit || "pcs"}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] border border-[var(--green-600)]/30 px-2.5 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--black)]">
                         <CheckCircle2 size={12} className="text-[var(--green-800)]" />
                         <span>Completed</span>
                       </span>

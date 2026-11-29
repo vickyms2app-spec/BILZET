@@ -161,7 +161,7 @@ export default function Suppliers() {
               <h1 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight font-heading">
                 Suppliers &amp; Vendors
               </h1>
-              <span className="text-[10px] font-bold text-[var(--black)] bg-[var(--surface-soft)] border border-[var(--border)] px-3 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">
+              <span className="text-[10px] font-bold text-[var(--black)] uppercase tracking-wider">
                 Procurement
               </span>
             </div>
@@ -340,7 +340,7 @@ export default function Suppliers() {
                       ₹{Number(s.balance ?? s.currentBalance ?? 0).toLocaleString("en-IN")}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                      <span className="inline-flex items-center text-[10px] font-bold text-[var(--black)]">
                         Active
                       </span>
                     </td>

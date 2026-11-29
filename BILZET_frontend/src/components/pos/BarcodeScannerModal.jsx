@@ -625,7 +625,7 @@ export default function BarcodeScannerModal({
                     </span>
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-[var(--text-secondary)]">{item.time}</span>
-                      <span className="font-mono font-bold text-[var(--green-800)] bg-[var(--green-100)] px-1.5 py-0.5 rounded">
+                      <span className="font-mono font-bold text-[var(--black)]">
                         ₹{item.price}
                       </span>
                     </div>

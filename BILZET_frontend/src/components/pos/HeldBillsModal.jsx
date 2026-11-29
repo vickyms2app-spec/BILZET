@@ -36,7 +36,7 @@ export default function HeldBillsModal({
                 <h3 className="text-sm sm:text-base font-bold text-slate-100">
                   Held Bills Manager
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="text-[11px] font-bold text-amber-300">
                   {heldBills.length} {heldBills.length === 1 ? "Bill" : "Bills"} on Hold
                 </span>
               </div>
@@ -91,7 +91,7 @@ export default function HeldBillsModal({
                     {/* Top Row: Bill No & Timestamp */}
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-xs text-[var(--green-800)] bg-[var(--green-100)] border border-[var(--green-600)]/30 px-2 py-0.5 rounded-lg">
+                        <span className="font-bold text-xs text-[var(--black)]">
                           #{bill.billNumber}
                         </span>
                         <span className="text-[11px] text-[var(--text-secondary)]">

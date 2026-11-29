@@ -99,7 +99,7 @@ export default function SuperAdminDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[var(--green-800)] bg-[var(--green-100)] px-2.5 py-0.5 rounded-full border border-[var(--green-600)]/30">
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[var(--black)]">
               Master Control Center
             </span>
           </div>
@@ -218,14 +218,12 @@ export default function SuperAdminDashboard() {
                       <p className="text-[11px] text-[var(--text-secondary)]">{u.email}</p>
                     </td>
                     <td className="py-3 px-3">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
+                      <span className="text-[10px] font-bold text-[var(--black)]">
                         {u.role}
                       </span>
                     </td>
                     <td className="py-3 px-3">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                        u.isActive ? "bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30" : "bg-[var(--red-50)] text-[var(--red-600)] border border-[#E5484D]/40"
-                      }`}>
+                      <span className={`text-[10px] font-bold ${ u.isActive ? "text-[var(--black)]" : "text-[var(--red-600)]" }`}>
                         {u.isActive ? "Active" : "Suspended"}
                       </span>
                     </td>
@@ -249,7 +247,7 @@ export default function SuperAdminDashboard() {
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2.5 font-heading">
               PostgreSQL NeonDB Infrastructure
-              <span className="px-2.5 py-0.5 rounded-full bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 text-[10px] font-bold">
+              <span className="text-[var(--black)] text-[10px] font-bold">
                 Online &amp; Healthy
               </span>
             </h3>

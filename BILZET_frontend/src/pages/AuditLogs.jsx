@@ -152,7 +152,7 @@ export default function AuditLogs() {
                         </div>
                       </td>
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">
+                        <span className="text-[10px] font-bold text-slate-700">
                           {log.module || "SYSTEM"}
                         </span>
                       </td>

@@ -328,12 +328,12 @@ export default function SmsMarketing() {
               SMS Marketing
             </h1>
             {isSandbox ? (
-              <span className="text-[11px] font-medium text-[#6E6E73] bg-[#F2F2F7] border border-[#E5E5EA] px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span className="text-[11px] font-medium text-[#6E6E73] flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
                 <span>Sandbox Mode</span>
               </span>
             ) : (
-              <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span className="text-[11px] font-medium text-[var(--black)] flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
                 <span>Live Gateway</span>
               </span>
@@ -609,7 +609,7 @@ export default function SmsMarketing() {
 
                           {/* Audience */}
                           <td className="py-2.5 px-3.5">
-                            <span className="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F2F2F7] text-[#1D1D1F] border border-[#E5E5EA]">
+                            <span className="inline-block text-[11px] font-medium text-[#1D1D1F]">
                               {c.targetGroup || c.targetAudience || "ALL"}
                             </span>
                           </td>
@@ -627,13 +627,7 @@ export default function SmsMarketing() {
                           {/* Status */}
                           <td className="py-2.5 px-3.5">
                             <span
-                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
-                                c.status === "SCHEDULED"
-                                  ? "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
-                                  : c.status === "DRAFT"
-                                  ? "bg-[#F2F2F7] text-[#6E6E73] border-[#E5E5EA]"
-                                  : "bg-emerald-50 text-emerald-700 border-emerald-200"
-                              }`}
+                              className={`inline-flex items-center gap-1 text-[10px] font-semibold ${ c.status === "SCHEDULED" ? "text-[var(--black)]" : c.status === "DRAFT" ? "text-[#6E6E73]" : "text-[var(--black)]" }`}
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-current" />
                               <span>{c.status || "SENT"}</span>
@@ -698,7 +692,7 @@ export default function SmsMarketing() {
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-xs font-semibold text-[#1D1D1F]">{seg.name}</span>
-                    <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-[#F2F2F7] text-[#1D1D1F] border border-[#E5E5EA]">
+                    <span className="text-xs font-mono font-medium text-[#1D1D1F]">
                       {seg.count} contacts
                     </span>
                   </div>
@@ -787,7 +781,7 @@ export default function SmsMarketing() {
                           {c.title || c.name || "Promotional Blast"}
                         </td>
                         <td className="py-2.5 px-3.5">
-                          <span className="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F2F2F7] text-[#1D1D1F] border border-[#E5E5EA]">
+                          <span className="inline-block text-[11px] font-medium text-[#1D1D1F]">
                             {c.targetGroup || c.targetAudience || "ALL"}
                           </span>
                         </td>
@@ -804,7 +798,7 @@ export default function SmsMarketing() {
                           {rate}
                         </td>
                         <td className="py-2.5 px-3.5">
-                          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#F2F2F7] text-[#6E6E73] border border-[#E5E5EA]">
+                          <span className="inline-block text-[10px] font-medium text-[#6E6E73]">
                             {isSandbox ? "Simulated" : "Live Carrier"}
                           </span>
                         </td>

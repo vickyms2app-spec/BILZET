@@ -321,11 +321,11 @@ export default function Support() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-white/10 text-white border border-white/15">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase text-[var(--black)]">
                 <Sparkles size={11} className="text-[var(--green-600)]" />
                 24/7 ERP Support Desk
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--green-600)] font-semibold bg-[var(--green-100)]/10 px-3 py-0.5 rounded-full border border-[var(--green-600)]/30">
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--black)] font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-600)] animate-pulse" />
                 Support Engineers Online
               </span>
@@ -624,14 +624,14 @@ export default function Support() {
                           </td>
                           <td className="py-3 px-4">
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${priorityColor}`}
+                              className={`text-[10px] font-bold ${priorityColor}`}
                             >
                               {ticket.priority}
                             </span>
                           </td>
                           <td className="py-3 px-4">
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusColor}`}
+                              className={`text-[10px] font-bold ${statusColor}`}
                             >
                               {ticket.status}
                             </span>

@@ -705,15 +705,7 @@ export default function Invoices() {
                         {/* Payment Status Badge */}
                         <td className="py-3.5 px-4 text-center">
                           <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                              isPaid
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : isPartial
-                                ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                                : isPending
-                                ? "bg-amber-50 text-amber-700 border border-amber-200"
-                                : "bg-rose-50 text-rose-700 border border-rose-200"
-                            }`}
+                            className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${ isPaid ? "text-[var(--black)]" : isPartial ? "text-[var(--black)]" : isPending ? "text-amber-700" : "text-rose-700" }`}
                           >
                             <span
                               className={`w-1.5 h-1.5 rounded-full ${
@@ -733,11 +725,11 @@ export default function Invoices() {
                         {/* Return Status Badge */}
                         <td className="py-3.5 px-4 text-center">
                           {retStatus === "RETURNED" ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[var(--black)]">
                               Returned
                             </span>
                           ) : retStatus === "PARTIALLY_RETURNED" ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700">
                               Partial Ret.
                             </span>
                           ) : (
@@ -920,17 +912,7 @@ export default function Invoices() {
                         <td className="py-3.5 px-4 text-center" onClick={(e) => e.stopPropagation()}>
                           <div className="inline-flex items-center gap-1.5">
                             <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                                isAccepted
-                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                  : isSent
-                                  ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
-                                  : isRejected
-                                  ? "bg-rose-50 text-rose-700 border border-rose-200"
-                                  : isExpired
-                                  ? "bg-amber-50 text-amber-700 border border-amber-200"
-                                  : "bg-slate-100 text-slate-700 border border-slate-200"
-                              }`}
+                              className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${ isAccepted ? "text-[var(--black)]" : isSent ? "text-[var(--black)]" : isRejected ? "text-rose-700" : isExpired ? "text-amber-700" : "text-slate-700" }`}
                             >
                               <span
                                 className={`w-1.5 h-1.5 rounded-full ${
@@ -973,7 +955,7 @@ export default function Invoices() {
                         {/* Linked Invoice status */}
                         <td className="py-3.5 px-4 text-center">
                           {isConverted ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--black)]">
                               <CheckCircle2 size={11} className="text-[var(--green-800)]" />
                               <span>{convertedInvNum}</span>
                             </span>

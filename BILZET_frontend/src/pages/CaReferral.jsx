@@ -443,9 +443,7 @@ export default function CaReferral() {
               }`}
             >
               Referred Businesses
-              <span className={`px-2 py-0.5 rounded-full text-[10px] ${
-                activeTab === "referrals" ? "bg-[var(--green-50)] text-[var(--green-800)] font-extrabold" : "bg-slate-100 text-slate-600"
-              }`}>
+              <span className={`text-[10px] ${ activeTab === "referrals" ? "text-[var(--black)] font-extrabold" : "text-slate-600" }`}>
                 {referralPagination?.total || referrals.length}
               </span>
             </button>
@@ -459,9 +457,7 @@ export default function CaReferral() {
               }`}
             >
               Payouts &amp; Redemptions
-              <span className={`px-2 py-0.5 rounded-full text-[10px] ${
-                activeTab === "payouts" ? "bg-[var(--green-50)] text-[var(--green-800)] font-extrabold" : "bg-slate-100 text-slate-600"
-              }`}>
+              <span className={`text-[10px] ${ activeTab === "payouts" ? "text-[var(--black)] font-extrabold" : "text-slate-600" }`}>
                 {payoutPagination?.total || payouts.length}
               </span>
             </button>
@@ -524,15 +520,15 @@ export default function CaReferral() {
                           </td>
                           <td className="px-6 py-4">
                             {isEligible ? (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--black)]">
                                 <CheckCircle2 size={12} /> Eligible / Reward Credited
                               </span>
                             ) : isPending ? (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-700">
                                 <Clock size={12} /> Registered — Awaiting Qualifying Payment
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700">
                                 {r.status}
                               </span>
                             )}
@@ -647,20 +643,20 @@ export default function CaReferral() {
                           </td>
                           <td className="px-6 py-4">
                             {isPaid ? (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--black)]">
                                 <CheckCircle2 size={12} /> Paid
                               </span>
                             ) : isApproved ? (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--black)]">
                                 <Clock size={12} /> Approved (Payment Processing)
                               </span>
                             ) : isPending ? (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-700">
                                 <Clock size={12} /> Pending Admin Review
                               </span>
                             ) : isRejected ? (
                               <div>
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-700">
                                   <XCircle size={12} /> Rejected
                                 </span>
                                 {p.rejectionReason && (
@@ -670,14 +666,14 @@ export default function CaReferral() {
                                 )}
                               </div>
                             ) : (
-                              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">
+                              <span className="text-[11px] font-bold text-slate-700">
                                 {p.status}
                               </span>
                             )}
                           </td>
                           <td className="px-6 py-4 font-mono text-slate-600">
                             {p.paymentReference ? (
-                              <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                              <span className="font-semibold text-[var(--black)]">
                                 {p.paymentReference}
                               </span>
                             ) : (

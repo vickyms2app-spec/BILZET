@@ -364,7 +364,7 @@ export function IconCircleAction({
             {title}
           </h4>
           {badge && (
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--border)] text-[#111318]">
+            <span className="text-[10px] font-bold text-[#111318]">
               {badge}
             </span>
           )}
