@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+﻿import { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Plus,
@@ -70,8 +70,8 @@ const STATUS_CONFIG = {
   },
   SENT: {
     label: "Sent",
-    bg: "bg-blue-50 text-blue-700 border-blue-200",
-    badge: "bg-blue-100 text-blue-700",
+    bg: "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30",
+    badge: "bg-blue-100 text-[var(--green-800)]",
     icon: Send,
   },
   ACCEPTED: {
@@ -558,20 +558,20 @@ export default function Quotations() {
       )}
 
       {/* Top Banner / Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F6F6F8] p-5 sm:p-6 rounded-[28px] border border-[#E7E8EC] shadow-fintech">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#12151C] text-[#5BF07B] border border-[#202530] flex items-center justify-center font-bold shadow-2xs">
-              <FileCheck className="w-5 h-5 text-[#5BF07B]" />
+            <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] flex items-center justify-center font-bold shadow-2xs">
+              <FileCheck className="w-5 h-5 text-[var(--green-600)]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-[#111318] font-heading">Quotations & Estimates</h1>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC]">
+                <h1 className="text-xl font-bold text-[var(--black)] font-heading">Quotations & Estimates</h1>
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
                   {quotations.length} Active
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#7C7F8A] mt-0.5">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
                 Generate professional proposals, manage client approvals, and seamlessly convert accepted quotes into tax invoices.
               </p>
             </div>
@@ -582,17 +582,17 @@ export default function Quotations() {
           <button
             onClick={() => loadData(false)}
             disabled={refreshing}
-            className="p-2.5 rounded-full border border-[#E7E8EC] bg-white hover:bg-[#EDEDEF] text-[#111318] transition-colors shadow-xs"
+            className="p-2.5 rounded-full border border-[var(--border)] bg-white hover:bg-[#EDEDEF] text-[var(--black)] transition-colors shadow-xs"
             title="Refresh Quotations"
           >
-            <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-[#111318]" : ""}`} />
+            <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-[var(--black)]" : ""}`} />
           </button>
 
           <button
             onClick={handleOpenNew}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#12151C] hover:bg-[#202530] text-white font-semibold text-xs sm:text-sm shadow-fintech transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white font-semibold text-xs sm:text-sm shadow-fintech transition-all"
           >
-            <Plus className="w-4 h-4 text-[#5BF07B]" />
+            <Plus className="w-4 h-4 text-[var(--green-600)]" />
             <span>New Quotation</span>
           </button>
         </div>
@@ -650,20 +650,20 @@ export default function Quotations() {
           </div>
         ) : filteredQuotations.length === 0 ? (
           <div className="p-16 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-[#EDEDEF] text-[#111318] border border-[#D8D9DE] flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-[#EDEDEF] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center mx-auto mb-4">
               <FileCheck className="w-8 h-8" />
             </div>
-            <h3 className="text-base font-semibold text-[#111318]">No Quotations Found</h3>
-            <p className="text-sm text-[#7C7F8A] max-w-md mx-auto mt-1 mb-5">
+            <h3 className="text-base font-semibold text-[var(--black)]">No Quotations Found</h3>
+            <p className="text-sm text-[var(--text-secondary)] max-w-md mx-auto mt-1 mb-5">
               {search || statusFilter !== "ALL"
                 ? "No quotations match your current search or status filter."
                 : "Create your first professional quotation to send to prospective clients and convert to sales."}
             </p>
             <button
               onClick={handleOpenNew}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#12151C] hover:bg-[#202530] text-white text-sm font-semibold shadow-fintech transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-sm font-semibold shadow-fintech transition-all"
             >
-              <Plus className="w-4 h-4 text-[#5BF07B]" />
+              <Plus className="w-4 h-4 text-[var(--green-600)]" />
               <span>Create Quotation</span>
             </button>
           </div>
@@ -695,16 +695,16 @@ export default function Quotations() {
                     <tr
                       key={quote.id || quote._id}
                       onClick={() => setPreviewQuotation(quote)}
-                      className="hover:bg-blue-50/40 cursor-pointer transition-colors group"
+                      className="hover:bg-[var(--green-50)]/40 cursor-pointer transition-colors group"
                     >
                       {/* Quotation # */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-lg bg-[#EDEDEF] text-[#111318] border border-[#D8D9DE] flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-[#EDEDEF] text-[var(--black)] border border-[#D8D9DE] flex items-center justify-center font-bold text-xs shrink-0">
                             QT
                           </div>
                           <div>
-                            <span className="font-bold text-[#111318] hover:underline transition-colors">
+                            <span className="font-bold text-[var(--black)] hover:underline transition-colors">
                               {quote.quotationNumber || quote.number}
                             </span>
                             <div className="text-[10px] text-slate-400">
@@ -739,7 +739,7 @@ export default function Quotations() {
                               month: "short",
                               year: "numeric",
                             })
-                          : "—"}
+                          : "â€”"}
                       </td>
 
                       {/* Expiry */}
@@ -762,7 +762,7 @@ export default function Quotations() {
                             )}
                           </span>
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-slate-400">â€”</span>
                         )}
                       </td>
 
@@ -776,13 +776,13 @@ export default function Quotations() {
                       {/* Total */}
                       <td className="py-3.5 px-4 text-right">
                         <span className="font-bold text-slate-900 text-sm">
-                          ₹{Number(quote.grandTotal || quote.totalAmount || 0).toLocaleString("en-IN", {
+                          â‚¹{Number(quote.grandTotal || quote.totalAmount || 0).toLocaleString("en-IN", {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2,
                           })}
                         </span>
                         <div className="text-[10px] text-slate-400">
-                          Tax ₹{Number(quote.taxAmount || 0).toFixed(2)}
+                          Tax â‚¹{Number(quote.taxAmount || 0).toFixed(2)}
                         </div>
                       </td>
 
@@ -810,7 +810,7 @@ export default function Quotations() {
                           <button
                             onClick={(e) => handleConvertToInvoice(quote, e)}
                             disabled={convertingId === (quote.id || quote._id)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold border border-blue-200 transition-colors shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--green-50)] hover:bg-blue-100 text-[var(--green-800)] text-xs font-semibold border border-[var(--green-600)]/30 transition-colors shadow-2xs"
                             title="Convert to Sales Tax Invoice"
                           >
                             <span>Convert to Invoice</span>
@@ -824,7 +824,7 @@ export default function Quotations() {
                         <div className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
                           <button
                             onClick={() => setPreviewQuotation(quote)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-[var(--green-700)] hover:bg-[var(--green-50)] transition-colors"
                             title="Preview / Print Quotation"
                           >
                             <Eye className="w-4 h-4" />
@@ -889,7 +889,7 @@ export default function Quotations() {
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+                <div className="w-9 h-9 rounded-xl bg-[var(--green-700)] text-white flex items-center justify-center shadow-sm">
                   <FileCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -970,7 +970,7 @@ export default function Quotations() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                    <User className="w-4 h-4 text-blue-600" />
+                    <User className="w-4 h-4 text-[var(--green-700)]" />
                     Customer / Client Information
                   </h3>
                   {customerList.length > 0 && (
@@ -1089,13 +1089,13 @@ export default function Quotations() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-blue-600" />
+                    <Layers className="w-4 h-4 text-[var(--green-700)]" />
                     Quotation Line Items & GST Calculations
                   </h3>
                   <button
                     type="button"
                     onClick={handleAddItem}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 font-semibold text-xs transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--green-50)] text-[var(--green-700)] hover:bg-blue-100 font-semibold text-xs transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Add Another Item
@@ -1110,7 +1110,7 @@ export default function Quotations() {
                           <th className="py-2.5 px-3 min-w-[200px]">Product / Service</th>
                           <th className="py-2.5 px-3 min-w-[90px]">Unit</th>
                           <th className="py-2.5 px-3 min-w-[90px] text-center">Qty</th>
-                          <th className="py-2.5 px-3 min-w-[100px] text-right">Unit Price (₹)</th>
+                          <th className="py-2.5 px-3 min-w-[100px] text-right">Unit Price (â‚¹)</th>
                           <th className="py-2.5 px-3 min-w-[110px] text-center">Tax Mode</th>
                           <th className="py-2.5 px-3 min-w-[80px] text-center">GST %</th>
                           <th className="py-2.5 px-3 min-w-[70px] text-center">Disc %</th>
@@ -1135,7 +1135,7 @@ export default function Quotations() {
                                     <option value="">-- Choose from Catalog or Type Below --</option>
                                     {catalogProducts.map((p) => (
                                       <option key={p.id || p._id} value={p.id || p._id}>
-                                        {p.name} (₹{p.sellingPrice || p.price})
+                                        {p.name} (â‚¹{p.sellingPrice || p.price})
                                       </option>
                                     ))}
                                   </select>
@@ -1220,7 +1220,7 @@ export default function Quotations() {
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold border transition-colors ${
                                   item.isTaxInclusive
                                     ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                    : "bg-blue-50 text-blue-700 border-blue-200"
+                                    : "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30"
                                 }`}
                                 title="Click to toggle Inclusive vs Exclusive"
                               >
@@ -1258,17 +1258,17 @@ export default function Quotations() {
 
                             {/* Taxable */}
                             <td className="py-2 px-3 text-right text-slate-700 font-medium">
-                              ₹{Number(item.taxableAmount || 0).toFixed(2)}
+                              â‚¹{Number(item.taxableAmount || 0).toFixed(2)}
                             </td>
 
                             {/* GST */}
                             <td className="py-2 px-3 text-right text-slate-700 font-medium">
-                              ₹{Number(item.gstAmount || 0).toFixed(2)}
+                              â‚¹{Number(item.gstAmount || 0).toFixed(2)}
                             </td>
 
                             {/* Line Total */}
                             <td className="py-2 px-3 text-right font-bold text-slate-900">
-                              ₹{Number(item.total || 0).toFixed(2)}
+                              â‚¹{Number(item.total || 0).toFixed(2)}
                             </td>
 
                             {/* Remove button */}
@@ -1326,33 +1326,33 @@ export default function Quotations() {
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
                   <div className="flex justify-between text-slate-600">
                     <span>Gross Subtotal</span>
-                    <span className="font-semibold text-slate-800">₹{summary.subtotal.toFixed(2)}</span>
+                    <span className="font-semibold text-slate-800">â‚¹{summary.subtotal.toFixed(2)}</span>
                   </div>
                   {summary.totalDiscount > 0 && (
                     <div className="flex justify-between text-emerald-600">
                       <span>Total Discount</span>
-                      <span className="font-semibold">- ₹{summary.totalDiscount.toFixed(2)}</span>
+                      <span className="font-semibold">- â‚¹{summary.totalDiscount.toFixed(2)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-slate-600 border-t border-slate-200 pt-2">
                     <span>Taxable Value</span>
-                    <span className="font-semibold text-slate-800">₹{summary.taxableAmount.toFixed(2)}</span>
+                    <span className="font-semibold text-slate-800">â‚¹{summary.taxableAmount.toFixed(2)}</span>
                   </div>
 
                   {summary.igst > 0 ? (
                     <div className="flex justify-between text-slate-600">
                       <span>Integrated GST (IGST)</span>
-                      <span className="font-semibold text-slate-800">₹{summary.igst.toFixed(2)}</span>
+                      <span className="font-semibold text-slate-800">â‚¹{summary.igst.toFixed(2)}</span>
                     </div>
                   ) : (
                     <>
                       <div className="flex justify-between text-slate-600">
                         <span>Central GST (CGST)</span>
-                        <span className="font-semibold text-slate-800">₹{summary.cgst.toFixed(2)}</span>
+                        <span className="font-semibold text-slate-800">â‚¹{summary.cgst.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between text-slate-600">
                         <span>State GST (SGST)</span>
-                        <span className="font-semibold text-slate-800">₹{summary.sgst.toFixed(2)}</span>
+                        <span className="font-semibold text-slate-800">â‚¹{summary.sgst.toFixed(2)}</span>
                       </div>
                     </>
                   )}
@@ -1360,13 +1360,13 @@ export default function Quotations() {
                   {summary.roundOff !== 0 && (
                     <div className="flex justify-between text-slate-500">
                       <span>Round Off</span>
-                      <span>{summary.roundOff > 0 ? `+₹${summary.roundOff}` : `-₹${Math.abs(summary.roundOff)}`}</span>
+                      <span>{summary.roundOff > 0 ? `+â‚¹${summary.roundOff}` : `-â‚¹${Math.abs(summary.roundOff)}`}</span>
                     </div>
                   )}
 
                   <div className="flex justify-between items-center text-sm font-bold text-slate-900 border-t-2 border-slate-300 pt-2">
                     <span>Grand Total (INR)</span>
-                    <span className="text-base text-blue-700">₹{summary.grandTotal.toLocaleString("en-IN")}</span>
+                    <span className="text-base text-[var(--green-800)]">â‚¹{summary.grandTotal.toLocaleString("en-IN")}</span>
                   </div>
                 </div>
               </div>
@@ -1376,14 +1376,14 @@ export default function Quotations() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2.5 rounded-full border border-[#E7E8EC] text-[#111318] hover:bg-[#EDEDEF] font-semibold text-xs sm:text-sm"
+                  className="px-4 py-2.5 rounded-full border border-[var(--border)] text-[var(--black)] hover:bg-[#EDEDEF] font-semibold text-xs sm:text-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-full bg-[#12151C] hover:bg-[#202530] text-white font-semibold text-xs sm:text-sm shadow-fintech transition-all cursor-pointer"
+                  className="px-6 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white font-semibold text-xs sm:text-sm shadow-fintech transition-all cursor-pointer"
                 >
                   {submitting ? "Saving..." : editingId ? "Update Quotation" : "Save Quotation"}
                 </button>
@@ -1402,7 +1402,7 @@ export default function Quotations() {
             {/* Modal Sub-Header with Status & Conversion Option */}
             <div className="flex items-center justify-between px-6 py-3.5 border-b border-slate-200 bg-slate-50">
               <div className="flex items-center gap-3">
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800 border border-blue-200">
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800 border border-[var(--green-600)]/30">
                   Quotation Preview
                 </span>
                 <span className="text-xs text-slate-500 font-medium">
@@ -1467,7 +1467,7 @@ export default function Quotations() {
         </div>
       )}
 
-      {/* ── WhatsApp Quotation PDF Sharing Modal ── */}
+      {/* â”€â”€ WhatsApp Quotation PDF Sharing Modal â”€â”€ */}
       <WhatsAppQuotationShareModal
         isOpen={Boolean(shareQuotationTarget)}
         onClose={() => setShareQuotationTarget(null)}

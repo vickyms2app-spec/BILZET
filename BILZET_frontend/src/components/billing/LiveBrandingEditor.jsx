@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+﻿import React, { useRef } from "react";
 import { Upload, Trash2, RotateCcw, Check, X, Image as ImageIcon, FileSignature, Loader2 } from "lucide-react";
 
 /**
@@ -35,15 +35,15 @@ export default function LiveBrandingEditor({
   const hasSignature = Boolean(settings.signatureUrl) && settings.showSignatureOnInvoices !== false;
 
   return (
-    <div className="bg-[#FAFAFC] border-b border-[#E7E8EC] p-3.5 space-y-3">
+    <div className="bg-[#FAFAFC] border-b border-[var(--border)] p-3.5 space-y-3">
       {/* Header Tabs & Close */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[#E7E8EC]">
+        <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[var(--border)]">
           <button
             type="button"
             onClick={() => onSelectSection("logo")}
             className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 transition cursor-pointer ${
-              isLogo ? "bg-[#111318] text-white" : "text-[#636674] hover:text-[#111318]"
+              isLogo ? "bg-[#111318] text-white" : "text-[#636674] hover:text-[var(--black)]"
             }`}
           >
             <ImageIcon size={12} />
@@ -53,7 +53,7 @@ export default function LiveBrandingEditor({
             type="button"
             onClick={() => onSelectSection("signature")}
             className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 transition cursor-pointer ${
-              !isLogo ? "bg-[#111318] text-white" : "text-[#636674] hover:text-[#111318]"
+              !isLogo ? "bg-[#111318] text-white" : "text-[#636674] hover:text-[var(--black)]"
             }`}
           >
             <FileSignature size={12} />
@@ -67,7 +67,7 @@ export default function LiveBrandingEditor({
               Unsaved Draft
             </span>
           )}
-          <span className="text-[10px] text-[#7C7F8A] hidden sm:inline">
+          <span className="text-[10px] text-[var(--text-secondary)] hidden sm:inline">
             BILZET Logo fixed Top-Right
           </span>
         </div>
@@ -105,14 +105,14 @@ export default function LiveBrandingEditor({
       />
 
       {isLogo ? (
-        <div className="space-y-3 bg-white p-3 rounded-xl border border-[#E7E8EC]">
+        <div className="space-y-3 bg-white p-3 rounded-xl border border-[var(--border)]">
           {/* Upload / Replace / Remove */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => logoInputRef.current?.click()}
-                className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer flex items-center gap-1.5"
+                className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[var(--green-50)] text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer flex items-center gap-1.5"
               >
                 <Upload size={12} />
                 <span>{hasLogo ? "Replace Logo" : "Upload Logo"}</span>
@@ -128,13 +128,13 @@ export default function LiveBrandingEditor({
                 </button>
               )}
             </div>
-            <label className="flex items-center gap-1.5 text-[11px] font-medium text-[#111318] cursor-pointer">
+            <label className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--black)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={settings.showLogoOnInvoices !== false && Boolean(settings.logoUrl)}
                 disabled={!settings.logoUrl}
                 onChange={(e) => onUpdateDraft({ showLogoOnInvoices: e.target.checked })}
-                className="rounded border-slate-300 text-indigo-600"
+                className="rounded border-slate-300 text-[var(--green-700)]"
               />
               <span>Show on Bill</span>
             </label>
@@ -145,7 +145,7 @@ export default function LiveBrandingEditor({
             <div>
               <div className="flex justify-between text-[11px] text-[#636674] mb-1">
                 <span>Width</span>
-                <span className="font-mono font-semibold text-[#111318]">{logoWidth}px</span>
+                <span className="font-mono font-semibold text-[var(--black)]">{logoWidth}px</span>
               </div>
               <input
                 type="range"
@@ -160,7 +160,7 @@ export default function LiveBrandingEditor({
             <div>
               <div className="flex justify-between text-[11px] text-[#636674] mb-1">
                 <span>Height</span>
-                <span className="font-mono font-semibold text-[#111318]">{logoHeight}px</span>
+                <span className="font-mono font-semibold text-[var(--black)]">{logoHeight}px</span>
               </div>
               <input
                 type="range"
@@ -180,7 +180,7 @@ export default function LiveBrandingEditor({
               <span className="block text-[10px] font-semibold text-[#636674] uppercase mb-1">
                 Left-Area Position
               </span>
-              <div className="grid grid-cols-3 gap-1 bg-[#F6F6F8] p-0.5 rounded-lg">
+              <div className="grid grid-cols-3 gap-1 bg-[var(--white)] p-0.5 rounded-lg">
                 {[
                   { value: "left", label: "Left" },
                   { value: "center", label: "Center" },
@@ -192,8 +192,8 @@ export default function LiveBrandingEditor({
                     onClick={() => onUpdateDraft({ logoAlign: opt.value })}
                     className={`py-1 text-[11px] font-medium rounded-md transition cursor-pointer ${
                       (settings.logoAlign || "left") === opt.value
-                        ? "bg-white text-indigo-600 shadow-2xs"
-                        : "text-[#636674] hover:text-[#111318]"
+                        ? "bg-white text-[var(--green-700)] shadow-2xs"
+                        : "text-[#636674] hover:text-[var(--black)]"
                     }`}
                   >
                     {opt.label}
@@ -205,7 +205,7 @@ export default function LiveBrandingEditor({
               <span className="block text-[10px] font-semibold text-[#636674] uppercase mb-1">
                 Header Layout
               </span>
-              <div className="grid grid-cols-2 gap-1 bg-[#F6F6F8] p-0.5 rounded-lg">
+              <div className="grid grid-cols-2 gap-1 bg-[var(--white)] p-0.5 rounded-lg">
                 {[
                   { value: "side", label: "Side-by-Side" },
                   { value: "top", label: "Stacked" },
@@ -216,8 +216,8 @@ export default function LiveBrandingEditor({
                     onClick={() => onUpdateDraft({ logoLayout: opt.value })}
                     className={`py-1 text-[11px] font-medium rounded-md transition cursor-pointer ${
                       (settings.logoLayout || "side") === opt.value
-                        ? "bg-white text-indigo-600 shadow-2xs"
-                        : "text-[#636674] hover:text-[#111318]"
+                        ? "bg-white text-[var(--green-700)] shadow-2xs"
+                        : "text-[#636674] hover:text-[var(--black)]"
                     }`}
                   >
                     {opt.label}
@@ -228,14 +228,14 @@ export default function LiveBrandingEditor({
           </div>
         </div>
       ) : (
-        <div className="space-y-3 bg-white p-3 rounded-xl border border-[#E7E8EC]">
+        <div className="space-y-3 bg-white p-3 rounded-xl border border-[var(--border)]">
           {/* Upload / Replace / Remove */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => signatureInputRef.current?.click()}
-                className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer flex items-center gap-1.5"
+                className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[var(--green-50)] text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer flex items-center gap-1.5"
               >
                 <Upload size={12} />
                 <span>{hasSignature ? "Replace Signature" : "Upload Signature"}</span>
@@ -251,13 +251,13 @@ export default function LiveBrandingEditor({
                 </button>
               )}
             </div>
-            <label className="flex items-center gap-1.5 text-[11px] font-medium text-[#111318] cursor-pointer">
+            <label className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--black)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={settings.showSignatureOnInvoices !== false && Boolean(settings.signatureUrl)}
                 disabled={!settings.signatureUrl}
                 onChange={(e) => onUpdateDraft({ showSignatureOnInvoices: e.target.checked })}
-                className="rounded border-slate-300 text-indigo-600"
+                className="rounded border-slate-300 text-[var(--green-700)]"
               />
               <span>Show on Bill</span>
             </label>
@@ -268,7 +268,7 @@ export default function LiveBrandingEditor({
             <div>
               <div className="flex justify-between text-[11px] text-[#636674] mb-1">
                 <span>Width</span>
-                <span className="font-mono font-semibold text-[#111318]">{signatureWidth}px</span>
+                <span className="font-mono font-semibold text-[var(--black)]">{signatureWidth}px</span>
               </div>
               <input
                 type="range"
@@ -283,7 +283,7 @@ export default function LiveBrandingEditor({
             <div>
               <div className="flex justify-between text-[11px] text-[#636674] mb-1">
                 <span>Height</span>
-                <span className="font-mono font-semibold text-[#111318]">{signatureHeight}px</span>
+                <span className="font-mono font-semibold text-[var(--black)]">{signatureHeight}px</span>
               </div>
               <input
                 type="range"
@@ -302,7 +302,7 @@ export default function LiveBrandingEditor({
             <span className="block text-[10px] font-semibold text-[#636674] uppercase mb-1">
               Bottom-Right Box Position
             </span>
-            <div className="grid grid-cols-3 gap-1 bg-[#F6F6F8] p-0.5 rounded-lg">
+            <div className="grid grid-cols-3 gap-1 bg-[var(--white)] p-0.5 rounded-lg">
               {[
                 { value: "left", label: "Left" },
                 { value: "center", label: "Center" },
@@ -314,8 +314,8 @@ export default function LiveBrandingEditor({
                   onClick={() => onUpdateDraft({ signatureAlign: opt.value })}
                   className={`py-1 text-[11px] font-medium rounded-md transition cursor-pointer ${
                     (settings.signatureAlign || "right") === opt.value
-                      ? "bg-white text-indigo-600 shadow-2xs"
-                      : "text-[#636674] hover:text-[#111318]"
+                      ? "bg-white text-[var(--green-700)] shadow-2xs"
+                      : "text-[#636674] hover:text-[var(--black)]"
                   }`}
                 >
                   {opt.label}
@@ -334,7 +334,7 @@ export default function LiveBrandingEditor({
                 value={settings.authorizedPerson || ""}
                 onChange={(e) => onUpdateDraft({ authorizedPerson: e.target.value })}
                 placeholder="e.g. Rajesh Kumar"
-                className="w-full px-2.5 py-1.5 text-xs border border-[#E7E8EC] rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               />
             </div>
             <div>
@@ -346,7 +346,7 @@ export default function LiveBrandingEditor({
                 value={settings.signatoryLabel ?? "Authorized Signatory"}
                 onChange={(e) => onUpdateDraft({ signatoryLabel: e.target.value })}
                 placeholder="Authorized Signatory"
-                className="w-full px-2.5 py-1.5 text-xs border border-[#E7E8EC] rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                className="w-full px-2.5 py-1.5 text-xs border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               />
             </div>
           </div>
@@ -359,7 +359,7 @@ export default function LiveBrandingEditor({
           type="button"
           onClick={onResetDefaults}
           disabled={saving}
-          className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[#636674] hover:text-[#111318] hover:bg-white border border-[#E7E8EC] transition cursor-pointer flex items-center gap-1 disabled:opacity-50"
+          className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[#636674] hover:text-[var(--black)] hover:bg-white border border-[var(--border)] transition cursor-pointer flex items-center gap-1 disabled:opacity-50"
         >
           <RotateCcw size={12} />
           <span>Reset</span>
@@ -370,7 +370,7 @@ export default function LiveBrandingEditor({
             type="button"
             onClick={onCancel}
             disabled={saving}
-            className="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-[#636674] hover:text-[#111318] bg-white border border-[#E7E8EC] transition cursor-pointer flex items-center gap-1 disabled:opacity-50"
+            className="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-[#636674] hover:text-[var(--black)] bg-white border border-[var(--border)] transition cursor-pointer flex items-center gap-1 disabled:opacity-50"
           >
             <X size={12} />
             <span>Cancel</span>

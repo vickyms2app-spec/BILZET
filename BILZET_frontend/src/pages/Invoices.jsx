@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   Plus,
@@ -353,7 +353,7 @@ export default function Invoices() {
 
   const handleShareQuotation = (q, e) => {
     if (e) e.stopPropagation();
-    const text = `Quotation #${q.quotationNumber}\nCustomer: ${q.customerName || "Customer"}\nTotal Quoted: ₹${Number(q.grandTotal || 0).toFixed(2)}\nValidity: Valid until ${q.expiryDate ? q.expiryDate.split("T")[0] : "15 days"}`;
+    const text = `Quotation #${q.quotationNumber}\nCustomer: ${q.customerName || "Customer"}\nTotal Quoted: â‚¹${Number(q.grandTotal || 0).toFixed(2)}\nValidity: Valid until ${q.expiryDate ? q.expiryDate.split("T")[0] : "15 days"}`;
     if (navigator.share) {
       navigator.share({ title: `Quotation #${q.quotationNumber}`, text, url: window.location.href }).catch(() => {});
     } else {
@@ -369,13 +369,13 @@ export default function Invoices() {
 
   return (
     <div className="space-y-5 pb-12 fade-up">
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER WITH DOCUMENT TYPE SWITCHER
-      ══════════════════════════════════════════════════ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F6F6F8] p-5 sm:p-6 rounded-[28px] border border-[#E7E8EC] shadow-fintech">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
           <div
-            className="w-11 h-11 rounded-2xl bg-[#12151C] text-[#5BF07B] border border-[#202530] grid place-items-center shrink-0 shadow-2xs transition"
+            className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] grid place-items-center shrink-0 shadow-2xs transition"
           >
             {activeTab === "quotations" ? (
               <FileSpreadsheet size={20} />
@@ -385,11 +385,11 @@ export default function Invoices() {
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="page-title text-[#111318] font-heading font-bold">
+              <h1 className="page-title text-[var(--black)] font-heading font-bold">
                 {activeTab === "quotations" ? "Quotations & Proposals" : "Invoices & Sales History"}
               </h1>
               {activeTab === "quotations" ? (
-                <span className="badge font-mono bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC]">
+                <span className="badge font-mono bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]">
                   {filteredQuotations.length} {filteredQuotations.length === 1 ? "Quote" : "Quotes"}
                 </span>
               ) : (
@@ -398,7 +398,7 @@ export default function Invoices() {
                 </span>
               )}
             </div>
-            <p className="page-desc text-[#7C7F8A]">
+            <p className="page-desc text-[var(--text-secondary)]">
               {activeTab === "quotations"
                 ? "Manage customer cost proposals, track approvals, and convert accepted quotes into tax invoices"
                 : "Complete invoice lifecycle tracking, GST adjustments, partial payments & returns"}
@@ -415,13 +415,13 @@ export default function Invoices() {
               onClick={() => handleSwitchTab("invoices")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                 activeTab === "invoices"
-                  ? "bg-[#12151C] text-white shadow-xs"
-                  : "text-[#7C7F8A] hover:text-[#111318]"
+                  ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
               }`}
             >
-              <FileText size={13} className={activeTab === "invoices" ? "text-[#5BF07B]" : ""} />
+              <FileText size={13} className={activeTab === "invoices" ? "text-[var(--green-600)]" : ""} />
               <span>Invoices</span>
-              <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${activeTab === "invoices" ? "bg-white/20 text-white" : "bg-white text-[#7C7F8A]"}`}>
+              <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${activeTab === "invoices" ? "bg-white/20 text-white" : "bg-white text-[var(--text-secondary)]"}`}>
                 {safeInvoices.length}
               </span>
             </button>
@@ -431,13 +431,13 @@ export default function Invoices() {
               onClick={() => handleSwitchTab("quotations")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                 activeTab === "quotations"
-                  ? "bg-[#12151C] text-white shadow-xs"
-                  : "text-[#7C7F8A] hover:text-[#111318]"
+                  ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--black)]"
               }`}
             >
-              <FileSpreadsheet size={13} className={activeTab === "quotations" ? "text-[#5BF07B]" : ""} />
+              <FileSpreadsheet size={13} className={activeTab === "quotations" ? "text-[var(--green-600)]" : ""} />
               <span>Quotations</span>
-              <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${activeTab === "quotations" ? "bg-white/20 text-white" : "bg-white text-[#7C7F8A]"}`}>
+              <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${activeTab === "quotations" ? "bg-white/20 text-white" : "bg-white text-[var(--text-secondary)]"}`}>
                 {safeQuotations.length}
               </span>
             </button>
@@ -506,17 +506,17 @@ export default function Invoices() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DATE NAVIGATOR (DAY / MONTH / YEAR / RANGE)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <DateNavigator
         initialView="month"
         onChange={setDateFilter}
       />
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           FILTER & SEARCH TOOLBAR
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white">
         <SearchBar
           value={search}
@@ -591,11 +591,11 @@ export default function Invoices() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TABLE: INVOICES OR QUOTATIONS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "invoices" ? (
-        /* ── INVOICES TABLE ── */
+        /* â”€â”€ INVOICES TABLE â”€â”€ */
         <div className="card p-0 overflow-hidden bg-white">
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
@@ -663,11 +663,11 @@ export default function Invoices() {
                         onClick={() => handleOpenInvoice(inv)}
                       >
                         <td className="py-3.5 px-4">
-                          <span className="font-mono font-semibold text-[#111318] block hover:underline">
+                          <span className="font-mono font-semibold text-[var(--black)] block hover:underline">
                             {inv.invoiceNumber}
                           </span>
                           {inv.referenceQuotationNumber && (
-                            <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-[#111318] bg-[#FAFAFB] border border-[#E7E8EC] rounded-full px-2 py-0.2 mt-0.5" title="Generated from Quotation">
+                            <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-[var(--black)] bg-[var(--surface-soft)] border border-[var(--border)] rounded-full px-2 py-0.2 mt-0.5" title="Generated from Quotation">
                               From Quote #{inv.referenceQuotationNumber}
                             </span>
                           )}
@@ -709,7 +709,7 @@ export default function Invoices() {
                               isPaid
                                 ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                 : isPartial
-                                ? "bg-blue-50 text-blue-700 border border-blue-200"
+                                ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                                 : isPending
                                 ? "bg-amber-50 text-amber-700 border border-amber-200"
                                 : "bg-rose-50 text-rose-700 border border-rose-200"
@@ -720,7 +720,7 @@ export default function Invoices() {
                                 isPaid
                                   ? "bg-emerald-500"
                                   : isPartial
-                                  ? "bg-blue-500"
+                                  ? "bg-[var(--green-50)]0"
                                   : isPending
                                   ? "bg-amber-500"
                                   : "bg-rose-500"
@@ -741,21 +741,21 @@ export default function Invoices() {
                               Partial Ret.
                             </span>
                           ) : (
-                            <span className="text-[10px] text-slate-400 font-medium">—</span>
+                            <span className="text-[10px] text-slate-400 font-medium">â€”</span>
                           )}
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-mono text-slate-600">
-                          ₹{gstTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                          â‚¹{gstTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-bold text-slate-900 font-mono">
-                          ₹{netPayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                          â‚¹{netPayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-mono">
                           <span className={balanceDue > 0 ? "font-bold text-rose-600" : "text-slate-400"}>
-                            ₹{balanceDue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            â‚¹{balanceDue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </span>
                         </td>
 
@@ -802,7 +802,7 @@ export default function Invoices() {
           </div>
         </div>
       ) : (
-        /* ── QUOTATIONS TABLE ── */
+        /* â”€â”€ QUOTATIONS TABLE â”€â”€ */
         <div className="card p-0 overflow-hidden bg-white">
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
@@ -864,7 +864,7 @@ export default function Invoices() {
                           month: "short",
                           year: "numeric",
                         })
-                      : "—";
+                      : "â€”";
 
                     const validDate = q.expiryDate
                       ? new Date(q.expiryDate).toLocaleDateString("en-IN", {
@@ -924,7 +924,7 @@ export default function Invoices() {
                                 isAccepted
                                   ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                   : isSent
-                                  ? "bg-blue-50 text-blue-700 border border-blue-200"
+                                  ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                                   : isRejected
                                   ? "bg-rose-50 text-rose-700 border border-rose-200"
                                   : isExpired
@@ -937,7 +937,7 @@ export default function Invoices() {
                                   isAccepted
                                     ? "bg-emerald-500"
                                     : isSent
-                                    ? "bg-blue-500"
+                                    ? "bg-[var(--green-50)]0"
                                     : isRejected
                                     ? "bg-rose-500"
                                     : isExpired
@@ -963,22 +963,22 @@ export default function Invoices() {
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-mono text-slate-600">
-                          ₹{Number(q.taxTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                          â‚¹{Number(q.taxTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
                         <td className="py-3.5 px-4 text-right font-bold text-slate-900 font-mono">
-                          ₹{Number(q.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                          â‚¹{Number(q.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
 
                         {/* Linked Invoice status */}
                         <td className="py-3.5 px-4 text-center">
                           {isConverted ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40">
-                              <CheckCircle2 size={11} className="text-[#0E2A16]" />
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30">
+                              <CheckCircle2 size={11} className="text-[var(--green-800)]" />
                               <span>{convertedInvNum}</span>
                             </span>
                           ) : (
-                            <span className="text-[10px] text-[#7C7F8A] font-medium">Pending Conversion</span>
+                            <span className="text-[10px] text-[var(--text-secondary)] font-medium">Pending Conversion</span>
                           )}
                         </td>
 
@@ -989,7 +989,7 @@ export default function Invoices() {
                             <button
                               type="button"
                               onClick={(e) => handleConvertQuotation(q, e)}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-[11px] border border-blue-200 transition cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--green-50)] hover:bg-blue-100 text-[var(--green-800)] font-semibold text-[11px] border border-[var(--green-600)]/30 transition cursor-pointer"
                               title="Convert this quotation into an official Tax Invoice"
                             >
                               <ArrowRight size={12} />
@@ -1043,9 +1043,9 @@ export default function Invoices() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAX INVOICE / QUOTATION MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedInvoice && (
         <TaxInvoice
           invoice={selectedInvoice}
@@ -1055,9 +1055,9 @@ export default function Invoices() {
         />
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PRODUCT RETURN & CREDIT NOTE MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {returnModalInvoice && (
         <ReturnModal
           invoice={returnModalInvoice}
@@ -1069,15 +1069,15 @@ export default function Invoices() {
         />
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CA AUDIT TRAIL MODAL (IMMUTABLE DATABASE LOGS)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {auditModalInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs fade-up">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[85vh] overflow-y-auto">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 grid place-items-center">
+                <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] grid place-items-center">
                   <History size={20} />
                 </div>
                 <div>
@@ -1100,7 +1100,7 @@ export default function Invoices() {
             <div className="p-6 space-y-4">
               {loadingAudit ? (
                 <div className="py-8 text-center text-slate-400 flex items-center justify-center gap-2">
-                  <RefreshCw size={18} className="animate-spin text-indigo-600" />
+                  <RefreshCw size={18} className="animate-spin text-[var(--green-700)]" />
                   <span>Loading audit trail...</span>
                 </div>
               ) : auditLogs.length === 0 ? (
@@ -1114,7 +1114,7 @@ export default function Invoices() {
                     <div key={log.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-indigo-500" />
+                          <span className="w-2 h-2 rounded-full bg-[var(--green-50)]0" />
                           {log.action || d.eventType}
                         </span>
                         <span className="text-[11px] text-slate-400 font-mono">
@@ -1129,14 +1129,14 @@ export default function Invoices() {
                       {d.before && d.after && (
                         <div className="mt-2 p-2.5 bg-white border border-slate-200 rounded-lg text-[11px] font-mono space-y-1">
                           <div className="text-slate-500 font-bold uppercase text-[9px]">Financial Transition:</div>
-                          <div>Total: ₹{Number(d.before.grandTotal || 0).toFixed(0)} → ₹{Number(d.after.grandTotal || 0).toFixed(0)}</div>
-                          <div>Paid: ₹{Number(d.before.paidAmount || 0).toFixed(0)} → ₹{Number(d.after.paidAmount || 0).toFixed(0)}</div>
-                          <div>Due: ₹{Number(d.before.balanceDue || 0).toFixed(0)} → ₹{Number(d.after.balanceDue || 0).toFixed(0)}</div>
+                          <div>Total: â‚¹{Number(d.before.grandTotal || 0).toFixed(0)} â†’ â‚¹{Number(d.after.grandTotal || 0).toFixed(0)}</div>
+                          <div>Paid: â‚¹{Number(d.before.paidAmount || 0).toFixed(0)} â†’ â‚¹{Number(d.after.paidAmount || 0).toFixed(0)}</div>
+                          <div>Due: â‚¹{Number(d.before.balanceDue || 0).toFixed(0)} â†’ â‚¹{Number(d.after.balanceDue || 0).toFixed(0)}</div>
                         </div>
                       )}
                       {d.creditNoteNumber && (
                         <div className="text-purple-700 font-semibold text-[11px]">
-                          Issued Credit Note: #{d.creditNoteNumber} (GST Reversal: ₹{Number(d.gstAdjustment || 0).toFixed(2)})
+                          Issued Credit Note: #{d.creditNoteNumber} (GST Reversal: â‚¹{Number(d.gstAdjustment || 0).toFixed(2)})
                         </div>
                       )}
                     </div>

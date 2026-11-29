@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import {
   Clock,
   X,
@@ -86,22 +86,22 @@ export default function HeldBillsModal({
                 return (
                   <div
                     key={bill.id}
-                    className="p-4 rounded-2xl border border-[#E7E8EC] bg-white hover:border-[#12151C] shadow-fintech transition-all duration-200 space-y-3"
+                    className="p-4 rounded-2xl border border-[var(--border)] bg-white hover:border-[#12151C] shadow-fintech transition-all duration-200 space-y-3"
                   >
                     {/* Top Row: Bill No & Timestamp */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E8EC] pb-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-xs text-[#0E2A16] bg-[#DFFFE6] border border-[#5BF07B]/40 px-2 py-0.5 rounded-lg">
+                        <span className="font-bold text-xs text-[var(--green-800)] bg-[var(--green-100)] border border-[var(--green-600)]/30 px-2 py-0.5 rounded-lg">
                           #{bill.billNumber}
                         </span>
-                        <span className="text-[11px] text-[#7C7F8A]">
+                        <span className="text-[11px] text-[var(--text-secondary)]">
                           Held on {heldDate} at {heldTime}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-[#111318] font-mono">
-                          Total: ₹{Number(bill.grandTotal || 0).toLocaleString("en-IN")}
+                        <span className="text-xs font-bold text-[var(--black)] font-mono">
+                          Total: â‚¹{Number(bill.grandTotal || 0).toLocaleString("en-IN")}
                         </span>
                       </div>
                     </div>
@@ -109,37 +109,37 @@ export default function HeldBillsModal({
                     {/* Middle Row: Customer & Items summary */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                       <div className="space-y-1">
-                        <div className="flex items-center gap-1.5 font-semibold text-[#111318]">
-                          <User size={13} className="text-[#7C7F8A]" />
+                        <div className="flex items-center gap-1.5 font-semibold text-[var(--black)]">
+                          <User size={13} className="text-[var(--text-secondary)]" />
                           <span>{bill.customerName || "Walk-in Retail Customer"}</span>
                         </div>
                         {bill.mobileNumber && (
-                          <div className="flex items-center gap-1.5 text-[#7C7F8A] text-[11px]">
-                            <Phone size={12} className="text-[#7C7F8A]" />
+                          <div className="flex items-center gap-1.5 text-[var(--text-secondary)] text-[11px]">
+                            <Phone size={12} className="text-[var(--text-secondary)]" />
                             <span>{bill.mobileNumber}</span>
                           </div>
                         )}
                       </div>
 
                       <div className="space-y-1 sm:text-right">
-                        <div className="flex items-center sm:justify-end gap-1.5 text-[#111318] font-medium">
-                          <ShoppingBag size={13} className="text-[#7C7F8A]" />
+                        <div className="flex items-center sm:justify-end gap-1.5 text-[var(--black)] font-medium">
+                          <ShoppingBag size={13} className="text-[var(--text-secondary)]" />
                           <span>
                             {bill.items?.length || 0} line {bill.items?.length === 1 ? "item" : "items"}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#7C7F8A] truncate">
+                        <p className="text-[11px] text-[var(--text-secondary)] truncate">
                           {bill.items?.map((i) => `${i.name} (x${i.qty})`).join(", ")}
                         </p>
                       </div>
                     </div>
 
                     {/* Bottom Action Buttons */}
-                    <div className="pt-2 flex items-center justify-between border-t border-[#E7E8EC]">
+                    <div className="pt-2 flex items-center justify-between border-t border-[var(--border)]">
                       <button
                         type="button"
                         onClick={() => onDeleteHeldBill(bill.id)}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E5484D] hover:text-[#E5484D] hover:bg-[#FBD3D3] px-2.5 py-1 rounded-lg transition cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--red-600)] hover:text-[var(--red-600)] hover:bg-[var(--red-50)] px-2.5 py-1 rounded-lg transition cursor-pointer"
                       >
                         <Trash2 size={13} />
                         <span>Discard Bill</span>
@@ -148,9 +148,9 @@ export default function HeldBillsModal({
                       <button
                         type="button"
                         onClick={() => onResumeBill(bill)}
-                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#12151C] hover:bg-black text-white rounded-xl text-xs font-bold shadow-fintech transition active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[var(--green-700)] hover:bg-black text-white rounded-xl text-xs font-bold shadow-fintech transition active:scale-95 cursor-pointer"
                       >
-                        <Play size={13} fill="currentColor" className="text-[#5BF07B]" />
+                        <Play size={13} fill="currentColor" className="text-[var(--green-600)]" />
                         <span>Resume &amp; Settle</span>
                         <ArrowRight size={13} />
                       </button>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+﻿import { useState, useEffect, useCallback, useRef } from "react";
 import {
   MessageCircle,
   QrCode,
@@ -15,7 +15,7 @@ import { whatsappApi } from "../../api";
 
 const STATUS_META = {
   NOT_CONNECTED: { label: "Not Connected", badgeClass: "bg-slate-100 text-slate-700 border-slate-200" },
-  CONNECTING: { label: "Connecting", badgeClass: "bg-blue-50 text-blue-700 border-blue-200" },
+  CONNECTING: { label: "Connecting", badgeClass: "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30" },
   WAITING_FOR_QR: { label: "Waiting for QR Scan", badgeClass: "bg-amber-50 text-amber-800 border-amber-200" },
   CONNECTED: { label: "Connected", badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200" },
   RECONNECTING: { label: "Reconnecting", badgeClass: "bg-amber-50 text-amber-700 border-amber-200" },
@@ -70,7 +70,7 @@ export default function WhatsAppInvoiceModal({
       maximumFractionDigits: 2,
     });
     setCustomMessage(
-      `Hello,\n\nYour invoice from ${businessName} is ready.\n\nInvoice Number: ${invoiceNumber}\nAmount: ₹${formattedTotal}\n\nPlease find your invoice attached.\n\nThank you!\n\n${businessName}`
+      `Hello,\n\nYour invoice from ${businessName} is ready.\n\nInvoice Number: ${invoiceNumber}\nAmount: â‚¹${formattedTotal}\n\nPlease find your invoice attached.\n\nThank you!\n\n${businessName}`
     );
     setSendResult(null);
     setErrorMsg("");
@@ -283,7 +283,7 @@ export default function WhatsAppInvoiceModal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-black/50 backdrop-blur-xs">
-      <div className="relative w-full max-w-lg bg-white rounded-[24px] border border-[#E2E8F0] shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-lg bg-white rounded-[var(--radius-panel)] border border-[#E2E8F0] shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="px-5 py-4 bg-[#F4F9FF] border-b border-[#DCEAFE] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -329,7 +329,7 @@ export default function WhatsAppInvoiceModal({
 
           {loadingInit ? (
             <div className="py-10 flex flex-col items-center justify-center gap-2 text-xs text-slate-500">
-              <Loader2 size={22} className="animate-spin text-blue-600" />
+              <Loader2 size={22} className="animate-spin text-[var(--green-700)]" />
               <span>Checking WhatsApp session status...</span>
             </div>
           ) : !waState.connected ? (
@@ -371,7 +371,7 @@ export default function WhatsAppInvoiceModal({
                     </div>
                   ) : (
                     <div className="w-56 h-56 rounded-2xl bg-white border border-dashed border-slate-300 flex flex-col items-center justify-center gap-2 text-xs text-slate-500">
-                      <Loader2 size={22} className="animate-spin text-blue-600" />
+                      <Loader2 size={22} className="animate-spin text-[var(--green-700)]" />
                       <span>Generating pairing QR code...</span>
                     </div>
                   )}
@@ -380,7 +380,7 @@ export default function WhatsAppInvoiceModal({
                     <p className="text-[11px] text-slate-500 font-medium">
                       {secondsLeft > 0
                         ? `QR expires in ${secondsLeft}s`
-                        : "QR expired — click Regenerate QR below."}
+                        : "QR expired â€” click Regenerate QR below."}
                     </p>
                   )}
 
@@ -443,7 +443,7 @@ export default function WhatsAppInvoiceModal({
                 <div className="text-right">
                   <span className="text-[10px] font-semibold text-slate-500 uppercase block">Total</span>
                   <span className="font-mono font-bold text-[#0F2747]">
-                    ₹{grandTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    â‚¹{grandTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                 </div>
               </div>

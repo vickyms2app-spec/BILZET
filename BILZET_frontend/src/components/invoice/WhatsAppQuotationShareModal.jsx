@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+﻿import { useState, useRef, useEffect } from "react";
 import {
   X,
   MessageCircle,
@@ -113,7 +113,7 @@ export default function WhatsAppQuotationShareModal({
 
       // Professional Quotation Caption
       setCaption(
-        `Dear ${cName},\n\nPlease find attached our official Quotation #${qNum} from ${sName} for ₹${amountVal}.\n\n📅 Valid until: ${validityStr}\n\nThank you for considering our proposal. Please feel free to reach out to us if you have any questions or wish to proceed!`
+        `Dear ${cName},\n\nPlease find attached our official Quotation #${qNum} from ${sName} for â‚¹${amountVal}.\n\nðŸ“… Valid until: ${validityStr}\n\nThank you for considering our proposal. Please feel free to reach out to us if you have any questions or wish to proceed!`
       );
     }
   }, [isOpen, quotation, shopSettings]);
@@ -269,18 +269,18 @@ export default function WhatsAppQuotationShareModal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
-      <div className="bg-[#F6F6F8] rounded-[24px] max-w-5xl w-full max-h-[95vh] flex flex-col overflow-hidden shadow-2xl border border-[#E7E8EC] animate-in fade-in zoom-in-95 my-auto">
+      <div className="bg-[var(--white)] rounded-[var(--radius-panel)] max-w-5xl w-full max-h-[95vh] flex flex-col overflow-hidden shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95 my-auto">
         {/* Modal Header */}
-        <div className="bg-[#12151C] text-white px-5 sm:px-6 py-3.5 flex items-center justify-between shrink-0">
+        <div className="bg-[var(--green-700)] text-[var(--white)] px-5 sm:px-6 py-3.5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-[#5BF07B] flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-[var(--green-600)] flex items-center justify-center font-bold">
               <MessageCircle size={18} />
             </div>
             <div>
               <h3 className="text-sm font-bold text-white tracking-tight">
                 Send Quotation via WhatsApp (Document Attachment)
               </h3>
-              <p className="text-[11px] text-[#A9ABB5]">
+              <p className="text-[11px] text-[var(--text-muted)]">
                 Using active billing theme &middot; Official billing PDF
               </p>
             </div>
@@ -289,7 +289,7 @@ export default function WhatsAppQuotationShareModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#A9ABB5] hover:text-white transition cursor-pointer"
+            className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[var(--text-muted)] hover:text-white transition cursor-pointer"
             title="Close"
           >
             <X size={16} />
@@ -299,13 +299,13 @@ export default function WhatsAppQuotationShareModal({
         {/* Modal Main Content: Split View (Left: Quotation Document Preview, Right: WhatsApp Configuration) */}
         <div className="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 min-h-0">
           {/* Left Column: Live Master Document Preview (Col 7) */}
-          <div className="lg:col-span-7 bg-[#EAEBED] p-3 sm:p-5 overflow-y-auto flex flex-col border-b lg:border-b-0 lg:border-r border-[#E7E8EC]">
+          <div className="lg:col-span-7 bg-[#EAEBED] p-3 sm:p-5 overflow-y-auto flex flex-col border-b lg:border-b-0 lg:border-r border-[var(--border)]">
             <div className="flex items-center justify-between mb-2 px-1">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#111318]">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--black)]">
                 <FileText size={14} className="text-[#1E3A8A]" />
                 <span>Quotation Document Preview (Billing Template)</span>
               </div>
-              <span className="text-[10px] font-semibold text-[#0E2A16] bg-[#DFFFE6] px-2 py-0.5 rounded-full border border-[#5BF07B]/40">
+              <span className="text-[10px] font-semibold text-[var(--green-800)] bg-[var(--green-100)] px-2 py-0.5 rounded-full border border-[var(--green-600)]/30">
                 A4 Layout &middot; Heading: QUOTATION
               </span>
             </div>
@@ -313,7 +313,7 @@ export default function WhatsAppQuotationShareModal({
             {/* Live rendered TaxInvoice container with active Business Settings theme */}
             <div
               ref={invoiceContainerRef}
-              className="bg-white rounded-xl shadow-md border border-[#E7E8EC] overflow-x-auto p-1 sm:p-2"
+              className="bg-white rounded-xl shadow-md border border-[var(--border)] overflow-x-auto p-1 sm:p-2"
             >
               <TaxInvoice
                 invoice={normalizedQuotation}
@@ -328,29 +328,29 @@ export default function WhatsAppQuotationShareModal({
           <div className="lg:col-span-5 p-4 sm:p-6 bg-white flex flex-col justify-between space-y-4 overflow-y-auto">
             <div className="space-y-4">
               {/* Document Summary Pill */}
-              <div className="p-3 rounded-2xl bg-[#F6F6F8] border border-[#E7E8EC] space-y-2">
+              <div className="p-3 rounded-2xl bg-[var(--white)] border border-[var(--border)] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#111318]">
+                  <span className="text-xs font-bold text-[var(--black)]">
                     {normalizedQuotation.quotationNumber}
                   </span>
-                  <span className="font-mono font-bold text-xs text-[#0E2A16] bg-[#DFFFE6] px-2 py-0.5 rounded-full">
-                    ₹{Number(normalizedQuotation.grandTotal || normalizedQuotation.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                  <span className="font-mono font-bold text-xs text-[var(--green-800)] bg-[var(--green-100)] px-2 py-0.5 rounded-full">
+                    â‚¹{Number(normalizedQuotation.grandTotal || normalizedQuotation.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </span>
                 </div>
-                <div className="text-[11px] text-[#7C7F8A] flex items-center justify-between">
-                  <span>Customer: <strong className="text-[#111318]">{customerName}</strong></span>
-                  <span>Format: <strong className="text-[#111318]">PDF Document</strong></span>
+                <div className="text-[11px] text-[var(--text-secondary)] flex items-center justify-between">
+                  <span>Customer: <strong className="text-[var(--black)]">{customerName}</strong></span>
+                  <span>Format: <strong className="text-[var(--black)]">PDF Document</strong></span>
                 </div>
               </div>
 
               {/* Recipient Phone Input */}
               <div>
-                <label className="block text-xs font-bold text-[#111318] mb-1.5 flex items-center gap-1.5">
-                  <Phone size={13} className="text-[#7C7F8A]" />
+                <label className="block text-xs font-bold text-[var(--black)] mb-1.5 flex items-center gap-1.5">
+                  <Phone size={13} className="text-[var(--text-secondary)]" />
                   <span>Customer WhatsApp Number</span>
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-xs font-bold text-[#7C7F8A]">
+                  <span className="absolute left-3 top-2.5 text-xs font-bold text-[var(--text-secondary)]">
                     +91
                   </span>
                   <input
@@ -358,10 +358,10 @@ export default function WhatsAppQuotationShareModal({
                     placeholder="Enter 10-digit mobile number"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full pl-11 pr-3 py-2 text-xs bg-[#F6F6F8] border border-[#E7E8EC] rounded-xl outline-none focus:border-[#5BF07B] font-mono font-medium text-[#111318] transition"
+                    className="w-full pl-11 pr-3 py-2 text-xs bg-[var(--white)] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] font-mono font-medium text-[var(--black)] transition"
                   />
                 </div>
-                <p className="text-[10px] text-[#7C7F8A] mt-1">
+                <p className="text-[10px] text-[var(--text-secondary)] mt-1">
                   WhatsApp will open with this customer's chat directly.
                 </p>
               </div>
@@ -369,16 +369,16 @@ export default function WhatsAppQuotationShareModal({
               {/* Optional WhatsApp Caption Textarea */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-[#111318] flex items-center gap-1.5">
-                    <MessageCircle size={13} className="text-[#7C7F8A]" />
+                  <label className="text-xs font-bold text-[var(--black)] flex items-center gap-1.5">
+                    <MessageCircle size={13} className="text-[var(--text-secondary)]" />
                     <span>WhatsApp Message Caption (Optional)</span>
                   </label>
                   <button
                     type="button"
                     onClick={handleCopyCaption}
-                    className="text-[10px] font-semibold text-[#7C7F8A] hover:text-[#111318] flex items-center gap-1 cursor-pointer"
+                    className="text-[10px] font-semibold text-[var(--text-secondary)] hover:text-[var(--black)] flex items-center gap-1 cursor-pointer"
                   >
-                    {copiedCaption ? <Check size={11} className="text-[#5BF07B]" /> : <Copy size={11} />}
+                    {copiedCaption ? <Check size={11} className="text-[var(--green-600)]" /> : <Copy size={11} />}
                     <span>{copiedCaption ? "Copied" : "Copy text"}</span>
                   </button>
                 </div>
@@ -387,7 +387,7 @@ export default function WhatsAppQuotationShareModal({
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
                   placeholder="Enter message caption to accompany the quotation PDF..."
-                  className="w-full p-3 text-xs bg-[#F6F6F8] border border-[#E7E8EC] rounded-xl outline-none focus:border-[#5BF07B] text-[#111318] leading-relaxed resize-none font-medium transition"
+                  className="w-full p-3 text-xs bg-[var(--white)] border border-[var(--border)] rounded-xl outline-none focus:border-[#5BF07B] text-[var(--black)] leading-relaxed resize-none font-medium transition"
                 />
               </div>
 
@@ -396,14 +396,14 @@ export default function WhatsAppQuotationShareModal({
                 <div
                   className={`p-3 rounded-2xl text-xs flex items-start gap-2.5 border ${
                     statusFeedback.type === "success"
-                      ? "bg-[#DFFFE6] text-[#0E2A16] border-[#5BF07B]/40"
-                      : "bg-rose-50 text-[#E5484D] border-rose-200"
+                      ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
+                      : "bg-rose-50 text-[var(--red-600)] border-rose-200"
                   }`}
                 >
                   {statusFeedback.type === "success" ? (
-                    <CheckCircle2 size={16} className="text-[#0E2A16] shrink-0 mt-0.5" />
+                    <CheckCircle2 size={16} className="text-[var(--green-800)] shrink-0 mt-0.5" />
                   ) : (
-                    <AlertCircle size={16} className="text-[#E5484D] shrink-0 mt-0.5" />
+                    <AlertCircle size={16} className="text-[var(--red-600)] shrink-0 mt-0.5" />
                   )}
                   <p className="flex-1 leading-snug font-medium">{statusFeedback.message}</p>
                 </div>
@@ -411,7 +411,7 @@ export default function WhatsAppQuotationShareModal({
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-3 border-t border-[#E7E8EC] space-y-2">
+            <div className="pt-3 border-t border-[var(--border)] space-y-2">
               {/* Primary Send via WhatsApp Button */}
               <button
                 type="button"
@@ -438,9 +438,9 @@ export default function WhatsAppQuotationShareModal({
                   type="button"
                   onClick={handleDownloadOnly}
                   disabled={generatingPdf}
-                  className="flex-1 py-2 px-3 rounded-xl border border-[#E7E8EC] bg-white hover:bg-[#F6F6F8] text-[#111318] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2 px-3 rounded-xl border border-[var(--border)] bg-white hover:bg-[var(--white)] text-[var(--black)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
                 >
-                  <Download size={14} className="text-[#7C7F8A]" />
+                  <Download size={14} className="text-[var(--text-secondary)]" />
                   <span>Download PDF Only</span>
                 </button>
 
@@ -448,7 +448,7 @@ export default function WhatsAppQuotationShareModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="py-2 px-4 rounded-xl border border-[#E7E8EC] bg-[#F6F6F8] hover:bg-[#EDEDEF] text-[#7C7F8A] hover:text-[#111318] text-xs font-semibold transition cursor-pointer"
+                  className="py-2 px-4 rounded-xl border border-[var(--border)] bg-[var(--white)] hover:bg-[#EDEDEF] text-[var(--text-secondary)] hover:text-[var(--black)] text-xs font-semibold transition cursor-pointer"
                 >
                   Close
                 </button>
