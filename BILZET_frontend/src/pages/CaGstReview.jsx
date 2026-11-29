@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+﻿import { useState, useEffect, useMemo, useCallback } from "react";
 import {
   Building2,
   Calendar,
@@ -144,9 +144,9 @@ export default function CaGstReview({
     loadGstData();
   }, [loadGstData]);
 
-  // ════════════════════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // 4 SUMMARY CARDS CALCULATION (From actual records)
-  // ════════════════════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   const summaryMetrics = useMemo(() => {
     const m = financialSummary?.metrics || {};
 
@@ -313,8 +313,8 @@ export default function CaGstReview({
         variance: 0,
         status: "MATCHED",
         notes: summaryMetrics.itcCreditCarryForward > 0
-          ? `Excess ITC of ₹${summaryMetrics.itcCreditCarryForward.toFixed(2)} carried forward to next period.`
-          : `Cash ledger payment required: ₹${summaryMetrics.netGstPayable.toFixed(2)}.`,
+          ? `Excess ITC of â‚¹${summaryMetrics.itcCreditCarryForward.toFixed(2)} carried forward to next period.`
+          : `Cash ledger payment required: â‚¹${summaryMetrics.netGstPayable.toFixed(2)}.`,
       },
       {
         id: "REC-04",
@@ -374,9 +374,9 @@ export default function CaGstReview({
 
   return (
     <div className="space-y-6">
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP SECTION: Client, GSTIN, FY, Period, Status & Actions
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Client & Period Controls */}
@@ -461,12 +461,12 @@ export default function CaGstReview({
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${
                   returnStatus === "READY_FOR_REVIEW"
                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-blue-50 text-blue-700 border border-blue-200"
+                    : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                 }`}
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    returnStatus === "READY_FOR_REVIEW" ? "bg-emerald-500" : "bg-blue-500"
+                    returnStatus === "READY_FOR_REVIEW" ? "bg-emerald-500" : "bg-[var(--green-50)]0"
                   }`}
                 />
                 {returnStatus === "READY_FOR_REVIEW" ? "Ready for Review" : "Draft Return"}
@@ -479,10 +479,10 @@ export default function CaGstReview({
             {/* Exceptions Inbox */}
             <button
               onClick={() => onNavigateTab("exceptions")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-[var(--green-600)]/30 bg-[var(--green-50)] text-[var(--green-800)] hover:bg-blue-100 transition shadow-2xs"
               title="Open CA Exceptions Inbox"
             >
-              <AlertTriangle size={14} className="text-blue-600" />
+              <AlertTriangle size={14} className="text-[var(--green-700)]" />
               <span>Exceptions Inbox</span>
             </button>
 
@@ -517,7 +517,7 @@ export default function CaGstReview({
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-xs ${
                 returnStatus === "READY_FOR_REVIEW"
                   ? "bg-slate-900 text-white hover:bg-slate-800"
-                  : "bg-blue-600 text-white hover:bg-blue-700"
+                  : "bg-[var(--green-700)] text-white hover:bg-[var(--green-800)]"
               }`}
             >
               <CheckCircle2 size={14} />
@@ -530,7 +530,7 @@ export default function CaGstReview({
               title="Reload GST Data"
               className="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition"
             >
-              <RefreshCw size={15} className={loading ? "animate-spin text-blue-600" : ""} />
+              <RefreshCw size={15} className={loading ? "animate-spin text-[var(--green-700)]" : ""} />
             </button>
           </div>
         </div>
@@ -548,9 +548,9 @@ export default function CaGstReview({
         )}
       </div>
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           FOUR SUMMARY CARDS ONLY (Section 1 Requirement)
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Sales Taxable Value */}
         <div className="bg-white p-4.5 rounded-2xl border border-slate-200/90 shadow-xs">
@@ -561,7 +561,7 @@ export default function CaGstReview({
             <FileText size={16} className="text-slate-400" />
           </div>
           <div className="text-2xl font-black text-slate-900 mt-2 font-mono">
-            ₹{summaryMetrics.salesTaxableValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+            â‚¹{summaryMetrics.salesTaxableValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
           <span className="text-[11px] text-slate-500 mt-1 block">
             Net of {creditNotes.length} credit notes
@@ -569,17 +569,17 @@ export default function CaGstReview({
         </div>
 
         {/* Card 2: Output GST */}
-        <div className="bg-white p-4.5 rounded-2xl border border-blue-200/80 bg-blue-50/20 shadow-xs">
-          <div className="flex items-center justify-between text-blue-700">
+        <div className="bg-white p-4.5 rounded-2xl border border-[var(--green-600)]/30/80 bg-[var(--green-50)]/20 shadow-xs">
+          <div className="flex items-center justify-between text-[var(--green-800)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               2. Output GST
             </span>
-            <Percent size={16} className="text-blue-600" />
+            <Percent size={16} className="text-[var(--green-700)]" />
           </div>
-          <div className="text-2xl font-black text-blue-700 mt-2 font-mono">
-            ₹{summaryMetrics.outputGst.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+          <div className="text-2xl font-black text-[var(--green-800)] mt-2 font-mono">
+            â‚¹{summaryMetrics.outputGst.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
-          <span className="text-[11px] text-blue-600/80 mt-1 block">
+          <span className="text-[11px] text-[var(--green-700)]/80 mt-1 block">
             CGST + SGST + IGST liability
           </span>
         </div>
@@ -593,7 +593,7 @@ export default function CaGstReview({
             <ShoppingBag size={16} className="text-emerald-600" />
           </div>
           <div className="text-2xl font-black text-emerald-700 mt-2 font-mono">
-            ₹{summaryMetrics.eligibleItc.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+            â‚¹{summaryMetrics.eligibleItc.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
           <span className="text-[11px] text-emerald-600/80 mt-1 block">
             From {purchases.length} verified purchases
@@ -601,30 +601,30 @@ export default function CaGstReview({
         </div>
 
         {/* Card 4: Net GST Payable */}
-        <div className="bg-white p-4.5 rounded-2xl border border-indigo-200/80 bg-indigo-50/20 shadow-xs">
+        <div className="bg-white p-4.5 rounded-2xl border border-indigo-200/80 bg-[var(--green-50)]/20 shadow-xs">
           <div className="flex items-center justify-between text-indigo-700">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               4. Net GST Payable
             </span>
-            <Scale size={16} className="text-indigo-600" />
+            <Scale size={16} className="text-[var(--green-700)]" />
           </div>
           <div className="text-2xl font-black text-indigo-700 mt-2 font-mono">
-            ₹{summaryMetrics.netGstPayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+            â‚¹{summaryMetrics.netGstPayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
-          <span className="text-[11px] text-indigo-600/80 mt-1 block">
+          <span className="text-[11px] text-[var(--green-700)]/80 mt-1 block">
             {summaryMetrics.itcCreditCarryForward > 0
-              ? `Surplus ITC: ₹${summaryMetrics.itcCreditCarryForward.toFixed(0)} C/F`
+              ? `Surplus ITC: â‚¹${summaryMetrics.itcCreditCarryForward.toFixed(0)} C/F`
               : "Payable in cash ledger"}
           </span>
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════════════
-          MAIN CONTENT — ONLY 3 TABS (Section 1 Requirement)
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          MAIN CONTENT â€” ONLY 3 TABS (Section 1 Requirement)
           1. Sales
           2. Purchases & ITC
           3. Reconciliation
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
         {/* Tab Navigation Header */}
         <div className="flex items-center border-b border-slate-200 px-4 bg-slate-50/60">
@@ -632,7 +632,7 @@ export default function CaGstReview({
             onClick={() => setActiveTab("sales")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "sales"
-                ? "border-blue-600 text-blue-700 bg-white"
+                ? "border-blue-600 text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -644,7 +644,7 @@ export default function CaGstReview({
             onClick={() => setActiveTab("purchases")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "purchases"
-                ? "border-blue-600 text-blue-700 bg-white"
+                ? "border-blue-600 text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -656,7 +656,7 @@ export default function CaGstReview({
             onClick={() => setActiveTab("reconciliation")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "reconciliation"
-                ? "border-blue-600 text-blue-700 bg-white"
+                ? "border-blue-600 text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -665,9 +665,9 @@ export default function CaGstReview({
           </button>
         </div>
 
-        {/* ────────────────────────────────────────────────────────
+        {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             TAB 1: SALES
-        ──────────────────────────────────────────────────────── */}
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         {activeTab === "sales" && (
           <div className="p-4 sm:p-5 space-y-4">
             {/* Filters & Search */}
@@ -751,7 +751,7 @@ export default function CaGstReview({
                               {inv.customer?.name || "Cash Customer"}
                             </div>
                             {inv.customer?.gstin && (
-                              <div className="font-mono text-[10px] text-blue-600">
+                              <div className="font-mono text-[10px] text-[var(--green-700)]">
                                 {inv.customer.gstin}
                               </div>
                             )}
@@ -760,7 +760,7 @@ export default function CaGstReview({
                             <span
                               className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                 isB2B
-                                  ? "bg-blue-100 text-blue-700"
+                                  ? "bg-blue-100 text-[var(--green-800)]"
                                   : "bg-slate-100 text-slate-700"
                               }`}
                             >
@@ -768,13 +768,13 @@ export default function CaGstReview({
                             </span>
                           </td>
                           <td className="py-3 px-4 text-right font-mono text-slate-800">
-                            ₹{taxable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            â‚¹{taxable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono text-blue-600 font-bold">
-                            ₹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                          <td className="py-3 px-4 text-right font-mono text-[var(--green-700)] font-bold">
+                            â‚¹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">
-                            ₹{Number(inv.grandTotal).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            â‚¹{Number(inv.grandTotal).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-center">
                             <span
@@ -792,7 +792,7 @@ export default function CaGstReview({
                           <td className="py-3 px-4 text-center">
                             <button
                               onClick={() => setSelectedInvoice(inv)}
-                              className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-blue-600 transition"
+                              className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[var(--green-700)] transition"
                               title="View Invoice Details"
                             >
                               <Eye size={15} />
@@ -815,7 +815,7 @@ export default function CaGstReview({
                     Credit Notes &amp; Returns Adjusted ({creditNotes.length})
                   </h4>
                   <span className="text-xs text-purple-700 font-bold font-mono">
-                    Total Adjusted: -₹
+                    Total Adjusted: -â‚¹
                     {Number(financialSummary?.metrics?.totalReturnsAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </span>
                 </div>
@@ -834,13 +834,13 @@ export default function CaGstReview({
                       {creditNotes.map((cn) => (
                         <tr key={cn.id}>
                           <td className="py-2 px-4 font-bold text-purple-900">{cn.creditNoteNumber}</td>
-                          <td className="py-2 px-4 text-slate-600">{cn.originalInvoiceNumber || "—"}</td>
+                          <td className="py-2 px-4 text-slate-600">{cn.originalInvoiceNumber || "â€”"}</td>
                           <td className="py-2 px-4 text-slate-600 font-sans">{cn.reason || "Sales Return"}</td>
                           <td className="py-2 px-4 text-right text-slate-800">
-                            -₹{Number(cn.amount || 0).toFixed(2)}
+                            -â‚¹{Number(cn.amount || 0).toFixed(2)}
                           </td>
                           <td className="py-2 px-4 text-right text-purple-700 font-bold">
-                            -₹{Number(cn.taxAmount || 0).toFixed(2)}
+                            -â‚¹{Number(cn.taxAmount || 0).toFixed(2)}
                           </td>
                         </tr>
                       ))}
@@ -852,9 +852,9 @@ export default function CaGstReview({
           </div>
         )}
 
-        {/* ────────────────────────────────────────────────────────
+        {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             TAB 2: PURCHASES & ITC
-        ──────────────────────────────────────────────────────── */}
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         {activeTab === "purchases" && (
           <div className="p-4 sm:p-5 space-y-4">
             {/* Filter and Search */}
@@ -934,19 +934,19 @@ export default function CaGstReview({
                           <td className="py-3 px-4">
                             <div className="font-semibold text-slate-800">{p.supplierName}</div>
                             {p.supplierGstin ? (
-                              <div className="font-mono text-[10px] text-blue-600">{p.supplierGstin}</div>
+                              <div className="font-mono text-[10px] text-[var(--green-700)]">{p.supplierGstin}</div>
                             ) : (
                               <div className="text-[10px] text-rose-500 font-bold">Missing Supplier GSTIN</div>
                             )}
                           </td>
                           <td className="py-3 px-4 text-right font-mono text-slate-800">
-                            ₹{Number(p.subtotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            â‚¹{Number(p.subtotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-right font-mono font-bold text-emerald-600">
-                            ₹{itcAmount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            â‚¹{itcAmount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">
-                            ₹{Number(p.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            â‚¹{Number(p.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3 px-4 text-center">
                             <span
@@ -962,7 +962,7 @@ export default function CaGstReview({
                           <td className="py-3 px-4 text-center">
                             <button
                               onClick={() => setSelectedPurchase(p)}
-                              className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-blue-600 transition"
+                              className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[var(--green-700)] transition"
                               title="View Purchase Details"
                             >
                               <Eye size={15} />
@@ -978,9 +978,9 @@ export default function CaGstReview({
           </div>
         )}
 
-        {/* ────────────────────────────────────────────────────────
+        {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             TAB 3: RECONCILIATION
-        ──────────────────────────────────────────────────────── */}
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         {activeTab === "reconciliation" && (
           <div className="p-4 sm:p-5 space-y-4">
             <div className="overflow-x-auto rounded-xl border border-slate-200">
@@ -1006,10 +1006,10 @@ export default function CaGstReview({
                         {rec.description}
                       </td>
                       <td className="py-3 px-4 text-right font-mono text-slate-800">
-                        ₹{rec.bookValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        â‚¹{rec.bookValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4 text-right font-mono text-slate-800">
-                        ₹{rec.gstValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        â‚¹{rec.gstValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4 text-right font-mono font-bold">
                         {rec.variance === 0 ? (
@@ -1048,16 +1048,16 @@ export default function CaGstReview({
         )}
       </div>
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DETAIL VIEW: INVOICE DRAWER
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
             <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div>
                 <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <FileText size={18} className="text-blue-600" />
+                  <FileText size={18} className="text-[var(--green-700)]" />
                   Invoice {selectedInvoice.invoiceNumber}
                 </h3>
                 <span className="text-xs text-slate-500">
@@ -1078,7 +1078,7 @@ export default function CaGstReview({
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">Customer</span>
                   <strong className="text-slate-800 text-sm">{selectedInvoice.customer?.name || "Walk-in Buyer"}</strong>
                   {selectedInvoice.customer?.gstin && (
-                    <div className="font-mono text-blue-600 mt-0.5">{selectedInvoice.customer.gstin}</div>
+                    <div className="font-mono text-[var(--green-700)] mt-0.5">{selectedInvoice.customer.gstin}</div>
                   )}
                 </div>
                 <div>
@@ -1101,10 +1101,10 @@ export default function CaGstReview({
                       <tr>
                         <th className="py-2 px-3">Item</th>
                         <th className="py-2 px-3 text-right">Qty</th>
-                        <th className="py-2 px-3 text-right">Rate (₹)</th>
+                        <th className="py-2 px-3 text-right">Rate (â‚¹)</th>
                         <th className="py-2 px-3 text-right">GST %</th>
-                        <th className="py-2 px-3 text-right">Tax (₹)</th>
-                        <th className="py-2 px-3 text-right">Total (₹)</th>
+                        <th className="py-2 px-3 text-right">Tax (â‚¹)</th>
+                        <th className="py-2 px-3 text-right">Total (â‚¹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -1115,7 +1115,7 @@ export default function CaGstReview({
                           </td>
                           <td className="py-2 px-3 text-right">{it.quantity}</td>
                           <td className="py-2 px-3 text-right">{Number(it.rate || it.unitPrice || 0).toFixed(2)}</td>
-                          <td className="py-2 px-3 text-right text-blue-600 font-bold">{it.gstRate || it.taxRate || 0}%</td>
+                          <td className="py-2 px-3 text-right text-[var(--green-700)] font-bold">{it.gstRate || it.taxRate || 0}%</td>
                           <td className="py-2 px-3 text-right">{Number(it.taxAmount || 0).toFixed(2)}</td>
                           <td className="py-2 px-3 text-right font-bold text-slate-900">{Number(it.total || 0).toFixed(2)}</td>
                         </tr>
@@ -1129,15 +1129,15 @@ export default function CaGstReview({
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 font-mono text-xs">
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal Taxable:</span>
-                  <strong>₹{Number(selectedInvoice.subtotal || 0).toFixed(2)}</strong>
+                  <strong>â‚¹{Number(selectedInvoice.subtotal || 0).toFixed(2)}</strong>
                 </div>
-                <div className="flex justify-between text-blue-600">
+                <div className="flex justify-between text-[var(--green-700)]">
                   <span>Total GST:</span>
-                  <strong>₹{Number(selectedInvoice.taxTotal || 0).toFixed(2)}</strong>
+                  <strong>â‚¹{Number(selectedInvoice.taxTotal || 0).toFixed(2)}</strong>
                 </div>
                 <div className="flex justify-between text-slate-900 font-bold text-sm pt-1.5 border-t border-slate-200">
                   <span>Grand Total:</span>
-                  <strong>₹{Number(selectedInvoice.grandTotal || 0).toFixed(2)}</strong>
+                  <strong>â‚¹{Number(selectedInvoice.grandTotal || 0).toFixed(2)}</strong>
                 </div>
               </div>
             </div>
@@ -1151,9 +1151,9 @@ export default function CaGstReview({
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DETAIL VIEW: PURCHASE DRAWER
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedPurchase && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
@@ -1183,7 +1183,7 @@ export default function CaGstReview({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Supplier GSTIN:</span>
-                  <strong className="font-mono text-blue-600">{selectedPurchase.supplierGstin || "Not Provided"}</strong>
+                  <strong className="font-mono text-[var(--green-700)]">{selectedPurchase.supplierGstin || "Not Provided"}</strong>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">ITC Eligibility:</span>
@@ -1196,15 +1196,15 @@ export default function CaGstReview({
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 font-mono text-xs">
                 <div className="flex justify-between text-slate-600">
                   <span>Taxable Subtotal:</span>
-                  <strong>₹{Number(selectedPurchase.subtotal || 0).toFixed(2)}</strong>
+                  <strong>â‚¹{Number(selectedPurchase.subtotal || 0).toFixed(2)}</strong>
                 </div>
                 <div className="flex justify-between text-emerald-600 font-bold">
                   <span>Input Tax Credit (ITC):</span>
-                  <strong>₹{Number(selectedPurchase.taxTotal || 0).toFixed(2)}</strong>
+                  <strong>â‚¹{Number(selectedPurchase.taxTotal || 0).toFixed(2)}</strong>
                 </div>
                 <div className="flex justify-between text-slate-900 font-bold text-sm pt-1.5 border-t border-slate-200">
                   <span>Total Bill Amount:</span>
-                  <strong>₹{Number(selectedPurchase.grandTotal || 0).toFixed(2)}</strong>
+                  <strong>â‚¹{Number(selectedPurchase.grandTotal || 0).toFixed(2)}</strong>
                 </div>
               </div>
             </div>
@@ -1218,15 +1218,15 @@ export default function CaGstReview({
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DETAIL VIEW: RECONCILIATION NOTES
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedReconcileItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg p-6 space-y-4 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <Scale size={16} className="text-blue-600" />
+                <Scale size={16} className="text-[var(--green-700)]" />
                 {selectedReconcileItem.area}
               </h3>
               <button onClick={() => setSelectedReconcileItem(null)}>
@@ -1239,18 +1239,18 @@ export default function CaGstReview({
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5 font-mono">
                 <div className="flex justify-between">
                   <span>Internal Books:</span>
-                  <strong>₹{selectedReconcileItem.bookValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
+                  <strong>â‚¹{selectedReconcileItem.bookValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
                 </div>
                 <div className="flex justify-between">
                   <span>Return Value:</span>
-                  <strong>₹{selectedReconcileItem.gstValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
+                  <strong>â‚¹{selectedReconcileItem.gstValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
                 </div>
-                <div className="flex justify-between text-blue-600 font-bold">
+                <div className="flex justify-between text-[var(--green-700)] font-bold">
                   <span>Auditor Status:</span>
                   <span>{selectedReconcileItem.status}</span>
                 </div>
               </div>
-              <div className="p-3 bg-blue-50/50 rounded-xl text-blue-900 text-xs font-medium">
+              <div className="p-3 bg-[var(--green-50)]/50 rounded-xl text-blue-900 text-xs font-medium">
                 {selectedReconcileItem.notes}
               </div>
             </div>
@@ -1264,9 +1264,9 @@ export default function CaGstReview({
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PRIMARY ACTION MODAL: REVIEW ERRORS
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {errorsModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
@@ -1313,7 +1313,7 @@ export default function CaGstReview({
                     <div className="text-slate-700 font-medium">{err.message}</div>
                     <div className="flex justify-between text-[11px] text-slate-500 pt-1 border-t border-amber-100">
                       <span>Party: {err.party}</span>
-                      <span className="font-mono font-bold text-slate-700">₹{Number(err.amount).toFixed(2)}</span>
+                      <span className="font-mono font-bold text-slate-700">â‚¹{Number(err.amount).toFixed(2)}</span>
                     </div>
                   </div>
                 ))

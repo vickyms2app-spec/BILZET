@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import {
   Coins,
   Share2,
@@ -146,7 +146,7 @@ export default function CaReferral() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Join BILZET — Smart GST Billing & POS",
+          title: "Join BILZET â€” Smart GST Billing & POS",
           text: `Use my Chartered Accountant referral code ${dashboardData.profile.referralCode} to sign up on BILZET for your store billing and compliance.`,
           url: dashboardData.profile.referralLink,
         });
@@ -167,7 +167,7 @@ export default function CaReferral() {
     const requested = Number(redeemCoins);
 
     if (isNaN(requested) || requested < minAllowed) {
-      setRedeemError(`Minimum redemption request is ${minAllowed} coins (₹${minAllowed}).`);
+      setRedeemError(`Minimum redemption request is ${minAllowed} coins (â‚¹${minAllowed}).`);
       return;
     }
 
@@ -230,7 +230,7 @@ export default function CaReferral() {
     return (
       <div className="min-h-[500px] flex flex-col items-center justify-center p-8 text-center">
         <div className="w-10 h-10 border-4 border-blue-600/20 border-t-blue-600 rounded-full animate-spin mb-4" />
-        <p className="text-sm font-semibold text-slate-700">Loading Refer & Earn Workspace…</p>
+        <p className="text-sm font-semibold text-slate-700">Loading Refer & Earn Workspaceâ€¦</p>
         <p className="text-xs text-slate-400 mt-1">Verifying Chartered Accountant credentials</p>
       </div>
     );
@@ -262,17 +262,17 @@ export default function CaReferral() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 py-6 font-['Plus_Jakarta_Sans',sans-serif]">
       {/* Header Banner */}
-      <div className="relative overflow-hidden bg-[#12151C] rounded-[28px] p-6 sm:p-8 text-white shadow-fintech border border-white/10">
+      <div className="relative overflow-hidden bg-[var(--green-700)] rounded-[28px] p-6 sm:p-8 text-white shadow-fintech border border-white/10">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#5BF07B] text-xs font-bold tracking-wide uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[var(--green-600)] text-xs font-bold tracking-wide uppercase">
               <ShieldCheck size={14} /> CA Partner Exclusivity
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-heading">
               Refer &amp; Earn for Chartered Accountants
             </h1>
             <p className="text-sm text-white/70 leading-relaxed">
-              Earn <span className="font-bold text-[#5BF07B]">100 coins (₹100)</span> for every merchant business that signs up with your referral code and activates their first paid subscription.
+              Earn <span className="font-bold text-[var(--green-600)]">100 coins (â‚¹100)</span> for every merchant business that signs up with your referral code and activates their first paid subscription.
             </p>
           </div>
 
@@ -282,7 +282,7 @@ export default function CaReferral() {
               disabled={!canRedeem}
               className={`px-5 py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition shadow-fintech ${
                 canRedeem
-                  ? "bg-[#5BF07B] hover:bg-[#4de66e] text-[#0E2A16] cursor-pointer"
+                  ? "bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] cursor-pointer"
                   : "bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed"
               }`}
             >
@@ -308,7 +308,7 @@ export default function CaReferral() {
             <span className="text-xs font-bold text-amber-600">coins</span>
           </div>
           <span className="text-[11px] font-semibold text-emerald-600 block mt-1">
-            = ₹{profile.rupeeEquivalent || 0}
+            = â‚¹{profile.rupeeEquivalent || 0}
           </span>
         </div>
 
@@ -320,7 +320,7 @@ export default function CaReferral() {
             <span className="text-xs font-bold text-slate-400">coins</span>
           </div>
           <span className="text-[11px] text-slate-500 block mt-1">
-            ₹{profile.totalCoinsEarned || 0} generated
+            â‚¹{profile.totalCoinsEarned || 0} generated
           </span>
         </div>
 
@@ -328,7 +328,7 @@ export default function CaReferral() {
         <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
           <span className="text-xs font-semibold text-slate-500 block mb-1">Pending Review</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-black text-indigo-600">{profile.reservedCoins || 0}</span>
+            <span className="text-2xl font-black text-[var(--green-700)]">{profile.reservedCoins || 0}</span>
             <span className="text-xs font-bold text-indigo-400">coins</span>
           </div>
           <span className="text-[11px] text-indigo-500 block mt-1">Reserved for payout</span>
@@ -344,11 +344,11 @@ export default function CaReferral() {
           <span className="text-[11px] text-slate-500 block mt-1">Paid to account</span>
         </div>
 
-        {/* Total Payouts ₹ */}
+        {/* Total Payouts â‚¹ */}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
           <span className="text-xs font-semibold text-slate-500 block mb-1">Payout Completed</span>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black text-emerald-600">₹{profile.totalPayoutRupees || 0}</span>
+            <span className="text-2xl font-black text-emerald-600">â‚¹{profile.totalPayoutRupees || 0}</span>
           </div>
           <span className="text-[11px] text-emerald-600 block mt-1">Direct Bank / UPI</span>
         </div>
@@ -357,10 +357,10 @@ export default function CaReferral() {
         <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
           <span className="text-xs font-semibold text-slate-500 block mb-1">Subscribed Stores</span>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black text-blue-600">{stats.eligibleReferrals || 0}</span>
+            <span className="text-2xl font-black text-[var(--green-700)]">{stats.eligibleReferrals || 0}</span>
             <span className="text-xs text-slate-400">/ {stats.totalReferrals || 0} total</span>
           </div>
-          <span className="text-[11px] text-blue-600 block mt-1">
+          <span className="text-[11px] text-[var(--green-700)] block mt-1">
             {stats.pendingReferrals || 0} awaiting payment
           </span>
         </div>
@@ -371,7 +371,7 @@ export default function CaReferral() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-xl">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
+              <span className="p-1.5 rounded-lg bg-[var(--green-50)] text-[var(--green-700)]">
                 <Share2 size={18} />
               </span>
               <h2 className="text-base font-bold text-slate-900">Your Unique Referral Link &amp; Code</h2>
@@ -403,7 +403,7 @@ export default function CaReferral() {
             <div className="flex items-center gap-2">
               <button
                 onClick={handleCopyLink}
-                className="flex-1 sm:flex-initial px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
+                className="flex-1 sm:flex-initial px-4 py-2.5 bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
               >
                 {copiedLink ? <Check size={14} /> : <Copy size={14} />}
                 {copiedLink ? "Link Copied!" : "Copy Link"}
@@ -438,13 +438,13 @@ export default function CaReferral() {
               onClick={() => setActiveTab("referrals")}
               className={`pb-3 text-xs font-bold transition flex items-center gap-2 border-b-2 cursor-pointer ${
                 activeTab === "referrals"
-                  ? "border-blue-600 text-blue-600"
+                  ? "border-blue-600 text-[var(--green-700)]"
                   : "border-transparent text-slate-500 hover:text-slate-800"
               }`}
             >
               Referred Businesses
               <span className={`px-2 py-0.5 rounded-full text-[10px] ${
-                activeTab === "referrals" ? "bg-blue-50 text-blue-700 font-extrabold" : "bg-slate-100 text-slate-600"
+                activeTab === "referrals" ? "bg-[var(--green-50)] text-[var(--green-800)] font-extrabold" : "bg-slate-100 text-slate-600"
               }`}>
                 {referralPagination?.total || referrals.length}
               </span>
@@ -454,13 +454,13 @@ export default function CaReferral() {
               onClick={() => setActiveTab("payouts")}
               className={`pb-3 text-xs font-bold transition flex items-center gap-2 border-b-2 cursor-pointer ${
                 activeTab === "payouts"
-                  ? "border-blue-600 text-blue-600"
+                  ? "border-blue-600 text-[var(--green-700)]"
                   : "border-transparent text-slate-500 hover:text-slate-800"
               }`}
             >
               Payouts &amp; Redemptions
               <span className={`px-2 py-0.5 rounded-full text-[10px] ${
-                activeTab === "payouts" ? "bg-blue-50 text-blue-700 font-extrabold" : "bg-slate-100 text-slate-600"
+                activeTab === "payouts" ? "bg-[var(--green-50)] text-[var(--green-800)] font-extrabold" : "bg-slate-100 text-slate-600"
               }`}>
                 {payoutPagination?.total || payouts.length}
               </span>
@@ -483,7 +483,7 @@ export default function CaReferral() {
         {activeTab === "referrals" && (
           <div className="p-0">
             {referralLoading ? (
-              <div className="py-12 text-center text-xs text-slate-500">Loading referral records…</div>
+              <div className="py-12 text-center text-xs text-slate-500">Loading referral recordsâ€¦</div>
             ) : referrals.length === 0 ? (
               <div className="py-16 text-center space-y-2">
                 <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto text-slate-400">
@@ -529,7 +529,7 @@ export default function CaReferral() {
                               </span>
                             ) : isPending ? (
                               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                                <Clock size={12} /> Registered — Awaiting Qualifying Payment
+                                <Clock size={12} /> Registered â€” Awaiting Qualifying Payment
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
@@ -544,7 +544,7 @@ export default function CaReferral() {
                                   month: "short",
                                   year: "numeric",
                                 })
-                              : "—"}
+                              : "â€”"}
                           </td>
                           <td className="px-6 py-4 text-right font-black text-slate-900">
                             {isEligible ? (
@@ -592,7 +592,7 @@ export default function CaReferral() {
         {activeTab === "payouts" && (
           <div className="p-0">
             {payoutLoading ? (
-              <div className="py-12 text-center text-xs text-slate-500">Loading payout records…</div>
+              <div className="py-12 text-center text-xs text-slate-500">Loading payout recordsâ€¦</div>
             ) : payouts.length === 0 ? (
               <div className="py-16 text-center space-y-2">
                 <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto text-slate-400">
@@ -626,7 +626,7 @@ export default function CaReferral() {
                       return (
                         <tr key={p.id} className="hover:bg-slate-50/50 transition">
                           <td className="px-6 py-4 font-mono font-bold text-slate-900">
-                            {p.id.slice(0, 10)}…
+                            {p.id.slice(0, 10)}â€¦
                           </td>
                           <td className="px-6 py-4 text-slate-500">
                             {new Date(p.createdAt).toLocaleDateString("en-IN", {
@@ -637,12 +637,12 @@ export default function CaReferral() {
                           </td>
                           <td className="px-6 py-4">
                             <span className="font-extrabold text-slate-900 block">{p.coinsRequested} coins</span>
-                            <span className="text-[11px] text-emerald-600 font-semibold">₹{p.rupeeAmount}</span>
+                            <span className="text-[11px] text-emerald-600 font-semibold">â‚¹{p.rupeeAmount}</span>
                           </td>
                           <td className="px-6 py-4">
                             <span className="font-semibold text-slate-800 block">{p.payoutMethod}</span>
                             <span className="text-[11px] text-slate-400 font-mono">
-                              {p.payoutDetails?.upiId || p.payoutDetails?.accountNumber || "—"}
+                              {p.payoutDetails?.upiId || p.payoutDetails?.accountNumber || "â€”"}
                             </span>
                           </td>
                           <td className="px-6 py-4">
@@ -651,7 +651,7 @@ export default function CaReferral() {
                                 <CheckCircle2 size={12} /> Paid
                               </span>
                             ) : isApproved ? (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30">
                                 <Clock size={12} /> Approved (Payment Processing)
                               </span>
                             ) : isPending ? (
@@ -731,14 +731,14 @@ export default function CaReferral() {
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-slate-900">Redeem Referral Coins</h3>
-                  <p className="text-xs text-slate-500">Minimum threshold: 500 coins = ₹500</p>
+                  <p className="text-xs text-slate-500">Minimum threshold: 500 coins = â‚¹500</p>
                 </div>
               </div>
               <button
                 onClick={() => setIsRedeemModalOpen(false)}
                 className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
               >
-                ✕
+                âœ•
               </button>
             </div>
 
@@ -774,7 +774,7 @@ export default function CaReferral() {
                     required
                   />
                   <span className="absolute right-3.5 top-2.5 text-xs font-bold text-slate-500">
-                    = ₹{redeemCoins || 0}
+                    = â‚¹{redeemCoins || 0}
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-[11px] text-slate-500 mt-1">
@@ -782,7 +782,7 @@ export default function CaReferral() {
                   <button
                     type="button"
                     onClick={() => setRedeemCoins(profile.availableCoins || 500)}
-                    className="text-blue-600 font-bold hover:underline cursor-pointer"
+                    className="text-[var(--green-700)] font-bold hover:underline cursor-pointer"
                   >
                     Max ({profile.availableCoins || 0})
                   </button>
@@ -800,7 +800,7 @@ export default function CaReferral() {
                     onClick={() => setPayoutMethod("UPI")}
                     className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       payoutMethod === "UPI"
-                        ? "bg-blue-50 border-blue-600 text-blue-700"
+                        ? "bg-[var(--green-50)] border-blue-600 text-[var(--green-800)]"
                         : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
                     }`}
                   >
@@ -811,7 +811,7 @@ export default function CaReferral() {
                     onClick={() => setPayoutMethod("BANK_TRANSFER")}
                     className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       payoutMethod === "BANK_TRANSFER"
-                        ? "bg-blue-50 border-blue-600 text-blue-700"
+                        ? "bg-[var(--green-50)] border-blue-600 text-[var(--green-800)]"
                         : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
                     }`}
                   >
@@ -882,7 +882,7 @@ export default function CaReferral() {
               )}
 
               <p className="text-[11px] text-slate-500 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                🔒 Payouts are manually audited and authorized by platform administration. Coins are atomically reserved and deducted upon payment transfer confirmation.
+                ðŸ”’ Payouts are manually audited and authorized by platform administration. Coins are atomically reserved and deducted upon payment transfer confirmation.
               </p>
 
               <div className="flex items-center gap-2 pt-2">
@@ -896,9 +896,9 @@ export default function CaReferral() {
                 <button
                   type="submit"
                   disabled={redeemSubmitting}
-                  className="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-[var(--green-700)] hover:bg-[var(--green-800)] text-white text-xs font-bold transition shadow-xs disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  {redeemSubmitting ? "Submitting…" : `Submit (₹${redeemCoins})`}
+                  {redeemSubmitting ? "Submittingâ€¦" : `Submit (â‚¹${redeemCoins})`}
                 </button>
               </div>
             </form>

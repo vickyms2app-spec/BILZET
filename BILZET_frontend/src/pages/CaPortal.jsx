@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+﻿import { useState, useEffect, useMemo, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   FileText,
@@ -353,7 +353,7 @@ export default function CaPortal() {
       id: "QRY-101",
       title: "Clarification on Vendor Advance Payment without Invoice",
       referenceNumber: "TXN-8821",
-      question: "Payment of ₹45,000 made on 12th Sept lacks matching supplier tax invoice. Please upload vendor bill or voucher.",
+      question: "Payment of â‚¹45,000 made on 12th Sept lacks matching supplier tax invoice. Please upload vendor bill or voucher.",
       status: "WAITING_FOR_CLIENT",
       priority: "HIGH",
       createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
@@ -963,42 +963,42 @@ export default function CaPortal() {
     return stores.find((s) => s.id === selectedStoreId) || null;
   }, [stores, selectedStoreId]);
 
-  // ══════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // REAL-TIME SYNCHRONIZATION WITH BILL INVOICE & ADMIN
-  // ══════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   const [realtimeNotification, setRealtimeNotification] = useState(null);
 
   const handleRealtimeEvent = useCallback((type, payload) => {
     let msg = "";
     if (type === "SALE_CREATED" || type === "INVOICE_CREATED") {
-      msg = `⚡ Real-Time Sync: New Invoice #${payload.data?.invoiceNumber || ""} created (₹${payload.data?.grandTotal || 0})`;
+      msg = `âš¡ Real-Time Sync: New Invoice #${payload.data?.invoiceNumber || ""} created (â‚¹${payload.data?.grandTotal || 0})`;
       loadStoreData();
       loadActivityData();
     } else if (type === "PAYMENT_RECORDED") {
-      msg = `⚡ Real-Time Sync: Payment recorded for #${payload.data?.invoiceNumber || ""} (₹${payload.data?.amountPaid || payload.data?.paymentAmount || 0})`;
+      msg = `âš¡ Real-Time Sync: Payment recorded for #${payload.data?.invoiceNumber || ""} (â‚¹${payload.data?.amountPaid || payload.data?.paymentAmount || 0})`;
       loadStoreData();
       loadPaymentsData();
       loadActivityData();
     } else if (type === "RETURN_PROCESSED" || type === "CREDIT_NOTE_CREATED") {
-      msg = `⚡ Real-Time Sync: Return processed & Credit Note issued for #${payload.data?.invoiceNumber || ""}`;
+      msg = `âš¡ Real-Time Sync: Return processed & Credit Note issued for #${payload.data?.invoiceNumber || ""}`;
       loadStoreData();
       loadCreditNotesData();
       loadActivityData();
     } else if (type === "INVOICE_VOIDED") {
-      msg = `⚡ Real-Time Sync: Invoice #${payload.data?.invoiceNumber || ""} voided/cancelled`;
+      msg = `âš¡ Real-Time Sync: Invoice #${payload.data?.invoiceNumber || ""} voided/cancelled`;
       loadStoreData();
       loadActivityData();
     } else if (type === "INVOICE_CORRECTION_REQUESTED" || type === "DISCREPANCY_FLAGGED") {
-      msg = `⚡ Real-Time Sync: Discrepancy / correction requested for #${payload.data?.referenceNumber || payload.data?.invoiceNumber || ""}`;
+      msg = `âš¡ Real-Time Sync: Discrepancy / correction requested for #${payload.data?.referenceNumber || payload.data?.invoiceNumber || ""}`;
       loadDiscrepanciesData();
       loadActivityData();
     } else if (type === "INVOICE_CORRECTION_APPLIED" || type === "DISCREPANCY_RESOLVED" || type === "DISCREPANCY_VERIFIED") {
-      msg = `⚡ Real-Time Sync: Correction approved & applied to #${payload.data?.invoiceNumber || ""}`;
+      msg = `âš¡ Real-Time Sync: Correction approved & applied to #${payload.data?.invoiceNumber || ""}`;
       loadDiscrepanciesData();
       loadStoreData();
       loadActivityData();
     } else if (type === "PERIOD_CLOSED" || type === "PERIOD_SIGNED_OFF") {
-      msg = `⚡ Real-Time Sync: Financial period closing updated (${payload.data?.period || ""})`;
+      msg = `âš¡ Real-Time Sync: Financial period closing updated (${payload.data?.period || ""})`;
       loadClosingsData();
       loadActivityData();
     } else if (type === "STOCK_ADJUSTED") {
@@ -1084,9 +1084,9 @@ export default function CaPortal() {
     }
   };
 
-  // ══════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // EXPORT & REPORT GENERATORS (Req 6)
-  // ══════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
   // Export Invoices to CSV
   const handleExportInvoicesCSV = () => {
@@ -1098,16 +1098,16 @@ export default function CaPortal() {
       "Customer Name",
       "Customer GSTIN",
       "Supply Type",
-      "Taxable Value (₹)",
-      "CGST (₹)",
-      "SGST (₹)",
-      "IGST (₹)",
-      "Total GST (₹)",
-      "Gross Invoice Total (₹)",
-      "Returned Amount (₹)",
-      "Net Payable (₹)",
-      "Paid Amount (₹)",
-      "Balance Due (₹)",
+      "Taxable Value (â‚¹)",
+      "CGST (â‚¹)",
+      "SGST (â‚¹)",
+      "IGST (â‚¹)",
+      "Total GST (â‚¹)",
+      "Gross Invoice Total (â‚¹)",
+      "Returned Amount (â‚¹)",
+      "Net Payable (â‚¹)",
+      "Paid Amount (â‚¹)",
+      "Balance Due (â‚¹)",
       "Payment Status",
       "Return Status",
     ];
@@ -1161,12 +1161,12 @@ export default function CaPortal() {
       "Customer GSTIN",
       "Return Reason",
       "Returned Items Count",
-      "Taxable Value Reversal (₹)",
-      "CGST Reversal (₹)",
-      "SGST Reversal (₹)",
-      "IGST Reversal (₹)",
-      "Total GST Adjustment (₹)",
-      "Total Credit Note Value (₹)",
+      "Taxable Value Reversal (â‚¹)",
+      "CGST Reversal (â‚¹)",
+      "SGST Reversal (â‚¹)",
+      "IGST Reversal (â‚¹)",
+      "Total GST Adjustment (â‚¹)",
+      "Total Credit Note Value (â‚¹)",
       "Refund Status",
       "Settlement Method",
     ];
@@ -1211,7 +1211,7 @@ export default function CaPortal() {
     window.print();
   };
 
-  // ── Access Denied Screen (Strict Role Guard Req 5) ──
+  // â”€â”€ Access Denied Screen (Strict Role Guard Req 5) â”€â”€
   if (!isCAUser) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center p-6 fade-up">
@@ -1260,12 +1260,12 @@ export default function CaPortal() {
 
   return (
     <div className="space-y-4 pb-16 font-macos antialiased">
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER & STORE SWITCHER (macOS-inspired clean toolbar)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="bg-white px-5 py-3.5 rounded-xl border border-slate-200/80 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3 print:border-none print:shadow-none print:p-0">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-blue-600 grid place-items-center shrink-0 print:hidden">
+          <div className="w-9 h-9 rounded-lg bg-[var(--green-50)] border border-[var(--green-600)]/20 text-[var(--green-700)] grid place-items-center shrink-0 print:hidden">
             <ShieldCheck size={20} />
           </div>
           <div>
@@ -1359,7 +1359,7 @@ export default function CaPortal() {
             title="Refresh Store Data"
             className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 transition shadow-2xs"
           >
-            <RefreshCw size={15} className={loadingData || loadingCreditNotes ? "animate-spin text-blue-600" : ""} />
+            <RefreshCw size={15} className={loadingData || loadingCreditNotes ? "animate-spin text-[var(--green-700)]" : ""} />
           </button>
 
           <Button
@@ -1379,7 +1379,7 @@ export default function CaPortal() {
       {realtimeNotification && (
         <div className="bg-slate-900 text-white px-4 py-2.5 rounded-xl border border-slate-800 shadow-sm flex items-center justify-between text-xs font-medium animate-in fade-in slide-in-from-top duration-300">
           <div className="flex items-center gap-2">
-            <span className="p-1 rounded-md bg-blue-500/20 text-blue-300">
+            <span className="p-1 rounded-md bg-[var(--green-50)]0/20 text-blue-300">
               <Sparkles size={14} />
             </span>
             <span>{realtimeNotification}</span>
@@ -1404,9 +1404,9 @@ export default function CaPortal() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           HORIZONTAL TAB NAVIGATION (macOS-Style Segmented Pill Bar)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           <div className="bg-slate-100/80 p-1.5 rounded-xl border border-slate-200/80 flex items-center justify-between gap-2 print:hidden">
             <div className="flex items-center gap-1 overflow-x-auto max-w-full scrollbar-none py-0.5">
               {/* Group A: Overview */}
@@ -1743,10 +1743,10 @@ export default function CaPortal() {
             </div>
           </div>
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               VIEW 0: CA DASHBOARD EXECUTIVE OVERVIEW (Section A)
               (Strictly visible ONLY when activeTab === "dashboard")
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "dashboard" && (
             <div className="space-y-4">
               {/* Executive Welcome & Audit Posture (macOS Professional & Compact Banner) */}
@@ -1769,7 +1769,7 @@ export default function CaPortal() {
                     icon={SlidersHorizontal}
                     loading={loadingRules}
                     onClick={handleExecuteAuditRules}
-                    className="bg-blue-600 hover:bg-blue-500 text-white font-medium shadow-2xs text-xs px-3.5 py-2 rounded-lg"
+                    className="bg-[var(--green-700)] hover:bg-[var(--green-50)]0 text-white font-medium shadow-2xs text-xs px-3.5 py-2 rounded-lg"
                   >
                     Execute Rules Engine
                   </Button>
@@ -1850,7 +1850,7 @@ export default function CaPortal() {
                     <TrendingUp size={14} className="text-slate-400 shrink-0" />
                   </div>
                   <div className="text-lg sm:text-xl font-bold text-slate-900 mt-1 font-mono tracking-tight truncate">
-                    ₹{Number(metrics.totalSalesBeforeReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    â‚¹{Number(metrics.totalSalesBeforeReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-slate-500 mt-0.5 block truncate">Before Returns</span>
                 </div>
@@ -1862,7 +1862,7 @@ export default function CaPortal() {
                     <RotateCcw size={14} className="text-purple-600 shrink-0" />
                   </div>
                   <div className="text-lg sm:text-xl font-bold text-purple-700 mt-1 font-mono tracking-tight truncate">
-                    ₹{Number(metrics.totalReturnsAmount || metrics.totalReturnsAndCreditNotes || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    â‚¹{Number(metrics.totalReturnsAmount || metrics.totalReturnsAndCreditNotes || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-purple-600 mt-0.5 block truncate font-medium">
                     {metrics.totalReturnsCount || creditNotes.length} Credit Notes
@@ -1870,15 +1870,15 @@ export default function CaPortal() {
                 </div>
 
                 {/* Metric 4: Net Sales After Returns */}
-                <div className="bg-white p-3.5 rounded-xl border border-blue-200/80 bg-blue-50/20 shadow-2xs flex flex-col justify-between hover:border-blue-300 transition-colors">
-                  <div className="flex items-center justify-between text-blue-600">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-700 truncate">Net Sales</span>
-                    <Scale size={14} className="text-blue-600 shrink-0" />
+                <div className="bg-white p-3.5 rounded-xl border border-[var(--green-600)]/30/80 bg-[var(--green-50)]/20 shadow-2xs flex flex-col justify-between hover:border-blue-300 transition-colors">
+                  <div className="flex items-center justify-between text-[var(--green-700)]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--green-800)] truncate">Net Sales</span>
+                    <Scale size={14} className="text-[var(--green-700)] shrink-0" />
                   </div>
-                  <div className="text-lg sm:text-xl font-bold text-blue-700 mt-1 font-mono tracking-tight truncate">
-                    ₹{Number(metrics.netSalesAfterReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                  <div className="text-lg sm:text-xl font-bold text-[var(--green-800)] mt-1 font-mono tracking-tight truncate">
+                    â‚¹{Number(metrics.netSalesAfterReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
-                  <span className="text-[10px] text-blue-600 mt-0.5 block truncate font-medium">Reconciled Turnover</span>
+                  <span className="text-[10px] text-[var(--green-700)] mt-0.5 block truncate font-medium">Reconciled Turnover</span>
                 </div>
 
                 {/* Metric 5: GST Collected on Sales */}
@@ -1888,7 +1888,7 @@ export default function CaPortal() {
                     <Percent size={14} className="text-slate-500 shrink-0" />
                   </div>
                   <div className="text-lg sm:text-xl font-bold text-slate-900 mt-1 font-mono tracking-tight truncate">
-                    ₹{Number(metrics.gstCollectedOnSales || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    â‚¹{Number(metrics.gstCollectedOnSales || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-slate-500 mt-0.5 block truncate">Gross Output Tax</span>
                 </div>
@@ -1900,10 +1900,10 @@ export default function CaPortal() {
                     <RotateCcw size={14} className="text-amber-600 shrink-0" />
                   </div>
                   <div className="text-lg sm:text-xl font-bold text-amber-700 mt-1 font-mono tracking-tight truncate">
-                    -₹{Number(metrics.gstAdjustmentsFromReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    -â‚¹{Number(metrics.gstAdjustmentsFromReturns || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-amber-600 mt-0.5 block truncate font-medium">
-                    Net: ₹{Number(metrics.netGst || (metrics.gstCollectedOnSales - metrics.gstAdjustmentsFromReturns) || 0).toFixed(0)}
+                    Net: â‚¹{Number(metrics.netGst || (metrics.gstCollectedOnSales - metrics.gstAdjustmentsFromReturns) || 0).toFixed(0)}
                   </span>
                 </div>
 
@@ -1914,10 +1914,10 @@ export default function CaPortal() {
                     <CreditCard size={14} className="text-emerald-600 shrink-0" />
                   </div>
                   <div className="text-base sm:text-lg font-bold text-emerald-700 mt-1 font-mono tracking-tight truncate">
-                    ₹{Number(metrics.paymentsReceived || metrics.totalPaid || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    â‚¹{Number(metrics.paymentsReceived || metrics.totalPaid || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <div className="text-[10px] text-rose-600 font-semibold mt-0.5 font-mono truncate">
-                    Due: ₹{Number(metrics.outstandingBalances || metrics.totalBalanceDue || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    Due: â‚¹{Number(metrics.outstandingBalances || metrics.totalBalanceDue || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                 </div>
               </div>
@@ -1930,14 +1930,14 @@ export default function CaPortal() {
                     <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                       <div>
                         <h3 className="font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-1.5">
-                          <Building2 size={15} className="text-blue-600" />
+                          <Building2 size={15} className="text-[var(--green-700)]" />
                           Connected Client Businesses ({stores.length})
                         </h3>
                         <p className="text-[11px] text-slate-500">Quickly switch active audit client context</p>
                       </div>
                       <button
                         onClick={() => handleTabChange("clients")}
-                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+                        className="text-xs font-semibold text-[var(--green-700)] hover:text-[var(--green-800)] flex items-center gap-1"
                       >
                         Manage All <ChevronRight size={13} />
                       </button>
@@ -1952,7 +1952,7 @@ export default function CaPortal() {
                           }}
                           className={`p-3 rounded-lg border text-left transition flex flex-col justify-between ${
                             selectedStoreId === s.id
-                              ? "border-blue-500 bg-blue-50/40 shadow-2xs"
+                              ? "border-blue-500 bg-[var(--green-50)]/40 shadow-2xs"
                               : "border-slate-200/80 bg-slate-50/50 hover:bg-slate-100/70"
                           }`}
                         >
@@ -1960,7 +1960,7 @@ export default function CaPortal() {
                             <div className="flex items-center justify-between">
                               <span className="font-semibold text-slate-900 text-xs truncate max-w-[130px]">{s.name}</span>
                               {selectedStoreId === s.id && (
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--green-700)] animate-pulse" />
                               )}
                             </div>
                             <span className="text-[10px] font-mono text-slate-500 block mt-0.5 truncate">
@@ -1971,8 +1971,8 @@ export default function CaPortal() {
                             <span className="text-emerald-700 font-medium flex items-center gap-1">
                               <CheckCircle2 size={11} /> Authorized
                             </span>
-                            <span className="text-blue-600 font-semibold">
-                              {selectedStoreId === s.id ? "Auditing Now" : "Select →"}
+                            <span className="text-[var(--green-700)] font-semibold">
+                              {selectedStoreId === s.id ? "Auditing Now" : "Select â†’"}
                             </span>
                           </div>
                         </button>
@@ -1994,7 +1994,7 @@ export default function CaPortal() {
                       </div>
                       <button
                         onClick={() => handleTabChange("activity")}
-                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+                        className="text-xs font-semibold text-[var(--green-700)] hover:text-[var(--green-800)] flex items-center gap-1"
                       >
                         View Full Ledger <ChevronRight size={13} />
                       </button>
@@ -2008,7 +2008,7 @@ export default function CaPortal() {
                           {activityList.slice(0, 5).map((act, i) => (
                             <div key={i} className="py-2.5 flex items-center justify-between gap-3">
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <div className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                                <div className="w-1.5 h-1.5 rounded-full bg-[var(--green-700)] shrink-0" />
                                 <div className="min-w-0">
                                   <span className="font-semibold text-slate-900 block truncate">{act.action || "TRANSACTION_EVENT"}</span>
                                   <span className="text-slate-500 text-[11px] block truncate">{act.details || act.note || "Audit record verified"}</span>
@@ -2032,12 +2032,12 @@ export default function CaPortal() {
                 <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 shadow-2xs p-4 space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                     <h3 className="font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-1.5">
-                      <Activity size={15} className="text-blue-600" />
+                      <Activity size={15} className="text-[var(--green-700)]" />
                       Audit Task Workflow Health
                     </h3>
                     <button
                       onClick={() => handleTabChange("pipeline")}
-                      className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+                      className="text-xs font-semibold text-[var(--green-700)] hover:text-[var(--green-800)] flex items-center gap-1"
                     >
                       Open Kanban Board <ArrowRight size={13} />
                     </button>
@@ -2049,8 +2049,8 @@ export default function CaPortal() {
                         {tasksList.filter((t) => t.status === "PENDING" || !t.status).length}
                       </span>
                     </div>
-                    <div className="p-2.5 bg-blue-50/50 rounded-lg border border-blue-200/70">
-                      <span className="text-[9px] text-blue-700 font-semibold uppercase tracking-wider block">In Progress</span>
+                    <div className="p-2.5 bg-[var(--green-50)]/50 rounded-lg border border-[var(--green-600)]/30/70">
+                      <span className="text-[9px] text-[var(--green-800)] font-semibold uppercase tracking-wider block">In Progress</span>
                       <span className="text-lg font-bold text-blue-800 mt-0.5 block font-mono">
                         {tasksList.filter((t) => t.status === "IN_PROGRESS").length}
                       </span>
@@ -2095,7 +2095,7 @@ export default function CaPortal() {
                       </button>
                       <button
                         onClick={() => setNewQueryModalOpen(true)}
-                        className="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg font-medium flex items-center gap-1.5 transition shadow-2xs text-xs"
+                        className="px-2.5 py-1.5 bg-[var(--green-50)] hover:bg-blue-100 text-[var(--green-800)] border border-[var(--green-600)]/30 rounded-lg font-medium flex items-center gap-1.5 transition shadow-2xs text-xs"
                       >
                         <MessageSquare size={13} /> Raise Query to Client
                       </button>
@@ -2114,7 +2114,7 @@ export default function CaPortal() {
                       onClick={() => handleTabChange("deadlines")}
                       className="text-xs font-semibold text-amber-600 hover:text-amber-700"
                     >
-                      All Alerts →
+                      All Alerts â†’
                     </button>
                   </div>
                   <div className="space-y-2 text-xs">
@@ -2131,7 +2131,7 @@ export default function CaPortal() {
                         {getNextDeadline(11).label}
                       </span>
                     </div>
-                    <div className="p-2.5 rounded-lg border border-blue-200/70 bg-blue-50/20 flex items-center justify-between">
+                    <div className="p-2.5 rounded-lg border border-[var(--green-600)]/30/70 bg-[var(--green-50)]/20 flex items-center justify-between">
                       <div>
                         <span className="font-semibold text-slate-900 block">GSTR-3B Summary Return</span>
                         <span className="text-[10px] text-slate-500">Tax settlement &amp; ITC</span>
@@ -2176,9 +2176,9 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               TAB 1: INVOICE MANAGEMENT REGISTER (Req 2)
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "invoices" && (
             <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
               {/* Filter Bar */}
@@ -2209,7 +2209,7 @@ export default function CaPortal() {
                         onClick={() => setStatusFilter(st.id)}
                         className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition ${
                           statusFilter === st.id
-                            ? "bg-blue-600 text-white shadow-2xs"
+                            ? "bg-[var(--green-700)] text-white shadow-2xs"
                             : "text-slate-600 hover:text-slate-900"
                         }`}
                       >
@@ -2287,13 +2287,13 @@ export default function CaPortal() {
                       <th className="py-3 px-4">Invoice #</th>
                       <th className="py-3 px-4">Date</th>
                       <th className="py-3 px-4">Customer Details</th>
-                      <th className="py-3 px-4 text-right">Taxable (₹)</th>
-                      <th className="py-3 px-4 text-right">CGST (₹)</th>
-                      <th className="py-3 px-4 text-right">SGST (₹)</th>
-                      <th className="py-3 px-4 text-right">IGST (₹)</th>
-                      <th className="py-3 px-4 text-right">Total (₹)</th>
-                      <th className="py-3 px-4 text-right">Paid (₹)</th>
-                      <th className="py-3 px-4 text-right">Due (₹)</th>
+                      <th className="py-3 px-4 text-right">Taxable (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">CGST (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">SGST (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">IGST (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">Total (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">Paid (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">Due (â‚¹)</th>
                       <th className="py-3 px-4 text-center">Payment Status</th>
                       <th className="py-3 px-4 text-center">Return Status</th>
                       <th className="py-3 px-4 text-center">Audit &amp; View</th>
@@ -2304,7 +2304,7 @@ export default function CaPortal() {
                       <tr>
                         <td colSpan="13" className="py-12 text-center text-slate-400">
                           <div className="flex items-center justify-center gap-2">
-                            <RefreshCw size={18} className="animate-spin text-blue-600" />
+                            <RefreshCw size={18} className="animate-spin text-[var(--green-700)]" />
                             <span>Loading synchronized invoices...</span>
                           </div>
                         </td>
@@ -2330,7 +2330,7 @@ export default function CaPortal() {
                             className="hover:bg-slate-50/80 transition group cursor-pointer"
                             onClick={() => handleOpenInvoice(inv)}
                           >
-                            <td className="py-3 px-4 font-mono font-bold text-blue-600">
+                            <td className="py-3 px-4 font-mono font-bold text-[var(--green-700)]">
                               {inv.invoiceNumber}
                             </td>
                             <td className="py-3 px-4 text-slate-600 whitespace-nowrap">
@@ -2347,32 +2347,32 @@ export default function CaPortal() {
                               <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
                                 {inv.customer?.phone && <span>{inv.customer.phone}</span>}
                                 {inv.customer?.gstin && (
-                                  <span className="font-mono px-1.5 py-0.2 rounded-md bg-blue-50 text-blue-700 font-semibold border border-blue-200">
+                                  <span className="font-mono px-1.5 py-0.2 rounded-md bg-[var(--green-50)] text-[var(--green-800)] font-semibold border border-[var(--green-600)]/30">
                                     {inv.customer.gstin}
                                   </span>
                                 )}
                               </div>
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-700">
-                              ₹{(inv.taxableAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              â‚¹{(inv.taxableAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              ₹{(inv.cgst || 0).toFixed(2)}
+                              â‚¹{(inv.cgst || 0).toFixed(2)}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              ₹{(inv.sgst || 0).toFixed(2)}
+                              â‚¹{(inv.sgst || 0).toFixed(2)}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              ₹{(inv.igst || 0).toFixed(2)}
+                              â‚¹{(inv.igst || 0).toFixed(2)}
                             </td>
                             <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">
-                              ₹{(inv.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              â‚¹{(inv.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-emerald-600 font-semibold">
-                              ₹{(inv.paidAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              â‚¹{(inv.paidAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-rose-600 font-semibold">
-                              ₹{(inv.balanceDue || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              â‚¹{(inv.balanceDue || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-center">
                               <span
@@ -2380,7 +2380,7 @@ export default function CaPortal() {
                                   isPaid
                                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                     : isPartial
-                                    ? "bg-blue-50 text-blue-700 border border-blue-200"
+                                    ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                                     : isPending
                                     ? "bg-amber-50 text-amber-700 border border-amber-200"
                                     : "bg-rose-50 text-rose-700 border border-rose-200"
@@ -2399,7 +2399,7 @@ export default function CaPortal() {
                                   Partial Ret.
                                 </span>
                               ) : (
-                                <span className="text-slate-400 text-[10px] font-medium">—</span>
+                                <span className="text-slate-400 text-[10px] font-medium">â€”</span>
                               )}
                             </td>
                             <td className="py-3 px-4 text-center" onClick={(e) => e.stopPropagation()}>
@@ -2430,9 +2430,9 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               TAB 2: RETURNS AND CREDIT NOTES (Req 3)
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "returns" && (
             <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
               {/* Header & Filter Bar */}
@@ -2463,11 +2463,11 @@ export default function CaPortal() {
                       <th className="py-3 px-4">Original Invoice #</th>
                       <th className="py-3 px-4">Customer Details</th>
                       <th className="py-3 px-4 text-center">Items Returned</th>
-                      <th className="py-3 px-4 text-right">Taxable Reversal (₹)</th>
-                      <th className="py-3 px-4 text-right">CGST Rev. (₹)</th>
-                      <th className="py-3 px-4 text-right">SGST Rev. (₹)</th>
-                      <th className="py-3 px-4 text-right">IGST Rev. (₹)</th>
-                      <th className="py-3 px-4 text-right">Total Refund (₹)</th>
+                      <th className="py-3 px-4 text-right">Taxable Reversal (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">CGST Rev. (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">SGST Rev. (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">IGST Rev. (â‚¹)</th>
+                      <th className="py-3 px-4 text-right">Total Refund (â‚¹)</th>
                       <th className="py-3 px-4 text-center">Settlement Info</th>
                       <th className="py-3 px-4 text-center">Inspect</th>
                     </tr>
@@ -2509,7 +2509,7 @@ export default function CaPortal() {
                                 year: "numeric",
                               })}
                             </td>
-                            <td className="py-3 px-4 font-mono font-semibold text-blue-600">
+                            <td className="py-3 px-4 font-mono font-semibold text-[var(--green-700)]">
                               {cn.invoiceNumber}
                             </td>
                             <td className="py-3 px-4">
@@ -2528,19 +2528,19 @@ export default function CaPortal() {
                               </span>
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-700 font-semibold">
-                              ₹{Number(cn.taxableAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              â‚¹{Number(cn.taxableAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              {isInter ? "—" : `₹${Number(cn.cgstAdjustment || 0).toFixed(2)}`}
+                              {isInter ? "â€”" : `â‚¹${Number(cn.cgstAdjustment || 0).toFixed(2)}`}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              {isInter ? "—" : `₹${Number(cn.sgstAdjustment || 0).toFixed(2)}`}
+                              {isInter ? "â€”" : `â‚¹${Number(cn.sgstAdjustment || 0).toFixed(2)}`}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-slate-500">
-                              {isInter ? `₹${Number(cn.igstAdjustment || cn.gstAdjustment || 0).toFixed(2)}` : "—"}
+                              {isInter ? `â‚¹${Number(cn.igstAdjustment || cn.gstAdjustment || 0).toFixed(2)}` : "â€”"}
                             </td>
                             <td className="py-3 px-4 text-right font-mono font-bold text-purple-700">
-                              ₹{Number(cn.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              â‚¹{Number(cn.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                             <td className="py-3 px-4 text-center">
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -2566,9 +2566,9 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               TAB 3: GST REPORTS & TAX FILING ANALYSIS (Req 4)
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "gst" && (
             <div className="space-y-6">
               {/* B2B vs B2C Supplies Summary */}
@@ -2576,9 +2576,9 @@ export default function CaPortal() {
                 <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                      <Building2 size={16} className="text-indigo-600" /> B2B Supplies (Registered)
+                      <Building2 size={16} className="text-[var(--green-700)]" /> B2B Supplies (Registered)
                     </h3>
-                    <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700">
+                    <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--green-50)] text-indigo-700">
                       GSTR-1 Table 4A, 4B, 4C
                     </span>
                   </div>
@@ -2590,13 +2590,13 @@ export default function CaPortal() {
                     <div className="flex justify-between text-slate-600">
                       <span>Total Taxable Value:</span>
                       <strong className="font-mono text-slate-900">
-                        ₹{(summary?.gstFiling?.b2b?.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        â‚¹{(summary?.gstFiling?.b2b?.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </strong>
                     </div>
                     <div className="flex justify-between text-slate-600">
                       <span>Total Output Tax (CGST + SGST + IGST):</span>
-                      <strong className="font-mono text-blue-600">
-                        ₹{(summary?.gstFiling?.b2b?.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                      <strong className="font-mono text-[var(--green-700)]">
+                        â‚¹{(summary?.gstFiling?.b2b?.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </strong>
                     </div>
                   </div>
@@ -2605,9 +2605,9 @@ export default function CaPortal() {
                 <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                      <CreditCard size={16} className="text-blue-600" /> B2C Supplies (Retail &amp; Walk-ins)
+                      <CreditCard size={16} className="text-[var(--green-700)]" /> B2C Supplies (Retail &amp; Walk-ins)
                     </h3>
-                    <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-700">
+                    <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--green-50)] text-[var(--green-800)]">
                       GSTR-1 Table 7
                     </span>
                   </div>
@@ -2619,13 +2619,13 @@ export default function CaPortal() {
                     <div className="flex justify-between text-slate-600">
                       <span>Total Taxable Value:</span>
                       <strong className="font-mono text-slate-900">
-                        ₹{(summary?.gstFiling?.b2c?.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                        â‚¹{(summary?.gstFiling?.b2c?.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </strong>
                     </div>
                     <div className="flex justify-between text-slate-600">
                       <span>Total Output Tax:</span>
-                      <strong className="font-mono text-blue-600">
-                        ₹{(summary?.gstFiling?.b2c?.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                      <strong className="font-mono text-[var(--green-700)]">
+                        â‚¹{(summary?.gstFiling?.b2c?.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </strong>
                     </div>
                   </div>
@@ -2650,11 +2650,11 @@ export default function CaPortal() {
                     <thead>
                       <tr className="border-b border-slate-200 bg-slate-50/70 text-slate-500 font-bold uppercase tracking-wider">
                         <th className="py-3 px-4">Rate Slab</th>
-                        <th className="py-3 px-4 text-right">Taxable Turnover (₹)</th>
-                        <th className="py-3 px-4 text-right">CGST (₹)</th>
-                        <th className="py-3 px-4 text-right">SGST (₹)</th>
-                        <th className="py-3 px-4 text-right">IGST (₹)</th>
-                        <th className="py-3 px-4 text-right">Total Tax (₹)</th>
+                        <th className="py-3 px-4 text-right">Taxable Turnover (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">CGST (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">SGST (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">IGST (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">Total Tax (â‚¹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -2669,13 +2669,13 @@ export default function CaPortal() {
                               GST {rate}% Slab
                             </td>
                             <td className="py-3 px-4 text-right text-slate-800">
-                              ₹{Number(slab.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              â‚¹{Number(slab.taxable || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
-                            <td className="py-3 px-4 text-right text-slate-600">₹{Number(cgstVal).toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right text-slate-600">₹{Number(sgstVal).toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right text-slate-600">₹{Number(igstVal).toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right font-bold text-blue-600">
-                              ₹{Number(slab.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                            <td className="py-3 px-4 text-right text-slate-600">â‚¹{Number(cgstVal).toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-slate-600">â‚¹{Number(sgstVal).toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-slate-600">â‚¹{Number(igstVal).toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right font-bold text-[var(--green-700)]">
+                              â‚¹{Number(slab.tax || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                           </tr>
                         );
@@ -2687,15 +2687,15 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               TAB 4: SYNCHRONIZED ACTIVITY & AUDIT LEDGER
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "activity" && (
             <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
               <div className="p-4 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <History size={16} className="text-indigo-600" />
+                    <History size={16} className="text-[var(--green-700)]" />
                     Synchronized Invoice Activity Ledger
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2703,7 +2703,7 @@ export default function CaPortal() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--green-50)] text-indigo-700 border border-indigo-200">
                     <ShieldCheck size={13} /> Authoritative PostgreSQL Ledger
                   </span>
                   <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-mono">
@@ -2719,7 +2719,7 @@ export default function CaPortal() {
                       <th className="py-3 px-4">Event Type</th>
                       <th className="py-3 px-4">Invoice # &amp; Customer</th>
                       <th className="py-3 px-4">Timestamp</th>
-                      <th className="py-3 px-4">Financial State (Before → After)</th>
+                      <th className="py-3 px-4">Financial State (Before â†’ After)</th>
                       <th className="py-3 px-4">Adjustment / Notes</th>
                       <th className="py-3 px-4">Performed By</th>
                       <th className="py-3 px-4 text-center">Inspect</th>
@@ -2730,7 +2730,7 @@ export default function CaPortal() {
                       <tr>
                         <td colSpan={7} className="py-12 text-center text-slate-400">
                           <div className="flex items-center justify-center gap-2">
-                            <RefreshCw size={16} className="animate-spin text-indigo-600" />
+                            <RefreshCw size={16} className="animate-spin text-[var(--green-700)]" />
                             <span>Loading synchronized activity stream...</span>
                           </div>
                         </td>
@@ -2756,7 +2756,7 @@ export default function CaPortal() {
                               <span
                                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                                   isCreate
-                                    ? "bg-blue-50 text-blue-700 border border-blue-200"
+                                    ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                                     : isPay
                                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                     : isRet
@@ -2776,7 +2776,7 @@ export default function CaPortal() {
 
                             <td className="py-3.5 px-4">
                               <div className="font-mono font-bold text-slate-900">
-                                {d.invoiceNumber || (log.entityType === "SALE" && log.entityId ? `#${String(log.entityId).slice(0, 8)}` : "—")}
+                                {d.invoiceNumber || (log.entityType === "SALE" && log.entityId ? `#${String(log.entityId).slice(0, 8)}` : "â€”")}
                               </div>
                               <div className="text-[11px] text-slate-500">
                                 {d.customerName || "Walk-in Customer"}
@@ -2799,31 +2799,31 @@ export default function CaPortal() {
                                 <div className="space-y-0.5">
                                   <div>
                                     <span className="text-slate-400">Total: </span>
-                                    <span className="line-through text-slate-400">₹{Number(d.before.grandTotal || 0).toFixed(0)}</span>
-                                    <span className="text-slate-900 font-bold"> → ₹{Number(d.after.grandTotal || 0).toFixed(0)}</span>
+                                    <span className="line-through text-slate-400">â‚¹{Number(d.before.grandTotal || 0).toFixed(0)}</span>
+                                    <span className="text-slate-900 font-bold"> â†’ â‚¹{Number(d.after.grandTotal || 0).toFixed(0)}</span>
                                   </div>
                                   <div>
                                     <span className="text-slate-400">Paid: </span>
-                                    <span className="line-through text-slate-400">₹{Number(d.before.paidAmount || 0).toFixed(0)}</span>
-                                    <span className="text-emerald-700 font-bold"> → ₹{Number(d.after.paidAmount || 0).toFixed(0)}</span>
+                                    <span className="line-through text-slate-400">â‚¹{Number(d.before.paidAmount || 0).toFixed(0)}</span>
+                                    <span className="text-emerald-700 font-bold"> â†’ â‚¹{Number(d.after.paidAmount || 0).toFixed(0)}</span>
                                   </div>
                                   <div>
                                     <span className="text-slate-400">Due: </span>
-                                    <span className="line-through text-slate-400">₹{Number(d.before.balanceDue || 0).toFixed(0)}</span>
-                                    <span className="text-rose-600 font-bold"> → ₹{Number(d.after.balanceDue || 0).toFixed(0)}</span>
+                                    <span className="line-through text-slate-400">â‚¹{Number(d.before.balanceDue || 0).toFixed(0)}</span>
+                                    <span className="text-rose-600 font-bold"> â†’ â‚¹{Number(d.after.balanceDue || 0).toFixed(0)}</span>
                                   </div>
                                 </div>
                               ) : (
                                 <div className="space-y-0.5">
                                   <div>
                                     <span className="text-slate-400">Total: </span>
-                                    <span className="font-bold text-slate-900">₹{Number(d.grandTotal || 0).toFixed(2)}</span>
+                                    <span className="font-bold text-slate-900">â‚¹{Number(d.grandTotal || 0).toFixed(2)}</span>
                                   </div>
                                   <div>
                                     <span className="text-slate-400">Paid: </span>
-                                    <span className="font-semibold text-emerald-700">₹{Number(d.paidAmount || 0).toFixed(2)}</span>
+                                    <span className="font-semibold text-emerald-700">â‚¹{Number(d.paidAmount || 0).toFixed(2)}</span>
                                     <span className="text-slate-400 ml-2">Due: </span>
-                                    <span className="font-semibold text-rose-600">₹{Number(d.balanceDue || 0).toFixed(2)}</span>
+                                    <span className="font-semibold text-rose-600">â‚¹{Number(d.balanceDue || 0).toFixed(2)}</span>
                                   </div>
                                 </div>
                               )}
@@ -2832,7 +2832,7 @@ export default function CaPortal() {
                             <td className="py-3.5 px-4 text-[11px]">
                               {d.creditNoteNumber && (
                                 <div className="text-purple-700 font-semibold">
-                                  CN #{d.creditNoteNumber} (GST Adj: ₹{Number(d.gstAdjustment || 0).toFixed(2)})
+                                  CN #{d.creditNoteNumber} (GST Adj: â‚¹{Number(d.gstAdjustment || 0).toFixed(2)})
                                 </div>
                               )}
                               {d.returnNumber && (
@@ -2880,15 +2880,15 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 2: AUDIT WORKFLOW & TASK PIPELINE
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "tasks" && (
             <div className="space-y-4">
               <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <CheckSquare size={16} className="text-blue-600" />
+                    <CheckSquare size={16} className="text-[var(--green-700)]" />
                     Audit Tasks &amp; Review Pipeline
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2909,7 +2909,7 @@ export default function CaPortal() {
               <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center text-xs">
                 {[
                   { label: "Pending", count: tasksCounts.PENDING || 0, bg: "bg-amber-50 text-amber-700 border-amber-200" },
-                  { label: "In Review", count: tasksCounts.IN_REVIEW || 0, bg: "bg-blue-50 text-blue-700 border-blue-200" },
+                  { label: "In Review", count: tasksCounts.IN_REVIEW || 0, bg: "bg-[var(--green-50)] text-[var(--green-800)] border-[var(--green-600)]/30" },
                   { label: "Flagged", count: tasksCounts.FLAGGED || 0, bg: "bg-rose-50 text-rose-700 border-rose-200" },
                   { label: "Correction Req", count: tasksCounts.CORRECTION_REQUESTED || 0, bg: "bg-purple-50 text-purple-700 border-purple-200" },
                   { label: "Resolved", count: tasksCounts.RESOLVED || 0, bg: "bg-teal-50 text-teal-700 border-teal-200" },
@@ -2988,15 +2988,15 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 4: PURCHASES & SUPPLIERS AUDIT
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "purchases" && (
             <div className="space-y-4">
               <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <ShoppingBag size={16} className="text-blue-600" />
+                    <ShoppingBag size={16} className="text-[var(--green-700)]" />
                     Purchases Register &amp; Supplier Audit
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -3016,11 +3016,11 @@ export default function CaPortal() {
                         <th className="py-3 px-4">Invoice #</th>
                         <th className="py-3 px-4">Supplier &amp; GSTIN</th>
                         <th className="py-3 px-4">Date</th>
-                        <th className="py-3 px-4 text-right">Taxable (₹)</th>
-                        <th className="py-3 px-4 text-right">GST (₹)</th>
-                        <th className="py-3 px-4 text-right">Grand Total (₹)</th>
-                        <th className="py-3 px-4 text-right">Paid (₹)</th>
-                        <th className="py-3 px-4 text-right">Balance Due (₹)</th>
+                        <th className="py-3 px-4 text-right">Taxable (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">GST (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">Grand Total (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">Paid (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">Balance Due (â‚¹)</th>
                         <th className="py-3 px-4 text-center">Status</th>
                       </tr>
                     </thead>
@@ -3038,11 +3038,11 @@ export default function CaPortal() {
                               {p.supplierGstin && <div className="text-[10px] text-slate-400 font-mono">GSTIN: {p.supplierGstin}</div>}
                             </td>
                             <td className="py-3 px-4 font-sans text-slate-600">{new Date(p.purchaseDate).toLocaleDateString("en-IN")}</td>
-                            <td className="py-3 px-4 text-right text-slate-800">₹{p.subtotal?.toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right text-blue-600">₹{p.taxTotal?.toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right font-bold text-slate-900">₹{p.grandTotal?.toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right text-emerald-600">₹{p.paidAmount?.toFixed(2)}</td>
-                            <td className="py-3 px-4 text-right text-rose-600 font-bold">₹{p.balanceDue?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-slate-800">â‚¹{p.subtotal?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-[var(--green-700)]">â‚¹{p.taxTotal?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right font-bold text-slate-900">â‚¹{p.grandTotal?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-emerald-600">â‚¹{p.paidAmount?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right text-rose-600 font-bold">â‚¹{p.balanceDue?.toFixed(2)}</td>
                             <td className="py-3 px-4 text-center font-sans">
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                 p.paymentStatus === "PAID"
@@ -3062,9 +3062,9 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 5: PAYMENTS & BANK RECONCILIATION
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "payments" && (
             <div className="space-y-4">
               <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center justify-between">
@@ -3091,7 +3091,7 @@ export default function CaPortal() {
                         <th className="py-3 px-4">Invoice # &amp; Customer</th>
                         <th className="py-3 px-4">Method</th>
                         <th className="py-3 px-4">Transaction / Ref #</th>
-                        <th className="py-3 px-4 text-right">Amount (₹)</th>
+                        <th className="py-3 px-4 text-right">Amount (â‚¹)</th>
                         <th className="py-3 px-4 text-center">Reconciliation Status</th>
                       </tr>
                     </thead>
@@ -3113,13 +3113,13 @@ export default function CaPortal() {
                                 {p.method}
                               </span>
                             </td>
-                            <td className="py-3 px-4 font-mono text-slate-500">{p.transactionId || "—"}</td>
-                            <td className="py-3 px-4 text-right font-mono font-bold text-emerald-700">₹{p.amount?.toFixed(2)}</td>
+                            <td className="py-3 px-4 font-mono text-slate-500">{p.transactionId || "â€”"}</td>
+                            <td className="py-3 px-4 text-right font-mono font-bold text-emerald-700">â‚¹{p.amount?.toFixed(2)}</td>
                             <td className="py-3 px-4 text-center">
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                 p.reconciliationStatus === "MATCHED"
                                   ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                  : "bg-blue-50 text-blue-700 border border-blue-200"
+                                  : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                               }`}>
                                 {p.reconciliationStatus}
                               </span>
@@ -3134,9 +3134,9 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 6: EXPENSES & FINANCIAL REVIEW
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "expenses" && (
             <div className="space-y-4">
               <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center justify-between">
@@ -3151,7 +3151,7 @@ export default function CaPortal() {
                 </div>
                 <div className="text-right">
                   <span className="text-[10px] text-slate-400 font-bold uppercase block">Total Expenses</span>
-                  <span className="text-base font-black font-mono text-purple-700">₹{Number(expensesTotal || 0).toFixed(2)}</span>
+                  <span className="text-base font-black font-mono text-purple-700">â‚¹{Number(expensesTotal || 0).toFixed(2)}</span>
                 </div>
               </div>
 
@@ -3165,7 +3165,7 @@ export default function CaPortal() {
                         <th className="py-3 px-4">Category</th>
                         <th className="py-3 px-4">Payment Method</th>
                         <th className="py-3 px-4">Recorded By</th>
-                        <th className="py-3 px-4 text-right">Amount (₹)</th>
+                        <th className="py-3 px-4 text-right">Amount (â‚¹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -3185,7 +3185,7 @@ export default function CaPortal() {
                             </td>
                             <td className="py-3 px-4 font-mono text-slate-600">{e.paymentMethod}</td>
                             <td className="py-3 px-4 text-slate-600">{e.recordedBy}</td>
-                            <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">₹{e.amount?.toFixed(2)}</td>
+                            <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">â‚¹{e.amount?.toFixed(2)}</td>
                           </tr>
                         ))
                       )}
@@ -3196,9 +3196,9 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 8: INVENTORY AUDIT & STOCK MOVEMENTS
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "inventory" && (
             <div className="space-y-4">
               <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center justify-between">
@@ -3219,7 +3219,7 @@ export default function CaPortal() {
                     </div>
                     <div>
                       <span className="text-[10px] text-slate-400 block font-sans">Stock Valuation</span>
-                      <strong className="text-amber-700 font-black">₹{Number(inventorySummary.totalValuation || 0).toLocaleString("en-IN")}</strong>
+                      <strong className="text-amber-700 font-black">â‚¹{Number(inventorySummary.totalValuation || 0).toLocaleString("en-IN")}</strong>
                     </div>
                   </div>
                 )}
@@ -3238,9 +3238,9 @@ export default function CaPortal() {
                         <th className="py-2.5 px-4 font-mono">HSN Code</th>
                         <th className="py-2.5 px-4 font-mono">GST Rate</th>
                         <th className="py-2.5 px-4 text-right">In Stock</th>
-                        <th className="py-2.5 px-4 text-right">Cost Price (₹)</th>
-                        <th className="py-2.5 px-4 text-right">Selling Price (₹)</th>
-                        <th className="py-2.5 px-4 text-right">Valuation (₹)</th>
+                        <th className="py-2.5 px-4 text-right">Cost Price (â‚¹)</th>
+                        <th className="py-2.5 px-4 text-right">Selling Price (â‚¹)</th>
+                        <th className="py-2.5 px-4 text-right">Valuation (â‚¹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -3253,11 +3253,11 @@ export default function CaPortal() {
                           <tr key={p.id} className="hover:bg-slate-50/70 transition">
                             <td className="py-2.5 px-4 font-sans font-semibold text-slate-800">{p.name}</td>
                             <td className="py-2.5 px-4 text-slate-500">{p.hsnCode}</td>
-                            <td className="py-2.5 px-4 text-blue-600 font-bold">{p.taxPercent}%</td>
+                            <td className="py-2.5 px-4 text-[var(--green-700)] font-bold">{p.taxPercent}%</td>
                             <td className="py-2.5 px-4 text-right font-bold text-slate-900">{p.stock} {p.unit}</td>
-                            <td className="py-2.5 px-4 text-right text-slate-600">₹{p.costPrice?.toFixed(2)}</td>
-                            <td className="py-2.5 px-4 text-right text-slate-800">₹{p.sellingPrice?.toFixed(2)}</td>
-                            <td className="py-2.5 px-4 text-right font-bold text-amber-700">₹{p.valuation?.toFixed(2)}</td>
+                            <td className="py-2.5 px-4 text-right text-slate-600">â‚¹{p.costPrice?.toFixed(2)}</td>
+                            <td className="py-2.5 px-4 text-right text-slate-800">â‚¹{p.sellingPrice?.toFixed(2)}</td>
+                            <td className="py-2.5 px-4 text-right font-bold text-amber-700">â‚¹{p.valuation?.toFixed(2)}</td>
                           </tr>
                         ))
                       )}
@@ -3299,7 +3299,7 @@ export default function CaPortal() {
                                 m.type === "RETURN"
                                   ? "bg-purple-50 text-purple-700"
                                   : m.type === "SALE"
-                                  ? "bg-blue-50 text-blue-700"
+                                  ? "bg-[var(--green-50)] text-[var(--green-800)]"
                                   : "bg-slate-100 text-slate-700"
                               }`}>
                                 {m.type}
@@ -3319,9 +3319,9 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 10: DISCREPANCIES & CORRECTIONS
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "discrepancies" && (
             <div className="space-y-4">
               <div className="bg-white p-4 rounded-2xl border border-rose-200/90 shadow-xs flex items-center justify-between bg-rose-50/20">
@@ -3372,7 +3372,7 @@ export default function CaPortal() {
                               {d.discrepancyType}
                             </span>
                             {d.referenceNumber && (
-                              <span className="font-mono text-xs text-blue-600 font-bold">Ref: {d.referenceNumber}</span>
+                              <span className="font-mono text-xs text-[var(--green-700)] font-bold">Ref: {d.referenceNumber}</span>
                             )}
                           </div>
                           <p className="text-xs text-slate-600">{d.description}</p>
@@ -3426,15 +3426,15 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 9: DOCUMENTS & EVIDENCE
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "documents" && (
             <div className="space-y-4">
               <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <Paperclip size={16} className="text-indigo-600" />
+                    <Paperclip size={16} className="text-[var(--green-700)]" />
                     Supporting Evidence &amp; Tax Documents Repository
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -3463,7 +3463,7 @@ export default function CaPortal() {
                     <div key={doc.id} className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 text-xs">{doc.title}</span>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--green-50)] text-indigo-700">
                           {doc.fileType}
                         </span>
                       </div>
@@ -3472,7 +3472,7 @@ export default function CaPortal() {
                         href={doc.fileUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--green-700)] hover:underline"
                       >
                         <ExternalLink size={12} /> Open Document
                       </a>
@@ -3483,9 +3483,9 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 13: PERIOD CLOSING & SIGN-OFF
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "closing" && (
             <div className="space-y-4">
               <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center justify-between">
@@ -3526,16 +3526,16 @@ export default function CaPortal() {
                             <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                               p.status === "SIGNED_OFF"
                                 ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : "bg-blue-50 text-blue-700 border border-blue-200"
+                                : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                             }`}>
                               {p.status}
                             </span>
                           </div>
                           <div className="flex items-center gap-4 text-xs font-mono text-slate-700">
-                            <span>Sales: ₹{Number(p.totalSales || 0).toFixed(2)}</span>
-                            <span>GST Collected: ₹{Number(p.totalGstCollected || 0).toFixed(2)}</span>
-                            <span>GST Adjusted: ₹{Number(p.totalGstAdjusted || 0).toFixed(2)}</span>
-                            <span className="font-bold text-blue-600">Net GST: ₹{Number(p.netGstPayable || 0).toFixed(2)}</span>
+                            <span>Sales: â‚¹{Number(p.totalSales || 0).toFixed(2)}</span>
+                            <span>GST Collected: â‚¹{Number(p.totalGstCollected || 0).toFixed(2)}</span>
+                            <span>GST Adjusted: â‚¹{Number(p.totalGstAdjusted || 0).toFixed(2)}</span>
+                            <span className="font-bold text-[var(--green-700)]">Net GST: â‚¹{Number(p.netGstPayable || 0).toFixed(2)}</span>
                           </div>
                           {p.signOffNotes && (
                             <p className="text-xs text-slate-500 italic mt-1">"{p.signOffNotes}"</p>
@@ -3563,15 +3563,15 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 5: BANK & PAYMENT RECONCILIATION
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "reconciliation" && (
             <div className="space-y-4">
               <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <Scale size={16} className="text-blue-600" />
+                    <Scale size={16} className="text-[var(--green-700)]" />
                     Bank Statement Reconciliation &amp; Transaction Matcher
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -3604,23 +3604,23 @@ export default function CaPortal() {
                 <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Statement Deposits</span>
                   <div className="text-lg font-black text-emerald-700 mt-1 font-mono">
-                    ₹{Number(bankSession?.totalDeposits || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    â‚¹{Number(bankSession?.totalDeposits || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-slate-500 mt-0.5 block">Customer Inflows</span>
                 </div>
                 <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Statement Withdrawals</span>
                   <div className="text-lg font-black text-rose-700 mt-1 font-mono">
-                    ₹{Number(bankSession?.totalWithdrawals || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    â‚¹{Number(bankSession?.totalWithdrawals || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-[10px] text-slate-500 mt-0.5 block">Expense/Purchase Outflows</span>
                 </div>
                 <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Auto-Matched</span>
-                  <div className="text-lg font-black text-blue-700 mt-1 font-mono">
+                  <div className="text-lg font-black text-[var(--green-800)] mt-1 font-mono">
                     {bankSession?.matchedCount || 0} Txns
                   </div>
-                  <span className="text-[10px] text-blue-600 mt-0.5 block">Confidence &ge; 85%</span>
+                  <span className="text-[10px] text-[var(--green-700)] mt-0.5 block">Confidence &ge; 85%</span>
                 </div>
                 <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Unmatched</span>
@@ -3648,8 +3648,8 @@ export default function CaPortal() {
                         <th className="py-3 px-4">Date</th>
                         <th className="py-3 px-4">Description</th>
                         <th className="py-3 px-4">Reference #</th>
-                        <th className="py-3 px-4 text-right">Debit (₹)</th>
-                        <th className="py-3 px-4 text-right">Credit (₹)</th>
+                        <th className="py-3 px-4 text-right">Debit (â‚¹)</th>
+                        <th className="py-3 px-4 text-right">Credit (â‚¹)</th>
                         <th className="py-3 px-4 text-center">Match Status</th>
                         <th className="py-3 px-4">Matched Book Entry</th>
                         <th className="py-3 px-4 text-center">Action</th>
@@ -3669,17 +3669,17 @@ export default function CaPortal() {
                             <td className="py-3 px-4 max-w-xs truncate font-medium text-slate-800">{row.description}</td>
                             <td className="py-3 px-4 font-mono text-slate-600">{row.refNumber}</td>
                             <td className="py-3 px-4 text-right font-mono text-rose-600">
-                              {row.debit > 0 ? `₹${row.debit.toFixed(2)}` : "-"}
+                              {row.debit > 0 ? `â‚¹${row.debit.toFixed(2)}` : "-"}
                             </td>
                             <td className="py-3 px-4 text-right font-mono text-emerald-600">
-                              {row.credit > 0 ? `₹${row.credit.toFixed(2)}` : "-"}
+                              {row.credit > 0 ? `â‚¹${row.credit.toFixed(2)}` : "-"}
                             </td>
                             <td className="py-3 px-4 text-center">
                               <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
                                 row.matchStatus === "RECONCILED"
                                   ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                   : row.matchStatus === "SUGGESTED_MATCH"
-                                  ? "bg-blue-50 text-blue-700 border border-blue-200"
+                                  ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                                   : "bg-amber-50 text-amber-700 border border-amber-200"
                               }`}>
                                 {row.matchStatus}
@@ -3688,7 +3688,7 @@ export default function CaPortal() {
                             <td className="py-3 px-4 text-slate-600">
                               {row.matchedTransaction ? (
                                 <span className="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded-md">
-                                  {row.matchedTransaction.invoiceNumber || row.matchedTransaction.reference} (₹{row.matchedTransaction.amount})
+                                  {row.matchedTransaction.invoiceNumber || row.matchedTransaction.reference} (â‚¹{row.matchedTransaction.amount})
                                 </span>
                               ) : (
                                 <span className="text-slate-400 italic">No book match</span>
@@ -3727,9 +3727,9 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 11: WORKPAPERS & STATUTORY REPORTING
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "workpapers" && (
             <div className="space-y-4">
               <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center justify-between">
@@ -3778,19 +3778,19 @@ export default function CaPortal() {
                   <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Audited Turnover</span>
                     <div className="text-lg font-black text-indigo-700 mt-1 font-mono">
-                      ₹{Number(workpapersData.reconciliationSummary.netTurnover || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                      â‚¹{Number(workpapersData.reconciliationSummary.netTurnover || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </div>
                   </div>
                   <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Net Output GST</span>
-                    <div className="text-lg font-black text-blue-700 mt-1 font-mono">
-                      ₹{Number(workpapersData.reconciliationSummary.netOutputGstLiability || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    <div className="text-lg font-black text-[var(--green-800)] mt-1 font-mono">
+                      â‚¹{Number(workpapersData.reconciliationSummary.netOutputGstLiability || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </div>
                   </div>
                   <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Eligible Input Tax (ITC)</span>
                     <div className="text-lg font-black text-emerald-700 mt-1 font-mono">
-                      ₹{Number(workpapersData.reconciliationSummary.totalEligibleITC || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                      â‚¹{Number(workpapersData.reconciliationSummary.totalEligibleITC || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </div>
                   </div>
                   <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
@@ -3813,11 +3813,11 @@ export default function CaPortal() {
                       <tr>
                         <th className="p-2">Invoice #</th>
                         <th className="p-2">Customer</th>
-                        <th className="p-2 text-right">Taxable (₹)</th>
-                        <th className="p-2 text-right">CGST (₹)</th>
-                        <th className="p-2 text-right">SGST (₹)</th>
-                        <th className="p-2 text-right">IGST (₹)</th>
-                        <th className="p-2 text-right">Net Payable (₹)</th>
+                        <th className="p-2 text-right">Taxable (â‚¹)</th>
+                        <th className="p-2 text-right">CGST (â‚¹)</th>
+                        <th className="p-2 text-right">SGST (â‚¹)</th>
+                        <th className="p-2 text-right">IGST (â‚¹)</th>
+                        <th className="p-2 text-right">Net Payable (â‚¹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -3825,11 +3825,11 @@ export default function CaPortal() {
                         <tr key={idx}>
                           <td className="p-2 font-bold">{s.invoiceNumber}</td>
                           <td className="p-2 font-sans">{s.customerName} ({s.supplyType})</td>
-                          <td className="p-2 text-right">₹{Number(s.taxableAmount || 0).toFixed(2)}</td>
-                          <td className="p-2 text-right">₹{Number(s.cgst || 0).toFixed(2)}</td>
-                          <td className="p-2 text-right">₹{Number(s.sgst || 0).toFixed(2)}</td>
-                          <td className="p-2 text-right">₹{Number(s.igst || 0).toFixed(2)}</td>
-                          <td className="p-2 text-right font-bold text-blue-600">₹{Number(s.netPayable || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right">â‚¹{Number(s.taxableAmount || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right">â‚¹{Number(s.cgst || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right">â‚¹{Number(s.sgst || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right">â‚¹{Number(s.igst || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right font-bold text-[var(--green-700)]">â‚¹{Number(s.netPayable || 0).toFixed(2)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -3846,8 +3846,8 @@ export default function CaPortal() {
                         <th className="p-2">Bill #</th>
                         <th className="p-2">Supplier</th>
                         <th className="p-2">Supplier GSTIN</th>
-                        <th className="p-2 text-right">Grand Total (₹)</th>
-                        <th className="p-2 text-right">Input Tax (₹)</th>
+                        <th className="p-2 text-right">Grand Total (â‚¹)</th>
+                        <th className="p-2 text-right">Input Tax (â‚¹)</th>
                         <th className="p-2 text-center">ITC Eligible</th>
                       </tr>
                     </thead>
@@ -3857,8 +3857,8 @@ export default function CaPortal() {
                           <td className="p-2 font-bold">{p.invoiceNumber}</td>
                           <td className="p-2 font-sans">{p.supplierName}</td>
                           <td className="p-2">{p.supplierGstin}</td>
-                          <td className="p-2 text-right">₹{Number(p.grandTotal || 0).toFixed(2)}</td>
-                          <td className="p-2 text-right text-emerald-600">₹{Number(p.taxTotal || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right">â‚¹{Number(p.grandTotal || 0).toFixed(2)}</td>
+                          <td className="p-2 text-right text-emerald-600">â‚¹{Number(p.taxTotal || 0).toFixed(2)}</td>
                           <td className="p-2 text-center font-sans">
                             <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               p.itcEligible ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
@@ -3875,16 +3875,16 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               MODULE 14: CLIENT & WORKSPACE SETTINGS / RULES ENGINE
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "settings" && (
             <div className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Authorized Store Profile */}
                 <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs space-y-3">
                   <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-                    <Building2 size={16} className="text-blue-600" />
+                    <Building2 size={16} className="text-[var(--green-700)]" />
                     <h3 className="font-bold text-slate-900 text-sm">Authorized Client Store</h3>
                   </div>
                   <div className="text-xs space-y-2 text-slate-700">
@@ -3946,7 +3946,7 @@ export default function CaPortal() {
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                      <SlidersHorizontal size={16} className="text-indigo-600" />
+                      <SlidersHorizontal size={16} className="text-[var(--green-700)]" />
                       Automated Audit Rules Engine
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
@@ -3958,7 +3958,7 @@ export default function CaPortal() {
                     size="sm"
                     loading={loadingRules}
                     onClick={handleExecuteAuditRules}
-                    className="bg-indigo-600 hover:bg-indigo-700 border-indigo-600"
+                    className="bg-[var(--green-700)] hover:bg-indigo-700 border-indigo-600"
                   >
                     Execute All Rules
                   </Button>
@@ -4002,15 +4002,15 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               VIEW 2: CLIENT MANAGEMENT (Section A)
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "clients" && (
             <div className="space-y-5">
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <Building2 size={20} className="text-blue-600" />
+                    <Building2 size={20} className="text-[var(--green-700)]" />
                     Authorized Client Portfolio ({stores.length})
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -4049,7 +4049,7 @@ export default function CaPortal() {
                           GSTIN: {s.gstin || "Unregistered / Retail"}
                         </span>
                       </div>
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 grid place-items-center">
+                      <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] grid place-items-center">
                         <Building2 size={20} />
                       </div>
                     </div>
@@ -4089,15 +4089,15 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               VIEW 3: AUDIT PIPELINE KANBAN (Section A)
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "pipeline" && (
             <div className="space-y-5">
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <Activity size={20} className="text-indigo-600" />
+                    <Activity size={20} className="text-[var(--green-700)]" />
                     Multi-Stage Audit Workflow Pipeline
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -4120,10 +4120,10 @@ export default function CaPortal() {
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
                 {[
                   { id: "PENDING", label: "To Review", color: "border-slate-300 bg-slate-50/70" },
-                  { id: "IN_PROGRESS", label: "In Progress", color: "border-blue-300 bg-blue-50/40" },
+                  { id: "IN_PROGRESS", label: "In Progress", color: "border-blue-300 bg-[var(--green-50)]/40" },
                   { id: "WAITING_FOR_CLIENT", label: "Waiting Client", color: "border-amber-300 bg-amber-50/40" },
                   { id: "CORRECTION_REQUIRED", label: "Correction Req.", color: "border-rose-300 bg-rose-50/40" },
-                  { id: "READY_FOR_APPROVAL", label: "Ready Approval", color: "border-indigo-300 bg-indigo-50/40" },
+                  { id: "READY_FOR_APPROVAL", label: "Ready Approval", color: "border-indigo-300 bg-[var(--green-50)]/40" },
                   { id: "COMPLETED", label: "Completed", color: "border-emerald-300 bg-emerald-50/40" },
                 ].map((col) => {
                   const colTasks = tasksList.filter((t) => {
@@ -4157,7 +4157,7 @@ export default function CaPortal() {
                                 <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
                                   task.priority === "URGENT" || task.priority === "HIGH"
                                     ? "bg-rose-100 text-rose-700"
-                                    : "bg-blue-100 text-blue-700"
+                                    : "bg-blue-100 text-[var(--green-800)]"
                                 }`}>
                                   {task.priority || "MEDIUM"}
                                 </span>
@@ -4173,32 +4173,32 @@ export default function CaPortal() {
                                     title="Move back"
                                     className="p-1 rounded text-slate-400 hover:text-slate-700 text-[10px]"
                                   >
-                                    ←
+                                    â†
                                   </button>
                                 )}
                                 <div className="flex-1 text-right">
                                   {col.id === "PENDING" && (
                                     <button
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
-                                      className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[10px] hover:bg-blue-100"
+                                      className="px-2 py-0.5 rounded bg-[var(--green-50)] text-[var(--green-800)] font-bold text-[10px] hover:bg-blue-100"
                                     >
-                                      Start →
+                                      Start â†’
                                     </button>
                                   )}
                                   {col.id === "IN_PROGRESS" && (
                                     <button
                                       onClick={() => handleUpdateTaskStatus(task.id, "READY_FOR_APPROVAL")}
-                                      className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold text-[10px] hover:bg-indigo-100"
+                                      className="px-2 py-0.5 rounded bg-[var(--green-50)] text-indigo-700 font-bold text-[10px] hover:bg-indigo-100"
                                     >
-                                      Review →
+                                      Review â†’
                                     </button>
                                   )}
                                   {col.id === "WAITING_FOR_CLIENT" && (
                                     <button
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
-                                      className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[10px] hover:bg-blue-100"
+                                      className="px-2 py-0.5 rounded bg-[var(--green-50)] text-[var(--green-800)] font-bold text-[10px] hover:bg-blue-100"
                                     >
-                                      Resume →
+                                      Resume â†’
                                     </button>
                                   )}
                                   {col.id === "READY_FOR_APPROVAL" && (
@@ -4206,7 +4206,7 @@ export default function CaPortal() {
                                       onClick={() => handleUpdateTaskStatus(task.id, "COMPLETED")}
                                       className="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] hover:bg-emerald-700"
                                     >
-                                      Approve ✓
+                                      Approve âœ“
                                     </button>
                                   )}
                                   {col.id === "CORRECTION_REQUIRED" && (
@@ -4214,7 +4214,7 @@ export default function CaPortal() {
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
                                       className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-bold text-[10px] hover:bg-amber-100"
                                     >
-                                      Re-verify →
+                                      Re-verify â†’
                                     </button>
                                   )}
                                 </div>
@@ -4230,9 +4230,9 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               VIEW 4: STATUTORY DEADLINES & ALERTS (Section A)
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "deadlines" && (
             <div className="space-y-5">
               <div>
@@ -4263,7 +4263,7 @@ export default function CaPortal() {
                     daysLeft: "12 days remaining",
                     status: "UPCOMING",
                     form: "Form GSTR-3B",
-                    color: "border-blue-200 bg-blue-50/30 text-blue-800",
+                    color: "border-[var(--green-600)]/30 bg-[var(--green-50)]/30 text-blue-800",
                   },
                   {
                     title: "Tax Audit U/S 44AB",
@@ -4299,7 +4299,7 @@ export default function CaPortal() {
                     daysLeft: "Requires CA Sign-off",
                     status: "PENDING",
                     form: "Audit Sign-off",
-                    color: "border-indigo-200 bg-indigo-50/30 text-indigo-800",
+                    color: "border-indigo-200 bg-[var(--green-50)]/30 text-indigo-800",
                   },
                 ].map((dl, idx) => (
                   <div key={idx} className={`p-5 rounded-2xl border space-y-3 ${dl.color}`}>
@@ -4325,15 +4325,15 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               VIEW 5: CLIENT QUERIES & REQUESTS (Section C)
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "queries" && (
             <div className="space-y-5">
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <MessageSquare size={20} className="text-indigo-600" />
+                    <MessageSquare size={20} className="text-[var(--green-700)]" />
                     Client Queries &amp; Clarification Tickets ({queriesList.length})
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -4345,7 +4345,7 @@ export default function CaPortal() {
                   size="sm"
                   icon={Send}
                   onClick={() => setNewQueryModalOpen(true)}
-                  className="bg-indigo-600 hover:bg-indigo-700"
+                  className="bg-[var(--green-700)] hover:bg-indigo-700"
                 >
                   Raise Query to Client
                 </Button>
@@ -4357,7 +4357,7 @@ export default function CaPortal() {
                     <div className="flex items-start justify-between flex-wrap gap-2">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-indigo-600">{q.id}</span>
+                          <span className="font-mono text-xs font-bold text-[var(--green-700)]">{q.id}</span>
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             q.status === "RESOLVED"
                               ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
@@ -4382,7 +4382,7 @@ export default function CaPortal() {
                     </div>
 
                     {q.clientReply && (
-                      <div className="p-3 bg-blue-50/60 rounded-xl text-xs text-blue-900 border border-blue-100 space-y-1">
+                      <div className="p-3 bg-[var(--green-50)]/60 rounded-xl text-xs text-blue-900 border border-[var(--green-600)]/20 space-y-1">
                         <span className="text-[10px] font-bold text-blue-500 uppercase tracking-wider block">Client Response:</span>
                         <p>{q.clientReply}</p>
                       </div>
@@ -4407,15 +4407,15 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               VIEW 6: TEAM MANAGEMENT & PERMISSIONS (Section E)
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "team" && (
             <div className="space-y-5">
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <Users size={20} className="text-blue-600" />
+                    <Users size={20} className="text-[var(--green-700)]" />
                     Audit Team &amp; Role-Based Permissions
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -4480,31 +4480,31 @@ export default function CaPortal() {
                     <tbody className="divide-y divide-slate-100 text-slate-700">
                       <tr>
                         <td className="py-2.5 px-3 font-medium">Inspect Invoices, Returns &amp; Workpapers</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ View Only</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ View Only</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 px-3 font-medium">Execute Automated Rules &amp; Flag Issues</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Prepare</td>
-                        <td className="py-2.5 px-3 text-center text-rose-500">✕ No</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Prepare</td>
+                        <td className="py-2.5 px-3 text-center text-rose-500">âœ• No</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 px-3 font-medium">Reconcile Bank Statements &amp; Auto-Match</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Full</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Suggest</td>
-                        <td className="py-2.5 px-3 text-center text-rose-500">✕ No</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Full</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Suggest</td>
+                        <td className="py-2.5 px-3 text-center text-rose-500">âœ• No</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 px-3 font-medium">Final Sign-off &amp; Freeze Tax Period</td>
-                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">✓ Certified Sign-off</td>
-                        <td className="py-2.5 px-3 text-center text-rose-500">✕ No</td>
-                        <td className="py-2.5 px-3 text-center text-rose-500">✕ No</td>
-                        <td className="py-2.5 px-3 text-center text-rose-500">✕ No</td>
+                        <td className="py-2.5 px-3 text-center text-emerald-600 font-bold">âœ“ Certified Sign-off</td>
+                        <td className="py-2.5 px-3 text-center text-rose-500">âœ• No</td>
+                        <td className="py-2.5 px-3 text-center text-rose-500">âœ• No</td>
+                        <td className="py-2.5 px-3 text-center text-rose-500">âœ• No</td>
                       </tr>
                     </tbody>
                   </table>
@@ -4513,15 +4513,15 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               VIEW 7: WORKFLOW AUTOMATION SETTINGS (Section E)
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "automation" && (
             <div className="space-y-5">
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <SlidersHorizontal size={20} className="text-indigo-600" />
+                    <SlidersHorizontal size={20} className="text-[var(--green-700)]" />
                     Automated Audit Rules Engine &amp; Automation Controls
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -4534,7 +4534,7 @@ export default function CaPortal() {
                   icon={SlidersHorizontal}
                   loading={loadingRules}
                   onClick={handleExecuteAuditRules}
-                  className="bg-indigo-600 hover:bg-indigo-700"
+                  className="bg-[var(--green-700)] hover:bg-indigo-700"
                 >
                   Run All 8 Rules Now
                 </Button>
@@ -4553,13 +4553,13 @@ export default function CaPortal() {
                   {
                     id: "RULE_ARITHMETIC_GST",
                     name: "Arithmetic & GST Rate Verification",
-                    desc: "Validates taxable amount + calculated CGST/SGST/IGST == grandTotal within ₹1 rounding tolerance.",
+                    desc: "Validates taxable amount + calculated CGST/SGST/IGST == grandTotal within â‚¹1 rounding tolerance.",
                     severity: "CRITICAL",
                     active: automationRulesConfig.checkArithmeticGstMismatch,
                   },
                   {
                     id: "RULE_B2B_GSTIN",
-                    name: "Missing B2B Customer GSTIN (Value > ₹50,000)",
+                    name: "Missing B2B Customer GSTIN (Value > â‚¹50,000)",
                     desc: "Checks statutory requirement of customer GSTIN recording for high-value B2B invoices.",
                     severity: "HIGH",
                     active: automationRulesConfig.checkMissingB2bGstin,
@@ -4573,7 +4573,7 @@ export default function CaPortal() {
                   },
                   {
                     id: "RULE_CASH_EXPENSE_40A3",
-                    name: "High-Value Cash Payments (Sec 40A(3) > ₹10,000)",
+                    name: "High-Value Cash Payments (Sec 40A(3) > â‚¹10,000)",
                     desc: "Flags non-banking single-day expense transactions exceeding Income Tax limits.",
                     severity: "MEDIUM",
                     active: automationRulesConfig.flagCashOverLimit,
@@ -4608,7 +4608,7 @@ export default function CaPortal() {
                           ? "bg-rose-100 text-rose-700"
                           : r.severity === "HIGH"
                           ? "bg-amber-100 text-amber-700"
-                          : "bg-blue-100 text-blue-700"
+                          : "bg-blue-100 text-[var(--green-800)]"
                       }`}>
                         {r.severity}
                       </span>
@@ -4622,7 +4622,7 @@ export default function CaPortal() {
                         <input
                           type="checkbox"
                           defaultChecked={r.active}
-                          className="rounded text-indigo-600 focus:ring-0"
+                          className="rounded text-[var(--green-700)] focus:ring-0"
                         />
                         Enabled
                       </label>
@@ -4636,7 +4636,7 @@ export default function CaPortal() {
                 <h4 className="font-bold text-slate-900 text-sm">Sensitivity Thresholds &amp; Auto-Actions</h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 block">Sec 40A(3) Cash Limit (₹)</label>
+                    <label className="font-bold text-slate-700 block">Sec 40A(3) Cash Limit (â‚¹)</label>
                     <input
                       type="number"
                       value={automationRulesConfig.cashLimitAmount}
@@ -4645,7 +4645,7 @@ export default function CaPortal() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 block">Rounding Tolerance Variance (₹)</label>
+                    <label className="font-bold text-slate-700 block">Rounding Tolerance Variance (â‚¹)</label>
                     <input
                       type="number"
                       value={automationRulesConfig.varianceThreshold}
@@ -4659,7 +4659,7 @@ export default function CaPortal() {
                       id="autoTasks"
                       checked={automationRulesConfig.autoCreateTasksOnException}
                       onChange={(e) => setAutomationRulesConfig({ ...automationRulesConfig, autoCreateTasksOnException: e.target.checked })}
-                      className="rounded text-indigo-600"
+                      className="rounded text-[var(--green-700)]"
                     />
                     <label htmlFor="autoTasks" className="font-bold text-slate-700">
                       Auto-generate Tasks on Rule Failures
@@ -4670,18 +4670,18 @@ export default function CaPortal() {
             </div>
           )}
 
-          {/* ══════════════════════════════════════════════════
+          {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
               VIEW: CA REFER & EARN MODULE
-          ══════════════════════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           {activeTab === "referral" && (
             <div className="pt-2">
               <CaReferral />
             </div>
           )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           ACTION MODALS: NEW TASK, FLAG DISCREPANCY, ATTACH DOC, CLOSE PERIOD
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {newTaskModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4">
@@ -4902,9 +4902,9 @@ export default function CaPortal() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MODAL 1: TAX INVOICE DETAIL & PRODUCT BREAKDOWN (Req 2)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedInvoice && (
         <TaxInvoice
           invoice={selectedInvoice}
@@ -4914,9 +4914,9 @@ export default function CaPortal() {
         />
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MODAL 2: CREDIT NOTE & GST REVERSAL AUDIT (Req 3)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedCreditNote && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs fade-up">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -4956,19 +4956,19 @@ export default function CaPortal() {
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-400 uppercase font-semibold">Taxable Reversal</span>
                   <div className="font-mono font-bold text-slate-800 mt-1">
-                    ₹{Number(selectedCreditNote.taxableAmount || 0).toFixed(2)}
+                    â‚¹{Number(selectedCreditNote.taxableAmount || 0).toFixed(2)}
                   </div>
                 </div>
                 <div className="bg-purple-50 p-3 rounded-xl border border-purple-200">
                   <span className="text-[10px] text-purple-700 uppercase font-semibold">GST Reversal</span>
                   <div className="font-mono font-bold text-purple-700 mt-1">
-                    ₹{Number(selectedCreditNote.gstAdjustment || 0).toFixed(2)}
+                    â‚¹{Number(selectedCreditNote.gstAdjustment || 0).toFixed(2)}
                   </div>
                 </div>
                 <div className="bg-purple-50 p-3 rounded-xl border border-purple-200">
                   <span className="text-[10px] text-purple-700 uppercase font-semibold">Total Credit Value</span>
                   <div className="font-mono font-bold text-purple-700 mt-1">
-                    ₹{Number(selectedCreditNote.totalAmount || 0).toFixed(2)}
+                    â‚¹{Number(selectedCreditNote.totalAmount || 0).toFixed(2)}
                   </div>
                 </div>
               </div>
@@ -5002,10 +5002,10 @@ export default function CaPortal() {
                         <th className="py-2.5 px-3">Product Name</th>
                         <th className="py-2.5 px-3 text-center">HSN</th>
                         <th className="py-2.5 px-3 text-center">Qty Ret.</th>
-                        <th className="py-2.5 px-3 text-right">Taxable (₹)</th>
+                        <th className="py-2.5 px-3 text-right">Taxable (â‚¹)</th>
                         <th className="py-2.5 px-3 text-right">GST Rate</th>
-                        <th className="py-2.5 px-3 text-right">GST Adj. (₹)</th>
-                        <th className="py-2.5 px-3 text-right">Total (₹)</th>
+                        <th className="py-2.5 px-3 text-right">GST Adj. (â‚¹)</th>
+                        <th className="py-2.5 px-3 text-right">Total (â‚¹)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -5016,10 +5016,10 @@ export default function CaPortal() {
                           </td>
                           <td className="py-2.5 px-3 text-center text-slate-500">{it.hsn || it.hsnCode || "1904"}</td>
                           <td className="py-2.5 px-3 text-center font-bold text-purple-700">{it.quantity}</td>
-                          <td className="py-2.5 px-3 text-right text-slate-700">₹{Number(it.taxableAmount || 0).toFixed(2)}</td>
+                          <td className="py-2.5 px-3 text-right text-slate-700">â‚¹{Number(it.taxableAmount || 0).toFixed(2)}</td>
                           <td className="py-2.5 px-3 text-right text-slate-600">{it.gstRate || 0}%</td>
-                          <td className="py-2.5 px-3 text-right text-purple-600">₹{Number(it.gstAdjustment || it.taxAmount || 0).toFixed(2)}</td>
-                          <td className="py-2.5 px-3 text-right font-bold text-slate-900">₹{Number(it.total || 0).toFixed(2)}</td>
+                          <td className="py-2.5 px-3 text-right text-purple-600">â‚¹{Number(it.gstAdjustment || it.taxAmount || 0).toFixed(2)}</td>
+                          <td className="py-2.5 px-3 text-right font-bold text-slate-900">â‚¹{Number(it.total || 0).toFixed(2)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -5038,16 +5038,16 @@ export default function CaPortal() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           MODAL 3: AUDIT TRAIL MODAL (Req 6)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {auditTrailInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs fade-up">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[85vh] overflow-y-auto">
             {/* Header */}
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 grid place-items-center">
+                <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] grid place-items-center">
                   <History size={20} />
                 </div>
                 <div>
@@ -5071,7 +5071,7 @@ export default function CaPortal() {
             <div className="p-6 space-y-4">
               {loadingAudit ? (
                 <div className="py-8 text-center text-slate-400 flex items-center justify-center gap-2">
-                  <RefreshCw size={18} className="animate-spin text-blue-600" />
+                  <RefreshCw size={18} className="animate-spin text-[var(--green-700)]" />
                   <span>Loading audit logs...</span>
                 </div>
               ) : auditLogs.length === 0 ? (
@@ -5114,15 +5114,15 @@ export default function CaPortal() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           IMPORT BANK STATEMENT MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {importBankModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg p-6 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <h3 className="font-bold text-slate-900 flex items-center gap-2">
-                <Scale size={16} className="text-blue-600" />
+                <Scale size={16} className="text-[var(--green-700)]" />
                 Import Bank Statement (CSV / Text)
               </h3>
               <button onClick={() => setImportBankModalOpen(false)}>
@@ -5153,15 +5153,15 @@ export default function CaPortal() {
           </div>
         </div>
       )}
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           RAISE CLIENT QUERY MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {newQueryModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <h3 className="font-bold text-slate-900 flex items-center gap-2">
-                <MessageSquare size={16} className="text-indigo-600" />
+                <MessageSquare size={16} className="text-[var(--green-700)]" />
                 Raise Formal Audit Query to Client
               </h3>
               <button onClick={() => setNewQueryModalOpen(false)}>
@@ -5176,7 +5176,7 @@ export default function CaPortal() {
                   required
                   value={queryForm.title}
                   onChange={(e) => setQueryForm({ ...queryForm, title: e.target.value })}
-                  placeholder="e.g. Missing supplier tax invoice for ₹45,000"
+                  placeholder="e.g. Missing supplier tax invoice for â‚¹45,000"
                   className="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-hidden"
                 />
               </div>
@@ -5217,7 +5217,7 @@ export default function CaPortal() {
                 <Button variant="secondary" size="sm" type="button" onClick={() => setNewQueryModalOpen(false)}>
                   Cancel
                 </Button>
-                <Button variant="primary" size="sm" type="submit" className="bg-indigo-600 hover:bg-indigo-700">
+                <Button variant="primary" size="sm" type="submit" className="bg-[var(--green-700)] hover:bg-indigo-700">
                   Transmit Query
                 </Button>
               </div>
@@ -5226,15 +5226,15 @@ export default function CaPortal() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           ADD CA AUDIT TEAM MEMBER MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {newTeamModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <h3 className="font-bold text-slate-900 flex items-center gap-2">
-                <Users size={16} className="text-blue-600" />
+                <Users size={16} className="text-[var(--green-700)]" />
                 Add CA Audit Team Member
               </h3>
               <button onClick={() => setNewTeamModalOpen(false)}>

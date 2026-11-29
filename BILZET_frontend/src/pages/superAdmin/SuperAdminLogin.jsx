@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../store/auth";
 import { apiError } from "../../api/http";
@@ -59,7 +59,7 @@ export default function SuperAdminLogin() {
           href="/login"
           className="text-xs font-semibold text-[#7188A3] hover:text-[#2563EB] transition flex items-center gap-1"
         >
-          Regular Shop Login →
+          Regular Shop Login â†’
         </a>
       </div>
 
@@ -143,7 +143,7 @@ export default function SuperAdminLogin() {
               {busy ? (
                 <>
                   <span className="w-4 h-4 rounded-full border-2 border-[#2563EB]/30 border-t-[#2563EB] animate-spin" />
-                  Verifying Master Keys…
+                  Verifying Master Keysâ€¦
                 </>
               ) : (
                 <>
@@ -168,7 +168,7 @@ export default function SuperAdminLogin() {
 
       {/* Footer */}
       <div className="text-center text-xs text-[#94A8BE] z-10">
-        BILZET Multi-Tenant Infrastructure · Platform Super Admin Operations
+        BILZET Multi-Tenant Infrastructure Â· Platform Super Admin Operations
       </div>
     </div>
   );

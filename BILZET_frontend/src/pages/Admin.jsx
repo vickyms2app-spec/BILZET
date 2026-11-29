@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { usersApi, settingsApi, staffApi, superAdminApi } from "../api";
 import {
   Shield,
@@ -138,12 +138,12 @@ export default function Admin() {
 
   return (
     <div className="space-y-6 pb-12 fade-up font-sans">
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PAGE HEADER (MATCHES USER WEBSITE AESTHETIC)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-xs">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl border border-blue-200 grid place-items-center text-blue-700 bg-blue-50 shadow-2xs shrink-0">
+          <div className="w-11 h-11 rounded-xl border border-[var(--green-600)]/30 grid place-items-center text-[var(--green-800)] bg-[var(--green-50)] shadow-2xs shrink-0">
             <Shield size={22} />
           </div>
           <div>
@@ -151,7 +151,7 @@ export default function Admin() {
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Enterprise Admin &amp; Security Vault
               </h1>
-              <span className="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-[var(--green-800)] bg-[var(--green-50)] border border-[var(--green-600)]/30/80 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                 Restricted Admin Access
               </span>
             </div>
@@ -182,20 +182,20 @@ export default function Admin() {
             className="p-2 border border-slate-200 rounded-xl hover:bg-slate-50 text-slate-600 transition"
             title="Refresh admin telemetry"
           >
-            <RefreshCw size={14} className={loading ? "animate-spin text-blue-600" : ""} />
+            <RefreshCw size={14} className={loading ? "animate-spin text-[var(--green-700)]" : ""} />
           </button>
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           NAVIGATION TABS (MATCHES USER WEBSITE AESTHETIC)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex border-b border-slate-200 gap-6 text-xs font-bold text-slate-500 overflow-x-auto">
         <button
           onClick={() => setActiveTab("overview")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "overview"
-              ? "border-blue-600 text-blue-700"
+              ? "border-blue-600 text-[var(--green-800)]"
               : "border-transparent hover:text-slate-800"
           }`}
         >
@@ -207,7 +207,7 @@ export default function Admin() {
           onClick={() => setActiveTab("vault")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "vault"
-              ? "border-blue-600 text-blue-700"
+              ? "border-blue-600 text-[var(--green-800)]"
               : "border-transparent hover:text-slate-800"
           }`}
         >
@@ -219,7 +219,7 @@ export default function Admin() {
           onClick={() => setActiveTab("payroll")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "payroll"
-              ? "border-blue-600 text-blue-700"
+              ? "border-blue-600 text-[var(--green-800)]"
               : "border-transparent hover:text-slate-800"
           }`}
         >
@@ -231,7 +231,7 @@ export default function Admin() {
           onClick={() => setActiveTab("users")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "users"
-              ? "border-blue-600 text-blue-700"
+              ? "border-blue-600 text-[var(--green-800)]"
               : "border-transparent hover:text-slate-800"
           }`}
         >
@@ -243,7 +243,7 @@ export default function Admin() {
           onClick={() => setActiveTab("referrals")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap cursor-pointer ${
             activeTab === "referrals"
-              ? "border-blue-600 text-blue-700 font-bold"
+              ? "border-blue-600 text-[var(--green-800)] font-bold"
               : "border-transparent hover:text-slate-800"
           }`}
         >
@@ -252,9 +252,9 @@ export default function Admin() {
         </button>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 1: PLATFORM OVERVIEW (CLEAN WHITE THEME)
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "overview" && (
         <div className="space-y-6">
           {/* Top 4 KPI Metrics Cards */}
@@ -264,7 +264,7 @@ export default function Admin() {
                 <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   Total Registered Users
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center">
                   <Users size={18} />
                 </div>
               </div>
@@ -287,7 +287,7 @@ export default function Admin() {
               </div>
               <div>
                 <p className="text-2xl font-black text-slate-900 tracking-tight">
-                  ₹{Number(mrrVal).toLocaleString("en-IN")}
+                  â‚¹{Number(mrrVal).toLocaleString("en-IN")}
                 </p>
                 <p className="text-[11px] text-emerald-600 font-semibold mt-1">
                   Across 0 Pro &amp; 0 Enterprise
@@ -307,7 +307,7 @@ export default function Admin() {
               <div>
                 <p className="text-2xl font-black text-slate-900 tracking-tight">{totalSalesCount}</p>
                 <p className="text-[11px] text-slate-400 mt-1">
-                  Gross Value: ₹{Number(totalRevenueVal).toLocaleString("en-IN")}
+                  Gross Value: â‚¹{Number(totalRevenueVal).toLocaleString("en-IN")}
                 </p>
               </div>
             </div>
@@ -336,10 +336,10 @@ export default function Admin() {
             <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <CreditCard size={16} className="text-blue-600" />
+                  <CreditCard size={16} className="text-[var(--green-700)]" />
                   <h3 className="text-sm font-bold text-slate-900">Subscription Tiers</h3>
                 </div>
-                <Link to="/subscription" className="text-xs font-bold text-blue-600 hover:underline">
+                <Link to="/subscription" className="text-xs font-bold text-[var(--green-700)] hover:underline">
                   Manage &rarr;
                 </Link>
               </div>
@@ -350,7 +350,7 @@ export default function Admin() {
                     <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
                     <div>
                       <p className="font-bold text-xs text-slate-900">Free Starter</p>
-                      <p className="text-[11px] text-slate-400">₹0 / mo</p>
+                      <p className="text-[11px] text-slate-400">â‚¹0 / mo</p>
                     </div>
                   </div>
                   <span className="text-xs font-bold text-slate-700">2 shops</span>
@@ -358,10 +358,10 @@ export default function Admin() {
 
                 <div className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--green-50)]0" />
                     <div>
                       <p className="font-bold text-xs text-slate-900">Pro Suite</p>
-                      <p className="text-[11px] text-slate-400">₹999 / mo</p>
+                      <p className="text-[11px] text-slate-400">â‚¹999 / mo</p>
                     </div>
                   </div>
                   <span className="text-xs font-bold text-slate-700">0 shops</span>
@@ -372,7 +372,7 @@ export default function Admin() {
                     <span className="w-2.5 h-2.5 rounded-full bg-purple-500" />
                     <div>
                       <p className="font-bold text-xs text-slate-900">Enterprise Business</p>
-                      <p className="text-[11px] text-slate-400">₹2,499 / mo</p>
+                      <p className="text-[11px] text-slate-400">â‚¹2,499 / mo</p>
                     </div>
                   </div>
                   <span className="text-xs font-bold text-slate-700">0 shops</span>
@@ -384,10 +384,10 @@ export default function Admin() {
             <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <Users size={16} className="text-blue-600" />
+                  <Users size={16} className="text-[var(--green-700)]" />
                   <h3 className="text-sm font-bold text-slate-900">Recent Registered Shops</h3>
                 </div>
-                <button onClick={() => setActiveTab("users")} className="text-xs font-bold text-blue-600 hover:underline">
+                <button onClick={() => setActiveTab("users")} className="text-xs font-bold text-[var(--green-700)] hover:underline">
                   View All ({usersList.length}) &rarr;
                 </button>
               </div>
@@ -410,7 +410,7 @@ export default function Admin() {
                           <p className="text-[10px] text-slate-400 font-mono">{u.email}</p>
                         </td>
                         <td className="py-2.5">
-                          <span className="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] font-bold text-[var(--green-800)] bg-[var(--green-50)] border border-[var(--green-600)]/30 px-2 py-0.5 rounded-full">
                             {u.role || "USER"}
                           </span>
                         </td>
@@ -433,13 +433,13 @@ export default function Admin() {
           {/* CA Connect & Auditor Governance Bridge */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] border border-indigo-100 flex items-center justify-center shrink-0">
                 <FileText size={20} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h4 className="text-sm font-bold text-slate-900">CA Connect &amp; Auditor Governance</h4>
-                  <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-indigo-700 bg-[var(--green-50)] border border-indigo-200 px-2 py-0.5 rounded-full">
                     Compliance Active
                   </span>
                 </div>
@@ -450,7 +450,7 @@ export default function Admin() {
             </div>
             <Link
               to="/ca-connect"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--green-700)] hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs shrink-0 self-start sm:self-auto"
             >
               <span>Manage CA Access &amp; Audit Logs</span>
               <ArrowUpRight size={14} />
@@ -487,24 +487,24 @@ export default function Admin() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 2: INTERNAL SECURITY & CREDENTIALS VAULT
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "vault" && (
         <div className="space-y-6">
-          <div className="bg-[#F6F6F8] border border-[#E7E8EC] rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-fintech">
+          <div className="bg-[var(--white)] border border-[var(--border)] rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-fintech">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-[#111318] font-bold text-sm font-heading">
-                <Shield size={16} className="text-[#111318]" />
+              <div className="flex items-center gap-2 text-[var(--black)] font-bold text-sm font-heading">
+                <Shield size={16} className="text-[var(--black)]" />
                 <span>Protected Internal Credentials &amp; Infrastructure</span>
               </div>
-              <p className="text-xs text-[#7C7F8A] leading-relaxed max-w-2xl font-medium">
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-2xl font-medium">
                 These confidential bank accounts, database connection strings, and authentication keys are strictly restricted to authenticated administrators. Standard users and staff members have zero access to these internal records.
               </p>
             </div>
             <div className="shrink-0 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40 shadow-2xs">
-                <CheckCircle2 size={13} className="text-[#0E2A16]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 shadow-2xs">
+                <CheckCircle2 size={13} className="text-[var(--green-800)]" />
                 <span>Admin Cleared</span>
               </span>
             </div>
@@ -524,7 +524,7 @@ export default function Admin() {
               </div>
               <Link
                 to="/settings"
-                className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--green-700)] hover:text-[var(--green-800)]"
               >
                 <span>Edit in Settings</span>
                 <ExternalLink size={12} />
@@ -625,7 +625,7 @@ export default function Admin() {
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-100">
+                <div className="w-8 h-8 rounded-lg bg-[var(--green-50)] text-[var(--green-800)] flex items-center justify-center border border-[var(--green-600)]/20">
                   <Key size={16} />
                 </div>
                 <div>
@@ -639,7 +639,7 @@ export default function Admin() {
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-slate-700 flex items-center gap-1.5">
-                    <Shield size={14} className="text-blue-600" />
+                    <Shield size={14} className="text-[var(--green-700)]" />
                     <span>Clerk Publishable Key</span>
                   </span>
                   <div className="flex items-center gap-1">
@@ -694,7 +694,7 @@ export default function Admin() {
                 <p className="font-mono text-[11px] font-semibold text-slate-800 bg-white p-2.5 rounded-lg border border-slate-200 break-all">
                   {revealedItems.dbUri || adminRevealed
                     ? "postgresql://neondb_owner:***@ep-cool-mountain.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"
-                    : "postgresql://neondb_owner:••••••••@ep-cool-mountain.neon.tech/neondb?sslmode=require"}
+                    : "postgresql://neondb_owner:â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢@ep-cool-mountain.neon.tech/neondb?sslmode=require"}
                 </p>
                 <div className="flex items-center gap-2 text-[10px] text-slate-500">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -706,14 +706,14 @@ export default function Admin() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 3: EXECUTIVE STAFF PAYROLL VAULT
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "payroll" && (
         <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-100">
+              <div className="w-8 h-8 rounded-lg bg-[var(--green-50)] text-[var(--green-800)] flex items-center justify-center border border-[var(--green-600)]/20">
                 <DollarSign size={16} />
               </div>
               <div>
@@ -723,7 +723,7 @@ export default function Admin() {
             </div>
             <Link
               to="/staff"
-              className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[var(--green-700)] hover:text-[var(--green-800)]"
             >
               <span>Manage Staff</span>
               <ExternalLink size={12} />
@@ -737,11 +737,11 @@ export default function Admin() {
             </div>
             <div className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50">
               <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Total Monthly Payroll Burden</p>
-              <p className="text-xl font-bold text-emerald-700 mt-1">₹{totalMonthlyPayroll.toLocaleString("en-IN")}</p>
+              <p className="text-xl font-bold text-emerald-700 mt-1">â‚¹{totalMonthlyPayroll.toLocaleString("en-IN")}</p>
             </div>
             <div className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50">
               <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Payroll Run Status</p>
-              <p className="text-xl font-bold text-blue-700 mt-1">{payrollList.length > 0 ? "Disbursed" : "Ready for Run"}</p>
+              <p className="text-xl font-bold text-[var(--green-800)] mt-1">{payrollList.length > 0 ? "Disbursed" : "Ready for Run"}</p>
             </div>
           </div>
 
@@ -769,7 +769,7 @@ export default function Admin() {
                       <td className="py-2.5 px-3 font-semibold text-slate-900">{st.name}</td>
                       <td className="py-2.5 px-3 text-slate-500">{st.role || "Staff"}</td>
                       <td className="py-2.5 px-3 text-right font-bold text-emerald-700 font-mono">
-                        ₹{Number(st.salary || 0).toLocaleString("en-IN")}/mo
+                        â‚¹{Number(st.salary || 0).toLocaleString("en-IN")}/mo
                       </td>
                       <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600">
                         {st.bankAccount ? st.bankAccount : "Direct Cash Payout"}
@@ -788,14 +788,14 @@ export default function Admin() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 4: USER DIRECTORY & ACCESS CONTROL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "users" && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
             <div className="card p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 flex items-center justify-center shrink-0">
                 <Users size={18} />
               </div>
               <div>
@@ -837,7 +837,7 @@ export default function Admin() {
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search by name, email, or role…"
+                  placeholder="Search by name, email, or roleâ€¦"
                   className="w-full pl-9 pr-3.5 py-2 text-xs border border-slate-200 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 font-medium bg-slate-50/40"
                 />
               </div>
@@ -873,7 +873,7 @@ export default function Admin() {
                       <tr key={u.id || u._id} className="hover:bg-slate-50/60 transition">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-700 font-bold text-xs flex items-center justify-center border border-blue-100 uppercase">
+                            <div className="w-7 h-7 rounded-lg bg-[var(--green-50)] text-[var(--green-800)] font-bold text-xs flex items-center justify-center border border-[var(--green-600)]/20 uppercase">
                               {u.name ? u.name.charAt(0) : "U"}
                             </div>
                             <span className="font-semibold text-slate-900">{u.name}</span>
@@ -887,7 +887,7 @@ export default function Admin() {
                             className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                               u.role === "ADMIN"
                                 ? "bg-purple-50 text-purple-700 border border-purple-200"
-                                : "bg-blue-50 text-blue-700 border border-blue-200"
+                                : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                             }`}
                           >
                             {u.role || "USER"}
@@ -924,9 +924,9 @@ export default function Admin() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 5: CA REFERRALS & PAYOUTS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "referrals" && (
         <div className="bg-[#F7FBFF] -mx-4 sm:-mx-6 -mb-6 p-4 rounded-2xl border border-[#E3EDF8]">
           <SuperAdminReferrals />

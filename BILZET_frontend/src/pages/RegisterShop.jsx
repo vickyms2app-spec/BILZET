@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+﻿import { useState, useEffect, useRef } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import {
   Store,
@@ -453,15 +453,15 @@ export default function RegisterShop() {
           <div className="w-14 h-14 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 mx-auto flex items-center justify-center mb-4">
             <ShieldAlert size={28} />
           </div>
-          <h2 className="text-xl font-bold text-[#111318] font-heading">Store Registration Restricted</h2>
-          <p className="text-sm text-[#7C7F8A] mt-2 leading-relaxed">
-            Your account is assigned the <strong className="text-[#111318] font-semibold">{user?.role}</strong> role.
+          <h2 className="text-xl font-bold text-[var(--black)] font-heading">Store Registration Restricted</h2>
+          <p className="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">
+            Your account is assigned the <strong className="text-[var(--black)] font-semibold">{user?.role}</strong> role.
             Staff members and Chartered Accountants are not authorized to create independent stores.
           </p>
           <div className="mt-6">
             <button
               onClick={() => navigate(getWorkspaceRedirectPath(user), { replace: true })}
-              className="w-full py-2.5 px-4 rounded-full bg-[#12151C] hover:bg-[#202530] text-white font-semibold text-xs transition shadow-fintech cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white font-semibold text-xs transition shadow-fintech cursor-pointer"
             >
               Return to Your Assigned Workspace
             </button>
@@ -474,20 +474,20 @@ export default function RegisterShop() {
   // Success Confirmation Screen
   if (registrationSuccess) {
     return (
-      <div className="min-h-screen bg-[#E3E3E5] flex items-center justify-center p-4 selection:bg-[#5BF07B] selection:text-[#0E2A16]">
-        <div className="max-w-lg w-full bg-[#F6F6F8] border border-[#E7E8EC] rounded-[28px] p-8 sm:p-10 shadow-fintech text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-full bg-[#DFFFE6] border border-[#5BF07B]/40 text-[#0E2A16] mx-auto flex items-center justify-center shadow-xs">
-            <CheckCircle2 size={36} className="text-[#0E2A16]" />
+      <div className="min-h-screen bg-[#E3E3E5] flex items-center justify-center p-4 selection:bg-[var(--green-600)] selection:text-[var(--green-800)]">
+        <div className="max-w-lg w-full bg-[var(--white)] border border-[var(--border)] rounded-[28px] p-8 sm:p-10 shadow-fintech text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
+          <div className="w-16 h-16 rounded-full bg-[var(--green-100)] border border-[var(--green-600)]/30 text-[var(--green-800)] mx-auto flex items-center justify-center shadow-xs">
+            <CheckCircle2 size={36} className="text-[var(--green-800)]" />
           </div>
-          <h2 className="text-2xl font-bold text-[#111318] tracking-tight font-heading">
+          <h2 className="text-2xl font-bold text-[var(--black)] tracking-tight font-heading">
             Store Registration Completed!
           </h2>
-          <p className="text-sm text-[#7C7F8A] leading-relaxed max-w-sm mx-auto">
-            Your store <strong className="text-[#111318]">{registeredStoreData?.name || formData.shopName}</strong> has been configured with billing, inventory, and GST management.
+          <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm mx-auto">
+            Your store <strong className="text-[var(--black)]">{registeredStoreData?.name || formData.shopName}</strong> has been configured with billing, inventory, and GST management.
           </p>
-          <div className="pt-4 flex items-center justify-center gap-2 text-xs font-semibold text-[#111318]">
-            <Loader2 size={16} className="animate-spin text-[#5BF07B]" />
-            <span>Redirecting to your Admin Console…</span>
+          <div className="pt-4 flex items-center justify-center gap-2 text-xs font-semibold text-[var(--black)]">
+            <Loader2 size={16} className="animate-spin text-[var(--green-600)]" />
+            <span>Redirecting to your Admin Consoleâ€¦</span>
           </div>
         </div>
       </div>
@@ -500,20 +500,20 @@ export default function RegisterShop() {
     INDIAN_STATES.find((s) => s.name === formData.state)?.label || `${formData.stateCode} - ${formData.state}`;
 
   return (
-    <div className="min-h-screen bg-[#E3E3E5] text-[#111318] flex flex-col justify-between selection:bg-[#5BF07B] selection:text-[#0E2A16] font-sans">
-      {/* ── 1. CLEAN HEADER ───────────────────────────────── */}
+    <div className="min-h-screen bg-[#E3E3E5] text-[var(--black)] flex flex-col justify-between selection:bg-[var(--green-600)] selection:text-[var(--green-800)] font-sans">
+      {/* â”€â”€ 1. CLEAN HEADER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <header className="bg-[#EDEDEF] border-b border-[#D8D9DE] sticky top-0 z-30">
         <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Logo theme="light" size="sm" />
-            <span className="hidden sm:inline-block text-xs font-medium text-[#7C7F8A] pl-3 border-l border-[#D8D9DE]">
+            <span className="hidden sm:inline-block text-xs font-medium text-[var(--text-secondary)] pl-3 border-l border-[#D8D9DE]">
               Store Owner Onboarding
             </span>
           </div>
 
           <Link
             to="/onboarding"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#111318] bg-[#F6F6F8] border border-[#E7E8EC] hover:bg-[#EDEDEF] transition shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--black)] bg-[var(--white)] border border-[var(--border)] hover:bg-[#EDEDEF] transition shadow-xs cursor-pointer"
           >
             <ChevronLeft size={14} />
             <span>Back to Onboarding</span>
@@ -521,15 +521,15 @@ export default function RegisterShop() {
         </div>
       </header>
 
-      {/* ── 2. MAIN TWO-COLUMN CONTAINER ──────────────────── */}
+      {/* â”€â”€ 2. MAIN TWO-COLUMN CONTAINER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 flex flex-col justify-center">
-        <div className="bg-[#F6F6F8] rounded-[28px] border border-[#E7E8EC] shadow-fintech overflow-hidden flex flex-col lg:flex-row">
-          {/* ── LEFT PROMOTIONAL PANEL (Keel Dark Contrast Bento Panel) ─────────────── */}
-          <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-8 xl:p-10 bg-[#12151C] text-white border-r border-[#202530]">
+        <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] shadow-fintech overflow-hidden flex flex-col lg:flex-row">
+          {/* â”€â”€ LEFT PROMOTIONAL PANEL (Keel Dark Contrast Bento Panel) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+          <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-8 xl:p-10 bg-[var(--green-700)] text-[var(--white)] border-r border-[#202530]">
             <div className="space-y-7">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#5BF07B] text-xs font-semibold">
-                <Sparkles size={13} className="text-[#5BF07B]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[var(--green-600)] text-xs font-semibold">
+                <Sparkles size={13} className="text-[var(--green-600)]" />
                 <span>Store Owner Onboarding</span>
               </div>
 
@@ -538,7 +538,7 @@ export default function RegisterShop() {
                 <h1 className="text-3xl font-extrabold text-white tracking-tight leading-tight font-heading">
                   Your Business, Simplified.
                 </h1>
-                <p className="mt-2.5 text-sm text-[#A9ABB5] leading-relaxed">
+                <p className="mt-2.5 text-sm text-[var(--text-muted)] leading-relaxed">
                   Set up your store to manage billing, inventory, GST and business operations with BILZET.
                 </p>
               </div>
@@ -546,31 +546,31 @@ export default function RegisterShop() {
               {/* Three Compact Benefits */}
               <div className="space-y-4 pt-1">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 text-[#5BF07B] flex items-center justify-center shrink-0 border border-white/15 shadow-2xs">
+                  <div className="w-10 h-10 rounded-2xl bg-white/10 text-[var(--green-600)] flex items-center justify-center shrink-0 border border-white/15 shadow-2xs">
                     <Receipt size={18} />
                   </div>
                   <div>
                     <h2 className="text-xs font-bold text-white">Smart Billing &amp; Invoicing</h2>
-                    <p className="text-[12px] text-[#A9ABB5] mt-0.5 leading-snug">
+                    <p className="text-[12px] text-[var(--text-muted)] mt-0.5 leading-snug">
                       Fast POS counter billing, GST tax invoices, thermal printing, and digital WhatsApp sharing.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 text-[#5BF07B] flex items-center justify-center shrink-0 border border-white/15 shadow-2xs">
+                  <div className="w-10 h-10 rounded-2xl bg-white/10 text-[var(--green-600)] flex items-center justify-center shrink-0 border border-white/15 shadow-2xs">
                     <Package size={18} />
                   </div>
                   <div>
                     <h2 className="text-xs font-bold text-white">Inventory Management</h2>
-                    <p className="text-[12px] text-[#A9ABB5] mt-0.5 leading-snug">
+                    <p className="text-[12px] text-[var(--text-muted)] mt-0.5 leading-snug">
                       Real-time stock tracking, low stock notifications, barcode scanning, and multi-category control.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 text-[#5BF07B] flex items-center justify-center shrink-0 border border-white/15 shadow-2xs">
+                  <div className="w-10 h-10 rounded-2xl bg-white/10 text-[var(--green-600)] flex items-center justify-center shrink-0 border border-white/15 shadow-2xs">
                     <BarChart3 size={18} />
                   </div>
                   <div>
@@ -610,15 +610,15 @@ export default function RegisterShop() {
 
             {/* Footer Security Badge */}
             <div className="pt-6 border-t border-slate-200/70 flex items-center gap-2 text-[11px] text-slate-500 font-medium">
-              <ShieldCheck size={14} className="text-blue-600 shrink-0" />
+              <ShieldCheck size={14} className="text-[var(--green-700)] shrink-0" />
               <span>Tenant-Isolated Cloud Architecture</span>
             </div>
           </div>
 
-          {/* ── RIGHT REGISTRATION FORM CARD ─────────────────── */}
+          {/* â”€â”€ RIGHT REGISTRATION FORM CARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           <div className="w-full lg:w-7/12 p-6 sm:p-10 flex flex-col justify-between bg-white">
             <div>
-              {/* ── STEPPER COMPONENT (3 REAL STEPS) ───────────── */}
+              {/* â”€â”€ STEPPER COMPONENT (3 REAL STEPS) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
               <div className="mb-8 select-none">
                 <div className="flex items-center justify-between relative">
                   {/* Step 1 Item */}
@@ -633,34 +633,34 @@ export default function RegisterShop() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 ${
                         completedSteps.has(1) && currentStep !== 1
-                          ? "bg-[#12151C] text-[#5BF07B] shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
                           : currentStep === 1
-                          ? "bg-[#12151C] text-[#5BF07B] ring-4 ring-[#12151C]/15 shadow-xs"
-                          : "bg-[#FAFAFB] border border-[#E7E8EC] text-[#7C7F8A]"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[#12151C]/15 shadow-xs"
+                          : "bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
-                      {completedSteps.has(1) && currentStep !== 1 ? <Check size={13} strokeWidth={3} className="text-[#5BF07B]" /> : "1"}
+                      {completedSteps.has(1) && currentStep !== 1 ? <Check size={13} strokeWidth={3} className="text-[var(--green-600)]" /> : "1"}
                     </div>
                     <div className="hidden sm:block">
                       <p
                         className={`text-xs font-bold leading-none ${
                           currentStep === 1
-                            ? "text-[#111318]"
+                            ? "text-[var(--black)]"
                             : completedSteps.has(1)
-                            ? "text-[#111318]"
-                            : "text-[#7C7F8A]"
+                            ? "text-[var(--black)]"
+                            : "text-[var(--text-secondary)]"
                         }`}
                       >
                         Shop Details
                       </p>
-                      <span className="text-[10px] text-[#7C7F8A]">Step 1</span>
+                      <span className="text-[10px] text-[var(--text-secondary)]">Step 1</span>
                     </div>
                   </div>
 
                   {/* Connecting Line 1 */}
                   <div
                     className={`flex-1 h-0.5 mx-3 sm:mx-4 transition-colors duration-300 ${
-                      completedSteps.has(1) ? "bg-[#12151C]" : "bg-[#E7E8EC]"
+                      completedSteps.has(1) ? "bg-[var(--green-700)]" : "bg-[#E7E8EC]"
                     }`}
                   />
 
@@ -676,34 +676,34 @@ export default function RegisterShop() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 ${
                         completedSteps.has(2) && currentStep !== 2
-                          ? "bg-[#12151C] text-[#5BF07B] shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
                           : currentStep === 2
-                          ? "bg-[#12151C] text-[#5BF07B] ring-4 ring-[#12151C]/15 shadow-xs"
-                          : "bg-[#FAFAFB] border border-[#E7E8EC] text-[#7C7F8A]"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[#12151C]/15 shadow-xs"
+                          : "bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
-                      {completedSteps.has(2) && currentStep !== 2 ? <Check size={13} strokeWidth={3} className="text-[#5BF07B]" /> : "2"}
+                      {completedSteps.has(2) && currentStep !== 2 ? <Check size={13} strokeWidth={3} className="text-[var(--green-600)]" /> : "2"}
                     </div>
                     <div className="hidden sm:block">
                       <p
                         className={`text-xs font-bold leading-none ${
                           currentStep === 2
-                            ? "text-[#111318]"
+                            ? "text-[var(--black)]"
                             : completedSteps.has(2)
-                            ? "text-[#111318]"
-                            : "text-[#7C7F8A]"
+                            ? "text-[var(--black)]"
+                            : "text-[var(--text-secondary)]"
                         }`}
                       >
                         Business Info
                       </p>
-                      <span className="text-[10px] text-[#7C7F8A]">Step 2</span>
+                      <span className="text-[10px] text-[var(--text-secondary)]">Step 2</span>
                     </div>
                   </div>
 
                   {/* Connecting Line 2 */}
                   <div
                     className={`flex-1 h-0.5 mx-3 sm:mx-4 transition-colors duration-300 ${
-                      completedSteps.has(2) ? "bg-[#12151C]" : "bg-[#E7E8EC]"
+                      completedSteps.has(2) ? "bg-[var(--green-700)]" : "bg-[#E7E8EC]"
                     }`}
                   />
 
@@ -712,23 +712,23 @@ export default function RegisterShop() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 ${
                         completedSteps.has(3)
-                          ? "bg-[#12151C] text-[#5BF07B] shadow-xs"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] shadow-xs"
                           : currentStep === 3
-                          ? "bg-[#12151C] text-[#5BF07B] ring-4 ring-[#12151C]/15 shadow-xs"
-                          : "bg-[#FAFAFB] border border-[#E7E8EC] text-[#7C7F8A]"
+                          ? "bg-[var(--green-700)] text-[var(--green-600)] ring-4 ring-[#12151C]/15 shadow-xs"
+                          : "bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                       }`}
                     >
-                      {completedSteps.has(3) ? <Check size={13} strokeWidth={3} className="text-[#5BF07B]" /> : "3"}
+                      {completedSteps.has(3) ? <Check size={13} strokeWidth={3} className="text-[var(--green-600)]" /> : "3"}
                     </div>
                     <div className="hidden sm:block">
                       <p
                         className={`text-xs font-bold leading-none ${
-                          currentStep === 3 ? "text-[#111318]" : "text-[#7C7F8A]"
+                          currentStep === 3 ? "text-[var(--black)]" : "text-[var(--text-secondary)]"
                         }`}
                       >
                         Review
                       </p>
-                      <span className="text-[10px] text-[#7C7F8A]">Step 3</span>
+                      <span className="text-[10px] text-[var(--text-secondary)]">Step 3</span>
                     </div>
                   </div>
                 </div>
@@ -742,9 +742,9 @@ export default function RegisterShop() {
                 </div>
               )}
 
-              {/* ══════════════════════════════════════════════════
+              {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                   STEP 1: SHOP DETAILS
-              ══════════════════════════════════════════════════ */}
+              â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
               {currentStep === 1 && (
                 <form onSubmit={handleProceedToStep2} className="space-y-4">
                   <div className="pb-2 border-b border-slate-100">
@@ -908,18 +908,18 @@ export default function RegisterShop() {
                   <div className="pt-4 flex items-center justify-end">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#12151C] hover:bg-[#202530] text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-fintech cursor-pointer active:scale-95"
+                      className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-fintech cursor-pointer active:scale-95"
                     >
                       <span>Continue to Business Information</span>
-                      <ArrowRight size={14} className="text-[#5BF07B]" />
+                      <ArrowRight size={14} className="text-[var(--green-600)]" />
                     </button>
                   </div>
                 </form>
               )}
 
-              {/* ══════════════════════════════════════════════════
+              {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                   STEP 2: BUSINESS INFORMATION & COMPLIANCE
-              ══════════════════════════════════════════════════ */}
+              â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
               {currentStep === 2 && (
                 <form onSubmit={handleProceedToStep3} className="space-y-4">
                   <div className="pb-2 border-b border-slate-100">
@@ -939,7 +939,7 @@ export default function RegisterShop() {
                         onClick={() => handleChange("isGstRegistered", true)}
                         className={`p-3.5 rounded-xl border text-left transition cursor-pointer flex items-start gap-3 ${
                           formData.isGstRegistered
-                            ? "border-blue-600 bg-blue-50/40 shadow-2xs"
+                            ? "border-blue-600 bg-[var(--green-50)]/40 shadow-2xs"
                             : "border-slate-200 hover:border-slate-300 bg-white"
                         }`}
                       >
@@ -948,7 +948,7 @@ export default function RegisterShop() {
                           name="isGstRegistered"
                           checked={formData.isGstRegistered}
                           onChange={() => handleChange("isGstRegistered", true)}
-                          className="mt-0.5 text-blue-600 border-slate-300"
+                          className="mt-0.5 text-[var(--green-700)] border-slate-300"
                         />
                         <div>
                           <p className="text-xs font-bold text-slate-900">GST Registered</p>
@@ -965,7 +965,7 @@ export default function RegisterShop() {
                         }}
                         className={`p-3.5 rounded-xl border text-left transition cursor-pointer flex items-start gap-3 ${
                           !formData.isGstRegistered
-                            ? "border-blue-600 bg-blue-50/40 shadow-2xs"
+                            ? "border-blue-600 bg-[var(--green-50)]/40 shadow-2xs"
                             : "border-slate-200 hover:border-slate-300 bg-white"
                         }`}
                       >
@@ -977,7 +977,7 @@ export default function RegisterShop() {
                             handleChange("isGstRegistered", false);
                             handleChange("gstin", "");
                           }}
-                          className="mt-0.5 text-blue-600 border-slate-300"
+                          className="mt-0.5 text-[var(--green-700)] border-slate-300"
                         />
                         <div>
                           <p className="text-xs font-bold text-slate-900">Not Registered</p>
@@ -1106,29 +1106,29 @@ export default function RegisterShop() {
                   </div>
 
                   {/* Actions: Back & Continue */}
-                  <div className="pt-4 flex items-center justify-between gap-3 border-t border-[#E7E8EC]">
+                  <div className="pt-4 flex items-center justify-between gap-3 border-t border-[var(--border)]">
                     <button
                       type="button"
                       onClick={() => handleGoBack(1)}
-                      className="px-4 py-2.5 rounded-full border border-[#E7E8EC] bg-[#FAFAFB] hover:bg-[#EDEDEF] text-[#111318] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-soft)] hover:bg-[#EDEDEF] text-[var(--black)] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <ChevronLeft size={14} />
                       <span>Back to Shop Details</span>
                     </button>
                     <button
                       type="submit"
-                      className="px-6 py-2.5 rounded-full bg-[#12151C] hover:bg-[#202530] text-white font-semibold text-xs transition flex items-center gap-1.5 shadow-fintech cursor-pointer active:scale-95"
+                      className="px-6 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white font-semibold text-xs transition flex items-center gap-1.5 shadow-fintech cursor-pointer active:scale-95"
                     >
                       <span>Continue to Review</span>
-                      <ArrowRight size={14} className="text-[#5BF07B]" />
+                      <ArrowRight size={14} className="text-[var(--green-600)]" />
                     </button>
                   </div>
                 </form>
               )}
 
-              {/* ══════════════════════════════════════════════════
+              {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                   STEP 3: REVIEW & COMPLETE
-              ══════════════════════════════════════════════════ */}
+              â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
               {currentStep === 3 && (
                 <form onSubmit={handleFinalSubmit} className="space-y-5">
                   <div className="pb-2 border-b border-slate-100">
@@ -1144,7 +1144,7 @@ export default function RegisterShop() {
                     <div className="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/50 space-y-2">
                       <div className="flex items-center justify-between pb-2 border-b border-slate-200/70">
                         <div className="flex items-center gap-2">
-                          <Store size={15} className="text-blue-600" />
+                          <Store size={15} className="text-[var(--green-700)]" />
                           <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                             Shop Details
                           </h3>
@@ -1152,7 +1152,7 @@ export default function RegisterShop() {
                         <button
                           type="button"
                           onClick={() => handleGoBack(1)}
-                          className="text-[11px] font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+                          className="text-[11px] font-semibold text-[var(--green-700)] hover:text-[var(--green-800)] flex items-center gap-1 cursor-pointer"
                         >
                           <Edit3 size={11} />
                           <span>Edit</span>
@@ -1178,7 +1178,7 @@ export default function RegisterShop() {
                     <div className="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/50 space-y-2">
                       <div className="flex items-center justify-between pb-2 border-b border-slate-200/70">
                         <div className="flex items-center gap-2">
-                          <User size={15} className="text-blue-600" />
+                          <User size={15} className="text-[var(--green-700)]" />
                           <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                             Owner &amp; Contact
                           </h3>
@@ -1186,7 +1186,7 @@ export default function RegisterShop() {
                         <button
                           type="button"
                           onClick={() => handleGoBack(1)}
-                          className="text-[11px] font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+                          className="text-[11px] font-semibold text-[var(--green-700)] hover:text-[var(--green-800)] flex items-center gap-1 cursor-pointer"
                         >
                           <Edit3 size={11} />
                           <span>Edit</span>
@@ -1212,7 +1212,7 @@ export default function RegisterShop() {
                     <div className="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/50 space-y-2">
                       <div className="flex items-center justify-between pb-2 border-b border-slate-200/70">
                         <div className="flex items-center gap-2">
-                          <MapPin size={15} className="text-blue-600" />
+                          <MapPin size={15} className="text-[var(--green-700)]" />
                           <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                             Address &amp; GST Compliance
                           </h3>
@@ -1220,7 +1220,7 @@ export default function RegisterShop() {
                         <button
                           type="button"
                           onClick={() => handleGoBack(2)}
-                          className="text-[11px] font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+                          className="text-[11px] font-semibold text-[var(--green-700)] hover:text-[var(--green-800)] flex items-center gap-1 cursor-pointer"
                         >
                           <Edit3 size={11} />
                           <span>Edit</span>
@@ -1264,7 +1264,7 @@ export default function RegisterShop() {
                         errors.termsAccepted
                           ? "border-rose-300 bg-rose-50/30"
                           : formData.termsAccepted
-                          ? "border-blue-300 bg-blue-50/20"
+                          ? "border-blue-300 bg-[var(--green-50)]/20"
                           : "border-slate-200 hover:border-slate-300 bg-white"
                       }`}
                     >
@@ -1273,7 +1273,7 @@ export default function RegisterShop() {
                         type="checkbox"
                         checked={formData.termsAccepted}
                         onChange={(e) => handleChange("termsAccepted", e.target.checked)}
-                        className="mt-0.5 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer"
+                        className="mt-0.5 w-4 h-4 rounded text-[var(--green-700)] focus:ring-blue-500 border-slate-300 cursor-pointer"
                       />
                       <span className="text-xs text-slate-600 leading-relaxed">
                         I confirm these store and business details are accurate and agree to BILZET's{" "}
@@ -1295,7 +1295,7 @@ export default function RegisterShop() {
                       type="button"
                       disabled={loading}
                       onClick={() => handleGoBack(2)}
-                      className="px-4 py-2.5 rounded-full border border-[#E7E8EC] bg-[#FAFAFB] hover:bg-[#EDEDEF] text-[#111318] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="px-4 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-soft)] hover:bg-[#EDEDEF] text-[var(--black)] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       <ChevronLeft size={14} />
                       <span>Back to Business Info</span>
@@ -1303,12 +1303,12 @@ export default function RegisterShop() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="px-7 py-3 rounded-full bg-[#5BF07B] hover:bg-[#4de66e] text-[#0E2A16] font-bold text-xs transition flex items-center justify-center gap-2 shadow-fintech cursor-pointer disabled:opacity-60 active:scale-95"
+                      className="px-7 py-3 rounded-full bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] font-bold text-xs transition flex items-center justify-center gap-2 shadow-fintech cursor-pointer disabled:opacity-60 active:scale-95"
                     >
                       {loading ? (
                         <>
-                          <Loader2 size={16} className="animate-spin text-[#0E2A16]" />
-                          <span>Creating Your Store…</span>
+                          <Loader2 size={16} className="animate-spin text-[var(--green-800)]" />
+                          <span>Creating Your Storeâ€¦</span>
                         </>
                       ) : (
                         <>
@@ -1332,7 +1332,7 @@ export default function RegisterShop() {
         </div>
       </main>
 
-      {/* ── 3. CLEAN FOOTER ───────────────────────────────── */}
+      {/* â”€â”€ 3. CLEAN FOOTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <footer className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 text-center text-[11px] text-slate-400 border-t border-slate-200/60">
         &copy; {new Date().getFullYear()} BILZET Technologies. All rights reserved. &middot; Secure Store Onboarding
       </footer>

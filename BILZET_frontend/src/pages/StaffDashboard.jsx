@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+﻿import { useState, useEffect, useMemo } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Clock,
@@ -170,7 +170,7 @@ export default function StaffDashboard({ defaultTab }) {
         </div>
       )}
 
-      {/* ── COMPACT APPLE-INSPIRED HEADER ── */}
+      {/* â”€â”€ COMPACT APPLE-INSPIRED HEADER â”€â”€ */}
       <div className="bg-white rounded-2xl border border-[#E3EDF8] p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -204,7 +204,7 @@ export default function StaffDashboard({ defaultTab }) {
           </div>
         </div>
 
-        {/* ── WORKSPACE NAVIGATION TABS (macOS Segmented Style) ── */}
+        {/* â”€â”€ WORKSPACE NAVIGATION TABS (macOS Segmented Style) â”€â”€ */}
         <div className="flex items-center gap-1.5 mt-5 pt-4 border-t border-[#EDF3FA] overflow-x-auto">
           {canManageTeam && (
             <button
@@ -264,14 +264,14 @@ export default function StaffDashboard({ defaultTab }) {
         </div>
       </div>
 
-      {/* ── TAB 1: TEAM & SUB-USERS (ADMIN RBAC WORKSPACE) ── */}
+      {/* â”€â”€ TAB 1: TEAM & SUB-USERS (ADMIN RBAC WORKSPACE) â”€â”€ */}
       {canManageTeam && activeTab === "users" && (
         <div className="space-y-6">
           <TeamManagement />
         </div>
       )}
 
-      {/* ── TAB 2: DAILY SHIFT PUNCH CLOCK (NO SHORTCUTS UI) ── */}
+      {/* â”€â”€ TAB 2: DAILY SHIFT PUNCH CLOCK (NO SHORTCUTS UI) â”€â”€ */}
       {activeTab === "clock" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-7 space-y-6">
@@ -279,7 +279,7 @@ export default function StaffDashboard({ defaultTab }) {
             <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
+                  <div className="p-2 bg-[var(--green-50)] text-[var(--green-700)] rounded-xl">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
@@ -308,7 +308,7 @@ export default function StaffDashboard({ defaultTab }) {
                   <span className="text-sm font-bold text-slate-800 font-mono">
                     {attendanceToday?.checkIn
                       ? new Date(attendanceToday.checkIn).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-                      : "—"}
+                      : "â€”"}
                   </span>
                 </div>
 
@@ -317,7 +317,7 @@ export default function StaffDashboard({ defaultTab }) {
                   <span className="text-sm font-bold text-slate-800 font-mono">
                     {attendanceToday?.checkOut
                       ? new Date(attendanceToday.checkOut).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-                      : "—"}
+                      : "â€”"}
                   </span>
                 </div>
 
@@ -340,7 +340,7 @@ export default function StaffDashboard({ defaultTab }) {
                     type="button"
                     onClick={handleCheckIn}
                     disabled={punching || isShiftCompleted}
-                    className="w-full py-3.5 px-6 rounded-full font-bold text-sm bg-[#12151C] hover:bg-[#202530] text-[#5BF07B] shadow-fintech disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-full font-bold text-sm bg-[var(--green-700)] hover:bg-[#202530] text-[var(--green-600)] shadow-fintech disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{punching ? "Punching..." : isShiftCompleted ? "Shift Already Completed Today" : "Punch In / Start Shift"}</span>
@@ -373,7 +373,7 @@ export default function StaffDashboard({ defaultTab }) {
                           {new Date(att.date || att.createdAt).toLocaleDateString()}
                         </span>
                         <div className="text-[11px] text-slate-400">
-                          In: {att.checkIn ? new Date(att.checkIn).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"} | Out: {att.checkOut ? new Date(att.checkOut).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"}
+                          In: {att.checkIn ? new Date(att.checkIn).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "â€”"} | Out: {att.checkOut ? new Date(att.checkOut).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "â€”"}
                         </div>
                       </div>
                       <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -406,14 +406,14 @@ export default function StaffDashboard({ defaultTab }) {
                 </div>
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
                   <span className="text-[11px] font-semibold text-slate-400 uppercase">Total Revenue</span>
-                  <div className="text-xl font-bold text-emerald-600">₹{todaySalesTotal.toLocaleString()}</div>
+                  <div className="text-xl font-bold text-emerald-600">â‚¹{todaySalesTotal.toLocaleString()}</div>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => setActiveTab("sales")}
-                className="w-full py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold text-blue-600 flex items-center justify-center gap-1.5 transition cursor-pointer"
+                className="w-full py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold text-[var(--green-700)] flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 <span>View Full Sales Register</span>
                 <ChevronRight className="w-4 h-4" />
@@ -423,7 +423,7 @@ export default function StaffDashboard({ defaultTab }) {
         </div>
       )}
 
-      {/* ── TAB 3: PERSONAL SALES PERFORMANCE REGISTER ── */}
+      {/* â”€â”€ TAB 3: PERSONAL SALES PERFORMANCE REGISTER â”€â”€ */}
       {activeTab === "sales" && (
         <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -460,14 +460,14 @@ export default function StaffDashboard({ defaultTab }) {
 
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
               <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Sales Value</span>
-              <div className="text-2xl font-bold text-emerald-600">₹{todaySalesTotal.toLocaleString()}</div>
+              <div className="text-2xl font-bold text-emerald-600">â‚¹{todaySalesTotal.toLocaleString()}</div>
               <div className="text-[11px] text-slate-500">Generated revenue for store</div>
             </div>
           </div>
 
           {/* Invoices Table */}
           {salesLoading ? (
-            <p className="text-center text-xs text-slate-400 py-10">Loading sales records…</p>
+            <p className="text-center text-xs text-slate-400 py-10">Loading sales recordsâ€¦</p>
           ) : mySales.length === 0 ? (
             <div className="text-center py-12 text-slate-400 bg-slate-50 rounded-2xl border border-slate-200/80">
               <Receipt className="w-10 h-10 mx-auto text-slate-300 mb-2" />
@@ -504,7 +504,7 @@ export default function StaffDashboard({ defaultTab }) {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right font-bold text-slate-900 font-mono">
-                        ₹{Number(s.grandTotal).toLocaleString()}
+                        â‚¹{Number(s.grandTotal).toLocaleString()}
                       </td>
                     </tr>
                   ))}
@@ -515,11 +515,11 @@ export default function StaffDashboard({ defaultTab }) {
         </div>
       )}
 
-      {/* ── TAB 4: MY ROLE & ACCESS (FOR NON-ADMIN STAFF) ── */}
+      {/* â”€â”€ TAB 4: MY ROLE & ACCESS (FOR NON-ADMIN STAFF) â”€â”€ */}
       {!canManageTeam && activeTab === "my_permissions" && (
         <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-            <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
+            <div className="p-2 bg-[var(--green-50)] text-[var(--green-700)] rounded-xl">
               <Shield className="w-5 h-5" />
             </div>
             <div>
@@ -541,7 +541,7 @@ export default function StaffDashboard({ defaultTab }) {
               <span className="font-bold text-slate-800">Billing &amp; Invoicing</span>
               <p className="text-[11px] text-slate-500">Create, view, and print sales invoices</p>
               <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 mt-1">
-                ✓ Allowed
+                âœ“ Allowed
               </span>
             </div>
 
@@ -549,7 +549,7 @@ export default function StaffDashboard({ defaultTab }) {
               <span className="font-bold text-slate-800">Product &amp; Price Lookup</span>
               <p className="text-[11px] text-slate-500">Scan barcodes and view item prices</p>
               <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 mt-1">
-                ✓ Allowed
+                âœ“ Allowed
               </span>
             </div>
 
@@ -557,7 +557,7 @@ export default function StaffDashboard({ defaultTab }) {
               <span className="font-bold text-slate-800">Customer Directory</span>
               <p className="text-[11px] text-slate-500">Add walk-in clients during billing checkout</p>
               <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 mt-1">
-                ✓ Allowed
+                âœ“ Allowed
               </span>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+﻿import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Briefcase,
@@ -478,9 +478,9 @@ export default function CaConnect() {
   const businessName = currentStore?.name || currentStore?.storeName || user?.business?.name || "Bilzet Store";
   const businessGstin = currentStore?.gstin || user?.business?.gstin || "GSTIN Not Specified";
 
-  // ═════════════════════════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // 1. LOCKED UI (FREE OR PRO OR EXPIRED SUBSCRIBERS)
-  // ═════════════════════════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   if (!isUnlocked) {
     const isPro = normalizedPlan === "pro";
     const isExpired = subscription.isExpired || subscription.status?.toLowerCase() === "expired";
@@ -512,17 +512,17 @@ export default function CaConnect() {
         </div>
 
         {/* LOCKED FEATURE PRESENTATION CARD */}
-        <div className="bg-[#F6F6F8] rounded-[28px] border border-[#E7E8EC] p-8 sm:p-12 shadow-fintech text-center relative overflow-hidden">
-          <div className="w-16 h-16 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center mx-auto mb-5 shadow-xs">
+        <div className="bg-[var(--white)] rounded-[28px] border border-[var(--border)] p-8 sm:p-12 shadow-fintech text-center relative overflow-hidden">
+          <div className="w-16 h-16 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mx-auto mb-5 shadow-xs">
             <Lock size={28} />
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40 mb-3">
-            <Sparkles size={13} className="text-[#0E2A16]" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 mb-3">
+            <Sparkles size={13} className="text-[var(--green-800)]" />
             <span>Premium Feature</span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-bold text-[#111318] tracking-tight mb-2.5 font-heading">
+          <h2 className="text-xl sm:text-2xl font-bold text-[var(--black)] tracking-tight mb-2.5 font-heading">
             {isExpired
               ? "Your Premium Subscription Has Expired"
               : isPro
@@ -530,7 +530,7 @@ export default function CaConnect() {
               : "CA Connect is available exclusively with the Premium plan."}
           </h2>
 
-          <p className="text-sm text-[#7C7F8A] max-w-xl mx-auto mb-8 font-normal leading-relaxed">
+          <p className="text-sm text-[var(--text-secondary)] max-w-xl mx-auto mb-8 font-normal leading-relaxed">
             {isExpired
               ? "Your access to the CA Connect portal is locked because your Premium subscription has expired. Renew your plan to re-enable secure tax audit and ledger access for your accountant."
               : isPro
@@ -614,7 +614,7 @@ export default function CaConnect() {
                     <p className="text-[11px] text-slate-600">365 Days Full Access &middot; Unlimited Bills</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-base font-black text-slate-900">₹2,999.00</p>
+                    <p className="text-base font-black text-slate-900">â‚¹2,999.00</p>
                     <span className="text-[10px] text-emerald-600 font-bold">18% GST Included</span>
                   </div>
                 </div>
@@ -668,7 +668,7 @@ export default function CaConnect() {
                   onClick={handleInstantUpgrade}
                   className="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold border-amber-600"
                 >
-                  {upgradeSuccess ? "Plan Activated!" : "Pay ₹2,999 & Activate"}
+                  {upgradeSuccess ? "Plan Activated!" : "Pay â‚¹2,999 & Activate"}
                 </Button>
               </div>
             </div>
@@ -678,17 +678,17 @@ export default function CaConnect() {
     );
   }
 
-  // ═════════════════════════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // 2. UNLOCKED UI (PREMIUM SUBSCRIBERS)
-  // ═════════════════════════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   return (
     <div className="space-y-6 pb-12 max-w-6xl mx-auto fade-up">
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-xs">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 grid place-items-center shrink-0 shadow-2xs">
+          <div className="w-12 h-12 rounded-xl bg-[var(--green-50)] text-[var(--green-700)] border border-[var(--green-600)]/20 grid place-items-center shrink-0 shadow-2xs">
             <Briefcase size={24} />
           </div>
           <div>
@@ -721,9 +721,9 @@ export default function CaConnect() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           FEEDBACK ALERTS
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {actionMessage && (
         <div
           className={`p-4 rounded-xl border flex items-center justify-between gap-3 text-xs font-medium transition ${
@@ -749,27 +749,27 @@ export default function CaConnect() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CA CONNECT AUDIT SUITE WORKSPACE BANNER
-      ══════════════════════════════════════════════════ */}
-      <div className="bg-[#12151C] p-7 rounded-[28px] text-white shadow-fintech border border-white/10 space-y-4">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <div className="bg-[var(--green-700)] p-7 rounded-[28px] text-white shadow-fintech border border-white/10 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#5BF07B] text-xs font-semibold border border-white/15">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[var(--green-600)] text-xs font-semibold border border-white/15">
               <ShieldCheck size={14} /> Chartered Accountant Workspace
             </div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight font-heading">
               Direct Auditor Collaboration &amp; Client Access
             </h2>
             <p className="text-white/70 text-xs max-w-2xl leading-relaxed">
-              Active Store: <strong className="text-white">{businessName}</strong> • GSTIN: <strong className="text-white">{businessGstin}</strong>.
+              Active Store: <strong className="text-white">{businessName}</strong> â€¢ GSTIN: <strong className="text-white">{businessGstin}</strong>.
               Connected CAs receive instant, authorized access to audit ledgers, GSTR filing packs, and discrepancy workflows.
             </p>
           </div>
           <button
             type="button"
             onClick={() => navigate("/ca-portal/dashboard")}
-            className="px-6 py-3 rounded-full bg-[#5BF07B] hover:bg-[#4de66e] text-[#0E2A16] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shadow-fintech shrink-0"
+            className="px-6 py-3 rounded-full bg-[var(--green-600)] hover:bg-[#4de66e] text-[var(--green-800)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shadow-fintech shrink-0"
           >
             <span>Preview CA Workspace</span>
             <ArrowRight size={14} />
@@ -791,15 +791,15 @@ export default function CaConnect() {
               onClick={() => navigate(item.path)}
               className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white font-semibold text-center border border-white/10 transition"
             >
-              {item.label} →
+              {item.label} â†’
             </button>
           ))}
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TABS SWITCHER
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex items-center justify-between border-b border-slate-200 pb-2">
         <div className="flex items-center gap-2 overflow-x-auto py-1">
           <button
@@ -880,9 +880,9 @@ export default function CaConnect() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 1: INVITATIONS & CONNECTED CAs
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "invitations" && (
         <div className="space-y-6">
           {/* 1. CONNECTED CHARTERED ACCOUNTANTS */}
@@ -926,7 +926,7 @@ export default function CaConnect() {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 grid place-items-center font-black text-sm shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-[var(--green-50)] border border-indigo-200 text-indigo-700 grid place-items-center font-black text-sm shrink-0">
                             {(caUser.name || "CA").slice(0, 2).toUpperCase()}
                           </div>
                           <div>
@@ -986,7 +986,7 @@ export default function CaConnect() {
                             perms.map((p) => (
                               <span
                                 key={p}
-                                className="text-[10px] px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-100 text-indigo-700 font-medium capitalize"
+                                className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--green-50)] border border-indigo-100 text-indigo-700 font-medium capitalize"
                               >
                                 {p}
                               </span>
@@ -1006,7 +1006,7 @@ export default function CaConnect() {
             <div className="p-4 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between flex-wrap gap-2">
               <div>
                 <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <FileText size={16} className="text-blue-600" />
+                  <FileText size={16} className="text-[var(--green-700)]" />
                   Invitation Lifecycle &amp; Security Auditing
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -1196,22 +1196,22 @@ export default function CaConnect() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 2: REAL-TIME CA ACTIVITY LEDGER
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "activity" && (
         <div className="card p-0 overflow-hidden border border-slate-200/80 shadow-xs bg-white">
           <div className="p-4 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
             <div>
               <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <History size={16} className="text-indigo-600" />
+                <History size={16} className="text-[var(--green-700)]" />
                 Authoritative CA Synchronized Activity Ledger
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
                 Every bill movement, partial payment, product return, credit note, and GST adjustment is permanently logged and visible to your authorized CA.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--green-50)] text-indigo-700 border border-indigo-200">
               <ShieldCheck size={13} /> PostgreSQL Immutable Ledger
             </span>
           </div>
@@ -1223,7 +1223,7 @@ export default function CaConnect() {
                   <th className="py-3 px-4">Event Type</th>
                   <th className="py-3 px-4">Invoice # &amp; Customer</th>
                   <th className="py-3 px-4">Timestamp</th>
-                  <th className="py-3 px-4">Financial State (Before → After)</th>
+                  <th className="py-3 px-4">Financial State (Before â†’ After)</th>
                   <th className="py-3 px-4">Adjustment / Notes</th>
                   <th className="py-3 px-4 text-right">Performed By</th>
                 </tr>
@@ -1256,7 +1256,7 @@ export default function CaConnect() {
                           <span
                             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                               isCreate
-                                ? "bg-blue-50 text-blue-700 border border-blue-200"
+                                ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                                 : isPay
                                 ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                 : isRet
@@ -1276,7 +1276,7 @@ export default function CaConnect() {
 
                         <td className="py-3.5 px-4">
                           <div className="font-mono font-bold text-slate-900">
-                            {d.invoiceNumber || (log.entityType === "SALE" && log.entityId ? `#${String(log.entityId).slice(0, 8)}` : "—")}
+                            {d.invoiceNumber || (log.entityType === "SALE" && log.entityId ? `#${String(log.entityId).slice(0, 8)}` : "â€”")}
                           </div>
                           <div className="text-[11px] text-slate-500">
                             {d.customerName || "Walk-in Customer"}
@@ -1299,31 +1299,31 @@ export default function CaConnect() {
                             <div className="space-y-0.5">
                               <div>
                                 <span className="text-slate-400">Total: </span>
-                                <span className="line-through text-slate-400">₹{Number(d.before.grandTotal || 0).toFixed(0)}</span>
-                                <span className="text-slate-900 font-bold"> → ₹{Number(d.after.grandTotal || 0).toFixed(0)}</span>
+                                <span className="line-through text-slate-400">â‚¹{Number(d.before.grandTotal || 0).toFixed(0)}</span>
+                                <span className="text-slate-900 font-bold"> â†’ â‚¹{Number(d.after.grandTotal || 0).toFixed(0)}</span>
                               </div>
                               <div>
                                 <span className="text-slate-400">Paid: </span>
-                                <span className="line-through text-slate-400">₹{Number(d.before.paidAmount || 0).toFixed(0)}</span>
-                                <span className="text-emerald-700 font-bold"> → ₹{Number(d.after.paidAmount || 0).toFixed(0)}</span>
+                                <span className="line-through text-slate-400">â‚¹{Number(d.before.paidAmount || 0).toFixed(0)}</span>
+                                <span className="text-emerald-700 font-bold"> â†’ â‚¹{Number(d.after.paidAmount || 0).toFixed(0)}</span>
                               </div>
                               <div>
                                 <span className="text-slate-400">Due: </span>
-                                <span className="line-through text-slate-400">₹{Number(d.before.balanceDue || 0).toFixed(0)}</span>
-                                <span className="text-rose-600 font-bold"> → ₹{Number(d.after.balanceDue || 0).toFixed(0)}</span>
+                                <span className="line-through text-slate-400">â‚¹{Number(d.before.balanceDue || 0).toFixed(0)}</span>
+                                <span className="text-rose-600 font-bold"> â†’ â‚¹{Number(d.after.balanceDue || 0).toFixed(0)}</span>
                               </div>
                             </div>
                           ) : (
                             <div className="space-y-0.5">
                               <div>
                                 <span className="text-slate-400">Total: </span>
-                                <span className="font-bold text-slate-900">₹{Number(d.grandTotal || 0).toFixed(2)}</span>
+                                <span className="font-bold text-slate-900">â‚¹{Number(d.grandTotal || 0).toFixed(2)}</span>
                               </div>
                               <div>
                                 <span className="text-slate-400">Paid: </span>
-                                <span className="font-semibold text-emerald-700">₹{Number(d.paidAmount || 0).toFixed(2)}</span>
+                                <span className="font-semibold text-emerald-700">â‚¹{Number(d.paidAmount || 0).toFixed(2)}</span>
                                 <span className="text-slate-400 ml-2">Due: </span>
-                                <span className="font-semibold text-rose-600">₹{Number(d.balanceDue || 0).toFixed(2)}</span>
+                                <span className="font-semibold text-rose-600">â‚¹{Number(d.balanceDue || 0).toFixed(2)}</span>
                               </div>
                             </div>
                           )}
@@ -1332,7 +1332,7 @@ export default function CaConnect() {
                         <td className="py-3.5 px-4 text-[11px]">
                           {d.creditNoteNumber && (
                             <div className="text-purple-700 font-semibold">
-                              CN #{d.creditNoteNumber} (GST Adj: ₹{Number(d.gstAdjustment || 0).toFixed(2)})
+                              CN #{d.creditNoteNumber} (GST Adj: â‚¹{Number(d.gstAdjustment || 0).toFixed(2)})
                             </div>
                           )}
                           {d.returnNumber && (
@@ -1368,9 +1368,9 @@ export default function CaConnect() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TAB 3: CA AUDIT DISCREPANCIES
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeTab === "discrepancies" && (
         <div className="card p-0 overflow-hidden border border-slate-200/80 shadow-xs bg-white">
           <div className="p-4 bg-rose-50/50 border-b border-rose-100 flex items-center justify-between">
@@ -1417,7 +1417,7 @@ export default function CaConnect() {
                           {d.discrepancyType}
                         </span>
                         {d.referenceNumber && (
-                          <span className="font-mono text-xs text-blue-600 font-bold">Ref: {d.referenceNumber}</span>
+                          <span className="font-mono text-xs text-[var(--green-700)] font-bold">Ref: {d.referenceNumber}</span>
                         )}
                       </div>
                       <p className="text-xs text-slate-600 leading-relaxed">{d.description}</p>
@@ -1484,16 +1484,16 @@ export default function CaConnect() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           INVITE CHARTERED ACCOUNTANT MODAL
-      ══════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {showInviteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#12151C]/75 backdrop-blur-xs overflow-y-auto animate-fade-in">
-          <div className="bg-[#F6F6F8] rounded-[28px] max-w-2xl w-full border border-[#E7E8EC] shadow-2xl overflow-hidden my-8">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--green-700)]/75 backdrop-blur-xs overflow-y-auto animate-fade-in">
+          <div className="bg-[var(--white)] rounded-[28px] max-w-2xl w-full border border-[var(--border)] shadow-2xl overflow-hidden my-8">
             {/* Modal Header */}
-            <div className="p-6 bg-[#12151C] text-white flex items-center justify-between border-b border-white/10">
+            <div className="p-6 bg-[var(--green-700)] text-[var(--white)] flex items-center justify-between border-b border-white/10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-[#5BF07B]">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-[var(--green-600)]">
                   <UserPlus size={20} />
                 </div>
                 <div>
@@ -1520,7 +1520,7 @@ export default function CaConnect() {
                   const caName = inviteSuccessData.invitation?.name || "Chartered Accountant";
                   const inviteUrl = inviteSuccessData.inviteLink || "";
                   const isDelivered = Boolean(inviteSuccessData.emailSent || inviteSuccessData.invitation?.deliveryStatus === "DELIVERED");
-                  const mailSubject = encodeURIComponent("BILZET CA Connect — Workspace Invitation");
+                  const mailSubject = encodeURIComponent("BILZET CA Connect â€” Workspace Invitation");
                   const mailBody = encodeURIComponent(
                     `Hello ${caName},\n\nYou have been invited to access the CA Connect workspace on BILZET to review invoices, audit sales/purchases, and reconcile GST.\n\nPlease click the link below to accept the invitation and connect:\n${inviteUrl}\n\nThis secure invitation link is active for 7 days.\n\nRegards,\nBILZET Business Team`
                   );
@@ -1548,9 +1548,9 @@ export default function CaConnect() {
                           </p>
                         </div>
                       ) : (
-                        <div className="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-blue-900 space-y-2">
+                        <div className="p-4 rounded-2xl bg-[var(--green-50)] border border-[var(--green-600)]/30 text-blue-900 space-y-2">
                           <div className="flex items-center gap-2">
-                            <CheckCircle2 size={20} className="text-blue-600 shrink-0" />
+                            <CheckCircle2 size={20} className="text-[var(--green-700)] shrink-0" />
                             <h4 className="font-bold text-sm">Invitation Created with Secure Token</h4>
                           </div>
                           <p className="text-xs text-blue-800 leading-relaxed">
@@ -1589,7 +1589,7 @@ export default function CaConnect() {
                             href={mailtoHref}
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition"
                           >
-                            <Mail size={13} className="text-blue-600" />
+                            <Mail size={13} className="text-[var(--green-700)]" />
                             Open in Email App
                           </a>
                           <a
@@ -1723,11 +1723,11 @@ export default function CaConnect() {
                         <button
                           type="button"
                           onClick={() => setSelectedPermissions(AVAILABLE_PERMISSIONS.map((p) => p.id))}
-                          className="text-indigo-600 font-bold hover:underline"
+                          className="text-[var(--green-700)] font-bold hover:underline"
                         >
                           Select All
                         </button>
-                        <span className="text-slate-300">•</span>
+                        <span className="text-slate-300">â€¢</span>
                         <button
                           type="button"
                           onClick={() => setSelectedPermissions(["sales", "tax"])}
@@ -1755,7 +1755,7 @@ export default function CaConnect() {
                               type="checkbox"
                               checked={isChecked}
                               onChange={() => {}}
-                              className="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500"
+                              className="mt-0.5 rounded text-[var(--green-700)] focus:ring-indigo-500"
                             />
                             <div>
                               <span className="text-xs font-bold text-slate-900 block">{p.label}</span>
@@ -1768,8 +1768,8 @@ export default function CaConnect() {
                   </div>
 
                   {/* Security Highlights */}
-                  <div className="p-3 bg-blue-50/60 rounded-xl border border-blue-100 text-[11px] text-blue-900 flex items-start gap-2">
-                    <ShieldCheck size={16} className="text-blue-600 shrink-0 mt-0.5" />
+                  <div className="p-3 bg-[var(--green-50)]/60 rounded-xl border border-[var(--green-600)]/20 text-[11px] text-blue-900 flex items-start gap-2">
+                    <ShieldCheck size={16} className="text-[var(--green-700)] shrink-0 mt-0.5" />
                     <p className="leading-relaxed">
                       <strong>Security Guarantee:</strong> The CA receives a cryptographically hashed, single-use token.
                       Access is only granted when the CA accepts from an account matching the invited email. You can revoke access at any time.

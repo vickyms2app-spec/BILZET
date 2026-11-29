@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+﻿import { useState, useEffect, useMemo, useCallback } from "react";
 import {
   Building2,
   Calendar,
@@ -138,13 +138,13 @@ export default function CaAuditWorkspace({
       name: "Supplier Inward Bill Verification & Authorization",
       category: "Purchases",
       objective: "Confirm purchase bills are authorized and match received inventory quantities.",
-      sampleSize: "All purchases > ₹20,000",
+      sampleSize: "All purchases > â‚¹20,000",
       testedCount: 22,
       evidence: "Vendor Invoices, Purchase Orders",
       preparer: "Audit Senior",
       reviewer: "Chartered Accountant",
       status: "VERIFIED",
-      notes: "All purchases over ₹20,000 reconciled with purchase orders and goods received notes.",
+      notes: "All purchases over â‚¹20,000 reconciled with purchase orders and goods received notes.",
       history: [
         { date: "2026-10-14", action: "Matched POs with vendor bills", by: "Audit Senior" },
       ],
@@ -154,7 +154,7 @@ export default function CaAuditWorkspace({
       name: "Section 16(2) ITC Eligibility & Supplier GSTIN Active Status",
       category: "Purchases",
       objective: "Verify GSTIN validity of suppliers for input tax credit eligibility.",
-      sampleSize: "All purchase invoices with GST > ₹1,000",
+      sampleSize: "All purchase invoices with GST > â‚¹1,000",
       testedCount: 38,
       evidence: "GSTR-2B Inward Data, Supplier Tax Invoices",
       preparer: "Staff Auditor",
@@ -185,14 +185,14 @@ export default function CaAuditWorkspace({
       id: "BNK-02",
       name: "Section 40A(3) Cash Payment Limit Compliance",
       category: "Bank",
-      objective: "Check that no expenditure exceeds ₹10,000 in cash in a single day.",
+      objective: "Check that no expenditure exceeds â‚¹10,000 in cash in a single day.",
       sampleSize: "100% scan of cash book expense vouchers",
       testedCount: 160,
       evidence: "Day Book Cash Summary, Expense Vouchers",
       preparer: "Audit Senior",
       reviewer: "Chartered Accountant",
       status: "VERIFIED",
-      notes: "All cash payments complied with the ₹10,000 limit.",
+      notes: "All cash payments complied with the â‚¹10,000 limit.",
       history: [],
     },
     // 4. GST
@@ -350,7 +350,7 @@ export default function CaAuditWorkspace({
       responsiblePerson: "Finance Manager (Client)",
       dueDate: "2026-10-25",
       status: "OPEN",
-      description: "Vendor bill #V-4420 claimed ₹14,500 ITC, but supplier GSTIN was marked suspended during delivery.",
+      description: "Vendor bill #V-4420 claimed â‚¹14,500 ITC, but supplier GSTIN was marked suspended during delivery.",
       resolutionNotes: "Client notified to seek revised invoice or credit note from vendor.",
     },
     {
@@ -361,7 +361,7 @@ export default function CaAuditWorkspace({
       responsiblePerson: "Billing Counter Staff",
       dueDate: "2026-10-22",
       status: "IN_REVIEW",
-      description: "Invoice #INV-2049 for ₹48,000 issued to corporate firm without recording buyer GSTIN.",
+      description: "Invoice #INV-2049 for â‚¹48,000 issued to corporate firm without recording buyer GSTIN.",
       resolutionNotes: "Buyer GSTIN received via email; amendment pending in GSTR-1 Table 9A.",
     },
     {
@@ -372,7 +372,7 @@ export default function CaAuditWorkspace({
       responsiblePerson: "Accountant (Client)",
       dueDate: "2026-10-18",
       status: "RESOLVED",
-      description: "Direct NEFT credit of ₹25,000 received on 14th without customer reference.",
+      description: "Direct NEFT credit of â‚¹25,000 received on 14th without customer reference.",
       resolutionNotes: "Party identified as Sri Ram Traders; advance receipt entry created in books.",
     },
   ]);
@@ -425,13 +425,13 @@ export default function CaAuditWorkspace({
     loadWorkspaceData();
   }, [loadWorkspaceData]);
 
-  // ════════════════════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // 4 SUMMARY CARDS CALCULATION (Section 2 Requirement)
   // 1. Procedures Pending
   // 2. Working Papers Under Review
   // 3. Open Findings
   // 4. Overdue Tasks
-  // ════════════════════════════════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   const summaryMetrics = useMemo(() => {
     // 1. Procedures Pending
     const proceduresPending = procedures.filter(
@@ -639,9 +639,9 @@ export default function CaAuditWorkspace({
 
   return (
     <div className="space-y-6">
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP SECTION: Client, Financial Year, Engagement Status & Actions
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Client & FY Controls */}
@@ -702,12 +702,12 @@ export default function CaAuditWorkspace({
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold ${
                   engagementStatus === "COMPLETED"
                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-blue-50 text-blue-700 border border-blue-200"
+                    : "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30"
                 }`}
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    engagementStatus === "COMPLETED" ? "bg-emerald-500" : "bg-blue-500"
+                    engagementStatus === "COMPLETED" ? "bg-emerald-500" : "bg-[var(--green-50)]0"
                   }`}
                 />
                 {engagementStatus === "COMPLETED" ? "Audit Signed Off" : "Fieldwork In Progress"}
@@ -720,9 +720,9 @@ export default function CaAuditWorkspace({
             {/* Exceptions Inbox */}
             <button
               onClick={() => onNavigateTab("exceptions")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-[var(--green-600)]/30 bg-[var(--green-50)] text-[var(--green-800)] hover:bg-blue-100 transition shadow-2xs"
             >
-              <ShieldAlert size={14} className="text-blue-600" />
+              <ShieldAlert size={14} className="text-[var(--green-700)]" />
               <span>Exceptions Inbox</span>
             </button>
 
@@ -731,7 +731,7 @@ export default function CaAuditWorkspace({
               onClick={() => setAddWpModalOpen(true)}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition shadow-2xs"
             >
-              <Plus size={14} className="text-blue-600" />
+              <Plus size={14} className="text-[var(--green-700)]" />
               Add Working Paper
             </button>
 
@@ -759,7 +759,7 @@ export default function CaAuditWorkspace({
               title="Reload Workspace"
               className="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition"
             >
-              <RefreshCw size={15} className={loading ? "animate-spin text-blue-600" : ""} />
+              <RefreshCw size={15} className={loading ? "animate-spin text-[var(--green-700)]" : ""} />
             </button>
           </div>
         </div>
@@ -777,13 +777,13 @@ export default function CaAuditWorkspace({
         )}
       </div>
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           FOUR SUMMARY CARDS ONLY (Section 2 Requirement)
           1. Procedures Pending
           2. Working Papers Under Review
           3. Open Findings
           4. Overdue Tasks
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Procedures Pending */}
         <div className="bg-white p-4.5 rounded-2xl border border-slate-200/90 shadow-xs">
@@ -805,20 +805,20 @@ export default function CaAuditWorkspace({
         </div>
 
         {/* Card 2: Working Papers Under Review */}
-        <div className="bg-white p-4.5 rounded-2xl border border-blue-200/80 bg-blue-50/20 shadow-xs">
-          <div className="flex items-center justify-between text-blue-700">
+        <div className="bg-white p-4.5 rounded-2xl border border-[var(--green-600)]/30/80 bg-[var(--green-50)]/20 shadow-xs">
+          <div className="flex items-center justify-between text-[var(--green-800)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               2. Working Papers Under Review
             </span>
-            <FileSpreadsheet size={16} className="text-blue-600" />
+            <FileSpreadsheet size={16} className="text-[var(--green-700)]" />
           </div>
-          <div className="text-2xl font-black text-blue-700 mt-2">
+          <div className="text-2xl font-black text-[var(--green-800)] mt-2">
             {summaryMetrics.wpUnderReview}
             <span className="text-xs font-medium text-blue-500 ml-1.5">
               / {workingPapers.length} active
             </span>
           </div>
-          <span className="text-[11px] text-blue-600/80 mt-1 block">
+          <span className="text-[11px] text-[var(--green-700)]/80 mt-1 block">
             Awaiting senior partner sign-off
           </span>
         </div>
@@ -856,12 +856,12 @@ export default function CaAuditWorkspace({
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════════════
-          MAIN CONTENT — ONLY 3 TABS (Section 2 Requirement)
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          MAIN CONTENT â€” ONLY 3 TABS (Section 2 Requirement)
           1. Audit Checklist
           2. Working Papers
           3. Findings
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
         {/* Tab Navigation Header */}
         <div className="flex items-center border-b border-slate-200 px-4 bg-slate-50/60">
@@ -869,7 +869,7 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("checklist")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "checklist"
-                ? "border-blue-600 text-blue-700 bg-white"
+                ? "border-blue-600 text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -881,7 +881,7 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("working_papers")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "working_papers"
-                ? "border-blue-600 text-blue-700 bg-white"
+                ? "border-blue-600 text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -893,7 +893,7 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("findings")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "findings"
-                ? "border-blue-600 text-blue-700 bg-white"
+                ? "border-blue-600 text-[var(--green-800)] bg-white"
                 : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -902,9 +902,9 @@ export default function CaAuditWorkspace({
           </button>
         </div>
 
-        {/* ────────────────────────────────────────────────────────
+        {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             TAB 1: AUDIT CHECKLIST
-        ──────────────────────────────────────────────────────── */}
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         {activeTab === "checklist" && (
           <div className="p-4 sm:p-5 space-y-4">
             {/* Category Filter Pills */}
@@ -970,7 +970,7 @@ export default function CaAuditWorkspace({
                             proc.status === "VERIFIED"
                               ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
                               : proc.status === "IN_PROGRESS"
-                              ? "bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100"
+                              ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30 hover:bg-blue-100"
                               : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                           }`}
                           title="Click to toggle verification status"
@@ -982,7 +982,7 @@ export default function CaAuditWorkspace({
                       <td className="py-3 px-4 text-center">
                         <button
                           onClick={() => setSelectedProcedure(proc)}
-                          className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-blue-600 transition"
+                          className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[var(--green-700)] transition"
                           title="Open Procedure Drawer"
                         >
                           <Eye size={15} />
@@ -996,9 +996,9 @@ export default function CaAuditWorkspace({
           </div>
         )}
 
-        {/* ────────────────────────────────────────────────────────
+        {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             TAB 2: WORKING PAPERS
-        ──────────────────────────────────────────────────────── */}
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         {activeTab === "working_papers" && (
           <div className="p-4 sm:p-5 space-y-4">
             {/* Search */}
@@ -1065,7 +1065,7 @@ export default function CaAuditWorkspace({
                               wp.status === "APPROVED"
                                 ? "bg-emerald-50 text-emerald-700"
                                 : wp.status === "UNDER_REVIEW"
-                                ? "bg-blue-50 text-blue-700"
+                                ? "bg-[var(--green-50)] text-[var(--green-800)]"
                                 : "bg-slate-100 text-slate-600"
                             }`}
                           >
@@ -1075,7 +1075,7 @@ export default function CaAuditWorkspace({
                         <td className="py-3 px-4 text-center">
                           <button
                             onClick={() => setSelectedWorkingPaper(wp)}
-                            className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-blue-600 transition"
+                            className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[var(--green-700)] transition"
                             title="Open Working Paper Drawer"
                           >
                             <Eye size={15} />
@@ -1090,9 +1090,9 @@ export default function CaAuditWorkspace({
           </div>
         )}
 
-        {/* ────────────────────────────────────────────────────────
+        {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             TAB 3: FINDINGS
-        ──────────────────────────────────────────────────────── */}
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         {activeTab === "findings" && (
           <div className="p-4 sm:p-5 space-y-4">
             {/* Search & Status Filter */}
@@ -1164,7 +1164,7 @@ export default function CaAuditWorkspace({
                         <td className="py-3 px-4 text-right font-mono font-bold">
                           {f.financialImpact > 0 ? (
                             <span className="text-rose-600">
-                              ₹{f.financialImpact.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                              â‚¹{f.financialImpact.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </span>
                           ) : (
                             <span className="text-slate-400">N/A</span>
@@ -1188,7 +1188,7 @@ export default function CaAuditWorkspace({
                         <td className="py-3 px-4 text-center">
                           <button
                             onClick={() => setSelectedFinding(f)}
-                            className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-blue-600 transition"
+                            className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[var(--green-700)] transition"
                             title="Open Finding Drawer"
                           >
                             <Eye size={15} />
@@ -1204,9 +1204,9 @@ export default function CaAuditWorkspace({
         )}
       </div>
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DETAIL VIEW: PROCEDURE DRAWER
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedProcedure && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
@@ -1216,7 +1216,7 @@ export default function CaAuditWorkspace({
                   <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800">
                     {selectedProcedure.id}
                   </span>
-                  <span className="text-xs font-bold text-blue-600 uppercase">
+                  <span className="text-xs font-bold text-[var(--green-700)] uppercase">
                     {selectedProcedure.category}
                   </span>
                 </div>
@@ -1267,7 +1267,7 @@ export default function CaAuditWorkspace({
                 <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
                   Reviewer Notes &amp; Observations
                 </span>
-                <p className="text-slate-700 bg-blue-50/40 p-3 rounded-xl border border-blue-100">
+                <p className="text-slate-700 bg-[var(--green-50)]/40 p-3 rounded-xl border border-[var(--green-600)]/20">
                   {selectedProcedure.notes}
                 </p>
               </div>
@@ -1299,7 +1299,7 @@ export default function CaAuditWorkspace({
                     : "bg-emerald-600 text-white hover:bg-emerald-700"
                 }`}
               >
-                {selectedProcedure.status === "VERIFIED" ? "Re-open Procedure" : "Mark as Verified ✓"}
+                {selectedProcedure.status === "VERIFIED" ? "Re-open Procedure" : "Mark as Verified âœ“"}
               </button>
 
               <Button variant="secondary" size="sm" onClick={() => setSelectedProcedure(null)}>
@@ -1310,15 +1310,15 @@ export default function CaAuditWorkspace({
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DETAIL VIEW: WORKING PAPER DRAWER
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedWorkingPaper && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
             <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div>
-                <span className="font-mono text-xs font-bold text-blue-600">{selectedWorkingPaper.id}</span>
+                <span className="font-mono text-xs font-bold text-[var(--green-700)]">{selectedWorkingPaper.id}</span>
                 <h3 className="font-bold text-slate-900 text-base">{selectedWorkingPaper.title}</h3>
               </div>
               <button onClick={() => setSelectedWorkingPaper(null)}>
@@ -1342,7 +1342,7 @@ export default function CaAuditWorkspace({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Current Status:</span>
-                  <strong className="text-blue-600">{selectedWorkingPaper.status}</strong>
+                  <strong className="text-[var(--green-700)]">{selectedWorkingPaper.status}</strong>
                 </div>
               </div>
 
@@ -1366,11 +1366,11 @@ export default function CaAuditWorkspace({
                       className="p-2.5 rounded-xl border border-slate-200 bg-white flex items-center justify-between"
                     >
                       <span className="flex items-center gap-2 text-slate-700">
-                        <FileText size={14} className="text-blue-600" /> {file}
+                        <FileText size={14} className="text-[var(--green-700)]" /> {file}
                       </span>
                       <button
                         onClick={() => alert(`Downloading verified audit artifact: ${file}`)}
-                        className="text-xs font-semibold text-blue-600 hover:underline"
+                        className="text-xs font-semibold text-[var(--green-700)] hover:underline"
                       >
                         Download
                       </button>
@@ -1389,9 +1389,9 @@ export default function CaAuditWorkspace({
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DETAIL VIEW: FINDING DRAWER
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {selectedFinding && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
@@ -1410,7 +1410,7 @@ export default function CaAuditWorkspace({
                 <div className="flex justify-between">
                   <span className="text-slate-500">Financial Impact:</span>
                   <strong className="font-mono text-rose-600">
-                    ₹{Number(selectedFinding.financialImpact || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    â‚¹{Number(selectedFinding.financialImpact || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </strong>
                 </div>
                 <div className="flex justify-between">
@@ -1442,7 +1442,7 @@ export default function CaAuditWorkspace({
                 <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
                   Resolution History &amp; Actions
                 </span>
-                <p className="p-3 bg-blue-50/40 rounded-xl border border-blue-100 text-blue-900 font-medium">
+                <p className="p-3 bg-[var(--green-50)]/40 rounded-xl border border-[var(--green-600)]/20 text-blue-900 font-medium">
                   {selectedFinding.resolutionNotes}
                 </p>
               </div>
@@ -1469,7 +1469,7 @@ export default function CaAuditWorkspace({
                     : "bg-emerald-600 text-white hover:bg-emerald-700"
                 }`}
               >
-                {selectedFinding.status === "RESOLVED" ? "Reopen Finding" : "Mark Resolved ✓"}
+                {selectedFinding.status === "RESOLVED" ? "Reopen Finding" : "Mark Resolved âœ“"}
               </button>
 
               <Button variant="secondary" size="sm" onClick={() => setSelectedFinding(null)}>
@@ -1480,15 +1480,15 @@ export default function CaAuditWorkspace({
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PRIMARY ACTION MODAL: ADD WORKING PAPER
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {addWpModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <FileSpreadsheet size={16} className="text-blue-600" />
+                <FileSpreadsheet size={16} className="text-[var(--green-700)]" />
                 Add Audit Working Paper
               </h3>
               <button onClick={() => setAddWpModalOpen(false)}>
@@ -1570,9 +1570,9 @@ export default function CaAuditWorkspace({
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PRIMARY ACTION MODAL: ADD AUDIT FINDING
-      ══════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {addFindingModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4 animate-in fade-in zoom-in-95">
@@ -1592,7 +1592,7 @@ export default function CaAuditWorkspace({
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Unreconciled bank debit of ₹15,000"
+                  placeholder="e.g. Unreconciled bank debit of â‚¹15,000"
                   value={findingForm.title}
                   onChange={(e) => setFindingForm({ ...findingForm, title: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-blue-500"
@@ -1614,7 +1614,7 @@ export default function CaAuditWorkspace({
                   </select>
                 </div>
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Financial Impact (₹)</label>
+                  <label className="font-bold text-slate-700 block mb-1">Financial Impact (â‚¹)</label>
                   <input
                     type="number"
                     step="0.01"
