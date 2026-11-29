@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+﻿import { useState, useEffect, useMemo } from "react";
 import {
   Download,
   CheckCircle,
@@ -80,7 +80,7 @@ export default function Gst() {
       });
       setExportFeedback({
         type: "success",
-        text: `GSTR-1 JSON export generated successfully (${res.metrics.totalInvoices} invoices, taxable: ₹${res.metrics.totalTaxable.toLocaleString("en-IN")}). Saved as ${res.filename}.`,
+        text: `GSTR-1 JSON export generated successfully (${res.metrics.totalInvoices} invoices, taxable: â‚¹${res.metrics.totalTaxable.toLocaleString("en-IN")}). Saved as ${res.filename}.`,
       });
     } catch (err) {
       setExportFeedback({
@@ -103,7 +103,7 @@ export default function Gst() {
       });
       setExportFeedback({
         type: "success",
-        text: `Official Form GSTR-1 Summary PDF report generated successfully (${res.metrics.totalInvoices} invoices, grand total: ₹${res.metrics.grandTotal.toLocaleString("en-IN")}). Saved as ${res.filename}.`,
+        text: `Official Form GSTR-1 Summary PDF report generated successfully (${res.metrics.totalInvoices} invoices, grand total: â‚¹${res.metrics.grandTotal.toLocaleString("en-IN")}). Saved as ${res.filename}.`,
       });
     } catch (err) {
       setExportFeedback({
@@ -168,21 +168,21 @@ export default function Gst() {
 
   return (
     <div className="space-y-6 pb-12 fade-up">
-      {/* ══════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER
-      ══════════════════════════════════════════════════ */}
-      {/* ── Page Header Card ────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F6F6F8] p-5 sm:p-6 rounded-[28px] border border-[#E7E8EC] shadow-fintech">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      {/* â”€â”€ Page Header Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--white)] p-5 sm:p-6 rounded-[28px] border border-[var(--border)] shadow-fintech">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-[#12151C] text-[#5BF07B] border border-[#202530] grid place-items-center shrink-0 shadow-2xs">
+          <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] grid place-items-center shrink-0 shadow-2xs">
             <Percent size={20} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="page-title text-[#111318] font-heading font-bold">GST &amp; Tax Center</h1>
+              <h1 className="page-title text-[var(--black)] font-heading font-bold">GST &amp; Tax Center</h1>
               <span className="badge badge-info uppercase tracking-wider">Taxation</span>
             </div>
-            <p className="page-desc text-[#7C7F8A]">
+            <p className="page-desc text-[var(--text-secondary)]">
               GSTR-1, GSTR-3B summaries, HSN breakdown, and automated GST portal exports
             </p>
           </div>
@@ -191,7 +191,7 @@ export default function Gst() {
           <button
             onClick={loadData}
             disabled={loading}
-            className="p-2.5 border border-[#E7E8EC] rounded-full bg-white hover:bg-[#EDEDEF] text-[#111318] transition-colors shadow-2xs cursor-pointer"
+            className="p-2.5 border border-[var(--border)] rounded-full bg-white hover:bg-[#EDEDEF] text-[var(--black)] transition-colors shadow-2xs cursor-pointer"
             title="Refresh Tax Data"
           >
             <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
@@ -199,11 +199,11 @@ export default function Gst() {
           <span
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border ${
               readiness >= 80
-                ? "bg-[#DFFFE6] text-[#0E2A16] border-[#5BF07B]/40"
-                : "bg-[#FAFAFB] text-[#7C7F8A] border-[#E7E8EC]"
+                ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
+                : "bg-[var(--surface-soft)] text-[var(--text-secondary)] border-[var(--border)]"
             }`}
           >
-            <ShieldCheck size={14} className={readiness >= 80 ? "text-[#0E2A16]" : "text-[#7C7F8A]"} />
+            <ShieldCheck size={14} className={readiness >= 80 ? "text-[var(--green-800)]" : "text-[var(--text-secondary)]"} />
             <span>Data Readiness: {readiness}/100</span>
           </span>
         </div>
@@ -212,23 +212,23 @@ export default function Gst() {
       {/* Export Feedback Notification */}
       {exportFeedback && (
         <div
-          className={`p-4 rounded-[20px] border flex items-center justify-between gap-3 text-xs animate-in fade-in ${
+          className={`p-4 rounded-[var(--radius-control)] border flex items-center justify-between gap-3 text-xs animate-in fade-in ${
             exportFeedback.type === "success"
-              ? "bg-[#DFFFE6] border-[#5BF07B]/40 text-[#0E2A16]"
-              : "bg-[#FBD3D3] border-[#E5484D]/30 text-[#E5484D]"
+              ? "bg-[var(--green-100)] border-[var(--green-600)]/30 text-[var(--green-800)]"
+              : "bg-[var(--red-50)] border-[#E5484D]/30 text-[var(--red-600)]"
           }`}
         >
           <div className="flex items-center gap-2">
             {exportFeedback.type === "success" ? (
-              <CheckCircle2 size={16} className="text-[#0E2A16] shrink-0" />
+              <CheckCircle2 size={16} className="text-[var(--green-800)] shrink-0" />
             ) : (
-              <XCircle size={16} className="text-[#E5484D] shrink-0" />
+              <XCircle size={16} className="text-[var(--red-600)] shrink-0" />
             )}
             <p className="font-semibold">{exportFeedback.text}</p>
           </div>
           <button
             onClick={() => setExportFeedback(null)}
-            className="text-[11px] font-bold text-[#7C7F8A] hover:text-[#111318] cursor-pointer"
+            className="text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--black)] cursor-pointer"
           >
             Dismiss
           </button>
@@ -237,35 +237,35 @@ export default function Gst() {
 
       {/* Overview Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="card p-5 border border-[#E7E8EC] bg-[#F6F6F8] rounded-[24px]">
-          <p className="text-[11px] font-semibold text-[#7C7F8A] uppercase tracking-wider">Total Taxable Sales</p>
-          <p className="text-xl font-bold text-[#111318] mt-1.5 font-heading">₹{Number(gstData.totalTaxable || 0).toLocaleString("en-IN")}</p>
+        <div className="card p-5 border border-[var(--border)] bg-[var(--white)] rounded-[var(--radius-panel)]">
+          <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Total Taxable Sales</p>
+          <p className="text-xl font-bold text-[var(--black)] mt-1.5 font-heading">â‚¹{Number(gstData.totalTaxable || 0).toLocaleString("en-IN")}</p>
         </div>
-        <div className="card p-5 border border-[#E7E8EC] bg-[#F6F6F8] rounded-[24px]">
-          <p className="text-[11px] font-semibold text-[#7C7F8A] uppercase tracking-wider">CGST (Central Tax)</p>
-          <p className="text-xl font-bold text-[#111318] mt-1.5 font-heading">₹{Number(gstData.totalCgst || 0).toLocaleString("en-IN")}</p>
+        <div className="card p-5 border border-[var(--border)] bg-[var(--white)] rounded-[var(--radius-panel)]">
+          <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">CGST (Central Tax)</p>
+          <p className="text-xl font-bold text-[var(--black)] mt-1.5 font-heading">â‚¹{Number(gstData.totalCgst || 0).toLocaleString("en-IN")}</p>
         </div>
-        <div className="card p-5 border border-[#E7E8EC] bg-[#F6F6F8] rounded-[24px]">
-          <p className="text-[11px] font-semibold text-[#7C7F8A] uppercase tracking-wider">SGST (State Tax)</p>
-          <p className="text-xl font-bold text-[#111318] mt-1.5 font-heading">₹{Number(gstData.totalSgst || 0).toLocaleString("en-IN")}</p>
+        <div className="card p-5 border border-[var(--border)] bg-[var(--white)] rounded-[var(--radius-panel)]">
+          <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">SGST (State Tax)</p>
+          <p className="text-xl font-bold text-[var(--black)] mt-1.5 font-heading">â‚¹{Number(gstData.totalSgst || 0).toLocaleString("en-IN")}</p>
         </div>
         {/* Card 4: Contrast Dark Bento Card */}
-        <div className="card card-dark p-5 bg-[#12151C] text-white border border-[#202530] rounded-[24px] shadow-fintech">
-          <p className="text-[11px] font-semibold text-[#A9ABB5] uppercase tracking-wider">Total GST Collected</p>
-          <p className="text-xl font-bold text-[#5BF07B] mt-1.5 font-heading">₹{Number(gstData.totalGst || 0).toLocaleString("en-IN")}</p>
+        <div className="card card-dark p-5 bg-[var(--green-700)] text-[var(--white)] border border-[#202530] rounded-[var(--radius-panel)] shadow-fintech">
+          <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Total GST Collected</p>
+          <p className="text-xl font-bold text-[var(--green-600)] mt-1.5 font-heading">â‚¹{Number(gstData.totalGst || 0).toLocaleString("en-IN")}</p>
         </div>
       </div>
 
       {/* 3 GST Action Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
         {/* GSTR-1 */}
-        <div className="card p-6 flex flex-col justify-between relative overflow-hidden border border-[#E7E8EC] bg-[#F6F6F8] rounded-[28px] shadow-fintech">
+        <div className="card p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] bg-[var(--white)] rounded-[28px] shadow-fintech">
           <div>
-            <div className="w-11 h-11 rounded-2xl bg-[#12151C] text-[#5BF07B] border border-[#202530] flex items-center justify-center mb-4 shadow-2xs">
+            <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] flex items-center justify-center mb-4 shadow-2xs">
               <FileText size={18} />
             </div>
-            <h3 className="font-bold text-[#111318] font-heading text-base">GSTR-1 Draft Pack</h3>
-            <p className="text-xs text-[#7C7F8A] font-normal mt-1.5 leading-relaxed">
+            <h3 className="font-bold text-[var(--black)] font-heading text-base">GSTR-1 Draft Pack</h3>
+            <p className="text-xs text-[var(--text-secondary)] font-normal mt-1.5 leading-relaxed">
               Sales, B2B invoices, B2C retail orders, and HSN schedule formatted for GST portal JSON and official summary PDF.
             </p>
           </div>
@@ -290,9 +290,9 @@ export default function Gst() {
         </div>
 
         {/* GSTR-3B */}
-        <div className="card p-6 flex flex-col justify-between relative overflow-hidden border border-[#E7E8EC] bg-[#F6F6F8] rounded-[28px] shadow-fintech">
+        <div className="card p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] bg-[var(--white)] rounded-[28px] shadow-fintech">
           <div>
-            <div className="w-11 h-11 rounded-2xl bg-[#12151C] text-[#5BF07B] border border-[#202530] flex items-center justify-center mb-4 shadow-2xs">
+            <div className="w-11 h-11 rounded-2xl bg-[var(--green-700)] text-[var(--green-600)] border border-[#202530] flex items-center justify-center mb-4 shadow-2xs">
               <CheckCircle size={18} />
             </div>
             <h3 className="font-bold text-slate-900">GSTR-3B Summary</h3>
@@ -310,22 +310,22 @@ export default function Gst() {
         </div>
 
         {/* HSN Summary */}
-        <div className="bg-[#F6F6F8] rounded-[28px] p-6 flex flex-col justify-between relative overflow-hidden border border-[#E7E8EC] shadow-fintech">
+        <div className="bg-[var(--white)] rounded-[28px] p-6 flex flex-col justify-between relative overflow-hidden border border-[var(--border)] shadow-fintech">
           <div>
-            <div className="w-10 h-10 rounded-full bg-[#12151C] text-[#5BF07B] flex items-center justify-center mb-4 shadow-xs">
+            <div className="w-10 h-10 rounded-full bg-[var(--green-700)] text-[var(--green-600)] flex items-center justify-center mb-4 shadow-xs">
               <FileText size={18} />
             </div>
-            <h3 className="font-bold text-[#111318] font-heading">HSN / SAC Summary</h3>
-            <p className="text-xs text-[#7C7F8A] font-normal mt-1.5 leading-relaxed">
+            <h3 className="font-bold text-[var(--black)] font-heading">HSN / SAC Summary</h3>
+            <p className="text-xs text-[var(--text-secondary)] font-normal mt-1.5 leading-relaxed">
               HSN-wise invoice details, quantity totals, rate brackets, and tax breakdown.
             </p>
           </div>
           <button
             onClick={handleExportHsnCsv}
-            className="mt-5 px-4 py-2.5 rounded-full bg-[#12151C] hover:bg-[#202530] text-white text-xs font-semibold w-full flex items-center justify-between transition cursor-pointer shadow-xs"
+            className="mt-5 px-4 py-2.5 rounded-full bg-[var(--green-700)] hover:bg-[#202530] text-white text-xs font-semibold w-full flex items-center justify-between transition cursor-pointer shadow-xs"
           >
             <span>Export HSN CSV</span>
-            <Download size={13} className="text-[#5BF07B]" />
+            <Download size={13} className="text-[var(--green-600)]" />
           </button>
         </div>
       </div>
@@ -391,7 +391,7 @@ export default function Gst() {
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             inv.customer?.gstin
-                              ? "bg-blue-50 text-blue-700 border border-blue-200/60"
+                              ? "bg-[var(--green-50)] text-[var(--green-800)] border border-[var(--green-600)]/30/60"
                               : "bg-slate-100 text-slate-600"
                           }`}
                         >
@@ -399,16 +399,16 @@ export default function Gst() {
                         </span>
                       </td>
                       <td className="py-2.5 px-3 text-right text-slate-700 font-mono">
-                        ₹{Number(inv.subtotal || 0).toFixed(2)}
+                        â‚¹{Number(inv.subtotal || 0).toFixed(2)}
                       </td>
                       <td className="py-2.5 px-3 text-right text-slate-600 font-mono">
-                        ₹{(Number(inv.taxTotal || 0) / 2).toFixed(2)}
+                        â‚¹{(Number(inv.taxTotal || 0) / 2).toFixed(2)}
                       </td>
                       <td className="py-2.5 px-3 text-right text-slate-600 font-mono">
-                        ₹{(Number(inv.taxTotal || 0) / 2).toFixed(2)}
+                        â‚¹{(Number(inv.taxTotal || 0) / 2).toFixed(2)}
                       </td>
                       <td className="py-2.5 px-3 text-right font-bold text-slate-900 font-mono">
-                        ₹{Number(inv.grandTotal || 0).toFixed(2)}
+                        â‚¹{Number(inv.grandTotal || 0).toFixed(2)}
                       </td>
                     </tr>
                   ))

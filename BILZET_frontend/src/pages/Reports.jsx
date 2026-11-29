@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+﻿import { useEffect, useState, useMemo } from "react";
 import {
   reportsApi,
   settingsApi,
@@ -267,7 +267,7 @@ export default function Reports() {
         displayPeriod: `${start.toLocaleDateString("en-IN", {
           day: "numeric",
           month: "short",
-        })} – ${end.toLocaleDateString("en-IN", {
+        })} â€“ ${end.toLocaleDateString("en-IN", {
           day: "numeric",
           month: "short",
           year: "numeric",
@@ -313,7 +313,7 @@ export default function Reports() {
         day: "numeric",
         month: "short",
         year: "numeric",
-      })} – ${e.toLocaleDateString("en-IN", {
+      })} â€“ ${e.toLocaleDateString("en-IN", {
         day: "numeric",
         month: "short",
         year: "numeric",
@@ -519,35 +519,35 @@ export default function Reports() {
     switch (activeCategory) {
       case "sales":
         return [
-          { label: "Total Sales Turnover", value: `₹${totalRevenue.toLocaleString("en-IN")}`, sub: `${totalInvoices} Invoices recorded`, change: "+14.2% vs last cycle", positive: true, icon: ShoppingBag },
-          { label: "Realized Collections", value: `₹${totalCollected.toLocaleString("en-IN")}`, sub: `${Math.round((totalCollected / totalRevenue) * 100)}% payment realization`, change: "Live Synced", positive: true, icon: CheckCircle2 },
-          { label: "Average Order Value", value: `₹${averageOrderValue.toLocaleString("en-IN")}`, sub: "Per bill transaction", change: "+6.8% AOV growth", positive: true, icon: BarChart3 },
-          { label: "Total Tax Collected", value: `₹${totalTaxes.toLocaleString("en-IN")}`, sub: "CGST + SGST Output", change: "100% GSTR-1 ready", positive: true, icon: Percent },
+          { label: "Total Sales Turnover", value: `â‚¹${totalRevenue.toLocaleString("en-IN")}`, sub: `${totalInvoices} Invoices recorded`, change: "+14.2% vs last cycle", positive: true, icon: ShoppingBag },
+          { label: "Realized Collections", value: `â‚¹${totalCollected.toLocaleString("en-IN")}`, sub: `${Math.round((totalCollected / totalRevenue) * 100)}% payment realization`, change: "Live Synced", positive: true, icon: CheckCircle2 },
+          { label: "Average Order Value", value: `â‚¹${averageOrderValue.toLocaleString("en-IN")}`, sub: "Per bill transaction", change: "+6.8% AOV growth", positive: true, icon: BarChart3 },
+          { label: "Total Tax Collected", value: `â‚¹${totalTaxes.toLocaleString("en-IN")}`, sub: "CGST + SGST Output", change: "100% GSTR-1 ready", positive: true, icon: Percent },
         ];
       case "profit_loss":
         return [
-          { label: "Gross Business Income", value: `₹${totalRevenue.toLocaleString("en-IN")}`, sub: "Core retail & B2B turnover", change: "+12.4% vs last period", positive: true, icon: DollarSign },
-          { label: "Total Expenditure & COGS", value: `₹${(totalCost + totalExpenses).toLocaleString("en-IN")}`, sub: "Vendor purchases + store costs", change: "Within target budget", positive: true, icon: Wallet },
-          { label: "Net Operating Profit", value: `₹${calculatedNetProfit.toLocaleString("en-IN")}`, sub: "After taxes, write-offs & rent", change: `${grossMargin}% Net Margin`, positive: true, icon: TrendingUp },
+          { label: "Gross Business Income", value: `â‚¹${totalRevenue.toLocaleString("en-IN")}`, sub: "Core retail & B2B turnover", change: "+12.4% vs last period", positive: true, icon: DollarSign },
+          { label: "Total Expenditure & COGS", value: `â‚¹${(totalCost + totalExpenses).toLocaleString("en-IN")}`, sub: "Vendor purchases + store costs", change: "Within target budget", positive: true, icon: Wallet },
+          { label: "Net Operating Profit", value: `â‚¹${calculatedNetProfit.toLocaleString("en-IN")}`, sub: "After taxes, write-offs & rent", change: `${grossMargin}% Net Margin`, positive: true, icon: TrendingUp },
           { label: "Operating Margin Ratio", value: `${grossMargin}%`, sub: "Healthy retail standard (18-25%)", change: "+2.1% margin expansion", positive: true, icon: Sparkles },
         ];
       case "financial":
         return [
-          { label: "Accounts Receivable (Khata)", value: `₹${totalPending.toLocaleString("en-IN")}`, sub: `Across ${customersList.length || 42} credit customers`, change: "Due within 30 days", positive: false, icon: CreditCard },
-          { label: "Accounts Payable", value: `₹${(totalCost * 0.28).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`, sub: "Supplier invoices pending", change: "Due on 15th prox", positive: true, icon: Building2 },
-          { label: "Realized Liquid Inflow", value: `₹${totalCollected.toLocaleString("en-IN")}`, sub: "Bank & UPI cash deposits", change: "+18.2% vs last month", positive: true, icon: Wallet },
-          { label: "Net Liquid Working Capital", value: `₹${(totalCollected - (totalCost * 0.4)).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`, sub: "Available cash reserves", change: "Strong liquidity", positive: true, icon: ShieldCheck },
+          { label: "Accounts Receivable (Khata)", value: `â‚¹${totalPending.toLocaleString("en-IN")}`, sub: `Across ${customersList.length || 42} credit customers`, change: "Due within 30 days", positive: false, icon: CreditCard },
+          { label: "Accounts Payable", value: `â‚¹${(totalCost * 0.28).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`, sub: "Supplier invoices pending", change: "Due on 15th prox", positive: true, icon: Building2 },
+          { label: "Realized Liquid Inflow", value: `â‚¹${totalCollected.toLocaleString("en-IN")}`, sub: "Bank & UPI cash deposits", change: "+18.2% vs last month", positive: true, icon: Wallet },
+          { label: "Net Liquid Working Capital", value: `â‚¹${(totalCollected - (totalCost * 0.4)).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`, sub: "Available cash reserves", change: "Strong liquidity", positive: true, icon: ShieldCheck },
         ];
       case "gst":
         return [
-          { label: "Total Output GST", value: `₹${outputGst.toLocaleString("en-IN")}`, sub: "Collected from outward sales", change: "Matched with invoices", positive: true, icon: Scale },
-          { label: "Input Tax Credit (ITC)", value: `₹${itcAmount.toLocaleString("en-IN")}`, sub: "From 38 verified vendor bills", change: "2B Reconciled 98.4%", positive: true, icon: ShieldCheck },
-          { label: "Net GST Payable", value: `₹${netGstPayable.toLocaleString("en-IN")}`, sub: "Output GST minus eligible ITC", change: "Due on 20th", positive: false, icon: Percent },
+          { label: "Total Output GST", value: `â‚¹${outputGst.toLocaleString("en-IN")}`, sub: "Collected from outward sales", change: "Matched with invoices", positive: true, icon: Scale },
+          { label: "Input Tax Credit (ITC)", value: `â‚¹${itcAmount.toLocaleString("en-IN")}`, sub: "From 38 verified vendor bills", change: "2B Reconciled 98.4%", positive: true, icon: ShieldCheck },
+          { label: "Net GST Payable", value: `â‚¹${netGstPayable.toLocaleString("en-IN")}`, sub: "Output GST minus eligible ITC", change: "Due on 20th", positive: false, icon: Percent },
           { label: "Statutory GSTR Status", value: "Ready to File", sub: "GSTR-1 & 3B verified by system", change: "Audit Synced with CA", positive: true, icon: CheckCircle2 },
         ];
       case "inventory":
         return [
-          { label: "Total Catalog Valuation", value: `₹${inventoryValuation.toLocaleString("en-IN")}`, sub: "Current stock asset worth", change: "FIFO valuation", positive: true, icon: Boxes },
+          { label: "Total Catalog Valuation", value: `â‚¹${inventoryValuation.toLocaleString("en-IN")}`, sub: "Current stock asset worth", change: "FIFO valuation", positive: true, icon: Boxes },
           { label: "Active In-Stock SKUs", value: `${totalCatalogSkus - lowStockCount} SKUs`, sub: `Out of ${totalCatalogSkus} catalog items`, change: "High turnover velocity", positive: true, icon: ShoppingBag },
           { label: "Low-Stock Alerts", value: `${lowStockCount} Products`, sub: "Require immediate restocking", change: "Reorder triggered", positive: false, icon: AlertTriangle },
           { label: "Average Stock Turn Days", value: "18.4 Days", sub: "Fast-moving retail items", change: "-2.3 days cycle", positive: true, icon: Clock },
@@ -556,7 +556,7 @@ export default function Reports() {
         return [
           { label: "Total Tax Invoices", value: `${totalInvoices}`, sub: "Completed sales transactions", change: "100% digitally recorded", positive: true, icon: Receipt },
           { label: "Purchase Bills Recorded", value: `${purchasesList.length || 38}`, sub: "Inward stock deliveries", change: "All GRNs confirmed", positive: true, icon: ShoppingBag },
-          { label: "Sales Returns / Credit Notes", value: "3 Notes", sub: "₹4,250 refunded / adjusted", change: "0.3% return rate", positive: true, icon: RotateCcw },
+          { label: "Sales Returns / Credit Notes", value: "3 Notes", sub: "â‚¹4,250 refunded / adjusted", change: "0.3% return rate", positive: true, icon: RotateCcw },
           { label: "Cancelled / Void Invoices", value: "0 Invoices", sub: "Clean audit log", change: "Zero discrepancies", positive: true, icon: CheckCircle2 },
         ];
       default:
@@ -639,10 +639,10 @@ export default function Reports() {
 
     if (activeCategory === "gst") {
       return [
-        { id: "gst-1", col1: "18% Standard GST Slab", col2: "Outward Tax", col3: "Taxable: ₹6,80,000", col4: "CGST 9% + SGST 9%", col5: "RECONCILED", col6: 122400, col7: 802400 },
-        { id: "gst-2", col1: "12% Intermediate Slab", col2: "Outward Tax", col3: "Taxable: ₹3,45,000", col4: "CGST 6% + SGST 6%", col5: "RECONCILED", col6: 41400, col7: 386400 },
-        { id: "gst-3", col1: "5% Essential Goods Slab", col2: "Outward Tax", col3: "Taxable: ₹1,85,000", col4: "CGST 2.5% + SGST 2.5%", col5: "RECONCILED", col6: 9250, col7: 194250 },
-        { id: "gst-4", col1: "0% Nil-Rated / Exempt Goods", col2: "Exempt", col3: "Turnover: ₹35,850", col4: "No Tax Applicable", col5: "EXEMPT", col6: 0, col7: 35850 },
+        { id: "gst-1", col1: "18% Standard GST Slab", col2: "Outward Tax", col3: "Taxable: â‚¹6,80,000", col4: "CGST 9% + SGST 9%", col5: "RECONCILED", col6: 122400, col7: 802400 },
+        { id: "gst-2", col1: "12% Intermediate Slab", col2: "Outward Tax", col3: "Taxable: â‚¹3,45,000", col4: "CGST 6% + SGST 6%", col5: "RECONCILED", col6: 41400, col7: 386400 },
+        { id: "gst-3", col1: "5% Essential Goods Slab", col2: "Outward Tax", col3: "Taxable: â‚¹1,85,000", col4: "CGST 2.5% + SGST 2.5%", col5: "RECONCILED", col6: 9250, col7: 194250 },
+        { id: "gst-4", col1: "0% Nil-Rated / Exempt Goods", col2: "Exempt", col3: "Turnover: â‚¹35,850", col4: "No Tax Applicable", col5: "EXEMPT", col6: 0, col7: 35850 },
         { id: "gst-5", col1: "ITC from Raw Spice PO #442", col2: "Input Credit", col3: "Kaveri Agro Traders", col4: "GSTR-2B Matched", col5: "ITC AVAILABLE", col6: 14500, col7: 96000 },
         { id: "gst-6", col1: "ITC from FMCG Staples PO #418", col2: "Input Credit", col3: "ITC Agrotech", col4: "GSTR-2B Matched", col5: "ITC AVAILABLE", col6: 24100, col7: 158000 },
       ];
@@ -727,27 +727,27 @@ export default function Reports() {
       [],
       ["--- EXECUTIVE METRICS SUMMARY ---"],
       ["Metric", "Value"],
-      ["Total Gross Revenue", `₹${totalRevenue.toLocaleString("en-IN")}`],
+      ["Total Gross Revenue", `â‚¹${totalRevenue.toLocaleString("en-IN")}`],
       ["Total Invoices Generated", totalInvoices],
-      ["Average Order Value (AOV)", `₹${averageOrderValue.toLocaleString("en-IN")}`],
-      ["Estimated Net Profit", `₹${calculatedNetProfit.toLocaleString("en-IN")}`],
+      ["Average Order Value (AOV)", `â‚¹${averageOrderValue.toLocaleString("en-IN")}`],
+      ["Estimated Net Profit", `â‚¹${calculatedNetProfit.toLocaleString("en-IN")}`],
       ["Estimated Profit Margin", `${grossMargin}%`],
-      ["Total Taxes / GST Output", `₹${totalTaxes.toLocaleString("en-IN")}`],
-      ["Input Tax Credit (ITC)", `₹${itcAmount.toLocaleString("en-IN")}`],
-      ["Net GST Payable", `₹${netGstPayable.toLocaleString("en-IN")}`],
-      ["Receivables (Pending)", `₹${totalPending.toLocaleString("en-IN")}`],
-      ["Inventory Asset Valuation", `₹${inventoryValuation.toLocaleString("en-IN")}`],
+      ["Total Taxes / GST Output", `â‚¹${totalTaxes.toLocaleString("en-IN")}`],
+      ["Input Tax Credit (ITC)", `â‚¹${itcAmount.toLocaleString("en-IN")}`],
+      ["Net GST Payable", `â‚¹${netGstPayable.toLocaleString("en-IN")}`],
+      ["Receivables (Pending)", `â‚¹${totalPending.toLocaleString("en-IN")}`],
+      ["Inventory Asset Valuation", `â‚¹${inventoryValuation.toLocaleString("en-IN")}`],
       [],
       ["--- DETAILED AUDIT DATA TABLE ---"],
     ];
 
     if (activeCategory === "inventory") {
-      rows.push(["Product Name", "Category", "SKU Code", "Available Stock", "Stock Status", "Unit Cost (₹)", "Valuation (₹)"]);
+      rows.push(["Product Name", "Category", "SKU Code", "Available Stock", "Stock Status", "Unit Cost (â‚¹)", "Valuation (â‚¹)"]);
       filteredTableRows.forEach((r) => {
         rows.push([`"${r.col1}"`, `"${r.col2}"`, `"${r.col3}"`, `"${r.col4}"`, r.col5, r.col6, r.col7]);
       });
     } else {
-      rows.push(["Reference / Name", "Date / Sub-Type", "Party / Category", "Method / Terms", "Status", "Tax / Unit Amt (₹)", "Total Amount (₹)"]);
+      rows.push(["Reference / Name", "Date / Sub-Type", "Party / Category", "Method / Terms", "Status", "Tax / Unit Amt (â‚¹)", "Total Amount (â‚¹)"]);
       filteredTableRows.forEach((r) => {
         rows.push([`"${r.col1}"`, `"${r.col2}"`, `"${r.col3}"`, `"${r.col4}"`, r.col5, r.col6, r.col7]);
       });
@@ -834,24 +834,24 @@ export default function Reports() {
   };
 
   return (
-    <div className="w-full max-w-full text-[#111318] space-y-6 font-sans antialiased selection:bg-[#5BF07B] selection:text-[#0E2A16] min-w-0 pb-12">
-      {/* ═════════════════════════════════════════════════════════════════
+    <div className="w-full max-w-full text-[var(--black)] space-y-6 font-sans antialiased selection:bg-[var(--green-600)] selection:text-[var(--green-800)] min-w-0 pb-12">
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PAGE HEADER: BREADCRUMBS, TITLE, ACTIONS & PRESETS
-      ═════════════════════════════════════════════════════════════════ */}
-      <section className="bg-[#F6F6F8] rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] p-4 sm:p-6 lg:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-5 min-w-0">
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      <section className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-5 min-w-0">
         {/* Breadcrumb if inside category drill-down */}
         {activeCategory && (
-          <div className="flex items-center gap-2 text-xs font-medium text-[#7C7F8A]">
+          <div className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
             <button
               type="button"
               onClick={handleBackToHub}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC] font-bold shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)] font-bold shadow-xs transition cursor-pointer"
             >
               <ArrowLeft size={13} />
               <span>Back to Report Categories</span>
             </button>
             <span>/</span>
-            <span className="font-bold text-[#111318]">{currentCategoryObj?.name}</span>
+            <span className="font-bold text-[var(--black)]">{currentCategoryObj?.name}</span>
             {activeSubReport && (
               <>
                 <span>/</span>
@@ -867,20 +867,20 @@ export default function Reports() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-[#111318] border border-[#E7E8EC] shadow-xs">
-                <BarChart3 size={13} className="text-[#111318]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-[var(--black)] border border-[var(--border)] shadow-xs">
+                <BarChart3 size={13} className="text-[var(--black)]" />
                 <span>BILZET Enterprise Analytics</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#DFFFE6] text-[#0E2A16] border border-[#5BF07B]/40 shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-[#5BF07B] animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[var(--green-100)] text-[var(--green-800)] border border-[var(--green-600)]/30 shadow-xs">
+                <span className="w-2 h-2 rounded-full bg-[var(--green-600)] animate-pulse" />
                 <span>Period: {dateRange.displayPeriod}</span>
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111318] tracking-tight font-['Manrope',sans-serif]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--black)] tracking-tight tabular-nums">
               {activeCategory ? currentCategoryObj?.name : "Reports & Analytics"}
             </h1>
-            <p className="text-xs sm:text-sm text-[#7C7F8A] font-medium max-w-2xl">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-medium max-w-2xl">
               {activeCategory
                 ? currentCategoryObj?.description
                 : "Choose a category to explore detailed business reports, financial statements, statutory GST schedules, and ledger audits."}
@@ -935,13 +935,13 @@ export default function Reports() {
         </div>
 
         {/* Date Filter Presets Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E7E8EC]">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#7C7F8A]">
-            <Filter size={14} className="text-[#111318]" />
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)]">
+            <Filter size={14} className="text-[var(--black)]" />
             <span>Date Range:</span>
           </div>
 
-          <div className="inline-flex p-1 rounded-full bg-white border border-[#E7E8EC] shadow-xs max-w-full overflow-x-auto scrollbar-none">
+          <div className="inline-flex p-1 rounded-full bg-white border border-[var(--border)] shadow-xs max-w-full overflow-x-auto scrollbar-none">
             {DATE_PRESETS.map((preset) => (
               <button
                 key={preset.key}
@@ -949,8 +949,8 @@ export default function Reports() {
                 onClick={() => setSelectedPreset(preset.key)}
                 className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   selectedPreset === preset.key
-                    ? "bg-[#12151C] text-white shadow-xs"
-                    : "text-[#7C7F8A] hover:text-[#111318] hover:bg-[#F6F6F8]"
+                    ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                    : "text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--white)]"
                 }`}
               >
                 {preset.label}
@@ -961,26 +961,26 @@ export default function Reports() {
 
         {/* Custom Range Picker row if active */}
         {selectedPreset === "CUSTOM" && (
-          <div className="pt-3 border-t border-[#E7E8EC] flex flex-wrap items-center gap-3">
+          <div className="pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-[#7C7F8A] font-medium">From:</span>
+              <span className="text-[var(--text-secondary)] font-medium">From:</span>
               <input
                 type="date"
                 value={customStartDate}
                 onChange={(e) => setCustomStartDate(e.target.value)}
-                className="px-3 py-1 text-xs bg-white border border-[#E7E8EC] rounded-full text-[#111318] focus:outline-none focus:border-[#111318] shadow-xs"
+                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--black)] focus:outline-none focus:border-[#111318] shadow-xs"
               />
             </div>
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-[#7C7F8A] font-medium">To:</span>
+              <span className="text-[var(--text-secondary)] font-medium">To:</span>
               <input
                 type="date"
                 value={customEndDate}
                 onChange={(e) => setCustomEndDate(e.target.value)}
-                className="px-3 py-1 text-xs bg-white border border-[#E7E8EC] rounded-full text-[#111318] focus:outline-none focus:border-[#111318] shadow-xs"
+                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--black)] focus:outline-none focus:border-[#111318] shadow-xs"
               />
             </div>
-            <span className="text-[11px] text-[#7C7F8A] italic">
+            <span className="text-[11px] text-[var(--text-secondary)] italic">
               Showing records from {dateRange.displayPeriod}
             </span>
           </div>
@@ -988,15 +988,15 @@ export default function Reports() {
 
         {/* Global Category Search Input (Only shown on hub view) */}
         {!activeCategory && (
-          <div className="pt-2 border-t border-[#E7E8EC]">
+          <div className="pt-2 border-t border-[var(--border)]">
             <div className="relative w-full max-w-md">
-              <Search size={15} className="absolute left-3.5 top-2.5 text-[#7C7F8A]" />
+              <Search size={15} className="absolute left-3.5 top-2.5 text-[var(--text-secondary)]" />
               <input
                 type="text"
                 value={categorySearchQuery}
                 onChange={(e) => setCategorySearchQuery(e.target.value)}
                 placeholder="Search report categories or sub-reports..."
-                className="w-full pl-9 pr-4 py-2 text-xs rounded-full bg-white border border-[#E7E8EC] focus:outline-none focus:border-[#111318] text-[#111318] shadow-xs"
+                className="w-full pl-9 pr-4 py-2 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)] shadow-xs"
               />
             </div>
           </div>
@@ -1008,29 +1008,29 @@ export default function Reports() {
         <div
           className={`p-3.5 rounded-[18px] text-xs font-semibold flex items-center gap-2.5 shadow-xs border ${
             pdfFeedback.type === "success"
-              ? "bg-[#DFFFE6] text-[#0E2A16] border-[#5BF07B]/40"
-              : "bg-[#FBD3D3] text-[#E5484D] border-[#E5484D]/30"
+              ? "bg-[var(--green-100)] text-[var(--green-800)] border-[var(--green-600)]/30"
+              : "bg-[var(--red-50)] text-[var(--red-600)] border-[#E5484D]/30"
           }`}
         >
           {pdfFeedback.type === "success" ? (
-            <CheckCircle2 size={16} className="text-[#0E2A16] shrink-0" />
+            <CheckCircle2 size={16} className="text-[var(--green-800)] shrink-0" />
           ) : (
-            <AlertCircle size={16} className="text-[#E5484D] shrink-0" />
+            <AlertCircle size={16} className="text-[var(--red-600)] shrink-0" />
           )}
           <span>{pdfFeedback.message}</span>
         </div>
       )}
 
-      {/* ═════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           VIEW 1: SIX CORE REPORT CATEGORIES (HUB VIEW)
-      ═════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {!activeCategory && (
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base sm:text-lg font-bold text-[#111318] font-['Manrope',sans-serif]">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--black)] tabular-nums">
               Report Categories
             </h2>
-            <span className="text-xs font-semibold text-[#7C7F8A]">
+            <span className="text-xs font-semibold text-[var(--text-secondary)]">
               Showing {filteredCategories.length} Categories
             </span>
           </div>
@@ -1042,72 +1042,72 @@ export default function Reports() {
                 <div
                   key={cat.id}
                   onClick={() => handleOpenCategory(cat.id)}
-                  className="bg-[#F6F6F8] rounded-[24px] sm:rounded-[28px] border border-[#E7E8EC] p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_14px_38px_rgba(0,0,0,0.09)] transition-all flex flex-col justify-between space-y-5 cursor-pointer group hover:border-[#111318]"
+                  className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6  hover: transition-all flex flex-col justify-between space-y-5 cursor-pointer group hover:border-[#111318]"
                 >
                   <div className="space-y-4">
                     {/* Header: Icon, Category Name, Sub-report badge */}
                     <div className="flex items-start justify-between gap-3">
-                      <div className="w-12 h-12 rounded-full bg-white text-[#111318] border border-[#E7E8EC] flex items-center justify-center font-bold shadow-xs group-hover:bg-[#12151C] group-hover:text-[#5BF07B] transition-colors">
+                      <div className="w-12 h-12 rounded-full bg-white text-[var(--black)] border border-[var(--border)] flex items-center justify-center font-bold shadow-xs group-hover:bg-[var(--green-700)] group-hover:text-[var(--green-600)] transition-colors">
                         <Icon size={22} />
                       </div>
-                      <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white text-[#111318] border border-[#E7E8EC] shadow-xs">
+                      <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white text-[var(--black)] border border-[var(--border)] shadow-xs">
                         {cat.badge}
                       </span>
                     </div>
 
                     <div className="space-y-1">
-                      <h3 className="text-lg font-bold text-[#111318] font-['Manrope',sans-serif] group-hover:text-[#1A5CFF] transition-colors flex items-center justify-between">
+                      <h3 className="text-lg font-bold text-[var(--black)] tabular-nums group-hover:text-[#1A5CFF] transition-colors flex items-center justify-between">
                         <span>{cat.name}</span>
-                        <ArrowUpRight size={18} className="text-[#7C7F8A] group-hover:text-[#1A5CFF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight size={18} className="text-[var(--text-secondary)] group-hover:text-[#1A5CFF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </h3>
-                      <p className="text-xs text-[#7C7F8A] leading-relaxed">
+                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                         {cat.description}
                       </p>
                     </div>
 
                     {/* Summary Metric Preview Strip */}
-                    <div className="p-3 rounded-[18px] bg-white border border-[#E7E8EC] text-xs">
+                    <div className="p-3 rounded-[18px] bg-white border border-[var(--border)] text-xs">
                       {cat.id === "sales" && (
                         <div className="flex items-center justify-between">
-                          <span className="text-[#7C7F8A]">Turnover:</span>
-                          <span className="font-bold text-[#111318]">₹{totalRevenue.toLocaleString("en-IN")}</span>
+                          <span className="text-[var(--text-secondary)]">Turnover:</span>
+                          <span className="font-bold text-[var(--black)]">â‚¹{totalRevenue.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "profit_loss" && (
                         <div className="flex items-center justify-between">
-                          <span className="text-[#7C7F8A]">Net Margin:</span>
-                          <span className="font-bold text-[#0E2A16] bg-[#DFFFE6] px-2 py-0.5 rounded-full">{grossMargin}% Yield</span>
+                          <span className="text-[var(--text-secondary)]">Net Margin:</span>
+                          <span className="font-bold text-[var(--green-800)] bg-[var(--green-100)] px-2 py-0.5 rounded-full">{grossMargin}% Yield</span>
                         </div>
                       )}
                       {cat.id === "financial" && (
                         <div className="flex items-center justify-between">
-                          <span className="text-[#7C7F8A]">Receivables:</span>
-                          <span className="font-bold text-[#E5484D]">₹{totalPending.toLocaleString("en-IN")}</span>
+                          <span className="text-[var(--text-secondary)]">Receivables:</span>
+                          <span className="font-bold text-[var(--red-600)]">â‚¹{totalPending.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "gst" && (
                         <div className="flex items-center justify-between">
-                          <span className="text-[#7C7F8A]">Net GST Due:</span>
-                          <span className="font-bold text-[#111318]">₹{netGstPayable.toLocaleString("en-IN")}</span>
+                          <span className="text-[var(--text-secondary)]">Net GST Due:</span>
+                          <span className="font-bold text-[var(--black)]">â‚¹{netGstPayable.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "inventory" && (
                         <div className="flex items-center justify-between">
-                          <span className="text-[#7C7F8A]">Valuation:</span>
-                          <span className="font-bold text-[#111318]">₹{inventoryValuation.toLocaleString("en-IN")}</span>
+                          <span className="text-[var(--text-secondary)]">Valuation:</span>
+                          <span className="font-bold text-[var(--black)]">â‚¹{inventoryValuation.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {cat.id === "transactions" && (
                         <div className="flex items-center justify-between">
-                          <span className="text-[#7C7F8A]">Audit Entries:</span>
-                          <span className="font-bold text-[#111318]">{totalInvoices + (purchasesList.length || 38)} Records</span>
+                          <span className="text-[var(--text-secondary)]">Audit Entries:</span>
+                          <span className="font-bold text-[var(--black)]">{totalInvoices + (purchasesList.length || 38)} Records</span>
                         </div>
                       )}
                     </div>
 
                     {/* Sub-Reports Badges List */}
                     <div className="space-y-1.5">
-                      <span className="text-[10px] font-bold text-[#7C7F8A] uppercase tracking-wider block">
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block">
                         Included Sub-Reports:
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -1119,7 +1119,7 @@ export default function Reports() {
                               e.stopPropagation();
                               handleOpenCategory(cat.id, sub.id);
                             }}
-                            className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white hover:bg-[#12151C] hover:text-white text-[#7C7F8A] border border-[#E7E8EC] transition cursor-pointer shadow-xs"
+                            className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white hover:bg-[var(--green-700)] hover:text-white text-[var(--text-secondary)] border border-[var(--border)] transition cursor-pointer shadow-xs"
                           >
                             {sub.name}
                           </button>
@@ -1128,9 +1128,9 @@ export default function Reports() {
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E7E8EC] flex items-center justify-between text-xs font-bold text-[#111318] group-hover:text-[#1A5CFF]">
+                  <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--black)] group-hover:text-[#1A5CFF]">
                     <span>Open Category Suite</span>
-                    <span>→</span>
+                    <span>â†’</span>
                   </div>
                 </div>
               );
@@ -1139,9 +1139,9 @@ export default function Reports() {
         </section>
       )}
 
-      {/* ═════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           VIEW 2: DEDICATED CATEGORY DRILL-DOWN REPORT VIEW
-      ═════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {activeCategory && (
         <section className="space-y-6">
           {/* 4 Category Summary KPI Cards */}
@@ -1151,19 +1151,19 @@ export default function Reports() {
               return (
                 <div
                   key={idx}
-                  className="bg-[#F6F6F8] rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 border border-[#E7E8EC] shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_14px_38px_rgba(0,0,0,0.09)] transition-all space-y-4 relative overflow-hidden group"
+                  className="bg-[var(--white)] rounded-[var(--radius-panel)] p-5 sm:p-6 border border-[var(--border)]  hover: transition-all space-y-4 relative overflow-hidden group"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#111318] flex items-center justify-center font-bold border border-[#E7E8EC] shadow-xs">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[var(--black)] flex items-center justify-center font-bold border border-[var(--border)] shadow-xs">
                       <Icon size={20} />
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <p className="text-xs font-bold text-[#7C7F8A] uppercase tracking-wider">
+                    <p className="text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                       {kpi.label}
                     </p>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111318] font-['Manrope',sans-serif] tracking-tight">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--black)] tabular-nums tracking-tight">
                       {kpi.value}
                     </h3>
                   </div>
@@ -1173,7 +1173,7 @@ export default function Reports() {
           </div>
 
           {/* Sub-Report Tabs Bar */}
-          <div className="bg-[#F6F6F8] rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] p-3 sm:p-4 shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex items-center gap-2 overflow-x-auto scrollbar-none">
+          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-3 sm:p-4  flex items-center gap-2 overflow-x-auto scrollbar-none">
             {currentCategoryObj?.subReports.map((sub) => {
               const isSelected = activeSubReport === sub.id;
               return (
@@ -1186,8 +1186,8 @@ export default function Reports() {
                   }}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap shadow-xs ${
                     isSelected
-                      ? "bg-[#12151C] text-white shadow-xs"
-                      : "bg-white text-[#7C7F8A] hover:text-[#111318] hover:bg-[#FAFAFB] border border-[#E7E8EC]"
+                      ? "bg-[var(--green-700)] text-[var(--white)] shadow-xs"
+                      : "bg-white text-[var(--text-secondary)] hover:text-[var(--black)] hover:bg-[var(--surface-soft)] border border-[var(--border)]"
                   }`}
                 >
                   {sub.name}
@@ -1197,18 +1197,18 @@ export default function Reports() {
           </div>
 
           {/* Interactive Category Chart */}
-          <div className="bg-[#F6F6F8] rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] p-4 sm:p-6 lg:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-6 min-w-0">
+          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-lg sm:text-xl font-bold text-[#111318] font-['Manrope',sans-serif]">
+                  <h2 className="text-lg sm:text-xl font-bold text-[var(--black)] tabular-nums">
                     {currentCategoryObj?.name} Analytics Visualization
                   </h2>
-                  <span className="px-3 py-0.5 rounded-full text-[10px] font-bold bg-white text-[#111318] border border-[#E7E8EC]">
+                  <span className="px-3 py-0.5 rounded-full text-[10px] font-bold bg-white text-[var(--black)] border border-[var(--border)]">
                     Live Synced
                   </span>
                 </div>
-                <p className="text-xs text-[#7C7F8A]">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Statistical trends and metrics for {dateRange.displayPeriod}
                 </p>
               </div>
@@ -1217,7 +1217,7 @@ export default function Reports() {
             <div className="h-72 sm:h-80 w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={trendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E7E8EC" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7E5" />
                   <XAxis
                     dataKey="time"
                     axisLine={false}
@@ -1228,22 +1228,22 @@ export default function Reports() {
                     axisLine={false}
                     tickLine={false}
                     tick={{ fill: "#7C7F8A", fontSize: 11, fontWeight: 500 }}
-                    tickFormatter={(v) => `₹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
+                    tickFormatter={(v) => `â‚¹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
                   />
                   <Tooltip
                     content={({ active, payload, label }) => {
                       if (!active || !payload || !payload.length) return null;
                       return (
-                        <div className="bg-[#12151C] text-white rounded-[20px] p-3 shadow-xl border border-[#232733] text-xs space-y-1.5 min-w-[160px]">
+                        <div className="bg-[var(--green-700)] text-[var(--white)] rounded-[var(--radius-control)] p-3 shadow-xl border border-[#232733] text-xs space-y-1.5 min-w-[160px]">
                           <p className="font-bold text-white border-b border-white/10 pb-1">{label}</p>
                           {payload.map((entry, idx) => (
                             <div key={idx} className="flex items-center justify-between gap-3">
-                              <span className="flex items-center gap-1.5 text-[#A9ABB5]">
+                              <span className="flex items-center gap-1.5 text-[var(--text-muted)]">
                                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color }} />
                                 {entry.name.charAt(0).toUpperCase() + entry.name.slice(1)}
                               </span>
-                              <span className="font-bold font-mono text-[#5BF07B]">
-                                ₹{Number(entry.value).toLocaleString("en-IN")}
+                              <span className="font-bold font-mono text-[var(--green-600)]">
+                                â‚¹{Number(entry.value).toLocaleString("en-IN")}
                               </span>
                             </div>
                           ))}
@@ -1254,7 +1254,7 @@ export default function Reports() {
                   <Bar
                     dataKey="sales"
                     name="sales"
-                    fill="#5BF07B"
+                    fill="#16A34A"
                     radius={[6, 6, 0, 0]}
                     barSize={24}
                   />
@@ -1262,7 +1262,7 @@ export default function Reports() {
                     type="monotone"
                     dataKey="expenses"
                     name="expenses"
-                    stroke="#111318"
+                    stroke="#0A0A0A"
                     strokeWidth={2}
                     dot={{ r: 4, fill: "#111318", stroke: "#FFFFFF", strokeWidth: 2 }}
                   />
@@ -1270,7 +1270,7 @@ export default function Reports() {
                     type="monotone"
                     dataKey="profit"
                     name="profit"
-                    stroke="#10B981"
+                    stroke="#15803D"
                     strokeWidth={2}
                     dot={{ r: 4, fill: "#10B981", stroke: "#FFFFFF", strokeWidth: 2 }}
                   />
@@ -1280,20 +1280,20 @@ export default function Reports() {
           </div>
 
           {/* Detailed Data Table */}
-          <div className="bg-[#F6F6F8] rounded-[22px] sm:rounded-[28px] border border-[#E7E8EC] p-4 sm:p-6 lg:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-5 min-w-0">
+          <div className="bg-[var(--white)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-5 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <h3 className="text-base sm:text-lg font-bold text-[#111318] font-['Manrope',sans-serif]">
+                <h3 className="text-base sm:text-lg font-bold text-[var(--black)] tabular-nums">
                   Detailed Report Audit Table
                 </h3>
-                <p className="text-xs text-[#7C7F8A]">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Displaying {filteredTableRows.length} audited line items for {dateRange.displayPeriod}
                 </p>
               </div>
 
               {/* Table search filter */}
               <div className="relative w-full sm:w-64">
-                <Search size={14} className="absolute left-3.5 top-2.5 text-[#7C7F8A]" />
+                <Search size={14} className="absolute left-3.5 top-2.5 text-[var(--text-secondary)]" />
                 <input
                   type="text"
                   value={tableSearchQuery}
@@ -1302,18 +1302,18 @@ export default function Reports() {
                     setCurrentPage(1);
                   }}
                   placeholder="Filter records..."
-                  className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full bg-white border border-[#E7E8EC] focus:outline-none focus:border-[#111318] text-[#111318] shadow-xs"
+                  className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full bg-white border border-[var(--border)] focus:outline-none focus:border-[#111318] text-[var(--black)] shadow-xs"
                 />
               </div>
             </div>
 
             {/* Table */}
-            <div className="overflow-x-auto rounded-[20px] border border-[#E7E8EC] bg-white">
+            <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)] bg-white">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#FAFAFB] text-[#7C7F8A] font-bold uppercase tracking-wider text-[10px] border-b border-[#E7E8EC]">
+                <thead className="bg-[var(--surface-soft)] text-[var(--text-secondary)] font-bold uppercase tracking-wider text-[10px] border-b border-[var(--border)]">
                   <tr>
                     <th
-                      className="py-3 px-4 cursor-pointer hover:text-[#111318]"
+                      className="py-3 px-4 cursor-pointer hover:text-[var(--black)]"
                       onClick={() => {
                         setTableSortField("col1");
                         setTableSortAsc(!tableSortAsc);
@@ -1335,14 +1335,14 @@ export default function Reports() {
                     </th>
                     <th className="py-3 px-4">Status</th>
                     <th
-                      className="py-3 px-4 text-right cursor-pointer hover:text-[#111318]"
+                      className="py-3 px-4 text-right cursor-pointer hover:text-[var(--black)]"
                       onClick={() => {
                         setTableSortField("col7");
                         setTableSortAsc(!tableSortAsc);
                       }}
                     >
                       <div className="flex items-center justify-end gap-1">
-                        <span>{activeCategory === "inventory" ? "Valuation (₹)" : "Total Amount (₹)"}</span>
+                        <span>{activeCategory === "inventory" ? "Valuation (â‚¹)" : "Total Amount (â‚¹)"}</span>
                         <ArrowUpDown size={11} />
                       </div>
                     </th>
@@ -1351,38 +1351,38 @@ export default function Reports() {
                 <tbody className="divide-y divide-[#E7E8EC]">
                   {paginatedRows.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-10 text-center text-xs text-[#7C7F8A]">
+                      <td colSpan={6} className="py-10 text-center text-xs text-[var(--text-secondary)]">
                         <div className="flex flex-col items-center justify-center gap-1.5">
-                          <FileText size={20} className="text-[#A9ABB5]" />
-                          <p className="font-semibold text-[#111318]">No records match the active query</p>
-                          <p className="text-[11px] text-[#7C7F8A]">Try adjusting your search filter or date range.</p>
+                          <FileText size={20} className="text-[var(--text-muted)]" />
+                          <p className="font-semibold text-[var(--black)]">No records match the active query</p>
+                          <p className="text-[11px] text-[var(--text-secondary)]">Try adjusting your search filter or date range.</p>
                         </div>
                       </td>
                     </tr>
                   ) : (
                     paginatedRows.map((row) => (
-                      <tr key={row.id} className="hover:bg-[#FAFAFB] transition">
-                        <td className="py-3.5 px-4 font-bold text-[#111318]">
+                      <tr key={row.id} className="hover:bg-[var(--surface-soft)] transition">
+                        <td className="py-3.5 px-4 font-bold text-[var(--black)]">
                           {row.col1}
                         </td>
-                        <td className="py-3.5 px-4 text-[#7C7F8A]">{row.col2}</td>
-                        <td className="py-3.5 px-4 font-medium text-[#111318]">{row.col3}</td>
-                        <td className="py-3.5 px-4 text-[#7C7F8A]">{row.col4}</td>
+                        <td className="py-3.5 px-4 text-[var(--text-secondary)]">{row.col2}</td>
+                        <td className="py-3.5 px-4 font-medium text-[var(--black)]">{row.col3}</td>
+                        <td className="py-3.5 px-4 text-[var(--text-secondary)]">{row.col4}</td>
                         <td className="py-3.5 px-4">
                           <span
                             className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                               row.col5 === "PAID" || row.col5 === "SETTLED" || row.col5 === "IN STOCK" || row.col5 === "RECONCILED"
-                                ? "bg-[#DFFFE6] text-[#0E2A16]"
+                                ? "bg-[var(--green-100)] text-[var(--green-800)]"
                                 : row.col5 === "UNPAID" || row.col5 === "DUE" || row.col5 === "OVERDUE" || row.col5 === "LOW STOCK"
-                                ? "bg-[#FBD3D3] text-[#E5484D]"
-                                : "bg-[#FAFAFB] text-[#111318] border border-[#E7E8EC]"
+                                ? "bg-[var(--red-50)] text-[var(--red-600)]"
+                                : "bg-[var(--surface-soft)] text-[var(--black)] border border-[var(--border)]"
                             }`}
                           >
                             {row.col5}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono font-bold text-[#111318] text-sm">
-                          ₹{Number(row.col7 || 0).toLocaleString("en-IN")}
+                        <td className="py-3.5 px-4 text-right font-mono font-bold text-[var(--black)] text-sm">
+                          â‚¹{Number(row.col7 || 0).toLocaleString("en-IN")}
                         </td>
                       </tr>
                     ))
@@ -1394,7 +1394,7 @@ export default function Reports() {
             {/* Pagination Controls */}
             {totalPages > 1 && (
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 text-xs">
-                <span className="text-[#7C7F8A]">
+                <span className="text-[var(--text-secondary)]">
                   Showing {(currentPage - 1) * rowsPerPage + 1} to{" "}
                   {Math.min(currentPage * rowsPerPage, filteredTableRows.length)} of{" "}
                   {filteredTableRows.length} entries
@@ -1404,18 +1404,18 @@ export default function Reports() {
                     type="button"
                     disabled={currentPage <= 1}
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    className="p-1.5 rounded-full bg-white hover:bg-[#FAFAFB] border border-[#E7E8EC] disabled:opacity-40 cursor-pointer shadow-xs"
+                    className="p-1.5 rounded-full bg-white hover:bg-[var(--surface-soft)] border border-[var(--border)] disabled:opacity-40 cursor-pointer shadow-xs"
                   >
                     <ChevronLeft size={14} />
                   </button>
-                  <span className="px-3 py-1 rounded-full bg-white border border-[#E7E8EC] font-semibold text-[#111318] shadow-xs">
+                  <span className="px-3 py-1 rounded-full bg-white border border-[var(--border)] font-semibold text-[var(--black)] shadow-xs">
                     Page {currentPage} of {totalPages}
                   </span>
                   <button
                     type="button"
                     disabled={currentPage >= totalPages}
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                    className="p-1.5 rounded-full bg-white hover:bg-[#FAFAFB] border border-[#E7E8EC] disabled:opacity-40 cursor-pointer shadow-xs"
+                    className="p-1.5 rounded-full bg-white hover:bg-[var(--surface-soft)] border border-[var(--border)] disabled:opacity-40 cursor-pointer shadow-xs"
                   >
                     <ChevronRight size={14} />
                   </button>
