@@ -628,7 +628,7 @@ export default function Layout({ children }) {
           DESKTOP & TABLET SIDEBAR (Light Surface + Green Accent)
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <aside
-        className={`sidebar-dark h-full shrink-0 hidden md:flex flex-col transition-all duration-200 ease-in-out z-30 select-none bg-[var(--ink)] text-[var(--on-ink)] border-r border-[var(--ink-hover)] ${
+        className={`sidebar-dark h-full shrink-0 hidden md:flex flex-col transition-all duration-200 ease-in-out z-30 select-none bg-[var(--sidebar-bg)] text-[var(--on-ink)] border-r border-[var(--ink-hover)] ${
           sidebarOpen ? "w-[256px]" : "w-[68px]"
         }`}
       >
@@ -659,10 +659,10 @@ export default function Layout({ children }) {
               <div className="space-y-1.5">
                 <NavLink
                   to="/ca-portal/dashboard"
-                  className="w-full flex items-center justify-between px-3.5 py-2 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--slate-50)] transition-colors group"
+                  className="w-full flex items-center justify-between px-3.5 py-2 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--on-ink)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] transition-colors group"
                 >
                   <div className="flex items-center gap-2">
-                    <ShieldCheck size={16} className="text-[var(--ink)] shrink-0" />
+                    <ShieldCheck size={16} className="text-[var(--on-ink)] shrink-0" />
                     <span>CA Audit Suite</span>
                   </div>
                 </NavLink>
@@ -677,13 +677,13 @@ export default function Layout({ children }) {
             ) : (
               <NavLink
                 to="/billing"
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--slate-50)] transition-colors group"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--on-ink)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] transition-colors group"
               >
                 <div className="flex items-center gap-2">
-                  <Plus size={16} className="text-[var(--ink)] shrink-0" />
+                  <Plus size={16} className="text-[var(--on-ink)] shrink-0" />
                   <span>New Bill</span>
                 </div>
-                <span className="text-[10px] font-mono tracking-wide text-[var(--text-secondary)]">
+                <span className="text-[10px] font-mono tracking-wide text-[var(--on-ink)]/80">
                   F2
                 </span>
               </NavLink>
@@ -696,7 +696,7 @@ export default function Layout({ children }) {
                 <NavLink
                   to="/ca-portal/dashboard"
                   title="CA Audit Suite"
-                  className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--slate-50)] transition-colors"
+                  className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-ink)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] transition-colors"
                 >
                   <ShieldCheck size={18} />
                 </NavLink>
@@ -712,7 +712,7 @@ export default function Layout({ children }) {
               <NavLink
                 to="/billing"
                 title="New Bill (F2)"
-                className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--slate-50)] transition-colors"
+                className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-ink)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] transition-colors"
               >
                 <Plus size={18} />
               </NavLink>
@@ -736,14 +736,14 @@ export default function Layout({ children }) {
                     title={!sidebarOpen ? item.label : undefined}
                     className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs transition-colors duration-150 relative group ${
                       isActive
-                        ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                        ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--brand-green)]"
                         : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                     } ${!sidebarOpen ? "justify-center px-0 py-2.5 border-l-0" : ""}`}
                   >
                     <Icon
                       size={16}
                       className={`shrink-0 transition-colors duration-150 ${
-                        isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)] group-hover:text-[var(--on-ink)]"
+                        isActive ? "text-[var(--brand-green)]" : "text-[var(--on-ink-muted)] group-hover:text-[var(--on-ink)]"
                       }`}
                       strokeWidth={isActive ? 2.2 : 1.8}
                     />
@@ -766,14 +766,14 @@ export default function Layout({ children }) {
                     title={!sidebarOpen ? item.label : undefined}
                     className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs transition-colors duration-150 relative group ${
                       isActive
-                        ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                        ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--brand-green)]"
                         : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                     } ${!sidebarOpen ? "justify-center px-0 py-2.5 border-l-0" : ""}`}
                   >
                     <Icon
                       size={16}
                       className={`shrink-0 transition-colors duration-150 ${
-                        isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)] group-hover:text-[var(--on-ink)]"
+                        isActive ? "text-[var(--brand-green)]" : "text-[var(--on-ink-muted)] group-hover:text-[var(--on-ink)]"
                       }`}
                       strokeWidth={isActive ? 2.2 : 1.8}
                     />
@@ -828,14 +828,14 @@ export default function Layout({ children }) {
                             title={!sidebarOpen ? item.label : undefined}
                             className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs transition-colors duration-150 relative group ${
                               isActive
-                                ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                                ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--brand-green)]"
                                 : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                             } ${!sidebarOpen ? "justify-center px-0 py-2.5 border-l-0" : ""}`}
                           >
                             <Icon
                               size={16}
                               className={`shrink-0 transition-colors duration-150 ${
-                                isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)] group-hover:text-[var(--on-ink)]"
+                                isActive ? "text-[var(--brand-green)]" : "text-[var(--on-ink-muted)] group-hover:text-[var(--on-ink)]"
                               }`}
                               strokeWidth={isActive ? 2.2 : 1.8}
                             />
@@ -860,7 +860,7 @@ export default function Layout({ children }) {
                 className={({ isActive }) =>
                   `flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs transition-colors duration-150 ${
                     isActive || location.pathname === "/app-admin"
-                      ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                      ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--brand-green)]"
                       : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                   }`
                 }
@@ -909,7 +909,7 @@ export default function Layout({ children }) {
             onClick={() => setMobileDrawer(false)}
           />
           <div
-            className="sidebar-dark relative w-72 max-w-[85vw] h-full flex flex-col z-10 p-4 overflow-y-auto animate-in slide-in-from-left duration-200 shadow-[var(--shadow-overlay)] bg-[var(--ink)] text-[var(--on-ink)] border-r border-[var(--ink-hover)]"
+            className="sidebar-dark relative w-72 max-w-[85vw] h-full flex flex-col z-10 p-4 overflow-y-auto animate-in slide-in-from-left duration-200 shadow-[var(--shadow-overlay)] bg-[var(--sidebar-bg)] text-[var(--on-ink)] border-r border-[var(--ink-hover)]"
           >
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--ink-hover)]">
               <Logo variant="full" theme="dark" size="md" />
@@ -927,7 +927,7 @@ export default function Layout({ children }) {
                 <div className="space-y-1.5">
                   <div className="w-full flex items-center justify-between px-3 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--ink)] bg-[var(--paper)]">
                     <div className="flex items-center gap-2">
-                      <ShieldCheck size={16} className="text-[var(--ink)] shrink-0" />
+                      <ShieldCheck size={16} className="text-[var(--on-ink)] shrink-0" />
                       <span>CA Audit Suite</span>
                     </div>
                   </div>
@@ -965,13 +965,13 @@ export default function Layout({ children }) {
                         onClick={() => setMobileDrawer(false)}
                         className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs transition-colors ${
                           isActive
-                            ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                            ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--brand-green)]"
                             : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                         }`}
                       >
                         <Icon
                           size={16}
-                          className={isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)]"}
+                          className={isActive ? "text-[var(--brand-green)]" : "text-[var(--on-ink-muted)]"}
                           strokeWidth={isActive ? 2.2 : 1.8}
                         />
                         <span>{item.label}</span>
@@ -992,13 +992,13 @@ export default function Layout({ children }) {
                         onClick={() => setMobileDrawer(false)}
                         className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs transition-colors ${
                           isActive
-                            ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                            ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--brand-green)]"
                             : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                         }`}
                       >
                         <Icon
                           size={16}
-                          className={isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)]"}
+                          className={isActive ? "text-[var(--brand-green)]" : "text-[var(--on-ink-muted)]"}
                           strokeWidth={isActive ? 2.2 : 1.8}
                         />
                         <span>{item.label}</span>
@@ -1027,13 +1027,13 @@ export default function Layout({ children }) {
                           onClick={() => setMobileDrawer(false)}
                           className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs transition-colors ${
                             isActive
-                              ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                              ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--brand-green)]"
                               : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                           }`}
                         >
                           <Icon
                             size={16}
-                            className={isActive ? "text-[var(--on-ink)]" : "text-[var(--on-ink-muted)]"}
+                            className={isActive ? "text-[var(--brand-green)]" : "text-[var(--on-ink-muted)]"}
                             strokeWidth={isActive ? 2.2 : 1.8}
                           />
                           <span>{item.label}</span>
@@ -1064,7 +1064,7 @@ export default function Layout({ children }) {
                   className={({ isActive }) =>
                     `flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs transition-colors ${
                       isActive || location.pathname === "/app-admin"
-                        ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--on-ink)]"
+                        ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--brand-green)]"
                         : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
                     }`
                   }

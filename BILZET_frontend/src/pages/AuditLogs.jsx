@@ -91,7 +91,7 @@ export default function AuditLogs() {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
                 filterModule === m.id
                   ? "bg-white text-[var(--text-heading)] font-bold"
-                  : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
               {m.label}

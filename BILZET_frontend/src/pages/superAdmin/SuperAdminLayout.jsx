@@ -39,13 +39,13 @@ export default function SuperAdminLayout({ children }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#0A0A0A] flex flex-col font-['Plus_Jakarta_Sans']">
+    <div className="min-h-screen bg-[#F7F8F7] text-[#111111] flex flex-col font-['Plus_Jakarta_Sans']">
       {/* Top Super Admin Banner */}
-      <header className="h-16 bg-white border-b border-[#EEF2F4] px-6 flex items-center justify-between sticky top-0 z-40">
+      <header className="h-16 bg-white border-b border-[#EAF7F0] px-6 flex items-center justify-between sticky top-0 z-40">
         <div className="flex items-center gap-4">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#FAFAFA]"
+            className="md:hidden p-2 rounded-lg text-[#111111] hover:text-[#111111] hover:bg-[#F7F8F7]"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -53,7 +53,7 @@ export default function SuperAdminLayout({ children }) {
           {/* Logo */}
           <div className="flex items-center gap-3">
             <Logo variant="full" theme="light" size="sm" />
-            <span className="text-[10px] font-black tracking-widest uppercase text-[#0A0A0A]">
+            <span className="text-[10px] font-black tracking-widest uppercase text-[#111111]">
               SUPER ADMIN
             </span>
           </div>
@@ -61,14 +61,14 @@ export default function SuperAdminLayout({ children }) {
 
         {/* Status Indicator & Profile */}
         <div className="flex items-center gap-4">
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAFAFA] border border-[#EEF2F4] text-[#0A0A0A] text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-[#0A0A0A] animate-pulse" />
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F7F8F7] border border-[#EAF7F0] text-[#111111] text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#111111] animate-pulse" />
             Master Mode: Vickyms2app@gmail.com
           </div>
 
           <a
             href="/dashboard"
-            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[#FAFAFA] hover:bg-[#EEF2F4] text-xs font-bold text-[#0A0A0A] border border-[#EEF2F4] transition"
+            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[#F7F8F7] hover:bg-[#EAF7F0] text-xs font-bold text-[#111111] border border-[#EAF7F0] transition"
           >
             <ExternalLink size={13} />
             Regular Shop POS
@@ -77,7 +77,7 @@ export default function SuperAdminLayout({ children }) {
           <button
             onClick={handleLogout}
             title="Log Out"
-            className="p-2 rounded-[var(--radius-control)] text-[#0A0A0A] hover:text-[var(--ink)] hover:bg-[#EEF2F4] transition"
+            className="p-2 rounded-[var(--radius-control)] text-[#111111] hover:text-[var(--ink)] hover:bg-[#EAF7F0] transition"
           >
             <LogOut size={18} />
           </button>
@@ -88,7 +88,7 @@ export default function SuperAdminLayout({ children }) {
       <div className="flex-1 flex overflow-hidden">
         {/* Left Sidebar */}
         <aside
-          className={`fixed md:sticky top-16 h-[calc(100vh-4rem)] w-64 border-r border-[#EEF2F4] flex flex-col justify-between p-4 z-30 transition-transform duration-300 ${
+          className={`fixed md:sticky top-16 h-[calc(100vh-4rem)] w-64 border-r border-[#EAF7F0] flex flex-col justify-between p-4 z-30 transition-transform duration-300 ${
             mobileMenuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
           }`}
           style={{
@@ -97,7 +97,7 @@ export default function SuperAdminLayout({ children }) {
         >
           {/* Navigation Links */}
           <div className="space-y-1">
-            <div className="text-[11px] font-medium uppercase tracking-[0.25px] text-[#0A0A0A] px-2.5 py-1.5">
+            <div className="text-[11px] font-medium uppercase tracking-[0.25px] text-[#111111] px-2.5 py-1.5">
               Platform Controls
             </div>
             {adminNav.map((item) => {
@@ -114,11 +114,11 @@ export default function SuperAdminLayout({ children }) {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-[7px] text-[13px] font-normal sm:font-medium transition-[background-color,color] duration-180 ${
                     isActive
-                      ? "bg-[#EEF2F4] text-[#0A0A0A] font-medium"
-                      : "text-[#0A0A0A] hover:bg-[#EEF2F4]"
+                      ? "bg-[#EAF7F0] text-[#111111] font-medium"
+                      : "text-[#111111] hover:bg-[#EAF7F0]"
                   }`}
                 >
-                  <Icon size={15} className={isActive ? "text-[#0A0A0A]" : "text-[#0A0A0A]"} />
+                  <Icon size={15} className={isActive ? "text-[#111111]" : "text-[#111111]"} />
                   {item.label}
                 </NavLink>
               );
@@ -126,22 +126,22 @@ export default function SuperAdminLayout({ children }) {
           </div>
 
           {/* User info in sidebar bottom */}
-          <div className="pt-4 border-t border-[#EEF2F4] space-y-3">
-            <div className="p-3 rounded-[var(--radius-control)] bg-white/60 border border-[#EEF2F4]">
+          <div className="pt-4 border-t border-[#EAF7F0] space-y-3">
+            <div className="p-3 rounded-[var(--radius-control)] bg-white/60 border border-[#EAF7F0]">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-[#EEF2F4] grid place-items-center text-[#0A0A0A] border border-[#EEF2F4]">
-                  <Shield size={14} className="text-[#0A0A0A]" />
+                <div className="w-7 h-7 rounded-lg bg-[#EAF7F0] grid place-items-center text-[#111111] border border-[#EAF7F0]">
+                  <Shield size={14} className="text-[#111111]" />
                 </div>
                 <div className="overflow-hidden">
-                  <p className="text-xs font-bold text-[#0A0A0A] truncate">admin</p>
-                  <p className="text-[10px] text-[#71717A] truncate">Vickyms2app@gmail.com</p>
+                  <p className="text-xs font-bold text-[#111111] truncate">admin</p>
+                  <p className="text-[10px] text-[#737373] truncate">Vickyms2app@gmail.com</p>
                 </div>
               </div>
             </div>
 
             <button
               onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-[var(--radius-control)] text-xs font-semibold text-[var(--ink)] hover:bg-[#EEF2F4] border border-transparent transition"
+              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-[var(--radius-control)] text-xs font-semibold text-[var(--ink)] hover:bg-[#EAF7F0] border border-transparent transition"
             >
               <LogOut size={14} />
               Sign Out Master
@@ -150,7 +150,7 @@ export default function SuperAdminLayout({ children }) {
         </aside>
 
         {/* Content Area */}
-        <main className="flex-1 overflow-y-auto p-6 md:p-8 bg-[#FAFAFA]">
+        <main className="flex-1 overflow-y-auto p-6 md:p-8 bg-[#F7F8F7]">
           <div className="max-w-7xl mx-auto">{children}</div>
         </main>
       </div>

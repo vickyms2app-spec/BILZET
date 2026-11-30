@@ -541,14 +541,14 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
   // Predefined palette of soft, professional colors for deterministic avatar assignment
   const SUPPLIER_AVATAR_PALETTES = [
-    { bg: "var(--slate-50)", text: "#0A0A0A", border: "var(--slate-600)" }, // Mint
-    { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Purple
-    { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Teal
-    { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Green
-    { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Orange
-    { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Pink
-    { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Indigo
-    { bg: "#FAFAFA", text: "#0A0A0A", border: "#E4E4E7" }, // Rose
+    { bg: "var(--slate-50)", text: "#111111", border: "var(--slate-600)" }, // Mint
+    { bg: "#F7F8F7", text: "#111111", border: "#F7F8F7" }, // Purple
+    { bg: "#EAF7F0", text: "#111111", border: "#F7F8F7" }, // Teal
+    { bg: "#EAF7F0", text: "#111111", border: "#F7F8F7" }, // Green
+    { bg: "#EAF7F0", text: "#111111", border: "#F7F8F7" }, // Orange
+    { bg: "#F7F8F7", text: "#111111", border: "#F7F8F7" }, // Pink
+    { bg: "#F7F8F7", text: "#111111", border: "#F7F8F7" }, // Indigo
+    { bg: "#F7F8F7", text: "#111111", border: "#E7EAE8" }, // Rose
   ];
 
   const getSupplierAvatarPalette = (idOrName) => {
@@ -666,7 +666,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 border -[var(--ink)] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 border border-[var(--ink)] flex items-center justify-center shrink-0">
             <PageIcon size={20} strokeWidth={2} />
           </div>
           <div>
@@ -682,7 +682,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
         <button
           type="button"
           onClick={pageMeta.onAction}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-[13.5px] font-medium -[var(--ink)] hover:-[var(--ink)] text-white transition cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-[13.5px] font-medium bg-[var(--ink)] hover:bg-[var(--ink)] text-white transition cursor-pointer self-start sm:self-auto"
         >
           <Plus size={15} strokeWidth={2.5} className="text-[var(--text-heading)]" />
           <span>{pageMeta.actionLabel}</span>
@@ -696,8 +696,8 @@ export default function Purchases({ defaultTab = "invoices" }) {
           onClick={() => navigate("/purchases")}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
             activeTab === "invoices"
-              ? "-[var(--ink)] text-[var(--surface)]"
-              : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+              ? "bg-[var(--ink)] text-[var(--surface)]"
+              : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
           }`}
         >
           <ShoppingBag size={14} className={activeTab === "invoices" ? "text-[var(--text-heading)]" : ""} />
@@ -705,7 +705,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           <span
             className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
               activeTab === "invoices"
-                ? "-[var(--ink)] -[var(--slate-700)]"
+                ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
                 : "bg-white text-[var(--text-secondary)]"
             }`}
           >
@@ -718,8 +718,8 @@ export default function Purchases({ defaultTab = "invoices" }) {
           onClick={() => navigate("/purchases/orders")}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
             activeTab === "orders"
-              ? "-[var(--ink)] text-[var(--surface)]"
-              : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+              ? "bg-[var(--ink)] text-[var(--surface)]"
+              : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
           }`}
         >
           <ClipboardList size={14} className={activeTab === "orders" ? "text-[var(--text-heading)]" : ""} />
@@ -727,7 +727,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           <span
             className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
               activeTab === "orders"
-                ? "-[var(--ink)] -[var(--slate-700)]"
+                ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
                 : "bg-white text-[var(--text-secondary)]"
             }`}
           >
@@ -740,8 +740,8 @@ export default function Purchases({ defaultTab = "invoices" }) {
           onClick={() => navigate("/purchases/debit-notes")}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
             activeTab === "debitNotes"
-              ? "-[var(--ink)] text-[var(--surface)]"
-              : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+              ? "bg-[var(--ink)] text-[var(--surface)]"
+              : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
           }`}
         >
           <Receipt size={14} className={activeTab === "debitNotes" ? "text-[var(--text-heading)]" : ""} />
@@ -749,7 +749,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           <span
             className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
               activeTab === "debitNotes"
-                ? "-[var(--ink)] -[var(--slate-700)]"
+                ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
                 : "bg-white text-[var(--text-secondary)]"
             }`}
           >
@@ -763,12 +763,12 @@ export default function Purchases({ defaultTab = "invoices" }) {
         <div
           className={`p-3.5 rounded-[var(--radius-control)] text-xs font-medium flex items-center gap-2 ${
             message.type === "success"
-              ? "bg-[var(--slate-50)] border -[var(--ink)]/30 -[var(--slate-700)]"
-              : "bg-[var(--surface)] border border-[#0A0A0A]/40 text-[var(--text-heading)]"
+              ? "bg-[var(--slate-50)] border border-[var(--ink)]/30 text-[var(--brand-green-hover)]"
+              : "bg-[var(--surface)] border border-[#111111]/40 text-[var(--text-heading)]"
           }`}
         >
           {message.type === "success" ? (
-            <CheckCircle2 size={16} className="-[var(--slate-700)] shrink-0" />
+            <CheckCircle2 size={16} className="text-[var(--brand-green-hover)] shrink-0" />
           ) : (
             <AlertTriangle size={16} className="text-[var(--text-heading)] shrink-0" />
           )}
@@ -793,7 +793,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 setSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-9 pr-3 py-2 text-[13.5px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[#CBD5DC]/60"
+              className="w-full pl-9 pr-3 py-2 text-[13.5px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[#D1E7DC]/60"
             />
           </div>
 
@@ -805,7 +805,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 setDateFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3 py-2 text-[13.5px] border border-[var(--border)] rounded-[var(--radius-control)] bg-white text-[var(--text-heading)] outline-none focus:-[var(--ink)] cursor-pointer"
+              className="px-3 py-2 text-[13.5px] border border-[var(--border)] rounded-[var(--radius-control)] bg-white text-[var(--text-heading)] outline-none focus:border-[var(--ink)] cursor-pointer"
             >
               <option value="all">All Dates</option>
               <option value="today">Today</option>
@@ -963,7 +963,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                         {/* Status */}
                         <td className="py-3 px-4">
                           <span
-                            className={`inline-flex items-center text-[12px] font-semibold ${ status === "PAID" ? "text-[var(--text-heading)]" : status === "PARTIAL" ? "text-[#0A0A0A]" : "text-[var(--text-heading)]" }`}
+                            className={`inline-flex items-center text-[12px] font-semibold ${ status === "PAID" ? "text-[var(--text-heading)]" : status === "PARTIAL" ? "text-[#111111]" : "text-[var(--text-heading)]" }`}
                           >
                             {status}
                           </span>
@@ -991,18 +991,18 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
           {/* Pagination and Footer Text */}
           {filteredInvoices.length > 0 && (
-            <div className="px-4 py-3 border-t border-[#FAFAFA] bg-white flex flex-col sm:flex-row items-center justify-between gap-3 text-[12.5px] text-[#71717A]">
+            <div className="px-4 py-3 border-t border-[#F7F8F7] bg-white flex flex-col sm:flex-row items-center justify-between gap-3 text-[12.5px] text-[#737373]">
               <div>
                 Showing{" "}
-                <strong className="text-[#4A5D6B] font-semibold">
+                <strong className="text-[#16A36A] font-semibold">
                   {(currentPage - 1) * itemsPerPage + 1}
                 </strong>{" "}
                 to{" "}
-                <strong className="text-[#4A5D6B] font-semibold">
+                <strong className="text-[#16A36A] font-semibold">
                   {Math.min(currentPage * itemsPerPage, filteredInvoices.length)}
                 </strong>{" "}
                 of{" "}
-                <strong className="text-[#4A5D6B] font-semibold">
+                <strong className="text-[#16A36A] font-semibold">
                   {filteredInvoices.length}
                 </strong>{" "}
                 invoices
@@ -1013,12 +1013,12 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="px-3 py-1.5 text-[12.5px] font-medium border border-[#FAFAFA] rounded-lg bg-white text-[#4A5D6B] hover:bg-[#EEF2F4] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                  className="px-3 py-1.5 text-[12.5px] font-medium border border-[#F7F8F7] rounded-lg bg-white text-[#16A36A] hover:bg-[#EAF7F0] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                 >
                   Previous
                 </button>
 
-                <span className="px-2.5 py-1 text-[12.5px] font-medium text-[#4A5D6B]">
+                <span className="px-2.5 py-1 text-[12.5px] font-medium text-[#16A36A]">
                   {currentPage} / {totalPages}
                 </span>
 
@@ -1026,7 +1026,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1.5 text-[12.5px] font-medium border border-[#FAFAFA] rounded-lg bg-white text-[#4A5D6B] hover:bg-[#EEF2F4] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                  className="px-3 py-1.5 text-[12.5px] font-medium border border-[#F7F8F7] rounded-lg bg-white text-[#16A36A] hover:bg-[#EAF7F0] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                 >
                   Next
                 </button>
@@ -1115,7 +1115,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                       <td className="py-3 px-4 text-center">
                         <button
                           onClick={() => handleConvertPO(po)}
-                          className="px-2.5 py-1 text-xs font-semibold rounded-[var(--radius-control)] bg-[var(--slate-50)] -[var(--slate-700)] border -[var(--ink)]/30 hover:bg-[#FAFAFA] transition inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--brand-green-hover)] border border-[var(--ink)]/30 hover:bg-[#F7F8F7] transition inline-flex items-center gap-1 cursor-pointer"
                           title="Convert to Purchase Invoice"
                         >
                           <span>Convert to Bill</span>
@@ -1140,7 +1140,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             </div>
             <button
               onClick={() => setShowDebitModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold -[var(--ink)] text-[var(--surface)] hover:-[var(--ink)] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--ink)] text-[var(--surface)] hover:bg-[var(--ink)] transition cursor-pointer"
             >
               <Plus size={13} className="text-[var(--text-heading)]" />
               <span>Issue Debit Note</span>
@@ -1213,7 +1213,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="invoice-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Save &amp; Update Inventory</span>
@@ -1247,7 +1247,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   className={`px-2.5 py-1 rounded transition ${
                     invoiceSupplierMode === "existing"
                       ? "bg-[var(--slate-50)] text-[var(--text-heading)] font-bold"
-                      : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                   }`}
                 >
                   Select Existing
@@ -1258,7 +1258,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   className={`px-2.5 py-1 rounded transition ${
                     invoiceSupplierMode === "new"
                       ? "bg-[var(--slate-50)] text-[var(--text-heading)] font-bold"
-                      : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                   }`}
                 >
                   + Add New Supplier
@@ -1272,7 +1272,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   required={invoiceSupplierMode === "existing"}
                   value={invoiceForm.supplierId}
                   onChange={(e) => setInvoiceForm({ ...invoiceForm, supplierId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)] transition"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--border)] transition"
                 >
                   <option value="">Select Supplier from Directory</option>
                   {safeSuppliers.map((s) => (
@@ -1416,7 +1416,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 onChange={(e) =>
                   setInvoiceForm({ ...invoiceForm, invoiceNumber: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] font-mono text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)] transition"
+                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] font-mono text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--border)] transition"
               />
             </div>
 
@@ -1428,7 +1428,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 onChange={(e) =>
                   setInvoiceForm({ ...invoiceForm, invoiceDate: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)] transition"
+                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--border)] transition"
               />
             </div>
           </div>
@@ -1494,7 +1494,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                       <button
                         type="button"
                         onClick={() => removeInvoiceItem(idx)}
-                        className="text-[var(--text-muted)] hover:-[var(--slate-600)] p-1.5 rounded hover:bg-[var(--surface)] transition mt-4"
+                        className="text-[var(--text-muted)] hover:bg-[var(--slate-600)] p-1.5 rounded hover:bg-[var(--surface)] transition mt-4"
                         title="Remove row"
                       >
                         <Trash2 size={14} />
@@ -1595,7 +1595,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 onChange={(e) =>
                   setInvoiceForm({ ...invoiceForm, paymentStatus: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)] transition"
+                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--border)] transition"
               >
                 <option value="PAID">Fully Paid</option>
                 <option value="PARTIAL">Partially Paid</option>
@@ -1609,7 +1609,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 placeholder="e.g. Received at Central Warehouse"
                 value={invoiceForm.notes}
                 onChange={(e) => setInvoiceForm({ ...invoiceForm, notes: e.target.value })}
-                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)] transition"
+                className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--border)] transition"
               />
             </div>
           </div>
@@ -1640,7 +1640,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="order-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Generate PO</span>
@@ -1664,7 +1664,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   className={`px-2.5 py-1 rounded transition ${
                     orderSupplierMode === "existing"
                       ? "bg-[var(--slate-50)] text-[var(--text-heading)] font-bold"
-                      : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                   }`}
                 >
                   Select Existing
@@ -1675,7 +1675,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   className={`px-2.5 py-1 rounded transition ${
                     orderSupplierMode === "new"
                       ? "bg-[var(--slate-50)] text-[var(--text-heading)] font-bold"
-                      : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                   }`}
                 >
                   + Add New Supplier
@@ -1689,7 +1689,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                   required={orderSupplierMode === "existing"}
                   value={orderForm.supplierId}
                   onChange={(e) => setOrderForm({ ...orderForm, supplierId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)] transition"
+                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--border)] transition"
                 >
                   <option value="">Select Supplier from Directory</option>
                   {safeSuppliers.map((s) => (
@@ -1829,7 +1829,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               onChange={(e) =>
                 setOrderForm({ ...orderForm, expectedDelivery: e.target.value })
               }
-              className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)] transition"
+              className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--border)] transition"
             />
           </div>
 
@@ -1894,7 +1894,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                       <button
                         type="button"
                         onClick={() => removeOrderItem(idx)}
-                        className="text-[var(--text-muted)] hover:-[var(--slate-600)] p-1.5 rounded hover:bg-[var(--surface)] transition mt-4"
+                        className="text-[var(--text-muted)] hover:bg-[var(--slate-600)] p-1.5 rounded hover:bg-[var(--surface)] transition mt-4"
                         title="Remove row"
                       >
                         <Trash2 size={14} />
@@ -1994,7 +1994,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               placeholder="e.g. Deliver before 5 PM, fragile items included"
               value={orderForm.notes}
               onChange={(e) => setOrderForm({ ...orderForm, notes: e.target.value })}
-              className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:border-[var(--border)] transition"
+              className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--border)] transition"
             />
           </div>
         </form>
@@ -2009,7 +2009,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
         title="Issue Debit Note / Purchase Return"
         subtitle="Record returns or supplier credit claims"
         icon={ArrowDownLeft}
-        iconColor="text-[var(--text-heading)] bg-[var(--surface)] -[var(--ink)]"
+        iconColor="text-[var(--text-heading)] bg-[var(--surface)] bg-[var(--ink)]"
         maxWidth="max-w-md"
         footer={
           <>
@@ -2024,7 +2024,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="debit-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Issue Debit Note</span>
@@ -2041,7 +2041,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               required
               value={debitForm.purchaseId}
               onChange={(e) => setDebitForm({ ...debitForm, purchaseId: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)] transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)] transition"
             >
               <option value="">Select Invoice to debit</option>
               {safeInvoices.map((inv) => (
@@ -2064,7 +2064,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 placeholder="0.00"
                 value={debitForm.amount}
                 onChange={(e) => setDebitForm({ ...debitForm, amount: e.target.value })}
-                className="w-full pl-8 pr-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] font-semibold focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)] transition"
+                className="w-full pl-8 pr-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] font-semibold focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)] transition"
               />
             </div>
           </div>
@@ -2077,7 +2077,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               placeholder="e.g. Defective items, rate difference, or damaged in transit"
               value={debitForm.reason}
               onChange={(e) => setDebitForm({ ...debitForm, reason: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)] transition"
+              className="w-full px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)] transition"
             />
           </div>
         </form>

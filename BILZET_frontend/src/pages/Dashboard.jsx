@@ -673,7 +673,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => refreshAllData(true)}
-                className="px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-[var(--paper)] text-xs font-semibold transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-[var(--on-ink)] text-xs font-semibold transition-colors cursor-pointer"
               >
                 Apply Range
               </button>
@@ -689,7 +689,7 @@ export default function Dashboard() {
         {/* Card 1: Total Sales */}
         <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--ink)] border border-[var(--ink)]/20 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--light-green)] text-[var(--brand-green)] border border-[var(--border)] flex items-center justify-center">
               <TrendingUp size={18} />
             </div>
           </div>
@@ -752,7 +752,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => nav("/customers")}
-              className="font-semibold text-[var(--ink)] hover:underline cursor-pointer"
+              className="font-semibold text-[var(--brand-green)] hover:text-[var(--brand-green-hover)] hover:underline cursor-pointer"
             >
               View Khata →
             </button>
@@ -781,7 +781,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => nav("/inventory")}
-              className="font-semibold text-[var(--ink)] hover:underline cursor-pointer"
+              className="font-semibold text-[var(--brand-green)] hover:text-[var(--brand-green-hover)] hover:underline cursor-pointer"
             >
               Restock →
             </button>
@@ -846,15 +846,15 @@ export default function Dashboard() {
               {/* Legend Chips (Monochrome Pattern/Style) */}
               <div className="hidden sm:flex items-center gap-3 text-xs text-[var(--text-secondary)]">
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#0A0A0A]" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#16A36A]" />
                   Sales
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#CBD5DC] border border-[#0A0A0A]" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#111111]" />
                   Collections
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-3 border-t-2 border-dashed border-[#52525B]" />
+                  <span className="w-3 border-t-2 border-dashed border-[#737373]" />
                   Expenses
                 </span>
               </div>
@@ -867,21 +867,21 @@ export default function Dashboard() {
               <ComposedChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <pattern id="inkHatchDashboard" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                    <rect width="6" height="6" fill="#EEF2F4" />
-                    <line x1="0" y1="0" x2="0" y2="6" stroke="#0A0A0A" strokeWidth="1.5" />
+                    <rect width="6" height="6" fill="#EAF7F0" />
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="#111111" strokeWidth="1.5" />
                   </pattern>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E4E4E7" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E7EAE8" />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#71717A", fontSize: 11, fontWeight: 500 }}
+                  tick={{ fill: "#737373", fontSize: 11, fontWeight: 500 }}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#71717A", fontSize: 11, fontWeight: 500 }}
+                  tick={{ fill: "#737373", fontSize: 11, fontWeight: 500 }}
                   tickFormatter={(v) => `₹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
                 />
                 <Tooltip
@@ -894,8 +894,8 @@ export default function Dashboard() {
                           <div key={idx} className="flex items-center justify-between gap-3">
                             <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
                               <span
-                                className="w-2 h-2 rounded-sm border border-[#0A0A0A]"
-                                style={{ backgroundColor: entry.name === "sales" ? "#0A0A0A" : entry.name === "collections" ? "#CBD5DC" : "#4A5D6B" }}
+                                className="w-2 h-2 rounded-sm border border-[#111111]"
+                                style={{ backgroundColor: entry.name === "sales" ? "#16A36A" : entry.name === "collections" ? "#111111" : "#737373" }}
                               />
                               {entry.name === "sales" ? "Sales" : entry.name === "collections" ? "Collections" : "Expenses"}
                             </span>
@@ -912,7 +912,7 @@ export default function Dashboard() {
                   <Bar
                     dataKey="sales"
                     name="sales"
-                    fill="#0A0A0A"
+                    fill="#16A36A"
                     radius={[4, 4, 0, 0]}
                     barSize={dateRange === "year" ? 14 : 24}
                   />
@@ -921,8 +921,8 @@ export default function Dashboard() {
                   <Bar
                     dataKey="collections"
                     name="collections"
-                    fill="#CBD5DC"
-                    stroke="#4A5D6B"
+                    fill="#111111"
+                    stroke="#111111"
                     strokeWidth={1}
                     radius={[4, 4, 0, 0]}
                     barSize={dateRange === "year" ? 14 : 24}
@@ -933,10 +933,10 @@ export default function Dashboard() {
                     type="monotone"
                     dataKey="expenses"
                     name="expenses"
-                    stroke="#4A5D6B"
+                    stroke="#737373"
                     strokeWidth={2}
                     strokeDasharray="5 4"
-                    dot={{ r: 3.5, fill: "#4A5D6B", stroke: "#FFFFFF", strokeWidth: 2 }}
+                    dot={{ r: 3.5, fill: "#737373", stroke: "#FFFFFF", strokeWidth: 2 }}
                   />
                 )}
               </ComposedChart>
@@ -1162,7 +1162,7 @@ export default function Dashboard() {
             {/* GST Key Metrics Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* 1. Total GST Collected (Net) */}
-              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--ink)] text-[var(--paper)] border border-[#0A0A0A] space-y-1">
+              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--ink)] text-[var(--paper)] border border-[#111111] space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                   Total GST Collected
                 </span>
@@ -1342,12 +1342,12 @@ export default function Dashboard() {
               title="Partially Paid: 15% (₹1,86,850)"
             />
             <div
-              className="h-full bg-[#E4E4E7]"
+              className="h-full bg-[#E7EAE8]"
               style={{ width: "10%" }}
               title="Pending: 10% (₹1,24,500)"
             />
             <div
-              className="h-full bg-[#0A0A0A]"
+              className="h-full bg-[#111111]"
               style={{ width: "3%" }}
               title="Returned: 3% (₹37,500)"
             />
@@ -1363,11 +1363,11 @@ export default function Dashboard() {
               Partially Paid (15% • ₹1.86L)
             </span>
             <span className="flex items-center gap-1.5 font-medium text-[var(--text-secondary)]">
-              <span className="w-2 h-2 rounded-full bg-[#E4E4E7]" />
+              <span className="w-2 h-2 rounded-full bg-[#E7EAE8]" />
               Pending (10% • ₹1.24L)
             </span>
             <span className="flex items-center gap-1.5 font-medium text-[var(--ink)]">
-              <span className="w-2 h-2 rounded-full bg-[#0A0A0A]" />
+              <span className="w-2 h-2 rounded-full bg-[#111111]" />
               Returned (3% • ₹37.5k)
             </span>
           </div>
@@ -1398,7 +1398,7 @@ export default function Dashboard() {
               value={invoiceSearch}
               onChange={(e) => setInvoiceSearch(e.target.value)}
               placeholder="Search invoice # or customer..."
-              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#18181B] text-[var(--ink)]"
+              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#111111] text-[var(--ink)]"
             />
           </div>
         </div>
@@ -1537,7 +1537,7 @@ export default function Dashboard() {
             <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs text-[var(--ink)] space-y-1">
               <p className="font-semibold">CA Partner: R. Ramanathan &amp; Associates (FCA)</p>
               <p className="text-xs text-[var(--text-secondary)]">
-                Membership #0A0A0A • Two-way communication &amp; return invoice live sync enabled
+                Membership #111111 • Two-way communication &amp; return invoice live sync enabled
               </p>
             </div>
           </div>
@@ -1613,7 +1613,7 @@ export default function Dashboard() {
                 { label: "Vendor Purchases", amount: "₹2,60,000", pct: 62, color: "bg-[var(--ink)]" },
                 { label: "Rent & Godown Lease", amount: "₹65,000", pct: 15, color: "bg-[var(--ink)]" },
                 { label: "Staff Salaries & Attendance", amount: "₹55,000", pct: 13, color: "bg-[#A1A1AA]" },
-                { label: "Utilities & Logistics", amount: "₹40,000", pct: 10, color: "bg-[#E4E4E7]" },
+                { label: "Utilities & Logistics", amount: "₹40,000", pct: 10, color: "bg-[#E7EAE8]" },
               ].map((item, i) => (
                 <div key={i} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
@@ -1728,7 +1728,7 @@ export default function Dashboard() {
               value={customerForm.name}
               onChange={(e) => setCustomerForm({ ...customerForm, name: e.target.value })}
               placeholder="e.g. Anand Textiles"
-              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#111111]"
             />
           </div>
           <div className="grid grid-cols-2 gap-2.5">
@@ -1739,7 +1739,7 @@ export default function Dashboard() {
                 value={customerForm.phone}
                 onChange={(e) => setCustomerForm({ ...customerForm, phone: e.target.value })}
                 placeholder="9876543210"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#111111]"
               />
             </div>
             <div>
@@ -1749,7 +1749,7 @@ export default function Dashboard() {
                 value={customerForm.gstin}
                 onChange={(e) => setCustomerForm({ ...customerForm, gstin: e.target.value.toUpperCase() })}
                 placeholder="33ABCDE1234F1Z5"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono uppercase focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono uppercase focus:outline-none focus:border-[#111111]"
               />
             </div>
           </div>
@@ -1760,7 +1760,7 @@ export default function Dashboard() {
               value={customerForm.address}
               onChange={(e) => setCustomerForm({ ...customerForm, address: e.target.value })}
               placeholder="e.g. 42 Bazaar St, Madurai"
-              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#111111]"
             />
           </div>
         </form>
@@ -1804,7 +1804,7 @@ export default function Dashboard() {
                 value={productForm.name}
                 onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
                 placeholder="e.g. Basmati Rice 5kg"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#111111]"
               />
             </div>
             <div>
@@ -1814,7 +1814,7 @@ export default function Dashboard() {
                 value={productForm.code}
                 onChange={(e) => setProductForm({ ...productForm, code: e.target.value })}
                 placeholder="e.g. PRD-042"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono focus:outline-none focus:border-[#111111]"
               />
             </div>
           </div>
@@ -1828,7 +1828,7 @@ export default function Dashboard() {
                 value={productForm.sellingPrice}
                 onChange={(e) => setProductForm({ ...productForm, sellingPrice: e.target.value })}
                 placeholder="480.00"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono font-bold focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono font-bold focus:outline-none focus:border-[#111111]"
               />
             </div>
             <div>
@@ -1838,7 +1838,7 @@ export default function Dashboard() {
                 value={productForm.purchasePrice}
                 onChange={(e) => setProductForm({ ...productForm, purchasePrice: e.target.value })}
                 placeholder="380.00"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono focus:outline-none focus:border-[#111111]"
               />
             </div>
             <div>
@@ -1846,7 +1846,7 @@ export default function Dashboard() {
               <select
                 value={productForm.gstRate}
                 onChange={(e) => setProductForm({ ...productForm, gstRate: Number(e.target.value) })}
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-semibold focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-semibold focus:outline-none focus:border-[#111111]"
               >
                 <option value="0">0% (Exempt)</option>
                 <option value="5">5% GST</option>
@@ -1954,7 +1954,7 @@ export default function Dashboard() {
               value={expenseForm.title}
               onChange={(e) => setExpenseForm({ ...expenseForm, title: e.target.value })}
               placeholder="e.g. Shop Electricity Bill Nov 2026"
-              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#111111]"
             />
           </div>
 
@@ -1967,7 +1967,7 @@ export default function Dashboard() {
                 value={expenseForm.amount}
                 onChange={(e) => setExpenseForm({ ...expenseForm, amount: e.target.value })}
                 placeholder="4500.00"
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono font-bold focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-mono font-bold focus:outline-none focus:border-[#111111]"
               />
             </div>
             <div>
@@ -1975,7 +1975,7 @@ export default function Dashboard() {
               <select
                 value={expenseForm.paymentMode}
                 onChange={(e) => setExpenseForm({ ...expenseForm, paymentMode: e.target.value })}
-                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-semibold focus:outline-none focus:border-[#18181B]"
+                className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-semibold focus:outline-none focus:border-[#111111]"
               >
                 <option value="UPI">UPI / QR</option>
                 <option value="Cash">Cash Drawer</option>
@@ -1990,7 +1990,7 @@ export default function Dashboard() {
             <select
               value={expenseForm.category}
               onChange={(e) => setExpenseForm({ ...expenseForm, category: e.target.value })}
-              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-semibold focus:outline-none focus:border-[#18181B]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs font-semibold focus:outline-none focus:border-[#111111]"
             >
               <option value="Vendor Purchases">Vendor Purchases</option>
               <option value="Rent & Godown Lease">Rent &amp; Godown Lease</option>
@@ -2008,7 +2008,7 @@ export default function Dashboard() {
               value={expenseForm.notes}
               onChange={(e) => setExpenseForm({ ...expenseForm, notes: e.target.value })}
               placeholder="e.g. Transaction Ref #99281"
-              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#18181B]"
+              className="w-full px-3 py-2 mt-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--ink)] text-xs focus:outline-none focus:border-[#111111]"
             />
           </div>
         </form>

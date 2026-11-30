@@ -429,7 +429,7 @@ export default function Products() {
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-[var(--radius-control)] border -[var(--ink)]/20 grid place-items-center text-[var(--text-heading)] bg-[var(--slate-50)] shrink-0">
+          <div className="w-11 h-11 rounded-[var(--radius-control)] border border-[var(--ink)]/20 grid place-items-center text-[var(--text-heading)] bg-[var(--slate-50)] shrink-0">
             {activeTab === "products" ? <Package size={22} /> : <Layers size={22} />}
           </div>
           <div>
@@ -487,8 +487,8 @@ export default function Products() {
           onClick={() => setActiveTab("products")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs transition border ${
             activeTab === "products"
-              ? "-[var(--ink)] text-white -[var(--ink)]"
-              : "bg-white text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)] hover:-[var(--slate-600)]"
+              ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
+              : "bg-white text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)] hover:bg-[var(--slate-600)]"
           }`}
         >
           <Package size={15} />
@@ -504,8 +504,8 @@ export default function Products() {
           onClick={() => setActiveTab("categories")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs transition border ${
             activeTab === "categories"
-              ? "-[var(--ink)] text-white -[var(--ink)]"
-              : "bg-white text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)] hover:-[var(--slate-600)]"
+              ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
+              : "bg-white text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)] hover:bg-[var(--slate-600)]"
           }`}
         >
           <Layers size={15} />
@@ -522,12 +522,12 @@ export default function Products() {
           GLOBAL NOTIFICATIONS / ALERTS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {productErr && activeTab === "products" && (
-        <div className="rounded-[var(--radius-control)] bg-[var(--surface)] border -[var(--ink)] p-3.5 text-xs text-[var(--text-heading)] font-medium flex items-center justify-between gap-2">
+        <div className="rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--ink)] p-3.5 text-xs text-[var(--text-heading)] font-medium flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <AlertCircle size={16} className="shrink-0 text-[var(--text-heading)]" />
             <span>{productErr}</span>
           </div>
-          <button onClick={() => setProductErr("")} className="text-[var(--text-heading)] hover:-[var(--slate-600)]">
+          <button onClick={() => setProductErr("")} className="text-[var(--text-heading)] hover:bg-[var(--slate-600)]">
             <X size={14} />
           </button>
         </div>
@@ -539,19 +539,19 @@ export default function Products() {
             <CheckCircle2 size={16} className="shrink-0 text-[var(--text-secondary)]" />
             <span>{productSuccess}</span>
           </div>
-          <button onClick={() => setProductSuccess("")} className="text-[var(--text-secondary)] hover:-[var(--slate-600)]">
+          <button onClick={() => setProductSuccess("")} className="text-[var(--text-secondary)] hover:bg-[var(--slate-600)]">
             <X size={14} />
           </button>
         </div>
       )}
 
       {categoryErr && activeTab === "categories" && (
-        <div className="rounded-[var(--radius-control)] bg-[var(--surface)] border -[var(--ink)] p-3.5 text-xs text-[var(--text-heading)] font-medium flex items-center justify-between gap-2">
+        <div className="rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--ink)] p-3.5 text-xs text-[var(--text-heading)] font-medium flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <AlertCircle size={16} className="shrink-0 text-[var(--text-heading)]" />
             <span>{categoryErr}</span>
           </div>
-          <button onClick={() => setCategoryErr("")} className="text-[var(--text-heading)] hover:-[var(--slate-600)]">
+          <button onClick={() => setCategoryErr("")} className="text-[var(--text-heading)] hover:bg-[var(--slate-600)]">
             <X size={14} />
           </button>
         </div>
@@ -563,7 +563,7 @@ export default function Products() {
             <CheckCircle2 size={16} className="shrink-0 text-[var(--text-secondary)]" />
             <span>{categorySuccess}</span>
           </div>
-          <button onClick={() => setCategorySuccess("")} className="text-[var(--text-secondary)] hover:-[var(--slate-600)]">
+          <button onClick={() => setCategorySuccess("")} className="text-[var(--text-secondary)] hover:bg-[var(--slate-600)]">
             <X size={14} />
           </button>
         </div>
@@ -577,7 +577,7 @@ export default function Products() {
           {/* METRICS CARDS */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             <div className="card p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
                 <Package size={18} />
               </div>
               <div>
@@ -597,7 +597,7 @@ export default function Products() {
             </div>
 
             <div className="card p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)] flex items-center justify-center shrink-0">
                 <AlertTriangle size={18} />
               </div>
               <div>
@@ -607,7 +607,7 @@ export default function Products() {
             </div>
 
             <div className="card p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)] flex items-center justify-center shrink-0">
                 <AlertCircle size={18} />
               </div>
               <div>
@@ -628,7 +628,7 @@ export default function Products() {
               onClick={() => setSelectedCategory("")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${
                 selectedCategory === ""
-                  ? "-[var(--ink)] text-white -[var(--ink)]"
+                  ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
                   : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
               }`}
             >
@@ -648,14 +648,14 @@ export default function Products() {
                   onClick={() => setSelectedCategory(isSelected ? "" : catId)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border inline-flex items-center gap-1.5 ${
                     isSelected
-                      ? "-[var(--ink)] text-white -[var(--ink)]"
+                      ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
                       : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                   }`}
                 >
                   <span>{cat.name}</span>
                   <span
                     className={`px-1.5 py-0.2 rounded text-[10px] ${
-                      isSelected ? "-[var(--ink-hover)]/60 text-white" : "bg-[var(--slate-50)]/80 text-[var(--text-secondary)]"
+                      isSelected ? "bg-[var(--ink-hover)]/60 text-white" : "bg-[var(--slate-50)]/80 text-[var(--text-secondary)]"
                     }`}
                   >
                     {productCount}
@@ -682,7 +682,7 @@ export default function Products() {
                 {selectedCategory && (
                   <span className="inline-flex items-center gap-1 text-[var(--text-heading)] text-xs font-semibold">
                     <span>Filtering: {cats.find((c) => (c.id || c._id) === selectedCategory)?.name}</span>
-                    <button onClick={() => setSelectedCategory("")} className="hover:-[var(--slate-600)]">
+                    <button onClick={() => setSelectedCategory("")} className="hover:bg-[var(--slate-600)]">
                       <X size={12} />
                     </button>
                   </span>
@@ -695,7 +695,7 @@ export default function Products() {
 
             {!data ? (
               <div className="py-16 flex flex-col items-center justify-center text-[var(--text-muted)] gap-2">
-                <div className="w-7 h-7 rounded-full border-2 -[var(--ink)] border-t-transparent animate-spin" />
+                <div className="w-7 h-7 rounded-full border-2 bg-[var(--ink)] border-t-transparent animate-spin" />
                 <p className="text-xs font-medium">Loading product inventory...</p>
               </div>
             ) : productsList.length === 0 ? (
@@ -865,7 +865,7 @@ export default function Products() {
                 <select
                   value={categorySortBy}
                   onChange={(e) => setCategorySortBy(e.target.value)}
-                  className="px-2.5 py-1.5 border border-[var(--border)] rounded-lg text-xs font-semibold text-[var(--text-secondary)] bg-white outline-none focus:-[var(--ink)]"
+                  className="px-2.5 py-1.5 border border-[var(--border)] rounded-lg text-xs font-semibold text-[var(--text-secondary)] bg-white outline-none focus:border-[var(--ink)]"
                 >
                   <option value="name">Name (A-Z)</option>
                   <option value="products">Product Count</option>
@@ -879,7 +879,7 @@ export default function Products() {
 
             {categoryLoading ? (
               <div className="py-16 flex flex-col items-center justify-center text-[var(--text-muted)] gap-2">
-                <div className="w-7 h-7 rounded-full border-2 -[var(--ink)] border-t-transparent animate-spin" />
+                <div className="w-7 h-7 rounded-full border-2 bg-[var(--ink)] border-t-transparent animate-spin" />
                 <p className="text-xs font-medium">Loading Category Index...</p>
               </div>
             ) : filteredCategories.length === 0 ? (
@@ -934,7 +934,7 @@ export default function Products() {
                           </td>
                           <td className="px-4 py-3 font-semibold text-[var(--text-heading)]">
                             <div className="flex items-center gap-2">
-                              <span className="w-7 h-7 rounded-lg bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center shrink-0">
+                              <span className="w-7 h-7 rounded-lg bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
                                 <Folder size={14} />
                               </span>
                               <span>{c.name}</span>
@@ -1008,7 +1008,7 @@ export default function Products() {
             : "Create a new catalog item with automatic Stock Overview synchronization"
         }
         icon={Tag}
-        iconColor="text-[var(--text-heading)] bg-[var(--slate-50)] -[var(--ink)]/20"
+        iconColor="text-[var(--text-heading)] bg-[var(--slate-50)] bg-[var(--ink)]/20"
         maxWidth="max-w-xl"
         footer={
           <>
@@ -1043,7 +1043,7 @@ export default function Products() {
           className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs max-h-[75vh] overflow-y-auto pr-1"
         >
           {productErr && (
-            <div className="sm:col-span-2 p-2.5 rounded-lg bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)] text-xs font-medium">
+            <div className="sm:col-span-2 p-2.5 rounded-lg bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)] text-xs font-medium">
               {productErr}
             </div>
           )}
@@ -1055,7 +1055,7 @@ export default function Products() {
               required
               defaultValue={editProduct?.name}
               placeholder="e.g. Basmati Rice 5kg / Office Chair"
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-medium text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-medium text-[var(--text-heading)]"
             />
           </div>
 
@@ -1067,7 +1067,7 @@ export default function Products() {
               required
               defaultValue={editProduct?.sku}
               placeholder="e.g. OFC-1001"
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-mono text-[var(--text-heading)] uppercase"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-mono text-[var(--text-heading)] uppercase"
             />
           </div>
 
@@ -1077,7 +1077,7 @@ export default function Products() {
               name="barcode"
               defaultValue={editProduct?.barcode}
               placeholder="e.g. 8901030383822 (auto-generated if empty)"
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-mono text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-mono text-[var(--text-heading)]"
             />
           </div>
 
@@ -1111,7 +1111,7 @@ export default function Products() {
                   }
                 }
               }}
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] bg-white text-[var(--text-heading)] font-medium"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] bg-white text-[var(--text-heading)] font-medium"
             >
               <option value="">Select Category</option>
               {cats.map((c) => (
@@ -1128,7 +1128,7 @@ export default function Products() {
               name="brand"
               defaultValue={editProduct?.brand}
               placeholder="e.g. ComfortPlus"
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-medium text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-medium text-[var(--text-heading)]"
             />
           </div>
 
@@ -1139,7 +1139,7 @@ export default function Products() {
               name="unit"
               value={modalUnit}
               onChange={(e) => setModalUnit(e.target.value)}
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] bg-white text-[var(--text-heading)] font-medium"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] bg-white text-[var(--text-heading)] font-medium"
             >
               <option value="piece">Piece (Pcs)</option>
               <option value="nos">Nos (Numbers)</option>
@@ -1167,7 +1167,7 @@ export default function Products() {
               required
               defaultValue={editProduct?.purchasePrice || 0}
               placeholder="0.00"
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-semibold font-mono text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-semibold font-mono text-[var(--text-heading)]"
             />
           </div>
 
@@ -1191,7 +1191,7 @@ export default function Products() {
               onChange={(e) => setModalStock(e.target.value)}
               disabled={!!editProduct}
               placeholder={isDecimalUnit(modalUnit) ? "e.g. 10.5" : "e.g. 20"}
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-medium font-mono text-[var(--text-heading)] disabled:bg-[var(--canvas)] disabled:text-[var(--text-muted)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-medium font-mono text-[var(--text-heading)] disabled:bg-[var(--canvas)] disabled:text-[var(--text-muted)]"
             />
             <p className="text-[10px] text-[var(--text-muted)] mt-1">
               {editProduct
@@ -1211,7 +1211,7 @@ export default function Products() {
               min="0"
               defaultValue={editProduct?.minimumStock !== undefined ? editProduct.minimumStock : 5}
               placeholder="5"
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-medium font-mono text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-medium font-mono text-[var(--text-heading)]"
             />
             <p className="text-[10px] text-[var(--text-muted)] mt-1">
               Threshold for low-stock notification alerts
@@ -1237,7 +1237,7 @@ export default function Products() {
               value={modalSellingPrice}
               onChange={(e) => setModalSellingPrice(e.target.value)}
               placeholder="0.00"
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-bold font-mono text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-bold font-mono text-[var(--text-heading)]"
             />
             <p className="text-[10px] text-[var(--text-muted)] mt-1">
               {productPriceMode === "INCLUSIVE"
@@ -1295,7 +1295,7 @@ export default function Products() {
                 setModalGstRate(e.target.value);
                 setHasManualGstOverride(true);
               }}
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-bold font-mono text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-bold font-mono text-[var(--text-heading)]"
               placeholder="e.g. 18, 12, 5"
             />
             {/* Quick-select GST rates: 0%, 3%, 5%, 12%, 18%, 28% */}
@@ -1310,8 +1310,8 @@ export default function Products() {
                   }}
                   className={`px-2 py-0.5 rounded text-[10px] font-bold transition border cursor-pointer ${
                     Number(modalGstRate) === rate
-                      ? "-[var(--ink)] text-white -[var(--ink)]"
-                      : "bg-[var(--canvas)] hover:bg-[var(--slate-50)] hover:-[var(--slate-600)] text-[var(--text-secondary)] border-[var(--border)]"
+                      ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
+                      : "bg-[var(--canvas)] hover:bg-[var(--slate-50)] hover:bg-[var(--slate-600)] text-[var(--text-secondary)] border-[var(--border)]"
                   }`}
                 >
                   {rate}%
@@ -1337,7 +1337,7 @@ export default function Products() {
                 onClick={() => setProductPriceMode("INCLUSIVE")}
                 className={`p-3 rounded-[var(--radius-control)] border transition cursor-pointer flex flex-col gap-1 ${
                   productPriceMode === "INCLUSIVE"
-                    ? "bg-white -[var(--ink)] ring-2 -[var(--slate-600)]"
+                    ? "bg-white bg-[var(--ink)] ring-2 text-[var(--brand-green)]"
                     : "bg-white/80 border-[var(--border)] hover:border-[var(--border)]"
                 }`}
               >
@@ -1348,7 +1348,7 @@ export default function Products() {
                     value="INCLUSIVE"
                     checked={productPriceMode === "INCLUSIVE"}
                     onChange={() => setProductPriceMode("INCLUSIVE")}
-                    className="w-4 h-4 text-[var(--text-heading)] border-[var(--border)] focus:-[var(--slate-600)] cursor-pointer"
+                    className="w-4 h-4 text-[var(--text-heading)] border-[var(--border)] focus:border-[var(--slate-600)] cursor-pointer"
                   />
                   <span className="font-bold text-xs text-[var(--text-heading)]">
                     GST Inclusive
@@ -1364,7 +1364,7 @@ export default function Products() {
                 onClick={() => setProductPriceMode("EXCLUSIVE")}
                 className={`p-3 rounded-[var(--radius-control)] border transition cursor-pointer flex flex-col gap-1 ${
                   productPriceMode === "EXCLUSIVE"
-                    ? "bg-white -[var(--ink)] ring-2 -[var(--slate-600)]"
+                    ? "bg-white bg-[var(--ink)] ring-2 text-[var(--brand-green)]"
                     : "bg-white/80 border-[var(--border)] hover:border-[var(--border)]"
                 }`}
               >
@@ -1375,7 +1375,7 @@ export default function Products() {
                     value="EXCLUSIVE"
                     checked={productPriceMode === "EXCLUSIVE"}
                     onChange={() => setProductPriceMode("EXCLUSIVE")}
-                    className="w-4 h-4 text-[var(--text-heading)] border-[var(--border)] focus:-[var(--slate-600)] cursor-pointer"
+                    className="w-4 h-4 text-[var(--text-heading)] border-[var(--border)] focus:border-[var(--slate-600)] cursor-pointer"
                   />
                   <span className="font-bold text-xs text-[var(--text-heading)]">
                     GST Exclusive
@@ -1472,7 +1472,7 @@ export default function Products() {
           className="space-y-4 text-xs"
         >
           {categoryErr && (
-            <div className="p-2.5 rounded-lg bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)] text-xs font-medium">
+            <div className="p-2.5 rounded-lg bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)] text-xs font-medium">
               {categoryErr}
             </div>
           )}
@@ -1483,7 +1483,7 @@ export default function Products() {
               required
               defaultValue={editCategory?.name}
               placeholder="e.g. Office Furniture"
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] font-semibold text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-semibold text-[var(--text-heading)]"
             />
           </div>
 
@@ -1494,7 +1494,7 @@ export default function Products() {
               rows={3}
               defaultValue={editCategory?.description || ""}
               placeholder="e.g. Desks, chairs, cabinets, and ergonomic furniture items"
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] text-[var(--text-heading)]"
             />
           </div>
 
@@ -1512,7 +1512,7 @@ export default function Products() {
               name="defaultGstRate"
               value={categoryModalGstRate}
               onChange={(e) => setCategoryModalGstRate(Number(e.target.value))}
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)] bg-white font-semibold text-[var(--text-heading)]"
+              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] bg-white font-semibold text-[var(--text-heading)]"
             >
               <option value={0}>0% (Nil / Exempted Goods)</option>
               <option value={3}>3% (Precious Metals / Jewelry)</option>
@@ -1530,7 +1530,7 @@ export default function Products() {
                   onClick={() => setCategoryModalGstRate(rate)}
                   className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition border cursor-pointer ${
                     Number(categoryModalGstRate) === rate
-                      ? "-[var(--ink)] text-white -[var(--ink)]"
+                      ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
                       : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                   }`}
                 >
@@ -1549,7 +1549,7 @@ export default function Products() {
               id="cat-active"
               name="isActive"
               defaultChecked={editCategory ? editCategory.isActive !== false : true}
-              className="w-4 h-4 text-[var(--text-heading)] rounded border-[var(--border)] focus:-[var(--slate-600)]"
+              className="w-4 h-4 text-[var(--text-heading)] rounded border-[var(--border)] focus:border-[var(--slate-600)]"
             />
             <label htmlFor="cat-active" className="font-semibold text-[var(--text-secondary)] cursor-pointer">
               Active Category

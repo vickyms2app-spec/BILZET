@@ -49,12 +49,12 @@ export default function SuperAdminDashboard() {
 
   if (error) {
     return (
-      <div className="p-6 rounded-[var(--radius-panel)] bg-[var(--paper)] border border-[#0A0A0A]/30 text-[var(--ink)]">
+      <div className="p-6 rounded-[var(--radius-panel)] bg-[var(--paper)] border border-[#111111]/30 text-[var(--ink)]">
         <p className="font-bold text-sm mb-2 font-heading">Error</p>
         <p className="text-xs">{error}</p>
         <button
           onClick={loadData}
-          className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] text-[var(--paper)] text-xs font-bold hover:bg-[#0A0A0A]"
+          className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] text-[var(--paper)] text-xs font-bold hover:bg-[#111111]"
         >
           Try Again
         </button>
@@ -128,7 +128,7 @@ export default function SuperAdminDashboard() {
             <Link
               key={idx}
               to={kpi.link}
-              className="p-6 rounded-[var(--radius-panel)] bg-[var(--paper)] border border-[var(--border)] hover:border-[#E4E4E7] transition-all duration-200 group flex flex-col justify-between"
+              className="p-6 rounded-[var(--radius-panel)] bg-[var(--paper)] border border-[var(--border)] hover:border-[#E7EAE8] transition-all duration-200 group flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3.5">
@@ -260,7 +260,7 @@ export default function SuperAdminDashboard() {
         <div className="flex items-center gap-3">
           <Link
             to="/app-admin/settings"
-            className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#E4E4E7] text-[var(--ink-hover)] font-bold text-xs transition"
+            className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#E7EAE8] text-[var(--ink-hover)] font-bold text-xs transition"
           >
             Manage System Broadcasts
           </Link>

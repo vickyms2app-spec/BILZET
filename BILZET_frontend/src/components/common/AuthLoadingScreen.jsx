@@ -27,7 +27,7 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#FAFAFA",
+        background: "#F7F8F7",
         fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         padding: "16px",
       }}
@@ -62,10 +62,10 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
           }}
         />
         <style>{"@keyframes spin { to { transform: rotate(360deg); } }"}</style>
-        <p style={{ fontSize: "14px", fontWeight: "700", color: "#27272A", margin: "4px 0 0" }}>
+        <p style={{ fontSize: "14px", fontWeight: "700", color: "#171717", margin: "4px 0 0" }}>
           {message}
         </p>
-        <p style={{ fontSize: "12px", color: "#CBD5DC", margin: 0 }}>
+        <p style={{ fontSize: "12px", color: "#D1E7DC", margin: 0 }}>
           Synchronizing role profile and business data
         </p>
 
@@ -100,7 +100,7 @@ export default function AuthLoadingScreen({ message = "Verifying Workspace & Per
               href="/sign-in"
               style={{
                 fontSize: "11px",
-                color: "#CBD5DC",
+                color: "#D1E7DC",
                 textDecoration: "underline",
                 marginTop: "4px",
               }}

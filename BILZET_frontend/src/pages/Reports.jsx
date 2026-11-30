@@ -102,7 +102,7 @@ const REPORT_CATEGORIES = [
     description:
       "Real-time income statements, cost of goods sold (COGS), operating expenditures, gross profit, and net profit margins.",
     badge: "5 Sub-Reports",
-    accentColor: "#0A0A0A",
+    accentColor: "#111111",
     subReports: [
       { id: "income", name: "Total Income", desc: "Gross collections, retail billing, and miscellaneous receipts" },
       { id: "expenses", name: "Operating Expenses", desc: "Rent, staff salaries, utilities, logistics, and store overheads" },
@@ -118,7 +118,7 @@ const REPORT_CATEGORIES = [
     description:
       "Accounts receivable (Khata), accounts payable, customer payment dues, collection ratios, and liquid cash flow.",
     badge: "5 Sub-Reports",
-    accentColor: "#0A0A0A",
+    accentColor: "#111111",
     subReports: [
       { id: "receivables", name: "Accounts Receivable", desc: "Pending customer Khata balances and overdue invoices" },
       { id: "payables", name: "Accounts Payable", desc: "Outstanding vendor purchase bills and supplier credit terms" },
@@ -134,7 +134,7 @@ const REPORT_CATEGORIES = [
     description:
       "Output tax liabilities, Input Tax Credit (ITC) from vendor bills, GSTR-1, GSTR-3B statutory readiness, and tax slabs.",
     badge: "6 Sub-Reports",
-    accentColor: "#0A0A0A",
+    accentColor: "#111111",
     subReports: [
       { id: "gst_collected", name: "GST Collected", desc: "Output CGST, SGST, and IGST collected across all sales bills" },
       { id: "itc", name: "Input Tax Credit (ITC)", desc: "Verified input tax credits available from purchases and expenses" },
@@ -151,7 +151,7 @@ const REPORT_CATEGORIES = [
     description:
       "Live catalog valuation, stock movement history, godown distribution, low-stock warnings, and purchase/sales counts.",
     badge: "6 Sub-Reports",
-    accentColor: "#0A0A0A",
+    accentColor: "#111111",
     subReports: [
       { id: "valuation", name: "Stock Valuation", desc: "Current stock value computed via FIFO / purchase cost methodology" },
       { id: "movement", name: "Stock Movement", desc: "Inventory in, out, internal godown transfers, and shrinkage write-offs" },
@@ -168,7 +168,7 @@ const REPORT_CATEGORIES = [
     description:
       "Full audit trail of sales invoices, purchase bills, debit/credit notes, cancelled vouchers, and payment histories.",
     badge: "5 Sub-Reports",
-    accentColor: "#0A0A0A",
+    accentColor: "#111111",
     subReports: [
       { id: "invoices", name: "Invoice History", desc: "Complete log of tax invoices, POS receipts, and cash memos" },
       { id: "purchases", name: "Purchase History", desc: "Vendor invoices, purchase orders, and good receipt notes (GRN)" },
@@ -855,7 +855,7 @@ export default function Reports() {
             {activeSubReport && (
               <>
                 <span>/</span>
-                <span className="text-[#0A0A0A] font-semibold">
+                <span className="text-[#111111] font-semibold">
                   {currentCategoryObj?.subReports.find((s) => s.id === activeSubReport)?.name}
                 </span>
               </>
@@ -968,7 +968,7 @@ export default function Reports() {
                 type="date"
                 value={customStartDate}
                 onChange={(e) => setCustomStartDate(e.target.value)}
-                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--ink)] focus:outline-none focus:border-[#18181B]"
+                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--ink)] focus:outline-none focus:border-[#111111]"
               />
             </div>
             <div className="flex items-center gap-2 text-xs">
@@ -977,7 +977,7 @@ export default function Reports() {
                 type="date"
                 value={customEndDate}
                 onChange={(e) => setCustomEndDate(e.target.value)}
-                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--ink)] focus:outline-none focus:border-[#18181B]"
+                className="px-3 py-1 text-xs bg-white border border-[var(--border)] rounded-full text-[var(--ink)] focus:outline-none focus:border-[#111111]"
               />
             </div>
             <span className="text-[11px] text-[var(--text-secondary)] italic">
@@ -996,7 +996,7 @@ export default function Reports() {
                 value={categorySearchQuery}
                 onChange={(e) => setCategorySearchQuery(e.target.value)}
                 placeholder="Search report categories or sub-reports..."
-                className="w-full pl-9 pr-4 py-2 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#18181B] text-[var(--ink)]"
+                className="w-full pl-9 pr-4 py-2 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#111111] text-[var(--ink)]"
               />
             </div>
           </div>
@@ -1009,7 +1009,7 @@ export default function Reports() {
           className={`p-3.5 rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2.5 border ${
             pdfFeedback.type === "success"
               ? "bg-[var(--slate-50)] text-[var(--ink-hover)] border-[var(--ink)]/30"
-              : "bg-[var(--paper)] text-[var(--ink)] border-[#0A0A0A]/30"
+              : "bg-[var(--paper)] text-[var(--ink)] border-[#111111]/30"
           }`}
         >
           {pdfFeedback.type === "success" ? (
@@ -1042,7 +1042,7 @@ export default function Reports() {
                 <div
                   key={cat.id}
                   onClick={() => handleOpenCategory(cat.id)}
-                  className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6  hover: transition-all flex flex-col justify-between space-y-5 cursor-pointer group hover:border-[#18181B]"
+                  className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6  hover: transition-all flex flex-col justify-between space-y-5 cursor-pointer group hover:border-[#111111]"
                 >
                   <div className="space-y-4">
                     {/* Header: Icon, Category Name, Sub-report badge */}
@@ -1056,9 +1056,9 @@ export default function Reports() {
                     </div>
 
                     <div className="space-y-1">
-                      <h3 className="text-lg font-bold text-[var(--ink)] tabular-nums group-hover:text-[#0A0A0A] transition-colors flex items-center justify-between">
+                      <h3 className="text-lg font-bold text-[var(--ink)] tabular-nums group-hover:text-[#111111] transition-colors flex items-center justify-between">
                         <span>{cat.name}</span>
-                        <ArrowUpRight size={18} className="text-[var(--text-secondary)] group-hover:text-[#0A0A0A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight size={18} className="text-[var(--text-secondary)] group-hover:text-[#111111] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </h3>
                       <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                         {cat.description}
@@ -1128,7 +1128,7 @@ export default function Reports() {
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--ink)] group-hover:text-[#0A0A0A]">
+                  <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--ink)] group-hover:text-[#111111]">
                     <span>Open Category Suite</span>
                     <span>→</span>
                   </div>
@@ -1217,17 +1217,17 @@ export default function Reports() {
             <div className="h-72 sm:h-80 w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={trendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E4E4E7" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E7EAE8" />
                   <XAxis
                     dataKey="time"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#71717A", fontSize: 11, fontWeight: 500 }}
+                    tick={{ fill: "#737373", fontSize: 11, fontWeight: 500 }}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#71717A", fontSize: 11, fontWeight: 500 }}
+                    tick={{ fill: "#737373", fontSize: 11, fontWeight: 500 }}
                     tickFormatter={(v) => `₹${v >= 100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k"}`}
                   />
                   <Tooltip
@@ -1254,8 +1254,8 @@ export default function Reports() {
                   <Bar
                     dataKey="sales"
                     name="sales"
-                    fill="#CBD5DC"
-                    stroke="#4A5D6B"
+                    fill="#16A36A"
+                    stroke="#16A36A"
                     strokeWidth={1}
                     radius={[4, 4, 0, 0]}
                     barSize={24}
@@ -1264,18 +1264,18 @@ export default function Reports() {
                     type="monotone"
                     dataKey="expenses"
                     name="expenses"
-                    stroke="#4A5D6B"
+                    stroke="#737373"
                     strokeWidth={2}
                     strokeDasharray="5 4"
-                    dot={{ r: 3.5, fill: "#4A5D6B", stroke: "#FFFFFF", strokeWidth: 2 }}
+                    dot={{ r: 3.5, fill: "#737373", stroke: "#FFFFFF", strokeWidth: 2 }}
                   />
                   <Line
                     type="monotone"
                     dataKey="profit"
                     name="profit"
-                    stroke="#0A0A0A"
+                    stroke="#111111"
                     strokeWidth={2}
-                    dot={{ r: 4, fill: "#0A0A0A", stroke: "#FFFFFF", strokeWidth: 2 }}
+                    dot={{ r: 4, fill: "#111111", stroke: "#FFFFFF", strokeWidth: 2 }}
                   />
                 </ComposedChart>
               </ResponsiveContainer>
@@ -1305,7 +1305,7 @@ export default function Reports() {
                     setCurrentPage(1);
                   }}
                   placeholder="Filter records..."
-                  className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#18181B] text-[var(--ink)]"
+                  className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#111111] text-[var(--ink)]"
                 />
               </div>
             </div>

@@ -171,33 +171,33 @@ export default function StaffDashboard({ defaultTab }) {
       )}
 
       {/* â”€â”€ COMPACT APPLE-INSPIRED HEADER â”€â”€ */}
-      <div className="bg-white rounded-[var(--radius-panel)] border border-[#EEF2F4] p-5 sm:p-6">
+      <div className="bg-white rounded-[var(--radius-panel)] border border-[#EAF7F0] p-5 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-semibold text-[#0A0A0A] tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-semibold text-[#111111] tracking-tight">
               Team &amp; Sub-Users
             </h1>
-            <p className="text-sm text-[#0A0A0A] mt-0.5">
+            <p className="text-sm text-[#111111] mt-0.5">
               Manage your team members, roles, and permissions.
             </p>
           </div>
 
           {/* Digital Clock & Shift Status Component */}
-          <div className="flex items-center gap-3.5 bg-[#FAFAFA] border border-[#EEF2F4] rounded-[var(--radius-control)] px-3.5 py-2 shrink-0 self-start md:self-auto">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#0A0A0A]">
-              <Clock className="w-3.5 h-3.5 text-[#0A0A0A]" />
-              <span className="font-mono text-[#0A0A0A] font-semibold text-xs tracking-wide">
+          <div className="flex items-center gap-3.5 bg-[#F7F8F7] border border-[#EAF7F0] rounded-[var(--radius-control)] px-3.5 py-2 shrink-0 self-start md:self-auto">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#111111]">
+              <Clock className="w-3.5 h-3.5 text-[#111111]" />
+              <span className="font-mono text-[#111111] font-semibold text-xs tracking-wide">
                 {currentTime.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
               </span>
             </div>
-            <div className="h-3.5 w-px bg-[#EEF2F4]" />
+            <div className="h-3.5 w-px bg-[#EAF7F0]" />
             <div className="flex items-center gap-1.5">
               <span
                 className={`w-2 h-2 rounded-full ${
-                  isCheckedIn ? "bg-[var(--slate-50)] animate-pulse" : isShiftCompleted ? "bg-[#0A0A0A]" : "bg-[var(--slate-50)]"
+                  isCheckedIn ? "bg-[var(--slate-50)] animate-pulse" : isShiftCompleted ? "bg-[#111111]" : "bg-[var(--slate-50)]"
                 }`}
               />
-              <span className="text-xs font-medium text-[#0A0A0A]">
+              <span className="text-xs font-medium text-[#111111]">
                 {isCheckedIn ? "On Duty" : isShiftCompleted ? "Shift Done" : "Not Started"}
               </span>
             </div>
@@ -205,15 +205,15 @@ export default function StaffDashboard({ defaultTab }) {
         </div>
 
         {/* â”€â”€ WORKSPACE NAVIGATION TABS (macOS Segmented Style) â”€â”€ */}
-        <div className="flex items-center gap-1.5 mt-5 pt-4 border-t border-[#EEF2F4] overflow-x-auto">
+        <div className="flex items-center gap-1.5 mt-5 pt-4 border-t border-[#EAF7F0] overflow-x-auto">
           {canManageTeam && (
             <button
               type="button"
               onClick={() => setActiveTab("users")}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "users"
-                  ? "bg-[#FAFAFA] text-[#0A0A0A] border border-[#EEF2F4] font-semibold"
-                  : "text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#FAFAFA]"
+                  ? "bg-[#F7F8F7] text-[#111111] border border-[#EAF7F0] font-semibold"
+                  : "text-[#111111] hover:text-[#111111] hover:bg-[#F7F8F7]"
               }`}
             >
               <Users className="w-3.5 h-3.5" />
@@ -226,8 +226,8 @@ export default function StaffDashboard({ defaultTab }) {
             onClick={() => setActiveTab("clock")}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === "clock"
-                ? "bg-[#FAFAFA] text-[#0A0A0A] border border-[#EEF2F4] font-semibold"
-                : "text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#FAFAFA]"
+                ? "bg-[#F7F8F7] text-[#111111] border border-[#EAF7F0] font-semibold"
+                : "text-[#111111] hover:text-[#111111] hover:bg-[#F7F8F7]"
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -239,8 +239,8 @@ export default function StaffDashboard({ defaultTab }) {
             onClick={() => setActiveTab("sales")}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === "sales"
-                ? "bg-[#FAFAFA] text-[#0A0A0A] border border-[#EEF2F4] font-semibold"
-                : "text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#FAFAFA]"
+                ? "bg-[#F7F8F7] text-[#111111] border border-[#EAF7F0] font-semibold"
+                : "text-[#111111] hover:text-[#111111] hover:bg-[#F7F8F7]"
             }`}
           >
             <DollarSign className="w-3.5 h-3.5" />
@@ -253,8 +253,8 @@ export default function StaffDashboard({ defaultTab }) {
               onClick={() => setActiveTab("my_permissions")}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "my_permissions"
-                  ? "bg-[#FAFAFA] text-[#0A0A0A] border border-[#EEF2F4] font-semibold"
-                  : "text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#FAFAFA]"
+                  ? "bg-[#F7F8F7] text-[#111111] border border-[#EAF7F0] font-semibold"
+                  : "text-[#111111] hover:text-[#111111] hover:bg-[#F7F8F7]"
               }`}
             >
               <Shield className="w-3.5 h-3.5" />
@@ -340,7 +340,7 @@ export default function StaffDashboard({ defaultTab }) {
                     type="button"
                     onClick={handleCheckIn}
                     disabled={punching || isShiftCompleted}
-                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[var(--ink)] hover:bg-[#0A0A0A] text-[var(--ink)] disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[var(--ink)] hover:bg-[#111111] text-[var(--ink)] disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{punching ? "Punching..." : isShiftCompleted ? "Shift Already Completed Today" : "Punch In / Start Shift"}</span>
@@ -350,7 +350,7 @@ export default function StaffDashboard({ defaultTab }) {
                     type="button"
                     onClick={handleCheckOut}
                     disabled={punching}
-                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[#0A0A0A] hover:bg-[#0A0A0A] text-white disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[#111111] hover:bg-[#111111] text-white disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Timer className="w-4 h-4" />
                     <span>{punching ? "Punching Out..." : "Punch Out / End Shift"}</span>

@@ -18,7 +18,7 @@ export default function Modal({
   title,
   subtitle,
   icon: Icon,
-  iconColor = "text-[var(--text-heading)] bg-[var(--slate-50)] -[var(--ink)]/30",
+  iconColor = "text-[var(--text-heading)] bg-[var(--slate-50)] bg-[var(--ink)]/30",
   children,
   footer,
   maxWidth = "max-w-lg", // max-w-md | max-w-lg | max-w-xl | max-w-2xl | max-w-3xl
@@ -45,7 +45,7 @@ export default function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 -[var(--ink)]/60 backdrop-blur-[2px] animate-in fade-in duration-150"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[var(--ink)]/60 backdrop-blur-[2px] animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -78,7 +78,7 @@ export default function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] flex items-center justify-center transition duration-150 shrink-0 ml-2 cursor-pointer"
+            className="w-8 h-8 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-600)] flex items-center justify-center transition duration-150 shrink-0 ml-2 cursor-pointer"
             aria-label="Close dialog"
           >
             <X size={15} />

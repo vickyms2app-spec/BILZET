@@ -48,15 +48,15 @@ export default function KeyboardShortcutsModal({ isOpen, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="px-5 py-2 -[var(--ink)] hover:-[var(--ink)] text-white text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
+          className="px-5 py-2 bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
         >
           Got it (Esc)
         </button>
       }
     >
-      <div className="space-y-5 text-xs text-[#27272A]">
-        <div className="p-3.5 bg-[var(--slate-50)] border -[var(--ink)]/40 rounded-[var(--radius-control)] flex items-start gap-2.5 text-[#0A0A0A]">
-          <Sparkles size={16} className="text-[#0A0A0A] mt-0.5 shrink-0" />
+      <div className="space-y-5 text-xs text-[#171717]">
+        <div className="p-3.5 bg-[var(--slate-50)] border border-[var(--ink)]/40 rounded-[var(--radius-control)] flex items-start gap-2.5 text-[#111111]">
+          <Sparkles size={16} className="text-[#111111] mt-0.5 shrink-0" />
           <p className="text-[11px] leading-relaxed">
             <strong>Smart Navigation Active:</strong> Pressing <strong>Enter</strong> automatically validates your input and moves to the next field without submitting the form prematurely. In spreadsheet tables, pressing <strong>Enter</strong> on the last cell adds a new row!
           </p>
@@ -64,20 +64,20 @@ export default function KeyboardShortcutsModal({ isOpen, onClose }) {
 
         {shortcutSections.map((sec, idx) => (
           <div key={idx} className="space-y-2">
-            <h4 className="font-bold text-[#27272A] uppercase text-[10px] tracking-wider border-b border-[var(--border)] pb-1">
+            <h4 className="font-bold text-[#171717] uppercase text-[10px] tracking-wider border-b border-[var(--border)] pb-1">
               {sec.title}
             </h4>
             <div className="divide-y divide-[var(--border)]">
               {sec.shortcuts.map((sc, sIdx) => (
                 <div key={sIdx} className="py-2 flex items-center justify-between gap-3">
-                  <span className="font-medium text-[#27272A] text-xs">
+                  <span className="font-medium text-[#171717] text-xs">
                     {sc.description}
                   </span>
                   <div className="flex items-center gap-1 shrink-0">
                     {sc.keys.map((k, kIdx) => (
                       <kbd
                         key={kIdx}
-                        className="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-white border border-[var(--border)] rounded-full text-[#27272A]"
+                        className="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-white border border-[var(--border)] rounded-full text-[#171717]"
                       >
                         {k}
                       </kbd>

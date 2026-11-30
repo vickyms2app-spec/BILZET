@@ -421,7 +421,7 @@ export default function MobileScanner() {
   return (
     <div className="min-h-screen bg-[var(--surface)] text-[var(--text-heading)] flex flex-col font-['Inter',sans-serif]">
       {/* Mobile App Header */}
-      <header className="-[var(--ink)] text-[var(--surface)] px-4 py-3.5 flex items-center justify-between sticky top-0 z-30">
+      <header className="bg-[var(--ink)] text-[var(--surface)] px-4 py-3.5 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-[var(--radius-control)] bg-white/10 text-[var(--text-heading)] flex items-center justify-center font-bold">
             <Smartphone size={18} />
@@ -442,10 +442,10 @@ export default function MobileScanner() {
             <span
               className={`w-2 h-2 rounded-full ${
                 connectionStatus === "connected"
-                  ? "-[var(--ink)] animate-pulse"
+                  ? "bg-[var(--ink)] animate-pulse"
                   : connectionStatus === "connecting" || connectionStatus === "reconnecting"
                   ? "bg-[var(--slate-50)] animate-spin"
-                  : "bg-[#0A0A0A]"
+                  : "bg-[#111111]"
               }`}
             />
             <span className="capitalize">{connectionStatus}</span>
@@ -473,8 +473,8 @@ export default function MobileScanner() {
               connectionStatus === "connected"
                 ? "bg-white text-[var(--text-heading)] border-[var(--border)]"
                 : connectionStatus === "revoked"
-                ? "bg-[var(--surface)] text-[var(--text-heading)] -[var(--ink)]"
-                : "bg-[var(--surface)] text-[var(--text-heading)] -[var(--ink)]"
+                ? "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+                : "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
             }`}
           >
             {connectionStatus === "connected" ? (
@@ -491,13 +491,13 @@ export default function MobileScanner() {
           <div
             className={`p-3 rounded-[var(--radius-panel)] text-xs font-semibold flex items-center justify-between gap-2 border animate-in fade-in slide-in-from-top-2 ${
               lastScanAlert.type === "success"
-                ? "bg-[var(--slate-50)] -[var(--slate-700)] -[var(--ink)]/30"
-                : "bg-[var(--surface)] text-[var(--text-heading)] -[var(--ink)]"
+                ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] bg-[var(--ink)]/30"
+                : "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
             }`}
           >
             <div className="flex items-center gap-2 truncate">
               {lastScanAlert.type === "success" ? (
-                <CheckCircle2 size={16} className="-[var(--slate-700)] shrink-0" />
+                <CheckCircle2 size={16} className="text-[var(--brand-green-hover)] shrink-0" />
               ) : (
                 <AlertCircle size={16} className="shrink-0" />
               )}
@@ -548,12 +548,12 @@ export default function MobileScanner() {
 
                   {/* Centered Reticle & Laser Beam */}
                   <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                    <div className="w-64 h-40 border-2 -[var(--ink)]/80 rounded-[var(--radius-panel)] relative overflow-hidden">
+                    <div className="w-64 h-40 border-2 bg-[var(--ink)]/80 rounded-[var(--radius-panel)] relative overflow-hidden">
                       <div className="absolute left-2 right-2 h-0.5 bg-[var(--ink)] animate-scan-laser pointer-events-none" />
-                      <span className="absolute -top-1 -left-1 w-4 h-4 border-t-3 border-l-3 -[var(--ink)] rounded-tl-sm" />
-                      <span className="absolute -top-1 -right-1 w-4 h-4 border-t-3 border-r-3 -[var(--ink)] rounded-tr-sm" />
-                      <span className="absolute -bottom-1 -left-1 w-4 h-4 border-b-3 border-l-3 -[var(--ink)] rounded-bl-sm" />
-                      <span className="absolute -bottom-1 -right-1 w-4 h-4 border-b-3 border-r-3 -[var(--ink)] rounded-br-sm" />
+                      <span className="absolute -top-1 -left-1 w-4 h-4 border-t-3 border-l-3 bg-[var(--ink)] rounded-tl-sm" />
+                      <span className="absolute -top-1 -right-1 w-4 h-4 border-t-3 border-r-3 bg-[var(--ink)] rounded-tr-sm" />
+                      <span className="absolute -bottom-1 -left-1 w-4 h-4 border-b-3 border-l-3 bg-[var(--ink)] rounded-bl-sm" />
+                      <span className="absolute -bottom-1 -right-1 w-4 h-4 border-b-3 border-r-3 bg-[var(--ink)] rounded-br-sm" />
                     </div>
                   </div>
 
@@ -565,8 +565,8 @@ export default function MobileScanner() {
                         onClick={toggleTorch}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition backdrop-blur-md cursor-pointer ${
                           torchOn
-                            ? "-[var(--ink)] -[var(--slate-700)] border -[var(--ink)]"
-                            : "-[var(--ink)]/60 text-white border border-white/20 hover:-[var(--ink)]/80"
+                            ? "bg-[var(--ink)] text-[var(--brand-green-hover)] border border-[var(--ink)]"
+                            : "bg-[var(--ink)]/60 text-white border border-white/20 hover:bg-[var(--ink)]/80"
                         }`}
                       >
                         {torchOn ? <Zap size={13} className="fill-current" /> : <ZapOff size={13} />}
@@ -577,7 +577,7 @@ export default function MobileScanner() {
                     )}
 
                     {zoomSupported && (
-                      <div className="flex items-center gap-1 -[var(--ink)]/60 backdrop-blur-md p-1 rounded-full border border-white/20">
+                      <div className="flex items-center gap-1 bg-[var(--ink)]/60 backdrop-blur-md p-1 rounded-full border border-white/20">
                         {[1, 2].map((lvl) => (
                           <button
                             key={lvl}
@@ -585,7 +585,7 @@ export default function MobileScanner() {
                             onClick={() => applyZoom(lvl)}
                             className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold transition cursor-pointer ${
                               zoomLevel === lvl
-                                ? "-[var(--ink)] -[var(--slate-700)]"
+                                ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
                                 : "text-white/80 hover:text-white"
                             }`}
                           >
@@ -597,7 +597,7 @@ export default function MobileScanner() {
                   </div>
 
                   {/* Bottom Scan Prompt */}
-                  <div className="absolute bottom-2.5 left-3 right-3 text-center text-[11px] text-white/90 -[var(--ink)]/65 backdrop-blur-md px-3 py-1.5 rounded-[var(--radius-control)] border border-white/10">
+                  <div className="absolute bottom-2.5 left-3 right-3 text-center text-[11px] text-white/90 bg-[var(--ink)]/65 backdrop-blur-md px-3 py-1.5 rounded-[var(--radius-control)] border border-white/10">
                     Point camera at barcode · Auto-transmits to laptop
                   </div>
                 </>
@@ -621,8 +621,8 @@ export default function MobileScanner() {
               </div>
 
               {connectionStatus === "connected" && (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--slate-50)] -[var(--slate-700)] border -[var(--ink)]/30 text-xs font-semibold">
-                  <ShieldCheck size={14} className="-[var(--slate-700)]" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--slate-50)] text-[var(--brand-green-hover)] border border-[var(--ink)]/30 text-xs font-semibold">
+                  <ShieldCheck size={14} className="text-[var(--brand-green-hover)]" />
                   <span>Authenticated as Authorized Scanner</span>
                 </div>
               )}
@@ -635,7 +635,7 @@ export default function MobileScanner() {
               <button
                 type="button"
                 onClick={stopCamera}
-                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--surface)] hover:bg-[var(--surface)] text-[var(--text-heading)] font-bold text-sm transition flex items-center justify-center gap-2 border -[var(--ink)] cursor-pointer active:scale-[0.99]"
+                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--surface)] hover:bg-[var(--surface)] text-[var(--text-heading)] font-bold text-sm transition flex items-center justify-center gap-2 border border-[var(--ink)] cursor-pointer active:scale-[0.99]"
               >
                 <Power size={18} />
                 <span>Stop Camera Scanning</span>
@@ -667,13 +667,13 @@ export default function MobileScanner() {
                 placeholder="Type or paste barcode..."
                 value={manualCode}
                 onChange={(e) => setManualCode(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 text-xs bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] font-mono text-[var(--text-heading)]"
+                className="w-full pl-8 pr-3 py-2 text-xs bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] font-mono text-[var(--text-heading)]"
               />
             </div>
             <button
               type="submit"
               disabled={sendingManual || !manualCode.trim() || connectionStatus !== "connected"}
-              className="px-4 py-2 -[var(--ink)] hover:-[var(--ink)] disabled:opacity-50 text-white text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
+              className="px-4 py-2 bg-[var(--ink)] hover:bg-[var(--ink)] disabled:opacity-50 text-white text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
             >
               {sendingManual ? "Sending…" : "Send"}
             </button>
@@ -693,7 +693,7 @@ export default function MobileScanner() {
                   className="flex items-center justify-between p-2 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] text-xs"
                 >
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="-[var(--slate-700)]" />
+                    <CheckCircle2 size={14} className="text-[var(--brand-green-hover)]" />
                     <span className="font-mono font-bold text-[var(--text-heading)]">{scan.code}</span>
                   </div>
                   <span className="text-[10px] text-[var(--text-secondary)]">{scan.time}</span>

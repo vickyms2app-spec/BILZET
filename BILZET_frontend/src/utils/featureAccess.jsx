@@ -478,8 +478,8 @@ export function LockedFeatureGate({
       <div
         className={`w-12 h-12 rounded-2xl mx-auto flex items-center justify-center ${
           isPremium
-            ? "bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)]"
-            : "bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/30"
+            ? "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)]"
+            : "bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/30"
         }`}
       >
         <Lock size={22} />

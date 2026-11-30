@@ -23,12 +23,12 @@ export default function HeldBillsModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto -[var(--ink)]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[var(--ink)]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
       <div className="bg-white rounded-[var(--radius-panel)] max-w-2xl w-full overflow-hidden shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95 my-auto flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="bg-[var(--ink)] text-white px-5 sm:px-6 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--slate-50)] border -[var(--ink)] flex items-center justify-center text-[var(--text-heading)]">
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--slate-50)] border border-[var(--ink)] flex items-center justify-center text-[var(--text-heading)]">
               <Clock size={20} />
             </div>
             <div>
@@ -59,7 +59,7 @@ export default function HeldBillsModal({
         <div className="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
           {heldBills.length === 0 ? (
             <div className="py-14 text-center space-y-3">
-              <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)] flex items-center justify-center mx-auto">
+              <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--ink)] text-[var(--text-heading)] flex items-center justify-center mx-auto">
                 <Clock size={28} />
               </div>
               <div className="max-w-sm mx-auto">
@@ -86,7 +86,7 @@ export default function HeldBillsModal({
                 return (
                   <div
                     key={bill.id}
-                    className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-white hover:-[var(--ink)] transition-all duration-200 space-y-3"
+                    className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-white hover:bg-[var(--ink)] transition-all duration-200 space-y-3"
                   >
                     {/* Top Row: Bill No & Timestamp */}
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
@@ -139,7 +139,7 @@ export default function HeldBillsModal({
                       <button
                         type="button"
                         onClick={() => onDeleteHeldBill(bill.id)}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-heading)] hover:-[var(--slate-600)] hover:bg-[var(--surface)] px-2.5 py-1 rounded-lg transition cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--slate-600)] hover:bg-[var(--surface)] px-2.5 py-1 rounded-lg transition cursor-pointer"
                       >
                         <Trash2 size={13} />
                         <span>Discard Bill</span>
@@ -148,7 +148,7 @@ export default function HeldBillsModal({
                       <button
                         type="button"
                         onClick={() => onResumeBill(bill)}
-                        className="inline-flex items-center gap-1.5 px-4 py-1.5 -[var(--ink)] hover:-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-bold transition active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[var(--ink)] hover:bg-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-bold transition active:scale-95 cursor-pointer"
                       >
                         <Play size={13} fill="currentColor" className="text-[var(--text-heading)]" />
                         <span>Resume &amp; Settle</span>
@@ -172,7 +172,7 @@ export default function HeldBillsModal({
               <button
                 type="button"
                 onClick={onClearAllHeld}
-                className="text-[var(--text-secondary)] hover:-[var(--slate-600)] font-semibold text-xs px-2 py-1"
+                className="text-[var(--text-secondary)] hover:bg-[var(--slate-600)] font-semibold text-xs px-2 py-1"
               >
                 Clear All
               </button>

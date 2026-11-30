@@ -268,10 +268,10 @@ export default function WhatsAppQuotationShareModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto -[var(--ink)]/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[var(--ink)]/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
       <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] max-w-5xl w-full max-h-[95vh] flex flex-col overflow-hidden shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95 my-auto">
         {/* Modal Header */}
-        <div className="-[var(--ink)] text-[var(--surface)] px-5 sm:px-6 py-3.5 flex items-center justify-between shrink-0">
+        <div className="bg-[var(--ink)] text-[var(--surface)] px-5 sm:px-6 py-3.5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] flex items-center justify-center font-bold">
               <MessageCircle size={18} />
@@ -299,10 +299,10 @@ export default function WhatsAppQuotationShareModal({
         {/* Modal Main Content: Split View (Left: Quotation Document Preview, Right: WhatsApp Configuration) */}
         <div className="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 min-h-0">
           {/* Left Column: Live Master Document Preview (Col 7) */}
-          <div className="lg:col-span-7 bg-[#FAFAFA] p-3 sm:p-5 overflow-y-auto flex flex-col border-b lg:border-b-0 lg:border-r border-[var(--border)]">
+          <div className="lg:col-span-7 bg-[#F7F8F7] p-3 sm:p-5 overflow-y-auto flex flex-col border-b lg:border-b-0 lg:border-r border-[var(--border)]">
             <div className="flex items-center justify-between mb-2 px-1">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-heading)]">
-                <FileText size={14} className="text-[#0A0A0A]" />
+                <FileText size={14} className="text-[#111111]" />
                 <span>Quotation Document Preview (Billing Template)</span>
               </div>
               <span className="text-[10px] font-semibold text-[var(--text-heading)]">
@@ -358,7 +358,7 @@ export default function WhatsAppQuotationShareModal({
                     placeholder="Enter 10-digit mobile number"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full pl-11 pr-3 py-2 text-xs bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] font-mono font-medium text-[var(--text-heading)] transition"
+                    className="w-full pl-11 pr-3 py-2 text-xs bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] font-mono font-medium text-[var(--text-heading)] transition"
                   />
                 </div>
                 <p className="text-[10px] text-[var(--text-secondary)] mt-1">
@@ -376,7 +376,7 @@ export default function WhatsAppQuotationShareModal({
                   <button
                     type="button"
                     onClick={handleCopyCaption}
-                    className="text-[10px] font-semibold text-[var(--text-secondary)] hover:-[var(--slate-600)] flex items-center gap-1 cursor-pointer"
+                    className="text-[10px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--slate-600)] flex items-center gap-1 cursor-pointer"
                   >
                     {copiedCaption ? <Check size={11} className="text-[var(--text-heading)]" /> : <Copy size={11} />}
                     <span>{copiedCaption ? "Copied" : "Copy text"}</span>
@@ -387,7 +387,7 @@ export default function WhatsAppQuotationShareModal({
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
                   placeholder="Enter message caption to accompany the quotation PDF..."
-                  className="w-full p-3 text-xs bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] text-[var(--text-heading)] leading-relaxed resize-none font-medium transition"
+                  className="w-full p-3 text-xs bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] text-[var(--text-heading)] leading-relaxed resize-none font-medium transition"
                 />
               </div>
 
@@ -396,12 +396,12 @@ export default function WhatsAppQuotationShareModal({
                 <div
                   className={`p-3 rounded-[var(--radius-panel)] text-xs flex items-start gap-2.5 border ${
                     statusFeedback.type === "success"
-                      ? "bg-[var(--slate-50)] -[var(--slate-700)] -[var(--ink)]/30"
-                      : "bg-[var(--surface)] text-[var(--text-heading)] -[var(--ink)]"
+                      ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] bg-[var(--ink)]/30"
+                      : "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
                   }`}
                 >
                   {statusFeedback.type === "success" ? (
-                    <CheckCircle2 size={16} className="-[var(--slate-700)] shrink-0 mt-0.5" />
+                    <CheckCircle2 size={16} className="text-[var(--brand-green-hover)] shrink-0 mt-0.5" />
                   ) : (
                     <AlertCircle size={16} className="text-[var(--text-heading)] shrink-0 mt-0.5" />
                   )}
@@ -417,7 +417,7 @@ export default function WhatsAppQuotationShareModal({
                 type="button"
                 onClick={handleSendViaWhatsApp}
                 disabled={generatingPdf}
-                className="w-full py-3 rounded-[var(--radius-panel)] bg-[#0A0A0A] hover:bg-[#0A0A0A] active:scale-[0.99] disabled:opacity-50 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-[var(--radius-panel)] bg-[#111111] hover:bg-[#111111] active:scale-[0.99] disabled:opacity-50 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer"
               >
                 {generatingPdf ? (
                   <>
@@ -448,7 +448,7 @@ export default function WhatsAppQuotationShareModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="py-2 px-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] text-xs font-semibold transition cursor-pointer"
+                  className="py-2 px-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-600)] text-xs font-semibold transition cursor-pointer"
                 >
                   Close
                 </button>

@@ -164,7 +164,7 @@ export default function StockTransfers() {
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
             <ArrowRightLeft size={20} />
           </div>
           <div>
@@ -189,7 +189,7 @@ export default function StockTransfers() {
             setErrorMsg("");
             setShowModal(true);
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold -[var(--ink)] hover:-[var(--ink)] text-white transition cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--ink)] hover:bg-[var(--ink)] text-white transition cursor-pointer self-start sm:self-auto"
         >
           <Plus size={14} className="text-[var(--text-heading)]" />
           <span>New Stock Transfer</span>
@@ -198,13 +198,13 @@ export default function StockTransfers() {
 
       {/* â”€â”€ Notifications â”€â”€ */}
       {successMsg && (
-        <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--slate-50)] border -[var(--ink)]/30 -[var(--slate-700)] text-xs font-semibold flex items-center gap-2">
-          <CheckCircle2 size={16} className="-[var(--slate-700)] shrink-0" />
+        <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--slate-50)] border border-[var(--ink)]/30 text-[var(--brand-green-hover)] text-xs font-semibold flex items-center gap-2">
+          <CheckCircle2 size={16} className="text-[var(--brand-green-hover)] shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
       {errorMsg && (
-        <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[#0A0A0A]/30 text-[var(--text-heading)] text-xs font-semibold flex items-center gap-2">
+        <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[#111111]/30 text-[var(--text-heading)] text-xs font-semibold flex items-center gap-2">
           <AlertTriangle size={16} className="text-[var(--text-heading)] shrink-0" />
           <span>{errorMsg}</span>
         </div>
@@ -245,7 +245,7 @@ export default function StockTransfers() {
         </div>
       ) : filteredTransfers.length === 0 ? (
         <div className="p-12 text-center bg-[var(--surface)] rounded-[var(--radius-panel)] border border-dashed border-[var(--border)]">
-          <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center mx-auto mb-3">
+          <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center mx-auto mb-3">
             <ArrowRightLeft size={20} />
           </div>
           <h3 className="text-sm font-bold text-[var(--text-heading)]">No stock transfers recorded yet</h3>
@@ -256,7 +256,7 @@ export default function StockTransfers() {
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold -[var(--ink)] hover:-[var(--ink)] text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--ink)] hover:bg-[var(--ink)] text-white transition cursor-pointer"
             >
               <Plus size={14} className="text-[var(--text-heading)]" />
               <span>Create First Transfer</span>
@@ -301,7 +301,7 @@ export default function StockTransfers() {
                     </td>
                     <td className="py-3 px-4 text-[var(--text-secondary)]">
                       <span className="inline-flex items-center gap-1.5 text-[var(--text-heading)] font-semibold text-[11px]">
-                        <Building2 size={11} className="-[var(--slate-700)]" />
+                        <Building2 size={11} className="text-[var(--brand-green-hover)]" />
                         <span>{t.toWarehouse?.name || "Godown"}</span>
                       </span>
                     </td>
@@ -310,7 +310,7 @@ export default function StockTransfers() {
                     </td>
                     <td className="py-3 px-4">
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-heading)]">
-                        <CheckCircle2 size={12} className="-[var(--slate-700)]" />
+                        <CheckCircle2 size={12} className="text-[var(--brand-green-hover)]" />
                         <span>Completed</span>
                       </span>
                     </td>
@@ -327,11 +327,11 @@ export default function StockTransfers() {
 
       {/* â”€â”€ New Stock Transfer Modal â”€â”€ */}
       {showModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto p-4 -[var(--ink)]/60 backdrop-blur-xs flex items-center justify-center">
+        <div className="fixed inset-0 z-50 overflow-y-auto p-4 bg-[var(--ink)]/60 backdrop-blur-xs flex items-center justify-center">
           <div className="bg-[var(--surface)] w-full max-w-md rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden fade-up p-6">
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center">
                   <ArrowRightLeft size={16} />
                 </div>
                 <div>
@@ -342,7 +342,7 @@ export default function StockTransfers() {
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="text-[var(--text-secondary)] hover:-[var(--slate-600)] p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--canvas)] transition cursor-pointer"
+                className="text-[var(--text-secondary)] hover:bg-[var(--slate-600)] p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--canvas)] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -356,7 +356,7 @@ export default function StockTransfers() {
                     required
                     value={form.sourceWarehouseId}
                     onChange={(e) => setForm({ ...form, sourceWarehouseId: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 text-[var(--text-heading)] font-medium"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 text-[var(--text-heading)] font-medium"
                   >
                     <option value="">Select Origin...</option>
                     {warehouses.map((w) => (
@@ -373,7 +373,7 @@ export default function StockTransfers() {
                     required
                     value={form.destinationWarehouseId}
                     onChange={(e) => setForm({ ...form, destinationWarehouseId: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 text-[var(--text-heading)] font-medium"
+                    className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 text-[var(--text-heading)] font-medium"
                   >
                     <option value="">Select Destination...</option>
                     {warehouses
@@ -393,7 +393,7 @@ export default function StockTransfers() {
                   required
                   value={form.productId}
                   onChange={(e) => setForm({ ...form, productId: e.target.value })}
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 text-[var(--text-heading)] font-medium"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 text-[var(--text-heading)] font-medium"
                 >
                   <option value="">Select Product...</option>
                   {products.map((p) => (
@@ -412,7 +412,7 @@ export default function StockTransfers() {
                   required
                   value={form.quantity}
                   onChange={(e) => setForm({ ...form, quantity: Math.max(1, parseInt(e.target.value) || 1) })}
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 text-[var(--text-heading)] font-mono font-bold"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 text-[var(--text-heading)] font-mono font-bold"
                 />
               </div>
 
@@ -423,7 +423,7 @@ export default function StockTransfers() {
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
                   placeholder="e.g. Inter-branch replenishment, shelf restock"
-                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:-[var(--ink)] focus:ring-2 focus:-[var(--slate-600)]/15 text-[var(--text-heading)]"
+                  className="w-full px-3 py-2 border border-[var(--border)] bg-white rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 text-[var(--text-heading)]"
                 />
               </div>
 
@@ -438,7 +438,7 @@ export default function StockTransfers() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
                 >
                   <ArrowRightLeft size={13} className="text-[var(--text-heading)]" />
                   <span>{submitting ? "Transferring..." : "Confirm & Transfer"}</span>

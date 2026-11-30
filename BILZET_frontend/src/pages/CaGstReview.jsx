@@ -462,7 +462,7 @@ export default function CaGstReview({
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    returnStatus === "READY_FOR_REVIEW" ? "bg-[var(--slate-50)]" : "-[var(--ink)]"
+                    returnStatus === "READY_FOR_REVIEW" ? "bg-[var(--slate-50)]" : "bg-[var(--ink)]"
                   }`}
                 />
                 {returnStatus === "READY_FOR_REVIEW" ? "Ready for Review" : "Draft Return"}
@@ -475,7 +475,7 @@ export default function CaGstReview({
             {/* Exceptions Inbox */}
             <button
               onClick={() => onNavigateTab("exceptions")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border -[var(--ink)]/30 bg-[var(--slate-50)] -[var(--slate-700)] hover:bg-[var(--slate-50)] transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--ink)]/30 bg-[var(--slate-50)] text-[var(--brand-green-hover)] hover:bg-[var(--slate-50)] transition"
               title="Open CA Exceptions Inbox"
             >
               <AlertTriangle size={14} className="text-[var(--text-heading)]" />
@@ -485,7 +485,7 @@ export default function CaGstReview({
             {/* Review Errors */}
             <button
               onClick={() => setErrorsModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border -[var(--ink)] bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--ink)] bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition"
               title="Review potential GST reporting errors"
             >
               <AlertTriangle size={14} className="text-[var(--text-heading)]" />
@@ -513,7 +513,7 @@ export default function CaGstReview({
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold transition ${
                 returnStatus === "READY_FOR_REVIEW"
                   ? "bg-[var(--ink)] text-white hover:bg-[var(--ink-hover)]"
-                  : "-[var(--ink)] text-white hover:-[var(--ink-hover)]"
+                  : "bg-[var(--ink)] text-white hover:bg-[var(--ink-hover)]"
               }`}
             >
               <CheckCircle2 size={14} />
@@ -524,7 +524,7 @@ export default function CaGstReview({
             <button
               onClick={loadGstData}
               title="Reload GST Data"
-              className="p-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)] hover:-[var(--slate-600)] hover:bg-[var(--canvas)] transition"
+              className="p-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--slate-600)] hover:bg-[var(--canvas)] transition"
             >
               <RefreshCw size={15} className={loading ? "animate-spin text-[var(--text-heading)]" : ""} />
             </button>
@@ -565,14 +565,14 @@ export default function CaGstReview({
         </div>
 
         {/* Card 2: Output GST */}
-        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border -[var(--ink)]/30/80 bg-[var(--slate-50)]/20">
-          <div className="flex items-center justify-between -[var(--slate-700)]">
+        <div className="bg-white p-4.5 rounded-[var(--radius-panel)] border border-[var(--ink)]/30/80 bg-[var(--slate-50)]/20">
+          <div className="flex items-center justify-between text-[var(--brand-green-hover)]">
             <span className="text-[11px] font-bold uppercase tracking-wider">
               2. Output GST
             </span>
             <Percent size={16} className="text-[var(--text-heading)]" />
           </div>
-          <div className="text-2xl font-black -[var(--slate-700)] mt-2 font-mono">
+          <div className="text-2xl font-black text-[var(--brand-green-hover)] mt-2 font-mono">
             ₹{summaryMetrics.outputGst.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </div>
           <span className="text-[11px] text-[var(--text-heading)]/80 mt-1 block">
@@ -628,8 +628,8 @@ export default function CaGstReview({
             onClick={() => setActiveTab("sales")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "sales"
-                ? "-[var(--ink)] -[var(--slate-700)] bg-white"
-                : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                ? "bg-[var(--ink)] text-[var(--brand-green-hover)] bg-white"
+                : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
             <FileText size={15} />
@@ -640,8 +640,8 @@ export default function CaGstReview({
             onClick={() => setActiveTab("purchases")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "purchases"
-                ? "-[var(--ink)] -[var(--slate-700)] bg-white"
-                : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                ? "bg-[var(--ink)] text-[var(--brand-green-hover)] bg-white"
+                : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
             <ShoppingBag size={15} />
@@ -652,8 +652,8 @@ export default function CaGstReview({
             onClick={() => setActiveTab("reconciliation")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "reconciliation"
-                ? "-[var(--ink)] -[var(--slate-700)] bg-white"
-                : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                ? "bg-[var(--ink)] text-[var(--brand-green-hover)] bg-white"
+                : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
             <Scale size={15} />
@@ -675,7 +675,7 @@ export default function CaGstReview({
                   placeholder="Search invoice #, customer, GSTIN..."
                   value={salesSearch}
                   onChange={(e) => setSalesSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)] bg-[var(--canvas)]"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--ink)] bg-[var(--canvas)]"
                 />
               </div>
 
@@ -778,7 +778,7 @@ export default function CaGstReview({
                           <td className="py-3 px-4 text-center">
                             <button
                               onClick={() => setSelectedInvoice(inv)}
-                              className="p-1 rounded-lg hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] transition"
+                              className="p-1 rounded-lg hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-600)] transition"
                               title="View Invoice Details"
                             >
                               <Eye size={15} />
@@ -852,7 +852,7 @@ export default function CaGstReview({
                   placeholder="Search bill #, supplier, GSTIN..."
                   value={purchasesSearch}
                   onChange={(e) => setPurchasesSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:-[var(--ink)] bg-[var(--canvas)]"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:border-[var(--ink)] bg-[var(--canvas)]"
                 />
               </div>
 
@@ -944,7 +944,7 @@ export default function CaGstReview({
                           <td className="py-3 px-4 text-center">
                             <button
                               onClick={() => setSelectedPurchase(p)}
-                              className="p-1 rounded-lg hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:-[var(--slate-600)] transition"
+                              className="p-1 rounded-lg hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-600)] transition"
                               title="View Purchase Details"
                             >
                               <Eye size={15} />
@@ -1280,7 +1280,7 @@ export default function CaGstReview({
                 validationErrors.map((err, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 rounded-[var(--radius-control)] border -[var(--ink)] bg-[var(--surface)] space-y-1.5"
+                    className="p-3.5 rounded-[var(--radius-control)] border border-[var(--ink)] bg-[var(--surface)] space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold font-mono text-[var(--text-heading)]">{err.reference}</span>
@@ -1289,7 +1289,7 @@ export default function CaGstReview({
                       </span>
                     </div>
                     <div className="text-[var(--text-secondary)] font-medium">{err.message}</div>
-                    <div className="flex justify-between text-[11px] text-[var(--text-secondary)] pt-1 border-t -[var(--ink)]">
+                    <div className="flex justify-between text-[11px] text-[var(--text-secondary)] pt-1 border-t border-[var(--ink)]">
                       <span>Party: {err.party}</span>
                       <span className="font-mono font-bold text-[var(--text-secondary)]">₹{Number(err.amount).toFixed(2)}</span>
                     </div>

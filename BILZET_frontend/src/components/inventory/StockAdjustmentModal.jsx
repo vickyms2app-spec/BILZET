@@ -122,7 +122,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-[var(--border)] bg-[var(--canvas)]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-[var(--slate-50)] border -[var(--ink)]/30 text-[var(--text-heading)] rounded-[var(--radius-control)]">
+            <div className="p-2 bg-[var(--slate-50)] border border-[var(--ink)]/30 text-[var(--text-heading)] rounded-[var(--radius-control)]">
               <Boxes className="w-5 h-5" />
             </div>
             <div>
@@ -141,7 +141,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
           {error && (
-            <div className="p-3 bg-[var(--surface)] border -[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-center gap-2">
+            <div className="p-3 bg-[var(--surface)] border border-[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -159,7 +159,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 placeholder="Search by name, SKU or barcode…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
               />
             </div>
 
@@ -214,7 +214,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("ADD")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "ADD"
-                    ? "-[var(--ink)] text-white -[var(--ink)]"
+                    ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
                     : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                 }`}
               >
@@ -227,7 +227,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("REDUCE")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "REDUCE"
-                    ? "-[var(--ink)] text-white -[var(--ink)]"
+                    ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
                     : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                 }`}
               >
@@ -240,7 +240,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("SET")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "SET"
-                    ? "-[var(--ink)] text-white -[var(--ink)]"
+                    ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
                     : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                 }`}
               >
@@ -271,7 +271,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 required
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="w-24 px-3 py-1.5 text-base font-bold text-right bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
+                className="w-24 px-3 py-1.5 text-base font-bold text-right bg-white border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
               />
             </div>
 
@@ -303,7 +303,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)]"
+              className="w-full px-3.5 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)]"
             >
               <option value="Stock Audit / Physical Count">Stock Audit / Physical Count</option>
               <option value="Damaged / Broken in Store">Damaged / Broken in Store</option>
@@ -324,7 +324,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
               placeholder="e.g. Shelf recount by cashier on shift close"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
+              className="w-full px-3.5 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
             />
           </div>
 
@@ -340,7 +340,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 -[var(--ink)] hover:-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
+              className="px-5 py-2 bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
             >
               <Boxes className="w-4 h-4" />
               <span>{submitting ? "Updating…" : "Apply Adjustment"}</span>

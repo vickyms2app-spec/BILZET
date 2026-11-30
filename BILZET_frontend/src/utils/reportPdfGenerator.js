@@ -71,12 +71,12 @@ export function generateReportsPdf({
   let cursorY = 12;
 
   // Colors
-  const primaryNavy = [15, 39, 71]; // #0A0A0A
-  const accentBlue = [37, 99, 235]; // #0A0A0A
-  const textDark = [15, 23, 42]; // #0A0A0A
-  const textMuted = [100, 116, 139]; // #71717A
-  const bgLight = [248, 250, 252]; // #EEF2F4
-  const borderLight = [226, 232, 240]; // #FAFAFA
+  const primaryNavy = [15, 39, 71]; // #111111
+  const accentBlue = [37, 99, 235]; // #111111
+  const textDark = [15, 23, 42]; // #111111
+  const textMuted = [100, 116, 139]; // #737373
+  const bgLight = [248, 250, 252]; // #EAF7F0
+  const borderLight = [226, 232, 240]; // #F7F8F7
 
   const shopName = shopSettings?.shopName || "BILZET RETAIL STORE";
   const shopAddress = shopSettings?.address || "Business Premises, Commercial Plaza";

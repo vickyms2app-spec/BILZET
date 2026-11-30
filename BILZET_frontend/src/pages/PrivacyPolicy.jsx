@@ -4,7 +4,7 @@ export default function PrivacyPolicy() {
   return (
     <LegalPageLayout title="Privacy Policy">
       <section className="space-y-2">
-        <h2 className="text-base font-bold text-[#27272A]">1. Information We Collect</h2>
+        <h2 className="text-base font-bold text-[#171717]">1. Information We Collect</h2>
         <p>
           BILZET collects account details (name, email address, phone number), business profile information
           (store name, GSTIN, business address, logo, and authorized signature), and transactional billing,
@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-bold text-[#27272A]">2. How We Use Your Information</h2>
+        <h2 className="text-base font-bold text-[#171717]">2. How We Use Your Information</h2>
         <p>
           Your data is used solely to provide POS billing, invoice generation, GST reporting, inventory
           tracking, multi-store administration, and subscription management. We do not sell or rent your
@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-bold text-[#27272A]">3. Payment &amp; Authentication Security</h2>
+        <h2 className="text-base font-bold text-[#171717]">3. Payment &amp; Authentication Security</h2>
         <p>
           Authentication is handled securely through Clerk and encrypted session tokens. Online subscription
           payments are processed via Razorpay; BILZET never stores your full card number, CVV, or UPI PIN.
@@ -31,11 +31,11 @@ export default function PrivacyPolicy() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-bold text-[#27272A]">4. Data Retention &amp; Access</h2>
+        <h2 className="text-base font-bold text-[#171717]">4. Data Retention &amp; Access</h2>
         <p>
           Invoice and GST records are retained as required for tax and audit compliance. Store owners may
           update business details, export reports, or request account deletion by contacting support at{" "}
-          <span className="font-semibold text-[#27272A]">contact@bilzet.com</span>.
+          <span className="font-semibold text-[#171717]">contact@bilzet.com</span>.
         </p>
       </section>
     </LegalPageLayout>

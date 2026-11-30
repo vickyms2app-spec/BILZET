@@ -19,19 +19,19 @@ class RouteErrorBoundary extends Component {
     if (this.state.error) {
       const msg = this.state.error?.message || String(this.state.error);
       return (
-        <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#EEF2F4", padding: 32 }}>
-          <div style={{ maxWidth: 520, width: "100%", background: "#FFFFFF", border: "1px solid #E4E4E7", borderRadius: 10, padding: 32, boxShadow: "0 10px 25px -5px rgba(10,10,10,0.1)" }}>
-            <h2 style={{ color: "#0A0A0A", fontWeight: 600, fontSize: 18, marginBottom: 8 }}>⚠ Page Error</h2>
-            <p style={{ color: "#71717A", fontSize: 13, marginBottom: 16, lineHeight: 1.6 }}>
+        <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#EAF7F0", padding: 32 }}>
+          <div style={{ maxWidth: 520, width: "100%", background: "#FFFFFF", border: "1px solid #E7EAE8", borderRadius: 10, padding: 32, boxShadow: "0 10px 25px -5px rgba(10,10,10,0.1)" }}>
+            <h2 style={{ color: "#111111", fontWeight: 600, fontSize: 18, marginBottom: 8 }}>⚠ Page Error</h2>
+            <p style={{ color: "#737373", fontSize: 13, marginBottom: 16, lineHeight: 1.6 }}>
               A rendering error occurred. Open <strong>DevTools → Console</strong> (F12) for the full stack trace.
             </p>
-            <pre style={{ background: "#FAFAFA", border: "1px solid #E4E4E7", borderRadius: 6, padding: 12, fontSize: 12, color: "#0A0A0A", whiteSpace: "pre-wrap", wordBreak: "break-word", marginBottom: 20 }}>
+            <pre style={{ background: "#F7F8F7", border: "1px solid #E7EAE8", borderRadius: 6, padding: 12, fontSize: 12, color: "#111111", whiteSpace: "pre-wrap", wordBreak: "break-word", marginBottom: 20 }}>
               {msg}
             </pre>
-            <button onClick={() => window.location.reload()} style={{ padding: "8px 18px", background: "#0A0A0A", color: "#FFFFFF", border: "none", borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: "pointer" }}>
+            <button onClick={() => window.location.reload()} style={{ padding: "8px 18px", background: "#111111", color: "#FFFFFF", border: "none", borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: "pointer" }}>
               Reload Page
             </button>
-            <button onClick={() => { localStorage.removeItem("bilzet_access_token"); window.location.href = "/sign-in"; }} style={{ marginLeft: 10, padding: "8px 18px", background: "#FFFFFF", color: "#0A0A0A", border: "1px solid #FAFAFA", borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: "pointer" }}>
+            <button onClick={() => { localStorage.removeItem("bilzet_access_token"); window.location.href = "/sign-in"; }} style={{ marginLeft: 10, padding: "8px 18px", background: "#FFFFFF", color: "#111111", border: "1px solid #F7F8F7", borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: "pointer" }}>
               Sign Out &amp; Retry
             </button>
           </div>

@@ -229,7 +229,7 @@ export default function CaReferral() {
   if (loading) {
     return (
       <div className="min-h-[500px] flex flex-col items-center justify-center p-8 text-center">
-        <div className="w-10 h-10 border-4 -[var(--ink)]/20 border-t-blue-600 rounded-[var(--radius-control)] animate-spin mb-4" />
+        <div className="w-10 h-10 border-4 bg-[var(--ink)]/20 border-t-blue-600 rounded-[var(--radius-control)] animate-spin mb-4" />
         <p className="text-sm font-semibold text-[var(--text-secondary)]">Loading Refer & Earn Workspace…</p>
         <p className="text-xs text-[var(--text-muted)] mt-1">Verifying Chartered Accountant credentials</p>
       </div>
@@ -238,7 +238,7 @@ export default function CaReferral() {
 
   if (error) {
     return (
-      <div className="max-w-xl mx-auto my-12 p-6 bg-white border -[var(--ink)] rounded-[var(--radius-panel)] text-center">
+      <div className="max-w-xl mx-auto my-12 p-6 bg-white border border-[var(--ink)] rounded-[var(--radius-panel)] text-center">
         <div className="w-12 h-12 bg-[var(--surface)] text-[var(--text-heading)] rounded-[var(--radius-control)] flex items-center justify-center mx-auto mb-3">
           <AlertCircle size={26} />
         </div>
@@ -262,7 +262,7 @@ export default function CaReferral() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 py-6 font-['Plus_Jakarta_Sans',sans-serif]">
       {/* Header Banner */}
-      <div className="relative overflow-hidden -[var(--ink)] rounded-[var(--radius-panel)] p-6 sm:p-8 text-white border border-white/10">
+      <div className="relative overflow-hidden bg-[var(--ink)] rounded-[var(--radius-panel)] p-6 sm:p-8 text-white border border-white/10">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[var(--text-heading)] text-xs font-bold tracking-wide uppercase">
@@ -282,7 +282,7 @@ export default function CaReferral() {
               disabled={!canRedeem}
               className={`px-5 py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition ${
                 canRedeem
-                  ? "-[var(--ink)] hover:bg-[#E4E4E7] -[var(--slate-700)] cursor-pointer"
+                  ? "bg-[var(--ink)] hover:bg-[#E7EAE8] text-[var(--brand-green-hover)] cursor-pointer"
                   : "bg-[var(--ink-hover)] text-[var(--text-secondary)] border border-[var(--ink-hover)] cursor-not-allowed"
               }`}
             >
@@ -392,7 +392,7 @@ export default function CaReferral() {
               </div>
               <button
                 onClick={handleCopyCode}
-                className="p-1.5 hover:bg-white rounded-lg text-[var(--text-secondary)] hover:-[var(--slate-600)] border border-transparent hover:border-[var(--border)] transition"
+                className="p-1.5 hover:bg-white rounded-lg text-[var(--text-secondary)] hover:bg-[var(--slate-600)] border border-transparent hover:border-[var(--border)] transition"
                 title="Copy Code"
               >
                 {copiedCode ? <Check size={16} className="text-[var(--text-secondary)]" /> : <Copy size={16} />}
@@ -403,7 +403,7 @@ export default function CaReferral() {
             <div className="flex items-center gap-2">
               <button
                 onClick={handleCopyLink}
-                className="flex-1 sm:flex-initial px-4 py-2.5 -[var(--ink)] hover:-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                className="flex-1 sm:flex-initial px-4 py-2.5 bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 {copiedLink ? <Check size={14} /> : <Copy size={14} />}
                 {copiedLink ? "Link Copied!" : "Copy Link"}
@@ -421,7 +421,7 @@ export default function CaReferral() {
         </div>
 
         {/* Clear Business Rule Explainer Callout */}
-        <div className="mt-5 p-3.5 bg-[var(--surface)] border -[var(--ink)] rounded-[var(--radius-control)] flex items-start gap-3">
+        <div className="mt-5 p-3.5 bg-[var(--surface)] border border-[var(--ink)] rounded-[var(--radius-control)] flex items-start gap-3">
           <Info size={18} className="text-[var(--text-heading)] shrink-0 mt-0.5" />
           <div className="text-xs text-[var(--text-heading)] leading-relaxed">
             <span className="font-bold">Authoritative Qualification Rule:</span> Referral coins are credited only after the referred store completes its <span className="font-semibold underline">first verified successful paid subscription payment</span> (Pro or Premium). Simple store registration, free trials, or failed payments do not generate coins.
@@ -438,8 +438,8 @@ export default function CaReferral() {
               onClick={() => setActiveTab("referrals")}
               className={`pb-3 text-xs font-bold transition flex items-center gap-2 border-b-2 cursor-pointer ${
                 activeTab === "referrals"
-                  ? "-[var(--ink)] text-[var(--text-heading)]"
-                  : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                  ? "bg-[var(--ink)] text-[var(--text-heading)]"
+                  : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
               Referred Businesses
@@ -452,8 +452,8 @@ export default function CaReferral() {
               onClick={() => setActiveTab("payouts")}
               className={`pb-3 text-xs font-bold transition flex items-center gap-2 border-b-2 cursor-pointer ${
                 activeTab === "payouts"
-                  ? "-[var(--ink)] text-[var(--text-heading)]"
-                  : "border-transparent text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                  ? "bg-[var(--ink)] text-[var(--text-heading)]"
+                  : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
               Payouts &amp; Redemptions
@@ -468,7 +468,7 @@ export default function CaReferral() {
               if (activeTab === "referrals") fetchReferrals(referralPage);
               else fetchPayouts(payoutPage);
             }}
-            className="text-xs text-[var(--text-secondary)] hover:-[var(--slate-600)] pb-3 flex items-center gap-1 transition cursor-pointer"
+            className="text-xs text-[var(--text-secondary)] hover:bg-[var(--slate-600)] pb-3 flex items-center gap-1 transition cursor-pointer"
           >
             <RefreshCw size={12} className={referralLoading || payoutLoading ? "animate-spin" : ""} />
             Refresh
@@ -722,7 +722,7 @@ export default function CaReferral() {
           <div className="bg-white rounded-[var(--radius-panel)] max-w-md w-full shadow-2xl border border-[var(--border)] p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)] flex items-center justify-center">
                   <Coins size={22} />
                 </div>
                 <div>
@@ -739,7 +739,7 @@ export default function CaReferral() {
             </div>
 
             {redeemError && (
-              <div className="p-3 bg-[var(--surface)] border -[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-start gap-2">
+              <div className="p-3 bg-[var(--surface)] border border-[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-start gap-2">
                 <AlertCircle size={16} className="shrink-0 mt-0.5" />
                 <span>{redeemError}</span>
               </div>
@@ -766,7 +766,7 @@ export default function CaReferral() {
                     step={1}
                     value={redeemCoins}
                     onChange={(e) => setRedeemCoins(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-sm font-bold text-[var(--text-heading)] focus:bg-white focus:outline-none focus:ring-2 focus:-[var(--slate-600)]"
+                    className="w-full px-3.5 py-2.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-sm font-bold text-[var(--text-heading)] focus:bg-white focus:outline-none focus:ring-2 focus:border-[var(--slate-600)]"
                     required
                   />
                   <span className="absolute right-3.5 top-2.5 text-xs font-bold text-[var(--text-secondary)]">
@@ -796,7 +796,7 @@ export default function CaReferral() {
                     onClick={() => setPayoutMethod("UPI")}
                     className={`py-2 px-3 rounded-[var(--radius-control)] border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       payoutMethod === "UPI"
-                        ? "bg-[var(--slate-50)] -[var(--ink)] -[var(--slate-700)]"
+                        ? "bg-[var(--slate-50)] bg-[var(--ink)] text-[var(--brand-green-hover)]"
                         : "bg-[var(--canvas)] border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
                     }`}
                   >
@@ -807,7 +807,7 @@ export default function CaReferral() {
                     onClick={() => setPayoutMethod("BANK_TRANSFER")}
                     className={`py-2 px-3 rounded-[var(--radius-control)] border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       payoutMethod === "BANK_TRANSFER"
-                        ? "bg-[var(--slate-50)] -[var(--ink)] -[var(--slate-700)]"
+                        ? "bg-[var(--slate-50)] bg-[var(--ink)] text-[var(--brand-green-hover)]"
                         : "bg-[var(--canvas)] border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
                     }`}
                   >
@@ -827,7 +827,7 @@ export default function CaReferral() {
                     placeholder="e.g. yourname@okhdfcbank"
                     value={upiId}
                     onChange={(e) => setUpiId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-heading)] focus:bg-white focus:outline-none focus:ring-2 focus:-[var(--slate-600)]"
+                    className="w-full px-3.5 py-2.5 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-heading)] focus:bg-white focus:outline-none focus:ring-2 focus:border-[var(--slate-600)]"
                     required
                   />
                 </div>
@@ -842,7 +842,7 @@ export default function CaReferral() {
                       placeholder="Full Name as in Bank Record"
                       value={bankAccountName}
                       onChange={(e) => setBankAccountName(e.target.value)}
-                      className="w-full px-3.5 py-2 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] focus:bg-white focus:outline-none focus:ring-2 focus:-[var(--slate-600)]"
+                      className="w-full px-3.5 py-2 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] focus:bg-white focus:outline-none focus:ring-2 focus:border-[var(--slate-600)]"
                       required
                     />
                   </div>
@@ -856,7 +856,7 @@ export default function CaReferral() {
                         placeholder="e.g. 501002345678"
                         value={bankAccountNumber}
                         onChange={(e) => setBankAccountNumber(e.target.value)}
-                        className="w-full px-3.5 py-2 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] focus:bg-white focus:outline-none focus:ring-2 focus:-[var(--slate-600)]"
+                        className="w-full px-3.5 py-2 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] focus:bg-white focus:outline-none focus:ring-2 focus:border-[var(--slate-600)]"
                         required
                       />
                     </div>
@@ -869,7 +869,7 @@ export default function CaReferral() {
                         placeholder="e.g. HDFC0001234"
                         value={bankIfsc}
                         onChange={(e) => setBankIfsc(e.target.value.toUpperCase())}
-                        className="w-full px-3.5 py-2 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs uppercase text-[var(--text-heading)] focus:bg-white focus:outline-none focus:ring-2 focus:-[var(--slate-600)]"
+                        className="w-full px-3.5 py-2 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs uppercase text-[var(--text-heading)] focus:bg-white focus:outline-none focus:ring-2 focus:border-[var(--slate-600)]"
                         required
                       />
                     </div>
@@ -892,7 +892,7 @@ export default function CaReferral() {
                 <button
                   type="submit"
                   disabled={redeemSubmitting}
-                  className="flex-1 py-2.5 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink-hover)] text-white text-xs font-bold transition disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-bold transition disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   {redeemSubmitting ? "Submitting…" : `Submit (₹${redeemCoins})`}
                 </button>

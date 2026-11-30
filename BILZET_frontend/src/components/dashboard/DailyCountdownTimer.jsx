@@ -160,10 +160,10 @@ export default function DailyCountdownTimer({
   if (newDayAnnounced) {
     return (
       <div
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--slate-50)] border -[var(--ink)]/30 -[var(--slate-700)] text-xs font-semibold"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--slate-50)] border border-[var(--ink)]/30 text-[var(--brand-green-hover)] text-xs font-semibold"
         title="Midnight boundary reached. Daily counters successfully recalculated from zero."
       >
-        <span className="w-2 h-2 rounded-full -[var(--ink)]" />
+        <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
         <Sparkles size={13} className="text-[var(--text-heading)]" />
         <span>New Business Day Started</span>
       </div>

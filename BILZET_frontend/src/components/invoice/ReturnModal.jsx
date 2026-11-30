@@ -210,7 +210,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
         {/* â”€â”€ Modal Header â”€â”€ */}
         <div className="px-6 py-4.5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--canvas)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)] grid place-items-center">
+            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)] grid place-items-center">
               <RotateCcw size={20} />
             </div>
             <div>
@@ -239,7 +239,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
         {/* â”€â”€ Modal Body â”€â”€ */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1">
           {error && (
-            <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)] text-xs flex items-start gap-2.5">
+            <div className="p-3.5 rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--ink)] text-[var(--text-heading)] text-xs flex items-start gap-2.5">
               <AlertCircle size={16} className="shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold">Return Processing Error</p>
@@ -341,7 +341,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                                 max={it.remainingQty}
                                 value={retQty}
                                 onChange={(e) => handleQtyChange(it.id, e.target.value, it.remainingQty)}
-                                className="w-12 h-7 text-center font-mono font-bold text-xs rounded-md border border-[var(--border)] focus:outline-none focus:ring-1 focus:-[var(--slate-600)]"
+                                className="w-12 h-7 text-center font-mono font-bold text-xs rounded-md border border-[var(--border)] focus:outline-none focus:ring-1 focus:border-[var(--slate-600)]"
                               />
                               <button
                                 type="button"
@@ -387,7 +387,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
               <select
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2.5 focus:outline-none focus:ring-2 focus:-[var(--slate-600)] bg-white"
+                className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2.5 focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] bg-white"
               >
                 <option value="Customer Changed Mind">Customer Changed Mind</option>
                 <option value="Defective / Damaged Item">Defective / Damaged Item</option>
@@ -402,7 +402,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                   placeholder="Enter specific reason..."
                   value={customReason}
                   onChange={(e) => setCustomReason(e.target.value)}
-                  className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2 mt-1 focus:outline-none focus:ring-1 focus:-[var(--slate-600)]"
+                  className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2 mt-1 focus:outline-none focus:ring-1 focus:border-[var(--slate-600)]"
                 />
               )}
             </div>
@@ -412,7 +412,7 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
               <select
                 value={refundMethod}
                 onChange={(e) => setRefundMethod(e.target.value)}
-                className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2.5 focus:outline-none focus:ring-2 focus:-[var(--slate-600)] bg-white"
+                className="w-full text-xs rounded-[var(--radius-control)] border border-[var(--border)] p-2.5 focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] bg-white"
               >
                 <option value="CASH">Cash Refund to Customer</option>
                 <option value="CREDIT">Store Credit / Adjust Customer Account Balance</option>

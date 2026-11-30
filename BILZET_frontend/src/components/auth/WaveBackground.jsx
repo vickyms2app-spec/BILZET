@@ -4,9 +4,9 @@
  * BILZET Premium Layered Wave Background
  *
  * Reproduces the exact wave reference design:
- *   - Predominantly white/light-grey upper section (#EEF2F4, var(--surface))
- *   - Soft light-grey wave curves transitioning downward (#FAFAFA)
- *   - Pale mint/aqua-green lower layers (#FAFAFA, #FAFAFA, #E4E4E7)
+ *   - Predominantly white/light-grey upper section (#EAF7F0, var(--surface))
+ *   - Soft light-grey wave curves transitioning downward (#F7F8F7)
+ *   - Pale mint/aqua-green lower layers (#F7F8F7, #F7F8F7, #E7EAE8)
  *   - Multiple overlapping organic BÃ©zier paths — no neon green
  *   - Static, subtle, low-contrast, elegant fintech appearance
  *
@@ -23,7 +23,7 @@ export default function WaveBackground({ className = "" }) {
     <div
       aria-hidden="true"
       className={`fixed inset-0 pointer-events-none select-none overflow-hidden ${className}`}
-      style={{ backgroundColor: "#EEF2F4" }}
+      style={{ backgroundColor: "#EAF7F0" }}
     >
       {/* Full-viewport SVG — preserveAspectRatio="none" stretches paths to fill every screen */}
       <svg
@@ -38,36 +38,36 @@ export default function WaveBackground({ className = "" }) {
 
           {/* L1: Soft white → light grey upper sweep */}
           <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"   stopColor="#EEF2F4" />
+            <stop offset="0%"   stopColor="#EAF7F0" />
             <stop offset="100%" stopColor="var(--surface)" />
           </linearGradient>
 
           {/* L2: Light grey large horizontal wave */}
           <linearGradient id="waveL2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%"   stopColor="#FAFAFA" />
-            <stop offset="60%"  stopColor="#FAFAFA" />
-            <stop offset="100%" stopColor="#FAFAFA" />
+            <stop offset="0%"   stopColor="#F7F8F7" />
+            <stop offset="60%"  stopColor="#F7F8F7" />
+            <stop offset="100%" stopColor="#F7F8F7" />
           </linearGradient>
 
           {/* L3: Very pale grey-mint overlap */}
           <linearGradient id="waveL3" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%"   stopColor="#FAFAFA" />
-            <stop offset="50%"  stopColor="#FAFAFA" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#FAFAFA" stopOpacity="0.70" />
+            <stop offset="0%"   stopColor="#F7F8F7" />
+            <stop offset="50%"  stopColor="#F7F8F7" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#F7F8F7" stopOpacity="0.70" />
           </linearGradient>
 
           {/* L4: Pale aqua-green mid wave */}
           <linearGradient id="waveL4" x1="0" y1="0.4" x2="1" y2="1">
-            <stop offset="0%"   stopColor="#FAFAFA" />
-            <stop offset="55%"  stopColor="#FAFAFA" />
-            <stop offset="100%" stopColor="#E4E4E7" stopOpacity="0.90" />
+            <stop offset="0%"   stopColor="#F7F8F7" />
+            <stop offset="55%"  stopColor="#F7F8F7" />
+            <stop offset="100%" stopColor="#E7EAE8" stopOpacity="0.90" />
           </linearGradient>
 
           {/* L5: Bottom aqua-green finish */}
           <linearGradient id="waveL5" x1="0" y1="0" x2="0.6" y2="1">
-            <stop offset="0%"   stopColor="#E4E4E7" />
-            <stop offset="45%"  stopColor="#E4E4E7" />
-            <stop offset="100%" stopColor="#E4E4E7" />
+            <stop offset="0%"   stopColor="#E7EAE8" />
+            <stop offset="45%"  stopColor="#E7EAE8" />
+            <stop offset="100%" stopColor="#E7EAE8" />
           </linearGradient>
 
           {/* Very soft feather blur — keeps edges natural */}
@@ -213,7 +213,7 @@ export default function WaveBackground({ className = "" }) {
             L1440,900
             Z
           "
-          fill="#E4E4E7"
+          fill="#E7EAE8"
           opacity="0.75"
         />
       </svg>

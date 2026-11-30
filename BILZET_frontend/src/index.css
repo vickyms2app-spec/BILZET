@@ -3,63 +3,74 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================
-   BILZET DESIGN SYSTEM — BLACK + WHITE + COOL SLATE
-   Single source of truth. Flat colours only (no gradients).
+   BILZET DESIGN SYSTEM — BLACK, WHITE & GREEN
+   65% White / Light (#FFFFFF, #F7F8F7)
+   25% Black / Dark (#111111, #080808, #171717)
+   10% Brand Green (#16A36A, #EAF7F0)
    ============================================================ */
 
 :root {
-  /* Black and White */
-  --ink: #0A0A0A;
-  --ink-hover: #27272A;
+  /* Core Brand Palette */
+  --ink: #111111;
+  --sidebar-bg: #080808;
+  --ink-hover: #1C1C1C;
   --paper: #FFFFFF;
-  --canvas: #FAFAFA;
+  --brand-green: #16A36A;
+  --brand-green-hover: #128758;
+  --light-green: #EAF7F0;
+  --canvas: #F7F8F7;
+  --border: #E7EAE8;
+  --border-strong: #CBD5D1;
 
-  /* Cool Slate (Supporting Tint) */
-  --slate-50: #EEF2F4;
-  --slate-200: #CBD5DC;
-  --slate-600: #4A5D6B;
-  --slate-700: #3B4B57;
-
-  /* Text and Borders */
-  --text-heading: #18181B;
-  --text-body: #27272A;
-  --text-secondary: #52525B;
-  --text-muted: #71717A;
+  /* Typography & Contrast */
+  --text-heading: #111111;
+  --text-body: #171717;
+  --text-secondary: #737373;
+  --text-muted: #737373;
   --on-ink: #FFFFFF;
-  --on-ink-muted: #A1A1AA;
-  --border: #E4E4E7;
-  --border-strong: #A1A1AA;
+  --on-ink-muted: #A3A3A3;
 
-  /* Radii & Overlay Elevation (menus, modals, drawers only) */
-  --radius-control: 6px;
+  /* Destructive (Red only when necessary) */
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+
+  /* Supporting Token Mappings */
+  --slate-50: #EAF7F0;
+  --slate-200: #D1E7DC;
+  --slate-600: #16A36A;
+  --slate-700: #128758;
+  --panel: #F7F8F7;
+  --hover-ink: #1C1C1C;
+  --text: var(--text-body);
+  --surface: var(--paper);
+  --surface-soft: var(--canvas);
+  --bg-page: var(--canvas);
+
+  /* Radii & Subtle Elevation */
+  --radius-control: 8px;
   --radius-panel: 12px;
-  --shadow-overlay: 0 1px 3px rgba(10, 10, 10, 0.08);
+  --shadow-overlay: 0 2px 8px rgba(17, 17, 17, 0.08);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-inter: var(--font-sans);
   --font-heading: var(--font-sans);
 
-  /* Semantic Aliases (strictly mapped to the 16 tokens above) */
-  --hover-ink: var(--ink-hover);
-  --panel: var(--slate-50);
-  --text: var(--text-body);
-  --surface: var(--paper);
-  --surface-soft: var(--slate-50);
-  --bg-page: var(--canvas);
+  /* Theme Aliases */
   --color-page-bg: var(--canvas);
   --color-surface: var(--paper);
-  --color-surface-secondary: var(--slate-50);
+  --color-surface-secondary: var(--canvas);
   --color-border: var(--border);
   --color-heading: var(--text-heading);
   --color-body: var(--text-body);
   --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);
-  --color-primary: var(--ink);
-  --color-primary-dark: var(--ink-hover);
-  --color-accent: var(--slate-600);
-  --color-chart-sales: var(--ink);
-  --color-chart-purchase: var(--slate-600);
+  --color-primary: var(--brand-green);
+  --color-primary-dark: var(--brand-green-hover);
+  --color-accent: var(--brand-green);
+  --color-chart-sales: var(--brand-green);
+  --color-chart-purchase: var(--ink);
 }
 
 @theme {
@@ -67,16 +78,16 @@
   --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --color-page-bg: var(--canvas);
   --color-surface: var(--paper);
-  --color-surface-secondary: var(--slate-50);
+  --color-surface-secondary: var(--canvas);
   --color-border: var(--border);
   --color-heading: var(--text-heading);
   --color-body: var(--text-body);
   --color-muted: var(--text-muted);
-  --color-primary: var(--ink);
-  --color-primary-dark: var(--ink-hover);
-  --color-accent: var(--slate-600);
-  --color-chart-sales: var(--ink);
-  --color-chart-purchase: var(--slate-600);
+  --color-primary: var(--brand-green);
+  --color-primary-dark: var(--brand-green-hover);
+  --color-accent: var(--brand-green);
+  --color-chart-sales: var(--brand-green);
+  --color-chart-purchase: var(--ink);
 }
 
 /* ── Global Reset & Typography ────────────────────────────── */
@@ -123,28 +134,28 @@ select {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Accessible Focus Ring (2px --slate-600 outline, 2px offset; white on dark sidebar) */
+/* Accessible Focus Ring */
 :focus-visible {
-  outline: 2px solid var(--slate-600);
+  outline: 2px solid var(--brand-green);
   outline-offset: 2px;
 }
 
 aside :focus-visible,
 .sidebar-dark :focus-visible {
-  outline: 2px solid var(--on-ink);
+  outline: 2px solid var(--brand-green);
   outline-offset: 2px;
 }
 
 /* Links */
 a.link-slate,
 .link-slate {
-  color: var(--slate-600);
+  color: var(--brand-green);
   text-decoration: none;
   transition: color 0.15s ease;
 }
 a.link-slate:hover,
 .link-slate:hover {
-  color: var(--slate-700);
+  color: var(--brand-green-hover);
   text-decoration: underline;
 }
 
@@ -153,10 +164,10 @@ a.link-slate:hover,
   font-variant-numeric: tabular-nums;
 }
 
-/* Native Checkboxes & Radios: --ink when checked */
+/* Native Checkboxes & Radios: Brand Green when checked */
 input[type="checkbox"],
 input[type="radio"] {
-  accent-color: var(--ink);
+  accent-color: var(--brand-green);
 }
 
 /* Custom Sleek Scrollbar */
@@ -227,7 +238,7 @@ th {
 .caption-text {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .stat-value,
@@ -263,7 +274,7 @@ th {
 
 .card-inner,
 .inner-card {
-  background: var(--slate-50);
+  background: var(--canvas);
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
 }
@@ -292,16 +303,16 @@ th {
 
 /* ── Icon Tiles ───────────────────────────────────────────── */
 .icon-tile {
-  background: var(--slate-50);
-  color: var(--slate-600);
-  border: 1px solid var(--slate-200);
+  background: var(--light-green);
+  color: var(--brand-green);
+  border: 1px solid var(--border);
   border-radius: var(--radius-control);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-/* ── Buttons System (Black Primary, White+Border Secondary/Destructive) ── */
+/* ── Buttons System (Green Primary, White+Border Secondary, Red Destructive) ── */
 .btn,
 .btn-primary,
 .btn-secondary,
@@ -318,11 +329,11 @@ th {
   min-height: 38px;
   padding: 0 14px;
   background: var(--paper);
-  color: var(--text-heading);
+  color: var(--ink);
   font-size: 0.875rem;
   font-weight: 500;
   border-radius: var(--radius-control);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   line-height: 1;
   white-space: nowrap;
   user-select: none;
@@ -333,38 +344,50 @@ th {
 .btn:hover:not(:disabled),
 .btn-secondary:hover:not(:disabled),
 .btn-outline:hover:not(:disabled),
-.btn-danger:hover:not(:disabled),
 .btn-warning:hover:not(:disabled),
-.btn-success:hover:not(:disabled),
 .btn-info:hover:not(:disabled) {
-  background: var(--slate-50);
-  border-color: var(--border-strong);
-  color: var(--text-heading);
+  background: var(--canvas);
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .btn-primary,
 .btn-accent,
-.btn-mint {
-  background: var(--ink);
-  border-color: var(--ink);
+.btn-mint,
+.btn-success {
+  background: var(--brand-green);
+  border-color: var(--brand-green);
   color: var(--on-ink);
   font-weight: 600;
 }
 .btn-primary:hover:not(:disabled),
 .btn-accent:hover:not(:disabled),
-.btn-mint:hover:not(:disabled) {
-  background: var(--ink-hover);
-  border-color: var(--ink-hover);
+.btn-mint:hover:not(:disabled),
+.btn-success:hover:not(:disabled) {
+  background: var(--brand-green-hover);
+  border-color: var(--brand-green-hover);
   color: var(--on-ink);
+}
+
+.btn-danger {
+  background: var(--paper);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .btn:disabled,
 .btn-primary:disabled,
 .btn-secondary:disabled,
 .btn-danger:disabled {
-  background: var(--slate-50);
+  background: var(--canvas);
   border-color: var(--border);
-  color: var(--text-muted);
+  color: var(--text-secondary);
+  opacity: 0.65;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -373,7 +396,7 @@ th {
 .input-premium {
   width: 100%;
   height: 38px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: var(--radius-control);
   padding: 0 12px;
   font-size: 0.875rem;
@@ -383,17 +406,17 @@ th {
   color: var(--text-body);
 }
 .input-premium::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .input-premium:focus {
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--brand-green);
 }
 .input-premium.input-error {
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--danger);
 }
 .input-premium:disabled {
-  background: var(--slate-50);
-  color: var(--text-muted);
+  background: var(--canvas);
+  color: var(--text-secondary);
   border-color: var(--border);
   cursor: not-allowed;
 }
@@ -414,14 +437,14 @@ th {
   border-collapse: collapse;
 }
 .data-table thead tr {
-  background: var(--slate-50);
+  background: var(--canvas);
   border-bottom: 1px solid var(--border);
 }
 .data-table thead th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--slate-50);
+  background: var(--canvas);
   padding: 10px 14px;
   font-size: 0.75rem;
   font-weight: 600;
@@ -438,11 +461,11 @@ th {
   border-bottom: none;
 }
 .data-table tbody tr:hover {
-  background: var(--slate-50);
+  background: var(--canvas);
 }
 .data-table tbody tr.selected {
-  background: var(--slate-50);
-  box-shadow: inset 2px 0 0 var(--ink);
+  background: var(--light-green);
+  box-shadow: inset 3px 0 0 var(--brand-green);
 }
 .data-table td {
   padding: 12px 14px;
@@ -457,13 +480,13 @@ th {
   align-items: center;
   gap: 4px;
   padding: 4px;
-  background: var(--slate-50);
+  background: var(--canvas);
   border-radius: var(--radius-control);
   border: 1px solid var(--border);
 }
 .seg-tab {
   padding: 6px 12px;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-secondary);
@@ -473,7 +496,7 @@ th {
   background: transparent;
   cursor: pointer;
 }
-.seg-tab:hover { color: var(--text-heading); }
+.seg-tab:hover { color: var(--ink); }
 .seg-tab.active {
   background: var(--paper);
   color: var(--ink);
@@ -481,7 +504,7 @@ th {
   font-weight: 600;
 }
 
-/* ── Plain-Text Status Labels (No Badge/Pill Styling) ─────── */
+/* ── Plain-Text Status Labels ─────────────────────────────── */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -498,8 +521,13 @@ th {
 .badge-paid,
 .badge-success,
 .badge-active,
+.badge-gst-ready {
+  background: transparent;
+  color: var(--brand-green);
+  border: none;
+  font-weight: 600;
+}
 .badge-info,
-.badge-gst-ready,
 .badge-neutral {
   background: transparent;
   color: var(--text-secondary);
@@ -509,12 +537,17 @@ th {
 .badge-unpaid,
 .badge-pending,
 .badge-warning,
-.badge-due,
+.badge-due {
+  background: transparent;
+  color: var(--ink);
+  border: none;
+  font-weight: 600;
+}
 .badge-danger,
 .badge-overdue,
 .badge-outofstock {
   background: transparent;
-  color: var(--text-heading);
+  color: var(--danger);
   border: none;
   font-weight: 600;
 }
@@ -532,9 +565,9 @@ th {
   width: 3rem;
   height: 3rem;
   border-radius: var(--radius-panel);
-  background: var(--slate-50);
-  color: var(--slate-600);
-  border: 1px solid var(--slate-200);
+  background: var(--light-green);
+  color: var(--brand-green);
+  border: 1px solid var(--border);
   display: grid;
   place-items: center;
   margin-bottom: 0.75rem;
@@ -542,7 +575,7 @@ th {
 .empty-state-title {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--text-heading);
+  color: var(--ink);
 }
 .empty-state-desc {
   font-size: 0.875rem;
@@ -569,18 +602,18 @@ th {
   }
 }
 
-/* ── Standardized Skeleton Loader (Flat Cool Slate) ───────── */
+/* ── Standardized Skeleton Loader ─────────────────────────── */
 .skeleton {
-  background: var(--slate-50);
+  background: var(--border);
   animation: pulseFlat 1.5s ease-in-out infinite;
   border-radius: var(--radius-control);
 }
 @keyframes pulseFlat {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 0.4; }
 }
 
-/* ── Colourless Alert Boxes (3px --ink left bar) ──────────── */
+/* ── Alert Boxes ──────────────────────────────────────────── */
 .alert-box {
   display: flex;
   align-items: flex-start;
@@ -594,10 +627,10 @@ th {
   border: 1px solid var(--border);
   border-left: 3px solid var(--ink);
 }
-.alert-info    { border-left: 3px solid var(--slate-600); }
-.alert-success { border-left: 3px solid var(--slate-600); color: var(--text-heading); }
-.alert-warning { border-left: 3px solid var(--ink); color: var(--text-heading); }
-.alert-danger  { border-left: 3px solid var(--ink); color: var(--text-heading); }
+.alert-info    { border-left: 3px solid var(--ink); }
+.alert-success { border-left: 3px solid var(--brand-green); background: var(--light-green); color: var(--ink); }
+.alert-warning { border-left: 3px solid var(--ink); color: var(--ink); }
+.alert-danger  { border-left: 3px solid var(--danger); background: var(--danger-bg); color: var(--ink); }
 
 /* ── Reduced Motion ───────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -623,7 +656,7 @@ th {
   }
   body, html {
     background: #FFFFFF !important;
-    color: #0A0A0A !important;
+    color: #111111 !important;
     height: auto !important;
     min-height: auto !important;
     overflow: visible !important;
@@ -699,7 +732,7 @@ main,
 }
 
 ::selection {
-  background: var(--ink);
+  background: var(--brand-green);
   color: var(--on-ink);
 }
 

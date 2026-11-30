@@ -38,14 +38,14 @@ import useRealtimeSync from "../hooks/useRealtimeSync";
 
 // Predefined palette of soft, professional colors for deterministic avatar assignment
 const AVATAR_PALETTES = [
-  { bg: "var(--slate-50)", text: "#0A0A0A", border: "var(--slate-600)" }, // Mint
-  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Purple
-  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Teal
-  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Green
-  { bg: "#EEF2F4", text: "#0A0A0A", border: "#FAFAFA" }, // Orange
-  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Pink
-  { bg: "#FAFAFA", text: "#0A0A0A", border: "#FAFAFA" }, // Indigo
-  { bg: "#FAFAFA", text: "#0A0A0A", border: "#E4E4E7" }, // Rose
+  { bg: "var(--slate-50)", text: "#111111", border: "var(--slate-600)" }, // Mint
+  { bg: "#F7F8F7", text: "#111111", border: "#F7F8F7" }, // Purple
+  { bg: "#EAF7F0", text: "#111111", border: "#F7F8F7" }, // Teal
+  { bg: "#EAF7F0", text: "#111111", border: "#F7F8F7" }, // Green
+  { bg: "#EAF7F0", text: "#111111", border: "#F7F8F7" }, // Orange
+  { bg: "#F7F8F7", text: "#111111", border: "#F7F8F7" }, // Pink
+  { bg: "#F7F8F7", text: "#111111", border: "#F7F8F7" }, // Indigo
+  { bg: "#F7F8F7", text: "#111111", border: "#E7EAE8" }, // Rose
 ];
 
 const getAvatarPalette = (idOrName) => {
@@ -375,7 +375,7 @@ export default function Invoices() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">
           <div
-            className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border -[var(--ink)]/20 border border-[#0A0A0A] grid place-items-center shrink-0 transition"
+            className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 border border-[#111111] grid place-items-center shrink-0 transition"
           >
             {activeTab === "quotations" ? (
               <FileSpreadsheet size={20} />
@@ -408,15 +408,15 @@ export default function Invoices() {
 
         <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
           {/* Top Document Tab Switcher (Sales Invoices vs Quotations) */}
-          <div className="inline-flex p-1 bg-[var(--canvas)] rounded-full border border-[#FAFAFA]">
+          <div className="inline-flex p-1 bg-[var(--canvas)] rounded-full border border-[#F7F8F7]">
             <button
               type="button"
               id="invoices-tab-btn"
               onClick={() => handleSwitchTab("invoices")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                 activeTab === "invoices"
-                  ? "-[var(--ink)] text-[var(--surface)]"
-                  : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                  ? "bg-[var(--ink)] text-[var(--surface)]"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
               <FileText size={13} className={activeTab === "invoices" ? "text-[var(--text-heading)]" : ""} />
@@ -431,8 +431,8 @@ export default function Invoices() {
               onClick={() => handleSwitchTab("quotations")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                 activeTab === "quotations"
-                  ? "-[var(--ink)] text-[var(--surface)]"
-                  : "text-[var(--text-secondary)] hover:-[var(--slate-600)]"
+                  ? "bg-[var(--ink)] text-[var(--surface)]"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
               <FileSpreadsheet size={13} className={activeTab === "quotations" ? "text-[var(--text-heading)]" : ""} />
@@ -458,7 +458,7 @@ export default function Invoices() {
             <button
               type="button"
               onClick={() => nav("/billing?type=quotation")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold text-white -[var(--ink)] hover:-[var(--ink)] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold text-white bg-[var(--ink)] hover:bg-[var(--ink)] transition cursor-pointer"
             >
               <Plus size={14} strokeWidth={2.5} />
               <span>Create Quotation</span>
@@ -475,7 +475,7 @@ export default function Invoices() {
 
       {/* Error state if load failed */}
       {loadError && activeTab === "invoices" && (
-        <div className="p-3.5 rounded-[var(--radius-control)] text-xs font-medium flex items-center justify-between gap-3 bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)]">
+        <div className="p-3.5 rounded-[var(--radius-control)] text-xs font-medium flex items-center justify-between gap-3 bg-[var(--surface)] border border-[var(--ink)] text-[var(--text-heading)]">
           <div className="flex items-center gap-2">
             <AlertCircle size={16} className="text-[var(--text-heading)] shrink-0" />
             <span>{loadError}</span>
@@ -483,7 +483,7 @@ export default function Invoices() {
           <button
             type="button"
             onClick={loadInvoices}
-            className="px-2.5 py-1 rounded-lg -[var(--ink)] hover:-[var(--ink)] text-white font-bold text-[11px] cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-bold text-[11px] cursor-pointer"
           >
             Retry
           </button>
@@ -491,7 +491,7 @@ export default function Invoices() {
       )}
 
       {quotationError && activeTab === "quotations" && (
-        <div className="p-3.5 rounded-[var(--radius-control)] text-xs font-medium flex items-center justify-between gap-3 bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)]">
+        <div className="p-3.5 rounded-[var(--radius-control)] text-xs font-medium flex items-center justify-between gap-3 bg-[var(--surface)] border border-[var(--ink)] text-[var(--text-heading)]">
           <div className="flex items-center gap-2">
             <AlertCircle size={16} className="text-[var(--text-heading)] shrink-0" />
             <span>{quotationError}</span>
@@ -499,7 +499,7 @@ export default function Invoices() {
           <button
             type="button"
             onClick={loadQuotations}
-            className="px-2.5 py-1 rounded-lg -[var(--ink)] hover:-[var(--ink)] text-white font-bold text-[11px] cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-bold text-[11px] cursor-pointer"
           >
             Retry
           </button>
@@ -712,7 +712,7 @@ export default function Invoices() {
                                 isPaid
                                   ? "bg-[var(--slate-50)]"
                                   : isPartial
-                                  ? "-[var(--ink)]"
+                                  ? "bg-[var(--ink)]"
                                   : isPending
                                   ? "bg-[var(--slate-50)]"
                                   : "bg-[var(--slate-50)]"
@@ -830,7 +830,7 @@ export default function Invoices() {
                       </p>
                       <button
                         onClick={() => nav("/billing?type=quotation")}
-                        className="mt-4 px-4 py-2 rounded-[var(--radius-control)] -[var(--ink)] hover:-[var(--ink)] text-white font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                        className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Plus size={13} strokeWidth={2.5} />
                         <span>Create Quotation</span>
@@ -919,7 +919,7 @@ export default function Invoices() {
                                   isAccepted
                                     ? "bg-[var(--slate-50)]"
                                     : isSent
-                                    ? "-[var(--ink)]"
+                                    ? "bg-[var(--ink)]"
                                     : isRejected
                                     ? "bg-[var(--slate-50)]"
                                     : isExpired
@@ -956,7 +956,7 @@ export default function Invoices() {
                         <td className="py-3.5 px-4 text-center">
                           {isConverted ? (
                             <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--text-heading)]">
-                              <CheckCircle2 size={11} className="-[var(--slate-700)]" />
+                              <CheckCircle2 size={11} className="text-[var(--brand-green-hover)]" />
                               <span>{convertedInvNum}</span>
                             </span>
                           ) : (
@@ -971,7 +971,7 @@ export default function Invoices() {
                             <button
                               type="button"
                               onClick={(e) => handleConvertQuotation(q, e)}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--slate-50)] hover:bg-[var(--slate-50)] -[var(--slate-700)] font-semibold text-[11px] border -[var(--ink)]/30 transition cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--slate-50)] hover:bg-[var(--slate-50)] text-[var(--brand-green-hover)] font-semibold text-[11px] border border-[var(--ink)]/30 transition cursor-pointer"
                               title="Convert this quotation into an official Tax Invoice"
                             >
                               <ArrowRight size={12} />
@@ -1096,7 +1096,7 @@ export default function Invoices() {
                     <div key={log.id} className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] space-y-1.5 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-[var(--text-heading)] uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full -[var(--ink)]" />
+                          <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
                           {log.action || d.eventType}
                         </span>
                         <span className="text-[11px] text-[var(--text-muted)] font-mono">

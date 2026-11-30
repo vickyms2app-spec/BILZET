@@ -4,7 +4,7 @@ export default function RefundPolicy() {
   return (
     <LegalPageLayout title="Refund and Cancellation Policy">
       <section className="space-y-2">
-        <h2 className="text-base font-bold text-[#27272A]">1. Subscription Cancellations</h2>
+        <h2 className="text-base font-bold text-[#171717]">1. Subscription Cancellations</h2>
         <p>
           You may cancel or downgrade your BILZET subscription plan at any time from the Plans &amp;
           Subscriptions section. Upon cancellation, your active paid features remain available until the
@@ -13,7 +13,7 @@ export default function RefundPolicy() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-bold text-[#27272A]">2. Refund Eligibility</h2>
+        <h2 className="text-base font-bold text-[#171717]">2. Refund Eligibility</h2>
         <p>
           Subscription payments and extra bill credit packs are generally non-refundable once activated,
           except in cases of duplicate charges, failed activation after a verified debit, or billing
@@ -22,7 +22,7 @@ export default function RefundPolicy() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-bold text-[#27272A]">3. Refund Processing Timeline</h2>
+        <h2 className="text-base font-bold text-[#171717]">3. Refund Processing Timeline</h2>
         <p>
           Approved refunds are processed back to the original payment method (via Razorpay) within
           <strong> 5 to 7 business days</strong>, subject to your bank or card issuer&apos;s settlement timeline.
@@ -30,10 +30,10 @@ export default function RefundPolicy() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-bold text-[#27272A]">4. How to Request a Refund</h2>
+        <h2 className="text-base font-bold text-[#171717]">4. How to Request a Refund</h2>
         <p>
           To request a refund for a duplicate or erroneous transaction, email{" "}
-          <span className="font-semibold text-[#27272A]">contact@bilzet.com</span> within 7 days of the
+          <span className="font-semibold text-[#171717]">contact@bilzet.com</span> within 7 days of the
           transaction with your registered email, store name, and Razorpay payment/order ID.
         </p>
       </section>

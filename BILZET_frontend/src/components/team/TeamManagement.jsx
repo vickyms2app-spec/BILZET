@@ -38,7 +38,7 @@ import Button from "../common/Button";
 const ROLE_PREVIEWS = {
   MANAGER: {
     title: "Manager",
-    badgeColor: "bg-[var(--slate-50)] -[var(--slate-700)] -[var(--ink)]/30",
+    badgeColor: "bg-[var(--slate-50)] text-[var(--brand-green-hover)] bg-[var(--ink)]/30",
     description: "Operational supervisor with authority over Billing, Inventory, Purchases, Customers, Staff Attendance, and Business Reports.",
     badges: ["Full POS Billing", "Inventory & Stock", "Purchases & PO", "Customer Details", "Staff Attendance", "Sales Reports"],
     matrix: [
@@ -68,7 +68,7 @@ const ROLE_PREVIEWS = {
   },
   CASHIER: {
     title: "Cashier",
-    badgeColor: "bg-[var(--surface)] text-[var(--text-heading)] -[var(--ink)]",
+    badgeColor: "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]",
     description: "Counter billing specialist. Can process sales transactions, print customer receipts, register walk-in clients, and punch shift hours.",
     badges: ["Fast POS Checkout", "Receipt Printing", "Customer Lookup", "Shift Punch Clock"],
     matrix: [
@@ -641,7 +641,7 @@ export default function TeamManagement() {
         <div
           className={`flex items-center gap-3 p-3.5 rounded-[var(--radius-control)] border text-sm font-medium ${
             feedback.type === "error"
-              ? "bg-[var(--surface)] -[var(--ink)] text-[var(--text-heading)]"
+              ? "bg-[var(--surface)] bg-[var(--ink)] text-[var(--text-heading)]"
               : "bg-[var(--slate-50)] border-[var(--border)] text-[var(--text-heading)]"
           }`}
         >
@@ -656,7 +656,7 @@ export default function TeamManagement() {
 
       {/* Subscription Expiration Warning Banner */}
       {isExpired && (
-        <div className="bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)] px-4 py-3 rounded-[var(--radius-control)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs animate-in fade-in">
+        <div className="bg-[var(--surface)] border border-[var(--ink)] text-[var(--text-heading)] px-4 py-3 rounded-[var(--radius-control)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs animate-in fade-in">
           <div className="flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 text-[var(--text-heading)] shrink-0" />
             <span>
@@ -665,7 +665,7 @@ export default function TeamManagement() {
           </div>
           <button
             onClick={() => navigate("/plans")}
-            className="px-3.5 py-1.5 -[var(--ink)] hover:-[var(--ink)] text-white font-semibold rounded-lg shrink-0 transition cursor-pointer"
+            className="px-3.5 py-1.5 bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-semibold rounded-lg shrink-0 transition cursor-pointer"
           >
             Renew Subscription
           </button>
@@ -683,7 +683,7 @@ export default function TeamManagement() {
           </div>
           <button
             onClick={() => navigate("/plans?tier=PRO")}
-            className="px-4 py-2 -[var(--ink)] hover:bg-[#0A0A0A] text-[var(--text-heading)] font-bold rounded-[var(--radius-control)] shrink-0 transition cursor-pointer"
+            className="px-4 py-2 bg-[var(--ink)] hover:bg-[#111111] text-[var(--text-heading)] font-bold rounded-[var(--radius-control)] shrink-0 transition cursor-pointer"
           >
             Upgrade to Pro
           </button>
@@ -693,37 +693,37 @@ export default function TeamManagement() {
       {/* â”€â”€ SIMPLIFIED STATISTICS (3 COMPACT CARDS IN ONE ROW) â”€â”€ */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Total Members */}
-        <div className="bg-white rounded-[var(--radius-control)] border border-[#FAFAFA] p-4 flex items-center justify-between">
+        <div className="bg-white rounded-[var(--radius-control)] border border-[#F7F8F7] p-4 flex items-center justify-between">
           <div>
-            <p className="text-xs font-medium text-[#0A0A0A]">Total Members</p>
-            <p className="text-2xl font-semibold text-[#0A0A0A] mt-1 tracking-tight">
+            <p className="text-xs font-medium text-[#111111]">Total Members</p>
+            <p className="text-2xl font-semibold text-[#111111] mt-1 tracking-tight">
               {users.length}
             </p>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-[#EEF2F4] border border-[#FAFAFA] flex items-center justify-center text-[#0A0A0A]">
-            <Users className="w-4 h-4 text-[#0A0A0A]" />
+          <div className="w-9 h-9 rounded-lg bg-[#EAF7F0] border border-[#F7F8F7] flex items-center justify-center text-[#111111]">
+            <Users className="w-4 h-4 text-[#111111]" />
           </div>
         </div>
 
         {/* Active Members */}
-        <div className="bg-white rounded-[var(--radius-control)] border border-[#FAFAFA] p-4 flex items-center justify-between">
+        <div className="bg-white rounded-[var(--radius-control)] border border-[#F7F8F7] p-4 flex items-center justify-between">
           <div>
-            <p className="text-xs font-medium text-[#0A0A0A]">Active Members</p>
-            <p className="text-2xl font-semibold text-[#0A0A0A] mt-1 tracking-tight">
+            <p className="text-xs font-medium text-[#111111]">Active Members</p>
+            <p className="text-2xl font-semibold text-[#111111] mt-1 tracking-tight">
               {users.filter((u) => u.isActive !== false).length}
             </p>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-[#EEF2F4] border border-[#FAFAFA] flex items-center justify-center text-[#0A0A0A]">
+          <div className="w-9 h-9 rounded-lg bg-[#EAF7F0] border border-[#F7F8F7] flex items-center justify-center text-[#111111]">
             <UserCheck className="w-4 h-4 text-[var(--text-secondary)]" />
           </div>
         </div>
 
         {/* Team Members Quota */}
-        <div className="bg-white rounded-[var(--radius-control)] border border-[#FAFAFA] p-4 flex items-center justify-between">
+        <div className="bg-white rounded-[var(--radius-control)] border border-[#F7F8F7] p-4 flex items-center justify-between">
           <div>
-            <p className="text-xs font-medium text-[#0A0A0A]">Team Seats Quota</p>
+            <p className="text-xs font-medium text-[#111111]">Team Seats Quota</p>
             <div className="flex items-center gap-2 mt-1">
-              <p className="text-2xl font-semibold text-[#0A0A0A] tracking-tight">
+              <p className="text-2xl font-semibold text-[#111111] tracking-tight">
                 {isUnlimited ? "Unlimited" : isFree ? "0" : `${effectiveUsedSeats} / ${effectiveMaxSeats}`}
               </p>
               {isFree && (
@@ -732,30 +732,30 @@ export default function TeamManagement() {
                 </span>
               )}
               {isPro && !isUnlimited && (
-                <span className="text-[11px] text-[#0A0A0A] font-medium">
+                <span className="text-[11px] text-[#111111] font-medium">
                   ({effectiveRemainingSeats} left)
                 </span>
               )}
             </div>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-[#EEF2F4] border border-[#FAFAFA] flex items-center justify-center text-[#0A0A0A]">
+          <div className="w-9 h-9 rounded-lg bg-[#EAF7F0] border border-[#F7F8F7] flex items-center justify-center text-[#111111]">
             {isUnlimited ? (
-              <Sparkles className="w-4 h-4 text-[#0A0A0A]" />
+              <Sparkles className="w-4 h-4 text-[#111111]" />
             ) : isFree ? (
               <Lock className="w-4 h-4 text-[var(--text-heading)]" />
             ) : (
-              <Users className="w-4 h-4 text-[#0A0A0A]" />
+              <Users className="w-4 h-4 text-[#111111]" />
             )}
           </div>
         </div>
       </div>
 
       {/* â”€â”€ CLEAN TEAM MANAGEMENT TOOLBAR â”€â”€ */}
-      <div className="bg-white rounded-[var(--radius-control)] border border-[#FAFAFA] p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-[var(--radius-control)] border border-[#F7F8F7] p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5 flex-1">
           {/* Search Input */}
           <div className="relative flex-1 min-w-[200px] sm:max-w-xs">
-            <Search className="w-4 h-4 text-[#0A0A0A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#111111] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               placeholder="Search team members..."
@@ -764,7 +764,7 @@ export default function TeamManagement() {
                 setSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full h-9 pl-9 pr-3 text-xs bg-[#EEF2F4] border border-[#FAFAFA] rounded-lg text-[#0A0A0A] placeholder-[#CBD5DC] focus:outline-none focus:border-[#0A0A0A] focus:ring-1 focus:ring-[#0A0A0A] transition"
+              className="w-full h-9 pl-9 pr-3 text-xs bg-[#EAF7F0] border border-[#F7F8F7] rounded-lg text-[#111111] placeholder-[#D1E7DC] focus:outline-none focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition"
             />
           </div>
 
@@ -775,7 +775,7 @@ export default function TeamManagement() {
               setRoleFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="h-9 px-3 text-xs bg-[#EEF2F4] border border-[#FAFAFA] rounded-lg text-[#0A0A0A] font-medium focus:outline-none focus:border-[#0A0A0A] focus:ring-1 focus:ring-[#0A0A0A] transition"
+            className="h-9 px-3 text-xs bg-[#EAF7F0] border border-[#F7F8F7] rounded-lg text-[#111111] font-medium focus:outline-none focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition"
           >
             <option value="ALL">All Roles</option>
             <option value="ADMIN">Admin / Owner</option>
@@ -793,7 +793,7 @@ export default function TeamManagement() {
               setStatusFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="h-9 px-3 text-xs bg-[#EEF2F4] border border-[#FAFAFA] rounded-lg text-[#0A0A0A] font-medium focus:outline-none focus:border-[#0A0A0A] focus:ring-1 focus:ring-[#0A0A0A] transition"
+            className="h-9 px-3 text-xs bg-[#EAF7F0] border border-[#F7F8F7] rounded-lg text-[#111111] font-medium focus:outline-none focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition"
           >
             <option value="ALL">All Status</option>
             <option value="ACTIVE">Active</option>
@@ -807,7 +807,7 @@ export default function TeamManagement() {
             type="button"
             onClick={loadData}
             title="Refresh list"
-            className="h-9 w-9 flex items-center justify-center bg-[#EEF2F4] border border-[#FAFAFA] rounded-lg text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#EEF2F4] transition cursor-pointer"
+            className="h-9 w-9 flex items-center justify-center bg-[#EAF7F0] border border-[#F7F8F7] rounded-lg text-[#111111] hover:text-[#111111] hover:bg-[#EAF7F0] transition cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
           </button>
@@ -818,7 +818,7 @@ export default function TeamManagement() {
             onClick={() => {
               navigate("/settings?tab=roles");
             }}
-            className="h-9 px-3 text-xs font-semibold rounded-lg flex items-center gap-1.5 bg-[#EEF2F4] border border-[#FAFAFA] text-[#0A0A0A] hover:bg-[#EEF2F4] transition cursor-pointer"
+            className="h-9 px-3 text-xs font-semibold rounded-lg flex items-center gap-1.5 bg-[#EAF7F0] border border-[#F7F8F7] text-[#111111] hover:bg-[#EAF7F0] transition cursor-pointer"
             title="View and copy shareable registration links in Roles Studio"
           >
             <Copy className="w-3.5 h-3.5 text-[var(--text-heading)]" />
@@ -831,8 +831,8 @@ export default function TeamManagement() {
             onClick={handleOpenAdd}
             className={`h-9 px-3.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition cursor-pointer ${
               isFree
-                ? "bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)] hover:bg-[var(--surface)]"
-                : "bg-[#FAFAFA] hover:bg-[#FAFAFA] text-[#0A0A0A]"
+                ? "bg-[var(--surface)] border border-[var(--ink)] text-[var(--text-heading)] hover:bg-[var(--surface)]"
+                : "bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111]"
             }`}
           >
             {isFree ? (
@@ -852,11 +852,11 @@ export default function TeamManagement() {
       </div>
 
       {/* â”€â”€ PROFESSIONAL TEAM MEMBERS TABLE â”€â”€ */}
-      <div className="bg-white rounded-[var(--radius-control)] border border-[#FAFAFA] overflow-hidden">
+      <div className="bg-white rounded-[var(--radius-control)] border border-[#F7F8F7] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#FAFAFA] bg-[#FAFAFA] text-[11px] font-semibold text-[#0A0A0A] uppercase tracking-wider">
+              <tr className="border-b border-[#F7F8F7] bg-[#F7F8F7] text-[11px] font-semibold text-[#111111] uppercase tracking-wider">
                 <th className="py-3 px-4">Member</th>
                 <th className="py-3 px-4">Contact</th>
                 <th className="py-3 px-4">Role</th>
@@ -865,17 +865,17 @@ export default function TeamManagement() {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#FAFAFA] text-xs">
+            <tbody className="divide-y divide-[#F7F8F7] text-xs">
               {filteredUsers.length === 0 ? (
                 /* â”€â”€ MINIMAL EMPTY STATE â”€â”€ */
                 <tr>
                   <td colSpan={6} className="py-12 px-4 text-center">
                     <div className="max-w-xs mx-auto flex flex-col items-center">
-                      <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] flex items-center justify-center text-[#0A0A0A] mb-3">
-                        <Users className="w-5 h-5 text-[#0A0A0A]" />
+                      <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] flex items-center justify-center text-[#111111] mb-3">
+                        <Users className="w-5 h-5 text-[#111111]" />
                       </div>
-                      <p className="text-sm font-semibold text-[#0A0A0A]">No team members yet</p>
-                      <p className="text-xs text-[#0A0A0A] mt-1 mb-4">
+                      <p className="text-sm font-semibold text-[#111111]">No team members yet</p>
+                      <p className="text-xs text-[#111111] mt-1 mb-4">
                         {search || roleFilter !== "ALL" || statusFilter !== "ALL"
                           ? "No members match the current filter criteria."
                           : "Add your first team member to get started."}
@@ -886,8 +886,8 @@ export default function TeamManagement() {
                           onClick={handleOpenAdd}
                           className={`h-8 px-3.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition cursor-pointer ${
                             isFree
-                              ? "bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)] hover:bg-[var(--surface)]"
-                              : "bg-[#FAFAFA] hover:bg-[#FAFAFA] text-[#0A0A0A]"
+                              ? "bg-[var(--surface)] border border-[var(--ink)] text-[var(--text-heading)] hover:bg-[var(--surface)]"
+                              : "bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111]"
                           }`}
                         >
                           {isFree ? (
@@ -911,21 +911,21 @@ export default function TeamManagement() {
                 filteredUsers
                   .slice((currentPage - 1) * pageSize, currentPage * pageSize)
                   .map((u) => (
-                    <tr key={u.id || u._id} className="hover:bg-[#EEF2F4] transition group">
+                    <tr key={u.id || u._id} className="hover:bg-[#EAF7F0] transition group">
                       {/* Member Column */}
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
                           <div
                             className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold text-xs uppercase shrink-0 ${
                               u.isOwner
-                                ? "bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)]"
-                                : "bg-[#EEF2F4] text-[#0A0A0A] border border-[#FAFAFA]"
+                                ? "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)]"
+                                : "bg-[#EAF7F0] text-[#111111] border border-[#F7F8F7]"
                             }`}
                           >
                             {u.name?.slice(0, 2) || "U"}
                           </div>
                           <div className="min-w-0">
-                            <div className="font-semibold text-[#0A0A0A] flex items-center gap-1.5 truncate">
+                            <div className="font-semibold text-[#111111] flex items-center gap-1.5 truncate">
                               <span>{u.name}</span>
                               {u.isOwner && (
                                 <span className="text-[10px] font-semibold text-[var(--text-heading)] shrink-0">
@@ -933,20 +933,20 @@ export default function TeamManagement() {
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-[#0A0A0A] truncate">{u.email}</div>
+                            <div className="text-[11px] text-[#111111] truncate">{u.email}</div>
                           </div>
                         </div>
                       </td>
 
                       {/* Contact Column */}
-                      <td className="py-3 px-4 text-[#0A0A0A]">
-                        {u.phone || <span className="text-[#CBD5DC] italic">—</span>}
+                      <td className="py-3 px-4 text-[#111111]">
+                        {u.phone || <span className="text-[#D1E7DC] italic">—</span>}
                       </td>
 
                       {/* Role Column */}
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0A0A0A]">
-                          <Shield className="w-3 h-3 text-[#0A0A0A]" />
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#111111]">
+                          <Shield className="w-3 h-3 text-[#111111]" />
                           {u.roleName || u.role}
                         </span>
                       </td>
@@ -963,12 +963,12 @@ export default function TeamManagement() {
                             onClick={() => handleOpenPermissions(u)}
                             className={`text-xs font-medium flex items-center gap-1.5 border px-2.5 py-1 rounded-lg transition cursor-pointer ${
                               isPremium
-                                ? "text-[#0A0A0A] hover:text-[#0A0A0A] bg-[#EEF2F4] hover:bg-[#FAFAFA] border-[#FAFAFA]"
-                                : "text-[#0A0A0A] hover:text-[#0A0A0A] bg-[#EEF2F4] border-[#FAFAFA]"
+                                ? "text-[#111111] hover:text-[#111111] bg-[#EAF7F0] hover:bg-[#F7F8F7] border-[#F7F8F7]"
+                                : "text-[#111111] hover:text-[#111111] bg-[#EAF7F0] border-[#F7F8F7]"
                             }`}
                             title="Configure permission overrides"
                           >
-                            <Key className="w-3 h-3 text-[#0A0A0A]" />
+                            <Key className="w-3 h-3 text-[#111111]" />
                             <span>
                               {u.overridesCount > 0 ? `${u.overridesCount} Overrides` : "Standard Access"}
                             </span>
@@ -979,7 +979,7 @@ export default function TeamManagement() {
                       {/* Status Column */}
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 text-xs font-medium ${ u.isActive !== false ? "text-[#0A0A0A]" : "text-[#0A0A0A]" }`}
+                          className={`inline-flex items-center gap-1.5 text-xs font-medium ${ u.isActive !== false ? "text-[#111111]" : "text-[#111111]" }`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
@@ -999,7 +999,7 @@ export default function TeamManagement() {
                                 type="button"
                                 onClick={() => handleOpenEdit(u)}
                                 title="Edit user"
-                                className="p-1.5 text-[#0A0A0A] hover:text-[#0A0A0A] hover:bg-[#EEF2F4] rounded-md transition cursor-pointer"
+                                className="p-1.5 text-[#111111] hover:text-[#111111] hover:bg-[#EAF7F0] rounded-md transition cursor-pointer"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
                               </button>
@@ -1010,7 +1010,7 @@ export default function TeamManagement() {
                                 title={u.isActive !== false ? "Deactivate user" : "Activate user"}
                                 className={`p-1.5 rounded-md transition cursor-pointer ${
                                   u.isActive !== false
-                                    ? "text-[#0A0A0A] hover:-[var(--slate-600)] hover:bg-[var(--surface)]"
+                                    ? "text-[#111111] hover:bg-[var(--slate-600)] hover:bg-[var(--surface)]"
                                     : "text-[var(--text-secondary)] hover:bg-[var(--slate-50)]"
                                 }`}
                               >
@@ -1021,7 +1021,7 @@ export default function TeamManagement() {
                                 type="button"
                                 onClick={() => handleDeleteUser(u)}
                                 title="Delete user"
-                                className="p-1.5 text-[#0A0A0A] hover:-[var(--slate-600)] hover:bg-[var(--surface)] rounded-md transition cursor-pointer"
+                                className="p-1.5 text-[#111111] hover:bg-[var(--slate-600)] hover:bg-[var(--surface)] rounded-md transition cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -1038,13 +1038,13 @@ export default function TeamManagement() {
 
         {/* â”€â”€ PAGINATION CONTROLS â”€â”€ */}
         {filteredUsers.length > 0 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 bg-white border-t border-[#FAFAFA] text-xs text-[#0A0A0A]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 bg-white border-t border-[#F7F8F7] text-xs text-[#111111]">
             <div>
-              Showing <span className="font-semibold text-[#0A0A0A]">{(currentPage - 1) * pageSize + 1}</span> to{" "}
-              <span className="font-semibold text-[#0A0A0A]">
+              Showing <span className="font-semibold text-[#111111]">{(currentPage - 1) * pageSize + 1}</span> to{" "}
+              <span className="font-semibold text-[#111111]">
                 {Math.min(currentPage * pageSize, filteredUsers.length)}
               </span>{" "}
-              of <span className="font-semibold text-[#0A0A0A]">{filteredUsers.length}</span> members
+              of <span className="font-semibold text-[#111111]">{filteredUsers.length}</span> members
             </div>
             {Math.ceil(filteredUsers.length / pageSize) > 1 && (
               <div className="flex items-center gap-1.5">
@@ -1052,11 +1052,11 @@ export default function TeamManagement() {
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="px-2.5 py-1 border border-[#FAFAFA] rounded-md hover:bg-[#EEF2F4] disabled:opacity-40 disabled:pointer-events-none text-[#0A0A0A] font-medium transition cursor-pointer"
+                  className="px-2.5 py-1 border border-[#F7F8F7] rounded-md hover:bg-[#EAF7F0] disabled:opacity-40 disabled:pointer-events-none text-[#111111] font-medium transition cursor-pointer"
                 >
                   Previous
                 </button>
-                <span className="px-2 font-medium text-[#0A0A0A]">
+                <span className="px-2 font-medium text-[#111111]">
                   {currentPage} / {Math.ceil(filteredUsers.length / pageSize)}
                 </span>
                 <button
@@ -1067,7 +1067,7 @@ export default function TeamManagement() {
                     )
                   }
                   disabled={currentPage === Math.ceil(filteredUsers.length / pageSize)}
-                  className="px-2.5 py-1 border border-[#FAFAFA] rounded-md hover:bg-[#EEF2F4] disabled:opacity-40 disabled:pointer-events-none text-[#0A0A0A] font-medium transition cursor-pointer"
+                  className="px-2.5 py-1 border border-[#F7F8F7] rounded-md hover:bg-[#EAF7F0] disabled:opacity-40 disabled:pointer-events-none text-[#111111] font-medium transition cursor-pointer"
                 >
                   Next
                 </button>
@@ -1083,7 +1083,7 @@ export default function TeamManagement() {
           <div className="bg-white rounded-[var(--radius-panel)] max-w-lg w-full border border-[var(--border)] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between p-5 border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-[var(--slate-50)] border -[var(--ink)]/30 rounded-[var(--radius-control)] text-[var(--text-heading)]">
+                <div className="p-2 bg-[var(--slate-50)] border border-[var(--ink)]/30 rounded-[var(--radius-control)] text-[var(--text-heading)]">
                   <UserPlus className="w-5 h-5" />
                 </div>
                 <div>
@@ -1114,7 +1114,7 @@ export default function TeamManagement() {
                   placeholder="e.g. Suresh Kumar"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3.5 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
+                  className="w-full px-3.5 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
                 />
               </div>
 
@@ -1130,7 +1130,7 @@ export default function TeamManagement() {
                     placeholder="user@bilzet.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)] disabled:opacity-60"
+                    className="w-full px-3.5 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)] disabled:opacity-60"
                   />
                 </div>
 
@@ -1143,7 +1143,7 @@ export default function TeamManagement() {
                     placeholder="+91 98765 43210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3.5 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
+                    className="w-full px-3.5 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
                   />
                 </div>
               </div>
@@ -1156,7 +1156,7 @@ export default function TeamManagement() {
                   value={formData.role}
                   disabled={Boolean(editingUser && (editingUser.id === currentUser?.id || editingUser.id === currentUser?._id))}
                   onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                  className="w-full px-3.5 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] disabled:opacity-60 disabled:bg-[var(--canvas)] font-medium"
+                  className="w-full px-3.5 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] disabled:opacity-60 disabled:bg-[var(--canvas)] font-medium"
                 >
                   <option value="MANAGER">Manager (Operational Store Supervisor: Billing, Stock, Purchases, Reports)</option>
                   <option value="STAFF">Staff (Retail Sales: POS Billing, Delivery Challans, Customers)</option>
@@ -1187,14 +1187,14 @@ export default function TeamManagement() {
                         setShowAddModal(false);
                         navigate("/plans?tier=PREMIUM&redirect=/team");
                       }}
-                      className="font-bold text-[var(--text-heading)] hover:-[var(--slate-600)] underline ml-2 shrink-0 cursor-pointer"
+                      className="font-bold text-[var(--text-heading)] hover:bg-[var(--slate-600)] underline ml-2 shrink-0 cursor-pointer"
                     >
                       Upgrade to Premium
                     </button>
                   </div>
                 )}
                 {Boolean(editingUser && (editingUser.id === currentUser?.id || editingUser.id === currentUser?._id)) && (
-                  <p className="text-[11px] text-[var(--text-heading)] bg-[var(--surface)] p-2 rounded-lg border -[var(--ink)] mt-1.5 font-medium flex items-center gap-1.5">
+                  <p className="text-[11px] text-[var(--text-heading)] bg-[var(--surface)] p-2 rounded-lg border border-[var(--ink)] mt-1.5 font-medium flex items-center gap-1.5">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>Anti-Privilege Escalation: You cannot modify your own assigned role.</span>
                   </p>
@@ -1244,7 +1244,7 @@ export default function TeamManagement() {
                     type="button"
                     onClick={() => setFormData((prev) => ({ ...prev, isActive: !prev.isActive }))}
                     className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                      formData.isActive ? "-[var(--ink)]" : "bg-[var(--slate-50)]"
+                      formData.isActive ? "bg-[var(--ink)]" : "bg-[var(--slate-50)]"
                     }`}
                   >
                     <span
@@ -1266,7 +1266,7 @@ export default function TeamManagement() {
                     <button
                       type="button"
                       onClick={generateSecurePassword}
-                      className="text-[11px] font-semibold text-[var(--text-heading)] hover:-[var(--slate-700)] flex items-center gap-1 cursor-pointer"
+                      className="text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--slate-700)] flex items-center gap-1 cursor-pointer"
                     >
                       <Sparkles className="w-3 h-3 text-[var(--text-heading)]" />
                       Generate Secure Password
@@ -1283,7 +1283,7 @@ export default function TeamManagement() {
                     }
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    className="w-full pl-3.5 pr-10 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)] font-mono"
+                    className="w-full pl-3.5 pr-10 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)] font-mono"
                   />
                   <button
                     type="button"
@@ -1309,7 +1309,7 @@ export default function TeamManagement() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 -[var(--ink)] hover:-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50"
+                  className="px-5 py-2 bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50"
                 >
                   {submitting ? "Saving…" : editingUser ? "Update Member" : "Create Member"}
                 </button>
@@ -1356,7 +1356,7 @@ export default function TeamManagement() {
                 onClick={() => setPermSearch("") || setExpandedModules({}) || setFormData((p) => ({ ...p, _permTab: "matrix" }))}
                 className={`px-4 py-2 text-xs font-bold border-b-2 transition cursor-pointer ${
                   (formData._permTab || "matrix") === "matrix"
-                    ? "-[var(--ink)] text-[var(--text-heading)] bg-white rounded-t-lg"
+                    ? "bg-[var(--ink)] text-[var(--text-heading)] bg-white rounded-t-lg"
                     : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-secondary)]"
                 }`}
               >
@@ -1367,7 +1367,7 @@ export default function TeamManagement() {
                 onClick={() => setFormData((p) => ({ ...p, _permTab: "overrides" }))}
                 className={`px-4 py-2 text-xs font-bold border-b-2 transition cursor-pointer ${
                   formData._permTab === "overrides"
-                    ? "-[var(--ink)] text-[var(--text-heading)] bg-white rounded-t-lg"
+                    ? "bg-[var(--ink)] text-[var(--text-heading)] bg-white rounded-t-lg"
                     : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-secondary)]"
                 }`}
               >
@@ -1382,11 +1382,11 @@ export default function TeamManagement() {
                   <span className="flex items-center gap-1 text-[var(--text-secondary)]">
                     <span className="w-2.5 h-2.5 rounded-full bg-[var(--slate-600)]" /> Role Default
                   </span>
-                  <span className="flex items-center gap-1 -[var(--slate-700)] font-medium">
-                    <span className="w-2.5 h-2.5 rounded-full -[var(--ink)]" /> Override: Granted
+                  <span className="flex items-center gap-1 text-[var(--brand-green-hover)] font-medium">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--ink)]" /> Override: Granted
                   </span>
                   <span className="flex items-center gap-1 text-[var(--text-heading)] font-medium">
-                    <span className="w-2.5 h-2.5 rounded-full -[var(--ink)]" /> Override: Revoked
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--ink)]" /> Override: Revoked
                   </span>
                 </div>
 
@@ -1394,7 +1394,7 @@ export default function TeamManagement() {
                   <button
                     type="button"
                     onClick={handleResetAllOverrides}
-                    className="px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] hover:-[var(--slate-700)] bg-white hover:bg-[var(--canvas)] border border-[var(--border)] rounded-lg transition cursor-pointer"
+                    className="px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--slate-700)] bg-white hover:bg-[var(--canvas)] border border-[var(--border)] rounded-lg transition cursor-pointer"
                   >
                     Reset All to Defaults
                   </button>
@@ -1412,7 +1412,7 @@ export default function TeamManagement() {
             {/* Matrix View Content */}
             {(!formData._permTab || formData._permTab === "matrix") && (
               <div className="p-5 overflow-y-auto space-y-4 flex-1">
-                <div className="p-3 bg-[var(--slate-50)]/60 border -[var(--ink)]/30/80 rounded-[var(--radius-control)] flex items-center justify-between text-xs text-[var(--text-heading)]">
+                <div className="p-3 bg-[var(--slate-50)]/60 border border-[var(--ink)]/30/80 rounded-[var(--radius-control)] flex items-center justify-between text-xs text-[var(--text-heading)]">
                   <div className="flex items-center gap-2">
                     <Shield className="w-4 h-4 text-[var(--text-heading)] shrink-0" />
                     <span>
@@ -1422,7 +1422,7 @@ export default function TeamManagement() {
                   <button
                     type="button"
                     onClick={() => setFormData((p) => ({ ...p, _permTab: "overrides" }))}
-                    className="px-2.5 py-1 bg-white hover:bg-[var(--slate-50)] border -[var(--ink)]/30 rounded-lg font-bold -[var(--slate-700)] transition shrink-0 cursor-pointer"
+                    className="px-2.5 py-1 bg-white hover:bg-[var(--slate-50)] border border-[var(--ink)]/30 rounded-lg font-bold text-[var(--brand-green-hover)] transition shrink-0 cursor-pointer"
                   >
                     Customize Overrides →
                   </button>
@@ -1545,7 +1545,7 @@ export default function TeamManagement() {
                               e.stopPropagation();
                               handleSetModuleOverrides(mod, true);
                             }}
-                            className="px-2 py-0.5 text-[var(--text-heading)] hover:bg-[var(--slate-50)] border -[var(--ink)]/30 rounded font-semibold transition"
+                            className="px-2 py-0.5 text-[var(--text-heading)] hover:bg-[var(--slate-50)] border border-[var(--ink)]/30 rounded font-semibold transition"
                           >
                             Grant All
                           </button>
@@ -1555,7 +1555,7 @@ export default function TeamManagement() {
                               e.stopPropagation();
                               handleSetModuleOverrides(mod, false);
                             }}
-                            className="px-2 py-0.5 text-[var(--text-heading)] hover:bg-[var(--surface)] border -[var(--ink)] rounded font-semibold transition"
+                            className="px-2 py-0.5 text-[var(--text-heading)] hover:bg-[var(--surface)] border border-[var(--ink)] rounded font-semibold transition"
                           >
                             Deny All
                           </button>
@@ -1576,8 +1576,8 @@ export default function TeamManagement() {
                                     <span
                                       className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${
                                         perm.overrideAllowed
-                                          ? "bg-[var(--slate-50)] -[var(--slate-700)] border -[var(--ink)]/30"
-                                          : "bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)]"
+                                          ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] border border-[var(--ink)]/30"
+                                          : "bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)]"
                                       }`}
                                     >
                                       {perm.overrideAllowed ? "Force Grant" : "Force Deny"}
@@ -1595,10 +1595,10 @@ export default function TeamManagement() {
                                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition border flex items-center gap-1.5 ${
                                   perm.effective
                                     ? perm.hasOverride
-                                      ? "-[var(--ink)] text-white -[var(--ink)]"
+                                      ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
                                       : "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)] hover:bg-[var(--slate-50)]"
                                     : perm.hasOverride
-                                    ? "-[var(--ink)] text-white -[var(--ink)]"
+                                    ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
                                     : "bg-[var(--canvas)] text-[var(--text-muted)] border-[var(--border)] hover:bg-[var(--slate-50)]"
                                 }`}
                               >
@@ -1642,7 +1642,7 @@ export default function TeamManagement() {
                   type="button"
                   disabled={submitting}
                   onClick={handleSavePermissions}
-                  className="px-4 py-1.5 -[var(--ink)] hover:-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-1.5 bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? "Saving…" : "Save Permissions"}
                 </button>
@@ -1697,7 +1697,7 @@ export default function TeamManagement() {
                         setCopiedLink(true);
                         setTimeout(() => setCopiedLink(false), 2000);
                       }}
-                      className="text-[11px] text-[var(--text-heading)] hover:-[var(--slate-700)] font-semibold inline-flex items-center gap-1 cursor-pointer transition"
+                      className="text-[11px] text-[var(--text-heading)] hover:bg-[var(--slate-700)] font-semibold inline-flex items-center gap-1 cursor-pointer transition"
                     >
                       {copiedLink ? <Check size={12} className="text-[var(--text-secondary)]" /> : <Copy size={12} />}
                       <span>{copiedLink ? "Link Copied!" : "Copy Link"}</span>
@@ -1732,7 +1732,7 @@ export default function TeamManagement() {
                   setCopiedKey(true);
                   setTimeout(() => setCopiedKey(false), 2500);
                 }}
-                className="flex-1 py-2 -[var(--ink)] hover:-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                className="flex-1 py-2 bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 {copiedKey ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedKey ? "Copied to Clipboard!" : "Copy Login Credentials"}</span>
@@ -1753,11 +1753,11 @@ export default function TeamManagement() {
       {lockedModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-[var(--radius-panel)] max-w-md w-full border border-[var(--border)] shadow-2xl overflow-hidden p-6 text-center space-y-4 animate-in zoom-in-95">
-            <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[var(--surface)] border -[var(--ink)] flex items-center justify-center mx-auto text-[var(--text-heading)]">
+            <div className="w-14 h-14 rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--ink)] flex items-center justify-center mx-auto text-[var(--text-heading)]">
               <Lock className="w-7 h-7" />
             </div>
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--surface)] text-[var(--text-heading)] border -[var(--ink)] uppercase mb-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)] uppercase mb-2">
                 {lockedModal.requiredPlan} Feature
               </div>
               <h3 className="text-lg font-bold text-[var(--text-heading)]">{lockedModal.title}</h3>
@@ -1779,7 +1779,7 @@ export default function TeamManagement() {
                   setLockedModal(null);
                   navigate("/plans?tier=PRO&redirect=/team");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 -[var(--ink)] hover:bg-[#0A0A0A] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--ink)] hover:bg-[#111111] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Lock className="w-3.5 h-3.5 text-[var(--text-heading)]" />
                 <span>Choose Pro (5 Seats)</span>
@@ -1790,7 +1790,7 @@ export default function TeamManagement() {
                   setLockedModal(null);
                   navigate("/plans?tier=PREMIUM&redirect=/team");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 -[var(--ink)] hover:bg-[#E4E4E7] -[var(--slate-700)] rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--ink)] hover:bg-[#E7EAE8] text-[var(--brand-green-hover)] rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Crown className="w-3.5 h-3.5" />
                 <span>Choose Premium (Unlimited Seats)</span>

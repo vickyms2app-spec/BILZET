@@ -282,16 +282,16 @@ export default function WhatsAppInvoiceModal({
     (waState.status === "WAITING_FOR_QR" || waState.status === "CONNECTING" || Boolean(waState.qrCode));
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center -[var(--ink)]/50 backdrop-blur-xs">
-      <div className="relative w-full max-w-lg bg-white rounded-[var(--radius-panel)] border border-[#FAFAFA] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-[var(--ink)]/50 backdrop-blur-xs">
+      <div className="relative w-full max-w-lg bg-white rounded-[var(--radius-panel)] border border-[#F7F8F7] shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 bg-[#EEF2F4] border-b border-[#FAFAFA] flex items-center justify-between gap-3">
+        <div className="px-5 py-4 bg-[#EAF7F0] border-b border-[#F7F8F7] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[#0A0A0A]/15 text-[#0A0A0A] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[#111111]/15 text-[#111111] flex items-center justify-center">
               <MessageCircle size={18} />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#0A0A0A]">Send Invoice via WhatsApp</h3>
+              <h3 className="text-sm font-bold text-[#111111]">Send Invoice via WhatsApp</h3>
               <p className="text-[11px] text-[var(--text-secondary)]">Business WhatsApp PDF Delivery</p>
             </div>
           </div>
@@ -314,14 +314,14 @@ export default function WhatsAppInvoiceModal({
         {/* Body */}
         <div className="p-5 space-y-4">
           {errorMsg && (
-            <div className="p-3 rounded-[var(--radius-control)] bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)] text-xs flex items-start gap-2">
+            <div className="p-3 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--ink)] text-[var(--text-heading)] text-xs flex items-start gap-2">
               <AlertCircle size={15} className="shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {waState.lastError && !errorMsg && !waState.connected && (
-            <div className="p-3 rounded-[var(--radius-control)] bg-[var(--surface)] border -[var(--ink)] text-[var(--text-heading)] text-xs flex items-start gap-2">
+            <div className="p-3 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--ink)] text-[var(--text-heading)] text-xs flex items-start gap-2">
               <AlertCircle size={15} className="shrink-0 mt-0.5" />
               <span>{waState.lastError}</span>
             </div>
@@ -335,12 +335,12 @@ export default function WhatsAppInvoiceModal({
           ) : !waState.connected ? (
             <div className="space-y-4">
               {!showQrPanel ? (
-                <div className="p-5 rounded-[var(--radius-panel)] bg-[#EEF2F4] border border-[#FAFAFA] text-center space-y-3">
-                  <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-white border border-[#FAFAFA] text-[#0A0A0A] mx-auto flex items-center justify-center">
+                <div className="p-5 rounded-[var(--radius-panel)] bg-[#EAF7F0] border border-[#F7F8F7] text-center space-y-3">
+                  <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-white border border-[#F7F8F7] text-[#111111] mx-auto flex items-center justify-center">
                     <QrCode size={24} />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-base font-bold text-[#0A0A0A]">Connect WhatsApp</h4>
+                    <h4 className="text-base font-bold text-[#111111]">Connect WhatsApp</h4>
                     <p className="text-xs text-[var(--text-secondary)] max-w-sm mx-auto">
                       Connect your business WhatsApp account to send invoices directly to your customers.
                     </p>
@@ -349,15 +349,15 @@ export default function WhatsAppInvoiceModal({
                     type="button"
                     onClick={handleConnect}
                     disabled={connecting}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[#0A0A0A] hover:bg-[#0A0A0A] text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
                   >
                     {connecting ? <Loader2 size={14} className="animate-spin" /> : <MessageCircle size={14} />}
                     <span>{connecting ? "Initializing..." : "Connect WhatsApp"}</span>
                   </button>
                 </div>
               ) : (
-                <div className="p-5 rounded-[var(--radius-panel)] bg-[#EEF2F4] border border-[#FAFAFA] flex flex-col items-center text-center space-y-3">
-                  <div className="text-xs font-semibold text-[#0A0A0A]">
+                <div className="p-5 rounded-[var(--radius-panel)] bg-[#EAF7F0] border border-[#F7F8F7] flex flex-col items-center text-center space-y-3">
+                  <div className="text-xs font-semibold text-[#111111]">
                     Scan QR via WhatsApp &rarr; Linked Devices &rarr; Link a Device
                   </div>
 
@@ -422,7 +422,7 @@ export default function WhatsAppInvoiceModal({
                     type="button"
                     onClick={handleDisconnect}
                     disabled={disconnecting}
-                    className="px-2.5 py-1 rounded-lg bg-white border -[var(--ink)] text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer inline-flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-white border border-[var(--ink)] text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer inline-flex items-center gap-1"
                   >
                     <Unplug size={11} />
                     <span>{disconnecting ? "Disconnecting..." : "Disconnect"}</span>
@@ -431,18 +431,18 @@ export default function WhatsAppInvoiceModal({
               </div>
 
               {/* Invoice Summary */}
-              <div className="grid grid-cols-3 gap-2 p-3 rounded-[var(--radius-control)] bg-[#EEF2F4] border border-[#FAFAFA] text-xs">
+              <div className="grid grid-cols-3 gap-2 p-3 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs">
                 <div>
                   <span className="text-[10px] font-semibold text-[var(--text-secondary)] uppercase block">Invoice No</span>
-                  <span className="font-mono font-bold text-[#0A0A0A]">{invoiceNumber}</span>
+                  <span className="font-mono font-bold text-[#111111]">{invoiceNumber}</span>
                 </div>
                 <div>
                   <span className="text-[10px] font-semibold text-[var(--text-secondary)] uppercase block">Customer</span>
-                  <span className="font-semibold text-[#0A0A0A] truncate block">{customerName}</span>
+                  <span className="font-semibold text-[#111111] truncate block">{customerName}</span>
                 </div>
                 <div className="text-right">
                   <span className="text-[10px] font-semibold text-[var(--text-secondary)] uppercase block">Total</span>
-                  <span className="font-mono font-bold text-[#0A0A0A]">
+                  <span className="font-mono font-bold text-[#111111]">
                     ₹{grandTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                 </div>
@@ -458,7 +458,7 @@ export default function WhatsAppInvoiceModal({
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="e.g. +91 98765 43210"
-                  className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
+                  className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
                 />
               </div>
 
@@ -471,7 +471,7 @@ export default function WhatsAppInvoiceModal({
                   rows={5}
                   value={customMessage}
                   onChange={(e) => setCustomMessage(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:-[var(--slate-600)] focus:-[var(--ink)]"
+                  className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
                 />
               </div>
 
@@ -506,7 +506,7 @@ export default function WhatsAppInvoiceModal({
                 <button
                   type="submit"
                   disabled={sending}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#0A0A0A] hover:bg-[#0A0A0A] text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60"
+                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60"
                 >
                   {sending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                   <span>{sending ? "Sending PDF..." : "Send Invoice"}</span>
@@ -517,7 +517,7 @@ export default function WhatsAppInvoiceModal({
               {invoiceId && (
                 <div className="pt-3 border-t border-[var(--border)] space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-[#0A0A0A] uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-[#111111] uppercase tracking-wider">
                       Invoice WhatsApp History
                     </span>
                     {loadingHistory && <Loader2 size={12} className="animate-spin text-[var(--text-muted)]" />}
