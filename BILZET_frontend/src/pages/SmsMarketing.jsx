@@ -569,7 +569,7 @@ export default function SmsMarketing() {
                   <button
                     type="button"
                     onClick={() => handleOpenCreateModal("ALL")}
-                    className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer"
+                    className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer"
                   >
                     <Plus size={13} className="text-[var(--text-heading)]" />
                     <span>Create Campaign</span>
@@ -1018,7 +1018,7 @@ export default function SmsMarketing() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] active:scale-98 text-white font-semibold text-xs transition disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] active:scale-98 text-white font-semibold text-xs transition disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? (
                     <>

@@ -318,7 +318,7 @@ export default function Gst() {
           </div>
           <button
             onClick={handleExportHsnCsv}
-            className="mt-5 px-4 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#111111] text-white text-xs font-semibold w-full flex items-center justify-between transition cursor-pointer"
+            className="mt-5 px-4 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-white text-xs font-semibold w-full flex items-center justify-between transition cursor-pointer"
           >
             <span>Export HSN CSV</span>
             <Download size={13} className="text-[var(--text-heading)]" />

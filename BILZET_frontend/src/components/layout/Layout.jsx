@@ -643,7 +643,7 @@ export default function Layout({ children }) {
             <button
               type="button"
               onClick={toggleSidebar}
-              className="text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--ink-hover)] transition duration-150 cursor-pointer"
+              className="text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] p-1.5 rounded-[var(--radius-control)] hover:bg-[var(--brand-green-hover)] transition duration-150 cursor-pointer"
               title="Collapse Sidebar"
               aria-label="Collapse Sidebar"
             >
@@ -890,7 +890,7 @@ export default function Layout({ children }) {
                 >
                   <Shield size={18} />
                 </NavLink>
-                <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--ink)] text-[var(--on-ink)] border border-[var(--ink-hover)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
+                <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--brand-green)] text-[var(--on-ink)] border border-[var(--ink-hover)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
                   Admin Console &amp; Vault
                 </div>
               </div>
@@ -1406,7 +1406,7 @@ export default function Layout({ children }) {
                   </span>
                   <NavLink
                     to="/plans?tier=PREMIUM&redirect=/dashboard"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
                     title="Upgrade to Premium"
                   >
                     <Crown size={12} />
@@ -1420,7 +1420,7 @@ export default function Layout({ children }) {
                   </span>
                   <NavLink
                     to="/plans?tier=PRO&redirect=/dashboard"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
                     title="Upgrade to Pro"
                   >
                     <Sparkles size={13} />
@@ -1483,7 +1483,7 @@ export default function Layout({ children }) {
                         <NavLink
                           to="/plans?tier=PRO&redirect=/dashboard"
                           onClick={() => setUserDropdown(false)}
-                          className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-[var(--paper)] font-semibold text-[11px] shrink-0"
+                          className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-[var(--paper)] font-semibold text-[11px] shrink-0"
                         >
                           Upgrade
                         </NavLink>
@@ -1662,7 +1662,7 @@ export default function Layout({ children }) {
                 className={({ isActive }) =>
                   `min-w-[44px] min-h-[44px] px-2 flex flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] text-[11px] font-medium transition-colors ${
                     item.primary
-                      ? "bg-[var(--ink)] text-[var(--paper)] px-3"
+                      ? "bg-[var(--brand-green)] text-[var(--paper)] px-3"
                       : isActive
                       ? "text-[var(--ink)] font-semibold"
                       : "text-[var(--text-secondary)]"

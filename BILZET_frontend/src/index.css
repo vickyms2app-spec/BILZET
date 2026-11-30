@@ -498,9 +498,9 @@ th {
 }
 .seg-tab:hover { color: var(--ink); }
 .seg-tab.active {
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--border);
+  background: var(--brand-green);
+  color: var(--on-ink);
+  border: 1px solid var(--brand-green);
   font-weight: 600;
 }
 

@@ -1228,7 +1228,7 @@ export default function CaPortal() {
           <div className="pt-2">
             <a
               href="/dashboard"
-              className="inline-flex items-center justify-center px-5 py-2.5 bg-[var(--ink)] text-white rounded-[var(--radius-control)] text-sm font-semibold hover:bg-[var(--ink-hover)] transition"
+              className="inline-flex items-center justify-center px-5 py-2.5 bg-[var(--brand-green)] text-white rounded-[var(--radius-control)] text-sm font-semibold hover:bg-[var(--brand-green-hover)] transition"
             >
               Return to Dashboard
             </a>
@@ -1377,7 +1377,7 @@ export default function CaPortal() {
 
       {/* Real-time Event Notification Toast Banner */}
       {realtimeNotification && (
-        <div className="bg-[var(--ink)] text-white px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--ink-hover)] flex items-center justify-between text-xs font-medium animate-in fade-in slide-in-from-top duration-300">
+        <div className="bg-[var(--brand-green)] text-white px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--ink-hover)] flex items-center justify-between text-xs font-medium animate-in fade-in slide-in-from-top duration-300">
           <div className="flex items-center gap-2">
             <span className="p-1 rounded-md bg-[var(--slate-50)] text-[var(--text-heading)]">
               <Sparkles size={14} />
@@ -1576,7 +1576,7 @@ export default function CaPortal() {
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5 whitespace-nowrap font-medium ${
                   activeTab === "discrepancies"
-                    ? "bg-[var(--ink)] text-white font-semibold"
+                    ? "bg-[var(--brand-green)] text-white font-semibold"
                     : "text-[var(--text-heading)] hover:bg-[var(--surface)]"
                 }`}
               >
@@ -1750,7 +1750,7 @@ export default function CaPortal() {
           {activeTab === "dashboard" && (
             <div className="space-y-4">
               {/* Executive Welcome & Audit Posture (macOS Professional & Compact Banner) */}
-              <div className="bg-[var(--ink)] text-white p-4 sm:p-5 rounded-[var(--radius-control)] border border-[var(--ink-hover)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="bg-[var(--brand-green)] text-white p-4 sm:p-5 rounded-[var(--radius-control)] border border-[var(--ink-hover)] flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[var(--ink-hover)] text-[var(--text-muted)] border border-[var(--ink-hover)]/80 text-[11px] font-medium">
                     <Sparkles size={12} className="text-[var(--text-heading)]" /> Professional CA Audit Automation Suite Active
@@ -1769,7 +1769,7 @@ export default function CaPortal() {
                     icon={SlidersHorizontal}
                     loading={loadingRules}
                     onClick={handleExecuteAuditRules}
-                    className="bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-medium text-xs px-3.5 py-2 rounded-lg"
+                    className="bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white font-medium text-xs px-3.5 py-2 rounded-lg"
                   >
                     Execute Rules Engine
                   </Button>
@@ -2077,7 +2077,7 @@ export default function CaPortal() {
                     <div className="flex items-center gap-2 flex-wrap text-xs">
                       <button
                         onClick={() => setNewTaskModalOpen(true)}
-                        className="px-2.5 py-1.5 bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white rounded-lg font-medium flex items-center gap-1.5 transition text-xs"
+                        className="px-2.5 py-1.5 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white rounded-lg font-medium flex items-center gap-1.5 transition text-xs"
                       >
                         <Plus size={13} /> New Audit Task
                       </button>
@@ -2201,7 +2201,7 @@ export default function CaPortal() {
                         onClick={() => setStatusFilter(st.id)}
                         className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition ${
                           statusFilter === st.id
-                            ? "bg-[var(--ink)] text-white"
+                            ? "bg-[var(--brand-green)] text-white"
                             : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                         }`}
                       >
@@ -3350,7 +3350,7 @@ export default function CaPortal() {
                                 size="sm"
                                 icon={Check}
                                 onClick={() => handleApproveCorrection(d.id)}
-                                className="bg-[var(--ink)] hover:bg-[var(--ink)] bg-[var(--ink)] text-white"
+                                className="bg-[var(--brand-green)] hover:bg-[var(--ink)] bg-[var(--ink)] text-white"
                               >
                                 Approve &amp; Apply
                               </Button>
@@ -3637,7 +3637,7 @@ export default function CaPortal() {
                                 <div className="flex items-center justify-center gap-1">
                                   <button
                                     onClick={() => handleUpdateBankMatch(row.id, "CONFIRM")}
-                                    className="px-2 py-1 rounded-md bg-[var(--ink)] text-white text-[10px] font-bold hover:bg-[var(--ink)] transition"
+                                    className="px-2 py-1 rounded-md bg-[var(--brand-green)] text-white text-[10px] font-bold hover:bg-[var(--ink)] transition"
                                   >
                                     Confirm
                                   </button>
@@ -4136,7 +4136,7 @@ export default function CaPortal() {
                                   {col.id === "READY_FOR_APPROVAL" && (
                                     <button
                                       onClick={() => handleUpdateTaskStatus(task.id, "COMPLETED")}
-                                      className="px-2 py-0.5 rounded bg-[var(--ink)] text-white font-bold text-[10px] hover:bg-[var(--ink)]"
+                                      className="px-2 py-0.5 rounded bg-[var(--brand-green)] text-white font-bold text-[10px] hover:bg-[var(--ink)]"
                                     >
                                       Approve ✓
                                     </button>

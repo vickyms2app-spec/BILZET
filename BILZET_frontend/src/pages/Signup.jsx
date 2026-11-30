@@ -778,7 +778,7 @@ export default function Signup() {
                 type="submit"
                 id="signup-submit-btn"
                 disabled={busy}
-                className="w-full h-[54px] rounded-full font-bold text-[15px] text-white bg-[var(--ink)] hover:-translate-y-0.5 hover: active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-2"
+                className="w-full h-[54px] rounded-full font-bold text-[15px] text-white bg-[var(--brand-green)] hover:-translate-y-0.5 hover: active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-2"
               >
                 {busy ? (
                   <>

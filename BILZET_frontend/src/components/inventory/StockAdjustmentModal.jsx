@@ -214,7 +214,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("ADD")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "ADD"
-                    ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
+                    ? "bg-[var(--brand-green)] text-white bg-[var(--ink)]"
                     : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                 }`}
               >
@@ -227,7 +227,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("REDUCE")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "REDUCE"
-                    ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
+                    ? "bg-[var(--brand-green)] text-white bg-[var(--ink)]"
                     : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                 }`}
               >
@@ -240,7 +240,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("SET")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "SET"
-                    ? "bg-[var(--ink)] text-white bg-[var(--ink)]"
+                    ? "bg-[var(--brand-green)] text-white bg-[var(--ink)]"
                     : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                 }`}
               >
@@ -340,7 +340,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
+              className="px-5 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
             >
               <Boxes className="w-4 h-4" />
               <span>{submitting ? "Updating…" : "Apply Adjustment"}</span>

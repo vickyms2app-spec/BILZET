@@ -355,7 +355,7 @@ export default function SuperAdminSubscriptions() {
           {activeTab === "dealerOffers" && (
             <button
               onClick={openCreateOffer}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-bold transition cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white text-xs font-bold transition cursor-pointer"
             >
               <Plus size={14} />
               <span>Create Offer</span>
@@ -962,7 +962,7 @@ export default function SuperAdminSubscriptions() {
                 <button
                   type="submit"
                   disabled={offerModalBusy}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                 >
                   {offerModalBusy ? "Saving…" : editingOffer ? "Save Changes" : "Create Offer"}
                 </button>

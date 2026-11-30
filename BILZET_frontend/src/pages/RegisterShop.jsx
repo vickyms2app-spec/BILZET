@@ -461,7 +461,7 @@ export default function RegisterShop() {
           <div className="mt-6">
             <button
               onClick={() => navigate(getWorkspaceRedirectPath(user), { replace: true })}
-              className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#111111] text-white font-semibold text-xs transition cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-white font-semibold text-xs transition cursor-pointer"
             >
               Return to Your Assigned Workspace
             </button>
@@ -525,7 +525,7 @@ export default function RegisterShop() {
       <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 flex flex-col justify-center">
         <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden flex flex-col lg:flex-row">
           {/* â”€â”€ LEFT PROMOTIONAL PANEL (Keel Dark Contrast Bento Panel) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-          <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-8 xl:p-10 bg-[var(--ink)] text-[var(--surface)] border-r border-[#111111]">
+          <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-8 xl:p-10 bg-[var(--brand-green)] text-[var(--surface)] border-r border-[#111111]">
             <div className="space-y-7">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[var(--text-heading)] text-xs font-semibold">
@@ -908,7 +908,7 @@ export default function RegisterShop() {
                   <div className="pt-4 flex items-center justify-end">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#111111] text-white font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                      className="w-full sm:w-auto px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-white font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                     >
                       <span>Continue to Business Information</span>
                       <ArrowRight size={14} className="text-[var(--text-heading)]" />
@@ -1117,7 +1117,7 @@ export default function RegisterShop() {
                     </button>
                     <button
                       type="submit"
-                      className="px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#111111] text-white font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                      className="px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-white font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                     >
                       <span>Continue to Review</span>
                       <ArrowRight size={14} className="text-[var(--text-heading)]" />
@@ -1299,7 +1299,7 @@ export default function RegisterShop() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="px-7 py-3 rounded-full bg-[var(--ink)] hover:bg-[#E7EAE8] text-[var(--brand-green-hover)] font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 active:scale-95"
+                      className="px-7 py-3 rounded-full bg-[var(--brand-green)] hover:bg-[#E7EAE8] text-[var(--brand-green-hover)] font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 active:scale-95"
                     >
                       {loading ? (
                         <>

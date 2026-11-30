@@ -870,7 +870,7 @@ export default function Plans() {
             <button
               type="button"
               onClick={() => navigate("/team")}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--ink)] hover:bg-[#111111] text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--brand-green)] hover:bg-[#111111] text-white transition cursor-pointer"
             >
               <Users className="w-3.5 h-3.5 text-[var(--text-heading)]" />
               <span>Manage Team &amp; Sub-Users</span>
@@ -971,7 +971,7 @@ export default function Plans() {
                             ? "bg-[var(--canvas)] hover:bg-[#F7F8F7] text-[var(--text-heading)] border border-[var(--border)]"
                             : p.name === "Premium"
                             ? "bg-[var(--ink)] hover:bg-[#E7EAE8] text-[var(--brand-green-hover)]"
-                            : "bg-[var(--ink)] hover:bg-[#111111] text-white"
+                            : "bg-[var(--brand-green)] hover:bg-[#111111] text-white"
                         }`}
                       >
                         {isCurrent ? <Check size={14} /> : <Zap size={14} />}
@@ -1002,7 +1002,7 @@ export default function Plans() {
         <button
           type="button"
           onClick={handleExtraBillsClick}
-          className="shrink-0 self-start sm:self-center px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--ink)] hover:bg-[#111111] text-white transition cursor-pointer flex items-center gap-2"
+          className="shrink-0 self-start sm:self-center px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--brand-green)] hover:bg-[#111111] text-white transition cursor-pointer flex items-center gap-2"
         >
           <Plus size={14} className="text-[var(--text-heading)]" />
           <span>Get Extra 500 Bills</span>
@@ -1294,7 +1294,7 @@ export default function Plans() {
                   type="button"
                   disabled={paymentProcessing}
                   onClick={checkoutModal.extraBills ? () => confirmPayment() : handleRazorpayCheckout}
-                  className="flex-1 py-2.5 rounded-full bg-[var(--ink)] hover:bg-[#111111] text-white text-xs font-bold transition flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="flex-1 py-2.5 rounded-full bg-[var(--brand-green)] hover:bg-[#111111] text-white text-xs font-bold transition flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <CreditCard size={14} className="text-[var(--text-heading)]" />
                   <span>

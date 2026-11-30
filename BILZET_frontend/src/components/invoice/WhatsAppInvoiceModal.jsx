@@ -422,7 +422,7 @@ export default function WhatsAppInvoiceModal({
                     type="button"
                     onClick={handleDisconnect}
                     disabled={disconnecting}
-                    className="px-2.5 py-1 rounded-lg bg-white border border-[var(--ink)] text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer inline-flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-white border border-[var(--brand-green)] text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer inline-flex items-center gap-1"
                   >
                     <Unplug size={11} />
                     <span>{disconnecting ? "Disconnecting..." : "Disconnect"}</span>

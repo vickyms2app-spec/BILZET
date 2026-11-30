@@ -340,7 +340,7 @@ export default function StaffDashboard({ defaultTab }) {
                     type="button"
                     onClick={handleCheckIn}
                     disabled={punching || isShiftCompleted}
-                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[var(--ink)] hover:bg-[#111111] text-[var(--ink)] disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-[var(--radius-control)] font-bold text-sm bg-[var(--brand-green)] hover:bg-[#111111] text-[var(--ink)] disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{punching ? "Punching..." : isShiftCompleted ? "Shift Already Completed Today" : "Punch In / Start Shift"}</span>

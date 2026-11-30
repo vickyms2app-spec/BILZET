@@ -512,8 +512,8 @@ export default function CaGstReview({
               onClick={handleMarkReadyForReview}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold transition ${
                 returnStatus === "READY_FOR_REVIEW"
-                  ? "bg-[var(--ink)] text-white hover:bg-[var(--ink-hover)]"
-                  : "bg-[var(--ink)] text-white hover:bg-[var(--ink-hover)]"
+                  ? "bg-[var(--brand-green)] text-white hover:bg-[var(--brand-green-hover)]"
+                  : "bg-[var(--brand-green)] text-white hover:bg-[var(--brand-green-hover)]"
               }`}
             >
               <CheckCircle2 size={14} />
@@ -691,7 +691,7 @@ export default function CaGstReview({
                     onClick={() => setSalesFilter(f.id)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
                       salesFilter === f.id
-                        ? "bg-[var(--ink)] text-white"
+                        ? "bg-[var(--brand-green)] text-white"
                         : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-50)]"
                     }`}
                   >
@@ -868,7 +868,7 @@ export default function CaGstReview({
                     onClick={() => setPurchasesFilter(f.id)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
                       purchasesFilter === f.id
-                        ? "bg-[var(--ink)] text-white"
+                        ? "bg-[var(--brand-green)] text-white"
                         : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-50)]"
                     }`}
                   >

@@ -171,7 +171,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                     onClick={() => handleSelect(s.id)}
                     className={`w-full text-left px-2.5 py-2 rounded-lg text-xs transition flex items-center justify-between gap-2 cursor-pointer ${
                       isSelected
-                        ? "bg-[var(--ink)] text-white font-bold"
+                        ? "bg-[var(--brand-green)] text-white font-bold"
                         : "text-[var(--on-ink-muted)] hover:bg-white/[0.08] hover:text-white"
                     }`}
                   >
@@ -300,7 +300,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                       <div
                         className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs ${
                           isSelected
-                            ? "bg-[var(--ink)] text-white"
+                            ? "bg-[var(--brand-green)] text-white"
                             : "bg-[var(--canvas)] text-[var(--text-secondary)]"
                         }`}
                       >
@@ -316,7 +316,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                     </div>
 
                     {isSelected && (
-                      <span className="w-5 h-5 rounded-full bg-[var(--ink)] text-white flex items-center justify-center shrink-0">
+                      <span className="w-5 h-5 rounded-full bg-[var(--brand-green)] text-white flex items-center justify-center shrink-0">
                         <Check size={12} strokeWidth={3} />
                       </span>
                     )}
@@ -352,7 +352,7 @@ export default function StoreSwitcher({ variant = "header" }) {
               ? "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
               : toast.type === "success"
               ? "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)]"
-              : "bg-[var(--ink)] text-white border-[var(--ink-hover)]"
+              : "bg-[var(--brand-green)] text-white border-[var(--ink-hover)]"
           }`}
         >
           {toast.type === "error" ? (
@@ -430,7 +430,7 @@ export default function StoreSwitcher({ variant = "header" }) {
                 <button
                   type="submit"
                   disabled={switching || !newStoreName.trim()}
-                  className="flex-1 py-2 px-3 bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white rounded-[var(--radius-control)] text-xs font-bold shadow-blue-500/20 disabled:opacity-50 cursor-pointer"
+                  className="flex-1 py-2 px-3 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white rounded-[var(--radius-control)] text-xs font-bold shadow-blue-500/20 disabled:opacity-50 cursor-pointer"
                 >
                   {switching ? "Creating…" : "Create Store"}
                 </button>

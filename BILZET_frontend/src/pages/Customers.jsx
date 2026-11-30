@@ -320,7 +320,7 @@ export default function Customers() {
         <button
           type="button"
           onClick={() => setOpenAddModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--ink)] hover:bg-[#111111] text-white transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--brand-green)] hover:bg-[#111111] text-white transition cursor-pointer"
         >
           <UserPlus size={15} className="text-[var(--text-heading)]" />
           <span>Add Customer</span>
@@ -399,7 +399,7 @@ export default function Customers() {
               onClick={() => setFilterDueOnly("all")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "all"
-                  ? "bg-[var(--ink)] text-[var(--surface)]"
+                  ? "bg-[var(--brand-green)] text-[var(--surface)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
@@ -409,7 +409,7 @@ export default function Customers() {
               onClick={() => setFilterDueOnly("due")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "due"
-                  ? "bg-[var(--ink)] text-[var(--surface)]"
+                  ? "bg-[var(--brand-green)] text-[var(--surface)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
@@ -419,7 +419,7 @@ export default function Customers() {
               onClick={() => setFilterDueOnly("settled")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "settled"
-                  ? "bg-[var(--ink)] text-[var(--surface)]"
+                  ? "bg-[var(--brand-green)] text-[var(--surface)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >

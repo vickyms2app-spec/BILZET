@@ -871,7 +871,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             <button
               type="button"
               onClick={() => setShowAddModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--ink)] hover:bg-[var(--ink)] text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white transition cursor-pointer"
             >
               <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" />
               <span>Add Staff</span>
@@ -906,7 +906,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
               <button
                 type="button"
                 onClick={() => setShowPayrollModal(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--ink)] hover:bg-[var(--ink)] text-white transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white transition cursor-pointer"
               >
                 <DollarSign size={14} className="text-[var(--text-heading)]" />
                 <span>Process Payroll</span>
@@ -953,7 +953,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
               activeTab === "directory"
-                ? "bg-[var(--ink)] text-[var(--surface)]"
+                ? "bg-[var(--brand-green)] text-[var(--surface)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
@@ -969,7 +969,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
               activeTab === "attendance"
-                ? "bg-[var(--ink)] text-[var(--surface)]"
+                ? "bg-[var(--brand-green)] text-[var(--surface)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
@@ -985,7 +985,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
               activeTab === "payroll"
-                ? "bg-[var(--ink)] text-[var(--surface)]"
+                ? "bg-[var(--brand-green)] text-[var(--surface)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
@@ -1001,7 +1001,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
               activeTab === "invitations"
-                ? "bg-[var(--ink)] text-[var(--surface)]"
+                ? "bg-[var(--brand-green)] text-[var(--surface)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
@@ -1457,7 +1457,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         type="button"
                         disabled={submitting}
                         onClick={handleSaveAllDailyAttendance}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
                       >
                         {submitting ? (
                           <RefreshCw size={13} className="animate-spin text-[var(--text-heading)]" />
@@ -1659,7 +1659,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         type="button"
                         disabled={submitting}
                         onClick={handleSaveAllDailyAttendance}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
                       >
                         {submitting ? (
                           <RefreshCw size={13} className="animate-spin text-[var(--text-heading)]" />
@@ -1834,7 +1834,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                             <span
                               className={`text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center ${
                                 isToday
-                                  ? "bg-[var(--ink)] text-white"
+                                  ? "bg-[var(--brand-green)] text-white"
                                   : "text-[var(--text-heading)]"
                               }`}
                             >
@@ -2161,7 +2161,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                 <button
                   type="button"
                   onClick={() => setShowPayrollModal(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white text-xs font-semibold transition cursor-pointer"
                 >
                   <DollarSign size={13} className="text-[var(--text-heading)]" />
                   <span>Process Payroll</span>

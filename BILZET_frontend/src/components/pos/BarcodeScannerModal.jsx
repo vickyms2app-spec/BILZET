@@ -461,7 +461,7 @@ export default function BarcodeScannerModal({
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition backdrop-blur-md cursor-pointer ${
                       torchOn
                         ? "bg-[var(--ink)] text-[var(--brand-green-hover)] border border-[var(--ink)]"
-                        : "bg-[var(--ink)]/60 text-white border border-white/20 hover:bg-[var(--ink)]/80"
+                        : "bg-[var(--brand-green)]/60 text-white border border-white/20 hover:bg-[var(--ink)]/80"
                     }`}
                     title={torchOn ? "Turn Flashlight OFF" : "Turn Flashlight ON"}
                   >
@@ -541,7 +541,7 @@ export default function BarcodeScannerModal({
               <button
                 type="button"
                 onClick={() => onRegisterNewProduct(scanStatus.barcode)}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-bold transition cursor-pointer active:scale-95"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white text-xs font-bold transition cursor-pointer active:scale-95"
               >
                 <PackagePlus size={13} className="text-[var(--text-heading)]" />
                 <span>+ Register New Product</span>
@@ -576,7 +576,7 @@ export default function BarcodeScannerModal({
               <button
                 type="submit"
                 disabled={searching || !manualCode.trim()}
-                className="px-4 py-2 bg-[var(--ink)] hover:bg-[var(--ink)] disabled:opacity-50 text-white text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
+                className="px-4 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green)] disabled:opacity-50 text-white text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
               >
                 {searching ? "Searching…" : "Add"}
               </button>

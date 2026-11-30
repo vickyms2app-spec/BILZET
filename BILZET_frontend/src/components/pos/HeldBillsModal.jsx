@@ -49,7 +49,7 @@ export default function HeldBillsModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-[var(--radius-control)] bg-[var(--ink-hover)] hover:bg-[var(--ink-hover)] text-[var(--text-muted)] hover:text-white transition"
+            className="p-1.5 rounded-[var(--radius-control)] bg-[var(--ink-hover)] hover:bg-[var(--brand-green-hover)] text-[var(--text-muted)] hover:text-white transition"
           >
             <X size={16} />
           </button>
@@ -148,7 +148,7 @@ export default function HeldBillsModal({
                       <button
                         type="button"
                         onClick={() => onResumeBill(bill)}
-                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[var(--ink)] hover:bg-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-bold transition active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-bold transition active:scale-95 cursor-pointer"
                       >
                         <Play size={13} fill="currentColor" className="text-[var(--text-heading)]" />
                         <span>Resume &amp; Settle</span>

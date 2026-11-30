@@ -397,7 +397,7 @@ export default function JoinTeam() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#111111] text-white text-xs font-semibold transition cursor-pointer active:scale-95 shrink-0 self-start sm:self-center border border-[var(--ink)]"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-white text-xs font-semibold transition cursor-pointer active:scale-95 shrink-0 self-start sm:self-center border border-[var(--brand-green)]"
               aria-label="Copy verified account email"
             >
               {copiedEmail ? (
@@ -470,7 +470,7 @@ export default function JoinTeam() {
                 <button
                   type="submit"
                   disabled={tokenLoading || !tokenInput.trim()}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] text-white text-[13px] font-semibold transition cursor-pointer mt-5 bg-[var(--ink)] hover:bg-[#111111] active:scale-[0.99] disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] text-white text-[13px] font-semibold transition cursor-pointer mt-5 bg-[var(--brand-green)] hover:bg-[#111111] active:scale-[0.99] disabled:opacity-50"
                 >
                   {tokenLoading ? (
                     <>
@@ -490,7 +490,7 @@ export default function JoinTeam() {
 
           {/* CARD B — REGISTER NEW STORE (Keel Dark Contrast Bento Card) */}
           <div
-            className="rounded-[var(--radius-panel)] bg-[var(--ink)] border border-[#111111] text-white p-6 sm:p-7 flex flex-col justify-between transition-all"
+            className="rounded-[var(--radius-panel)] bg-[var(--brand-green)] border border-[#111111] text-white p-6 sm:p-7 flex flex-col justify-between transition-all"
           >
             <div>
               <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-white/10 text-[var(--text-heading)] border border-white/15 flex items-center justify-center mb-5">

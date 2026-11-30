@@ -232,7 +232,7 @@ export default function MobileScannerPairingModal({
                   <button
                     type="button"
                     onClick={generatePairSession}
-                    className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-[var(--on-ink)] text-xs font-semibold cursor-pointer"
+                    className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-[var(--on-ink)] text-xs font-semibold cursor-pointer"
                   >
                     Retry QR
                   </button>
@@ -258,7 +258,7 @@ export default function MobileScannerPairingModal({
                     <button
                       type="button"
                       onClick={handleCopyLink}
-                      className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-[var(--on-ink)] text-xs font-semibold transition cursor-pointer flex items-center gap-1 shrink-0"
+                      className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-[var(--on-ink)] text-xs font-semibold transition cursor-pointer flex items-center gap-1 shrink-0"
                     >
                       {copiedUrl ? <Check size={13} /> : <Copy size={13} />}
                       <span>{copiedUrl ? "Copied" : "Copy"}</span>
@@ -322,7 +322,7 @@ export default function MobileScannerPairingModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-[var(--on-ink)] text-xs font-bold transition cursor-pointer"
+              className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-[var(--on-ink)] text-xs font-bold transition cursor-pointer"
             >
               Close Window
             </button>

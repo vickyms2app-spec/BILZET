@@ -205,7 +205,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("day")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "day"
-                ? "bg-[var(--ink)] text-white"
+                ? "bg-[var(--brand-green)] text-white"
                 : "text-[#D1E7DC] hover:text-[#171717]"
             }`}
           >
@@ -216,7 +216,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("month")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "month"
-                ? "bg-[var(--ink)] text-white"
+                ? "bg-[var(--brand-green)] text-white"
                 : "text-[#D1E7DC] hover:text-[#171717]"
             }`}
           >
@@ -227,7 +227,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("year")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "year"
-                ? "bg-[var(--ink)] text-white"
+                ? "bg-[var(--brand-green)] text-white"
                 : "text-[#D1E7DC] hover:text-[#171717]"
             }`}
           >
@@ -238,7 +238,7 @@ export default function DateNavigator({
             onClick={() => setViewMode("range")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "range"
-                ? "bg-[var(--ink)] text-white"
+                ? "bg-[var(--brand-green)] text-white"
                 : "text-[#D1E7DC] hover:text-[#171717]"
             }`}
           >
