@@ -50,15 +50,15 @@ import {
 export const CIRCLE_VARIANTS = {
   primary: {
     circle:
-      "bg-[var(--brand-green)] text-[var(--on-ink)] border border-[var(--brand-green)] group-hover:bg-[var(--brand-green-hover)]",
-    activeCircle: "bg-[var(--brand-green-hover)] text-[var(--on-ink)] border-[var(--brand-green-hover)]",
-    border: "border-[var(--brand-green)] hover:border-[var(--brand-green-hover)]",
-    bg: "bg-[var(--brand-green)] text-[var(--on-ink)] hover:bg-[var(--brand-green-hover)]",
+      "bg-[var(--paper)] text-[var(--brand-green)] border border-[var(--light-green-border)] group-hover:bg-[var(--light-green)] border border-[var(--light-green-border)] group-hover:text-[var(--on-ink)]",
+    activeCircle: "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--on-ink)] border-[var(--brand-green)]",
+    border: "border-[var(--light-green-border)] hover:border-[var(--brand-green)]",
+    bg: "bg-[var(--light-green)] text-[var(--brand-green-text)] hover:bg-[var(--light-green-hover)]",
   },
   success: {
     circle:
-      "bg-[var(--light-green)] text-[var(--brand-green)] border border-[var(--border)] group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-ink)]",
-    activeCircle: "bg-[var(--brand-green)] text-[var(--on-ink)] border-[var(--brand-green)]",
+      "bg-[var(--light-green)] text-[var(--brand-green)] border border-[var(--border)] group-hover:bg-[var(--light-green)] border border-[var(--light-green-border)] group-hover:text-[var(--on-ink)]",
+    activeCircle: "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--on-ink)] border-[var(--brand-green)]",
     border: "border-[var(--border)] hover:border-[var(--brand-green)]",
     bg: "bg-[var(--paper)] text-[var(--text-heading)] hover:bg-[var(--light-green)]",
   },
@@ -71,36 +71,36 @@ export const CIRCLE_VARIANTS = {
   },
   warning: {
     circle:
-      "bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border-strong)] group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-ink)]",
-    activeCircle: "bg-[var(--brand-green)] text-[var(--on-ink)] border-[var(--ink)]",
+      "bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border-strong)] group-hover:bg-[var(--light-green)] border border-[var(--light-green-border)] group-hover:text-[var(--on-ink)]",
+    activeCircle: "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--on-ink)] border-[var(--ink)]",
     border: "border-[var(--border)] hover:border-[var(--ink)]",
     bg: "bg-[var(--paper)] text-[var(--text-heading)] hover:bg-[var(--canvas)]",
   },
   info: {
     circle:
-      "bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-ink)]",
-    activeCircle: "bg-[var(--brand-green)] text-[var(--on-ink)] border-[var(--ink)]",
+      "bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] group-hover:bg-[var(--light-green)] border border-[var(--light-green-border)] group-hover:text-[var(--on-ink)]",
+    activeCircle: "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--on-ink)] border-[var(--ink)]",
     border: "border-[var(--border)] hover:border-[var(--border-strong)]",
     bg: "bg-[var(--paper)] text-[var(--text-heading)] hover:bg-[var(--canvas)]",
   },
   neutral: {
     circle:
-      "bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-ink)]",
-    activeCircle: "bg-[var(--brand-green)] text-[var(--on-ink)] border-[var(--ink)]",
+      "bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] group-hover:bg-[var(--light-green)] border border-[var(--light-green-border)] group-hover:text-[var(--on-ink)]",
+    activeCircle: "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--on-ink)] border-[var(--ink)]",
     border: "border-[var(--border)] hover:border-[var(--border-strong)]",
     bg: "bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--canvas)]",
   },
   secondary: {
     circle:
-      "bg-[var(--canvas)] text-[var(--text-secondary)] border border-[var(--border)] group-hover:bg-[var(--brand-green)] group-hover:text-[var(--surface)]",
-    activeCircle: "bg-[var(--brand-green)] text-[var(--surface)] bg-[var(--ink)]",
+      "bg-[var(--canvas)] text-[var(--text-secondary)] border border-[var(--border)] group-hover:bg-[var(--light-green)] border border-[var(--light-green-border)] group-hover:text-[var(--surface)]",
+    activeCircle: "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] bg-[var(--ink)]",
     border: "border-[var(--border)] hover:border-[var(--border-strong)]",
     bg: "bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--canvas)]",
   },
   outline: {
     circle:
-      "bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] group-hover:bg-[var(--brand-green)] group-hover:text-[var(--surface)]",
-    activeCircle: "bg-[var(--brand-green)] text-[var(--surface)] bg-[var(--ink)]",
+      "bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] group-hover:bg-[var(--light-green)] border border-[var(--light-green-border)] group-hover:text-[var(--surface)]",
+    activeCircle: "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] bg-[var(--ink)]",
     border: "border-[var(--border)] hover:border-[var(--border-strong)]",
     bg: "bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--canvas)]",
   },

@@ -306,7 +306,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
+              className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
             >
               <PackagePlus className="w-4 h-4" />
               <span>{submitting ? "Adding…" : "Save Product"}</span>

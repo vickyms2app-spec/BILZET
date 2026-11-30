@@ -429,7 +429,7 @@ export default function Expenses() {
             <button
               type="button"
               onClick={handleOpenAddModal}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-white font-bold text-xs transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-bold text-xs transition cursor-pointer"
             >
               <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" />
               <span>Add Expense</span>
@@ -462,7 +462,7 @@ export default function Expenses() {
       {/* â”€â”€ Summary Metrics (4 Compact Cards) â”€â”€ */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* 1. Total Expenses */}
-        <div className="bg-[var(--brand-green)] text-[var(--surface)] p-5 rounded-[var(--radius-panel)] border border-white/10 flex flex-col justify-between">
+        <div className="bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] p-5 rounded-[var(--radius-panel)] border border-white/10 flex flex-col justify-between">
           <div className="flex items-center justify-between text-white/70 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Total Outflows</span>
             <div className="w-8 h-8 rounded-full bg-white/10 text-[var(--text-heading)] flex items-center justify-center">
@@ -598,7 +598,7 @@ export default function Expenses() {
               <button
                 type="button"
                 onClick={handleOpenAddModal}
-                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white text-xs font-semibold transition cursor-pointer"
+                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer"
               >
                 <Plus size={13} />
                 <span>Record First Expense</span>
@@ -896,7 +896,7 @@ export default function Expenses() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-white font-bold text-xs transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-bold text-xs transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {submitting ? (
                     <>

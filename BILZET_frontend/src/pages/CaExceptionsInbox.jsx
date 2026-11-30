@@ -503,7 +503,7 @@ export default function CaExceptionsInbox({
               id="sync-now-button"
               onClick={handleSyncNow}
               disabled={syncing}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-semibold bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white hover: transition-all disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] hover: transition-all disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
             >
               <RefreshCw size={14} className={syncing ? "animate-spin" : ""} />
               <span>{syncing ? "Syncing..." : "Sync Now"}</span>
@@ -567,7 +567,7 @@ export default function CaExceptionsInbox({
                 <span>{tab.label}</span>
                 <span
                   className={`px-1.5 py-0.2 rounded-full text-[11px] font-bold ${
-                    isActive ? "bg-[var(--brand-green)] text-white" : "bg-[var(--canvas)] text-[var(--text-secondary)]"
+                    isActive ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]" : "bg-[var(--canvas)] text-[var(--text-secondary)]"
                   }`}
                 >
                   {tab.count}
@@ -599,7 +599,7 @@ export default function CaExceptionsInbox({
 
       {/* Selected Items Bulk Actions Bar */}
       {selectedCheckboxes.size > 0 && (
-        <div className="bg-[var(--brand-green)] text-white px-4 py-2.5 rounded-[var(--radius-control)] flex items-center justify-between text-xs font-medium animate-fadeIn">
+        <div className="bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] px-4 py-2.5 rounded-[var(--radius-control)] flex items-center justify-between text-xs font-medium animate-fadeIn">
           <div className="flex items-center gap-3">
             <span className="font-bold text-[var(--text-heading)]">
               {selectedCheckboxes.size} Selected
@@ -612,7 +612,7 @@ export default function CaExceptionsInbox({
                 showNotification(`Bulk action applied to ${selectedCheckboxes.size} exceptions`, "success");
                 setSelectedCheckboxes(new Set());
               }}
-              className="px-2.5 py-1 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white rounded-lg font-semibold text-xs transition-colors"
+              className="px-2.5 py-1 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-lg font-semibold text-xs transition-colors"
             >
               Mark In Review
             </button>
@@ -1237,7 +1237,7 @@ export default function CaExceptionsInbox({
                     <button
                       type="submit"
                       disabled={savingNote || !noteInput.trim()}
-                      className="px-4 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white rounded-[var(--radius-control)] font-semibold self-end disabled:opacity-50 transition-colors shrink-0"
+                      className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] font-semibold self-end disabled:opacity-50 transition-colors shrink-0"
                     >
                       {savingNote ? "Saving..." : "Add"}
                     </button>
@@ -1427,7 +1427,7 @@ export default function CaExceptionsInbox({
                   setPage(1);
                   loadExceptions();
                 }}
-                className="px-4 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors"
+                className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-xs rounded-[var(--radius-control)] transition-colors"
               >
                 Apply Filters
               </button>
@@ -1473,7 +1473,7 @@ export default function CaExceptionsInbox({
               <button
                 onClick={handleMarkResolved}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
               >
                 {actionLoading ? "Resolving..." : "Confirm Resolution"}
               </button>
@@ -1519,7 +1519,7 @@ export default function CaExceptionsInbox({
               <button
                 onClick={handleReopen}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
               >
                 {actionLoading ? "Reopening..." : "Reopen Exception"}
               </button>
@@ -1582,7 +1582,7 @@ export default function CaExceptionsInbox({
               <button
                 onClick={handleRequestDocument}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
               >
                 {actionLoading ? "Requesting..." : "Send Request"}
               </button>
@@ -1658,7 +1658,7 @@ export default function CaExceptionsInbox({
               <button
                 onClick={handleReclassify}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
               >
                 {actionLoading ? "Updating..." : "Save Classification"}
               </button>

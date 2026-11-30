@@ -487,7 +487,7 @@ export default function Products() {
           onClick={() => setActiveTab("products")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs transition border ${
             activeTab === "products"
-              ? "bg-[var(--brand-green)] text-white bg-[var(--ink)]"
+              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
               : "bg-white text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -504,7 +504,7 @@ export default function Products() {
           onClick={() => setActiveTab("categories")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs transition border ${
             activeTab === "categories"
-              ? "bg-[var(--brand-green)] text-white bg-[var(--ink)]"
+              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
               : "bg-white text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -628,7 +628,7 @@ export default function Products() {
               onClick={() => setSelectedCategory("")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${
                 selectedCategory === ""
-                  ? "bg-[var(--brand-green)] text-white bg-[var(--ink)]"
+                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
                   : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
               }`}
             >
@@ -648,7 +648,7 @@ export default function Products() {
                   onClick={() => setSelectedCategory(isSelected ? "" : catId)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border inline-flex items-center gap-1.5 ${
                     isSelected
-                      ? "bg-[var(--brand-green)] text-white bg-[var(--ink)]"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
                       : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                   }`}
                 >

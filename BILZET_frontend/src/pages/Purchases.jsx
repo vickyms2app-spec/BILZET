@@ -682,7 +682,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
         <button
           type="button"
           onClick={pageMeta.onAction}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-[13.5px] font-medium bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white transition cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-[13.5px] font-medium bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] transition cursor-pointer self-start sm:self-auto"
         >
           <Plus size={15} strokeWidth={2.5} className="text-[var(--text-heading)]" />
           <span>{pageMeta.actionLabel}</span>
@@ -696,7 +696,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           onClick={() => navigate("/purchases")}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
             activeTab === "invoices"
-              ? "bg-[var(--brand-green)] text-[var(--surface)]"
+              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
               : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -718,7 +718,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           onClick={() => navigate("/purchases/orders")}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
             activeTab === "orders"
-              ? "bg-[var(--brand-green)] text-[var(--surface)]"
+              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
               : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -740,7 +740,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
           onClick={() => navigate("/purchases/debit-notes")}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
             activeTab === "debitNotes"
-              ? "bg-[var(--brand-green)] text-[var(--surface)]"
+              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
               : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -1140,7 +1140,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             </div>
             <button
               onClick={() => setShowDebitModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--brand-green)] text-[var(--surface)] hover:bg-[var(--ink)] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] hover:bg-[var(--ink)] transition cursor-pointer"
             >
               <Plus size={13} className="text-[var(--text-heading)]" />
               <span>Issue Debit Note</span>
@@ -1213,7 +1213,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="invoice-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Save &amp; Update Inventory</span>
@@ -1640,7 +1640,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="order-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Generate PO</span>
@@ -2024,7 +2024,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
               type="submit"
               form="debit-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Issue Debit Note</span>

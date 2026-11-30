@@ -752,7 +752,7 @@ export default function CaConnect() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CA CONNECT AUDIT SUITE WORKSPACE BANNER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--brand-green)] p-7 rounded-[var(--radius-panel)] text-white border border-white/10 space-y-4">
+      <div className="bg-[var(--light-green)] border border-[var(--light-green-border)] p-7 rounded-[var(--radius-panel)] text-[var(--brand-green-text)] border border-white/10 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[var(--text-heading)] text-xs font-semibold border border-white/15">
@@ -806,7 +806,7 @@ export default function CaConnect() {
             onClick={() => setActiveTab("invitations")}
             className={`px-4 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "invitations"
-                ? "bg-[var(--brand-green)] text-white"
+                ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
             }`}
           >
@@ -819,7 +819,7 @@ export default function CaConnect() {
             }}
             className={`px-4 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "activity"
-                ? "bg-[var(--brand-green)] text-white"
+                ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
             }`}
           >
@@ -832,7 +832,7 @@ export default function CaConnect() {
             }}
             className={`px-4 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "discrepancies"
-                ? "bg-[var(--brand-green)] text-white"
+                ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
             }`}
           >

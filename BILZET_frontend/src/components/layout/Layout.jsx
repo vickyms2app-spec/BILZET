@@ -659,10 +659,10 @@ export default function Layout({ children }) {
               <div className="space-y-1.5">
                 <NavLink
                   to="/ca-portal/dashboard"
-                  className="w-full flex items-center justify-between px-3.5 py-2 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--on-ink)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] transition-colors group"
+                  className="w-full flex items-center justify-between px-3.5 py-2 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--on-ink)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors group"
                 >
                   <div className="flex items-center gap-2">
-                    <ShieldCheck size={16} className="text-[var(--on-ink)] shrink-0" />
+                    <ShieldCheck size={16} className="text-[var(--brand-green-text)] shrink-0" />
                     <span>CA Audit Suite</span>
                   </div>
                 </NavLink>
@@ -677,13 +677,13 @@ export default function Layout({ children }) {
             ) : (
               <NavLink
                 to="/billing"
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--on-ink)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] transition-colors group"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--on-ink)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors group"
               >
                 <div className="flex items-center gap-2">
-                  <Plus size={16} className="text-[var(--on-ink)] shrink-0" />
+                  <Plus size={16} className="text-[var(--brand-green-text)] shrink-0" />
                   <span>New Bill</span>
                 </div>
-                <span className="text-[10px] font-mono tracking-wide text-[var(--on-ink)]/80">
+                <span className="text-[10px] font-mono tracking-wide text-[var(--brand-green-text)]/80">
                   F2
                 </span>
               </NavLink>
@@ -696,7 +696,7 @@ export default function Layout({ children }) {
                 <NavLink
                   to="/ca-portal/dashboard"
                   title="CA Audit Suite"
-                  className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-ink)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] transition-colors"
+                  className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-ink)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors"
                 >
                   <ShieldCheck size={18} />
                 </NavLink>
@@ -712,7 +712,7 @@ export default function Layout({ children }) {
               <NavLink
                 to="/billing"
                 title="New Bill (F2)"
-                className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-ink)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] transition-colors"
+                className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-ink)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors"
               >
                 <Plus size={18} />
               </NavLink>
@@ -890,7 +890,7 @@ export default function Layout({ children }) {
                 >
                   <Shield size={18} />
                 </NavLink>
-                <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--brand-green)] text-[var(--on-ink)] border border-[var(--ink-hover)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
+                <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--on-ink)] border border-[var(--ink-hover)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
                   Admin Console &amp; Vault
                 </div>
               </div>
@@ -927,7 +927,7 @@ export default function Layout({ children }) {
                 <div className="space-y-1.5">
                   <div className="w-full flex items-center justify-between px-3 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--ink)] bg-[var(--paper)]">
                     <div className="flex items-center gap-2">
-                      <ShieldCheck size={16} className="text-[var(--on-ink)] shrink-0" />
+                      <ShieldCheck size={16} className="text-[var(--brand-green-text)] shrink-0" />
                       <span>CA Audit Suite</span>
                     </div>
                   </div>
@@ -1406,7 +1406,7 @@ export default function Layout({ children }) {
                   </span>
                   <NavLink
                     to="/plans?tier=PREMIUM&redirect=/dashboard"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
                     title="Upgrade to Premium"
                   >
                     <Crown size={12} />
@@ -1420,7 +1420,7 @@ export default function Layout({ children }) {
                   </span>
                   <NavLink
                     to="/plans?tier=PRO&redirect=/dashboard"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
                     title="Upgrade to Pro"
                   >
                     <Sparkles size={13} />
@@ -1483,7 +1483,7 @@ export default function Layout({ children }) {
                         <NavLink
                           to="/plans?tier=PRO&redirect=/dashboard"
                           onClick={() => setUserDropdown(false)}
-                          className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-[var(--paper)] font-semibold text-[11px] shrink-0"
+                          className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--paper)] font-semibold text-[11px] shrink-0"
                         >
                           Upgrade
                         </NavLink>
@@ -1662,7 +1662,7 @@ export default function Layout({ children }) {
                 className={({ isActive }) =>
                   `min-w-[44px] min-h-[44px] px-2 flex flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] text-[11px] font-medium transition-colors ${
                     item.primary
-                      ? "bg-[var(--brand-green)] text-[var(--paper)] px-3"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)] px-3"
                       : isActive
                       ? "text-[var(--ink)] font-semibold"
                       : "text-[var(--text-secondary)]"

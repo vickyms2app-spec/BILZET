@@ -168,8 +168,8 @@ export default function Admin() {
             onClick={toggleAdminReveal}
             className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold transition ${
               adminRevealed
-                ? "bg-[var(--slate-50)] hover:bg-[var(--brand-green)] text-white"
-                : "bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white"
+                ? "bg-[var(--slate-50)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+                : "bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)]"
             }`}
             title="Toggle sensitive data masking across the entire application"
           >
@@ -450,7 +450,7 @@ export default function Admin() {
             </div>
             <Link
               to="/ca-connect"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white text-xs font-bold transition shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] text-xs font-bold transition shrink-0 self-start sm:self-auto"
             >
               <span>Manage CA Access &amp; Audit Logs</span>
               <ArrowUpRight size={14} />
@@ -478,7 +478,7 @@ export default function Admin() {
 
             <button
               onClick={() => setActiveTab("vault")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white transition self-start sm:self-center shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] transition self-start sm:self-center shrink-0"
             >
               <span>View Database Secrets</span>
               <ArrowUpRight size={13} />

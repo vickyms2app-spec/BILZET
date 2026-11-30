@@ -48,7 +48,7 @@ export default function KeyboardShortcutsModal({ isOpen, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="px-5 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
+          className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
         >
           Got it (Esc)
         </button>

@@ -17,7 +17,10 @@
   --paper: #FFFFFF;
   --brand-green: #16A36A;
   --brand-green-hover: #128758;
+  --brand-green-text: #0F764D;
   --light-green: #EAF7F0;
+  --light-green-hover: #DDF3E7;
+  --light-green-border: #B7E4CC;
   --canvas: #F7F8F7;
   --border: #E7EAE8;
   --border-strong: #CBD5D1;
@@ -355,18 +358,18 @@ th {
 .btn-accent,
 .btn-mint,
 .btn-success {
-  background: var(--brand-green);
-  border-color: var(--brand-green);
-  color: var(--on-ink);
+  background: var(--light-green);
+  border-color: var(--light-green-border);
+  color: var(--brand-green-text);
   font-weight: 600;
 }
 .btn-primary:hover:not(:disabled),
 .btn-accent:hover:not(:disabled),
 .btn-mint:hover:not(:disabled),
 .btn-success:hover:not(:disabled) {
-  background: var(--brand-green-hover);
-  border-color: var(--brand-green-hover);
-  color: var(--on-ink);
+  background: var(--light-green-hover);
+  border-color: var(--brand-green);
+  color: var(--brand-green-text);
 }
 
 .btn-danger {

@@ -142,7 +142,7 @@ export default function Referral() {
         <div className="mt-5 pt-5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={handleShareWhatsApp}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] transition-colors"
           >
             <MessageCircle size={15} />
             <span>Share via WhatsApp</span>

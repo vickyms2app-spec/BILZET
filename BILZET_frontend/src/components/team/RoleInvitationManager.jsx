@@ -316,7 +316,7 @@ export default function RoleInvitationManager() {
           <button
             type="button"
             onClick={() => setShowInviteModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white text-xs font-bold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-bold transition cursor-pointer"
           >
             <Plus size={15} />
             <span>Invite Team Member</span>
@@ -366,7 +366,7 @@ export default function RoleInvitationManager() {
                 onClick={() => setStatusFilter(status)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   statusFilter === status
-                    ? "bg-[var(--brand-green)] text-white"
+                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                     : "bg-white text-[var(--text-secondary)] hover:bg-[var(--canvas)] border border-[var(--border)]"
                 }`}
               >
@@ -728,7 +728,7 @@ export default function RoleInvitationManager() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white font-bold transition disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-bold transition disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? <RefreshCw size={14} className="animate-spin" /> : <Send size={14} />}
                   <span>Dispatch Invitation</span>
@@ -802,7 +802,7 @@ export default function RoleInvitationManager() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white font-bold transition disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-bold transition disabled:opacity-50 cursor-pointer"
                 >
                   {submitting && <RefreshCw size={14} className="animate-spin" />}
                   <span>Save Role</span>

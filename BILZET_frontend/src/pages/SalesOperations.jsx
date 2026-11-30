@@ -239,7 +239,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
 
         <button
           onClick={pageMeta.onAction}
-          className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 transition cursor-pointer self-start sm:self-center"
+          className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 transition cursor-pointer self-start sm:self-center"
         >
           <Plus size={15} className="text-[var(--text-heading)]" />
           <span>{pageMeta.actionLabel}</span>
@@ -557,7 +557,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="challan-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
             >
               {submitting && <RefreshCw size={13} className="animate-spin text-[var(--text-heading)]" />}
               <span>Generate Challan</span>
@@ -684,7 +684,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="return-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
             >
               {submitting && <RefreshCw size={13} className="animate-spin" />}
               <span>Confirm Return</span>
@@ -763,7 +763,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
               type="submit"
               form="payment-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50 cursor-pointer"
             >
               {submitting && <RefreshCw size={13} className="animate-spin text-[var(--text-heading)]" />}
               <span>Save Payment</span>

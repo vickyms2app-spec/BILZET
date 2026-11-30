@@ -393,7 +393,7 @@ export default function RolesManagement() {
         {isPremium ? (
           <button
             onClick={handleOpenCreate}
-            className="px-4 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
+            className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Create Custom Role
@@ -803,7 +803,7 @@ export default function RolesManagement() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50"
+                  className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50"
                 >
                   {submitting ? "Saving…" : editingRole ? "Update Role" : "Create Role"}
                 </button>
@@ -844,7 +844,7 @@ export default function RolesManagement() {
                   setLockedModal(null);
                   navigate(`/plans?tier=${target}&redirect=/roles`);
                 }}
-                className="px-5 py-2 bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
+                className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
               >
                 <Crown className="w-4 h-4" />
                 Upgrade to Premium

@@ -117,7 +117,7 @@ export default function UpiPaymentModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-3 rounded-full bg-[var(--brand-green)] hover:bg-[#111111] text-[var(--text-heading)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-full bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--text-heading)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2"
             >
               <CheckCircle2 size={16} />
               <span>Continue to Print Invoice</span>
@@ -196,7 +196,7 @@ export default function UpiPaymentModal({
                 type="button"
                 disabled={status === "VERIFYING"}
                 onClick={handleConfirmPayment}
-                className="flex-1 py-3 px-4 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-[var(--text-heading)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 py-3 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--text-heading)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {status === "VERIFYING" ? <RefreshCw size={14} className="animate-spin text-[var(--text-heading)]" /> : <CheckCircle2 size={14} />}
                 <span>{status === "VERIFYING" ? "Verifying..." : "Confirm Payment Received"}</span>

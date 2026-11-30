@@ -566,7 +566,7 @@ export default function MobileScanner() {
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition backdrop-blur-md cursor-pointer ${
                           torchOn
                             ? "bg-[var(--ink)] text-[var(--brand-green-hover)] border border-[var(--ink)]"
-                            : "bg-[var(--brand-green)]/60 text-white border border-white/20 hover:bg-[var(--ink)]/80"
+                            : "bg-[var(--light-green)] border border-[var(--light-green-border)]/60 text-[var(--brand-green-text)] border border-white/20 hover:bg-[var(--ink)]/80"
                         }`}
                       >
                         {torchOn ? <Zap size={13} className="fill-current" /> : <ZapOff size={13} />}
@@ -645,7 +645,7 @@ export default function MobileScanner() {
                 type="button"
                 onClick={startCamera}
                 disabled={connectionStatus !== "connected"}
-                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] disabled:opacity-50 text-[var(--on-ink)] font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] disabled:opacity-50 text-[var(--on-ink)] font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
               >
                 <Camera size={18} className="text-[var(--on-ink)]" />
                 <span>Start Scanning</span>
@@ -673,7 +673,7 @@ export default function MobileScanner() {
             <button
               type="submit"
               disabled={sendingManual || !manualCode.trim() || connectionStatus !== "connected"}
-              className="px-4 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green)] disabled:opacity-50 text-white text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
+              className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] disabled:opacity-50 text-[var(--brand-green-text)] text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
             >
               {sendingManual ? "Sending…" : "Send"}
             </button>

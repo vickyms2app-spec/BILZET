@@ -956,7 +956,7 @@ export default function TaxInvoice({
                           </div>
                         )}
                         {editableBranding && (
-                          <span className="pointer-events-none absolute -top-2 left-1 px-1.5 py-0.5 rounded bg-[var(--brand-green)] text-white text-[9px] font-semibold opacity-0 group-hover:opacity-100 transition shadow-xs whitespace-nowrap">
+                          <span className="pointer-events-none absolute -top-2 left-1 px-1.5 py-0.5 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-[9px] font-semibold opacity-0 group-hover:opacity-100 transition shadow-xs whitespace-nowrap">
                             Edit Logo
                           </span>
                         )}
@@ -1498,7 +1498,7 @@ export default function TaxInvoice({
                       style={{ minWidth: `${Math.max(150, safeSigWidth + 16)}px` }}
                     >
                       {editableBranding && (
-                        <span className="pointer-events-none absolute -top-2 right-1 px-1.5 py-0.5 rounded bg-[var(--brand-green)] text-white text-[9px] font-semibold opacity-0 group-hover:opacity-100 transition shadow-xs whitespace-nowrap">
+                        <span className="pointer-events-none absolute -top-2 right-1 px-1.5 py-0.5 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-[9px] font-semibold opacity-0 group-hover:opacity-100 transition shadow-xs whitespace-nowrap">
                           Edit Signature
                         </span>
                       )}

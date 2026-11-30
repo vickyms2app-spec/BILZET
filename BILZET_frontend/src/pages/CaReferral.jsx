@@ -246,7 +246,7 @@ export default function CaReferral() {
         <p className="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">{error}</p>
         <button
           onClick={fetchDashboard}
-          className="mt-5 inline-flex items-center gap-2 px-4 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white text-xs font-semibold rounded-[var(--radius-control)] transition"
+          className="mt-5 inline-flex items-center gap-2 px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-semibold rounded-[var(--radius-control)] transition"
         >
           <RefreshCw size={14} /> Retry
         </button>
@@ -403,7 +403,7 @@ export default function CaReferral() {
             <div className="flex items-center gap-2">
               <button
                 onClick={handleCopyLink}
-                className="flex-1 sm:flex-initial px-4 py-2.5 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                className="flex-1 sm:flex-initial px-4 py-2.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 {copiedLink ? <Check size={14} /> : <Copy size={14} />}
                 {copiedLink ? "Link Copied!" : "Copy Link"}
@@ -892,7 +892,7 @@ export default function CaReferral() {
                 <button
                   type="submit"
                   disabled={redeemSubmitting}
-                  className="flex-1 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white text-xs font-bold transition disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-bold transition disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   {redeemSubmitting ? "Submitting…" : `Submit (₹${redeemCoins})`}
                 </button>

@@ -181,7 +181,7 @@ export default function OnlineOrders() {
               onClick={() => setStatusFilter(st.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                 statusFilter === st.id
-                  ? "bg-[var(--brand-green)] text-[var(--surface)] font-bold"
+                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] font-bold"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
@@ -358,7 +358,7 @@ export default function OnlineOrders() {
                   setSelectedOrder(null);
                   nav("/billing");
                 }}
-                className="w-full py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <FileText size={14} className="text-[var(--text-heading)]" />
                 <span>Convert to Tax Invoice</span>
@@ -500,7 +500,7 @@ export default function OnlineOrders() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white font-semibold flex items-center gap-2 transition cursor-pointer"
+                  className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition cursor-pointer"
                 >
                   {submitting && <RefreshCw size={13} className="animate-spin text-[var(--text-heading)]" />}
                   <span>Create Order</span>

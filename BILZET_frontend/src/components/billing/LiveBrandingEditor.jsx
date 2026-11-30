@@ -379,7 +379,7 @@ export default function LiveBrandingEditor({
             type="button"
             onClick={onSave}
             disabled={saving}
-            className="px-3.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#171717] hover:bg-[var(--brand-green)] text-white transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+            className="px-3.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#171717] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
           >
             {saving ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
             <span>{saving ? "Saving..." : "Save Customization"}</span>

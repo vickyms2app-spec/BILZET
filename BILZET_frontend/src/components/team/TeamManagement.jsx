@@ -665,7 +665,7 @@ export default function TeamManagement() {
           </div>
           <button
             onClick={() => navigate("/plans")}
-            className="px-3.5 py-1.5 bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white font-semibold rounded-lg shrink-0 transition cursor-pointer"
+            className="px-3.5 py-1.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] font-semibold rounded-lg shrink-0 transition cursor-pointer"
           >
             Renew Subscription
           </button>
@@ -1309,7 +1309,7 @@ export default function TeamManagement() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50"
+                  className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50"
                 >
                   {submitting ? "Saving…" : editingUser ? "Update Member" : "Create Member"}
                 </button>
@@ -1595,10 +1595,10 @@ export default function TeamManagement() {
                                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition border flex items-center gap-1.5 ${
                                   perm.effective
                                     ? perm.hasOverride
-                                      ? "bg-[var(--brand-green)] text-white bg-[var(--ink)]"
+                                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
                                       : "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)] hover:bg-[var(--slate-50)]"
                                     : perm.hasOverride
-                                    ? "bg-[var(--brand-green)] text-white bg-[var(--ink)]"
+                                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
                                     : "bg-[var(--canvas)] text-[var(--text-muted)] border-[var(--border)] hover:bg-[var(--slate-50)]"
                                 }`}
                               >
@@ -1642,7 +1642,7 @@ export default function TeamManagement() {
                   type="button"
                   disabled={submitting}
                   onClick={handleSavePermissions}
-                  className="px-4 py-1.5 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-1.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? "Saving…" : "Save Permissions"}
                 </button>
@@ -1732,7 +1732,7 @@ export default function TeamManagement() {
                   setCopiedKey(true);
                   setTimeout(() => setCopiedKey(false), 2500);
                 }}
-                className="flex-1 py-2 bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] text-white rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                className="flex-1 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 {copiedKey ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedKey ? "Copied to Clipboard!" : "Copy Login Credentials"}</span>
@@ -1779,7 +1779,7 @@ export default function TeamManagement() {
                   setLockedModal(null);
                   navigate("/plans?tier=PRO&redirect=/team");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--brand-green)] hover:bg-[#111111] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Lock className="w-3.5 h-3.5 text-[var(--text-heading)]" />
                 <span>Choose Pro (5 Seats)</span>

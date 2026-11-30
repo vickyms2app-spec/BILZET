@@ -949,7 +949,7 @@ export default function Reports() {
                 onClick={() => setSelectedPreset(preset.key)}
                 className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   selectedPreset === preset.key
-                    ? "bg-[var(--brand-green)] text-[var(--paper)]"
+                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--paper)]"
                 }`}
               >
@@ -1119,7 +1119,7 @@ export default function Reports() {
                               e.stopPropagation();
                               handleOpenCategory(cat.id, sub.id);
                             }}
-                            className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white hover:bg-[var(--brand-green)] hover:text-white text-[var(--text-secondary)] border border-[var(--border)] transition cursor-pointer"
+                            className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white hover:bg-[var(--light-green)] border border-[var(--light-green-border)] hover:text-[var(--brand-green-text)] text-[var(--text-secondary)] border border-[var(--border)] transition cursor-pointer"
                           >
                             {sub.name}
                           </button>
@@ -1186,7 +1186,7 @@ export default function Reports() {
                   }}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? "bg-[var(--brand-green)] text-[var(--paper)]"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)]"
                       : "bg-white text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] border border-[var(--border)]"
                   }`}
                 >

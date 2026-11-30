@@ -551,7 +551,7 @@ export default function Quotations() {
     <div className="p-4 sm:p-6 max-w-[1600px] mx-auto space-y-6">
       {/* Toast Notification */}
       {successToast && (
-        <div className="fixed top-5 right-5 z-50 flex items-center gap-2.5 bg-[var(--brand-green)] text-white px-4 py-3 rounded-[var(--radius-control)] shadow-xl font-medium text-sm animate-in fade-in slide-in-from-top-2">
+        <div className="fixed top-5 right-5 z-50 flex items-center gap-2.5 bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] px-4 py-3 rounded-[var(--radius-control)] shadow-xl font-medium text-sm animate-in fade-in slide-in-from-top-2">
           <CheckCircle2 className="w-5 h-5" />
           <span>{successToast}</span>
         </div>
@@ -590,7 +590,7 @@ export default function Quotations() {
 
           <button
             onClick={handleOpenNew}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-white font-semibold text-xs sm:text-sm transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-semibold text-xs sm:text-sm transition-all"
           >
             <Plus className="w-4 h-4 text-[var(--text-heading)]" />
             <span>New Quotation</span>
@@ -608,7 +608,7 @@ export default function Quotations() {
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
                   statusFilter === st
-                    ? "bg-[var(--brand-green)] text-white"
+                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                     : "bg-[var(--canvas)] hover:bg-[var(--canvas)] text-[var(--text-secondary)]"
                 }`}
               >
@@ -661,7 +661,7 @@ export default function Quotations() {
             </p>
             <button
               onClick={handleOpenNew}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-white text-sm font-semibold transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] text-sm font-semibold transition-all"
             >
               <Plus className="w-4 h-4 text-[var(--text-heading)]" />
               <span>Create Quotation</span>
@@ -889,7 +889,7 @@ export default function Quotations() {
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--canvas)]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--brand-green)] text-white flex items-center justify-center">
+                <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] flex items-center justify-center">
                   <FileCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -1383,7 +1383,7 @@ export default function Quotations() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[#111111] text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer"
+                  className="px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-semibold text-xs sm:text-sm transition-all cursor-pointer"
                 >
                   {submitting ? "Saving..." : editingId ? "Update Quotation" : "Save Quotation"}
                 </button>
@@ -1427,7 +1427,7 @@ export default function Quotations() {
                       handleConvertToInvoice(previewQuotation, e);
                       setPreviewQuotation(null);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white text-xs font-semibold transition-all"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] text-xs font-semibold transition-all"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Convert to Invoice

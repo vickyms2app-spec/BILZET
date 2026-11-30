@@ -613,7 +613,7 @@ export default function Inventory() {
             type="button"
             id="adjust-stock-btn"
             onClick={() => openAdjustModalFor(null)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] transition cursor-pointer"
           >
             <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" />
             <span>Adjust Stock</span>
@@ -786,7 +786,7 @@ export default function Inventory() {
                     onClick={() => setSelectedCat(cat)}
                     className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                       selectedCat === cat
-                        ? "bg-[var(--brand-green)] text-[var(--surface)] font-semibold"
+                        ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] font-semibold"
                         : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-600)] border border-[var(--border)]"
                     }`}
                   >

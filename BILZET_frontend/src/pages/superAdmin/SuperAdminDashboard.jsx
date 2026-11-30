@@ -54,7 +54,7 @@ export default function SuperAdminDashboard() {
         <p className="text-xs">{error}</p>
         <button
           onClick={loadData}
-          className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--brand-green)] text-[var(--paper)] text-xs font-bold hover:bg-[#111111]"
+          className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)] text-xs font-bold hover:bg-[#111111]"
         >
           Try Again
         </button>
@@ -239,7 +239,7 @@ export default function SuperAdminDashboard() {
       </div>
 
       {/* System Infrastructure Telemetry */}
-      <div className="p-6 rounded-[var(--radius-panel)] bg-[var(--brand-green)] text-[var(--paper)] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="p-6 rounded-[var(--radius-panel)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-[var(--radius-control)] bg-white/10 text-[var(--ink)] grid place-items-center">
             <Server size={22} />

@@ -395,7 +395,7 @@ export default function NotificationBell({ theme = "light" }) {
                         type="button"
                         onClick={() => handleAcceptInvite(inv)}
                         disabled={actionLoadingId === inv.id}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                       >
                         {actionLoadingId === inv.id ? (
                           <RefreshCw size={13} className="animate-spin" />

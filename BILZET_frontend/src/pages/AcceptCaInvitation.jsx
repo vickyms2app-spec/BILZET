@@ -299,7 +299,7 @@ export default function AcceptCaInvitation() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   to="/sign-in"
-                  className="w-full sm:w-auto px-5 py-2.5 bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-semibold transition"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold transition"
                 >
                   Go to Sign In
                 </Link>
@@ -397,7 +397,7 @@ export default function AcceptCaInvitation() {
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
                       <Link
                         to={`/sign-in?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}&email=${encodeURIComponent(invitedEmail)}`}
-                        className="w-full sm:w-auto px-5 py-2 bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white rounded-[var(--radius-control)] text-xs font-semibold transition"
+                        className="w-full sm:w-auto px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold transition"
                       >
                         Sign In as {invitationData.recipientEmail || invitationData.email}
                       </Link>
@@ -435,7 +435,7 @@ export default function AcceptCaInvitation() {
                             if (logout) await logout();
                             navigate(`/sign-in?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--brand-green)] hover:bg-[var(--slate-50)] text-white rounded-lg text-xs font-semibold transition"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--slate-50)] text-[var(--brand-green-text)] rounded-lg text-xs font-semibold transition"
                         >
                           <LogOut className="w-3.5 h-3.5" />
                           Sign Out & Switch Account
@@ -485,7 +485,7 @@ export default function AcceptCaInvitation() {
                             type="button"
                             onClick={handleConfirmDecline}
                             disabled={declining}
-                            className="px-3 py-1.5 text-xs bg-[var(--brand-green)] hover:bg-[var(--slate-50)] text-white font-semibold rounded-lg transition disabled:opacity-50"
+                            className="px-3 py-1.5 text-xs bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--slate-50)] text-[var(--brand-green-text)] font-semibold rounded-lg transition disabled:opacity-50"
                           >
                             {declining ? "Declining…" : "Confirm Decline"}
                           </button>
@@ -496,7 +496,7 @@ export default function AcceptCaInvitation() {
                         <button
                           onClick={handleAccept}
                           disabled={accepting || declining}
-                          className="w-full sm:flex-1 py-3 px-6 bg-[var(--brand-green)] hover:bg-[#111111] text-white text-sm font-bold rounded-[var(--radius-control)] transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                          className="w-full sm:flex-1 py-3 px-6 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] text-sm font-bold rounded-[var(--radius-control)] transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                         >
                           {accepting ? (
                             <>

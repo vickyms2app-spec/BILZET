@@ -189,7 +189,7 @@ export default function StockTransfers() {
             setErrorMsg("");
             setShowModal(true);
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white transition cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] transition cursor-pointer self-start sm:self-auto"
         >
           <Plus size={14} className="text-[var(--text-heading)]" />
           <span>New Stock Transfer</span>
@@ -256,7 +256,7 @@ export default function StockTransfers() {
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--brand-green)] hover:bg-[var(--ink)] text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] transition cursor-pointer"
             >
               <Plus size={14} className="text-[var(--text-heading)]" />
               <span>Create First Transfer</span>
@@ -438,7 +438,7 @@ export default function StockTransfers() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green)] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
                 >
                   <ArrowRightLeft size={13} className="text-[var(--text-heading)]" />
                   <span>{submitting ? "Transferring..." : "Confirm & Transfer"}</span>
