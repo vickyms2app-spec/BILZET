@@ -1254,8 +1254,8 @@ export default function Reports() {
                   <Bar
                     dataKey="sales"
                     name="sales"
-                    fill="#16A36A"
-                    stroke="#16A36A"
+                    fill="#138A59"
+                    stroke="#138A59"
                     strokeWidth={1}
                     radius={[4, 4, 0, 0]}
                     barSize={24}

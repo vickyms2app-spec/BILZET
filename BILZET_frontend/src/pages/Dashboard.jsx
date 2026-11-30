@@ -846,7 +846,7 @@ export default function Dashboard() {
               {/* Legend Chips (Monochrome Pattern/Style) */}
               <div className="hidden sm:flex items-center gap-3 text-xs text-[var(--text-secondary)]">
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#16A36A]" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#138A59]" />
                   Sales
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
@@ -895,7 +895,7 @@ export default function Dashboard() {
                             <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
                               <span
                                 className="w-2 h-2 rounded-sm border border-[#111111]"
-                                style={{ backgroundColor: entry.name === "sales" ? "#16A36A" : entry.name === "collections" ? "#111111" : "#737373" }}
+                                style={{ backgroundColor: entry.name === "sales" ? "#138A59" : entry.name === "collections" ? "#111111" : "#737373" }}
                               />
                               {entry.name === "sales" ? "Sales" : entry.name === "collections" ? "Collections" : "Expenses"}
                             </span>
@@ -912,7 +912,7 @@ export default function Dashboard() {
                   <Bar
                     dataKey="sales"
                     name="sales"
-                    fill="#16A36A"
+                    fill="#138A59"
                     radius={[4, 4, 0, 0]}
                     barSize={dateRange === "year" ? 14 : 24}
                   />
