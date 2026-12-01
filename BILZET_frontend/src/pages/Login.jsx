@@ -561,6 +561,7 @@ export default function Login({ initialMode = "login" }) {
                   <input
                     id="signin-email"
                     type="email"
+                    autoComplete="username"
                     required
                     autoFocus
                     value={email}

@@ -559,28 +559,27 @@ export function ClerkSsoCallback() {
     const signInStatus = signIn?.status || null;
     const signUpStatus = signUp?.status || null;
 
-    if (!hasOAuthParams) {
-      setCallbackError(
-        "No active OAuth sign-in session was found. Please return to Sign In."
-      );
-      setShowRetry(true);
-      return;
-    }
-
-    if (
+    // Wait briefly so AuthenticateWithRedirectCallback can complete cookie-based OAuth (.bilzet.in)
+    // before treating a missing session as direct navigation or incomplete sign-in.
+    const delay =
       signInStatus === "needs_identifier" ||
       signInStatus === "needs_first_factor" ||
       signInStatus === "needs_second_factor" ||
-      signUpStatus === "missing_requirements"
-    ) {
-      const timer = window.setTimeout(() => {
-        setCallbackError(
-          "Sign-in requires additional verification or could not be completed. Please sign in again."
-        );
-        setShowRetry(true);
-      }, 2500);
-      return () => window.clearTimeout(timer);
-    }
+      signUpStatus === "missing_requirements" ||
+      !hasOAuthParams
+        ? 4500
+        : 10000;
+
+    const timer = window.setTimeout(() => {
+      setCallbackError(
+        !hasOAuthParams && !signInStatus && !signUpStatus
+          ? "No active OAuth sign-in session was found. Please return to Sign In."
+          : "Sign-in requires additional verification or could not be completed. Please sign in again."
+      );
+      setShowRetry(true);
+    }, delay);
+
+    return () => window.clearTimeout(timer);
   }, [
     isLoaded,
     isSignInLoaded,
@@ -592,7 +591,7 @@ export function ClerkSsoCallback() {
     signUp?.status,
   ]);
 
-  const shouldMountCallback = Boolean(!callbackError && hasOAuthParams && !isSignedIn);
+  const shouldMountCallback = Boolean(!callbackError && !isSignedIn);
 
   return (
     <div className="min-h-screen grid place-items-center bg-[#EAF7F0]">
