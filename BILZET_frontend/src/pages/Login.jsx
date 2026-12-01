@@ -588,6 +588,7 @@ export default function Login({ initialMode = "login" }) {
                   <input
                     id="signin-password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}

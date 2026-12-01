@@ -73,18 +73,9 @@ export function ClerkAuthSync() {
       });
   }, [isLoaded, isSignedIn, getToken]);
 
-  // Synchronize Clerk user with the backend
+  // Synchronize Clerk user with the backend after Clerk finishes loading and creates a session
   useEffect(() => {
     let cancelled = false;
-
-    console.log("[AuthDebug][ClerkAuthSync] effect", {
-      isLoaded,
-      isSignedIn,
-      clerkUserId: clerkUser?.id || null,
-      appUserId: appUser?.id || null,
-      syncedUserId: syncedUserId.current,
-      path: location.pathname,
-    });
 
     if (!isLoaded) {
       return;
@@ -94,12 +85,22 @@ export function ClerkAuthSync() {
       syncedUserId.current = null;
       syncingUserId.current = null;
       setSyncError(null);
+
+      // Do not treat missing local JWT as signed-out while on /sso-callback
+      if (!location.pathname.startsWith("/sso-callback")) {
+        const hasLocalToken = Boolean(
+          localStorage.getItem("bilzet_access_token") || localStorage.getItem("token")
+        );
+        if (!hasLocalToken) {
+          useAuth.setState({ user: null, loading: false });
+        }
+      }
       return;
     }
 
     const clerkUserId = clerkUser.id;
 
-    // Prevent repeated synchronization for the same Clerk user
+    // Prevent repeated or concurrent synchronization for the same Clerk user
     if (
       syncedUserId.current === clerkUserId ||
       syncingUserId.current === clerkUserId
@@ -136,13 +137,6 @@ export function ClerkAuthSync() {
 
         syncedUserId.current = clerkUserId;
         setSyncError(null);
-
-        console.log(
-          "[AuthDebug][ClerkAuthSync] Clerk user synchronized successfully:",
-          clerkUserId,
-          synchronizedUser
-        );
-
         return synchronizedUser;
       } catch (error) {
         if (cancelled) {
@@ -153,12 +147,13 @@ export function ClerkAuthSync() {
         syncedUserId.current = null;
 
         console.error(
-          "[AuthDebug][ClerkAuthSync] Clerk session synchronization failed:",
+          "Clerk session synchronization failed:",
           error
         );
 
         setSyncError(
-          "Unable to connect to the server. Please try again later."
+          error?.response?.data?.message ||
+            "Unable to verify your session with the server. Please try again."
         );
       } finally {
         if (syncingUserId.current === clerkUserId) {
@@ -181,6 +176,7 @@ export function ClerkAuthSync() {
     clerkUser,
     getToken,
     syncClerkUser,
+    location.pathname,
   ]);
 
   // Redirect after the backend user is available (using React Router, never full-page reload)
@@ -191,16 +187,12 @@ export function ClerkAuthSync() {
 
     const currentPath = location.pathname;
 
-    // Never interrupt Clerk's OAuth callback handler while on /sso-callback
-    if (currentPath.startsWith("/sso-callback")) {
-      return;
-    }
-
     const isAuthPage =
       currentPath === "/login" ||
       currentPath === "/register" ||
       currentPath.startsWith("/sign-in") ||
       currentPath.startsWith("/sign-up") ||
+      currentPath.startsWith("/sso-callback") ||
       currentPath === "/";
 
     if (!isAuthPage) {
@@ -521,24 +513,21 @@ export function ClerkGoogleButton({
 export function ClerkSsoCallback() {
   const [showRetry, setShowRetry] = useState(false);
   const [callbackError, setCallbackError] = useState("");
-  const { isLoaded, isSignedIn, user: clerkUser } = useUser();
+  const { isLoaded, isSignedIn } = useUser();
+  const { signIn, isLoaded: isSignInLoaded } = useSignIn();
+  const { signUp, isLoaded: isSignUpLoaded } = useSignUp();
 
-  useEffect(() => {
-    console.log("[AuthDebug][ClerkSsoCallback] state", {
-      href: window.location.href,
-      isLoaded,
-      isSignedIn,
-      clerkUserId: clerkUser?.id || null,
-      signInStatus: window.Clerk?.client?.signIn?.status || null,
-      signUpStatus: window.Clerk?.client?.signUp?.status || null,
-    });
-  }, [isLoaded, isSignedIn, clerkUser]);
-
-  useEffect(() => {
-    const params = new URLSearchParams(
-      window.location.search
+  const [hasOAuthParams] = useState(() => {
+    const search = typeof window !== "undefined" ? window.location.search : "";
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    const combined = `${search}&${hash}`;
+    return /(?:__clerk_|rotating_token_nonce|oauth_|code=|state=|ticket=)/i.test(
+      combined
     );
+  });
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
     const errorParam =
       params.get("error_description") ||
       params.get("error");
@@ -549,8 +538,8 @@ export function ClerkSsoCallback() {
           ? "Google sign-in was cancelled."
           : "Google authentication could not be completed. Please try again."
       );
-
       setShowRetry(true);
+      return;
     }
 
     const timer = window.setTimeout(() => {
@@ -561,6 +550,49 @@ export function ClerkSsoCallback() {
       window.clearTimeout(timer);
     };
   }, []);
+
+  // Gracefully handle direct navigation, page refresh without OAuth state, or incomplete sign-in
+  useEffect(() => {
+    if (!isLoaded || !isSignInLoaded || !isSignUpLoaded) return;
+    if (isSignedIn || callbackError) return;
+
+    const signInStatus = signIn?.status || null;
+    const signUpStatus = signUp?.status || null;
+
+    if (!hasOAuthParams) {
+      setCallbackError(
+        "No active OAuth sign-in session was found. Please return to Sign In."
+      );
+      setShowRetry(true);
+      return;
+    }
+
+    if (
+      signInStatus === "needs_identifier" ||
+      signInStatus === "needs_first_factor" ||
+      signInStatus === "needs_second_factor" ||
+      signUpStatus === "missing_requirements"
+    ) {
+      const timer = window.setTimeout(() => {
+        setCallbackError(
+          "Sign-in requires additional verification or could not be completed. Please sign in again."
+        );
+        setShowRetry(true);
+      }, 2500);
+      return () => window.clearTimeout(timer);
+    }
+  }, [
+    isLoaded,
+    isSignInLoaded,
+    isSignUpLoaded,
+    isSignedIn,
+    hasOAuthParams,
+    callbackError,
+    signIn?.status,
+    signUp?.status,
+  ]);
+
+  const shouldMountCallback = Boolean(!callbackError && hasOAuthParams && !isSignedIn);
 
   return (
     <div className="min-h-screen grid place-items-center bg-[#EAF7F0]">
@@ -577,7 +609,9 @@ export function ClerkSsoCallback() {
 
         <p className="text-sm font-semibold text-[#111111]">
           {callbackError ||
-            "Authenticating with Google…"}
+            (isSignedIn
+              ? "Completing sign-in…"
+              : "Authenticating with Google…")}
         </p>
 
         {!callbackError && (
@@ -604,7 +638,7 @@ export function ClerkSsoCallback() {
         )}
       </div>
 
-      {!callbackError && (
+      {shouldMountCallback && (
         <AuthenticateWithRedirectCallback
           signInFallbackRedirectUrl={CLERK_SIGN_IN_FALLBACK_REDIRECT_URL}
           signUpFallbackRedirectUrl={CLERK_SIGN_UP_FALLBACK_REDIRECT_URL}

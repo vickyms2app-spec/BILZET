@@ -64,7 +64,14 @@ export const authApi = {
   login: (p) => http.post("/auth/login", p).then(unwrap),
   register: (p) => http.post("/auth/register", p).then(unwrap),
   googleLogin: (credential) => http.post("/auth/google", { credential }).then(unwrap),
-  clerkSync: (p) => http.post("/auth/clerk-sync", p).then(unwrap),
+  clerkSync: (p, token) =>
+    http
+      .post(
+        "/auth/clerk-sync",
+        p,
+        token ? { headers: { Authorization: `Bearer ${token}` } } : undefined
+      )
+      .then(unwrap),
   me: () => http.get("/auth/me").then(unwrap),
   logout: () => http.post("/auth/logout").then(unwrap),
 };

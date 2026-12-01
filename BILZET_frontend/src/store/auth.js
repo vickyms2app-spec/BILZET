@@ -8,18 +8,22 @@ export const useAuth = create((set) => ({
   loading: true,
 
   async bootstrap() {
+    const currentPath = typeof window !== "undefined" ? window.location.pathname : "";
+
+    // Exclude /sso-callback from normal local-token authentication guards
+    if (currentPath.startsWith("/sso-callback")) {
+      return;
+    }
+
     let token =
       localStorage.getItem("bilzet_access_token") ||
       localStorage.getItem("token") ||
       "";
-    console.log("[AuthDebug][bootstrap] start", {
-      hasLocalToken: Boolean(token),
-      hasClerkSession: Boolean(typeof window !== "undefined" && window.Clerk?.session),
-      path: typeof window !== "undefined" ? window.location.pathname : "",
-    });
-    try {
+    const clerkLoaded = Boolean(typeof window !== "undefined" && window.Clerk?.loaded);
+    const hasClerkSession = Boolean(typeof window !== "undefined" && window.Clerk?.session);
 
-      if (!token && typeof window !== "undefined" && window.Clerk?.session) {
+    try {
+      if (!token && hasClerkSession) {
         try {
           token = await Promise.race([
             window.Clerk.session.getToken(),
@@ -32,7 +36,12 @@ export const useAuth = create((set) => ({
       }
 
       if (!token) {
-        console.log("[AuthDebug][bootstrap] no token -> user: null, loading: false");
+        // Do not treat a missing local JWT as proof that the Clerk user is signed out
+        // while Clerk is still loading. ClerkAuthSync will finalize state once isLoaded=true.
+        const { hasClerk } = await import("../config/clerk");
+        if (hasClerk && !clerkLoaded) {
+          return;
+        }
         return set({ user: null, loading: false });
       }
 
@@ -199,11 +208,7 @@ export const useAuth = create((set) => ({
   },
 
   async syncClerkUser(clerkUser, token) {
-    console.log("[AuthDebug][syncClerkUser] start", {
-      clerkId: clerkUser?.id,
-      hasToken: Boolean(token),
-    });
-    if (!clerkUser) return null;
+    if (!clerkUser || !token) return null;
     const email =
       clerkUser?.primaryEmailAddress?.emailAddress ||
       clerkUser?.emailAddresses?.[0]?.emailAddress ||
@@ -213,48 +218,16 @@ export const useAuth = create((set) => ({
     const phone = clerkUser?.primaryPhoneNumber?.phoneNumber || null;
     const avatar = clerkUser?.imageUrl || null;
 
-    let data = null;
-    try {
-      data = await authApi.clerkSync({
+    const data = await authApi.clerkSync(
+      {
         clerkId: clerkUser.id,
         email,
         name,
         phone,
         avatar,
-      });
-    } catch (syncErr) {
-      console.warn("Backend Clerk sync warning, creating resilient local session:", syncErr);
-      const isSuper = email === 'vickyms2app@gmail.com' || email === 'admin@bilzet.com' || email === 'vicky@bilzet.com';
-      // CRITICAL: When backend is offline, always default to FREE.
-      // Admin status (isSuper) does not grant paid plan access — only a valid subscription does.
-      data = {
-        user: {
-          id: clerkUser.id || 'clerk-user',
-          name,
-          email,
-          phone,
-          avatar,
-          role: isSuper ? 'SUPER_ADMIN' : 'NONE',
-          businessId: null,
-          isOwner: false,
-          isActive: true,
-          subscription: {
-            planTier: 'FREE',
-            actualPlanTier: 'FREE',
-            planName: 'Free Starter',
-            status: 'ACTIVE',
-            isActive: true,
-            isUnlimited: false,
-            maxSubUsers: 0,
-          },
-          currentPlan: 'FREE',
-          isNewUser: false,
-          hasShopConfig: true,
-        },
-        accessToken: token,
-        refreshToken: null,
-      };
-    }
+      },
+      token
+    );
 
     // Normalize subscription and currentPlan consistently
     if (data?.user) {

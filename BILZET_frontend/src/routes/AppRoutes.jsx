@@ -140,19 +140,10 @@ function ClerkRootRedirect() {
   const { user, loading } = useAuth();
   const { isLoaded: isClerkLoaded, isSignedIn } = useClerkAuth();
 
-  console.log("[AuthDebug][ClerkRootRedirect]", {
-    isClerkLoaded,
-    isSignedIn,
-    loading,
-    hasUser: Boolean(user),
-    userRole: user?.role || null,
-  });
-
-  if (!isClerkLoaded || (loading && !user) || (isSignedIn && !user)) {
+  if (!isClerkLoaded || loading || (isSignedIn && !user)) {
     return <AuthLoadingScreen />;
   }
   if (!user && !isSignedIn) {
-    console.warn("[AuthDebug][ClerkRootRedirect] redirecting to /sign-in");
     return <Navigate to="/sign-in" replace />;
   }
   return <Navigate to={getWorkspaceRedirectPath(user) || "/dashboard"} replace />;
@@ -185,12 +176,10 @@ function ClerkProtectedWrapper({ children, roles, permission, minPlan, featureKe
   });
 
   // Wait for Clerk and auth bootstrap before deciding whether a session exists
-  if (!isClerkLoaded || (authLoading && !user)) {
+  if (!isClerkLoaded || authLoading || (isSignedIn && !user)) {
     return <AuthLoadingScreen />;
   }
 
-  // Clerk is still loading but we already have a local user — proceed immediately
-  // (local JWT auth does not require Clerk to be fully loaded)
   const hasActiveClerkSession = Boolean(
     isSignedIn || (typeof window !== "undefined" && window.Clerk?.session)
   );
@@ -198,7 +187,6 @@ function ClerkProtectedWrapper({ children, roles, permission, minPlan, featureKe
 
   // No session at all
   if (!effectivelySignedIn) {
-    console.warn("[AuthDebug][ClerkProtectedWrapper] redirecting to /sign-in (not effectivelySignedIn)");
     return <Navigate to="/sign-in" replace />;
   }
 
@@ -396,12 +384,11 @@ function RegisterShopGuard() {
 function AuthenticatedOnly({ children }) {
   const { user, loading } = useAuth();
   const { isLoaded: isClerkLoaded, isSignedIn } = useClerkAuth();
-  if (hasClerk && !user && (!isClerkLoaded || loading || isSignedIn)) {
+  if (hasClerk && (!isClerkLoaded || loading || (isSignedIn && !user))) {
     return <AuthLoadingScreen />;
   }
   if (!hasClerk && loading) return <AuthLoadingScreen />;
   if (!user) {
-    console.warn("[AuthDebug][AuthenticatedOnly] redirecting to /sign-in");
     return <Navigate to="/sign-in" replace />;
   }
   return children;
