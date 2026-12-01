@@ -335,7 +335,10 @@ export function ClerkGoogleButton({
     try {
       // If a Clerk session already exists, synchronize it
       if (isSignedIn && clerkUser) {
-        const token = await getToken();
+        let token = await getToken();
+        if (!token) {
+          token = await getToken({ skipCache: true });
+        }
 
         if (!token) {
           throw new Error(
@@ -405,7 +408,13 @@ export function ClerkGoogleButton({
         activeClerkUser
       ) {
         try {
-          const token = await getToken();
+          let token = await getToken();
+          if (!token) {
+            token = await getToken({ skipCache: true });
+          }
+          if (!token) {
+            throw new Error("Unable to retrieve Clerk session token.");
+          }
 
           const appUser = await syncClerkUser(
             activeClerkUser,
