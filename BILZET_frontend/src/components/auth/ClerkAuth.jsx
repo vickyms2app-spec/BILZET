@@ -3,12 +3,12 @@ import { useLocation, useNavigate } from "react-router-dom";
 import {
   useUser,
   useAuth as useClerkAuth,
+  useClerk,
   useSignIn,
   useSignUp,
   SignIn,
   SignUp,
   UserButton,
-  AuthenticateWithRedirectCallback,
 } from "@clerk/clerk-react";
 
 import { useAuth } from "../../store/auth";
@@ -514,8 +514,8 @@ export function ClerkSsoCallback() {
   const [showRetry, setShowRetry] = useState(false);
   const [callbackError, setCallbackError] = useState("");
   const { isLoaded, isSignedIn } = useUser();
-  const { signIn, isLoaded: isSignInLoaded } = useSignIn();
-  const { signUp, isLoaded: isSignUpLoaded } = useSignUp();
+  const clerk = useClerk();
+  const handledRef = useRef(false);
 
   const [hasOAuthParams] = useState(() => {
     const search = typeof window !== "undefined" ? window.location.search : "";
@@ -539,59 +539,49 @@ export function ClerkSsoCallback() {
           : "Google authentication could not be completed. Please try again."
       );
       setShowRetry(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded || isSignedIn || callbackError || handledRef.current) {
       return;
     }
 
-    const timer = window.setTimeout(() => {
-      setShowRetry(true);
-    }, 10000);
+    const clientSignIn = clerk?.client?.signIn;
+    const clientSignUp = clerk?.client?.signUp;
+    const hasPendingAttempt = Boolean(
+      clientSignIn?.status || clientSignUp?.status || hasOAuthParams
+    );
 
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, []);
-
-  // Gracefully handle direct navigation, page refresh without OAuth state, or incomplete sign-in
-  useEffect(() => {
-    if (!isLoaded || !isSignInLoaded || !isSignUpLoaded) return;
-    if (isSignedIn || callbackError) return;
-
-    const signInStatus = signIn?.status || null;
-    const signUpStatus = signUp?.status || null;
-
-    // Wait briefly so AuthenticateWithRedirectCallback can complete cookie-based OAuth (.bilzet.in)
-    // before treating a missing session as direct navigation or incomplete sign-in.
-    const delay =
-      signInStatus === "needs_identifier" ||
-      signInStatus === "needs_first_factor" ||
-      signInStatus === "needs_second_factor" ||
-      signUpStatus === "missing_requirements" ||
-      !hasOAuthParams
-        ? 4500
-        : 10000;
-
-    const timer = window.setTimeout(() => {
+    if (!hasPendingAttempt) {
       setCallbackError(
-        !hasOAuthParams && !signInStatus && !signUpStatus
-          ? "No active OAuth sign-in session was found. Please return to Sign In."
-          : "Sign-in requires additional verification or could not be completed. Please sign in again."
+        "No active OAuth session was returned from Clerk. Please verify your Clerk production domain cookies and Google OAuth credentials, then try signing in again."
       );
       setShowRetry(true);
-    }, delay);
+      return;
+    }
 
-    return () => window.clearTimeout(timer);
-  }, [
-    isLoaded,
-    isSignInLoaded,
-    isSignUpLoaded,
-    isSignedIn,
-    hasOAuthParams,
-    callbackError,
-    signIn?.status,
-    signUp?.status,
-  ]);
+    handledRef.current = true;
 
-  const shouldMountCallback = Boolean(!callbackError && !isSignedIn);
+    clerk
+      .handleRedirectCallback({
+        signInFallbackRedirectUrl: CLERK_SIGN_IN_FALLBACK_REDIRECT_URL,
+        signUpFallbackRedirectUrl: CLERK_SIGN_UP_FALLBACK_REDIRECT_URL,
+        signInForceRedirectUrl: CLERK_SIGN_IN_FORCE_REDIRECT_URL,
+        signUpForceRedirectUrl: CLERK_SIGN_UP_FORCE_REDIRECT_URL,
+        continueSignUpUrl: CLERK_SIGN_UP_URL,
+      })
+      .catch((err) => {
+        console.error("[ClerkSsoCallback] handleRedirectCallback error:", err);
+        setCallbackError(
+          err?.errors?.[0]?.longMessage ||
+            err?.errors?.[0]?.message ||
+            err?.message ||
+            "Unable to complete Google authentication. Please try again."
+        );
+        setShowRetry(true);
+      });
+  }, [isLoaded, isSignedIn, callbackError, clerk, hasOAuthParams]);
 
   return (
     <div className="min-h-screen grid place-items-center bg-[#EAF7F0]">
@@ -636,17 +626,6 @@ export function ClerkSsoCallback() {
           </div>
         )}
       </div>
-
-      {shouldMountCallback && (
-        <AuthenticateWithRedirectCallback
-          signInFallbackRedirectUrl={CLERK_SIGN_IN_FALLBACK_REDIRECT_URL}
-          signUpFallbackRedirectUrl={CLERK_SIGN_UP_FALLBACK_REDIRECT_URL}
-          signInForceRedirectUrl={CLERK_SIGN_IN_FORCE_REDIRECT_URL}
-          signUpForceRedirectUrl={CLERK_SIGN_UP_FORCE_REDIRECT_URL}
-          signInUrl={CLERK_SIGN_IN_URL}
-          signUpUrl={CLERK_SIGN_UP_URL}
-        />
-      )}
     </div>
   );
 }

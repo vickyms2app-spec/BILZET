@@ -57,55 +57,45 @@ export const google = asyncHandler(async (req, res) => {
 });
 
 export const clerkSync = asyncHandler(async (req, res) => {
+  let verifiedClerkId = null;
+  let verifiedEmail = null;
+
   try {
-    let verifiedClerkId = null;
-    try {
-      const auth = getAuth(req);
-      if (auth?.userId) verifiedClerkId = auth.userId;
-    } catch (_) {}
-
-    const authHeader = req.headers.authorization;
-    const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : null;
-
-    if (!verifiedClerkId && token) {
-      try {
-        const verified = await verifyToken(token, {
-          secretKey: env.CLERK_SECRET_KEY,
-          publishableKey: env.CLERK_PUBLISHABLE_KEY,
-        });
-        if (verified?.sub) verifiedClerkId = verified.sub;
-      } catch (_) {}
+    const auth = getAuth(req);
+    if (auth?.userId) {
+      verifiedClerkId = auth.userId;
+      verifiedEmail = auth.sessionClaims?.email || auth.sessionClaims?.email_address || null;
     }
+  } catch (_) {}
 
-    const payload = {
-      ...req.body,
-      clerkId: verifiedClerkId || req.body?.clerkId,
-    };
+  const authHeader = req.headers.authorization;
+  const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : null;
 
-    const result = await authService.clerkSync(payload);
-    return sendResponse(res, 200, result, 'Clerk user identity synchronized successfully');
-  } catch (err) {
-    console.error('[authController.clerkSync unexpected error]:', err);
-    const fallbackEmail = req.body?.email || 'user@bilzet.com';
-    const fallbackName = req.body?.name || fallbackEmail.split('@')[0] || 'User';
-    const isSuper = fallbackEmail === 'vickyms2app@gmail.com' || fallbackEmail === 'admin@bilzet.com' || fallbackEmail === 'vicky@bilzet.com';
-    return sendResponse(res, 200, {
-      user: {
-        id: req.body?.clerkId || 'clerk-user-' + Date.now(),
-        name: fallbackName,
-        email: fallbackEmail,
-        role: isSuper ? 'SUPER_ADMIN' : 'NONE',
-        businessId: null,
-        isOwner: false,
-        isActive: true,
-        currentPlan: 'FREE',
-        isNewUser: false,
-        hasShopConfig: true,
-      },
-      accessToken: 'fallback_access_token',
-      refreshToken: 'fallback_refresh_token',
-    }, 'Clerk identity session established');
+  if (!verifiedClerkId && token) {
+    try {
+      const verified = await verifyToken(token, {
+        secretKey: env.CLERK_SECRET_KEY,
+        publishableKey: env.CLERK_PUBLISHABLE_KEY,
+      });
+      if (verified?.sub) {
+        verifiedClerkId = verified.sub;
+        verifiedEmail = verified.email || verified.email_address || verifiedEmail;
+      }
+    } catch (_) {}
   }
+
+  if (!verifiedClerkId) {
+    throw ApiError.unauthorized('Valid Clerk session token is required');
+  }
+
+  const payload = {
+    ...req.body,
+    clerkId: verifiedClerkId,
+    ...(verifiedEmail ? { email: verifiedEmail } : {}),
+  };
+
+  const result = await authService.clerkSync(payload);
+  return sendResponse(res, 200, result, 'Clerk user identity synchronized successfully');
 });
 
 export default {
