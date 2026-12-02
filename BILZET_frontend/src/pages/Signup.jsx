@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../store/auth";
 import { apiError } from "../api/http";
@@ -264,7 +264,7 @@ export default function Signup() {
     if (name.trim().length < 2) {
       return setError("Please enter your full name.");
     }
-    if (!email.trim() || !email.includes("@")) {
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return setError("Please enter a valid email address.");
     }
     if (!phone.trim() || phone.replace(/\D/g, "").length < 7) {

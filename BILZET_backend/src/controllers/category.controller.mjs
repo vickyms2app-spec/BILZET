@@ -3,12 +3,13 @@ import { sendResponse } from '../utils/apiResponse.mjs';
 import { ApiError } from '../utils/ApiError.mjs';
 import prisma from '../config/prisma.mjs';
 import { getPaginationParams, buildPaginationMeta } from '../utils/pagination.mjs';
+import { requireTenantId, assertTenantOwnership } from '../middleware/auth.middleware.mjs';
 
 export const getCategories = asyncHandler(async (req, res) => {
   const { page, limit, skip } = getPaginationParams(req.query, 100);
   const where = {};
 
-  const activeBusinessId = req.query.businessId || req.headers['x-business-id'] || req.user?.businessId;
+  const activeBusinessId = requireTenantId(req);
   if (activeBusinessId) {
     where.businessId = activeBusinessId;
   }
@@ -56,6 +57,7 @@ export const getCategoryById = asyncHandler(async (req, res) => {
   if (!category) {
     throw ApiError.notFound('Category not found');
   }
+  assertTenantOwnership(req, category.businessId, 'Category');
   return sendResponse(res, 200, {
     category: {
       ...category,
@@ -68,7 +70,10 @@ export const getCategoryById = asyncHandler(async (req, res) => {
 export const createCategory = asyncHandler(async (req, res) => {
   const { name, description, isActive, defaultGstRate, default_gst_rate } = req.body;
   const trimmedName = name?.trim();
-  const activeBusinessId = req.body.businessId || req.headers['x-business-id'] || req.user?.businessId || 'busi-01';
+  const activeBusinessId = requireTenantId(req) || req.body.businessId;
+  if (!activeBusinessId) {
+    throw ApiError.forbidden('Business store context is required');
+  }
 
   const rawGstRate = defaultGstRate !== undefined ? defaultGstRate : default_gst_rate;
   const parsedGstRate = rawGstRate !== undefined && rawGstRate !== null && !isNaN(Number(rawGstRate))
@@ -112,6 +117,7 @@ export const updateCategory = asyncHandler(async (req, res) => {
   if (!existing) {
     throw ApiError.notFound('Category not found');
   }
+  assertTenantOwnership(req, existing.businessId, 'Category');
 
   const trimmedName = name !== undefined ? name.trim() : undefined;
   if (trimmedName && trimmedName.toLowerCase() !== existing.name.toLowerCase()) {
@@ -149,6 +155,12 @@ export const updateCategory = asyncHandler(async (req, res) => {
 
 export const deleteCategory = asyncHandler(async (req, res) => {
   const { id } = req.params;
+
+  const existing = await prisma.category.findUnique({ where: { id } });
+  if (!existing) {
+    throw ApiError.notFound('Category not found');
+  }
+  assertTenantOwnership(req, existing.businessId, 'Category');
 
   // Safe deletion check: cannot delete category if any active or inactive products are assigned to it
   const productCount = await prisma.product.count({ where: { categoryId: id } });

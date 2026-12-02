@@ -6,6 +6,7 @@ import { getPaginationParams, buildPaginationMeta } from '../utils/pagination.mj
 import realtimeService from '../services/realtime.service.mjs';
 import { recordCreationHistory } from '../services/audit.service.mjs';
 import { isValidStateForCountry } from '../utils/countryStateData.mjs';
+import { requireTenantId, assertTenantOwnership } from '../middleware/auth.middleware.mjs';
 
 const mapCustomer = (c) => {
   if (!c) return null;
@@ -25,8 +26,9 @@ export const getCustomers = asyncHandler(async (req, res) => {
   const { page, limit, skip } = getPaginationParams(req.query);
   const where = {};
 
-  if (req.user && req.user.role !== 'SUPER_ADMIN' && req.user.businessId) {
-    where.businessId = req.user.businessId;
+  const activeBusinessId = requireTenantId(req);
+  if (activeBusinessId) {
+    where.businessId = activeBusinessId;
   }
 
   if (req.query.isActive !== undefined) {
@@ -136,11 +138,7 @@ export const getCustomerById = asyncHandler(async (req, res) => {
   }
 
   // Anti-IDOR multi-tenant verification
-  if (req.user && req.user.role !== 'SUPER_ADMIN' && req.user.businessId) {
-    if (customer.businessId && customer.businessId !== req.user.businessId) {
-      throw ApiError.forbidden('Access denied: Customer belongs to another organization');
-    }
-  }
+  assertTenantOwnership(req, customer.businessId, 'Customer');
 
   const totalPurchases = customer.sales ? customer.sales.reduce((sum, s) => sum + Number(s.grandTotal || 0), 0) : 0;
 
@@ -177,12 +175,17 @@ export const createCustomer = asyncHandler(async (req, res) => {
     throw ApiError.badRequest(`Selected state '${cleanState}' does not belong to country '${cleanCountry}'`);
   }
 
+  const activeBusinessId = requireTenantId(req);
+  if (!activeBusinessId) {
+    throw ApiError.forbidden('Business store context is required');
+  }
+
   try {
     if (cleanPhone) {
       const existing = await prisma.customer.findFirst({
         where: {
           phone: cleanPhone,
-          ...(req.user?.businessId ? { businessId: req.user.businessId } : {}),
+          businessId: activeBusinessId,
         },
       });
       if (existing) {
@@ -190,10 +193,10 @@ export const createCustomer = asyncHandler(async (req, res) => {
       }
     }
 
-    if (cleanGstin && req.user?.businessId) {
+    if (cleanGstin) {
       const existingGstin = await prisma.customer.findFirst({
         where: {
-          businessId: req.user.businessId,
+          businessId: activeBusinessId,
           gstin: { equals: cleanGstin, mode: 'insensitive' },
         },
       });
@@ -212,7 +215,7 @@ export const createCustomer = asyncHandler(async (req, res) => {
         state: cleanState,
         creditLimit: Number(creditLimit || 0),
         balance: Number(balance || 0),
-        businessId: req.user?.businessId || null,
+        businessId: activeBusinessId,
       },
     });
 
@@ -284,11 +287,7 @@ export const updateCustomer = asyncHandler(async (req, res) => {
   }
 
   // Anti-IDOR check
-  if (req.user && req.user.role !== 'SUPER_ADMIN' && req.user.businessId) {
-    if (existingCustomer.businessId && existingCustomer.businessId !== req.user.businessId) {
-      throw ApiError.forbidden('Access denied: Customer belongs to another organization');
-    }
-  }
+  assertTenantOwnership(req, existingCustomer.businessId, 'Customer');
 
   const targetCountry = country !== undefined ? (country && String(country).trim() ? String(country).trim() : "India") : (existingCustomer.country || "India");
   const targetState = state !== undefined ? (state && String(state).trim() ? String(state).trim() : null) : existingCustomer.state;
@@ -302,7 +301,11 @@ export const updateCustomer = asyncHandler(async (req, res) => {
 
   if (cleanPhone) {
     const existing = await prisma.customer.findFirst({
-      where: { phone: cleanPhone, id: { not: id } },
+      where: {
+        phone: cleanPhone,
+        id: { not: id },
+        ...(existingCustomer.businessId ? { businessId: existingCustomer.businessId } : {}),
+      },
     });
     if (existing) {
       throw ApiError.conflict(`Customer with phone '${cleanPhone}' already exists`);
@@ -369,11 +372,7 @@ export const getCustomerPurchases = asyncHandler(async (req, res) => {
   }
   if (!customer) throw ApiError.notFound('Customer not found');
 
-  if (req.user && req.user.role !== 'SUPER_ADMIN' && req.user.businessId) {
-    if (customer.businessId && customer.businessId !== req.user.businessId) {
-      throw ApiError.forbidden('Access denied: Customer belongs to another organization');
-    }
-  }
+  assertTenantOwnership(req, customer.businessId, 'Customer');
 
   const [sales, total] = await Promise.all([
     prisma.sale.findMany({
@@ -407,11 +406,7 @@ export const getCustomerPayments = asyncHandler(async (req, res) => {
   }
   if (!customer) throw ApiError.notFound('Customer not found');
 
-  if (req.user && req.user.role !== 'SUPER_ADMIN' && req.user.businessId) {
-    if (customer.businessId && customer.businessId !== req.user.businessId) {
-      throw ApiError.forbidden('Access denied: Customer belongs to another organization');
-    }
-  }
+  assertTenantOwnership(req, customer.businessId, 'Customer');
 
   const [payments, total] = await Promise.all([
     prisma.payment.findMany({
@@ -446,11 +441,7 @@ export const getCustomerCredit = asyncHandler(async (req, res) => {
     throw ApiError.notFound('Customer not found');
   }
 
-  if (req.user && req.user.role !== 'SUPER_ADMIN' && req.user.businessId) {
-    if (customer.businessId && customer.businessId !== req.user.businessId) {
-      throw ApiError.forbidden('Access denied: Customer belongs to another organization');
-    }
-  }
+  assertTenantOwnership(req, customer.businessId, 'Customer');
 
   const creditLimit = Number(customer.creditLimit);
   const currentCredit = Number(customer.balance);

@@ -1,6 +1,11 @@
 import { create } from "zustand";
 import { authApi } from "../api";
-import { setTokens } from "../api/http";
+import {
+  setTokens,
+  clearTenantSessionStorage,
+  ensurePerUserSession,
+} from "../api/http";
+import { useStore } from "./storeContext";
 import { isAdminEmail } from "../utils/security";
 
 export const useAuth = create((set) => ({
@@ -53,6 +58,9 @@ export const useAuth = create((set) => ({
 
       const res = await Promise.race([mePromise, timeoutPromise]);
       if (res && res.user) {
+        if (ensurePerUserSession(res.user.id || res.user._id)) {
+          useStore.getState().resetStore?.();
+        }
         // The backend's enrichUserWithSubscription always provides a verified subscription object.
         // If it is missing (edge case), default strictly to FREE — never infer from currentPlan.
         const sub = res.user.subscription || {
@@ -188,6 +196,9 @@ export const useAuth = create((set) => ({
 
   async login(payload) {
     const data = await authApi.login(payload);
+    if (ensurePerUserSession(data?.user?.id || data?.user?._id)) {
+      useStore.getState().resetStore?.();
+    }
     setTokens(data.accessToken, data.refreshToken);
     set({ user: data.user, loading: false });
     return data;
@@ -195,6 +206,9 @@ export const useAuth = create((set) => ({
 
   async register(payload) {
     const data = await authApi.register(payload);
+    if (ensurePerUserSession(data?.user?.id || data?.user?._id)) {
+      useStore.getState().resetStore?.();
+    }
     setTokens(data.accessToken, data.refreshToken);
     set({ user: data.user, loading: false });
     return data;
@@ -202,6 +216,9 @@ export const useAuth = create((set) => ({
 
   async googleLogin(credential) {
     const data = await authApi.googleLogin(credential);
+    if (ensurePerUserSession(data?.user?.id || data?.user?._id)) {
+      useStore.getState().resetStore?.();
+    }
     setTokens(data.accessToken, data.refreshToken);
     set({ user: data.user, loading: false });
     return data;
@@ -247,6 +264,9 @@ export const useAuth = create((set) => ({
     }
 
     // CRITICAL: Always prioritize the backend's persistent 7-day JWT accessToken
+    if (ensurePerUserSession(data?.user?.id || data?.user?._id)) {
+      useStore.getState().resetStore?.();
+    }
     setTokens(data?.accessToken || token, data?.refreshToken);
     set({ user: data.user, loading: false });
     return data.user;
@@ -261,11 +281,8 @@ export const useAuth = create((set) => ({
     } catch {
     } finally {
       setTokens();
-      // Clear all subscription cache keys so the next login always fetches a fresh plan
-      try {
-        localStorage.removeItem("bilzet_subscription_data");
-        localStorage.removeItem("bilzet_subscription");
-      } catch (_) {}
+      clearTenantSessionStorage();
+      useStore.getState().resetStore?.();
       set({ user: null, loading: false });
     }
   },

@@ -18,6 +18,7 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
 
   try {
   let effectiveBusinessId = user.businessId || null;
+  let memberRole = null;
   let isOwner =
     Boolean(user.isOwner) ||
     user.role === 'ADMIN' ||
@@ -83,6 +84,7 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
 
         if (member) {
           effectiveBusinessId = existingBiz.id;
+          memberRole = member.role || null;
           isOwner = existingBiz.ownerId === user.id || isOwner;
         } else if (existingBiz.ownerId === user.id) {
           effectiveBusinessId = existingBiz.id;
@@ -126,6 +128,7 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
         : null;
       if (activeMember) {
         effectiveBusinessId = activeMember.businessId;
+        memberRole = activeMember.role || null;
         const memberBiz = await prisma.business.findUnique({ where: { id: activeMember.businessId } }).catch(() => null);
         if (memberBiz && memberBiz.ownerId === user.id) {
           isOwner = true;
@@ -150,9 +153,9 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
         }
       }
     } catch (bizErr) {
-      console.warn('[Tenant] Auto-provision fallback:', bizErr?.message);
-      effectiveBusinessId = requestedStoreId || user.businessId || user.id;
-      isOwner = true;
+      console.warn('[Tenant] Tenant lookup failed (failing closed):', bizErr?.message);
+      effectiveBusinessId = null;
+      isOwner = false;
     }
   }
 
@@ -171,7 +174,9 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
   const isGenuineOwner = isOwner && user.role !== 'CASHIER' && user.role !== 'STAFF' && user.role !== 'CA' && user.role !== 'ACCOUNTANT';
   const effectiveRole = isGenuineOwner && user.role === 'NONE'
     ? 'ADMIN'
-    : user.role;
+    : (user.role === 'NONE' && memberRole && memberRole !== 'NONE'
+      ? memberRole
+      : user.role);
   const effectiveIsOwner = isGenuineOwner;
 
   return {
@@ -193,6 +198,31 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
       isOwner: false,
       role: user?.role || 'NONE',
     };
+  }
+};
+
+/**
+ * Fail-closed tenant guard: resolves the verified businessId from req.user
+ * (never from untrusted query/body/header fallbacks) and throws 403 if missing.
+ */
+export const requireTenantId = (req) => {
+  const isSuperAdmin = req.user?.role === 'SUPER_ADMIN' || Boolean(req.user?.isSuperAdmin);
+  const tenantId = req.user?.businessId || null;
+  if (!tenantId && !isSuperAdmin) {
+    throw ApiError.forbidden('Business store context is required');
+  }
+  return tenantId;
+};
+
+/**
+ * Anti-IDOR guard: ensures a fetched record belongs to the authenticated tenant.
+ */
+export const assertTenantOwnership = (req, recordBusinessId, resourceName = 'Record') => {
+  const isSuperAdmin = req.user?.role === 'SUPER_ADMIN' || Boolean(req.user?.isSuperAdmin);
+  if (isSuperAdmin) return;
+  const tenantId = requireTenantId(req);
+  if (!recordBusinessId || recordBusinessId !== tenantId) {
+    throw ApiError.forbidden(`Access denied: ${resourceName} belongs to another organization`);
   }
 };
 

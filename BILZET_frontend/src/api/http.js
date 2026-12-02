@@ -22,6 +22,34 @@ let accessToken = localStorage.getItem("bilzet_access_token") || localStorage.ge
   } catch (_) {}
 })();
 
+export function clearTenantSessionStorage() {
+  try {
+    localStorage.removeItem("bilzet_active_store_id");
+    localStorage.removeItem("bilzet_active_store");
+    localStorage.removeItem("bilzet_subscription_data");
+    localStorage.removeItem("bilzet_subscription");
+    localStorage.removeItem("bilzet_active_user_id");
+  } catch (_) {}
+}
+
+export function ensurePerUserSession(userId) {
+  if (!userId) return false;
+  try {
+    const prevUserId = localStorage.getItem("bilzet_active_user_id");
+    const changed = Boolean(prevUserId && prevUserId !== String(userId));
+    if (changed) {
+      localStorage.removeItem("bilzet_active_store_id");
+      localStorage.removeItem("bilzet_active_store");
+      localStorage.removeItem("bilzet_subscription_data");
+      localStorage.removeItem("bilzet_subscription");
+    }
+    localStorage.setItem("bilzet_active_user_id", String(userId));
+    return changed;
+  } catch (_) {
+    return false;
+  }
+}
+
 export function setTokens(a, r) {
   accessToken = a || null;
   if (a) {
@@ -32,8 +60,7 @@ export function setTokens(a, r) {
     // so the stale x-business-id header is never sent again after re-login.
     localStorage.removeItem("bilzet_access_token");
     localStorage.removeItem("token");
-    localStorage.removeItem("bilzet_active_store_id");
-    localStorage.removeItem("bilzet_active_store");
+    clearTenantSessionStorage();
   }
   if (r) {
     localStorage.setItem("bilzet_refresh_token", r);
@@ -210,9 +237,16 @@ export function apiError(e) {
       "Unable to connect to the authentication service. Please verify your credentials or click 'Create Account'."
     );
   }
+  const fieldErrors = e?.response?.data?.errors;
+  if (Array.isArray(fieldErrors) && fieldErrors.length > 0) {
+    const detailed = fieldErrors
+      .map((err) => err?.message)
+      .filter(Boolean)
+      .join(", ");
+    if (detailed) return detailed;
+  }
   return (
     e?.response?.data?.message ||
-    e?.response?.data?.errors?.[0]?.message ||
     e?.message ||
     "Something went wrong"
   );

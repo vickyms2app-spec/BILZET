@@ -10,6 +10,15 @@ export const useStore = create((set, get) => ({
 
   clearToast: () => set({ toast: null }),
 
+  resetStore: () =>
+    set({
+      stores: [],
+      currentStore: null,
+      loading: false,
+      switching: false,
+      toast: null,
+    }),
+
   fetchStores: async () => {
     set({ loading: true });
     try {

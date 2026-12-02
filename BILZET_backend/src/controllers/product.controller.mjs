@@ -6,6 +6,7 @@ import { getPaginationParams, buildPaginationMeta } from '../utils/pagination.mj
 import { generateBarcodeBuffer, generateBarcodeString } from '../utils/generateBarcode.mjs';
 import { recordCreationHistory } from '../services/audit.service.mjs';
 import realtimeService from '../services/realtime.service.mjs';
+import { requireTenantId, assertTenantOwnership } from '../middleware/auth.middleware.mjs';
 
 const mapProduct = (p) => {
   if (!p) return null;
@@ -52,7 +53,7 @@ export const getProducts = asyncHandler(async (req, res) => {
   const { page, limit, skip } = getPaginationParams(req.query);
   const where = {};
 
-  const activeBusinessId = req.query.businessId || req.headers['x-business-id'] || req.user?.businessId;
+  const activeBusinessId = requireTenantId(req);
   if (activeBusinessId) {
     where.businessId = activeBusinessId;
   }
@@ -103,12 +104,18 @@ export const getProductById = asyncHandler(async (req, res) => {
   if (!product) {
     throw ApiError.notFound('Product not found');
   }
+  assertTenantOwnership(req, product.businessId, 'Product');
   return sendResponse(res, 200, { product: mapProduct(product) }, 'Product fetched successfully');
 });
 
 export const getProductByBarcode = asyncHandler(async (req, res) => {
+  const activeBusinessId = requireTenantId(req);
   const product = await prisma.product.findFirst({
-    where: { barcode: req.params.barcode, isActive: true },
+    where: {
+      barcode: req.params.barcode,
+      isActive: true,
+      ...(activeBusinessId ? { businessId: activeBusinessId } : {}),
+    },
     include: {
       category: { select: { id: true, name: true } },
       saleItems: { select: { quantity: true } },
@@ -122,10 +129,14 @@ export const getProductByBarcode = asyncHandler(async (req, res) => {
 
 export const getLowStockProducts = asyncHandler(async (req, res) => {
   const { page, limit, skip } = getPaginationParams(req.query);
-  
+  const activeBusinessId = requireTenantId(req);
+
   // Products where stock <= minimumStock
   const allActive = await prisma.product.findMany({
-    where: { isActive: true },
+    where: {
+      isActive: true,
+      ...(activeBusinessId ? { businessId: activeBusinessId } : {}),
+    },
     include: {
       category: { select: { id: true, name: true } },
       saleItems: { select: { quantity: true } },
@@ -163,11 +174,10 @@ export const createProduct = asyncHandler(async (req, res) => {
     businessId,
   } = req.body;
 
-  const activeBusinessId =
-    businessId ||
-    req.headers['x-business-id'] ||
-    req.user?.businessId ||
-    'busi-01';
+  const activeBusinessId = requireTenantId(req) || businessId;
+  if (!activeBusinessId) {
+    throw ApiError.forbidden('Business store context is required');
+  }
 
   const resolvedCategoryId = categoryId || category || undefined;
 
@@ -241,6 +251,7 @@ export const createProduct = asyncHandler(async (req, res) => {
   if (stock > 0) {
     await prisma.stockTransaction.create({
       data: {
+        businessId: activeBusinessId,
         productId: product.id,
         type: 'INITIAL',
         quantity: Number(stock),
@@ -273,6 +284,7 @@ export const updateProduct = asyncHandler(async (req, res) => {
   if (!existing) {
     throw ApiError.notFound('Product not found');
   }
+  assertTenantOwnership(req, existing.businessId, 'Product');
 
   const {
     name,
@@ -384,6 +396,12 @@ export const updateProduct = asyncHandler(async (req, res) => {
 export const deleteProduct = asyncHandler(async (req, res) => {
   const { id } = req.params;
 
+  const existing = await prisma.product.findUnique({ where: { id } });
+  if (!existing) {
+    throw ApiError.notFound('Product not found');
+  }
+  assertTenantOwnership(req, existing.businessId, 'Product');
+
   const hasSales = await prisma.saleItem.count({ where: { productId: id } });
   if (hasSales > 0) {
     const product = await prisma.product.update({
@@ -420,6 +438,7 @@ export const getProductBarcodeImage = asyncHandler(async (req, res) => {
   if (!product) {
     throw ApiError.notFound('Product not found');
   }
+  assertTenantOwnership(req, product.businessId, 'Product');
 
   const barcode = product.barcode || generateBarcodeString();
   const pngBuffer = await generateBarcodeBuffer(barcode);
