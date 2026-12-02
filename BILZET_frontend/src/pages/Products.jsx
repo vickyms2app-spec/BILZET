@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, useMemo, useRef } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { productsApi, categoriesApi } from "../api";
 import {
   Plus,
@@ -105,12 +105,14 @@ export default function Products() {
   const [categoryErr, setCategoryErr] = useState("");
   const [categorySuccess, setCategorySuccess] = useState("");
   const [categoryLoading, setCategoryLoading] = useState(false);
+  const [savingCategory, setSavingCategory] = useState(false);
   const productFormRef = useRef(null);
   const categoryFormRef = useRef(null);
 
   // Sync category modal state when opening for edit or new category
   useEffect(() => {
     if (openCategoryModal) {
+      setCategoryErr("");
       if (editCategory) {
         setCategoryModalGstRate(
           Number(
@@ -264,7 +266,23 @@ export default function Products() {
         await productsApi.update(editId, p);
         setProductSuccess(`Product "${p.name}" updated successfully.`);
       } else {
-        await productsApi.create(p);
+        const createdRes = await productsApi.create(p);
+        const createdProduct = createdRes?.product || createdRes?.data?.product;
+        if (createdProduct) {
+          setData((prev) => {
+            const existing = prev?.data?.products || [];
+            return {
+              ...(prev || {}),
+              data: {
+                ...(prev?.data || {}),
+                products: [
+                  createdProduct,
+                  ...existing.filter((item) => item.id !== createdProduct.id),
+                ],
+              },
+            };
+          });
+        }
         setProductSuccess(`Product "${p.name}" created and synced to Stock Overview.`);
       }
 
@@ -300,6 +318,7 @@ export default function Products() {
   // Category Save (Create / Edit)
   async function saveCategory(e) {
     e.preventDefault();
+    if (savingCategory) return;
     setCategoryErr("");
     setCategorySuccess("");
     const f = new FormData(e.currentTarget);
@@ -319,6 +338,7 @@ export default function Products() {
       return;
     }
 
+    setSavingCategory(true);
     try {
       const catId = editCategory?.id || editCategory?._id;
       if (catId) {
@@ -347,6 +367,8 @@ export default function Products() {
       setTimeout(() => setCategorySuccess(""), 4000);
     } catch (x) {
       setCategoryErr(apiError(x));
+    } finally {
+      setSavingCategory(false);
     }
   }
 
@@ -1450,11 +1472,12 @@ export default function Products() {
               Cancel
             </Button>
             <Button
-              type="submit"
-              form="category-form"
+              type="button"
               variant="primary"
               size="sm"
               icon={Save}
+              loading={savingCategory}
+              disabled={savingCategory}
               onClick={() => {
                 categoryFormRef.current?.requestSubmit?.();
               }}
