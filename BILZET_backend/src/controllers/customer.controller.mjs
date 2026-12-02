@@ -179,7 +179,12 @@ export const createCustomer = asyncHandler(async (req, res) => {
 
   try {
     if (cleanPhone) {
-      const existing = await prisma.customer.findUnique({ where: { phone: cleanPhone } });
+      const existing = await prisma.customer.findFirst({
+        where: {
+          phone: cleanPhone,
+          ...(req.user?.businessId ? { businessId: req.user.businessId } : {}),
+        },
+      });
       if (existing) {
         throw ApiError.conflict(`Customer with phone '${cleanPhone}' already exists`);
       }

@@ -70,7 +70,7 @@ model Business {
   createdAt       DateTime       @default(now()) @map("created_at")
   updatedAt       DateTime       @updatedAt @map("updated_at")
 
-  owner           User           @relation("BusinessOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  owner           User           @relation("BusinessOwner", fields: [ownerId], references: [id], onDelete: Restrict)
   members         User[]         @relation("BusinessMembers")
   roles           AppRole[]
   staffMembers    Staff[]
@@ -86,6 +86,28 @@ model Business {
   subscriptionOrders SubscriptionOrder[]
   whatsappSession    WhatsAppSession?
   whatsappMessages   WhatsAppMessage[]
+  categories         Category[]
+  products           Product[]
+  warehouses         Warehouse[]
+  stockTransfers     StockTransfer[]
+  stockTransactions  StockTransaction[]
+  salesReturns       SalesReturn[]
+  deliveryChallans   DeliveryChallan[]
+  payments           Payment[]
+  suppliers          Supplier[]
+  purchaseOrders     PurchaseOrder[]
+  purchases          Purchase[]
+  purchaseReturns    PurchaseReturn[]
+  debitNotes         DebitNote[]
+  onlineOrders       OnlineOrder[]
+  smsCampaigns       SmsCampaign[]
+  shopSettings       ShopSettings[]
+  auditLogs          AuditLog[]
+  staffPayrolls      StaffPayroll[]
+  auditTasks         AuditTask[]
+  auditDiscrepancies AuditDiscrepancy[]
+  auditDocuments     AuditDocument[]
+  periodClosings     PeriodClosing[]
 
   @@index([ownerId])
   @@map("businesses")
@@ -117,6 +139,7 @@ model User {
   sales               Sale[]
   expenses            Expense[]
   auditLogs           AuditLog[]
+  stockTransfers      StockTransfer[]
   subscriptions       Subscription[]
   subscriptionOrders  SubscriptionOrder[]
   caAccesses          CaStoreAccess[] @relation("CAUserAccess")
@@ -191,7 +214,9 @@ model UserPermission {
 
 model Category {
   id             String    @id @default(uuid())
-  name           String    @unique
+  businessId     String?   @map("business_id")
+  business       Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name           String
   description    String?
   defaultGstRate Decimal   @default(18) @db.Decimal(5, 2) @map("default_gst_rate")
   isActive       Boolean   @default(true) @map("is_active")
@@ -200,14 +225,18 @@ model Category {
 
   products       Product[]
 
+  @@unique([businessId, name])
+  @@index([businessId])
   @@map("categories")
 }
 
 model Product {
   id            String    @id @default(uuid())
+  businessId    String?   @map("business_id")
+  business      Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
   name          String
-  sku           String    @unique
-  barcode       String?   @unique
+  sku           String
+  barcode       String?
   categoryId    String?   @map("category_id")
   category      Category? @relation(fields: [categoryId], references: [id])
   brand         String?
@@ -226,14 +255,20 @@ model Product {
   purchaseItems     PurchaseItem[]
   stockTransactions StockTransaction[]
   warehouseStocks   WarehouseStock[]
+  stockTransfers    StockTransfer[]
 
+  @@unique([businessId, sku])
+  @@unique([businessId, barcode])
+  @@index([businessId])
   @@map("products")
 }
 
 model Warehouse {
   id            String    @id @default(uuid())
+  businessId    String?   @map("business_id")
+  business      Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
   name          String
-  code          String    @unique
+  code          String
   address       String?
   contactPerson String?   @map("contact_person")
   phone         String?
@@ -242,7 +277,11 @@ model Warehouse {
   updatedAt     DateTime  @updatedAt @map("updated_at")
 
   stocks        WarehouseStock[]
+  transfersOut  StockTransfer[]  @relation("TransferFromWarehouse")
+  transfersIn   StockTransfer[]  @relation("TransferToWarehouse")
 
+  @@unique([businessId, code])
+  @@index([businessId])
   @@map("warehouses")
 }
 
@@ -260,17 +299,27 @@ model WarehouseStock {
 }
 
 model StockTransfer {
-  id             String   @id @default(uuid())
-  transferNumber String   @unique @map("transfer_number")
-  fromWarehouseId String  @map("from_warehouse_id")
-  toWarehouseId   String  @map("to_warehouse_id")
-  productId      String   @map("product_id")
-  quantity       Int
-  status         String   @default("COMPLETED")
-  notes          String?
-  createdById    String?  @map("created_by_id")
-  createdAt      DateTime @default(now()) @map("created_at")
+  id              String    @id @default(uuid())
+  businessId      String?   @map("business_id")
+  business        Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  transferNumber  String    @unique @map("transfer_number")
+  fromWarehouseId String    @map("from_warehouse_id")
+  fromWarehouse   Warehouse @relation("TransferFromWarehouse", fields: [fromWarehouseId], references: [id])
+  toWarehouseId   String    @map("to_warehouse_id")
+  toWarehouse     Warehouse @relation("TransferToWarehouse", fields: [toWarehouseId], references: [id])
+  productId       String    @map("product_id")
+  product         Product   @relation(fields: [productId], references: [id])
+  quantity        Int
+  status          String    @default("COMPLETED")
+  notes           String?
+  createdById     String?   @map("created_by_id")
+  createdBy       User?     @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt       DateTime  @default(now()) @map("created_at")
 
+  @@index([businessId])
+  @@index([fromWarehouseId])
+  @@index([toWarehouseId])
+  @@index([productId])
   @@map("stock_transfers")
 }
 
@@ -279,7 +328,7 @@ model Customer {
   businessId  String?   @map("business_id")
   business    Business? @relation(fields: [businessId], references: [id])
   name        String
-  phone       String?   @unique
+  phone       String?
   email       String?
   address     String?
   gstin          String?
@@ -296,13 +345,14 @@ model Customer {
   sales       Sale[]
   payments    Payment[]
 
+  @@unique([businessId, phone])
   @@index([businessId])
   @@map("customers")
 }
 
 model Sale {
   id            String        @id @default(uuid())
-  invoiceNumber String        @unique @map("invoice_number")
+  invoiceNumber String        @map("invoice_number")
   businessId    String?       @map("business_id")
   business      Business?     @relation(fields: [businessId], references: [id])
   customerId    String?       @map("customer_id")
@@ -323,7 +373,7 @@ model Sale {
   sezTaxTreatment String?       @map("sez_tax_treatment") // WITH_PAYMENT, WITHOUT_PAYMENT_UNDER_LUT
   dueDate         DateTime?     @map("due_date")
   createdById   String?       @map("created_by_id")
-  createdBy     User?         @relation(fields: [createdById], references: [id])
+  createdBy     User?         @relation(fields: [createdById], references: [id], onDelete: SetNull)
   createdAt     DateTime      @default(now()) @map("created_at")
   updatedAt     DateTime      @updatedAt @map("updated_at")
 
@@ -332,8 +382,12 @@ model Sale {
   returns          SalesReturn[]
   whatsappMessages WhatsAppMessage[]
 
+  @@unique([businessId, invoiceNumber])
   @@index([businessId])
   @@index([createdById])
+  @@index([customerId])
+  @@index([businessId, createdAt])
+  @@index([businessId, paymentStatus])
   @@map("sales")
 }
 
@@ -353,11 +407,15 @@ model SaleItem {
   taxAmount  Decimal  @default(0) @db.Decimal(12, 2) @map("tax_amount")
   total      Decimal  @db.Decimal(12, 2)
 
+  @@index([saleId])
+  @@index([productId])
   @@map("sale_items")
 }
 
 model SalesReturn {
   id           String    @id @default(uuid())
+  businessId   String?   @map("business_id")
+  business     Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
   returnNumber String    @unique @map("return_number")
   saleId       String    @map("sale_id")
   sale         Sale      @relation(fields: [saleId], references: [id])
@@ -369,6 +427,7 @@ model SalesReturn {
 
   items        SalesReturnItem[]
 
+  @@index([businessId])
   @@map("sales_returns")
 }
 
@@ -385,21 +444,26 @@ model SalesReturnItem {
 }
 
 model DeliveryChallan {
-  id               String   @id @default(uuid())
-  challanNumber    String   @unique @map("challan_number")
-  customerId       String?  @map("customer_id")
-  warehouseId      String?  @map("warehouse_id")
-  deliveryAddress  String?  @map("delivery_address")
-  transportDetails String?  @map("transport_details")
-  status           String   @default("DELIVERED")
-  deliveryDate     DateTime @default(now()) @map("delivery_date")
-  createdAt        DateTime @default(now()) @map("created_at")
+  id               String    @id @default(uuid())
+  businessId       String?   @map("business_id")
+  business         Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  challanNumber    String    @unique @map("challan_number")
+  customerId       String?   @map("customer_id")
+  warehouseId      String?   @map("warehouse_id")
+  deliveryAddress  String?   @map("delivery_address")
+  transportDetails String?   @map("transport_details")
+  status           String    @default("DELIVERED")
+  deliveryDate     DateTime  @default(now()) @map("delivery_date")
+  createdAt        DateTime  @default(now()) @map("created_at")
 
+  @@index([businessId])
   @@map("delivery_challans")
 }
 
 model Payment {
   id            String        @id @default(uuid())
+  businessId    String?       @map("business_id")
+  business      Business?     @relation(fields: [businessId], references: [id], onDelete: Cascade)
   saleId        String?       @map("sale_id")
   sale          Sale?         @relation(fields: [saleId], references: [id])
   customerId    String?       @map("customer_id")
@@ -410,50 +474,63 @@ model Payment {
   note          String?
   createdAt     DateTime      @default(now()) @map("created_at")
 
+  @@index([businessId])
+  @@index([saleId])
+  @@index([customerId])
+  @@index([createdAt])
   @@map("payments")
 }
 
 model Supplier {
-  id          String   @id @default(uuid())
+  id          String    @id @default(uuid())
+  businessId  String?   @map("business_id")
+  business    Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
   name        String
-  companyName String?  @map("company_name")
+  companyName String?   @map("company_name")
   phone       String?
   email       String?
   address     String?
   gstin       String?
-  balance     Decimal  @default(0) @db.Decimal(12, 2)
-  isActive    Boolean  @default(true) @map("is_active")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  balance     Decimal   @default(0) @db.Decimal(12, 2)
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
 
   purchases       Purchase[]
   purchaseOrders  PurchaseOrder[]
 
+  @@index([businessId])
   @@map("suppliers")
 }
 
 model PurchaseOrder {
-  id               String   @id @default(uuid())
-  poNumber         String   @unique @map("po_number")
-  supplierId       String   @map("supplier_id")
-  supplier         Supplier @relation(fields: [supplierId], references: [id])
-  warehouseId      String?  @map("warehouse_id")
-  status           String   @default("PENDING") // DRAFT, PENDING, APPROVED, ORDERED, RECEIVED, CANCELLED
+  id               String    @id @default(uuid())
+  businessId       String?   @map("business_id")
+  business         Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  poNumber         String    @map("po_number")
+  supplierId       String    @map("supplier_id")
+  supplier         Supplier  @relation(fields: [supplierId], references: [id])
+  warehouseId      String?   @map("warehouse_id")
+  status           String    @default("PENDING") // DRAFT, PENDING, APPROVED, ORDERED, RECEIVED, CANCELLED
   expectedDelivery DateTime? @map("expected_delivery")
-  subtotal         Decimal  @default(0) @db.Decimal(12, 2)
-  taxTotal         Decimal  @default(0) @db.Decimal(12, 2) @map("tax_total")
-  grandTotal       Decimal  @default(0) @db.Decimal(12, 2) @map("grand_total")
-  items            Json?    @default("[]")
+  subtotal         Decimal   @default(0) @db.Decimal(12, 2)
+  taxTotal         Decimal   @default(0) @db.Decimal(12, 2) @map("tax_total")
+  grandTotal       Decimal   @default(0) @db.Decimal(12, 2) @map("grand_total")
+  items            Json?     @default("[]")
   notes            String?
-  createdAt        DateTime @default(now()) @map("created_at")
-  updatedAt        DateTime @updatedAt @map("updated_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
 
+  @@unique([businessId, poNumber])
+  @@index([businessId])
   @@map("purchase_orders")
 }
 
 model Purchase {
   id            String        @id @default(uuid())
-  invoiceNumber String        @unique @map("invoice_number")
+  businessId    String?       @map("business_id")
+  business      Business?     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  invoiceNumber String        @map("invoice_number")
   poNumber      String?       @map("po_number")
   supplierId    String        @map("supplier_id")
   supplier      Supplier      @relation(fields: [supplierId], references: [id])
@@ -474,6 +551,10 @@ model Purchase {
   items         PurchaseItem[]
   returns       PurchaseReturn[]
 
+  @@unique([businessId, invoiceNumber])
+  @@index([businessId])
+  @@index([supplierId])
+  @@index([purchaseDate])
   @@map("purchases")
 }
 
@@ -489,33 +570,41 @@ model PurchaseItem {
   taxAmount     Decimal  @default(0) @db.Decimal(12, 2) @map("tax_amount")
   total         Decimal  @db.Decimal(12, 2)
 
+  @@index([purchaseId])
+  @@index([productId])
   @@map("purchase_items")
 }
 
 model PurchaseReturn {
-  id           String   @id @default(uuid())
-  returnNumber String   @unique @map("return_number")
-  purchaseId   String   @map("purchase_id")
-  purchase     Purchase @relation(fields: [purchaseId], references: [id])
-  supplierId   String   @map("supplier_id")
-  totalAmount  Decimal  @db.Decimal(12, 2) @map("total_amount")
+  id           String    @id @default(uuid())
+  businessId   String?   @map("business_id")
+  business     Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  returnNumber String    @unique @map("return_number")
+  purchaseId   String    @map("purchase_id")
+  purchase     Purchase  @relation(fields: [purchaseId], references: [id])
+  supplierId   String    @map("supplier_id")
+  totalAmount  Decimal   @db.Decimal(12, 2) @map("total_amount")
   reason       String?
-  status       String   @default("COMPLETED")
-  createdAt    DateTime @default(now()) @map("created_at")
+  status       String    @default("COMPLETED")
+  createdAt    DateTime  @default(now()) @map("created_at")
 
+  @@index([businessId])
   @@map("purchase_returns")
 }
 
 model DebitNote {
-  id               String   @id @default(uuid())
-  debitNoteNumber  String   @unique @map("debit_note_number")
-  supplierId       String   @map("supplier_id")
-  referenceInvoice String?  @map("reference_invoice")
-  amount           Decimal  @db.Decimal(12, 2)
+  id               String    @id @default(uuid())
+  businessId       String?   @map("business_id")
+  business         Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  debitNoteNumber  String    @unique @map("debit_note_number")
+  supplierId       String    @map("supplier_id")
+  referenceInvoice String?   @map("reference_invoice")
+  amount           Decimal   @db.Decimal(12, 2)
   reason           String?
-  status           String   @default("ISSUED")
-  createdAt        DateTime @default(now()) @map("created_at")
+  status           String    @default("ISSUED")
+  createdAt        DateTime  @default(now()) @map("created_at")
 
+  @@index([businessId])
   @@map("debit_notes")
 }
 
@@ -530,16 +619,17 @@ model Expense {
   date          DateTime      @default(now())
   note          String?
   recordedById  String?       @map("recorded_by_id")
-  recordedBy    User?         @relation(fields: [recordedById], references: [id])
+  recordedBy    User?         @relation(fields: [recordedById], references: [id], onDelete: SetNull)
   createdAt     DateTime      @default(now()) @map("created_at")
 
   @@index([businessId])
+  @@index([businessId, date])
   @@map("expenses")
 }
 
 model Staff {
   id               String    @id @default(uuid())
-  staffId          String    @unique @map("staff_id")
+  staffId          String    @map("staff_id")
   name             String
   email            String?
   phone            String?
@@ -561,6 +651,7 @@ model Staff {
   attendances      StaffAttendance[]
   payrolls         StaffPayroll[]
 
+  @@unique([businessId, staffId])
   @@index([businessId])
   @@index([isDeleted])
   @@map("staff")
@@ -571,7 +662,7 @@ model StaffAttendance {
   staffId      String?   @map("staff_id")
   staff        Staff?    @relation(fields: [staffId], references: [id], onDelete: Cascade)
   userId       String?   @map("user_id")
-  user         User?     @relation(fields: [userId], references: [id])
+  user         User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
   businessId   String?   @map("business_id")
   business     Business? @relation(fields: [businessId], references: [id])
   date         DateTime  @default(now())
@@ -590,6 +681,8 @@ model StaffAttendance {
 
 model StaffPayroll {
   id            String    @id @default(uuid())
+  businessId    String?   @map("business_id")
+  business      Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
   staffId       String    @map("staff_id")
   staff         Staff     @relation(fields: [staffId], references: [id], onDelete: Cascade)
   month         Int
@@ -604,11 +697,15 @@ model StaffPayroll {
   paidAt        DateTime? @map("paid_at")
   createdAt     DateTime  @default(now()) @map("created_at")
 
+  @@unique([staffId, month, year])
+  @@index([businessId])
   @@map("staff_payrolls")
 }
 
 model OnlineOrder {
   id              String      @id @default(uuid())
+  businessId      String?     @map("business_id")
+  business        Business?   @relation(fields: [businessId], references: [id], onDelete: Cascade)
   orderNumber     String      @unique @map("order_number")
   customerName    String      @map("customer_name")
   customerPhone   String?     @map("customer_phone")
@@ -621,68 +718,84 @@ model OnlineOrder {
   orderDate       DateTime    @default(now()) @map("order_date")
   createdAt       DateTime    @default(now()) @map("created_at")
 
+  @@index([businessId])
   @@map("online_orders")
 }
 
 model SmsCampaign {
-  id             String   @id @default(uuid())
+  id             String    @id @default(uuid())
+  businessId     String?   @map("business_id")
+  business       Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
   title          String
-  targetGroup    String   @default("ALL") @map("target_group") // ALL, REGULAR, NEW, INACTIVE
-  message        String   @db.Text
-  recipientCount Int      @default(0) @map("recipient_count")
-  sentCount      Int      @default(0) @map("sent_count")
-  deliveredCount Int      @default(0) @map("delivered_count")
-  failedCount    Int      @default(0) @map("failed_count")
-  status         String   @default("SENT") // DRAFT, SCHEDULED, SENT, FAILED
+  targetGroup    String    @default("ALL") @map("target_group") // ALL, REGULAR, NEW, INACTIVE
+  message        String    @db.Text
+  recipientCount Int       @default(0) @map("recipient_count")
+  sentCount      Int       @default(0) @map("sent_count")
+  deliveredCount Int       @default(0) @map("delivered_count")
+  failedCount    Int       @default(0) @map("failed_count")
+  status         String    @default("SENT") // DRAFT, SCHEDULED, SENT, FAILED
   scheduledAt    DateTime? @map("scheduled_at")
-  createdAt      DateTime @default(now()) @map("created_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
 
+  @@index([businessId])
   @@map("sms_campaigns")
 }
 
 model StockTransaction {
-  id            String   @id @default(uuid())
-  productId     String   @map("product_id")
-  product       Product  @relation(fields: [productId], references: [id])
-  type          String   // IN, OUT, ADJUST, TRANSFER
+  id            String    @id @default(uuid())
+  businessId    String?   @map("business_id")
+  business      Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  productId     String    @map("product_id")
+  product       Product   @relation(fields: [productId], references: [id])
+  type          String    // IN, OUT, ADJUST, TRANSFER
   quantity      Int
-  previousStock Int      @map("previous_stock")
-  newStock      Int      @map("new_stock")
+  previousStock Int       @map("previous_stock")
+  newStock      Int       @map("new_stock")
   reason        String?
-  createdAt     DateTime @default(now()) @map("created_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
 
+  @@index([businessId])
+  @@index([productId, createdAt])
   @@map("stock_transactions")
 }
 
 model ShopSettings {
-  id            String   @id @default(uuid())
-  shopName      String   @default("BILZET Retail Mart") @map("shop_name")
-  ownerName     String?  @map("owner_name")
+  id            String    @id @default(uuid())
+  businessId    String?   @unique @map("business_id")
+  business      Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  shopName      String    @default("BILZET Retail Mart") @map("shop_name")
+  ownerName     String?   @map("owner_name")
   phone         String?
   email         String?
   address       String?
   gstin         String?
   state         String?
-  stateCode     String?  @map("state_code")
-  invoicePrefix String   @default("INV-") @map("invoice_prefix")
-  paperSize     String   @default("A4") @map("paper_size")
-  terms         String?  @db.Text
-  updatedAt     DateTime @updatedAt @map("updated_at")
+  stateCode     String?   @map("state_code")
+  invoicePrefix String    @default("INV-") @map("invoice_prefix")
+  paperSize     String    @default("A4") @map("paper_size")
+  terms         String?   @db.Text
+  updatedAt     DateTime  @updatedAt @map("updated_at")
 
   @@map("shop_settings")
 }
 
 model AuditLog {
-  id        String   @id @default(uuid())
-  userId    String?  @map("user_id")
-  user      User?    @relation(fields: [userId], references: [id])
-  action    String
-  entity    String
-  entityId  String?  @map("entity_id")
-  changes   Json?
-  ipAddress String?  @map("ip_address")
-  createdAt DateTime @default(now()) @map("created_at")
+  id         String    @id @default(uuid())
+  businessId String?   @map("business_id")
+  business   Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId     String?   @map("user_id")
+  user       User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String
+  entity     String
+  entityId   String?   @map("entity_id")
+  changes    Json?
+  ipAddress  String?   @map("ip_address")
+  createdAt  DateTime  @default(now()) @map("created_at")
 
+  @@index([businessId])
+  @@index([userId])
+  @@index([entity, entityId])
+  @@index([createdAt])
   @@map("audit_logs")
 }
 
@@ -807,6 +920,7 @@ model AppConfig {
 model AuditTask {
   id              String    @id @default(uuid())
   businessId      String    @map("business_id")
+  business        Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
   title           String
   description     String?
   category        String    @default("GENERAL") // SALES, PURCHASES, GST, INVENTORY, BANK, EXPENSES
@@ -829,6 +943,7 @@ model AuditTask {
 model AuditDiscrepancy {
   id                  String    @id @default(uuid())
   businessId          String    @map("business_id")
+  business            Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
   taskId              String?   @map("task_id")
   title               String
   description         String
@@ -853,6 +968,7 @@ model AuditDiscrepancy {
 model AuditDocument {
   id           String   @id @default(uuid())
   businessId   String   @map("business_id")
+  business     Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
   title        String
   fileUrl      String   @map("file_url")
   fileType     String?  @map("file_type") // PDF, EXCEL, IMAGE, CSV
@@ -870,6 +986,7 @@ model AuditDocument {
 model PeriodClosing {
   id                     String    @id @default(uuid())
   businessId             String    @map("business_id")
+  business               Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
   period                 String    // e.g., '2026-09', '2026-Q2', '2026-2027'
   periodType             String    @default("MONTHLY") @map("period_type") // MONTHLY, QUARTERLY, ANNUAL
   status                 String    @default("OPEN") // OPEN, IN_REVIEW, RECONCILED, CLOSED, SIGNED_OFF
@@ -1121,7 +1238,7 @@ model CaReferralConfig {
   id                 String   @id @default("global_ca_referral_config")
   isEnabled          Boolean  @default(true) @map("is_enabled")
   coinsPerReferral   Int      @default(100) @map("coins_per_referral")
-  rupeesPerCoin      Float    @default(1.0) @map("rupees_per_coin")
+  rupeesPerCoin      Decimal  @default(1.00) @db.Decimal(10, 2) @map("rupees_per_coin")
   minRedemptionCoins Int      @default(500) @map("min_redemption_coins")
   updatedById        String?  @map("updated_by_id")
   updatedAt          DateTime @updatedAt @map("updated_at")

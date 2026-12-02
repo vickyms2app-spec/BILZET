@@ -186,16 +186,22 @@ export const createProduct = asyncHandler(async (req, res) => {
     effectiveGstRate = Number(effectiveGstRate);
   }
 
-  const existingSku = await prisma.product.findUnique({
-    where: { sku: sku.toUpperCase() },
+  const existingSku = await prisma.product.findFirst({
+    where: {
+      sku: sku.toUpperCase(),
+      ...(activeBusinessId ? { businessId: activeBusinessId } : {}),
+    },
   });
   if (existingSku) {
     throw ApiError.conflict(`Product with SKU '${sku}' already exists`);
   }
 
   if (barcode) {
-    const existingBarcode = await prisma.product.findUnique({
-      where: { barcode },
+    const existingBarcode = await prisma.product.findFirst({
+      where: {
+        barcode,
+        ...(activeBusinessId ? { businessId: activeBusinessId } : {}),
+      },
     });
     if (existingBarcode) {
       throw ApiError.conflict(`Product with barcode '${barcode}' already exists`);
@@ -284,9 +290,14 @@ export const updateProduct = asyncHandler(async (req, res) => {
     isActive,
   } = req.body;
 
+  const scopeBusinessId = existing.businessId || req.user?.businessId || null;
+
   if (sku && sku.toUpperCase() !== existing.sku) {
-    const existingSku = await prisma.product.findUnique({
-      where: { sku: sku.toUpperCase() },
+    const existingSku = await prisma.product.findFirst({
+      where: {
+        sku: sku.toUpperCase(),
+        ...(scopeBusinessId ? { businessId: scopeBusinessId } : {}),
+      },
     });
     if (existingSku && existingSku.id !== id) {
       throw ApiError.conflict(`Product with SKU '${sku}' already exists`);
@@ -294,8 +305,11 @@ export const updateProduct = asyncHandler(async (req, res) => {
   }
 
   if (barcode && barcode !== existing.barcode) {
-    const existingBarcode = await prisma.product.findUnique({
-      where: { barcode },
+    const existingBarcode = await prisma.product.findFirst({
+      where: {
+        barcode,
+        ...(scopeBusinessId ? { businessId: scopeBusinessId } : {}),
+      },
     });
     if (existingBarcode && existingBarcode.id !== id) {
       throw ApiError.conflict(`Product with barcode '${barcode}' already exists`);
