@@ -558,6 +558,24 @@ export function ClerkSsoCallback() {
 
     const clientSignIn = clerk?.client?.signIn;
     const clientSignUp = clerk?.client?.signUp;
+
+    const oauthVerificationError =
+      clientSignIn?.firstFactorVerification?.error ||
+      clientSignUp?.verifications?.externalAccount?.error ||
+      null;
+
+    if (oauthVerificationError) {
+      console.error("[ClerkSsoCallback] Clerk OAuth verification error:", oauthVerificationError);
+      setCallbackError(
+        oauthVerificationError.longMessage ||
+          oauthVerificationError.long_message ||
+          oauthVerificationError.message ||
+          "Google authentication failed during OAuth verification."
+      );
+      setShowRetry(true);
+      return;
+    }
+
     const hasPendingAttempt = Boolean(
       clientSignIn?.status || clientSignUp?.status || hasOAuthParams
     );
