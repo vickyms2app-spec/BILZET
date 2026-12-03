@@ -73,7 +73,7 @@ export default function SuperAdminCustomers() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="w-full pl-10 pr-4 py-2.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs text-[#111111] placeholder-[#D1E7DC] focus:outline-none focus:border-[#111111]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs text-[#111111] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#111111]"
           />
         </div>
         <span className="text-xs text-[#111111] font-semibold hidden sm:inline">
@@ -105,7 +105,7 @@ export default function SuperAdminCustomers() {
                 </tr>
               ) : !customers.length ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-[#D1E7DC]">
+                  <td colSpan={6} className="py-12 text-center text-[var(--text-secondary)]">
                     No customer records found.
                   </td>
                 </tr>
@@ -124,7 +124,7 @@ export default function SuperAdminCustomers() {
                         </p>
                       )}
                       {c.email && (
-                        <p className="flex items-center gap-1.5 text-[#D1E7DC] text-[10px]">
+                        <p className="flex items-center gap-1.5 text-[var(--text-secondary)] text-[10px]">
                           <Mail size={11} className="text-[#111111]" />
                           {c.email}
                         </p>
@@ -137,7 +137,7 @@ export default function SuperAdminCustomers() {
                           {c.gstin}
                         </span>
                       ) : (
-                        <span className="text-[#D1E7DC] text-[11px]">—</span>
+                        <span className="text-[var(--text-secondary)] text-[11px]">—</span>
                       )}
                     </td>
 
@@ -158,7 +158,7 @@ export default function SuperAdminCustomers() {
                       </span>
                     </td>
 
-                    <td className="py-3.5 px-4 text-[#D1E7DC] text-[11px]">
+                    <td className="py-3.5 px-4 text-[var(--text-secondary)] text-[11px]">
                       {new Date(c.createdAt).toLocaleDateString()}
                     </td>
                   </tr>

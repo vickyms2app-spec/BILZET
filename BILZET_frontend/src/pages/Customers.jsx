@@ -399,7 +399,7 @@ export default function Customers() {
               onClick={() => setFilterDueOnly("all")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "all"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
+                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
@@ -409,7 +409,7 @@ export default function Customers() {
               onClick={() => setFilterDueOnly("due")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "due"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
+                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
@@ -419,7 +419,7 @@ export default function Customers() {
               onClick={() => setFilterDueOnly("settled")}
               className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
                 filterDueOnly === "settled"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
+                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
@@ -631,7 +631,7 @@ export default function Customers() {
           title={selectedCustomer.name}
           subtitle={`Customer ID: ${getDisplayId(selectedCustomer)}`}
           icon={Users}
-          iconColor="text-[var(--text-heading)] bg-[var(--ink)] bg-[var(--ink)]"
+          iconColor="text-white bg-[var(--ink)] bg-[var(--ink)]"
           maxWidth="max-w-2xl"
           footer={
             <div className="w-full flex items-center justify-between">
@@ -874,7 +874,7 @@ export default function Customers() {
         title="Add New Customer"
         subtitle="For automatic invoice lookup and credit tracking"
         icon={Users}
-        iconColor="text-[var(--text-heading)] bg-[var(--ink)] bg-[var(--ink)]"
+        iconColor="text-white bg-[var(--ink)] bg-[var(--ink)]"
         maxWidth="max-w-md"
         footer={
           <>
@@ -1036,7 +1036,7 @@ export default function Customers() {
         title="Edit Customer"
         subtitle="Update customer profile, address, and state/region"
         icon={Users}
-        iconColor="text-[var(--text-heading)] bg-[var(--ink)] bg-[var(--ink)]"
+        iconColor="text-white bg-[var(--ink)] bg-[var(--ink)]"
         maxWidth="max-w-md"
         footer={
           <>

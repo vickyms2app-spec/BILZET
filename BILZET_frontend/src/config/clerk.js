@@ -19,7 +19,7 @@ export const isProductionKey =
 export const isDevelopmentKey =
   sanitizedKey.startsWith("pk_test_");
 
-const isLocalhost =
+export const isLocalhost =
   typeof window !== "undefined" &&
   Boolean(window.location?.hostname === "localhost" || window.location?.hostname === "127.0.0.1" || window.location?.hostname === "");
 
@@ -29,9 +29,11 @@ export const isKeyValid =
   (isProductionKey || isDevelopmentKey) &&
   sanitizedKey.slice(8).trim().length > 0;
 
+// Production keys (pk_live_*) are domain-locked by Clerk and fail with 400 on localhost.
 export const hasClerk =
   isKeyValid &&
-  (!isProd || isProductionKey || isLocalhost);
+  (!isProd || isProductionKey || isLocalhost) &&
+  !(isLocalhost && isProductionKey);
 
 export const CLERK_PUBLISHABLE_KEY =
   hasClerk ? sanitizedKey : "";

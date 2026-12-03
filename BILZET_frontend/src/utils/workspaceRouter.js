@@ -13,14 +13,35 @@
 export function getWorkspaceRedirectPath(user) {
   if (!user) return "/sign-in";
 
+  const platformRole = String(user.platformRole || "").toUpperCase();
+  if (platformRole === "SUPER_ADMIN" || Boolean(user.isSuperAdmin)) {
+    try {
+      if (
+        typeof window !== "undefined" &&
+        localStorage.getItem("bilzet_active_workspace") === "BUSINESS_OWNER" &&
+        (user.businessId || user.isOwner)
+      ) {
+        return "/dashboard";
+      }
+    } catch (_) {}
+    return "/admin";
+  }
+
   const role = String(user.role || "").toUpperCase();
+  const hasApprovedCa = Boolean(
+    user.hasApprovedCaProfile || user.caProfile?.status === "APPROVED"
+  );
+
+  if (hasApprovedCa && (role === "NONE" || role === "UNASSIGNED" || role === "" || role === "CA")) {
+    return "/ca-portal";
+  }
 
   // 1. Users with no role or no business yet → send to team invitation redemption
   if (
     role === "NONE" ||
     role === "UNASSIGNED" ||
     role === "" ||
-    (!user.businessId && !user.isOwner && !user.isSuperAdmin && role !== "CA" && role !== "ACCOUNTANT")
+    (!user.businessId && !user.isOwner && !user.isSuperAdmin && role !== "CA" && role !== "ACCOUNTANT" && !hasApprovedCa)
   ) {
     return "/join-team";
   }
@@ -42,9 +63,11 @@ export function getWorkspaceRedirectPath(user) {
     case "WAREHOUSE_STAFF":
       return "/staff-dashboard";
 
+    case "SUPER_ADMIN":
+      return "/admin";
+
     case "MANAGER":
     case "ADMIN":
-    case "SUPER_ADMIN":
     case "OWNER":
       return "/dashboard";
 

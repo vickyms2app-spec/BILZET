@@ -107,12 +107,20 @@ export const switchStore = asyncHandler(async (req, res) => {
     throw ApiError.forbidden('You are not authorized to access this store.');
   }
 
-  const effectiveRole = targetStore.ownerId === userId ? 'ADMIN' : (activeMember?.role || req.user.role || 'STAFF');
+  const isPlatformSuperAdmin = req.user.role === 'SUPER_ADMIN' || Boolean(req.user.isSuperAdmin);
+  const effectiveRole = isPlatformSuperAdmin
+    ? 'SUPER_ADMIN'
+    : targetStore.ownerId === userId
+    ? 'ADMIN'
+    : (activeMember?.role || req.user.role || 'STAFF');
 
-  // Update user's active businessId and role in database
+  // Update user's active businessId in database (never downgrade SUPER_ADMIN platform role)
   await prisma.user.update({
     where: { id: userId },
-    data: { businessId: targetStore.id, role: effectiveRole },
+    data: {
+      businessId: targetStore.id,
+      ...(isPlatformSuperAdmin ? {} : { role: effectiveRole }),
+    },
   }).catch(() => {});
 
   // Generate fresh token with updated businessId and role
@@ -474,13 +482,17 @@ export const registerShop = asyncHandler(async (req, res) => {
     }
   } catch (_) {}
 
-  // 7. Generate fresh JWT token with updated businessId and ADMIN role
+  const isPlatformSuperAdmin = req.user.role === 'SUPER_ADMIN' || Boolean(req.user.isSuperAdmin);
+  const effectiveRole = isPlatformSuperAdmin ? 'SUPER_ADMIN' : 'ADMIN';
+
+  // 7. Generate fresh JWT token with updated businessId and preserved platform role
   const tokenPayload = {
     id: userId,
     email: req.user.email,
-    role: 'ADMIN',
+    role: effectiveRole,
     businessId: newBusiness.id,
     isOwner: true,
+    isSuperAdmin: isPlatformSuperAdmin,
   };
 
   const newToken = jwt.sign(tokenPayload, env.JWT_SECRET, {
@@ -508,12 +520,13 @@ export const registerShop = asyncHandler(async (req, res) => {
     user: {
       ...req.user,
       name: ownerName || req.user.name,
-      role: 'ADMIN',
+      role: effectiveRole,
       businessId: newBusiness.id,
       isOwner: true,
+      isSuperAdmin: isPlatformSuperAdmin,
     },
     onboardingStatus: 'COMPLETED',
-    destination: '/dashboard',
+    destination: isPlatformSuperAdmin ? '/admin' : '/dashboard',
   }, 'Shop registered successfully! Welcome to BILZET.');
 });
 
@@ -534,8 +547,9 @@ export const getOnboardingStatus = asyncHandler(async (req, res) => {
   if (user.role === 'SUPER_ADMIN' || user.isSuperAdmin) {
     return sendResponse(res, 200, {
       onboardingStatus: 'COMPLETED',
-      destination: '/dashboard',
+      destination: '/admin',
       role: 'SUPER_ADMIN',
+      isSuperAdmin: true,
       canRegisterShop: true,
       hasPendingInvitations: false,
       memberships: [],

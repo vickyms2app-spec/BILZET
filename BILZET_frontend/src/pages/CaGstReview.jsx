@@ -628,7 +628,7 @@ export default function CaGstReview({
             onClick={() => setActiveTab("sales")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "sales"
-                ? "bg-[var(--ink)] text-[var(--brand-green-hover)] bg-white"
+                ? "bg-[var(--ink)] text-white bg-white"
                 : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
@@ -640,7 +640,7 @@ export default function CaGstReview({
             onClick={() => setActiveTab("purchases")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "purchases"
-                ? "bg-[var(--ink)] text-[var(--brand-green-hover)] bg-white"
+                ? "bg-[var(--ink)] text-white bg-white"
                 : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
@@ -652,7 +652,7 @@ export default function CaGstReview({
             onClick={() => setActiveTab("reconciliation")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "reconciliation"
-                ? "bg-[var(--ink)] text-[var(--brand-green-hover)] bg-white"
+                ? "bg-[var(--ink)] text-white bg-white"
                 : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >

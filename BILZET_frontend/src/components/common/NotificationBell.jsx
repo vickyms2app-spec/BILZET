@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Bell,
@@ -33,7 +33,7 @@ export default function NotificationBell({ theme = "light" }) {
     window.addEventListener("bilzet:open-notifications", handleOpen);
     return () => window.removeEventListener("bilzet:open-notifications", handleOpen);
   }, []);
-  const [activeTab, setActiveTab] = useState("all"); // 'all' | 'invitations'
+  const [activeTab, setActiveTab] = useState("all"); // 'all' | 'applications' | 'invitations' | 'support' | 'payments'
   const [notifications, setNotifications] = useState([]);
   const [invitations, setInvitations] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -96,7 +96,10 @@ export default function NotificationBell({ theme = "light" }) {
         type === "CA_INVITATION_CREATED" ||
         type === "NOTIFICATION_RECEIVED" ||
         type === "ROLE_ASSIGNED" ||
-        type === "CA_INVITATION_ACCEPTED"
+        type === "CA_INVITATION_ACCEPTED" ||
+        type === "DEALER_APPLICATION" ||
+        type === "APPLICATION_SUBMITTED" ||
+        type === "ECOSYSTEM_UPDATE"
       ) {
         fetchNotificationData();
       }
@@ -236,6 +239,33 @@ export default function NotificationBell({ theme = "light" }) {
 
   const pendingInvitesCount = invitations.length;
 
+  const getNotificationCategory = (n) => {
+    const t = String(n?.type || "").toUpperCase();
+    if (
+      t.includes("APPLICATION") ||
+      t === "DEALER_STATUS" ||
+      t === "CA_STATUS" ||
+      t === "BUSINESS_STATUS"
+    ) {
+      return "applications";
+    }
+    if (t.includes("SUPPORT")) return "support";
+    if (t.includes("PAYOUT") || t.includes("PAYMENT") || t.includes("SUBSCRIPTION") || t.includes("REFERRAL")) {
+      return "payments";
+    }
+    if (t.includes("INVITATION")) return "invitations";
+    return "all";
+  };
+
+  const filteredNotifications =
+    activeTab === "all"
+      ? notifications
+      : notifications.filter((n) => getNotificationCategory(n) === activeTab);
+
+  const unreadAppsCount = notifications.filter(
+    (n) => !n.isRead && getNotificationCategory(n) === "applications"
+  ).length;
+
   return (
     <div className="relative" ref={panelRef}>
       {/* Bell Trigger Button */}
@@ -249,7 +279,12 @@ export default function NotificationBell({ theme = "light" }) {
       >
         <Bell size={16} />
         {unreadCount > 0 && (
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--ink)] ring-2 ring-[var(--surface)]" />
+          <span
+            data-testid="notification-unread-badge"
+            className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--ink)] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[var(--surface)]"
+          >
+            {unreadCount > 99 ? "99+" : unreadCount}
+          </span>
         )}
       </button>
 
@@ -301,34 +336,32 @@ export default function NotificationBell({ theme = "light" }) {
             )}
 
             {/* Filter Tabs */}
-            <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-[var(--border)]">
-              <button
-                type="button"
-                onClick={() => setActiveTab("all")}
-                className={`flex-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition ${
-                  activeTab === "all"
-                    ? "bg-white text-[var(--text-heading)] border border-[var(--border)]"
-                    : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)] hover:bg-[var(--canvas)]"
-                }`}
-              >
-                All Activity
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("invitations")}
-                className={`flex-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1.5 ${
-                  activeTab === "invitations"
-                    ? "bg-white text-[var(--text-heading)] border border-[var(--border)]"
-                    : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)] hover:bg-[var(--canvas)]"
-                }`}
-              >
-                <span>Invitations</span>
-                {pendingInvitesCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)]">
-                    {pendingInvitesCount}
-                  </span>
-                )}
-              </button>
+            <div className="flex items-center gap-1 mt-3 pt-2 border-t border-[var(--border)] overflow-x-auto">
+              {[
+                { key: "all", label: "All Activity" },
+                { key: "applications", label: "Applications", count: unreadAppsCount },
+                { key: "invitations", label: "Invitations", count: pendingInvitesCount },
+                { key: "support", label: "Support" },
+                { key: "payments", label: "Payments" },
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`py-1 px-2 rounded-lg text-[10px] font-semibold transition whitespace-nowrap flex items-center justify-center gap-1 cursor-pointer ${
+                    activeTab === tab.key
+                      ? "bg-white text-[var(--text-heading)] border border-[var(--border)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  {tab.count > 0 && (
+                    <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)]">
+                      {tab.count}
+                    </span>
+                  )}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -395,7 +428,7 @@ export default function NotificationBell({ theme = "light" }) {
                         type="button"
                         onClick={() => handleAcceptInvite(inv)}
                         disabled={actionLoadingId === inv.id}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                       >
                         {actionLoadingId === inv.id ? (
                           <RefreshCw size={13} className="animate-spin" />
@@ -417,15 +450,15 @@ export default function NotificationBell({ theme = "light" }) {
                 ))
               )
             ) : (
-              // All Activity Tab
-              notifications.length === 0 ? (
+              // All Activity / Applications / Support / Payments Tab
+              filteredNotifications.length === 0 ? (
                 <div className="py-8 text-center text-xs text-[var(--text-muted)]">
                   <CheckCircle2 size={24} className="mx-auto text-[var(--text-secondary)] mb-1.5 opacity-80" />
                   <p className="font-semibold text-[var(--text-secondary)]">All caught up</p>
                   <p className="text-[11px] text-[var(--text-muted)] mt-0.5">No unread notifications</p>
                 </div>
               ) : (
-                notifications.map((n) => (
+                filteredNotifications.map((n) => (
                   <div
                     key={n.id}
                     onClick={() => handleNotificationClick(n)}
@@ -445,7 +478,7 @@ export default function NotificationBell({ theme = "light" }) {
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-1">
                         <p className={`text-xs ${!n.isRead ? "font-bold text-[var(--text-heading)]" : "font-medium text-[var(--text-secondary)]"}`}>
                           {n.title}
                         </p>
@@ -454,11 +487,35 @@ export default function NotificationBell({ theme = "light" }) {
                         )}
                       </div>
                       <p className="text-[11px] text-[var(--text-secondary)] leading-snug mt-0.5">{n.message}</p>
-                      <span className="text-[10px] text-[var(--text-muted)] mt-1 block font-mono">
-                        {new Date(n.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                      </span>
+                      {(n.data?.dealerName || n.data?.applicantEmail || n.data?.applicationRef) && (
+                        <div className="mt-1.5 p-1.5 rounded bg-[var(--canvas)] border border-[var(--border)] text-[10px] text-[var(--text-secondary)] space-y-0.5">
+                          {n.data?.dealerName && (
+                            <p className="font-semibold text-[var(--text-heading)]">
+                              {n.data.dealerName}
+                              {n.data?.dealerCategory ? ` · ${n.data.dealerCategory === "HARDWARE_STORE_OWNER" ? "Hardware Store Owner" : "Retail Store Owner"}` : ""}
+                            </p>
+                          )}
+                          {n.data?.applicantEmail && <p>Applicant: {n.data.applicantEmail}</p>}
+                          {(n.data?.applicationRef || n.data?.status) && (
+                            <p className="font-mono">
+                              {n.data?.applicationRef ? `Ref: ${n.data.applicationRef}` : ""}
+                              {n.data?.applicationRef && n.data?.status ? " · " : ""}
+                              {n.data?.status ? `Status: ${n.data.status}` : ""}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                      <div className="mt-1 flex items-center justify-between gap-2">
+                        <span className="text-[10px] text-[var(--text-muted)] font-mono">
+                          {new Date(n.createdAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+                        </span>
+                        {n.data?.link && (
+                          <span className="text-[10px] font-semibold text-[var(--text-heading)] inline-flex items-center gap-0.5">
+                            {n.data?.actionLabel || "Open"} <ArrowUpRight size={11} />
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    <ArrowUpRight size={13} className="text-[var(--text-muted)] shrink-0 mt-1" />
                   </div>
                 ))
               )

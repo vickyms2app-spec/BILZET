@@ -41,6 +41,8 @@ import scannerRoutes from './routes/scanner.routes.mjs';
 import caReferralRoutes from './routes/caReferral.routes.mjs';
 import quotationRoutes from './routes/quotation.routes.mjs';
 import whatsappRoutes from './routes/whatsapp.routes.mjs';
+import ecosystemRoutes from './routes/ecosystem.routes.mjs';
+import supportRoutes from './routes/support.routes.mjs';
 
 // Error middlewares
 import { notFoundHandler } from './middleware/notFound.middleware.mjs';
@@ -342,6 +344,8 @@ app.use('/api/v1/super-admin', superAdminRoutes);
 app.use(['/api/v1/realtime', '/api/v1/events'], realtimeRoutes);
 app.use(['/api/v1/scanner', '/api/scanner'], scannerRoutes);
 app.use('/api/v1/whatsapp', whatsappRoutes);
+app.use('/api/v1/ecosystem', ecosystemRoutes);
+app.use('/api/v1/support', supportRoutes);
 
 
 // Fallback 404 Handler

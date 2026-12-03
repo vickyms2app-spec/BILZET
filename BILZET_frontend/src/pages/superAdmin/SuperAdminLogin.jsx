@@ -102,10 +102,10 @@ export default function SuperAdminLogin() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-[#111111] placeholder-[#D1E7DC] text-sm focus:outline-none focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition"
+                className="w-full px-4 py-3 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-[#111111] placeholder-[var(--text-muted)] text-sm focus:outline-none focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition"
                 placeholder="vickyms2app@gmail.com"
               />
-              <p className="text-[11px] text-[#D1E7DC]">
+              <p className="text-[11px] text-[var(--text-secondary)]">
                 Contact number not required for super admin.
               </p>
             </div>
@@ -121,13 +121,13 @@ export default function SuperAdminLogin() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-[#111111] placeholder-[#D1E7DC] text-sm focus:outline-none focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition pr-11"
+                  className="w-full px-4 py-3 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-[#111111] placeholder-[var(--text-muted)] text-sm focus:outline-none focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition pr-11"
                   placeholder="Enter master password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPwd(!showPwd)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#D1E7DC] hover:text-[#111111] transition"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] hover:text-[#111111] transition"
                 >
                   {showPwd ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -167,7 +167,7 @@ export default function SuperAdminLogin() {
       </div>
 
       {/* Footer */}
-      <div className="text-center text-xs text-[#D1E7DC] z-10">
+      <div className="text-center text-xs text-[var(--text-secondary)] z-10">
         BILZET Multi-Tenant Infrastructure · Platform Super Admin Operations
       </div>
     </div>

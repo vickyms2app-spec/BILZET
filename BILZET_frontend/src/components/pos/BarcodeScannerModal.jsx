@@ -460,8 +460,8 @@ export default function BarcodeScannerModal({
                     onClick={toggleTorch}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition backdrop-blur-md cursor-pointer ${
                       torchOn
-                        ? "bg-[var(--ink)] text-[var(--brand-green-hover)] border border-[var(--ink)]"
-                        : "bg-[var(--light-green)] border border-[var(--light-green-border)]/60 text-[var(--brand-green-text)] border border-white/20 hover:bg-[var(--ink)]/80"
+                        ? "bg-[var(--ink)] text-white border border-[var(--ink)]"
+                        : "bg-[var(--light-green)] border border-[var(--light-green-border)]/60 text-[var(--brand-green-text)] border border-white/20 hover:bg-[var(--light-green-hover)]/80"
                     }`}
                     title={torchOn ? "Turn Flashlight OFF" : "Turn Flashlight ON"}
                   >
@@ -482,7 +482,7 @@ export default function BarcodeScannerModal({
                         onClick={() => applyZoom(lvl)}
                         className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold transition cursor-pointer ${
                           zoomLevel === lvl
-                            ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
+                            ? "bg-[var(--ink)] text-white"
                             : "text-white/80 hover:text-white"
                         }`}
                       >
@@ -512,7 +512,7 @@ export default function BarcodeScannerModal({
               scanStatus.type === "success"
                 ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] bg-[var(--ink)]/30"
                 : scanStatus.type === "warning"
-                ? "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+                ? "bg-[var(--surface)] text-[var(--text-heading)]"
                 : "bg-[var(--surface)] text-[var(--text-heading)] border-[#111111]/30"
             }`}
           >
@@ -541,7 +541,7 @@ export default function BarcodeScannerModal({
               <button
                 type="button"
                 onClick={() => onRegisterNewProduct(scanStatus.barcode)}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] text-xs font-bold transition cursor-pointer active:scale-95"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-bold transition cursor-pointer active:scale-95"
               >
                 <PackagePlus size={13} className="text-[var(--text-heading)]" />
                 <span>+ Register New Product</span>

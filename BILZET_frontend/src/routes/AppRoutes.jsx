@@ -76,6 +76,8 @@ import Support from "../pages/Support";
 import Onboarding from "../pages/Onboarding";
 import RegisterShop from "../pages/RegisterShop";
 import JoinTeam from "../pages/JoinTeam";
+import EcosystemHub from "../pages/EcosystemHub";
+import DealerConnect from "../pages/DealerConnect";
 import MobileScanner from "../pages/MobileScanner";
 import { ClerkSsoCallback } from "../components/auth/ClerkAuth";
 import { isAdminEmail, isAdminUser, isSuperAdminUser } from "../utils/security";
@@ -124,6 +126,7 @@ import SalesOperations from "../pages/SalesOperations";
 import StaffDashboard from "../pages/StaffDashboard";
 
 import SuperAdminRoute from "../pages/superAdmin/SuperAdminRoute";
+import SuperAdminWorkspace from "../pages/superAdmin/SuperAdminWorkspace";
 import SuperAdminLogin from "../pages/superAdmin/SuperAdminLogin";
 import SuperAdminLayout from "../pages/superAdmin/SuperAdminLayout";
 import SuperAdminDashboard from "../pages/superAdmin/SuperAdminDashboard";
@@ -196,13 +199,20 @@ function ClerkProtectedWrapper({ children, roles, permission, minPlan, featureKe
   }
 
   const userRole = String(user.role || "").toUpperCase();
+  const hasApprovedCa = Boolean(
+    user.hasApprovedCaProfile ||
+    user.caProfile?.status === "APPROVED" ||
+    userRole === "CA" ||
+    userRole === "ACCOUNTANT"
+  );
   const isOwner = Boolean(user.isOwner) || userRole === "ADMIN" || userRole === "OWNER" || userRole === "SUPER_ADMIN" || isAdminUser(user);
 
   // Strict RBAC: Unassigned users or non-owner members without a business store cannot access protected workspaces
   const isUnassignedMember =
-    userRole === "NONE" ||
-    userRole === "UNASSIGNED" ||
-    (!user.businessId && !isOwner && !user.isSuperAdmin && userRole !== "CA" && userRole !== "ACCOUNTANT");
+    !hasApprovedCa &&
+    (userRole === "NONE" ||
+      userRole === "UNASSIGNED" ||
+      (!user.businessId && !isOwner && !user.isSuperAdmin));
 
   if (isUnassignedMember) {
     if (currentPath !== "/join-team") {
@@ -215,6 +225,7 @@ function ClerkProtectedWrapper({ children, roles, permission, minPlan, featureKe
   const isAuthorizedRole =
     !normalizedRoles ||
     normalizedRoles.includes(userRole) ||
+    (hasApprovedCa && normalizedRoles.includes("CA")) ||
     isOwner ||
     (currentPath === "/dashboard" && hasPermission("reports.view"));
 
@@ -279,13 +290,20 @@ function StandardProtectedWrapper({ children, roles, permission, minPlan, featur
   if (!user) return <Navigate to="/sign-in" replace />;
 
   const userRole = String(user.role || "").toUpperCase();
+  const hasApprovedCa = Boolean(
+    user.hasApprovedCaProfile ||
+    user.caProfile?.status === "APPROVED" ||
+    userRole === "CA" ||
+    userRole === "ACCOUNTANT"
+  );
   const isOwner = Boolean(user.isOwner) || userRole === "ADMIN" || userRole === "OWNER" || userRole === "SUPER_ADMIN" || isAdminUser(user);
 
   // Strict RBAC: Unassigned users or non-owner members without a business store cannot access protected workspaces
   const isUnassignedMember =
-    userRole === "NONE" ||
-    userRole === "UNASSIGNED" ||
-    (!user.businessId && !isOwner && !user.isSuperAdmin && userRole !== "CA" && userRole !== "ACCOUNTANT");
+    !hasApprovedCa &&
+    (userRole === "NONE" ||
+      userRole === "UNASSIGNED" ||
+      (!user.businessId && !isOwner && !user.isSuperAdmin));
 
   if (isUnassignedMember) {
     if (currentPath !== "/join-team") {
@@ -298,6 +316,7 @@ function StandardProtectedWrapper({ children, roles, permission, minPlan, featur
   const isAuthorizedRole =
     !normalizedRoles ||
     normalizedRoles.includes(userRole) ||
+    (hasApprovedCa && normalizedRoles.includes("CA")) ||
     isOwner ||
     (currentPath === "/dashboard" && hasPermission("reports.view"));
 
@@ -369,6 +388,28 @@ function RedirectToAcceptInvitation() {
 }
 
 function CaPortalGuard() {
+  const { user, loading } = useAuth();
+  if (loading) return <AuthLoadingScreen />;
+  if (!user) return <Navigate to="/sign-in" replace />;
+
+  const role = String(user.role || "").toUpperCase();
+  const isSuper = role === "SUPER_ADMIN" || Boolean(user.isSuperAdmin) || user.platformRole === "SUPER_ADMIN";
+  if (isSuper) return <CaPortal />;
+
+  if (user.caProfile?.status && user.caProfile.status !== "APPROVED") {
+    return <Navigate to="/join-team" replace />;
+  }
+
+  const isApprovedCa =
+    Boolean(user.hasApprovedCaProfile) ||
+    user.caProfile?.status === "APPROVED" ||
+    role === "CA" ||
+    role === "ACCOUNTANT";
+
+  if (!isApprovedCa) {
+    return <Navigate to="/join-team" replace />;
+  }
+
   return <CaPortal />;
 }
 
@@ -381,18 +422,28 @@ function RegisterShopGuard() {
   return <RegisterShop />;
 }
 
-function AuthenticatedOnly({ children }) {
+function ClerkAuthenticatedOnly({ children }) {
   const { user, loading } = useAuth();
   const { isLoaded: isClerkLoaded, isSignedIn } = useClerkAuth();
-  if (hasClerk && (!isClerkLoaded || loading || (isSignedIn && !user))) {
+  if (!isClerkLoaded || loading || (isSignedIn && !user)) {
     return <AuthLoadingScreen />;
   }
-  if (!hasClerk && loading) return <AuthLoadingScreen />;
   if (!user) {
     return <Navigate to="/sign-in" replace />;
   }
   return children;
 }
+
+function StandardAuthenticatedOnly({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <AuthLoadingScreen />;
+  if (!user) {
+    return <Navigate to="/sign-in" replace />;
+  }
+  return children;
+}
+
+const AuthenticatedOnly = hasClerk ? ClerkAuthenticatedOnly : StandardAuthenticatedOnly;
 
 const Protected = hasClerk ? ClerkProtectedWrapper : StandardProtectedWrapper;
 
@@ -451,6 +502,26 @@ export default function AppRoutes() {
         element={
           <AuthenticatedOnly>
             <JoinTeam />
+          </AuthenticatedOnly>
+        }
+      />
+      <Route
+        path="/ecosystem"
+        element={
+          <AuthenticatedOnly>
+            <Layout>
+              <EcosystemHub />
+            </Layout>
+          </AuthenticatedOnly>
+        }
+      />
+      <Route
+        path="/dealer-connect"
+        element={
+          <AuthenticatedOnly>
+            <Layout>
+              <DealerConnect />
+            </Layout>
           </AuthenticatedOnly>
         }
       />
@@ -891,9 +962,29 @@ export default function AppRoutes() {
         path="/admin"
         element={
           <Protected>
-            <AdminEmailGuard>
-              <Admin />
-            </AdminEmailGuard>
+            <SuperAdminRoute>
+              <SuperAdminWorkspace />
+            </SuperAdminRoute>
+          </Protected>
+        }
+      />
+      <Route
+        path="/admin/:section"
+        element={
+          <Protected>
+            <SuperAdminRoute>
+              <SuperAdminWorkspace />
+            </SuperAdminRoute>
+          </Protected>
+        }
+      />
+      <Route
+        path="/admin/:section/:subSection"
+        element={
+          <Protected>
+            <SuperAdminRoute>
+              <SuperAdminWorkspace />
+            </SuperAdminRoute>
           </Protected>
         }
       />

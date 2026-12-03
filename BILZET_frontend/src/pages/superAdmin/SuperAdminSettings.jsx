@@ -108,7 +108,7 @@ export default function SuperAdminSettings() {
               value={config.announcementText}
               onChange={(e) => setConfig({ ...config, announcementText: e.target.value })}
               placeholder="e.g. Scheduled GST compliance server maintenance tonight from 2:00 AM to 3:00 AM IST."
-              className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs text-[#111111] placeholder-[#D1E7DC] focus:outline-none focus:border-[#111111]"
+              className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs text-[#111111] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#111111]"
             />
           </div>
 
@@ -174,19 +174,19 @@ export default function SuperAdminSettings() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div className="p-3.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7]">
-            <p className="text-[11px] uppercase tracking-wider text-[#D1E7DC] font-bold">Username</p>
+            <p className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)] font-bold">Username</p>
             <p className="text-sm font-mono font-bold text-[#111111] mt-1">admin</p>
           </div>
 
           <div className="p-3.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7]">
-            <p className="text-[11px] uppercase tracking-wider text-[#D1E7DC] font-bold">Authorized Email</p>
+            <p className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)] font-bold">Authorized Email</p>
             <p className="text-sm font-mono font-bold text-[#111111] mt-1 truncate">
               Vickyms2app@gmail.com
             </p>
           </div>
 
           <div className="p-3.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7]">
-            <p className="text-[11px] uppercase tracking-wider text-[#D1E7DC] font-bold">Contact Number</p>
+            <p className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)] font-bold">Contact Number</p>
             <p className="text-xs font-semibold text-[#111111] mt-1">Not Required</p>
           </div>
         </div>

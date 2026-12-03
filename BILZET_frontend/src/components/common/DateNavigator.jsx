@@ -199,14 +199,14 @@ export default function DateNavigator({
     >
       {/* â”€â”€ Top View Mode Pills & Preset Triggers â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[var(--border)]">
-        <div className="flex items-center gap-1 p-1 bg-white border border-[var(--border)] rounded-full text-xs font-semibold text-[#D1E7DC]">
+        <div className="flex items-center gap-1 p-1 bg-white border border-[var(--border)] rounded-full text-xs font-semibold text-[var(--text-secondary)]">
           <button
             type="button"
             onClick={() => setViewMode("day")}
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "day"
                 ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                : "text-[#D1E7DC] hover:text-[#171717]"
+                : "text-[var(--text-secondary)] hover:text-[#171717]"
             }`}
           >
             Day View
@@ -217,7 +217,7 @@ export default function DateNavigator({
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "month"
                 ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                : "text-[#D1E7DC] hover:text-[#171717]"
+                : "text-[var(--text-secondary)] hover:text-[#171717]"
             }`}
           >
             Month View
@@ -228,7 +228,7 @@ export default function DateNavigator({
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "year"
                 ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                : "text-[#D1E7DC] hover:text-[#171717]"
+                : "text-[var(--text-secondary)] hover:text-[#171717]"
             }`}
           >
             Year View
@@ -239,7 +239,7 @@ export default function DateNavigator({
             className={`px-3 py-1.5 rounded-full transition ${
               viewMode === "range"
                 ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                : "text-[#D1E7DC] hover:text-[#171717]"
+                : "text-[var(--text-secondary)] hover:text-[#171717]"
             }`}
           >
             Custom Range
@@ -247,8 +247,8 @@ export default function DateNavigator({
         </div>
 
         {showPresets && (
-          <div className="flex items-center gap-1.5 overflow-x-auto text-[11px] font-semibold text-[#D1E7DC]">
-            <span className="text-[#D1E7DC] mr-1 hidden sm:inline">Presets:</span>
+          <div className="flex items-center gap-1.5 overflow-x-auto text-[11px] font-semibold text-[var(--text-secondary)]">
+            <span className="text-[var(--text-secondary)] mr-1 hidden sm:inline">Presets:</span>
             <button
               type="button"
               onClick={() => applyPreset("today")}
@@ -328,7 +328,7 @@ export default function DateNavigator({
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <label className="text-xs text-[#D1E7DC] whitespace-nowrap">Pick date:</label>
+            <label className="text-xs text-[var(--text-secondary)] whitespace-nowrap">Pick date:</label>
             <input
               type="date"
               value={currentDate.toISOString().split("T")[0]}
@@ -389,7 +389,7 @@ export default function DateNavigator({
             </button>
           </div>
 
-          <span className="text-xs text-[#D1E7DC]">
+          <span className="text-xs text-[var(--text-secondary)]">
             Total Days:{" "}
             <strong className="text-[#171717]">
               {getDaysInMonth(selectedYear, selectedMonth)} days
@@ -432,14 +432,14 @@ export default function DateNavigator({
             </button>
           </div>
 
-          <span className="text-xs text-[#D1E7DC]">12 Months · 4 Quarters</span>
+          <span className="text-xs text-[var(--text-secondary)]">12 Months · 4 Quarters</span>
         </div>
       )}
 
       {viewMode === "range" && (
         <div className="flex flex-col sm:flex-row items-center gap-3 pt-1">
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <span className="text-xs font-semibold text-[#D1E7DC]">From:</span>
+            <span className="text-xs font-semibold text-[var(--text-secondary)]">From:</span>
             <input
               type="date"
               value={customRange.start}
@@ -451,7 +451,7 @@ export default function DateNavigator({
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <span className="text-xs font-semibold text-[#D1E7DC]">To:</span>
+            <span className="text-xs font-semibold text-[var(--text-secondary)]">To:</span>
             <input
               type="date"
               value={customRange.end}

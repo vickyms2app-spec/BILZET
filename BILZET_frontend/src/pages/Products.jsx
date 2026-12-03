@@ -106,6 +106,7 @@ export default function Products() {
   const [categorySuccess, setCategorySuccess] = useState("");
   const [categoryLoading, setCategoryLoading] = useState(false);
   const [savingCategory, setSavingCategory] = useState(false);
+  const [savingProduct, setSavingProduct] = useState(false);
   const productFormRef = useRef(null);
   const categoryFormRef = useRef(null);
 
@@ -204,6 +205,7 @@ export default function Products() {
   // Product Save (Create / Edit)
   async function saveProduct(e) {
     e.preventDefault();
+    if (savingProduct) return;
     setProductErr("");
     setProductSuccess("");
     const f = new FormData(e.currentTarget);
@@ -260,6 +262,7 @@ export default function Products() {
       minimumStock: Number(f.get("minimumStock") || 5),
       isActive: true,
     };
+    setSavingProduct(true);
     try {
       const editId = editProduct?.id || editProduct?._id;
       if (editId) {
@@ -295,6 +298,8 @@ export default function Products() {
       setTimeout(() => setProductSuccess(""), 4000);
     } catch (x) {
       setProductErr(apiError(x));
+    } finally {
+      setSavingProduct(false);
     }
   }
 
@@ -509,7 +514,7 @@ export default function Products() {
           onClick={() => setActiveTab("products")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs transition border ${
             activeTab === "products"
-              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
+              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
               : "bg-white text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -526,7 +531,7 @@ export default function Products() {
           onClick={() => setActiveTab("categories")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs transition border ${
             activeTab === "categories"
-              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
+              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
               : "bg-white text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -650,7 +655,7 @@ export default function Products() {
               onClick={() => setSelectedCategory("")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${
                 selectedCategory === ""
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
+                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                   : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
               }`}
             >
@@ -670,7 +675,7 @@ export default function Products() {
                   onClick={() => setSelectedCategory(isSelected ? "" : catId)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border inline-flex items-center gap-1.5 ${
                     isSelected
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                       : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                   }`}
                 >
@@ -1043,11 +1048,12 @@ export default function Products() {
               Cancel
             </Button>
             <Button
-              type="submit"
-              form="product-form"
+              type="button"
               variant="primary"
               size="sm"
               icon={Save}
+              loading={savingProduct}
+              disabled={savingProduct}
               onClick={() => {
                 productFormRef.current?.requestSubmit?.();
               }}

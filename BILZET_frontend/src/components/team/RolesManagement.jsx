@@ -335,7 +335,7 @@ export default function RolesManagement() {
         <div
           className={`flex items-center gap-3 p-3.5 rounded-[var(--radius-control)] border text-sm font-medium ${
             feedback.type === "error"
-              ? "bg-[var(--surface)] bg-[var(--ink)] text-[var(--text-heading)]"
+              ? "bg-[var(--surface)] text-[var(--text-heading)]"
               : "bg-[var(--slate-50)] border-[var(--border)] text-[var(--text-heading)]"
           }`}
         >
@@ -370,7 +370,7 @@ export default function RolesManagement() {
           <button
             type="button"
             onClick={() => navigate("/plans?tier=PREMIUM&redirect=/roles")}
-            className="px-5 py-2.5 bg-[var(--ink)] hover:bg-[#111111] text-[var(--text-heading)] rounded-[var(--radius-control)] text-xs font-bold flex items-center gap-2 transition shrink-0 cursor-pointer"
+            className="px-5 py-2.5 bg-[var(--ink)] hover:bg-[#111111] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center gap-2 transition shrink-0 cursor-pointer"
           >
             <Crown className="w-4 h-4 text-[var(--text-heading)]" />
             Upgrade to Premium
@@ -417,7 +417,7 @@ export default function RolesManagement() {
         {roles.map((role) => (
           <div
             key={role.id || role._id}
-            className="bg-white rounded-[var(--radius-control)] border border-[var(--border)] p-5 hover: transition flex flex-col justify-between space-y-4"
+            className="bg-white rounded-[var(--radius-control)] border border-[var(--border)] p-5 transition flex flex-col justify-between space-y-4"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
@@ -844,7 +844,7 @@ export default function RolesManagement() {
                   setLockedModal(null);
                   navigate(`/plans?tier=${target}&redirect=/roles`);
                 }}
-                className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
+                className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
               >
                 <Crown className="w-4 h-4" />
                 Upgrade to Premium

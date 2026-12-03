@@ -473,8 +473,8 @@ export default function MobileScanner() {
               connectionStatus === "connected"
                 ? "bg-white text-[var(--text-heading)] border-[var(--border)]"
                 : connectionStatus === "revoked"
-                ? "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
-                : "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+                ? "bg-[var(--surface)] text-[var(--text-heading)]"
+                : "bg-[var(--surface)] text-[var(--text-heading)]"
             }`}
           >
             {connectionStatus === "connected" ? (
@@ -492,7 +492,7 @@ export default function MobileScanner() {
             className={`p-3 rounded-[var(--radius-panel)] text-xs font-semibold flex items-center justify-between gap-2 border animate-in fade-in slide-in-from-top-2 ${
               lastScanAlert.type === "success"
                 ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] bg-[var(--ink)]/30"
-                : "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+                : "bg-[var(--surface)] text-[var(--text-heading)]"
             }`}
           >
             <div className="flex items-center gap-2 truncate">
@@ -565,8 +565,8 @@ export default function MobileScanner() {
                         onClick={toggleTorch}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition backdrop-blur-md cursor-pointer ${
                           torchOn
-                            ? "bg-[var(--ink)] text-[var(--brand-green-hover)] border border-[var(--ink)]"
-                            : "bg-[var(--light-green)] border border-[var(--light-green-border)]/60 text-[var(--brand-green-text)] border border-white/20 hover:bg-[var(--ink)]/80"
+                            ? "bg-[var(--ink)] text-white border border-[var(--ink)]"
+                            : "bg-[var(--light-green)] border border-[var(--light-green-border)]/60 text-[var(--brand-green-text)] border border-white/20 hover:bg-[var(--light-green-hover)]/80"
                         }`}
                       >
                         {torchOn ? <Zap size={13} className="fill-current" /> : <ZapOff size={13} />}
@@ -585,7 +585,7 @@ export default function MobileScanner() {
                             onClick={() => applyZoom(lvl)}
                             className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold transition cursor-pointer ${
                               zoomLevel === lvl
-                                ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
+                                ? "bg-[var(--ink)] text-white"
                                 : "text-white/80 hover:text-white"
                             }`}
                           >
@@ -645,7 +645,7 @@ export default function MobileScanner() {
                 type="button"
                 onClick={startCamera}
                 disabled={connectionStatus !== "connected"}
-                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] disabled:opacity-50 text-[var(--on-ink)] font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] disabled:opacity-50 text-[var(--brand-green-text)] font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
               >
                 <Camera size={18} className="text-[var(--on-ink)]" />
                 <span>Start Scanning</span>

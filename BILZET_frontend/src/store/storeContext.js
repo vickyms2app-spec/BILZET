@@ -46,15 +46,10 @@ export const useStore = create((set, get) => ({
       });
       return { stores: list, currentStore: active };
     } catch (err) {
-      // Fallback from localStorage if offline
-      try {
-        const saved = JSON.parse(localStorage.getItem("bilzet_active_store") || "null");
-        if (saved) {
-          set({ currentStore: saved, stores: [saved], loading: false });
-          return { stores: [saved], currentStore: saved };
-        }
-      } catch (_) {}
-      set({ loading: false });
+      // Do not trust unverified cached store if backend membership check fails
+      localStorage.removeItem("bilzet_active_store_id");
+      localStorage.removeItem("bilzet_active_store");
+      set({ stores: [], currentStore: null, loading: false });
     }
   },
 
@@ -75,6 +70,9 @@ export const useStore = create((set, get) => ({
         localStorage.setItem("bilzet_active_store_id", active.id);
         localStorage.setItem("bilzet_active_store", JSON.stringify(active));
       }
+      try {
+        localStorage.removeItem("bilzet_invoice_settings");
+      } catch (_) {}
 
       // Update tokens if returned
       if (res?.token) {

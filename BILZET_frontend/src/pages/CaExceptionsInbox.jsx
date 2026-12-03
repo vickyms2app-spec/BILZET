@@ -503,7 +503,7 @@ export default function CaExceptionsInbox({
               id="sync-now-button"
               onClick={handleSyncNow}
               disabled={syncing}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] hover: transition-all disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] transition-all disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
             >
               <RefreshCw size={14} className={syncing ? "animate-spin" : ""} />
               <span>{syncing ? "Syncing..." : "Sync Now"}</span>
@@ -517,9 +517,9 @@ export default function CaExceptionsInbox({
         <div
           className={`p-3 rounded-[var(--radius-control)] border text-xs sm:text-sm font-medium flex items-center justify-between transition-all ${
             notification.type === "error"
-              ? "bg-[var(--surface)] bg-[var(--ink)] text-[var(--text-heading)]"
+              ? "bg-[var(--surface)] text-[var(--text-heading)]"
               : notification.type === "info"
-              ? "bg-[var(--slate-50)] bg-[var(--ink)]/30 text-[var(--brand-green-hover)]"
+              ? "bg-[var(--slate-50)] bg-[var(--ink)]/30 text-white"
               : "bg-[var(--slate-50)] border-[var(--border)] text-[var(--text-heading)]"
           }`}
         >
@@ -932,7 +932,7 @@ export default function CaExceptionsInbox({
                 onClick={() => setDrawerTab(t.id)}
                 className={`py-3 px-3.5 text-xs font-semibold border-b-2 transition-all ${
                   drawerTab === t.id
-                    ? "bg-[var(--ink)] text-[var(--text-heading)]"
+                    ? "bg-[var(--ink)] text-white"
                     : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                 }`}
               >

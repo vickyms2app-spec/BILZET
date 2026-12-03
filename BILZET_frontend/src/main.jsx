@@ -18,6 +18,7 @@ import {
   CLERK_SIGN_IN_FORCE_REDIRECT_URL,
   CLERK_SIGN_UP_FORCE_REDIRECT_URL,
   hasClerk,
+  isLocalhost,
   clerkDiagnostics,
 } from "./config/clerk";
 
@@ -239,6 +240,13 @@ function ClerkProviderWithRouter({ children }) {
 
 if (container) {
   const root = createRoot(container);
+  const allowLocalStandardFallback = !hasClerk && isLocalhost && clerkDiagnostics.isProductionKey;
+
+  if (allowLocalStandardFallback) {
+    console.warn(
+      "[BILZET Auth] Production Clerk key (pk_live_*) detected on localhost; running in standard auth mode. Set a pk_test_* key in BILZET_frontend/.env to test Clerk locally."
+    );
+  }
 
   root.render(
     <React.StrictMode>
@@ -248,6 +256,10 @@ if (container) {
             <ClerkProviderWithRouter>
               <App />
             </ClerkProviderWithRouter>
+          </BrowserRouter>
+        ) : allowLocalStandardFallback ? (
+          <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+            <App />
           </BrowserRouter>
         ) : (
           <ClerkConfigurationError diagnostics={clerkDiagnostics} />

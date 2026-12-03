@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   FileText,
@@ -1323,7 +1323,7 @@ export default function CaPortal() {
               realtimeStatus === "connected"
                 ? "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)] hover:bg-[var(--slate-50)]"
                 : realtimeStatus === "connecting" || realtimeStatus === "reconnecting"
-                ? "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)] animate-pulse"
+                ? "bg-[var(--surface)] text-[var(--text-heading)] animate-pulse"
                 : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
             }`}
           >
@@ -1769,7 +1769,7 @@ export default function CaPortal() {
                     icon={SlidersHorizontal}
                     loading={loadingRules}
                     onClick={handleExecuteAuditRules}
-                    className="bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] font-medium text-xs px-3.5 py-2 rounded-lg"
+                    className="bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] font-medium text-xs px-3.5 py-2 rounded-lg"
                   >
                     Execute Rules Engine
                   </Button>
@@ -1870,7 +1870,7 @@ export default function CaPortal() {
                 </div>
 
                 {/* Metric 4: Net Sales After Returns */}
-                <div className="bg-white p-3.5 rounded-[var(--radius-control)] border border-[var(--ink)]/30/80 bg-[var(--slate-50)]/20 flex flex-col justify-between hover:bg-[var(--ink)]/30 transition-colors">
+                <div className="bg-white p-3.5 rounded-[var(--radius-control)] border border-[var(--ink)]/30/80 bg-[var(--ink)] hover:bg-[var(--ink-hover)]/30 transition-colors">
                   <div className="flex items-center justify-between text-[var(--text-heading)]">
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--brand-green-hover)] truncate">Net Sales</span>
                     <Scale size={14} className="text-[var(--text-heading)] shrink-0" />
@@ -2882,9 +2882,9 @@ export default function CaPortal() {
               {/* Status Summary Pills */}
               <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center text-xs">
                 {[
-                  { label: "Pending", count: tasksCounts.PENDING || 0, bg: "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]" },
+                  { label: "Pending", count: tasksCounts.PENDING || 0, bg: "bg-[var(--surface)] text-[var(--text-heading)]" },
                   { label: "In Review", count: tasksCounts.IN_REVIEW || 0, bg: "bg-[var(--slate-50)] text-[var(--brand-green-hover)] bg-[var(--ink)]/30" },
-                  { label: "Flagged", count: tasksCounts.FLAGGED || 0, bg: "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]" },
+                  { label: "Flagged", count: tasksCounts.FLAGGED || 0, bg: "bg-[var(--surface)] text-[var(--text-heading)]" },
                   { label: "Correction Req", count: tasksCounts.CORRECTION_REQUESTED || 0, bg: "bg-[var(--canvas)] text-[var(--text-heading)] border-[var(--border)]" },
                   { label: "Resolved", count: tasksCounts.RESOLVED || 0, bg: "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)]" },
                   { label: "Completed", count: tasksCounts.COMPLETED || 0, bg: "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)]" },
@@ -3350,7 +3350,7 @@ export default function CaPortal() {
                                 size="sm"
                                 icon={Check}
                                 onClick={() => handleApproveCorrection(d.id)}
-                                className="bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] bg-[var(--ink)] text-[var(--brand-green-text)]"
+                                className="bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)]"
                               >
                                 Approve &amp; Apply
                               </Button>
@@ -3359,7 +3359,7 @@ export default function CaPortal() {
                                 size="sm"
                                 icon={X}
                                 onClick={() => handleRejectCorrection(d.id)}
-                                className="text-[var(--text-heading)] bg-[var(--ink)] hover:bg-[var(--surface)]"
+                                className="text-[var(--text-heading)] hover:bg-[var(--surface)]"
                               >
                                 Reject
                               </Button>
@@ -3637,7 +3637,7 @@ export default function CaPortal() {
                                 <div className="flex items-center justify-center gap-1">
                                   <button
                                     onClick={() => handleUpdateBankMatch(row.id, "CONFIRM")}
-                                    className="px-2 py-1 rounded-md bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-[10px] font-bold hover:bg-[var(--ink)] transition"
+                                    className="px-2 py-1 rounded-md bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-[10px] font-bold hover:bg-[var(--light-green-hover)] transition"
                                   >
                                     Confirm
                                   </button>
@@ -4136,7 +4136,7 @@ export default function CaPortal() {
                                   {col.id === "READY_FOR_APPROVAL" && (
                                     <button
                                       onClick={() => handleUpdateTaskStatus(task.id, "COMPLETED")}
-                                      className="px-2 py-0.5 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-bold text-[10px] hover:bg-[var(--ink)]"
+                                      className="px-2 py-0.5 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-bold text-[10px] hover:bg-[var(--light-green-hover)]"
                                     >
                                       Approve ✓
                                     </button>
@@ -4186,7 +4186,7 @@ export default function CaPortal() {
                     daysLeft: "3 days remaining",
                     status: "URGENT",
                     form: "Form GSTR-1",
-                    color: "bg-[var(--ink)] bg-[var(--surface)] text-[var(--text-heading)]",
+                    color: " bg-[var(--surface)] text-[var(--text-heading)]",
                   },
                   {
                     title: "GSTR-3B Monthly Return",
@@ -4195,7 +4195,7 @@ export default function CaPortal() {
                     daysLeft: "12 days remaining",
                     status: "UPCOMING",
                     form: "Form GSTR-3B",
-                    color: "bg-[var(--ink)]/30 bg-[var(--slate-50)]/30 text-[var(--brand-green-hover)]",
+                    color: "bg-[var(--ink)]/30 bg-[var(--slate-50)]/30 text-white",
                   },
                   {
                     title: "Tax Audit U/S 44AB",

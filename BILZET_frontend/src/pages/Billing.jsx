@@ -1565,7 +1565,7 @@ export default function Billing() {
                 id="doc-type-invoice-btn"
                 onClick={() => handleSwitchDocumentType("invoice")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${documentType === "invoice"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
+                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                   }`}
               >
@@ -1577,7 +1577,7 @@ export default function Billing() {
                 id="doc-type-quotation-btn"
                 onClick={() => handleSwitchDocumentType("quotation")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${documentType === "quotation"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
+                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                   }`}
               >
@@ -1786,7 +1786,7 @@ export default function Billing() {
                       onFocus={() => {
                         if (availableCustomers.length > 0) setShowCustDropdown(true);
                       }}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[#D1E7DC]/60"
+                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[var(--text-muted)]/60"
                     />
 
                     {/* Autocomplete Dropdown */}
@@ -1836,7 +1836,7 @@ export default function Billing() {
                     placeholder="e.g. 9876543210"
                     value={mobileNumber}
                     onChange={(e) => setMobileNumber(e.target.value)}
-                    className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[#D1E7DC]/60"
+                    className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[var(--text-muted)]/60"
                   />
                 </div>
 
@@ -1966,7 +1966,7 @@ export default function Billing() {
                       onFocus={() => {
                         if (productSearchQuery.trim()) setShowProductSearchResults(true);
                       }}
-                      className="w-full h-10 pl-9 pr-16 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[#D1E7DC]/60"
+                      className="w-full h-10 pl-9 pr-16 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[var(--text-muted)]/60"
                     />
                     <div className="absolute right-2 flex items-center gap-1">
                       {productSearchQuery && (
@@ -2046,7 +2046,7 @@ export default function Billing() {
                     type="button"
                     onClick={() => setTaxInclusive(true)}
                     className={`h-8 px-3 rounded-lg font-medium transition cursor-pointer text-xs ${taxInclusive
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] font-semibold"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold"
                       : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                       }`}
                     title="Unit rate already includes GST (MRP)"
@@ -2057,7 +2057,7 @@ export default function Billing() {
                     type="button"
                     onClick={() => setTaxInclusive(false)}
                     className={`h-8 px-3 rounded-lg font-medium transition cursor-pointer text-xs ${!taxInclusive
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] font-semibold"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold"
                       : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                       }`}
                     title="Tax calculated on top of unit rate"
@@ -2082,7 +2082,7 @@ export default function Billing() {
               {/* 2. Product Table or Empty State */}
               {items.length === 0 ? (
                 <div className="py-12 px-4 text-center border border-dashed border-[var(--border)] rounded-[var(--radius-panel)] bg-[var(--canvas)] space-y-3">
-                  <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--ink)] border border-[var(--ink)] text-[var(--text-heading)] flex items-center justify-center mx-auto">
+                  <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--ink)] border border-[var(--ink)] text-white flex items-center justify-center mx-auto">
                     <ShoppingBag size={20} />
                   </div>
                   <div>
@@ -2157,7 +2157,7 @@ export default function Billing() {
                             className="text-[#16A36A] hover:bg-[#EAF7F0]/60 transition"
                           >
                             {/* 1. # */}
-                            <td className="py-2.5 px-2 text-center text-[#D1E7DC] font-mono text-[11px]">
+                            <td className="py-2.5 px-2 text-center text-[var(--text-secondary)] font-mono text-[11px]">
                               {idx + 1}
                             </td>
 
@@ -2178,7 +2178,7 @@ export default function Billing() {
                                   >
                                     {item.name}
                                   </p>
-                                  <div className="flex items-center gap-1.5 text-[10px] text-[#D1E7DC] font-mono">
+                                  <div className="flex items-center gap-1.5 text-[10px] text-[var(--text-secondary)] font-mono">
                                     <span>{item.sku || item.code || `PRD-${idx + 1}`}</span>
                                     {isLowStock && (
                                       <span className="text-[#111111] font-medium bg-[#EAF7F0] px-1 rounded text-[9px]">
@@ -2201,7 +2201,7 @@ export default function Billing() {
                                   updated[idx].hsn = e.target.value;
                                   setItems(updated);
                                 }}
-                                className="w-16 h-7 text-center font-mono text-[11px] border border-[var(--border)] rounded-lg outline-none focus:border-[var(--ink)] bg-white text-[var(--text-heading)] placeholder-[#D1E7DC]/60"
+                                className="w-16 h-7 text-center font-mono text-[11px] border border-[var(--border)] rounded-lg outline-none focus:border-[var(--ink)] bg-white text-[var(--text-heading)] placeholder-[var(--text-muted)]/60"
                               />
                             </td>
 
@@ -2376,7 +2376,7 @@ export default function Billing() {
                               <button
                                 type="button"
                                 onClick={() => handleRemoveItem(idx)}
-                                className="w-7 h-7 flex items-center justify-center text-[#D1E7DC] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-lg transition cursor-pointer mx-auto"
+                                className="w-7 h-7 flex items-center justify-center text-[var(--text-secondary)] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-lg transition cursor-pointer mx-auto"
                                 title="Remove item"
                               >
                                 <Trash2 size={13} />
@@ -2461,7 +2461,7 @@ export default function Billing() {
                     )}
 
                     {/* Highlighted Grand Total Row with Keel dark surface and mint neon amount */}
-                    <div className="flex items-center justify-between p-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] font-bold mt-1">
+                    <div className="flex items-center justify-between p-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-bold mt-1">
                       <span className="text-xs uppercase tracking-wide">
                         Grand Total
                       </span>
@@ -2587,7 +2587,7 @@ export default function Billing() {
                     type="button"
                     onClick={() => handleQuickPayment("Cash", "Paid")}
                     className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer border ${paymentMode === "Cash" && paymentStatus === "Paid"
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] bg-[var(--ink)]"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                       : "bg-white text-[var(--text-heading)] border-[var(--border)] hover:bg-[var(--canvas)]"
                       }`}
                   >
@@ -2598,7 +2598,7 @@ export default function Billing() {
                     type="button"
                     onClick={() => handleQuickPayment("UPI", "Paid")}
                     className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer border ${paymentMode === "UPI" && paymentStatus === "Paid"
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] bg-[var(--ink)]"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                       : "bg-white text-[var(--text-heading)] border-[var(--border)] hover:bg-[var(--canvas)]"
                       }`}
                   >
@@ -2793,7 +2793,7 @@ export default function Billing() {
                     id="save-print-quotation-btn"
                     onClick={() => handleSaveQuotation("print")}
                     disabled={savingBill || items.length === 0}
-                    className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] disabled:opacity-40 text-[var(--brand-green-text)] text-xs sm:text-[13px] font-semibold transition cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] disabled:opacity-40 text-[var(--brand-green-text)] text-xs sm:text-[13px] font-semibold transition cursor-pointer flex items-center justify-center gap-2"
                     title="Save quotation and open printable document"
                   >
                     <Printer size={15} className="text-[var(--text-heading)]" />
@@ -2885,7 +2885,7 @@ export default function Billing() {
                     type="button"
                     onClick={() => handleSaveBill(true)}
                     disabled={savingBill || items.length === 0}
-                    className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] disabled:opacity-40 text-[var(--brand-green-text)] text-xs sm:text-[13px] font-semibold transition cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] disabled:opacity-40 text-[var(--brand-green-text)] text-xs sm:text-[13px] font-semibold transition cursor-pointer flex items-center justify-center gap-2"
                     title="Save sale permanently to database and open printable Tax Invoice"
                   >
                     <Printer size={15} className="text-[var(--text-heading)]" />
@@ -3220,7 +3220,7 @@ export default function Billing() {
                           type="button"
                           onClick={() => setItemForm({ ...itemForm, taxRate: rate })}
                           className={`px-1.5 py-0.5 rounded text-[10px] font-semibold transition cursor-pointer ${Number(itemForm.taxRate) === rate
-                            ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
+                            ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                             : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
                             }`}
                         >

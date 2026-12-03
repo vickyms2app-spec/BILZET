@@ -19,7 +19,7 @@ export default function ContactUs() {
             <span>Email Support</span>
           </div>
           <p className="text-sm font-semibold text-[#171717]">contact@bilzet.com</p>
-          <p className="text-xs text-[#D1E7DC]">For billing, refunds, and technical assistance</p>
+          <p className="text-xs text-[var(--text-secondary)]">For billing, refunds, and technical assistance</p>
         </div>
 
         <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[#EAF7F0] space-y-1.5">
@@ -28,7 +28,7 @@ export default function ContactUs() {
             <span>Phone / WhatsApp</span>
           </div>
           <p className="text-sm font-semibold text-[#171717]">+91 88254 54486</p>
-          <p className="text-xs text-[#D1E7DC]">Monday – Saturday, 9:30 AM – 6:30 PM IST</p>
+          <p className="text-xs text-[var(--text-secondary)]">Monday – Saturday, 9:30 AM – 6:30 PM IST</p>
         </div>
 
         <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[#EAF7F0] space-y-1.5">
@@ -37,7 +37,7 @@ export default function ContactUs() {
             <span>Registered Business</span>
           </div>
           <p className="text-sm font-semibold text-[#171717]">Garden Greens Private Limited</p>
-          <p className="text-xs text-[#D1E7DC]">Tamil Nadu, India</p>
+          <p className="text-xs text-[var(--text-secondary)]">Tamil Nadu, India</p>
         </div>
 
         <div className="p-4 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[#EAF7F0] space-y-1.5">
@@ -46,7 +46,7 @@ export default function ContactUs() {
             <span>Response Time</span>
           </div>
           <p className="text-sm font-semibold text-[#171717]">Within 24 Business Hours</p>
-          <p className="text-xs text-[#D1E7DC]">Priority response for Pro &amp; Premium plans</p>
+          <p className="text-xs text-[var(--text-secondary)]">Priority response for Pro &amp; Premium plans</p>
         </div>
       </section>
     </LegalPageLayout>

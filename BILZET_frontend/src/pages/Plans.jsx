@@ -970,7 +970,7 @@ export default function Plans() {
                           isCurrent
                             ? "bg-[var(--canvas)] hover:bg-[#F7F8F7] text-[var(--text-heading)] border border-[var(--border)]"
                             : p.name === "Premium"
-                            ? "bg-[var(--ink)] hover:bg-[#E7EAE8] text-[var(--brand-green-hover)]"
+                            ? "bg-[var(--ink)] hover:bg-[#E7EAE8] text-white"
                             : "bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)]"
                         }`}
                       >
@@ -1198,7 +1198,7 @@ export default function Plans() {
           <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] p-6 max-w-md w-full shadow-2xl border border-[var(--border)] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[var(--ink)] flex items-center justify-center text-[var(--text-heading)]">
+                <div className="w-8 h-8 rounded-full bg-[var(--ink)] flex items-center justify-center text-white">
                   <CreditCard size={16} />
                 </div>
                 <h3 className="font-bold text-[var(--text-heading)] text-sm font-heading">

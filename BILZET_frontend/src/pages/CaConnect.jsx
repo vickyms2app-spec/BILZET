@@ -575,7 +575,7 @@ export default function CaConnect() {
               onClick={() => setShowUpgradeModal(true)}
               variant="primary"
               icon={Sparkles}
-              className="w-full sm:w-auto px-6 py-2.5 text-sm font-bold shadow-amber-500/20 bg-[var(--slate-50)] hover:bg-[var(--ink)] text-[var(--text-heading)] bg-[var(--ink)]"
+              className="w-full sm:w-auto px-6 py-2.5 text-sm font-bold shadow-amber-500/20 bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white bg-[var(--ink)]"
             >
               Upgrade to Premium
             </Button>
@@ -666,7 +666,7 @@ export default function CaConnect() {
                   disabled={upgradingPlan}
                   loading={upgradingPlan}
                   onClick={handleInstantUpgrade}
-                  className="flex-1 bg-[var(--slate-50)] hover:bg-[var(--ink)] text-[var(--text-heading)] font-bold bg-[var(--ink)]"
+                  className="flex-1 bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white font-bold bg-[var(--ink)]"
                 >
                   {upgradeSuccess ? "Plan Activated!" : "Pay ₹2,999 & Activate"}
                 </Button>
@@ -729,7 +729,7 @@ export default function CaConnect() {
           className={`p-4 rounded-[var(--radius-control)] border flex items-center justify-between gap-3 text-xs font-medium transition ${
             actionMessage.type === "success"
               ? "bg-[var(--slate-50)] border-[var(--border)] text-[var(--text-heading)]"
-              : "bg-[var(--surface)] bg-[var(--ink)] text-[var(--text-heading)]"
+              : "bg-[var(--surface)] text-[var(--text-heading)]"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -769,7 +769,7 @@ export default function CaConnect() {
           <button
             type="button"
             onClick={() => navigate("/ca-portal/dashboard")}
-            className="px-6 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#E7EAE8] text-[var(--brand-green-hover)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shrink-0"
+            className="px-6 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#E7EAE8] text-white font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shrink-0"
           >
             <span>Preview CA Workspace</span>
             <ArrowRight size={14} />

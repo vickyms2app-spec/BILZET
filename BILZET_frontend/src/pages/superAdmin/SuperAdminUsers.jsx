@@ -107,7 +107,7 @@ export default function SuperAdminUsers() {
             <Users className="text-[#111111]" />
             Users &amp; Tenant Shops Manager
           </h1>
-          <p className="text-xs text-[#D1E7DC] mt-1">
+          <p className="text-xs text-[var(--text-secondary)] mt-1">
             Manage all registered shop owners, active accounts, roles, and credential resets.
           </p>
         </div>
@@ -149,12 +149,12 @@ export default function SuperAdminUsers() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="w-full pl-10 pr-4 py-2.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs text-[#111111] placeholder-[#D1E7DC] focus:outline-none focus:border-[#111111]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs text-[#111111] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#111111]"
           />
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto">
-          <span className="text-xs font-bold text-[#D1E7DC] flex items-center gap-1.5">
+          <span className="text-xs font-bold text-[var(--text-secondary)] flex items-center gap-1.5">
             <Filter size={13} /> Status:
           </span>
           <select
@@ -197,7 +197,7 @@ export default function SuperAdminUsers() {
                 </tr>
               ) : !users.length ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-[#D1E7DC]">
+                  <td colSpan={7} className="py-12 text-center text-[var(--text-secondary)]">
                     No users matching criteria.
                   </td>
                 </tr>
@@ -223,7 +223,7 @@ export default function SuperAdminUsers() {
                               )}
                             </p>
                             <p className="text-[11px] text-[#111111] font-mono">{u.email}</p>
-                            {u.phone && <p className="text-[10px] text-[#D1E7DC]">{u.phone}</p>}
+                            {u.phone && <p className="text-[10px] text-[var(--text-secondary)]">{u.phone}</p>}
                           </div>
                         </div>
                       </td>
@@ -324,7 +324,7 @@ export default function SuperAdminUsers() {
                 <KeyRound size={16} className="text-[#111111]" />
                 Reset Password
               </h3>
-              <button onClick={() => setResetModalUser(null)} className="text-[#D1E7DC] hover:text-[#111111]">
+              <button onClick={() => setResetModalUser(null)} className="text-[var(--text-secondary)] hover:text-[#111111]">
                 <X size={18} />
               </button>
             </div>
@@ -340,7 +340,7 @@ export default function SuperAdminUsers() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Enter new password (min 6 characters)"
-                className="w-full px-4 py-3 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs text-[#111111] placeholder-[#D1E7DC] focus:outline-none focus:border-[#111111] font-mono"
+                className="w-full px-4 py-3 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs text-[#111111] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#111111] font-mono"
               />
 
               <div className="flex justify-end gap-2 pt-2">

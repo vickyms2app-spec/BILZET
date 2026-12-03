@@ -949,7 +949,7 @@ export default function Reports() {
                 onClick={() => setSelectedPreset(preset.key)}
                 className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   selectedPreset === preset.key
-                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)]"
+                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--paper)]"
                 }`}
               >
@@ -1042,7 +1042,7 @@ export default function Reports() {
                 <div
                   key={cat.id}
                   onClick={() => handleOpenCategory(cat.id)}
-                  className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6  hover: transition-all flex flex-col justify-between space-y-5 cursor-pointer group hover:border-[#111111]"
+                  className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 transition-all flex flex-col justify-between space-y-5 cursor-pointer group hover:border-[#111111]"
                 >
                   <div className="space-y-4">
                     {/* Header: Icon, Category Name, Sub-report badge */}
@@ -1151,7 +1151,7 @@ export default function Reports() {
               return (
                 <div
                   key={idx}
-                  className="bg-[var(--paper)] rounded-[var(--radius-panel)] p-5 sm:p-6 border border-[var(--border)]  hover: transition-all space-y-4 relative overflow-hidden group"
+                  className="bg-[var(--paper)] rounded-[var(--radius-panel)] p-5 sm:p-6 border border-[var(--border)] transition-all space-y-4 relative overflow-hidden group"
                 >
                   <div className="flex items-center justify-between">
                     <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[var(--radius-control)] bg-white text-[var(--ink)] flex items-center justify-center font-bold border border-[var(--border)]">
@@ -1186,7 +1186,7 @@ export default function Reports() {
                   }}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)]"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                       : "bg-white text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--canvas)] border border-[var(--border)]"
                   }`}
                 >

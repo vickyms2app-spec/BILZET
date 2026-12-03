@@ -415,7 +415,7 @@ export default function Invoices() {
               onClick={() => handleSwitchTab("invoices")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                 activeTab === "invoices"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
+                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
@@ -431,7 +431,7 @@ export default function Invoices() {
               onClick={() => handleSwitchTab("quotations")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                 activeTab === "quotations"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
+                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
@@ -830,7 +830,7 @@ export default function Invoices() {
                       </p>
                       <button
                         onClick={() => nav("/billing?type=quotation")}
-                        className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                        className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Plus size={13} strokeWidth={2.5} />
                         <span>Create Quotation</span>

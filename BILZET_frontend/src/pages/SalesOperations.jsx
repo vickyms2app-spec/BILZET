@@ -542,7 +542,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         title="Create Delivery Challan"
         subtitle="Dispatch stock for delivery, job work or demo"
         icon={Truck}
-        iconColor="text-[var(--text-heading)] bg-[var(--ink)] bg-[var(--ink)]"
+        iconColor="text-white bg-[var(--ink)] bg-[var(--ink)]"
         maxWidth="max-w-lg"
         footer={
           <>
@@ -669,7 +669,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         title="Process Sales Return"
         subtitle="Initiate return & refund against an issued invoice"
         icon={RotateCcw}
-        iconColor="text-[var(--text-heading)] bg-[var(--surface)] bg-[var(--ink)]"
+        iconColor="text-[var(--text-heading)] bg-[var(--surface)]"
         maxWidth="max-w-lg"
         footer={
           <>
@@ -748,7 +748,7 @@ export default function SalesOperations({ defaultTab = "challans" }) {
         title="Record Customer Payment-In"
         subtitle="Record payments to reduce outstanding customer balance"
         icon={CreditCard}
-        iconColor="text-[var(--text-heading)] bg-[var(--ink)] bg-[var(--ink)]"
+        iconColor="text-white bg-[var(--ink)] bg-[var(--ink)]"
         maxWidth="max-w-lg"
         footer={
           <>

@@ -474,7 +474,7 @@ export default function RegisterShop() {
   // Success Confirmation Screen
   if (registrationSuccess) {
     return (
-      <div className="min-h-screen bg-[#F7F8F7] flex items-center justify-center p-4 selection:bg-[var(--ink)] selection:text-[var(--brand-green-hover)]">
+      <div className="min-h-screen bg-[#F7F8F7] flex items-center justify-center p-4 selection:bg-[var(--ink)] selection:text-white">
         <div className="max-w-lg w-full bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-8 sm:p-10 text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
           <div className="w-16 h-16 rounded-full bg-[var(--slate-50)] border border-[var(--ink)]/30 text-[var(--brand-green-hover)] mx-auto flex items-center justify-center">
             <CheckCircle2 size={36} className="text-[var(--brand-green-hover)]" />
@@ -500,7 +500,7 @@ export default function RegisterShop() {
     INDIAN_STATES.find((s) => s.name === formData.state)?.label || `${formData.stateCode} - ${formData.state}`;
 
   return (
-    <div className="min-h-screen bg-[#F7F8F7] text-[var(--text-heading)] flex flex-col justify-between selection:bg-[var(--ink)] selection:text-[var(--brand-green-hover)] font-sans">
+    <div className="min-h-screen bg-[#F7F8F7] text-[var(--text-heading)] flex flex-col justify-between selection:bg-[var(--ink)] selection:text-white font-sans">
       {/* â”€â”€ 1. CLEAN HEADER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <header className="bg-[var(--canvas)] border-b border-[#F7F8F7] sticky top-0 z-30">
         <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
@@ -525,7 +525,7 @@ export default function RegisterShop() {
       <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 flex flex-col justify-center">
         <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden flex flex-col lg:flex-row">
           {/* â”€â”€ LEFT PROMOTIONAL PANEL (Keel Dark Contrast Bento Panel) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-          <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-8 xl:p-10 bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] border-r border-[#111111]">
+          <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-8 xl:p-10 bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] border-r border-[#111111]">
             <div className="space-y-7">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[var(--text-heading)] text-xs font-semibold">

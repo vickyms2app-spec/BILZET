@@ -397,7 +397,7 @@ export default function WhatsAppQuotationShareModal({
                   className={`p-3 rounded-[var(--radius-panel)] text-xs flex items-start gap-2.5 border ${
                     statusFeedback.type === "success"
                       ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] bg-[var(--ink)]/30"
-                      : "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+                      : "bg-[var(--surface)] text-[var(--text-heading)]"
                   }`}
                 >
                   {statusFeedback.type === "success" ? (

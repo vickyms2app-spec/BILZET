@@ -210,7 +210,7 @@ export default function Gst() {
         <div
           className={`p-4 rounded-[var(--radius-control)] border flex items-center justify-between gap-3 text-xs animate-in fade-in ${
             exportFeedback.type === "success"
-              ? "bg-[var(--slate-50)] bg-[var(--ink)]/30 text-[var(--brand-green-hover)]"
+              ? "bg-[var(--slate-50)] bg-[var(--ink)]/30 text-white"
               : "bg-[var(--surface)] border-[#111111]/30 text-[var(--text-heading)]"
           }`}
         >

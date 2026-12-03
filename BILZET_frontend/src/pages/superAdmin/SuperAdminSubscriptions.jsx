@@ -437,7 +437,7 @@ export default function SuperAdminSubscriptions() {
                 placeholder="Search by subscriber name or email…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs text-[#111111] placeholder-[#D1E7DC] focus:outline-none focus:border-[#111111]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-xs text-[#111111] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#111111]"
               />
             </div>
 
@@ -480,7 +480,7 @@ export default function SuperAdminSubscriptions() {
                     </tr>
                   ) : !filtered.length ? (
                     <tr>
-                      <td colSpan={6} className="py-12 text-center text-[#D1E7DC]">
+                      <td colSpan={6} className="py-12 text-center text-[var(--text-secondary)]">
                         No subscriptions found.
                       </td>
                     </tr>
@@ -576,7 +576,7 @@ export default function SuperAdminSubscriptions() {
                     </tr>
                   ) : !dealerOffers.length ? (
                     <tr>
-                      <td colSpan={8} className="py-12 text-center text-[#D1E7DC]">
+                      <td colSpan={8} className="py-12 text-center text-[var(--text-secondary)]">
                         No dealer promotional offers found. Click "Create Offer" to add one.
                       </td>
                     </tr>
@@ -691,7 +691,7 @@ export default function SuperAdminSubscriptions() {
                 <CreditCard size={16} className="text-[#111111]" />
                 Modify Subscription
               </h3>
-              <button onClick={() => setEditSub(null)} className="text-[#D1E7DC] hover:text-[#111111]">
+              <button onClick={() => setEditSub(null)} className="text-[var(--text-secondary)] hover:text-[#111111]">
                 <X size={18} />
               </button>
             </div>
@@ -772,7 +772,7 @@ export default function SuperAdminSubscriptions() {
               </h3>
               <button
                 onClick={() => setOfferModalOpen(false)}
-                className="text-[#D1E7DC] hover:text-[#111111] cursor-pointer"
+                className="text-[var(--text-secondary)] hover:text-[#111111] cursor-pointer"
               >
                 <X size={18} />
               </button>

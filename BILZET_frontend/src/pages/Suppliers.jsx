@@ -362,7 +362,7 @@ export default function Suppliers() {
         title="Add New Supplier"
         subtitle="Record vendor details, company name, GSTIN, and opening balances"
         icon={Truck}
-        iconColor="text-[var(--text-heading)] bg-[var(--ink)] bg-[var(--ink)]"
+        iconColor="text-white bg-[var(--ink)] bg-[var(--ink)]"
         maxWidth="max-w-lg"
         footer={
           <>

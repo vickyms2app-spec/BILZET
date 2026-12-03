@@ -865,7 +865,7 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("checklist")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "checklist"
-                ? "bg-[var(--ink)] text-[var(--brand-green-hover)] bg-white"
+                ? "bg-[var(--ink)] text-white bg-white"
                 : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
@@ -877,7 +877,7 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("working_papers")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "working_papers"
-                ? "bg-[var(--ink)] text-[var(--brand-green-hover)] bg-white"
+                ? "bg-[var(--ink)] text-white bg-white"
                 : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
@@ -889,7 +889,7 @@ export default function CaAuditWorkspace({
             onClick={() => setActiveTab("findings")}
             className={`py-3.5 px-4 text-xs font-bold border-b-2 transition flex items-center gap-2 ${
               activeTab === "findings"
-                ? "bg-[var(--ink)] text-[var(--brand-green-hover)] bg-white"
+                ? "bg-[var(--ink)] text-white bg-white"
                 : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
             }`}
           >
@@ -1280,7 +1280,7 @@ export default function CaAuditWorkspace({
                 className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-bold transition ${
                   selectedProcedure.status === "VERIFIED"
                     ? "bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--slate-50)]"
-                    : "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] hover:bg-[var(--ink)]"
+                    : "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] hover:bg-[var(--light-green-hover)]"
                 }`}
               >
                 {selectedProcedure.status === "VERIFIED" ? "Re-open Procedure" : "Mark as Verified ✓"}
@@ -1450,7 +1450,7 @@ export default function CaAuditWorkspace({
                 className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-bold transition ${
                   selectedFinding.status === "RESOLVED"
                     ? "bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--slate-50)]"
-                    : "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] hover:bg-[var(--ink)]"
+                    : "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] hover:bg-[var(--light-green-hover)]"
                 }`}
               >
                 {selectedFinding.status === "RESOLVED" ? "Reopen Finding" : "Mark Resolved ✓"}

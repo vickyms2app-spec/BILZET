@@ -214,7 +214,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("ADD")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "ADD"
-                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
+                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                     : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                 }`}
               >
@@ -227,7 +227,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("REDUCE")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "REDUCE"
-                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
+                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                     : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                 }`}
               >
@@ -240,7 +240,7 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
                 onClick={() => setMode("SET")}
                 className={`py-2 px-3 rounded-[var(--radius-control)] text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "SET"
-                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
+                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                     : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--canvas)]"
                 }`}
               >

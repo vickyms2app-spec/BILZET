@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Store,
   ChevronDown,
@@ -88,17 +88,9 @@ export default function StoreSwitcher({ variant = "header" }) {
     } catch {}
   };
 
-  const cachedStore = (() => {
-    try {
-      return JSON.parse(localStorage.getItem("bilzet_active_store") || "null");
-    } catch {
-      return null;
-    }
-  })();
-
   const hasMultipleStores = stores.length > 1;
-  const storeDisplayName = currentStore?.name || cachedStore?.name || "BILZET Store";
-  const storeDisplayAddress = currentStore?.address || cachedStore?.address || "Main Branch";
+  const storeDisplayName = currentStore?.name || "No business selected";
+  const storeDisplayAddress = currentStore?.address || (currentStore ? "Main Branch" : "Select a business");
 
   // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // VARIANT: SIDEBAR (Bottom sidebar card)
@@ -215,7 +207,7 @@ export default function StoreSwitcher({ variant = "header" }) {
   // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // VARIANT: HEADER (Top Header Bar)
   // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-  const currentGstin = currentStore?.gstin || cachedStore?.gstin || user?.gstin || "33AAAAA0000A1Z5";
+  const currentGstin = currentStore?.gstin || "";
 
   if (!isAdmin || !hasMultipleStores) {
     // Single store Admin or staff: clean subtle display with GSTIN
@@ -349,7 +341,7 @@ export default function StoreSwitcher({ variant = "header" }) {
         <div
           className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold shadow-xl border animate-in slide-in-from-bottom-5 duration-200 ${
             toast.type === "error"
-              ? "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+              ? "bg-[var(--surface)] text-[var(--text-heading)]"
               : toast.type === "success"
               ? "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)]"
               : "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] border-[var(--ink-hover)]"

@@ -25,12 +25,13 @@ export function isAdminEmail(email) {
 
 export function isSuperAdminUser(user) {
   if (!user) return false;
-  const email = user.email || user.primaryEmailAddress?.emailAddress || "";
+  const platformRole = String(user.platformRole || "").toUpperCase();
   const role = String(user.role || "").toUpperCase();
   return (
+    platformRole === "SUPER_ADMIN" ||
     role === "SUPER_ADMIN" ||
     role === "SUPERADMIN" ||
-    isAdminEmail(email)
+    Boolean(user.isSuperAdmin)
   );
 }
 

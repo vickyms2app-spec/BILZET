@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import {
   Store,
@@ -13,9 +13,15 @@ import {
   X,
   Users,
   Sparkles,
+  ShieldCheck,
+  Briefcase,
+  Clock,
+  AlertTriangle,
+  Loader2,
 } from "lucide-react";
 import { useAuth } from "../store/auth";
-import { roleInvitationApi, caInvitationApi } from "../api";
+import { roleInvitationApi, caInvitationApi, ecosystemApi } from "../api";
+import { apiError } from "../api/http";
 import { getWorkspaceRedirectPath } from "../utils/workspaceRouter";
 import Logo from "../components/common/Logo";
 
@@ -35,6 +41,90 @@ export default function JoinTeam() {
   const [actionLoadingId, setActionLoadingId] = useState(null);
   const [statusMessage, setStatusMessage] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  // Persisted Ecosystem profiles (Businesses, CA Connect, Dealer Connect)
+  const [ecosystem, setEcosystem] = useState(null);
+  const [activeApplyPanel, setActiveApplyPanel] = useState(null); // null | 'ca' | 'dealer'
+  const [ecoSubmitting, setEcoSubmitting] = useState(false);
+  const [caLaunching, setCaLaunching] = useState(false);
+  const [caLaunchError, setCaLaunchError] = useState("");
+  const [caForm, setCaForm] = useState({
+    fullName: "",
+    firmName: "",
+    icaiMembershipNo: "",
+    phone: "",
+    panNumber: "",
+    gstin: "",
+    city: "",
+    state: "",
+    experienceYears: "",
+    specialization: "GST & Direct Tax",
+  });
+  const [dealerForm, setDealerForm] = useState({
+    ownerName: "",
+    businessName: "",
+    partnerCategory: "RETAIL_STORE_OWNER",
+    phone: "",
+    city: "",
+    state: "",
+    gstin: "",
+  });
+  const [businessForm, setBusinessForm] = useState({
+    businessName: "",
+    ownerName: "",
+    phone: "",
+    businessCategory: "RETAIL",
+    address: "",
+    state: "Tamil Nadu",
+    district: "",
+    gstRegistered: false,
+    gstin: "",
+    subscriptionPlan: "FREE",
+    referringPartnerCode: searchParams.get("ref") || "",
+  });
+
+  const fetchEcosystem = useCallback(async () => {
+    try {
+      const res = await ecosystemApi.getMe();
+      setEcosystem(res);
+      if (res?.caProfile) {
+        setCaForm((prev) => ({
+          ...prev,
+          fullName: res.caProfile.fullName || prev.fullName,
+          firmName: res.caProfile.firmName || "",
+          icaiMembershipNo: res.caProfile.icaiMembershipNo || "",
+          phone: res.caProfile.phone || "",
+          panNumber: res.caProfile.panNumber || "",
+          gstin: res.caProfile.gstin || "",
+          city: res.caProfile.city || "",
+          state: res.caProfile.state || "",
+          experienceYears: String(res.caProfile.experienceYears || ""),
+          specialization: res.caProfile.specialization || "GST & Direct Tax",
+        }));
+      } else if (res?.account?.name) {
+        setCaForm((prev) => ({ ...prev, fullName: prev.fullName || res.account.name }));
+      }
+      if (res?.dealerProfile) {
+        setDealerForm((prev) => ({
+          ...prev,
+          ownerName: res.dealerProfile.ownerName || prev.ownerName,
+          businessName: res.dealerProfile.businessName || "",
+          partnerCategory: res.dealerProfile.partnerCategory || "RETAIL_STORE_OWNER",
+          phone: res.dealerProfile.phone || "",
+          city: res.dealerProfile.city || "",
+          state: res.dealerProfile.state || "",
+          gstin: res.dealerProfile.gstin || "",
+        }));
+      } else if (res?.account?.name) {
+        setDealerForm((prev) => ({ ...prev, ownerName: prev.ownerName || res.account.name }));
+      }
+      if (res?.account?.name) {
+        setBusinessForm((prev) => ({ ...prev, ownerName: prev.ownerName || res.account.name }));
+      }
+    } catch (err) {
+      console.warn("Failed to fetch ecosystem status:", err);
+    }
+  }, []);
 
   // If user already has an active business role and store, redirect automatically.
   // Exception: if there is a token in the URL, stay on this page so the user can redeem it.
@@ -66,6 +156,7 @@ export default function JoinTeam() {
 
   useEffect(() => {
     fetchInvitations();
+    fetchEcosystem();
     const interval = setInterval(fetchInvitations, 15000);
     const onFocus = () => fetchInvitations();
     const onRefresh = () => fetchInvitations();
@@ -92,7 +183,74 @@ export default function JoinTeam() {
       window.removeEventListener("bilzet:refresh-notifications", onRefresh);
       window.removeEventListener("bilzet:realtime", onRealtime);
     };
-  }, [fetchInvitations]);
+  }, [fetchInvitations, fetchEcosystem]);
+
+  const handleCaApplySubmit = async (e) => {
+    e.preventDefault();
+    if (ecoSubmitting) return;
+    setEcoSubmitting(true);
+    setStatusMessage(null);
+    try {
+      const res = await ecosystemApi.applyCa(caForm);
+      setStatusMessage({
+        type: "success",
+        text: res?.message || "CA Connect application submitted for admin approval.",
+      });
+      setActiveApplyPanel(null);
+      await fetchEcosystem();
+    } catch (err) {
+      setStatusMessage({ type: "error", text: apiError(err) });
+    } finally {
+      setEcoSubmitting(false);
+    }
+  };
+
+  const handleDealerApplySubmit = async (e) => {
+    e.preventDefault();
+    if (ecoSubmitting) return;
+    setEcoSubmitting(true);
+    setStatusMessage(null);
+    try {
+      const res = await ecosystemApi.applyDealer(dealerForm);
+      setStatusMessage({
+        type: "success",
+        text: res?.message || "Dealer Connect application submitted for admin approval.",
+      });
+      setActiveApplyPanel(null);
+      await fetchEcosystem();
+    } catch (err) {
+      setStatusMessage({ type: "error", text: apiError(err) });
+    } finally {
+      setEcoSubmitting(false);
+    }
+  };
+
+  const handleBusinessApplySubmit = async (e) => {
+    e.preventDefault();
+    if (ecoSubmitting) return;
+    setEcoSubmitting(true);
+    setStatusMessage(null);
+    try {
+      const latestApp = ecosystem?.businessApplications?.[0];
+      const payload = {
+        ...businessForm,
+        ...(latestApp && ["REJECTED", "ADDITIONAL_INFORMATION_REQUIRED"].includes(latestApp.status)
+          ? { applicationId: latestApp.id }
+          : {}),
+      };
+      const res = await ecosystemApi.applyBusiness(payload);
+      setStatusMessage({
+        type: "success",
+        text: res?.message || "Business registration submitted for Super Admin approval.",
+      });
+      setActiveApplyPanel(null);
+      await fetchEcosystem();
+    } catch (err) {
+      setStatusMessage({ type: "error", text: apiError(err) });
+    } finally {
+      setEcoSubmitting(false);
+    }
+  };
 
   const handleCopyEmail = async () => {
     const emailToCopy = user?.email || "";
@@ -109,6 +267,29 @@ export default function JoinTeam() {
   };
 
   // Accept an invitation from the list
+  const handleOpenCaDashboard = async () => {
+    if (caLaunching) return;
+    setCaLaunching(true);
+    setCaLaunchError("");
+    setStatusMessage(null);
+    try {
+      const res = await ecosystemApi.activateCaWorkspace();
+      try {
+        localStorage.setItem("bilzet_active_workspace", "CA");
+      } catch (_) {}
+      if (refreshUser) {
+        await refreshUser();
+      }
+      navigate(res?.destination || "/ca-portal");
+    } catch (err) {
+      const msg = apiError(err) || "Unable to open CA Dashboard right now. Please try again.";
+      setCaLaunchError(msg);
+      setStatusMessage({ type: "error", text: msg });
+    } finally {
+      setCaLaunching(false);
+    }
+  };
+
   const handleAcceptInvite = async (invite) => {
     const inviteId = invite.id;
     setActionLoadingId(inviteId);
@@ -273,7 +454,7 @@ export default function JoinTeam() {
 
   return (
     <div
-      className="min-h-screen text-[var(--text-heading)] bg-[#F7F8F7] flex flex-col justify-between selection:bg-[var(--ink)] selection:text-[var(--brand-green-hover)] relative font-sans"
+      className="min-h-screen text-[var(--text-heading)] bg-[#F7F8F7] flex flex-col justify-between selection:bg-[var(--ink)] selection:text-white relative font-sans"
     >
       {/* 1. Header Navigation Bar */}
       <header className="bg-[var(--canvas)] border-b border-[#F7F8F7] sticky top-0 z-30">
@@ -397,7 +578,7 @@ export default function JoinTeam() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer active:scale-95 shrink-0 self-start sm:self-center border border-[var(--brand-green)]"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer active:scale-95 shrink-0 self-start sm:self-center"
               aria-label="Copy verified account email"
             >
               {copiedEmail ? (
@@ -415,22 +596,285 @@ export default function JoinTeam() {
           </div>
         </section>
 
-        {/* 5. Main Workspace Action Cards */}
+        {/* 5. Four-Option Business Ecosystem Cards */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 items-stretch">
-          {/* CARD A — JOIN EXISTING WORKSPACE */}
-          <div
-            className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 flex flex-col justify-between transition-all hover:border-[#F7F8F7]"
-          >
+          {/* OPTION 1 — CREATE YOUR BUSINESS */}
+          <div className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 flex flex-col justify-between transition-all">
             <div>
-              <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-[var(--canvas)] text-[var(--text-heading)] border border-[#F7F8F7] flex items-center justify-center mb-5">
+              <div className="flex items-center justify-between mb-4">
+                <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--light-green)] text-[var(--brand-green-text)] border border-[var(--light-green-border)] flex items-center justify-center">
+                  <Store size={20} />
+                </div>
+                <span
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                    (ecosystem?.businesses?.length || 0) > 0
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+                      : "bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {(ecosystem?.businesses?.length || 0) > 0
+                    ? `${ecosystem.businesses.length} Active`
+                    : "New Business"}
+                </span>
+              </div>
+
+              <h2 className="text-[20px] font-bold text-[var(--text-heading)] tracking-tight font-heading">
+                Create Your Business
+              </h2>
+              <p className="text-[13px] text-[var(--text-secondary)] mt-1.5 leading-relaxed">
+                Register a new shop, configure GST, select a subscription plan, and access your Business Owner Dashboard.
+              </p>
+
+              {(ecosystem?.businesses?.length || 0) > 0 && (
+                <div className="mt-4 space-y-2">
+                  {ecosystem.businesses.slice(0, 2).map((b) => (
+                    <div
+                      key={b.id}
+                      className="p-2.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs"
+                    >
+                      <div className="font-bold text-[var(--text-heading)]">{b.name}</div>
+                      <div className="text-[11px] text-[var(--text-secondary)]">
+                        {b.category || "Retail"} · {b.gstin || "No GSTIN"} · Plan: {b.subscription?.planTier || "FREE"}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {(ecosystem?.businessApplications?.length || 0) > 0 && ecosystem.businessApplications[0].status !== "APPROVED" && (
+                <div className="mt-3 p-2.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs space-y-0.5">
+                  <div className="font-bold text-[var(--text-heading)]">
+                    Application {ecosystem.businessApplications[0].applicationRef}: {ecosystem.businessApplications[0].status}
+                  </div>
+                  {ecosystem.businessApplications[0].additionalInfoRequest && (
+                    <div className="text-[11px] text-[var(--text-heading)]">Info requested: {ecosystem.businessApplications[0].additionalInfoRequest}</div>
+                  )}
+                  {ecosystem.businessApplications[0].rejectionReason && (
+                    <div className="text-[11px] text-[#DC2626]">Reason: {ecosystem.businessApplications[0].rejectionReason}</div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="mt-6 flex flex-col gap-2">
+              {(ecosystem?.businesses?.length || 0) > 0 && (
+                <button
+                  type="button"
+                  onClick={() => navigate("/dashboard")}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-[13px] font-semibold transition cursor-pointer"
+                >
+                  <span>Open Business Dashboard</span>
+                  <ArrowRight size={14} />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setActiveApplyPanel(activeApplyPanel === "business" ? null : "business")}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
+              >
+                <Store size={15} />
+                <span>{(ecosystem?.businesses?.length || 0) > 0 ? "Apply for Another Business" : "Apply to Create Workspace"}</span>
+                <ArrowRight size={14} />
+              </button>
+              <Link
+                to="/register-shop"
+                className="text-center text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-heading)] underline"
+              >
+                Or open full Store Setup Wizard →
+              </Link>
+            </div>
+          </div>
+
+          {/* OPTION 2 — CA CONNECT */}
+          <div className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 flex flex-col justify-between transition-all">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--light-green)] text-[var(--brand-green-text)] border border-[var(--light-green-border)] flex items-center justify-center">
+                  <ShieldCheck size={20} />
+                </div>
+                <span
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                    ecosystem?.caProfile?.status === "APPROVED"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+                      : ecosystem?.caProfile?.status === "REJECTED" || ecosystem?.caProfile?.status === "SUSPENDED"
+                      ? "bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626]"
+                      : "bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {ecosystem?.caProfile ? ecosystem.caProfile.status : "Not Registered"}
+                </span>
+              </div>
+
+              <h2 className="text-[20px] font-bold text-[var(--text-heading)] tracking-tight font-heading">
+                CA Connect
+              </h2>
+              <p className="text-[13px] text-[var(--text-secondary)] mt-1.5 leading-relaxed">
+                For <strong>CA / Tax Consultants</strong>. Submit professional credentials for admin approval and manage client GST, GSTR-1, GSTR-3B &amp; audit filings.
+              </p>
+
+              {ecosystem?.caProfile && (
+                <div className="mt-4 p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs space-y-1">
+                  <div className="font-bold text-[var(--text-heading)]">{ecosystem.caProfile.firmName}</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">
+                    Reg No: {ecosystem.caProfile.icaiMembershipNo}
+                  </div>
+                  {ecosystem.caProfile.status === "REJECTED" && ecosystem.caProfile.rejectionReason && (
+                    <div className="text-[11px] text-[#DC2626] font-semibold">
+                      Rejected: {ecosystem.caProfile.rejectionReason}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="mt-6 space-y-2">
+              {ecosystem?.caProfile?.status === "APPROVED" ? (
+                <>
+                  <button
+                    type="button"
+                    disabled={caLaunching}
+                    onClick={handleOpenCaDashboard}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] disabled:opacity-60 text-white text-[13px] font-semibold transition cursor-pointer"
+                  >
+                    {caLaunching ? (
+                      <>
+                        <Loader2 size={14} className="animate-spin" />
+                        <span>Loading CA Workspace…</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Open CA Dashboard</span>
+                        <ArrowRight size={14} />
+                      </>
+                    )}
+                  </button>
+                  {caLaunchError && (
+                    <p className="text-[11px] font-semibold text-[#DC2626]">{caLaunchError}</p>
+                  )}
+                </>
+              ) : ecosystem?.caProfile?.status === "PENDING" ? (
+                <div className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-secondary)] text-[13px] font-semibold">
+                  <Clock size={14} />
+                  <span>Pending Admin Approval</span>
+                </div>
+              ) : ecosystem?.caProfile?.status === "SUSPENDED" ? (
+                <div className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-[13px] font-semibold">
+                  <AlertTriangle size={14} />
+                  <span>CA Access Suspended</span>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setActiveApplyPanel(activeApplyPanel === "ca" ? null : "ca")}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
+                >
+                  <ShieldCheck size={15} />
+                  <span>
+                    {ecosystem?.caProfile?.status === "REJECTED"
+                      ? "Resubmit CA Application"
+                      : "Register as CA / Tax Consultant"}
+                  </span>
+                  <ArrowRight size={14} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* OPTION 3 — DEALER CONNECT */}
+          <div className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 flex flex-col justify-between transition-all">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--light-green)] text-[var(--brand-green-text)] border border-[var(--light-green-border)] flex items-center justify-center">
+                  <Briefcase size={20} />
+                </div>
+                <span
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                    ecosystem?.dealerProfile?.status === "APPROVED"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+                      : ecosystem?.dealerProfile?.status === "REJECTED" || ecosystem?.dealerProfile?.status === "SUSPENDED"
+                      ? "bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626]"
+                      : "bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {ecosystem?.dealerProfile ? ecosystem.dealerProfile.status : "Not Registered"}
+                </span>
+              </div>
+
+              <h2 className="text-[20px] font-bold text-[var(--text-heading)] tracking-tight font-heading">
+                Dealer Connect
+              </h2>
+              <p className="text-[13px] text-[var(--text-secondary)] mt-1.5 leading-relaxed">
+                For <strong>Retail Store Owners</strong> &amp; <strong>Hardware Store Owners</strong>. Refer businesses, track subscriptions, commissions &amp; payouts.
+              </p>
+
+              {ecosystem?.dealerProfile && (
+                <div className="mt-4 p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs space-y-1">
+                  <div className="font-bold text-[var(--text-heading)]">{ecosystem.dealerProfile.businessName}</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">
+                    Category:{" "}
+                    {ecosystem.dealerProfile.partnerCategory === "HARDWARE_STORE_OWNER"
+                      ? "Hardware Store Owner"
+                      : "Retail Store Owner"}{" "}
+                    · Code: {ecosystem.dealerProfile.partnerCode}
+                  </div>
+                  {ecosystem.dealerProfile.status === "REJECTED" && ecosystem.dealerProfile.rejectionReason && (
+                    <div className="text-[11px] text-[#DC2626] font-semibold">
+                      Rejected: {ecosystem.dealerProfile.rejectionReason}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="mt-6">
+              {ecosystem?.dealerProfile?.status === "APPROVED" ? (
+                <button
+                  type="button"
+                  onClick={() => navigate("/dealer-connect")}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-[13px] font-semibold transition cursor-pointer"
+                >
+                  <span>Open Dealer Dashboard</span>
+                  <ArrowRight size={14} />
+                </button>
+              ) : ecosystem?.dealerProfile?.status === "PENDING" ? (
+                <div className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-secondary)] text-[13px] font-semibold">
+                  <Clock size={14} />
+                  <span>Pending Admin Approval</span>
+                </div>
+              ) : ecosystem?.dealerProfile?.status === "SUSPENDED" ? (
+                <div className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-[13px] font-semibold">
+                  <AlertTriangle size={14} />
+                  <span>Dealer Access Suspended</span>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setActiveApplyPanel(activeApplyPanel === "dealer" ? null : "dealer")}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
+                >
+                  <Briefcase size={15} />
+                  <span>
+                    {ecosystem?.dealerProfile?.status === "REJECTED"
+                      ? "Resubmit Dealer Application"
+                      : "Apply for Dealer Connect"}
+                  </span>
+                  <ArrowRight size={14} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* OPTION 4 — JOIN EXISTING BUSINESS */}
+          <div className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 flex flex-col justify-between transition-all">
+            <div>
+              <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] flex items-center justify-center mb-4">
                 <Users size={20} />
               </div>
 
-              <h2 className="text-[20px] sm:text-[22px] font-bold text-[var(--text-heading)] tracking-tight font-heading">
-                Already have a store invitation?
+              <h2 className="text-[20px] font-bold text-[var(--text-heading)] tracking-tight font-heading">
+                Join Existing Business
               </h2>
               <p className="text-[13px] text-[var(--text-secondary)] mt-1.5 leading-relaxed">
-                Join an existing business as an invited team member using your code or link.
+                Already have a store invitation? Join an existing business as an invited team member using your code or link.
               </p>
 
               <form onSubmit={handleRedeemToken} className="mt-5">
@@ -447,14 +891,14 @@ export default function JoinTeam() {
                   onChange={(e) => setTokenInput(e.target.value)}
                   placeholder="Paste your invitation code or link"
                   disabled={tokenLoading}
-                  className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-white text-[13px] text-[var(--text-heading)] placeholder-[#D1E7DC] focus:outline-none focus:border-[#171717] focus:ring-2 focus:ring-[#171717]/10 transition font-mono disabled:opacity-60 border border-[var(--border)]"
+                  className="w-full px-4 py-2.5 rounded-[var(--radius-control)] bg-white text-[13px] text-[var(--text-heading)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[#171717] focus:ring-2 focus:ring-[#171717]/10 transition font-mono disabled:opacity-60 border border-[var(--border)]"
                 />
 
                 {tokenMessage && (
                   <div
                     className={`mt-2.5 p-3 rounded-[var(--radius-control)] text-xs font-semibold border flex items-center gap-2 ${
                       tokenMessage.type === "success"
-                        ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] bg-[var(--ink)]/30"
+                        ? "bg-[var(--light-green)] text-[var(--brand-green-text)] border-[var(--light-green-border)]"
                         : "bg-[var(--surface)] text-[var(--text-heading)] border-[#111111]/30"
                     }`}
                   >
@@ -470,60 +914,292 @@ export default function JoinTeam() {
                 <button
                   type="submit"
                   disabled={tokenLoading || !tokenInput.trim()}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer mt-5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] active:scale-[0.99] disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer mt-5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] active:scale-[0.99] disabled:opacity-50"
                 >
                   {tokenLoading ? (
                     <>
-                      <RefreshCw size={14} className="animate-spin text-[var(--text-heading)]" />
+                      <RefreshCw size={14} className="animate-spin text-[var(--brand-green-text)]" />
                       <span>Joining Workspace…</span>
                     </>
                   ) : (
                     <>
                       <span>Join Workspace</span>
-                      <ArrowRight size={14} className="text-[var(--text-heading)]" />
+                      <ArrowRight size={14} className="text-[var(--brand-green-text)]" />
                     </>
                   )}
                 </button>
               </form>
             </div>
           </div>
-
-          {/* CARD B — REGISTER NEW STORE (Keel Dark Contrast Bento Card) */}
-          <div
-            className="rounded-[var(--radius-panel)] bg-[var(--light-green)] border border-[var(--light-green-border)] border border-[#111111] text-[var(--brand-green-text)] p-6 sm:p-7 flex flex-col justify-between transition-all"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-[var(--radius-panel)] bg-white/10 text-[var(--text-heading)] border border-white/15 flex items-center justify-center mb-5">
-                <Store size={20} />
-              </div>
-
-              <h2 className="text-[20px] sm:text-[22px] font-bold text-white tracking-tight font-heading">
-                Starting your own business?
-              </h2>
-              <p className="text-[13px] text-[var(--text-muted)] mt-1.5 leading-relaxed">
-                Register a brand new store and become the Business Owner with complete ERP access.
-              </p>
-
-              <div className="mt-5 p-4 rounded-[var(--radius-panel)] bg-white/5 border border-white/10 flex items-start gap-3">
-                <CheckCircle2 size={16} className="text-[var(--text-heading)] shrink-0 mt-0.5" />
-                <p className="text-[13px] font-medium text-white/90 leading-snug">
-                  Full control over billing, inventory, GST compliance, staff roles and multi-store setups.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6">
-              <Link
-                to="/register-shop"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#E7EAE8] active:bg-[#111111] text-[var(--brand-green-hover)] text-[13px] font-bold transition cursor-pointer"
-              >
-                <Store size={15} />
-                <span>Register New Store</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
         </section>
+
+        {/* Inline Business Registration Application Form */}
+        {activeApplyPanel === "business" && (
+          <section className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 mb-6">
+            <form onSubmit={handleBusinessApplySubmit} className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-[17px] font-bold text-[var(--text-heading)]">Create Your Business — Application</h3>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Submitted under your verified Clerk account ({userEmail}). Super Admin approval activates your Business ID.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveApplyPanel(null)}
+                  className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-heading)] cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                <input
+                  required
+                  placeholder="Business Name *"
+                  value={businessForm.businessName}
+                  onChange={(e) => setBusinessForm({ ...businessForm, businessName: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  required
+                  placeholder="Owner Name *"
+                  value={businessForm.ownerName}
+                  onChange={(e) => setBusinessForm({ ...businessForm, ownerName: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  required
+                  placeholder="Mobile Number *"
+                  value={businessForm.phone}
+                  onChange={(e) => setBusinessForm({ ...businessForm, phone: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  required
+                  placeholder="Business Address *"
+                  value={businessForm.address}
+                  onChange={(e) => setBusinessForm({ ...businessForm, address: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  required
+                  placeholder="State *"
+                  value={businessForm.state}
+                  onChange={(e) => setBusinessForm({ ...businessForm, state: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  placeholder="District"
+                  value={businessForm.district}
+                  onChange={(e) => setBusinessForm({ ...businessForm, district: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  placeholder="GSTIN (Optional)"
+                  value={businessForm.gstin}
+                  onChange={(e) => setBusinessForm({ ...businessForm, gstin: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <select
+                  value={businessForm.subscriptionPlan}
+                  onChange={(e) => setBusinessForm({ ...businessForm, subscriptionPlan: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                >
+                  <option value="FREE">Free Starter Plan</option>
+                  <option value="PRO">Pro Plan</option>
+                  <option value="PREMIUM">Premium Plan</option>
+                </select>
+                <input
+                  placeholder="Dealer Referral Code (Optional)"
+                  value={businessForm.referringPartnerCode}
+                  onChange={(e) => setBusinessForm({ ...businessForm, referringPartnerCode: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+              </div>
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  disabled={ecoSubmitting}
+                  className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                >
+                  {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
+                  <span>Submit Business Application</span>
+                </button>
+              </div>
+            </form>
+          </section>
+        )}
+
+        {/* Inline CA Connect Registration Form */}
+        {activeApplyPanel === "ca" && (
+          <section className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 mb-6">
+            <form onSubmit={handleCaApplySubmit} className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-[17px] font-bold text-[var(--text-heading)]">CA / Tax Consultant Registration</h3>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Saved against your verified account ({userEmail}). Admin approval is required before CA Dashboard access.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveApplyPanel(null)}
+                  className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-heading)] cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                <input
+                  required
+                  placeholder="Full Name *"
+                  value={caForm.fullName}
+                  onChange={(e) => setCaForm({ ...caForm, fullName: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  required
+                  placeholder="Firm / Practice Name *"
+                  value={caForm.firmName}
+                  onChange={(e) => setCaForm({ ...caForm, firmName: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  required
+                  placeholder="ICAI / Tax Reg. Number *"
+                  value={caForm.icaiMembershipNo}
+                  onChange={(e) => setCaForm({ ...caForm, icaiMembershipNo: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  required
+                  placeholder="Mobile Number *"
+                  value={caForm.phone}
+                  onChange={(e) => setCaForm({ ...caForm, phone: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  placeholder="PAN Number (Optional)"
+                  value={caForm.panNumber}
+                  onChange={(e) => setCaForm({ ...caForm, panNumber: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  placeholder="City"
+                  value={caForm.city}
+                  onChange={(e) => setCaForm({ ...caForm, city: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+              </div>
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  disabled={ecoSubmitting}
+                  className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                >
+                  {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
+                  <span>Submit CA Application</span>
+                </button>
+              </div>
+            </form>
+          </section>
+        )}
+
+        {/* Inline Dealer Connect Registration Form */}
+        {activeApplyPanel === "dealer" && (
+          <section className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 mb-6">
+            <form onSubmit={handleDealerApplySubmit} className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-[17px] font-bold text-[var(--text-heading)]">Dealer Connect Partner Registration</h3>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Select your partner category (Retail Store Owner or Hardware Store Owner) and submit for admin approval.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveApplyPanel(null)}
+                  className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-heading)] cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                {[
+                  { code: "RETAIL_STORE_OWNER", label: "Retail Store Owner" },
+                  { code: "HARDWARE_STORE_OWNER", label: "Hardware Store Owner" },
+                ].map((cat) => (
+                  <button
+                    key={cat.code}
+                    type="button"
+                    onClick={() => setDealerForm({ ...dealerForm, partnerCategory: cat.code })}
+                    className={`p-3.5 rounded-[var(--radius-control)] border text-left font-semibold cursor-pointer ${
+                      dealerForm.partnerCategory === cat.code
+                        ? "bg-[var(--light-green)] border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+                        : "bg-[var(--canvas)] border-[var(--border)] text-[var(--text-heading)]"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                <input
+                  required
+                  placeholder="Owner Name *"
+                  value={dealerForm.ownerName}
+                  onChange={(e) => setDealerForm({ ...dealerForm, ownerName: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  required
+                  placeholder="Store / Business Name *"
+                  value={dealerForm.businessName}
+                  onChange={(e) => setDealerForm({ ...dealerForm, businessName: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  required
+                  placeholder="Mobile Number *"
+                  value={dealerForm.phone}
+                  onChange={(e) => setDealerForm({ ...dealerForm, phone: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  placeholder="City"
+                  value={dealerForm.city}
+                  onChange={(e) => setDealerForm({ ...dealerForm, city: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  placeholder="State"
+                  value={dealerForm.state}
+                  onChange={(e) => setDealerForm({ ...dealerForm, state: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+                <input
+                  placeholder="GSTIN (Optional)"
+                  value={dealerForm.gstin}
+                  onChange={(e) => setDealerForm({ ...dealerForm, gstin: e.target.value })}
+                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+                />
+              </div>
+
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  disabled={ecoSubmitting}
+                  className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                >
+                  {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
+                  <span>Submit Dealer Application</span>
+                </button>
+              </div>
+            </form>
+          </section>
+        )}
 
         {/* 6. Pending Store Invitations */}
         <section

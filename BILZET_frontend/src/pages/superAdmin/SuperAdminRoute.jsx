@@ -1,5 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../store/auth";
+import { isSuperAdminUser } from "../../utils/security";
 import { ShieldAlert, ArrowRight, Lock } from "lucide-react";
 
 export const SUPER_ADMIN_EMAIL = "vickyms2app@gmail.com";
@@ -26,7 +27,7 @@ export default function SuperAdminRoute({ children }) {
   }
 
   // Logged in as someone else -> Show unauthorized lock screen
-  const isSuperAdmin = (user.email || "").toLowerCase() === SUPER_ADMIN_EMAIL;
+  const isSuperAdmin = isSuperAdminUser(user);
   if (!isSuperAdmin) {
     return (
       <div className="min-h-screen grid place-items-center bg-[#EAF7F0] p-6 text-[#111111]">
@@ -53,7 +54,7 @@ export default function SuperAdminRoute({ children }) {
             </button>
             <a
               href="/dashboard"
-              className="block w-full py-2.5 text-xs font-semibold text-[#D1E7DC] hover:text-[#111111] transition"
+              className="block w-full py-2.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[#111111] transition"
             >
               Return to Shop Dashboard →
             </a>

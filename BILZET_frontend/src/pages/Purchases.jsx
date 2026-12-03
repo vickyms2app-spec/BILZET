@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   ShoppingBag,
   Plus,
@@ -34,8 +34,11 @@ import SearchBar from "../components/common/SearchBar";
 import Button, { CompactIconButton } from "../components/common/Button";
 import { useRealtimeSync } from "../hooks/useRealtimeSync";
 import { handleSmartFormKeyDown } from "../utils/keyboardNavigation";
+import { useAuth } from "../store/auth";
+import { isFeatureAllowed } from "../utils/featureAccess";
 
 export default function Purchases({ defaultTab = "invoices" }) {
+  const user = useAuth((s) => s.user);
   const location = useLocation();
   const navigate = useNavigate();
   const activeTab = location.pathname.includes("orders")
@@ -145,12 +148,24 @@ export default function Purchases({ defaultTab = "invoices" }) {
     return [];
   };
 
+  const canFetchPurchaseOrders = () => {
+    if (user?.role === "SUPER_ADMIN" || user?.isSuperAdmin) return true;
+    let planTier = user?.subscription?.planTier || user?.currentPlan;
+    if (!planTier) {
+      try {
+        const sub = JSON.parse(localStorage.getItem("bilzet_subscription_data") || "{}");
+        planTier = sub.planTier || sub.currentPlan;
+      } catch (_) {}
+    }
+    return isFeatureAllowed("purchase_orders", String(planTier || "FREE").toUpperCase());
+  };
+
   const loadData = async () => {
     setLoading(true);
     try {
       const [invRes, ordRes, debRes, supRes, prodRes] = await Promise.all([
         purchasesApi.list(),
-        purchasesApi.orders(),
+        canFetchPurchaseOrders() ? purchasesApi.orders() : Promise.resolve({ purchaseOrders: [] }),
         purchasesApi.debitNotes(),
         suppliersApi.list({ limit: 100 }),
         productsApi.list({ limit: 100 }),
@@ -690,23 +705,23 @@ export default function Purchases({ defaultTab = "invoices" }) {
       </div>
 
       {/* â”€â”€ Module Sub-Navigation Tabs â”€â”€ */}
-      <div className="flex items-center gap-1 p-1 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] w-full sm:w-auto overflow-x-auto">
+      <div className="flex items-center gap-1.5 p-1.5 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] w-full sm:w-auto overflow-x-auto">
         <button
           type="button"
           onClick={() => navigate("/purchases")}
-          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-[13px] font-semibold transition cursor-pointer whitespace-nowrap ${
             activeTab === "invoices"
-              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
-              : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
+              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+              : "text-[var(--text-secondary)] border border-transparent hover:bg-[var(--paper)] hover:text-[var(--text-heading)]"
           }`}
         >
-          <ShoppingBag size={14} className={activeTab === "invoices" ? "text-[var(--text-heading)]" : ""} />
+          <ShoppingBag size={15} className={activeTab === "invoices" ? "text-[var(--brand-green-text)]" : "text-[var(--text-secondary)]"} />
           <span>Purchase Overview &amp; Invoices</span>
           <span
-            className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+            className={`bilzet-count-badge ${
               activeTab === "invoices"
-                ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
-                : "bg-white text-[var(--text-secondary)]"
+                ? "bg-[var(--ink)] text-white"
+                : "bg-white text-[var(--text-heading)] border border-[var(--border)]"
             }`}
           >
             {safeInvoices.length}
@@ -716,19 +731,19 @@ export default function Purchases({ defaultTab = "invoices" }) {
         <button
           type="button"
           onClick={() => navigate("/purchases/orders")}
-          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-[13px] font-semibold transition cursor-pointer whitespace-nowrap ${
             activeTab === "orders"
-              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
-              : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
+              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+              : "text-[var(--text-secondary)] border border-transparent hover:bg-[var(--paper)] hover:text-[var(--text-heading)]"
           }`}
         >
-          <ClipboardList size={14} className={activeTab === "orders" ? "text-[var(--text-heading)]" : ""} />
+          <ClipboardList size={15} className={activeTab === "orders" ? "text-[var(--brand-green-text)]" : "text-[var(--text-secondary)]"} />
           <span>Purchase Orders</span>
           <span
-            className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+            className={`bilzet-count-badge ${
               activeTab === "orders"
-                ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
-                : "bg-white text-[var(--text-secondary)]"
+                ? "bg-[var(--ink)] text-white"
+                : "bg-white text-[var(--text-heading)] border border-[var(--border)]"
             }`}
           >
             {safeOrders.length}
@@ -738,19 +753,19 @@ export default function Purchases({ defaultTab = "invoices" }) {
         <button
           type="button"
           onClick={() => navigate("/purchases/debit-notes")}
-          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-[13px] font-semibold transition cursor-pointer whitespace-nowrap ${
             activeTab === "debitNotes"
-              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)]"
-              : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
+              ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+              : "text-[var(--text-secondary)] border border-transparent hover:bg-[var(--paper)] hover:text-[var(--text-heading)]"
           }`}
         >
-          <Receipt size={14} className={activeTab === "debitNotes" ? "text-[var(--text-heading)]" : ""} />
+          <Receipt size={15} className={activeTab === "debitNotes" ? "text-[var(--brand-green-text)]" : "text-[var(--text-secondary)]"} />
           <span>Debit Notes</span>
           <span
-            className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+            className={`bilzet-count-badge ${
               activeTab === "debitNotes"
-                ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
-                : "bg-white text-[var(--text-secondary)]"
+                ? "bg-[var(--ink)] text-white"
+                : "bg-white text-[var(--text-heading)] border border-[var(--border)]"
             }`}
           >
             {safeDebitNotes.length}
@@ -793,7 +808,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 setSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-9 pr-3 py-2 text-[13.5px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[#D1E7DC]/60"
+              className="w-full pl-9 pr-3 py-2 text-[13.5px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[var(--text-muted)]/60"
             />
           </div>
 
@@ -1140,7 +1155,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             </div>
             <button
               onClick={() => setShowDebitModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] hover:bg-[var(--ink)] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] hover:bg-[var(--light-green-hover)] transition cursor-pointer"
             >
               <Plus size={13} className="text-[var(--text-heading)]" />
               <span>Issue Debit Note</span>
@@ -2009,7 +2024,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
         title="Issue Debit Note / Purchase Return"
         subtitle="Record returns or supplier credit claims"
         icon={ArrowDownLeft}
-        iconColor="text-[var(--text-heading)] bg-[var(--surface)] bg-[var(--ink)]"
+        iconColor="text-[var(--text-heading)] bg-[var(--surface)]"
         maxWidth="max-w-md"
         footer={
           <>

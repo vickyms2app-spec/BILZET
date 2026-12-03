@@ -673,7 +673,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => refreshAllData(true)}
-                className="px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--on-ink)] text-xs font-semibold transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-semibold transition-colors cursor-pointer"
               >
                 Apply Range
               </button>
@@ -1078,7 +1078,7 @@ export default function Dashboard() {
         <button
           type="button"
           onClick={() => nav("/billing")}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--paper)] font-semibold text-xs sm:text-sm transition-colors cursor-pointer sm:ml-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-xs sm:text-sm transition-colors cursor-pointer sm:ml-auto"
         >
           <Plus size={16} strokeWidth={2.2} />
           <span>Create Invoice</span>
@@ -1130,7 +1130,7 @@ export default function Dashboard() {
                     type="button"
                     onClick={() => setGstPeriod("daily")}
                     className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer ${gstPeriod === "daily"
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)]"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
                       }`}
                   >
@@ -1140,7 +1140,7 @@ export default function Dashboard() {
                     type="button"
                     onClick={() => setGstPeriod("monthly")}
                     className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer ${gstPeriod === "monthly"
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)]"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
                       }`}
                   >
@@ -1162,7 +1162,7 @@ export default function Dashboard() {
             {/* GST Key Metrics Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* 1. Total GST Collected (Net) */}
-              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)] border border-[#111111] space-y-1">
+              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] border border-[#111111] space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                   Total GST Collected
                 </span>
@@ -1382,7 +1382,7 @@ export default function Dashboard() {
                 key={st}
                 type="button"
                 onClick={() => setInvoiceFilter(st)}
-                className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer shrink-0 ${invoiceFilter === st ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)]" : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
+                className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer shrink-0 ${invoiceFilter === st ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]" : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
                   }`}
               >
                 {st === "ALL" ? "All Bills" : st === "PARTIAL" ? "Partially Paid" : st.charAt(0) + st.slice(1).toLowerCase()}
@@ -1562,7 +1562,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => nav("/ca-connect")}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--paper)] font-semibold text-xs transition-colors cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-xs transition-colors cursor-pointer"
               >
                 <span>Open CA Workspace</span>
                 <ArrowRight size={13} />

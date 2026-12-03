@@ -1,13 +1,12 @@
 import { Router } from 'express';
 import categoryController from '../controllers/category.controller.mjs';
 import { authMiddleware } from '../middleware/auth.middleware.mjs';
-import { authorizeRoles } from '../middleware/role.middleware.mjs';
+import { requirePermission } from '../middleware/permission.middleware.mjs';
 import { validate } from '../middleware/validate.middleware.mjs';
 import {
   createCategorySchema,
   updateCategorySchema
 } from '../validators/category.validator.mjs';
-import { ROLES } from '../utils/constants.mjs';
 
 const router = Router();
 
@@ -18,19 +17,19 @@ router.get('/:id', categoryController.getCategoryById);
 
 router.post(
   '/',
-  authorizeRoles(ROLES.ADMIN, ROLES.MANAGER),
+  requirePermission('inventory.create'),
   validate(createCategorySchema),
   categoryController.createCategory
 );
 router.patch(
   '/:id',
-  authorizeRoles(ROLES.ADMIN, ROLES.MANAGER),
+  requirePermission('inventory.edit'),
   validate(updateCategorySchema),
   categoryController.updateCategory
 );
 router.delete(
   '/:id',
-  authorizeRoles(ROLES.ADMIN, ROLES.MANAGER),
+  requirePermission('inventory.delete'),
   categoryController.deleteCategory
 );
 

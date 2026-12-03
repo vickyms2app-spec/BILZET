@@ -537,11 +537,17 @@ export const storeApi = storesApi;
 
 export const superAdminApi = {
   getOverview: () => http.get("/super-admin/overview").then(unwrap),
+  getPlatformDashboard: () => http.get("/super-admin/platform-dashboard").then(unwrap),
   getUsers: (params) => http.get("/super-admin/users", { params }).then(unwrap),
   updateUserStatus: (id, isActive) => http.patch(`/super-admin/users/${id}/status`, { isActive }).then(unwrap),
+  updateUserRole: (id, data) => http.patch(`/super-admin/users/${id}/role`, data).then(unwrap),
   resetPassword: (id, newPassword) => http.post(`/super-admin/users/${id}/reset-password`, { newPassword }).then(unwrap),
+  getBusinesses: (params) => http.get("/super-admin/businesses", { params }).then(unwrap),
+  updateBusinessStatus: (id, data) => http.patch(`/super-admin/businesses/${id}/status`, data).then(unwrap),
   getSubscriptions: () => http.get("/super-admin/subscriptions").then(unwrap),
   updateSubscription: (id, data) => http.patch(`/super-admin/subscriptions/${id}`, data).then(unwrap),
+  getPayments: (params) => http.get("/super-admin/payments", { params }).then(unwrap),
+  getAuditLogs: (params) => http.get("/super-admin/audit-logs", { params }).then(unwrap),
   getCustomers: (params) => http.get("/super-admin/customers", { params }).then(unwrap),
   getConfig: () => http.get("/super-admin/config").then(unwrap),
   updateConfig: (data) => http.patch("/super-admin/config", data).then(unwrap),
@@ -549,6 +555,13 @@ export const superAdminApi = {
   createDealerOffer: (data) => http.post("/super-admin/dealer-offers", data).then(unwrap),
   updateDealerOffer: (id, data) => http.patch(`/super-admin/dealer-offers/${id}`, data).then(unwrap),
   deleteDealerOffer: (id) => http.delete(`/super-admin/dealer-offers/${id}`).then(unwrap),
+  getEcosystemOverview: () => http.get("/super-admin/ecosystem/overview").then(unwrap),
+  reviewBusinessApplication: (id, data) => http.patch(`/super-admin/ecosystem/business/${id}/review`, data).then(unwrap),
+  reviewCaApplication: (id, data) => http.patch(`/super-admin/ecosystem/ca/${id}/review`, data).then(unwrap),
+  reviewDealerApplication: (id, data) => http.patch(`/super-admin/ecosystem/dealer/${id}/review`, data).then(unwrap),
+  updatePartnerCategory: (id, data) => http.patch(`/super-admin/ecosystem/partner-categories/${id}`, data).then(unwrap),
+  updatePartnerCommission: (id, data) => http.patch(`/super-admin/ecosystem/commissions/${id}`, data).then(unwrap),
+  processPartnerPayout: (id, data) => http.patch(`/super-admin/ecosystem/payouts/${id}`, data).then(unwrap),
 };
 
 export const caPortalApi = {
@@ -684,6 +697,26 @@ export const whatsappApi = {
   disconnect: (payload = { unlink: true }) => http.post('/whatsapp/disconnect', payload).then(unwrap),
   sendInvoice: (payload) => http.post('/whatsapp/send-invoice', payload).then(unwrap),
   getMessages: (invoiceId) => http.get(`/whatsapp/messages/${encodeURIComponent(invoiceId)}`).then(unwrap),
+};
+
+export const ecosystemApi = {
+  getMe: () => http.get('/ecosystem/me').then(unwrap),
+  applyBusiness: (payload) => http.post('/ecosystem/business/apply', payload).then(unwrap),
+  applyCa: (payload) => http.post('/ecosystem/ca/apply', payload).then(unwrap),
+  activateCaWorkspace: () => http.post('/ecosystem/ca/activate-workspace').then(unwrap),
+  applyDealer: (payload) => http.post('/ecosystem/dealer/apply', payload).then(unwrap),
+  getDealerDashboard: () => http.get('/ecosystem/dealer/dashboard').then(unwrap),
+  createDealerReferral: (payload) => http.post('/ecosystem/dealer/referrals', payload).then(unwrap),
+  requestDealerPayout: (payload) => http.post('/ecosystem/dealer/payouts', payload).then(unwrap),
+};
+
+export const supportApi = {
+  createTicket: (payload) => http.post('/support/tickets', payload).then(unwrap),
+  getMyTickets: () => http.get('/support/tickets').then(unwrap),
+  getTicket: (id) => http.get(`/support/tickets/${id}`).then(unwrap),
+  reply: (id, payload) => http.post(`/support/tickets/${id}/reply`, payload).then(unwrap),
+  adminListTickets: (params) => http.get('/support/admin/tickets', { params }).then(unwrap),
+  adminUpdateTicket: (id, payload) => http.patch(`/support/admin/tickets/${id}`, payload).then(unwrap),
 };
 
 

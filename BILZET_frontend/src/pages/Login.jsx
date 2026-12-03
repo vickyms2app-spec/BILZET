@@ -649,7 +649,7 @@ export default function Login({ initialMode = "login" }) {
                 type="submit"
                 id="signin-submit-btn"
                 disabled={busy}
-                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-[var(--brand-green-text)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:-translate-y-0.5 hover: active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3"
+                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-[var(--brand-green-text)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3"
               >
                 {busy ? (
                   <>

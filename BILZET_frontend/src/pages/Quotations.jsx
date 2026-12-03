@@ -82,13 +82,13 @@ const STATUS_CONFIG = {
   },
   REJECTED: {
     label: "Rejected",
-    bg: "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]",
+    bg: "bg-[var(--surface)] text-[var(--text-heading)]",
     badge: "bg-[var(--surface)] text-[var(--text-heading)]",
     icon: AlertCircle,
   },
   EXPIRED: {
     label: "Expired",
-    bg: "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]",
+    bg: "bg-[var(--surface)] text-[var(--text-heading)]",
     badge: "bg-[var(--surface)] text-[var(--text-heading)]",
     icon: AlertTriangle,
   },
@@ -1427,7 +1427,7 @@ export default function Quotations() {
                       handleConvertToInvoice(previewQuotation, e);
                       setPreviewQuotation(null);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] text-xs font-semibold transition-all"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold transition-all"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Convert to Invoice

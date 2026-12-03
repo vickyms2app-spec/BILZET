@@ -1757,7 +1757,7 @@ export default function Settings({ defaultTab: initialTab }) {
                                 ? "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)]"
                                 : paper.tier === "PRO"
                                 ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] bg-[var(--ink)]/30"
-                                : "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+                                : "bg-[var(--surface)] text-[var(--text-heading)]"
                             }`}
                           >
                             {paper.tier}

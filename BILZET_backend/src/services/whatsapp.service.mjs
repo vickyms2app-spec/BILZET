@@ -543,12 +543,24 @@ export async function sendInvoicePdfViaWhatsApp({
 
   const db = prismaClient || getAuthoritativePrisma();
 
-  const sale = await db.sale.findUnique({
-    where: { id: cleanInvoiceId },
-    include: {
-      business: { select: { id: true, name: true } },
-    },
-  });
+  const lookupConditions = [{ id: cleanInvoiceId }];
+  if (safeBusinessId) {
+    lookupConditions.push({ invoiceNumber: cleanInvoiceId, businessId: safeBusinessId });
+  }
+
+  const sale = await (db.sale.findFirst
+    ? db.sale.findFirst({
+        where: { OR: lookupConditions },
+        include: {
+          business: { select: { id: true, name: true } },
+        },
+      })
+    : db.sale.findUnique({
+        where: { id: cleanInvoiceId },
+        include: {
+          business: { select: { id: true, name: true } },
+        },
+      }));
 
   if (!sale) {
     throw ApiError.notFound('Invoice not found.');
@@ -558,7 +570,8 @@ export async function sendInvoicePdfViaWhatsApp({
     throw ApiError.forbidden('Access denied: invoice does not belong to your active business.');
   }
 
-  const lockKey = `${safeBusinessId}:${cleanInvoiceId}:${normalizedPhone.e164}`;
+  const resolvedInvoiceId = sale.id || cleanInvoiceId;
+  const lockKey = `${safeBusinessId}:${resolvedInvoiceId}:${normalizedPhone.e164}`;
   if (activeSendLocks.has(lockKey)) {
     throw ApiError.conflict('This invoice is already being sent to this recipient. Please wait.');
   }
@@ -570,7 +583,7 @@ export async function sendInvoicePdfViaWhatsApp({
       const recentSent = await db.whatsAppMessage.findFirst({
         where: {
           businessId: safeBusinessId,
-          invoiceId: cleanInvoiceId,
+          invoiceId: resolvedInvoiceId,
           customerPhone: normalizedPhone.e164,
           messageStatus: { in: ['SENDING', 'SENT'] },
           createdAt: { gte: recentCutoff },
@@ -596,7 +609,7 @@ export async function sendInvoicePdfViaWhatsApp({
         messageRecord = await db.whatsAppMessage.create({
           data: {
             businessId: safeBusinessId,
-            invoiceId: cleanInvoiceId,
+            invoiceId: resolvedInvoiceId,
             customerPhone: normalizedPhone.e164,
             messageType: 'INVOICE_PDF',
             messageStatus: 'SENDING',
@@ -605,7 +618,7 @@ export async function sendInvoicePdfViaWhatsApp({
       } catch (_) {}
     }
 
-    const pdfBuffer = await pdfBufferGenerator(cleanInvoiceId, safeBusinessId);
+    const pdfBuffer = await pdfBufferGenerator(resolvedInvoiceId, safeBusinessId);
     const safeInvoiceNo = String(sale.invoiceNumber || `INV-${cleanInvoiceId}`).replace(
       /[^a-zA-Z0-9_-]/g,
       '-'
@@ -686,10 +699,20 @@ export async function getInvoiceWhatsAppMessages({
   }
 
   const db = prismaClient || getAuthoritativePrisma();
-  const sale = await db.sale.findUnique({
-    where: { id: invoiceId.trim() },
-    select: { id: true, businessId: true, invoiceNumber: true },
-  });
+  const trimmedInvoiceId = invoiceId.trim();
+  const lookupConditions = [{ id: trimmedInvoiceId }];
+  if (safeBusinessId) {
+    lookupConditions.push({ invoiceNumber: trimmedInvoiceId, businessId: safeBusinessId });
+  }
+  const sale = await (db.sale.findFirst
+    ? db.sale.findFirst({
+        where: { OR: lookupConditions },
+        select: { id: true, businessId: true, invoiceNumber: true },
+      })
+    : db.sale.findUnique({
+        where: { id: trimmedInvoiceId },
+        select: { id: true, businessId: true, invoiceNumber: true },
+      }));
 
   if (!sale) {
     throw ApiError.notFound('Invoice not found.');

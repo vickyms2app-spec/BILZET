@@ -23,6 +23,22 @@ export const errorHandler = (err, req, res, next) => {
       message = `A record with this ${field} already exists: '${error.keyValue[field]}'`;
     }
 
+    // Prisma Unique Constraint Violation (P2002)
+    if (error.code === 'P2002') {
+      statusCode = 409;
+      const targets = Array.isArray(error.meta?.target)
+        ? error.meta.target.filter((t) => t !== 'business_id' && t !== 'businessId')
+        : [];
+      const fieldLabel = targets.length > 0 ? targets.join(', ') : 'value';
+      message = `A record with this ${fieldLabel} already exists. Please use a unique ${fieldLabel}.`;
+    }
+
+    // Prisma Record Not Found (P2025)
+    if (error.code === 'P2025') {
+      statusCode = 404;
+      message = error.meta?.cause || 'Requested record was not found';
+    }
+
     // Mongoose Schema Validation Error
     if (error.name === 'ValidationError') {
       statusCode = 422;

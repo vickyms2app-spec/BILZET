@@ -282,7 +282,7 @@ export default function CaReferral() {
               disabled={!canRedeem}
               className={`px-5 py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition ${
                 canRedeem
-                  ? "bg-[var(--ink)] hover:bg-[#E7EAE8] text-[var(--brand-green-hover)] cursor-pointer"
+                  ? "bg-[var(--ink)] hover:bg-[#E7EAE8] text-white cursor-pointer"
                   : "bg-[var(--ink-hover)] text-[var(--text-secondary)] border border-[var(--ink-hover)] cursor-not-allowed"
               }`}
             >
@@ -438,7 +438,7 @@ export default function CaReferral() {
               onClick={() => setActiveTab("referrals")}
               className={`pb-3 text-xs font-bold transition flex items-center gap-2 border-b-2 cursor-pointer ${
                 activeTab === "referrals"
-                  ? "bg-[var(--ink)] text-[var(--text-heading)]"
+                  ? "bg-[var(--ink)] text-white"
                   : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
@@ -452,7 +452,7 @@ export default function CaReferral() {
               onClick={() => setActiveTab("payouts")}
               className={`pb-3 text-xs font-bold transition flex items-center gap-2 border-b-2 cursor-pointer ${
                 activeTab === "payouts"
-                  ? "bg-[var(--ink)] text-[var(--text-heading)]"
+                  ? "bg-[var(--ink)] text-white"
                   : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
               }`}
             >
@@ -796,7 +796,7 @@ export default function CaReferral() {
                     onClick={() => setPayoutMethod("UPI")}
                     className={`py-2 px-3 rounded-[var(--radius-control)] border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       payoutMethod === "UPI"
-                        ? "bg-[var(--slate-50)] bg-[var(--ink)] text-[var(--brand-green-hover)]"
+                        ? "bg-[var(--slate-50)] bg-[var(--ink)] text-white"
                         : "bg-[var(--canvas)] border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
                     }`}
                   >
@@ -807,7 +807,7 @@ export default function CaReferral() {
                     onClick={() => setPayoutMethod("BANK_TRANSFER")}
                     className={`py-2 px-3 rounded-[var(--radius-control)] border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       payoutMethod === "BANK_TRANSFER"
-                        ? "bg-[var(--slate-50)] bg-[var(--ink)] text-[var(--brand-green-hover)]"
+                        ? "bg-[var(--slate-50)] bg-[var(--ink)] text-white"
                         : "bg-[var(--canvas)] border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
                     }`}
                   >

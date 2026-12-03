@@ -46,7 +46,7 @@ export default function NewBillButton({
       type="button"
       onClick={handleClick}
       aria-label={label}
-      className={`group relative inline-flex items-center justify-center font-semibold tracking-tight text-[var(--surface)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] transition-colors duration-150 cursor-pointer select-none border border-[var(--ink)] hover:bg-[var(--ink-hover)] ${
+      className={`group relative inline-flex items-center justify-center font-semibold tracking-tight text-white bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] transition-colors duration-150 cursor-pointer select-none border border-[var(--brand-green)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-green)] disabled:opacity-50 disabled:cursor-not-allowed ${
         sizeClasses[size] || sizeClasses.md
       } ${fullWidth ? "w-full" : ""} ${className}`}
       {...props}
@@ -54,13 +54,13 @@ export default function NewBillButton({
       <FilePlus
         size={iconSizes[size] || 16}
         strokeWidth={2.2}
-        className="shrink-0 text-[var(--surface)]"
+        className="shrink-0 text-white"
       />
 
       <span className={fullWidth ? "truncate" : "hidden sm:inline truncate"}>{label}</span>
 
       {showShortcut && (
-        <span className="hidden md:inline ml-1 text-[10px] font-mono font-semibold tracking-wider text-[var(--surface)]/85">
+        <span className="hidden md:inline ml-1 px-1.5 py-0.5 rounded bg-black/20 text-[11px] font-mono font-semibold tracking-wider text-white">
           {shortcutText}
         </span>
       )}

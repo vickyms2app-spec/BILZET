@@ -26,16 +26,60 @@ export const login = asyncHandler(async (req, res) => {
 
 export const getMe = asyncHandler(async (req, res) => {
   const userId = req.user?.id || req.user?._id;
-  const dbUser = userId
-    ? await prisma.user.findUnique({ where: { id: userId } })
+  const [dbUser, caProfile] = userId
+    ? await Promise.all([
+        prisma.user.findUnique({ where: { id: userId } }),
+        prisma.caProfile.findUnique({
+          where: { userId },
+          select: { id: true, status: true, firmName: true, icaiMembershipNo: true },
+        }).catch(() => null),
+      ])
+    : [req.user, null];
+
+  const hasApprovedCaProfile = caProfile?.status === 'APPROVED';
+  const isDbSuper = dbUser?.role === 'SUPER_ADMIN';
+  const rawRole = isDbSuper
+    ? 'SUPER_ADMIN'
+    : req.user?.role && req.user.role !== 'NONE'
+    ? req.user.role
+    : dbUser?.role || 'NONE';
+  const effectiveRole =
+    hasApprovedCaProfile && (!rawRole || rawRole === 'NONE' || rawRole === 'UNASSIGNED')
+      ? 'CA'
+      : rawRole;
+
+  const baseUser = dbUser
+    ? {
+        ...dbUser,
+        businessId: req.user?.businessId ?? dbUser.businessId ?? null,
+        role: effectiveRole,
+        isOwner: Boolean(req.user?.isOwner ?? dbUser.isOwner),
+        isSuperAdmin: isDbSuper || Boolean(req.user?.isSuperAdmin),
+      }
     : req.user;
 
-  const enriched = await authService.enrichUserWithSubscription(dbUser || req.user);
-  if (req.user?.clerkId) {
-    enriched.clerkId = req.user.clerkId;
-  } else if (dbUser?.googleId) {
-    enriched.clerkId = dbUser.googleId;
-  }
+  const enriched = await authService.enrichUserWithSubscription(baseUser);
+  const resolvedClerkId = req.user?.clerkId || dbUser?.googleId || enriched.id;
+  const platformRole = isDbSuper || enriched.role === 'SUPER_ADMIN' ? 'SUPER_ADMIN' : 'STANDARD_USER';
+  const workspaceRole = enriched.businessId
+    ? (enriched.isOwner ? 'BUSINESS_OWNER' : (enriched.role !== 'SUPER_ADMIN' ? enriched.role : 'BUSINESS_OWNER'))
+    : (enriched.role && enriched.role !== 'NONE' && enriched.role !== 'SUPER_ADMIN' ? enriched.role : null);
+
+  enriched.clerkId = resolvedClerkId;
+  enriched.clerkUserId = resolvedClerkId;
+  enriched.platformRole = platformRole;
+  enriched.workspaceRole = workspaceRole;
+  enriched.caProfile = caProfile || null;
+  enriched.hasApprovedCaProfile = hasApprovedCaProfile;
+  enriched.activeWorkspace =
+    platformRole === 'SUPER_ADMIN'
+      ? { type: 'SUPER_ADMIN', role: 'SUPER_ADMIN' }
+      : enriched.businessId
+      ? { type: 'BUSINESS', businessId: enriched.businessId, role: workspaceRole }
+      : hasApprovedCaProfile
+      ? { type: 'CA', role: 'CA', caProfileId: caProfile.id, status: caProfile.status }
+      : null;
+
   return sendResponse(res, 200, { user: enriched }, 'Current user profile fetched successfully');
 });
 

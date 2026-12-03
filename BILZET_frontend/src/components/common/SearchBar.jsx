@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { Search, X } from "lucide-react";
 
 /**
@@ -56,7 +56,7 @@ export default function SearchBar({
         placeholder={placeholder}
         autoFocus={autoFocus}
         disabled={disabled}
-        className="w-full h-10 pl-10 pr-9 text-xs sm:text-sm text-[#171717] placeholder-[#D1E7DC] bg-white border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[#171717] focus:ring-2 focus:ring-[#171717]/10 transition-all font-medium disabled:bg-[#EAF7F0] disabled:cursor-not-allowed"
+        className="w-full h-10 pl-10 pr-9 text-sm text-[var(--text-body)] placeholder-[var(--text-muted)] bg-white border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--ink)]/10 transition-all font-normal disabled:bg-[var(--canvas)] disabled:text-[var(--text-secondary)] disabled:cursor-not-allowed"
       />
       {Boolean(displayVal) && (
         <button

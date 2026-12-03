@@ -28,8 +28,7 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
 
   const isMasterAdmin =
     user.role === 'SUPER_ADMIN' ||
-    Boolean(user.isSuperAdmin) ||
-    (user.email && user.email.toLowerCase() === 'vickyms2app@gmail.com');
+    Boolean(user.isSuperAdmin);
 
   // If a specific store was requested via headers or query, verify authorization
   if (requestedStoreId && requestedStoreId !== effectiveBusinessId) {
@@ -172,11 +171,21 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
 
   // Non-owner roles (Cashier, Staff, CA) must NEVER be auto-promoted to ADMIN
   const isGenuineOwner = isOwner && user.role !== 'CASHIER' && user.role !== 'STAFF' && user.role !== 'CA' && user.role !== 'ACCOUNTANT';
+  const caProfile = user.id
+    ? await prisma.caProfile.findUnique({
+        where: { userId: user.id },
+        select: { id: true, status: true },
+      }).catch(() => null)
+    : null;
+  const hasApprovedCaProfile = caProfile?.status === 'APPROVED';
+
   const effectiveRole = isGenuineOwner && user.role === 'NONE'
     ? 'ADMIN'
     : (user.role === 'NONE' && memberRole && memberRole !== 'NONE'
       ? memberRole
-      : user.role);
+      : (hasApprovedCaProfile && (!user.role || user.role === 'NONE' || user.role === 'UNASSIGNED')
+        ? 'CA'
+        : user.role));
   const effectiveIsOwner = isGenuineOwner;
 
   return {
@@ -185,6 +194,10 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
     businessId: effectiveBusinessId,
     isOwner: effectiveIsOwner,
     role: effectiveRole,
+    platformRole: effectiveRole === 'SUPER_ADMIN' ? 'SUPER_ADMIN' : 'STANDARD_USER',
+    isSuperAdmin: effectiveRole === 'SUPER_ADMIN',
+    hasApprovedCaProfile,
+    caProfileStatus: caProfile?.status || null,
   };
   } catch (err) {
     if (err instanceof ApiError) {
@@ -331,17 +344,12 @@ export const authMiddleware = asyncHandler(async (req, res, next) => {
         // Ensure user is persisted in the database so foreign keys work
         if (!user) {
           const normEmail = String(finalEmail).trim().toLowerCase();
-          const isSuper = ['vickyms2app@gmail.com', 'admin@bilzet.com', 'vicky@bilzet.com'].includes(normEmail);
-
-          // Check if user has a pending invitation
-          const pendingInv = await prisma.roleInvitation.findFirst({
-            where: { recipientEmail: { equals: normEmail, mode: 'insensitive' }, status: 'PENDING' }
-          }).catch(() => null);
-          const pendingCa = !pendingInv
-            ? await prisma.caInvitation.findFirst({
-                where: { email: { equals: normEmail, mode: 'insensitive' }, status: 'PENDING' }
-              }).catch(() => null)
-            : null;
+          const configuredSuperClerkId = process.env.SUPER_ADMIN_CLERK_ID || null;
+          let isSuper = Boolean(configuredSuperClerkId && clerkUserId === configuredSuperClerkId);
+          if (!isSuper && normEmail === 'vickyms2app@gmail.com') {
+            const existingSuper = await prisma.user.findFirst({ where: { role: 'SUPER_ADMIN' } }).catch(() => null);
+            if (!existingSuper) isSuper = true;
+          }
 
           let role = 'NONE';
           let businessId = null;
@@ -350,14 +358,6 @@ export const authMiddleware = asyncHandler(async (req, res, next) => {
           if (isSuper) {
             role = 'SUPER_ADMIN';
             isOwner = true;
-          } else if (pendingInv) {
-            role = pendingInv.role;
-            businessId = pendingInv.businessId;
-            isOwner = false;
-          } else if (pendingCa) {
-            role = 'CA';
-            businessId = pendingCa.businessId;
-            isOwner = false;
           }
 
           try {

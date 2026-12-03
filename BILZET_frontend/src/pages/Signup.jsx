@@ -362,7 +362,7 @@ export default function Signup() {
             {/* Four Feature Bento Rows */}
             <div className="space-y-3.5">
               {/* Feature 1: GST Ready Invoicing */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] hover: transition-all">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] transition-all">
                 <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
                   <FileText size={18} strokeWidth={2} />
                 </div>
@@ -377,7 +377,7 @@ export default function Signup() {
               </div>
 
               {/* Feature 2: Inventory Management */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] hover: transition-all">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] transition-all">
                 <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
                   <Box size={18} strokeWidth={2} />
                 </div>
@@ -392,7 +392,7 @@ export default function Signup() {
               </div>
 
               {/* Feature 3: CA Connect */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] hover: transition-all">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] transition-all">
                 <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
                   <Users size={18} strokeWidth={2} />
                 </div>
@@ -407,7 +407,7 @@ export default function Signup() {
               </div>
 
               {/* Feature 4: Bank-Grade Security */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] hover: transition-all">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] transition-all">
                 <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
                   <ShieldCheck size={18} strokeWidth={2} />
                 </div>
@@ -630,6 +630,7 @@ export default function Signup() {
                 <input
                   id="signup-email"
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
@@ -660,6 +661,7 @@ export default function Signup() {
                 <input
                   id="signup-phone"
                   type="tel"
+                  autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Mobile Number"
@@ -675,6 +677,7 @@ export default function Signup() {
                 <input
                   id="signup-password"
                   type={showPassword ? "text" : "password"}
+                  autoComplete="new-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
@@ -685,7 +688,7 @@ export default function Signup() {
                   id="toggle-password-visibility"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-[var(--text-secondary)] hover:bg-[var(--slate-600)] transition-colors focus:outline-none cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors focus:outline-none cursor-pointer"
                 >
                   {showPassword ? <Eye size={17} /> : <EyeOff size={17} />}
                 </button>
@@ -778,7 +781,7 @@ export default function Signup() {
                 type="submit"
                 id="signup-submit-btn"
                 disabled={busy}
-                className="w-full h-[54px] rounded-full font-bold text-[15px] text-[var(--brand-green-text)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:-translate-y-0.5 hover: active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-2"
+                className="w-full h-[54px] rounded-full font-bold text-[15px] text-[var(--brand-green-text)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-2"
               >
                 {busy ? (
                   <>

@@ -68,7 +68,7 @@ const ROLE_PREVIEWS = {
   },
   CASHIER: {
     title: "Cashier",
-    badgeColor: "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]",
+    badgeColor: "bg-[var(--surface)] text-[var(--text-heading)]",
     description: "Counter billing specialist. Can process sales transactions, print customer receipts, register walk-in clients, and punch shift hours.",
     badges: ["Fast POS Checkout", "Receipt Printing", "Customer Lookup", "Shift Punch Clock"],
     matrix: [
@@ -641,7 +641,7 @@ export default function TeamManagement() {
         <div
           className={`flex items-center gap-3 p-3.5 rounded-[var(--radius-control)] border text-sm font-medium ${
             feedback.type === "error"
-              ? "bg-[var(--surface)] bg-[var(--ink)] text-[var(--text-heading)]"
+              ? "bg-[var(--surface)] text-[var(--text-heading)]"
               : "bg-[var(--slate-50)] border-[var(--border)] text-[var(--text-heading)]"
           }`}
         >
@@ -665,7 +665,7 @@ export default function TeamManagement() {
           </div>
           <button
             onClick={() => navigate("/plans")}
-            className="px-3.5 py-1.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] font-semibold rounded-lg shrink-0 transition cursor-pointer"
+            className="px-3.5 py-1.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] font-semibold rounded-lg shrink-0 transition cursor-pointer"
           >
             Renew Subscription
           </button>
@@ -683,7 +683,7 @@ export default function TeamManagement() {
           </div>
           <button
             onClick={() => navigate("/plans?tier=PRO")}
-            className="px-4 py-2 bg-[var(--ink)] hover:bg-[#111111] text-[var(--text-heading)] font-bold rounded-[var(--radius-control)] shrink-0 transition cursor-pointer"
+            className="px-4 py-2 bg-[var(--ink)] hover:bg-[#111111] text-white font-bold rounded-[var(--radius-control)] shrink-0 transition cursor-pointer"
           >
             Upgrade to Pro
           </button>
@@ -764,7 +764,7 @@ export default function TeamManagement() {
                 setSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full h-9 pl-9 pr-3 text-xs bg-[#EAF7F0] border border-[#F7F8F7] rounded-lg text-[#111111] placeholder-[#D1E7DC] focus:outline-none focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition"
+              className="w-full h-9 pl-9 pr-3 text-xs bg-[#EAF7F0] border border-[#F7F8F7] rounded-lg text-[#111111] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition"
             />
           </div>
 
@@ -940,7 +940,7 @@ export default function TeamManagement() {
 
                       {/* Contact Column */}
                       <td className="py-3 px-4 text-[#111111]">
-                        {u.phone || <span className="text-[#D1E7DC] italic">—</span>}
+                        {u.phone || <span className="text-[var(--text-secondary)] italic">—</span>}
                       </td>
 
                       {/* Role Column */}
@@ -1356,7 +1356,7 @@ export default function TeamManagement() {
                 onClick={() => setPermSearch("") || setExpandedModules({}) || setFormData((p) => ({ ...p, _permTab: "matrix" }))}
                 className={`px-4 py-2 text-xs font-bold border-b-2 transition cursor-pointer ${
                   (formData._permTab || "matrix") === "matrix"
-                    ? "bg-[var(--ink)] text-[var(--text-heading)] bg-white rounded-t-lg"
+                    ? "bg-[var(--ink)] text-white bg-white rounded-t-lg"
                     : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-secondary)]"
                 }`}
               >
@@ -1367,7 +1367,7 @@ export default function TeamManagement() {
                 onClick={() => setFormData((p) => ({ ...p, _permTab: "overrides" }))}
                 className={`px-4 py-2 text-xs font-bold border-b-2 transition cursor-pointer ${
                   formData._permTab === "overrides"
-                    ? "bg-[var(--ink)] text-[var(--text-heading)] bg-white rounded-t-lg"
+                    ? "bg-[var(--ink)] text-white bg-white rounded-t-lg"
                     : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-secondary)]"
                 }`}
               >
@@ -1595,10 +1595,10 @@ export default function TeamManagement() {
                                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition border flex items-center gap-1.5 ${
                                   perm.effective
                                     ? perm.hasOverride
-                                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
+                                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                                       : "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)] hover:bg-[var(--slate-50)]"
                                     : perm.hasOverride
-                                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] bg-[var(--ink)]"
+                                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                                     : "bg-[var(--canvas)] text-[var(--text-muted)] border-[var(--border)] hover:bg-[var(--slate-50)]"
                                 }`}
                               >
@@ -1790,7 +1790,7 @@ export default function TeamManagement() {
                   setLockedModal(null);
                   navigate("/plans?tier=PREMIUM&redirect=/team");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--ink)] hover:bg-[#E7EAE8] text-[var(--brand-green-hover)] rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--ink)] hover:bg-[#E7EAE8] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Crown className="w-3.5 h-3.5" />
                 <span>Choose Premium (Unlimited Seats)</span>

@@ -1,5 +1,6 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { usersApi, settingsApi, staffApi, superAdminApi } from "../api";
+import EcosystemAdminTab from "../components/admin/EcosystemAdminTab";
 import {
   Shield,
   Users,
@@ -37,21 +38,21 @@ import { maskAccountNumber, maskIFSC, maskUPI, maskSecret } from "../utils/secur
 import { Link, useSearchParams } from "react-router-dom";
 import SuperAdminReferrals from "./superAdmin/SuperAdminReferrals";
 
-export default function Admin() {
+export default function Admin({ forcedTab = null }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialTab = searchParams.get("tab");
+  const initialTab = forcedTab || searchParams.get("tab");
   const [activeTab, setActiveTabState] = useState(
-    initialTab && ["overview", "vault", "payroll", "users", "referrals"].includes(initialTab)
+    initialTab && ["overview", "vault", "payroll", "users", "referrals", "ecosystem"].includes(initialTab)
       ? initialTab
       : "overview"
   );
 
   useEffect(() => {
-    const t = searchParams.get("tab");
-    if (t && ["overview", "vault", "payroll", "users", "referrals"].includes(t)) {
+    const t = forcedTab || searchParams.get("tab");
+    if (t && ["overview", "vault", "payroll", "users", "referrals", "ecosystem"].includes(t)) {
       setActiveTabState(t);
     }
-  }, [searchParams]);
+  }, [searchParams, forcedTab]);
 
   const setActiveTab = (tab) => {
     setActiveTabState(tab);
@@ -195,7 +196,7 @@ export default function Admin() {
           onClick={() => setActiveTab("overview")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "overview"
-              ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
+              ? "bg-[var(--ink)] text-white"
               : "border-transparent hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -207,7 +208,7 @@ export default function Admin() {
           onClick={() => setActiveTab("vault")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "vault"
-              ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
+              ? "bg-[var(--ink)] text-white"
               : "border-transparent hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -219,7 +220,7 @@ export default function Admin() {
           onClick={() => setActiveTab("payroll")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "payroll"
-              ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
+              ? "bg-[var(--ink)] text-white"
               : "border-transparent hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -231,7 +232,7 @@ export default function Admin() {
           onClick={() => setActiveTab("users")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
             activeTab === "users"
-              ? "bg-[var(--ink)] text-[var(--brand-green-hover)]"
+              ? "bg-[var(--ink)] text-white"
               : "border-transparent hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -243,12 +244,24 @@ export default function Admin() {
           onClick={() => setActiveTab("referrals")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap cursor-pointer ${
             activeTab === "referrals"
-              ? "bg-[var(--ink)] text-[var(--brand-green-hover)] font-bold"
+              ? "bg-[var(--ink)] text-white font-bold"
               : "border-transparent hover:bg-[var(--slate-600)]"
           }`}
         >
           <Gift size={14} className="text-[var(--text-heading)]" />
           <span>CA Referrals &amp; Payouts</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab("ecosystem")}
+          className={`pb-3 flex items-center gap-2 border-b-2 transition whitespace-nowrap cursor-pointer ${
+            activeTab === "ecosystem"
+              ? "bg-[var(--ink)] text-white font-bold px-3 rounded-t-md"
+              : "border-transparent hover:bg-[var(--canvas)]"
+          }`}
+        >
+          <Layers size={14} />
+          <span>Ecosystem &amp; Partners</span>
         </button>
       </div>
 
@@ -450,7 +463,7 @@ export default function Admin() {
             </div>
             <Link
               to="/ca-connect"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] text-xs font-bold transition shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-bold transition shrink-0 self-start sm:self-auto"
             >
               <span>Manage CA Access &amp; Audit Logs</span>
               <ArrowUpRight size={14} />
@@ -924,6 +937,8 @@ export default function Admin() {
           <SuperAdminReferrals />
         </div>
       )}
+
+      {activeTab === "ecosystem" && <EcosystemAdminTab />}
     </div>
   );
 }

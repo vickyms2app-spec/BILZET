@@ -462,7 +462,7 @@ export default function Expenses() {
       {/* â”€â”€ Summary Metrics (4 Compact Cards) â”€â”€ */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* 1. Total Expenses */}
-        <div className="bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] p-5 rounded-[var(--radius-panel)] border border-white/10 flex flex-col justify-between">
+        <div className="bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] p-5 rounded-[var(--radius-panel)] border border-white/10 flex flex-col justify-between">
           <div className="flex items-center justify-between text-white/70 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Total Outflows</span>
             <div className="w-8 h-8 rounded-full bg-white/10 text-[var(--text-heading)] flex items-center justify-center">
@@ -573,15 +573,15 @@ export default function Expenses() {
 
         {/* Expenses Table */}
         {loading ? (
-          <div className="py-20 flex flex-col items-center justify-center text-[#D1E7DC] gap-2.5">
+          <div className="py-20 flex flex-col items-center justify-center text-[var(--text-secondary)] gap-2.5">
             <Loader2 size={24} className="animate-spin text-[var(--text-heading)]" />
             <p className="text-xs font-medium text-[#737373]">Loading business expenses…</p>
           </div>
         ) : filteredExpenses.length === 0 ? (
-          <div className="py-16 text-center text-[#D1E7DC] px-4">
+          <div className="py-16 text-center text-[var(--text-secondary)] px-4">
             <Receipt size={36} className="mx-auto text-[#E7EAE8] mb-2" />
             <p className="text-sm font-semibold text-[#16A36A]">No expenses found</p>
-            <p className="text-xs text-[#D1E7DC] mt-0.5 max-w-sm mx-auto">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5 max-w-sm mx-auto">
               {hasActiveFilters
                 ? "No expense records match your active search or category filter."
                 : "Record operational costs, utility bills, or rent to track store expenditure."}
@@ -609,7 +609,7 @@ export default function Expenses() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#EAF7F0] border-b border-[#F7F8F7] text-[11px] font-semibold text-[#D1E7DC] uppercase tracking-wider">
+                <tr className="bg-[#EAF7F0] border-b border-[#F7F8F7] text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
                   <th className="py-2.5 px-3.5">Date</th>
                   <th className="py-2.5 px-3.5">Expense / Title</th>
                   <th className="py-2.5 px-3.5">Category</th>
@@ -645,7 +645,7 @@ export default function Expenses() {
                       <td className="py-2.5 px-3.5">
                         <div className="font-medium text-[#16A36A] leading-snug">{exp.title}</div>
                         {(exp.description || exp.note) && (
-                          <div className="text-[11px] text-[#D1E7DC] truncate max-w-xs mt-0.5">
+                          <div className="text-[11px] text-[var(--text-secondary)] truncate max-w-xs mt-0.5">
                             {exp.description || exp.note}
                           </div>
                         )}
@@ -661,7 +661,7 @@ export default function Expenses() {
                       {/* Payment Method */}
                       <td className="py-2.5 px-3.5">
                         <span className="inline-flex items-center gap-1.5 text-xs text-[#737373] capitalize">
-                          <CreditCard size={12} className="text-[#D1E7DC]" />
+                          <CreditCard size={12} className="text-[var(--text-secondary)]" />
                           <span>{String(exp.paymentMethod || "CASH").replace(/_/g, " ")}</span>
                         </span>
                       </td>
@@ -706,7 +706,7 @@ export default function Expenses() {
 
         {/* Table Footer Summary */}
         {filteredExpenses.length > 0 && (
-          <div className="p-3 bg-[#EAF7F0] border-t border-[#F7F8F7] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#D1E7DC]">
+          <div className="p-3 bg-[#EAF7F0] border-t border-[#F7F8F7] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
             <div>
               Total filtered expenditure:{" "}
               <strong className="text-[#16A36A] font-mono font-semibold">

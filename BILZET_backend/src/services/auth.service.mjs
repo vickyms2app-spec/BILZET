@@ -155,7 +155,7 @@ export const enrichUserWithSubscription = async (user) => {
     if (user.role === 'SUPER_ADMIN' || user.isSuperAdmin) {
       onboarding = {
         status: 'COMPLETED',
-        destination: '/dashboard',
+        destination: '/admin',
         canRegisterShop: true,
         hasPendingInvitations: false,
       };
@@ -1238,13 +1238,14 @@ export const clerkSync = async ({ clerkId, email, name, avatar, phone } = {}) =>
         }
       }
 
-      // If user has no businessId and is an owner or active member, re-link their store
+      // Preserve persisted user.role — never auto-mutate ordinary user roles during Clerk sync.
+      // Only link missing businessId for existing owned/active businesses without changing role.
       if (!user.businessId && user.role !== 'SUPER_ADMIN') {
         const owned = await prisma.business.findFirst({ where: { ownerId: user.id } }).catch(() => null);
         if (owned) {
           user = await prisma.user.update({
             where: { id: user.id },
-            data: { businessId: owned.id, isOwner: true, role: 'ADMIN' },
+            data: { businessId: owned.id },
           });
         } else {
           const activeMember = await prisma.businessMember.findFirst({
@@ -1253,7 +1254,7 @@ export const clerkSync = async ({ clerkId, email, name, avatar, phone } = {}) =>
           if (activeMember) {
             user = await prisma.user.update({
               where: { id: user.id },
-              data: { businessId: activeMember.businessId, role: activeMember.role || user.role },
+              data: { businessId: activeMember.businessId },
             });
           }
         }
@@ -1275,15 +1276,15 @@ export const clerkSync = async ({ clerkId, email, name, avatar, phone } = {}) =>
     }
 
     if (!user) {
-      const isSuper = isAdminEmail(normalizedEmail);
       user = {
         id: clerkId || 'clerk-' + Date.now(),
         name: displayName,
         email: normalizedEmail,
         avatar: avatar || null,
-        role: isSuper ? 'SUPER_ADMIN' : 'NONE',
+        role: 'NONE',
+        platformRole: 'STANDARD_USER',
         businessId: null,
-        isOwner: isSuper,
+        isOwner: false,
         isActive: true,
       };
     }
@@ -1302,9 +1303,41 @@ export const clerkSync = async ({ clerkId, email, name, avatar, phone } = {}) =>
       userWithSub = sanitizeUser(user);
     }
 
+    const caProfile = user?.id
+      ? await prisma.caProfile.findUnique({
+          where: { userId: user.id },
+          select: { id: true, status: true, firmName: true, icaiMembershipNo: true },
+        }).catch(() => null)
+      : null;
+    const hasApprovedCaProfile = caProfile?.status === 'APPROVED';
+
+    const effectiveUserRole =
+      hasApprovedCaProfile && (!user.role || user.role === 'NONE' || user.role === 'UNASSIGNED')
+        ? 'CA'
+        : user.role;
+
+    const platformRole = effectiveUserRole === 'SUPER_ADMIN' ? 'SUPER_ADMIN' : 'STANDARD_USER';
+    const workspaceRole = effectiveUserRole === 'SUPER_ADMIN'
+      ? (user.businessId ? 'BUSINESS_OWNER' : null)
+      : (user.isOwner ? 'BUSINESS_OWNER' : (effectiveUserRole && effectiveUserRole !== 'NONE' ? effectiveUserRole : null));
+
     return {
       user: {
         ...(userWithSub || sanitizeUser(user)),
+        role: effectiveUserRole,
+        clerkUserId: clerkId || user.googleId || user.id,
+        platformRole,
+        workspaceRole,
+        caProfile,
+        hasApprovedCaProfile,
+        activeWorkspace:
+          platformRole === 'SUPER_ADMIN'
+            ? { type: 'SUPER_ADMIN', role: 'SUPER_ADMIN' }
+            : user.businessId
+            ? { type: 'BUSINESS', businessId: user.businessId, role: workspaceRole }
+            : hasApprovedCaProfile
+            ? { type: 'CA', role: 'CA', caProfileId: caProfile.id, status: caProfile.status }
+            : null,
         isNewUser: Boolean(isNewUser),
         hasShopConfig: true,
       },
@@ -1312,15 +1345,15 @@ export const clerkSync = async ({ clerkId, email, name, avatar, phone } = {}) =>
     };
   } catch (err) {
     console.error('[clerkSync error]:', err);
-    const isSuper = isAdminEmail(normalizedEmail);
     const fallbackUser = {
       id: clerkId || 'clerk-user-01',
       name: displayName,
       email: normalizedEmail,
       avatar: avatar || null,
-      role: isSuper ? 'SUPER_ADMIN' : 'NONE',
+      role: 'NONE',
+      platformRole: 'STANDARD_USER',
       businessId: null,
-      isOwner: isSuper,
+      isOwner: false,
       isActive: true,
     };
     let tokens = null;

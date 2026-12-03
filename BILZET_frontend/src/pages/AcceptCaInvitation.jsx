@@ -299,7 +299,7 @@ export default function AcceptCaInvitation() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   to="/sign-in"
-                  className="w-full sm:w-auto px-5 py-2.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold transition"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold transition"
                 >
                   Go to Sign In
                 </Link>
@@ -345,7 +345,7 @@ export default function AcceptCaInvitation() {
 
               {/* Message from inviter (if any) */}
               {invitationData.message && (
-                <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--ink)] border border-[var(--ink)]/40 text-xs text-[var(--brand-green-hover)] leading-relaxed italic">
+                <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--ink)] border border-[var(--ink)]/40 text-xs text-white leading-relaxed italic">
                   "{invitationData.message}"
                 </div>
               )}
@@ -397,7 +397,7 @@ export default function AcceptCaInvitation() {
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
                       <Link
                         to={`/sign-in?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}&email=${encodeURIComponent(invitedEmail)}`}
-                        className="w-full sm:w-auto px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold transition"
+                        className="w-full sm:w-auto px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold transition"
                       >
                         Sign In as {invitationData.recipientEmail || invitationData.email}
                       </Link>
@@ -454,7 +454,7 @@ export default function AcceptCaInvitation() {
                     </div>
 
                     {inlineError && (
-                      <div className="p-3 rounded-[var(--radius-control)] bg-[var(--ink)] border border-[var(--ink)] text-[var(--text-heading)] text-xs flex items-center gap-2">
+                      <div className="p-3 rounded-[var(--radius-control)] bg-[var(--ink)] border border-[var(--ink)] text-white text-xs flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4 text-[var(--text-heading)] shrink-0" />
                         <span>{inlineError}</span>
                       </div>

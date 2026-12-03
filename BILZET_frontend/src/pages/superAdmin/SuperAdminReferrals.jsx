@@ -284,7 +284,7 @@ export default function SuperAdminReferrals() {
             {loadingRedemptions ? (
               <div className="py-16 text-center text-xs text-[#111111]">Loading redemption records…</div>
             ) : redemptions.length === 0 ? (
-              <div className="py-16 text-center text-[#D1E7DC] text-xs">
+              <div className="py-16 text-center text-[var(--text-secondary)] text-xs">
                 No redemption requests found for the selected status.
               </div>
             ) : (
@@ -324,7 +324,7 @@ export default function SuperAdminReferrals() {
                               {r.payoutDetails?.upiId || r.payoutDetails?.accountNumber || "—"}
                             </span>
                             {r.payoutDetails?.bankIfsc && (
-                              <span className="text-[10px] text-[#D1E7DC] font-mono block">
+                              <span className="text-[10px] text-[var(--text-secondary)] font-mono block">
                                 IFSC: {r.payoutDetails?.bankIfsc}
                               </span>
                             )}
@@ -356,7 +356,7 @@ export default function SuperAdminReferrals() {
                                 {r.paymentReference}
                               </span>
                             ) : (
-                              <span className="text-[#D1E7DC]">—</span>
+                              <span className="text-[var(--text-secondary)]">—</span>
                             )}
                           </td>
                           <td className="px-5 py-3.5 text-[#111111] text-[11px]">
@@ -461,7 +461,7 @@ export default function SuperAdminReferrals() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter") fetchReferrals(1);
                 }}
-                className="w-full pl-9 pr-3.5 py-2 bg-[#EAF7F0] border border-[#F7F8F7] rounded-[var(--radius-control)] text-xs text-[#111111] placeholder-[#D1E7DC] focus:outline-none focus:border-[#111111]"
+                className="w-full pl-9 pr-3.5 py-2 bg-[#EAF7F0] border border-[#F7F8F7] rounded-[var(--radius-control)] text-xs text-[#111111] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#111111]"
               />
             </div>
 
@@ -498,7 +498,7 @@ export default function SuperAdminReferrals() {
             {loadingReferrals ? (
               <div className="py-16 text-center text-xs text-[#111111]">Loading referral directory…</div>
             ) : referrals.length === 0 ? (
-              <div className="py-16 text-center text-[#D1E7DC] text-xs">No referral attributions found.</div>
+              <div className="py-16 text-center text-[var(--text-secondary)] text-xs">No referral attributions found.</div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
@@ -531,7 +531,7 @@ export default function SuperAdminReferrals() {
                             <span className="font-bold text-[#111111] block">
                               {rf.referredBusiness?.name || rf.referredBusinessName || "Referred Store"}
                             </span>
-                            <span className="text-[10px] text-[#D1E7DC] font-mono">
+                            <span className="text-[10px] text-[var(--text-secondary)] font-mono">
                               ID: {rf.referredBusinessId || "—"}
                             </span>
                           </td>
@@ -545,7 +545,7 @@ export default function SuperAdminReferrals() {
                                 <Clock size={11} /> REGISTERED (AWAITING 1ST PAYMENT)
                               </span>
                             ) : (
-                              <span className="text-[10px] text-[#D1E7DC]">
+                              <span className="text-[10px] text-[var(--text-secondary)]">
                                 {rf.status}
                               </span>
                             )}
@@ -556,7 +556,7 @@ export default function SuperAdminReferrals() {
                                 {rf.qualifyingPaymentRef}
                               </span>
                             ) : (
-                              <span className="text-[#D1E7DC] italic">None (Unpaid)</span>
+                              <span className="text-[var(--text-secondary)] italic">None (Unpaid)</span>
                             )}
                           </td>
                           <td className="px-5 py-3.5 text-[#111111] text-[11px]">
@@ -570,7 +570,7 @@ export default function SuperAdminReferrals() {
                             {isEligible ? (
                               <span className="text-[#111111]">+{rf.rewardCoins || 100}</span>
                             ) : (
-                              <span className="text-[#D1E7DC] font-normal">0</span>
+                              <span className="text-[var(--text-secondary)] font-normal">0</span>
                             )}
                           </td>
                         </tr>
@@ -641,7 +641,7 @@ export default function SuperAdminReferrals() {
                   className="w-full px-3.5 py-2.5 bg-[#EAF7F0] border border-[#F7F8F7] rounded-[var(--radius-control)] text-[#111111] font-bold focus:outline-none focus:border-[#111111]"
                   required
                 />
-                <span className="text-[11px] text-[#D1E7DC] mt-0.5 block">Standard rule: 100 coins per eligible first paid subscription</span>
+                <span className="text-[11px] text-[var(--text-secondary)] mt-0.5 block">Standard rule: 100 coins per eligible first paid subscription</span>
               </div>
 
               {/* Conversion Rate (Rupees Per Coin) */}
@@ -658,7 +658,7 @@ export default function SuperAdminReferrals() {
                   className="w-full px-3.5 py-2.5 bg-[#EAF7F0] border border-[#F7F8F7] rounded-[var(--radius-control)] text-[#111111] font-bold focus:outline-none focus:border-[#111111]"
                   required
                 />
-                <span className="text-[11px] text-[#D1E7DC] mt-0.5 block">Standard rule: 1.0 (100 coins = ₹100)</span>
+                <span className="text-[11px] text-[var(--text-secondary)] mt-0.5 block">Standard rule: 1.0 (100 coins = ₹100)</span>
               </div>
 
               {/* Minimum Redemption Coins */}
@@ -675,7 +675,7 @@ export default function SuperAdminReferrals() {
                   className="w-full px-3.5 py-2.5 bg-[#EAF7F0] border border-[#F7F8F7] rounded-[var(--radius-control)] text-[#111111] font-bold focus:outline-none focus:border-[#111111]"
                   required
                 />
-                <span className="text-[11px] text-[#D1E7DC] mt-0.5 block">Standard rule: 500 coins = ₹500</span>
+                <span className="text-[11px] text-[var(--text-secondary)] mt-0.5 block">Standard rule: 500 coins = ₹500</span>
               </div>
 
               <div className="pt-2">
@@ -712,7 +712,7 @@ export default function SuperAdminReferrals() {
                   setSelectedRedemption(null);
                   setActionType(null);
                 }}
-                className="text-[#D1E7DC] hover:text-[#111111]"
+                className="text-[var(--text-secondary)] hover:text-[#111111]"
               >
                 ✕
               </button>
@@ -784,7 +784,7 @@ export default function SuperAdminReferrals() {
                       onChange={(e) => setRejectionReason(e.target.value)}
                       className="w-full p-2.5 bg-[#EAF7F0] border border-[#F7F8F7] rounded-[var(--radius-control)] text-[#111111] focus:outline-none focus:border-[#111111]"
                     />
-                    <span className="text-[11px] text-[#D1E7DC] mt-1 block">
+                    <span className="text-[11px] text-[var(--text-secondary)] mt-1 block">
                       Reserved coins will be immediately unlocked and restored to the CA&apos;s available balance.
                     </span>
                   </div>
@@ -831,7 +831,7 @@ export default function SuperAdminReferrals() {
                       onChange={(e) => setActionNotes(e.target.value)}
                       className="w-full p-2.5 bg-[#EAF7F0] border border-[#F7F8F7] rounded-[var(--radius-control)] text-[#111111] focus:outline-none focus:border-[#111111]"
                     />
-                    <span className="text-[11px] text-[#D1E7DC] mt-1 block">
+                    <span className="text-[11px] text-[var(--text-secondary)] mt-1 block">
                       Approval authorizes manual payment dispatch. It does not finalize coins until payment is recorded.
                     </span>
                   </div>

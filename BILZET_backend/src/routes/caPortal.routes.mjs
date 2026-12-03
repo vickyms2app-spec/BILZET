@@ -1,17 +1,36 @@
 import { Router } from 'express';
 import { verifyAuth } from '../middleware/auth.middleware.mjs';
-import { authorizeRoles } from '../middleware/role.middleware.mjs';
+import { ApiError } from '../utils/ApiError.mjs';
 import caPortalController from '../controllers/caPortal.controller.mjs';
 
 const router = Router();
 
 // ══════════════════════════════════════════════════════════════
 // SERVER-SIDE ROLE-BASED ACCESS CONTROL (RBAC)
-// ONLY Authenticated Users with 'CA' or 'SUPER_ADMIN' Role are permitted!
-// Hiding navigation alone is insufficient — all API requests are validated here.
+// ONLY Authenticated Users with 'SUPER_ADMIN', verified 'CA' role,
+// or an APPROVED CaProfile are permitted!
+// Unapproved CAs (PENDING/REJECTED/SUSPENDED) are denied.
 // ══════════════════════════════════════════════════════════════
+const authorizeCaPortal = (req, res, next) => {
+  const user = req.user;
+  if (!user) return next(ApiError.unauthorized('Authentication required'));
+  const role = String(user.role || '').toUpperCase();
+  if (role === 'SUPER_ADMIN' || user.isSuperAdmin) return next();
+
+  // If user has a CaProfile that is not APPROVED, deny access even if role was previously set
+  if (user.caProfileStatus && user.caProfileStatus !== 'APPROVED') {
+    return next(ApiError.forbidden(`CA Workspace access denied: application status is ${user.caProfileStatus}.`));
+  }
+
+  if (user.hasApprovedCaProfile || role === 'CA' || role === 'ACCOUNTANT') {
+    return next();
+  }
+
+  return next(ApiError.forbidden('Approved CA Connect profile is required to access CA Workspace.'));
+};
+
 router.use(verifyAuth);
-router.use(authorizeRoles('CA', 'SUPER_ADMIN'));
+router.use(authorizeCaPortal);
 
 router.get('/stores', caPortalController.getAuthorizedStores);
 router.get('/invoices', caPortalController.getInvoices);

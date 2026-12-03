@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   Boxes,
   Plus,
@@ -613,7 +613,7 @@ export default function Inventory() {
             type="button"
             id="adjust-stock-btn"
             onClick={() => openAdjustModalFor(null)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--ink)] text-[var(--brand-green-text)] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] transition cursor-pointer"
           >
             <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" />
             <span>Adjust Stock</span>
@@ -712,23 +712,21 @@ export default function Inventory() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TABS (STOCK OVERVIEW vs HISTORY)
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="flex items-center gap-6 border-b border-[var(--border)] pt-1">
+      <div className="bilzet-tab-list pt-1">
         <button
           type="button"
           onClick={() => setActiveTab("overview")}
-          className={`pb-2.5 text-xs font-semibold border-b-2 transition flex items-center gap-1.5 cursor-pointer ${
-            activeTab === "overview"
-              ? "bg-[var(--ink)] text-[var(--text-heading)]"
-              : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
+          className={`bilzet-tab ${
+            activeTab === "overview" ? "bilzet-tab-active" : "bilzet-tab-inactive"
           }`}
         >
-          <Boxes size={14} className={activeTab === "overview" ? "text-[var(--text-heading)]" : ""} />
+          <Boxes size={16} className="shrink-0" />
           <span>Current Stock Overview</span>
           <span
-            className={`text-[11px] px-2 py-0.2 rounded-full font-mono font-bold ${
+            className={`bilzet-tab-badge font-mono ${
               activeTab === "overview"
-                ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] border border-[var(--ink)]/30"
-                : "bg-[var(--canvas)] text-[var(--text-secondary)]"
+                ? "bg-[var(--light-green)] text-[var(--brand-green-text)] border border-[var(--light-green-border)]"
+                : "bg-[var(--canvas)] text-[var(--text-secondary)] border border-[var(--border)]"
             }`}
           >
             {filtered.length}
@@ -738,19 +736,17 @@ export default function Inventory() {
         <button
           type="button"
           onClick={() => setActiveTab("history")}
-          className={`pb-2.5 text-xs font-semibold border-b-2 transition flex items-center gap-1.5 cursor-pointer ${
-            activeTab === "history"
-              ? "bg-[var(--ink)] text-[var(--text-heading)]"
-              : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
+          className={`bilzet-tab ${
+            activeTab === "history" ? "bilzet-tab-active" : "bilzet-tab-inactive"
           }`}
         >
-          <History size={14} className={activeTab === "history" ? "text-[var(--text-heading)]" : ""} />
+          <History size={16} className="shrink-0" />
           <span>Adjustment &amp; Stock History</span>
           <span
-            className={`text-[11px] px-2 py-0.2 rounded-full font-mono font-bold ${
+            className={`bilzet-tab-badge font-mono ${
               activeTab === "history"
-                ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] border border-[var(--ink)]/30"
-                : "bg-[var(--canvas)] text-[var(--text-secondary)]"
+                ? "bg-[var(--light-green)] text-[var(--brand-green-text)] border border-[var(--light-green-border)]"
+                : "bg-[var(--canvas)] text-[var(--text-secondary)] border border-[var(--border)]"
             }`}
           >
             {history.length}
@@ -775,7 +771,7 @@ export default function Inventory() {
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-              <span className="text-[11px] font-medium text-[#737373] whitespace-nowrap hidden sm:inline">
+              <span className="text-xs font-medium text-[var(--text-secondary)] whitespace-nowrap hidden sm:inline">
                 Category:
               </span>
               <div className="flex items-center gap-1.5">
@@ -786,8 +782,8 @@ export default function Inventory() {
                     onClick={() => setSelectedCat(cat)}
                     className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                       selectedCat === cat
-                        ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--surface)] font-semibold"
-                        : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-600)] border border-[var(--border)]"
+                        ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold"
+                        : "bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--paper)] hover:text-[var(--text-heading)] border border-[var(--border)]"
                     }`}
                   >
                     {cat}
@@ -812,20 +808,20 @@ export default function Inventory() {
           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
           <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left border-collapse bg-white">
-                <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+              <table className="w-full text-[13.5px] text-left border-collapse bg-white">
+                <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
                   <tr>
-                    <th className="py-2.5 px-4 min-w-[170px]">Product Name</th>
-                    <th className="py-2.5 px-3 min-w-[100px]">SKU / Barcode</th>
-                    <th className="py-2.5 px-3 min-w-[95px]">Category</th>
-                    <th className="py-2.5 px-3 text-right min-w-[95px]">Available</th>
-                    <th className="py-2.5 px-3 text-right min-w-[75px]">Sold</th>
-                    <th className="py-2.5 px-3 text-right min-w-[75px]">Reserved</th>
-                    <th className="py-2.5 px-3 text-right min-w-[80px]">Min Stock</th>
-                    <th className="py-2.5 px-3 text-right min-w-[95px]">Purchase Price</th>
-                    <th className="py-2.5 px-3.5 text-center min-w-[110px]">Stock Status</th>
-                    <th className="py-2.5 px-3 text-right min-w-[110px]">Stock Valuation</th>
-                    <th className="py-2.5 px-3 text-center min-w-[80px]">Actions</th>
+                    <th className="py-3 px-4 min-w-[170px]">Product Name</th>
+                    <th className="py-3 px-3 min-w-[100px]">SKU / Barcode</th>
+                    <th className="py-3 px-3 min-w-[95px]">Category</th>
+                    <th className="py-3 px-3 text-right min-w-[95px]">Available</th>
+                    <th className="py-3 px-3 text-right min-w-[75px]">Sold</th>
+                    <th className="py-3 px-3 text-right min-w-[75px]">Reserved</th>
+                    <th className="py-3 px-3 text-right min-w-[80px]">Min Stock</th>
+                    <th className="py-3 px-3 text-right min-w-[95px]">Purchase Price</th>
+                    <th className="py-3 px-3.5 text-center min-w-[110px]">Stock Status</th>
+                    <th className="py-3 px-3 text-right min-w-[110px]">Stock Valuation</th>
+                    <th className="py-3 px-3 text-center min-w-[80px]">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)] bg-white">
@@ -899,7 +895,7 @@ export default function Inventory() {
                                   {item.name}
                                 </p>
                                 {item.brand && (
-                                  <span className="text-[11px] text-[#D1E7DC] font-normal leading-none block mt-0.5">
+                                  <span className="text-[11px] text-[var(--text-secondary)] font-normal leading-none block mt-0.5">
                                     {item.brand}
                                   </span>
                                 )}
@@ -924,7 +920,7 @@ export default function Inventory() {
                             <span
                               className={`inline-flex items-center gap-1.5 font-semibold text-xs font-mono ${
                                 isOut
-                                  ? "text-[#D1E7DC]"
+                                  ? "text-[var(--text-secondary)]"
                                   : isLow
                                   ? "text-[#111111]"
                                   : "text-[#111111]"
@@ -966,7 +962,7 @@ export default function Inventory() {
                           {/* 9. Stock Status */}
                           <td className="py-3 px-3.5 text-center">
                             {isOut ? (
-                              <span className="inline-flex text-[10px] font-semibold text-[#D1E7DC] uppercase tracking-wider">
+                              <span className="inline-flex text-[10px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
                                 Out of Stock
                               </span>
                             ) : isLow ? (
@@ -1139,7 +1135,7 @@ export default function Inventory() {
         title="Adjust Stock Level"
         subtitle="Record inventory additions, deductions or physical count reconciliation"
         icon={Boxes}
-        iconColor="text-[var(--text-heading)] bg-[var(--ink)] bg-[var(--ink)]"
+        iconColor="text-white bg-[var(--ink)] bg-[var(--ink)]"
         maxWidth="max-w-lg"
         footer={
           <div className="w-full flex items-center justify-end gap-2">
@@ -1273,7 +1269,7 @@ export default function Inventory() {
               isInvalidRemoval
                 ? "bg-[var(--surface)] border-[#111111]/40 text-[var(--text-heading)]"
                 : adjustType === "ADD"
-                ? "bg-[var(--slate-50)] bg-[var(--ink)]/30 text-[var(--brand-green-hover)]"
+                ? "bg-[var(--slate-50)] bg-[var(--ink)]/30 text-white"
                 : "bg-[var(--canvas)] border-[var(--border)] text-[var(--text-heading)]"
             }`}
           >

@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+import { useState, useEffect } from "react";
+import { supportApi } from "../api";
 import {
   LifeBuoy,
   Phone,
@@ -199,12 +200,59 @@ export default function Support() {
     return matchStatus && matchPriority && matchCategory && matchSearch;
   });
 
-  const handleTicketSubmit = (e) => {
+  useEffect(() => {
+    supportApi
+      .getMyTickets()
+      .then((res) => {
+        const dbTickets = res?.tickets || [];
+        if (dbTickets.length > 0) {
+          setTickets(
+            dbTickets.map((t) => ({
+              id: t.ticketRef || t.id,
+              dbId: t.id,
+              customer: "Your Account",
+              phone: customerPhone || "+91",
+              email: "",
+              subject: t.subject,
+              category: t.category,
+              priority: t.priority.charAt(0) + t.priority.slice(1).toLowerCase(),
+              status: t.status,
+              assignedStaff: "Support Desk",
+              createdAt: t.createdAt,
+              updatedAt: t.updatedAt,
+              description: t.description,
+              history: (t.messages || []).map((m) => ({
+                sender: m.senderName,
+                role: m.senderRole === "USER" ? "customer" : "agent",
+                time: new Date(m.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
+                message: m.message,
+              })),
+              notes: [],
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleTicketSubmit = async (e) => {
     e.preventDefault();
     if (!ticketSubject.trim() || !ticketMessage.trim()) return;
 
+    let createdTicket = null;
+    try {
+      const res = await supportApi.createTicket({
+        category: ticketCategory,
+        subject: ticketSubject.trim(),
+        description: ticketMessage.trim(),
+        priority: ticketPriority.toUpperCase(),
+      });
+      createdTicket = res?.ticket;
+    } catch (_) {}
+
     const newTicket = {
-      id: `TCK-${1043 + tickets.length}`,
+      id: createdTicket?.ticketRef || `TCK-${1043 + tickets.length}`,
+      dbId: createdTicket?.id,
       customer: customerName.trim() || "Store Owner",
       phone: customerPhone.trim() || "+91 88254 54486",
       email: email,
@@ -212,7 +260,7 @@ export default function Support() {
       category: ticketCategory,
       priority: ticketPriority,
       status: "OPEN",
-      assignedStaff: "Karthik Kumar",
+      assignedStaff: "Support Desk",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       description: ticketMessage.trim(),
@@ -236,7 +284,7 @@ export default function Support() {
       setCustomerPhone("");
       setTicketMessage("");
       setActiveTab("tickets");
-    }, 2000);
+    }, 1500);
   };
 
   const handleSendReply = (e) => {
@@ -437,7 +485,7 @@ export default function Support() {
           onClick={() => setActiveTab("tickets")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "tickets"
-              ? "bg-[var(--ink)] text-[var(--text-heading)]"
+              ? "bg-[var(--ink)] text-white"
               : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -449,7 +497,7 @@ export default function Support() {
           onClick={() => setActiveTab("new_ticket")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "new_ticket"
-              ? "bg-[var(--ink)] text-[var(--text-heading)]"
+              ? "bg-[var(--ink)] text-white"
               : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -461,7 +509,7 @@ export default function Support() {
           onClick={() => setActiveTab("faq")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "faq"
-              ? "bg-[var(--ink)] text-[var(--text-heading)]"
+              ? "bg-[var(--ink)] text-white"
               : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -473,7 +521,7 @@ export default function Support() {
           onClick={() => setActiveTab("contact")}
           className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
             activeTab === "contact"
-              ? "bg-[var(--ink)] text-[var(--text-heading)]"
+              ? "bg-[var(--ink)] text-white"
               : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
           }`}
         >
@@ -585,18 +633,18 @@ export default function Support() {
                     filteredTickets.map((ticket) => {
                       const priorityColor =
                         ticket.priority === "Urgent"
-                          ? "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+                          ? "bg-[var(--surface)] text-[var(--text-heading)]"
                           : ticket.priority === "High"
-                          ? "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+                          ? "bg-[var(--surface)] text-[var(--text-heading)]"
                           : ticket.priority === "Medium"
                           ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] bg-[var(--ink)]/30"
                           : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)]";
 
                       const statusColor =
                         ticket.status === "OPEN"
-                          ? "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+                          ? "bg-[var(--surface)] text-[var(--text-heading)]"
                           : ticket.status === "PENDING"
-                          ? "bg-[var(--surface)] text-[var(--text-heading)] bg-[var(--ink)]"
+                          ? "bg-[var(--surface)] text-[var(--text-heading)]"
                           : ticket.status === "RESOLVED"
                           ? "bg-[var(--slate-50)] text-[var(--text-heading)] border-[var(--border)]"
                           : "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)]";

@@ -65,17 +65,83 @@ import {
   Keyboard,
 } from "lucide-react";
 import { useAuth } from "../../store/auth";
+import { useStore } from "../../store/storeContext";
 import { useConnectionStatus } from "../../hooks/useConnectionStatus";
 import Logo from "../common/Logo";
 import { hasClerk } from "../../config/clerk";
 import { customersApi, productsApi, salesApi, settingsApi, staffApi } from "../../api";
-import { isAdminEmail, isAdminUser } from "../../utils/security";
+import { isAdminEmail, isAdminUser, isSuperAdminUser } from "../../utils/security";
 import { useSecurityStore } from "../../store/securityStore";
 import { usePermissions } from "../../hooks/usePermissions";
 import StoreSwitcher from "../common/StoreSwitcher";
 import NotificationBell from "../common/NotificationBell";
 import KeyboardShortcutsModal from "../common/KeyboardShortcutsModal";
 import NewBillButton from "../common/NewBillButton";
+
+const SUPER_ADMIN_NAV_SECTIONS = [
+  {
+    title: "OVERVIEW",
+    key: "sa_overview",
+    items: [
+      { label: "Platform Dashboard", path: "/admin", icon: LayoutGrid },
+      { label: "Platform Analytics", path: "/admin/analytics", icon: BarChart3 },
+    ],
+  },
+  {
+    title: "MANAGEMENT",
+    key: "sa_management",
+    items: [
+      { label: "User Management", path: "/admin/users", icon: Users },
+      { label: "Business Management", path: "/admin/businesses", icon: Building2 },
+      { label: "Dealer Management", path: "/admin/dealers", icon: Briefcase },
+      { label: "CA Management", path: "/admin/cas", icon: ShieldCheck },
+    ],
+  },
+  {
+    title: "APPROVALS",
+    key: "sa_approvals",
+    items: [
+      { label: "Business Applications", path: "/admin/approvals/business", icon: Building2 },
+      { label: "Dealer Applications", path: "/admin/approvals/dealer", icon: Briefcase },
+      { label: "CA Applications", path: "/admin/approvals/ca", icon: CheckSquare },
+    ],
+  },
+  {
+    title: "FINANCE",
+    key: "sa_finance",
+    items: [
+      { label: "Subscription Management", path: "/admin/subscriptions", icon: CreditCard },
+      { label: "Payment Management", path: "/admin/payments", icon: Receipt },
+      { label: "Commission Management", path: "/admin/commissions", icon: DollarSign },
+      { label: "Payout Management", path: "/admin/payouts", icon: Wallet },
+    ],
+  },
+  {
+    title: "COMMUNICATION",
+    key: "sa_communication",
+    items: [
+      { label: "Notification Center", path: "/admin/notifications", icon: Bell },
+      { label: "Support Tickets", path: "/admin/support", icon: LifeBuoy },
+      { label: "Communication Center", path: "/admin/communication", icon: MessageSquare },
+    ],
+  },
+  {
+    title: "SECURITY",
+    key: "sa_security",
+    items: [
+      { label: "Roles and Permissions", path: "/admin/roles", icon: Shield },
+      { label: "Audit Logs", path: "/admin/audit-logs", icon: History },
+      { label: "Admin Console and Vault", path: "/admin/vault", icon: Lock },
+    ],
+  },
+  {
+    title: "SETTINGS",
+    key: "sa_settings",
+    items: [
+      { label: "Platform Settings", path: "/admin/settings", icon: SlidersHorizontal },
+    ],
+  },
+];
 
 const caMainNavItems = [
   { label: "CA Dashboard", path: "/ca-portal/dashboard", icon: LayoutGrid },
@@ -158,10 +224,12 @@ const navSections = [
     ],
   },
   {
-    title: "CA CONNECT",
+    title: "ECOSYSTEM & CONNECT",
     key: "ca_connect",
     items: [
+      { label: "Business Ecosystem", path: "/ecosystem", icon: Building2 },
       { label: "CA Collaboration", path: "/ca-connect", icon: Briefcase },
+      { label: "Dealer Connect", path: "/dealer-connect", icon: Briefcase },
     ],
   },
   {
@@ -211,6 +279,7 @@ export default function Layout({ children }) {
   const quickCreateRef = useRef(null);
   const helpDropdownRef = useRef(null);
   const { user, logout } = useAuth();
+  const { currentStore, switching: storeSwitching } = useStore();
   const { adminRevealed, toggleAdminReveal } = useSecurityStore();
   const { hasPermission, isOwner, isSuperAdmin } = usePermissions();
   const isAuthorizedAdmin = isAdminUser(user) || isAdminEmail(user?.email);
@@ -227,8 +296,12 @@ export default function Layout({ children }) {
 
   const displayName = user?.name || "Admin User";
   const displayRole =
-    user?.role === "ADMIN" || !user?.role
+    user?.platformRole === "SUPER_ADMIN" || user?.role === "SUPER_ADMIN" || user?.isSuperAdmin
+      ? "Super Admin"
+      : user?.role === "ADMIN" || user?.role === "OWNER" || !user?.role
       ? "Business Owner"
+      : user.role === "CA"
+      ? "CA / Tax Consultant"
       : user.role;
 
   const userInitials = useMemo(() => {
@@ -283,8 +356,8 @@ export default function Layout({ children }) {
   const [unreadCount, setUnreadCount] = useState(0);
   const [notifications, setNotifications] = useState([]);
   const [shopInfo, setShopInfo] = useState({
-    shopName: "BILZET Store",
-    address: "Main Branch",
+    shopName: "",
+    address: "",
   });
 
   // Header quick punch attendance state
@@ -327,10 +400,10 @@ export default function Layout({ children }) {
     refreshHeaderAttendance();
     try {
       const settings = await settingsApi.get();
-      if (settings?.shopName) {
+      if (settings?.shopName && settings.shopName !== "BILZET Store") {
         setShopInfo({
-          shopName: settings.shopName || "BILZET Store",
-          address: settings.address || settings.state || "Main Branch",
+          shopName: settings.shopName,
+          address: settings.address || settings.state || "",
         });
       }
     } catch {}
@@ -460,7 +533,38 @@ export default function Layout({ children }) {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  const isCA = user?.role === "CA" || location.pathname.startsWith("/ca-portal");
+  const isSuperAdminPlatform = isSuperAdminUser(user);
+  const hasBusinessMembership = Boolean(user?.businessId || user?.isOwner);
+  const storedWorkspacePref = (() => {
+    try {
+      return localStorage.getItem("bilzet_active_workspace") || "SUPER_ADMIN";
+    } catch {
+      return "SUPER_ADMIN";
+    }
+  })();
+
+  const activeWorkspaceMode = isSuperAdminPlatform
+    ? location.pathname.startsWith("/admin")
+      ? "SUPER_ADMIN"
+      : storedWorkspacePref === "BUSINESS_OWNER" && hasBusinessMembership
+      ? "BUSINESS_OWNER"
+      : "SUPER_ADMIN"
+    : "BUSINESS";
+
+  const switchPlatformWorkspace = (mode) => {
+    try {
+      localStorage.setItem("bilzet_active_workspace", mode);
+    } catch (_) {}
+    if (mode === "SUPER_ADMIN") {
+      nav("/admin");
+    } else if (hasBusinessMembership) {
+      nav("/dashboard");
+    }
+  };
+
+  const isCA =
+    activeWorkspaceMode !== "SUPER_ADMIN" &&
+    (user?.role === "CA" || location.pathname.startsWith("/ca-portal"));
 
   const isCaItemActive = useCallback((path) => {
     const p = location.pathname;
@@ -553,6 +657,10 @@ export default function Layout({ children }) {
       "/audit-logs": ["audit_logs.view"],
     };
 
+    if (activeWorkspaceMode === "SUPER_ADMIN") {
+      return SUPER_ADMIN_NAV_SECTIONS;
+    }
+
     if (isCA) {
       return caNavSections;
     }
@@ -593,7 +701,7 @@ export default function Layout({ children }) {
         return { ...sec, items };
       })
       .filter((sec) => sec.items.length > 0);
-  }, [user, isAuthorizedAdmin, isOwner, isSuperAdmin, hasPermission, isPremium, isProOrHigher]);
+  }, [user, isAuthorizedAdmin, isOwner, isSuperAdmin, hasPermission, isPremium, isProOrHigher, activeWorkspaceMode, isCA]);
 
   // Dynamic breadcrumb matching
   const currentBreadcrumb = useMemo(() => {
@@ -606,7 +714,7 @@ export default function Layout({ children }) {
       }
     }
     if (path.startsWith("/invoices/")) return { category: "Sales & Billing", page: "Invoice Details", icon: FileText };
-    if (path === "/admin" || path === "/app-admin") return { category: "Administration", page: "Admin Console & Vault", icon: Shield };
+    if (path.startsWith("/admin") || path === "/app-admin") return { category: "Super Admin Workspace", page: "Platform Administration", icon: Shield };
     return { category: "Overview", page: "BILZET Business ERP", icon: LayoutGrid };
   }, [location.pathname, displayedNavSections]);
 
@@ -652,14 +760,36 @@ export default function Layout({ children }) {
           )}
         </div>
 
-        {/* Quick Action Button: POS Billing / CA Audit Suite */}
+        {/* Quick Action Button: Super Admin / CA Audit / POS Billing */}
         {sidebarOpen ? (
           <div className="px-3.5 pt-3 pb-2 shrink-0">
-            {user?.role === "CA" || location.pathname.startsWith("/ca-portal") ? (
+            {activeWorkspaceMode === "SUPER_ADMIN" ? (
+              <div className="space-y-1.5">
+                <NavLink
+                  to="/admin"
+                  className="w-full flex items-center justify-between px-3.5 py-2 rounded-[var(--radius-control)] font-semibold text-[13px] text-[var(--brand-green-text)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors group"
+                >
+                  <div className="flex items-center gap-2">
+                    <Shield size={16} className="text-[var(--brand-green-text)] shrink-0" />
+                    <span>Platform Dashboard</span>
+                  </div>
+                </NavLink>
+                {hasBusinessMembership && (
+                  <button
+                    type="button"
+                    onClick={() => switchPlatformWorkspace("BUSINESS_OWNER")}
+                    className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2 text-xs font-medium text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] bg-[var(--ink-hover)] rounded-[var(--radius-control)] transition border border-[var(--ink-hover)] cursor-pointer"
+                  >
+                    <ArrowRightLeft size={12} className="text-[var(--on-ink-muted)]" />
+                    <span>Business Workspace</span>
+                  </button>
+                )}
+              </div>
+            ) : user?.role === "CA" || location.pathname.startsWith("/ca-portal") ? (
               <div className="space-y-1.5">
                 <NavLink
                   to="/ca-portal/dashboard"
-                  className="w-full flex items-center justify-between px-3.5 py-2 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--on-ink)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors group"
+                  className="w-full flex items-center justify-between px-3.5 py-2 rounded-[var(--radius-control)] font-semibold text-[13px] text-[var(--brand-green-text)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors group"
                 >
                   <div className="flex items-center gap-2">
                     <ShieldCheck size={16} className="text-[var(--brand-green-text)] shrink-0" />
@@ -677,13 +807,13 @@ export default function Layout({ children }) {
             ) : (
               <NavLink
                 to="/billing"
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-semibold text-xs text-[var(--on-ink)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors group"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-semibold text-[13.5px] text-[var(--brand-green-text)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors group"
               >
                 <div className="flex items-center gap-2">
                   <Plus size={16} className="text-[var(--brand-green-text)] shrink-0" />
                   <span>New Bill</span>
                 </div>
-                <span className="text-[10px] font-mono tracking-wide text-[var(--brand-green-text)]/80">
+                <span className="px-1.5 py-0.5 rounded bg-white/75 border border-[var(--light-green-border)] text-[11px] font-mono font-bold tracking-wide text-[var(--brand-green-text)]">
                   F2
                 </span>
               </NavLink>
@@ -793,7 +923,7 @@ export default function Layout({ children }) {
                   {sidebarOpen ? (
                     <button
                       onClick={() => toggleSection(section.key)}
-                      className="w-full flex items-center justify-between px-3 pt-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] transition cursor-pointer"
+                      className="w-full flex items-center justify-between px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] transition cursor-pointer"
                     >
                       <span className="truncate">{section.title}</span>
                       <ChevronDown
@@ -826,7 +956,7 @@ export default function Layout({ children }) {
                             key={item.path}
                             to={item.path}
                             title={!sidebarOpen ? item.label : undefined}
-                            className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-xs transition-colors duration-150 relative group ${
+                            className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-[13.5px] leading-snug transition-colors duration-150 relative group ${
                               isActive
                                 ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--brand-green)]"
                                 : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
@@ -851,8 +981,8 @@ export default function Layout({ children }) {
           </nav>
         )}
 
-        {/* Admin Console & Vault — Only Bottom Item for non-CA */}
-        {isAuthorizedAdmin && !isCA && (
+        {/* Admin Console & Vault — Strictly Super Admin only */}
+        {isSuperAdminPlatform && !isCA && (
           <div className="p-2.5 border-t border-[var(--ink-hover)] shrink-0">
             {sidebarOpen ? (
               <NavLink
@@ -890,7 +1020,7 @@ export default function Layout({ children }) {
                 >
                   <Shield size={18} />
                 </NavLink>
-                <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--on-ink)] border border-[var(--ink-hover)] text-[11px] font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
+                <div className="hidden group-hover:flex absolute left-full ml-2 z-50 px-2.5 py-1 bg-[var(--ink)] border border-[var(--ink-hover)] text-white text-xs font-medium rounded-[var(--radius-control)] whitespace-nowrap shadow-[var(--shadow-overlay)] pointer-events-none items-center">
                   Admin Console &amp; Vault
                 </div>
               </div>
@@ -1011,7 +1141,7 @@ export default function Layout({ children }) {
               <nav className="flex-1 overflow-y-auto py-2 space-y-1.5">
                 {displayedNavSections.map((section) => (
                   <div key={section.title} className="space-y-0.5">
-                    <div className="px-2.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--on-ink-muted)]">
+                    <div className="px-2.5 pt-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--on-ink-muted)]">
                       {section.title}
                     </div>
                     {section.items.map((item) => {
@@ -1025,7 +1155,7 @@ export default function Layout({ children }) {
                           key={item.path}
                           to={item.path}
                           onClick={() => setMobileDrawer(false)}
-                          className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-xs transition-colors ${
+                          className={`flex items-center gap-2.5 px-3 min-h-[44px] rounded-[var(--radius-control)] text-sm transition-colors ${
                             isActive
                               ? "bg-[var(--ink-hover)] text-[var(--on-ink)] font-semibold border-l-[3px] border-[var(--brand-green)]"
                               : "text-[var(--on-ink-muted)] font-medium hover:text-[var(--on-ink)] hover:bg-[var(--ink-hover)]"
@@ -1057,7 +1187,7 @@ export default function Layout({ children }) {
                 </div>
               </div>
 
-              {isAuthorizedAdmin && !isCA && (
+              {isSuperAdminPlatform && !isCA && (
                 <NavLink
                   to="/admin"
                   onClick={() => setMobileDrawer(false)}
@@ -1293,18 +1423,50 @@ export default function Layout({ children }) {
 
           {/* Right: Store, Status, Notifications, Help, Shortcuts, Plan, Profile */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            {/* Store Switcher (Desktop only in header; accessible on mobile inside Profile/Drawer) */}
-            <div className="hidden md:block">
-              <StoreSwitcher variant="header" />
+            {/* Workspace Switcher (Super Admin) or Store Switcher (Business Owner) */}
+            <div className="hidden md:flex items-center gap-2">
+              {activeWorkspaceMode === "SUPER_ADMIN" ? (
+                <div className="flex items-center gap-1.5">
+                  <span className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold">
+                    Super Admin Workspace
+                  </span>
+                  {hasBusinessMembership && (
+                    <button
+                      type="button"
+                      onClick={() => switchPlatformWorkspace("BUSINESS_OWNER")}
+                      className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] border border-[var(--border)] text-xs font-semibold text-[var(--text-heading)] flex items-center gap-1 cursor-pointer"
+                      title="Switch to Business Owner Workspace"
+                    >
+                      <ArrowRightLeft size={12} />
+                      <span>Business Workspace</span>
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <>
+                  <StoreSwitcher variant="header" />
+                  {isSuperAdminPlatform && (
+                    <button
+                      type="button"
+                      onClick={() => switchPlatformWorkspace("SUPER_ADMIN")}
+                      className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                      title="Return to Super Admin Workspace"
+                    >
+                      <Shield size={12} />
+                      <span>Super Admin</span>
+                    </button>
+                  )}
+                </>
+              )}
             </div>
 
             <div className="h-5 w-px bg-[var(--border)] hidden md:block" />
 
             {/* Online Status */}
             {connStatus === "online" ? (
-              <div className="hidden lg:flex items-center gap-1.5 text-xs text-[var(--text-secondary)] select-none px-1">
-                <span className="w-2 h-2 rounded-full bg-[var(--ink)] shrink-0" />
-                <span className="text-xs font-medium text-[var(--ink)]">Online</span>
+              <div className="hidden lg:flex items-center gap-1.5 text-xs text-[var(--text-secondary)] select-none px-1.5">
+                <span className="w-2 h-2 rounded-full bg-[var(--brand-green)] shrink-0" />
+                <span className="text-xs font-semibold text-[var(--text-heading)]">Online</span>
               </div>
             ) : (
               <button
@@ -1406,7 +1568,7 @@ export default function Layout({ children }) {
                   </span>
                   <NavLink
                     to="/plans?tier=PREMIUM&redirect=/dashboard"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-semibold transition-colors shrink-0"
                     title="Upgrade to Premium"
                   >
                     <Crown size={12} />
@@ -1420,7 +1582,7 @@ export default function Layout({ children }) {
                   </span>
                   <NavLink
                     to="/plans?tier=PRO&redirect=/dashboard"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--paper)] text-xs font-semibold transition-colors shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] border border-[var(--brand-green)] text-white text-xs font-semibold transition-colors shrink-0"
                     title="Upgrade to Pro"
                   >
                     <Sparkles size={13} />
@@ -1483,17 +1645,35 @@ export default function Layout({ children }) {
                         <NavLink
                           to="/plans?tier=PRO&redirect=/dashboard"
                           onClick={() => setUserDropdown(false)}
-                          className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--paper)] font-semibold text-[11px] shrink-0"
+                          className="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-[11px] shrink-0"
                         >
                           Upgrade
                         </NavLink>
                       </div>
                     )}
 
-                    {/* Mobile Quick Store Switcher Trigger */}
-                    <div className="px-1 py-1 md:hidden">
-                      <StoreSwitcher variant="sidebar" />
-                    </div>
+                    {/* Mobile Quick Store / Workspace Switcher Trigger */}
+                    {activeWorkspaceMode === "SUPER_ADMIN" ? (
+                      hasBusinessMembership && (
+                        <div className="px-2 py-1 md:hidden">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setUserDropdown(false);
+                              switchPlatformWorkspace("BUSINESS_OWNER");
+                            }}
+                            className="w-full py-1.5 px-2.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs font-semibold text-[var(--text-heading)] flex items-center justify-center gap-1.5 cursor-pointer"
+                          >
+                            <ArrowRightLeft size={13} />
+                            <span>Switch to Business Workspace</span>
+                          </button>
+                        </div>
+                      )
+                    ) : (
+                      <div className="px-1 py-1 md:hidden">
+                        <StoreSwitcher variant="sidebar" />
+                      </div>
+                    )}
 
                     <div className="my-1 border-t border-[var(--border)] md:hidden" />
 
@@ -1537,8 +1717,8 @@ export default function Layout({ children }) {
                       <span>Security Logs</span>
                     </NavLink>
 
-                    {/* Admin section only accessible if user is authorized admin */}
-                    {isAuthorizedAdmin && (
+                    {/* Admin section only accessible if user is Super Admin */}
+                    {isSuperAdminPlatform && (
                       <NavLink
                         to="/admin"
                         onClick={() => setUserDropdown(false)}
@@ -1662,7 +1842,7 @@ export default function Layout({ children }) {
                 className={({ isActive }) =>
                   `min-w-[44px] min-h-[44px] px-2 flex flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] text-[11px] font-medium transition-colors ${
                     item.primary
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--paper)] px-3"
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] px-3"
                       : isActive
                       ? "text-[var(--ink)] font-semibold"
                       : "text-[var(--text-secondary)]"
@@ -1685,10 +1865,16 @@ export default function Layout({ children }) {
           </button>
         </nav>
 
-        {/* â”€â”€ Fixed Clean Footer (Desktop/Tablet) â”€â”€ */}
+        {/* ── Fixed Clean Footer (Desktop/Tablet) ── */}
         <footer className="hidden md:flex min-h-10 shrink-0 bg-[var(--paper)] border-t border-[var(--border)] px-4 sm:px-6 py-2 flex-wrap items-center justify-between gap-2 z-10">
           <div className="flex items-center gap-2.5 sm:gap-3 text-xs">
-            <span className="font-semibold text-[var(--ink)] tracking-tight">{shopInfo?.shopName || "BILZET"}</span>
+            <span className="font-semibold text-[var(--ink)] tracking-tight">
+              {activeWorkspaceMode === "SUPER_ADMIN"
+                ? "BILZET Platform Administration"
+                : currentStore?.name ||
+                  (shopInfo?.shopName && shopInfo.shopName !== "BILZET Store" ? shopInfo.shopName : "") ||
+                  "No business selected"}
+            </span>
             <span className="h-3.5 w-px bg-[var(--border)]" aria-hidden="true" />
             <span className="text-[var(--text-secondary)] font-normal">© 2026 BILZET ERP. All rights reserved.</span>
           </div>
