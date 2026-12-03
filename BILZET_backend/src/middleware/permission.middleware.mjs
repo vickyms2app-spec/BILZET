@@ -25,12 +25,13 @@ export const requirePermission = (permissionKey) => {
       }
 
       // 2. Business Owner or Administrator has full authority over their tenant
-      if (user.isOwner || user.role === 'ADMIN' || user.role === 'OWNER') {
+      const roleUpper = String(user.role || '').toUpperCase();
+      if (user.isOwner || roleUpper === 'ADMIN' || roleUpper === 'OWNER' || roleUpper === 'BUSINESS_OWNER') {
         return next();
       }
 
-      // 3. Resolve effective permissions with user overrides & role inheritance
-      const effectivePermissions = await getEffectivePermissions(user.id);
+      // 3. Resolve effective permissions with user overrides & role inheritance for active store
+      const effectivePermissions = await getEffectivePermissions(user.id, user.businessId || null);
 
       if (!effectivePermissions.has(permissionKey)) {
         return next(
@@ -58,17 +59,19 @@ export const requireAnyPermission = (...permissionKeys) => {
       const user = req.user;
       if (!user) return next(ApiError.unauthorized('Authentication required'));
       if (!user.isActive) return next(ApiError.forbidden('Your account is deactivated.'));
+      const roleUpper = String(user.role || '').toUpperCase();
       if (
-        user.role === 'SUPER_ADMIN' ||
+        roleUpper === 'SUPER_ADMIN' ||
         Boolean(user.isSuperAdmin) ||
         user.isOwner ||
-        user.role === 'ADMIN' ||
-        user.role === 'OWNER'
+        roleUpper === 'ADMIN' ||
+        roleUpper === 'OWNER' ||
+        roleUpper === 'BUSINESS_OWNER'
       ) {
         return next();
       }
 
-      const effectivePermissions = await getEffectivePermissions(user.id);
+      const effectivePermissions = await getEffectivePermissions(user.id, user.businessId || null);
       const hasAny = permissionKeys.some((k) => effectivePermissions.has(k));
 
       if (!hasAny) {
@@ -94,12 +97,14 @@ export const requireAnyPermission = (...permissionKeys) => {
 export const requireBusinessOwner = (req, res, next) => {
   const user = req.user;
   if (!user) return next(ApiError.unauthorized('Authentication required'));
+  const roleUpper = String(user.role || '').toUpperCase();
   if (
-    user.role === 'SUPER_ADMIN' ||
+    roleUpper === 'SUPER_ADMIN' ||
     Boolean(user.isSuperAdmin) ||
     user.isOwner ||
-    user.role === 'ADMIN' ||
-    user.role === 'OWNER'
+    roleUpper === 'ADMIN' ||
+    roleUpper === 'OWNER' ||
+    roleUpper === 'BUSINESS_OWNER'
   ) {
     return next();
   }

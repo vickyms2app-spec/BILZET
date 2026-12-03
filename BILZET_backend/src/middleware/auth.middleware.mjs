@@ -23,6 +23,7 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
     Boolean(user.isOwner) ||
     user.role === 'ADMIN' ||
     user.role === 'OWNER' ||
+    user.role === 'BUSINESS_OWNER' ||
     user.role === 'SUPER_ADMIN' ||
     Boolean(user.isSuperAdmin);
 
@@ -84,7 +85,10 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
         if (member) {
           effectiveBusinessId = existingBiz.id;
           memberRole = member.role || null;
-          isOwner = existingBiz.ownerId === user.id || isOwner;
+          isOwner =
+            existingBiz.ownerId === user.id ||
+            ['ADMIN', 'OWNER', 'BUSINESS_OWNER'].includes(String(memberRole || '').toUpperCase()) ||
+            isOwner;
         } else if (existingBiz.ownerId === user.id) {
           effectiveBusinessId = existingBiz.id;
           isOwner = true;

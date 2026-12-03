@@ -16,7 +16,7 @@ import { SYSTEM_ROLE_DEFINITIONS, SYSTEM_ROLES, PERMISSIONS_CATALOG } from '../c
  * @param {string} userId
  * @returns {Promise<Set<string>>} Set of granted permission keys
  */
-export const getEffectivePermissions = async (userId) => {
+export const getEffectivePermissions = async (userId, activeBusinessId = null) => {
   if (!userId) return new Set();
 
   const user = await prisma.user.findUnique({
@@ -48,12 +48,15 @@ export const getEffectivePermissions = async (userId) => {
     return new Set(PERMISSIONS_CATALOG.map((p) => p.key));
   }
 
+  const targetBusinessId = activeBusinessId || user.businessId || null;
+
   // 2. Business Owner: Only grant tenant owner bypass if user genuinely owns the business
   let isTrueOwner = false;
-  if (user.isOwner || user.role === 'ADMIN' || user.role === 'OWNER') {
-    if (user.businessId) {
+  const userRoleUpper = String(user.role || '').toUpperCase();
+  if (user.isOwner || userRoleUpper === 'ADMIN' || userRoleUpper === 'OWNER' || userRoleUpper === 'BUSINESS_OWNER') {
+    if (targetBusinessId) {
       const biz = await prisma.business.findFirst({
-        where: { id: user.businessId, ownerId: user.id },
+        where: { id: targetBusinessId, ownerId: user.id },
       }).catch(() => null);
       if (biz) isTrueOwner = true;
     } else {
@@ -64,7 +67,17 @@ export const getEffectivePermissions = async (userId) => {
     }
   }
 
-  if (isTrueOwner) {
+  // 3. Check BusinessMember record for explicit assigned permissions / admin role
+  const activeMember = await prisma.businessMember.findFirst({
+    where: {
+      userId: user.id,
+      status: 'ACTIVE',
+      ...(targetBusinessId ? { businessId: targetBusinessId } : {}),
+    },
+  }).catch(() => null);
+
+  const memberRoleUpper = String(activeMember?.role || '').toUpperCase();
+  if (isTrueOwner || memberRoleUpper === 'ADMIN' || memberRoleUpper === 'OWNER' || memberRoleUpper === 'BUSINESS_OWNER') {
     const allPerms = await prisma.permission.findMany({ select: { key: true } }).catch(() => []);
     if (allPerms.length > 0) {
       return new Set(allPerms.map((p) => p.key));
@@ -73,15 +86,6 @@ export const getEffectivePermissions = async (userId) => {
   }
 
   const effectiveSet = new Set();
-
-  // 3. Check BusinessMember record for explicit assigned permissions
-  const activeMember = await prisma.businessMember.findFirst({
-    where: {
-      userId: user.id,
-      status: 'ACTIVE',
-      ...(user.businessId ? { businessId: user.businessId } : {}),
-    },
-  }).catch(() => null);
 
   if (activeMember?.permissions && Array.isArray(activeMember.permissions)) {
     activeMember.permissions.forEach((permKey) => {
