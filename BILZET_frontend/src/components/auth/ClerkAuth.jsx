@@ -9,6 +9,7 @@ import {
   SignIn,
   SignUp,
   UserButton,
+  AuthenticateWithRedirectCallback,
 } from "@clerk/clerk-react";
 
 import { useAuth } from "../../store/auth";
@@ -278,10 +279,20 @@ export function ClerkAuthSync() {
   );
 }
 
+const OAUTH_STRATEGY = "oauth_google";
+const OAUTH_CALLBACK_PATH = "/sso-callback";
+
+function isEmbeddedWebView() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  return /(FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|Twitter|LinkedInApp|; wv\))/i.test(ua);
+}
+
 /**
  * ClerkGoogleButton
  *
- * Starts Google OAuth using Clerk.
+ * Starts Google OAuth using Clerk's standardized signIn.authenticateWithRedirect flow
+ * across both desktop and mobile browsers.
  */
 export function ClerkGoogleButton({
   mode = "login",
@@ -308,6 +319,7 @@ export function ClerkGoogleButton({
 
   const { getToken } = useClerkAuth();
   const navigate = useNavigate();
+  const inFlightRef = useRef(false);
 
   const syncClerkUser = useAuth(
     (state) => state.syncClerkUser
@@ -325,12 +337,25 @@ export function ClerkGoogleButton({
       return;
     }
 
-    if (busy) {
+    if (busy || inFlightRef.current) {
       return;
     }
 
+    if (isEmbeddedWebView()) {
+      onError?.(
+        "Google Sign-In is blocked inside in-app browsers. Please open bilzet.in in Chrome or Safari and try again."
+      );
+      return;
+    }
+
+    inFlightRef.current = true;
     setBusy?.(true);
     onError?.("");
+
+    const completePath =
+      mode === "register"
+        ? CLERK_SIGN_UP_FALLBACK_REDIRECT_URL
+        : CLERK_SIGN_IN_FALLBACK_REDIRECT_URL;
 
     try {
       // If a Clerk session already exists, synchronize it
@@ -359,42 +384,41 @@ export function ClerkGoogleButton({
         return;
       }
 
-      const callbackUrl =
-        `${window.location.origin}/sso-callback`;
+      // Clear any stale local JWT before starting a fresh OAuth redirect
+      setTokens();
 
-      const completeUrl =
-        `${window.location.origin}${
-          mode === "register"
-            ? CLERK_SIGN_UP_FORCE_REDIRECT_URL
-            : CLERK_SIGN_IN_FORCE_REDIRECT_URL
-        }`;
-
-      if (mode === "register") {
+      if (signIn?.authenticateWithRedirect) {
+        await signIn.authenticateWithRedirect({
+          strategy: OAUTH_STRATEGY,
+          redirectUrl: OAUTH_CALLBACK_PATH,
+          redirectUrlComplete: completePath,
+        });
+      } else if (signUp?.authenticateWithRedirect) {
         await signUp.authenticateWithRedirect({
-          strategy: "oauth_google",
-          redirectUrl: callbackUrl,
-          redirectUrlComplete: completeUrl,
+          strategy: OAUTH_STRATEGY,
+          redirectUrl: OAUTH_CALLBACK_PATH,
+          redirectUrlComplete: completePath,
         });
       } else {
-        await signIn.authenticateWithRedirect({
-          strategy: "oauth_google",
-          redirectUrl: callbackUrl,
-          redirectUrlComplete: completeUrl,
-        });
+        throw new Error("Clerk OAuth client is not ready yet. Please refresh and try again.");
       }
     } catch (error) {
-      console.error(
-        "Clerk Google OAuth error:",
-        error
-      );
-
       const errorCode =
-        error?.errors?.[0]?.code || "";
+        error?.errors?.[0]?.code || error?.code || "oauth_init_failed";
 
       const errorMessage =
+        error?.errors?.[0]?.longMessage ||
         error?.errors?.[0]?.message ||
         error?.message ||
-        "";
+        "Unable to start Google authentication.";
+
+      console.error("[ClerkGoogleButton] OAuth error:", {
+        errorCode,
+        errorMessage,
+        strategy: OAUTH_STRATEGY,
+        callbackUrl: OAUTH_CALLBACK_PATH,
+        flow: mode === "register" ? "signUp" : "signIn",
+      });
 
       const activeClerkUser =
         clerkUser ||
@@ -448,6 +472,7 @@ export function ClerkGoogleButton({
         );
       }
     } finally {
+      inFlightRef.current = false;
       setBusy?.(false);
     }
   };
@@ -517,23 +542,14 @@ export function ClerkGoogleButton({
 /**
  * ClerkSsoCallback
  *
- * Handles the OAuth redirect from Google / Clerk.
+ * Handles the OAuth redirect from Google / Clerk using Clerk's official
+ * AuthenticateWithRedirectCallback component for reliable desktop & mobile transfer.
  */
 export function ClerkSsoCallback() {
   const [showRetry, setShowRetry] = useState(false);
   const [callbackError, setCallbackError] = useState("");
   const { isLoaded, isSignedIn } = useUser();
   const clerk = useClerk();
-  const handledRef = useRef(false);
-
-  const [hasOAuthParams] = useState(() => {
-    const search = typeof window !== "undefined" ? window.location.search : "";
-    const hash = typeof window !== "undefined" ? window.location.hash : "";
-    const combined = `${search}&${hash}`;
-    return /(?:__clerk_|rotating_token_nonce|oauth_|code=|state=|ticket=)/i.test(
-      combined
-    );
-  });
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -542,76 +558,66 @@ export function ClerkSsoCallback() {
       params.get("error");
 
     if (errorParam) {
+      console.error("[ClerkSsoCallback] OAuth query error:", {
+        errorCode: params.get("error") || "oauth_query_error",
+        errorMessage: errorParam,
+        strategy: OAUTH_STRATEGY,
+        callbackUrl: OAUTH_CALLBACK_PATH,
+        flow: "redirect_callback",
+      });
       setCallbackError(
         errorParam.toLowerCase().includes("access_denied")
           ? "Google sign-in was cancelled."
           : "Google authentication could not be completed. Please try again."
       );
       setShowRetry(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!isLoaded || isSignedIn || callbackError || handledRef.current) {
       return;
     }
 
-    const clientSignIn = clerk?.client?.signIn;
-    const clientSignUp = clerk?.client?.signUp;
-
-    const oauthVerificationError =
-      clientSignIn?.firstFactorVerification?.error ||
-      clientSignUp?.verifications?.externalAccount?.error ||
-      null;
-
-    if (oauthVerificationError) {
-      console.error("[ClerkSsoCallback] Clerk OAuth verification error:", oauthVerificationError);
-      setCallbackError(
-        oauthVerificationError.longMessage ||
-          oauthVerificationError.long_message ||
-          oauthVerificationError.message ||
-          "Google authentication failed during OAuth verification."
-      );
-      setShowRetry(true);
-      return;
-    }
-
-    const hasPendingAttempt = Boolean(
-      clientSignIn?.status || clientSignUp?.status || hasOAuthParams
-    );
-
-    if (!hasPendingAttempt) {
-      setCallbackError(
-        "No active OAuth session was returned from Clerk. Please verify your Clerk production domain cookies and Google OAuth credentials, then try signing in again."
-      );
-      setShowRetry(true);
-      return;
-    }
-
-    handledRef.current = true;
-
-    clerk
-      .handleRedirectCallback({
-        signInFallbackRedirectUrl: CLERK_SIGN_IN_FALLBACK_REDIRECT_URL,
-        signUpFallbackRedirectUrl: CLERK_SIGN_UP_FALLBACK_REDIRECT_URL,
-        signInForceRedirectUrl: CLERK_SIGN_IN_FORCE_REDIRECT_URL,
-        signUpForceRedirectUrl: CLERK_SIGN_UP_FORCE_REDIRECT_URL,
-        continueSignUpUrl: CLERK_SIGN_UP_URL,
-      })
-      .catch((err) => {
-        console.error("[ClerkSsoCallback] handleRedirectCallback error:", err);
-        setCallbackError(
-          err?.errors?.[0]?.longMessage ||
-            err?.errors?.[0]?.message ||
-            err?.message ||
-            "Unable to complete Google authentication. Please try again."
-        );
+    const timer = setTimeout(() => {
+      if (!isSignedIn) {
+        const clientSignIn = clerk?.client?.signIn;
+        const clientSignUp = clerk?.client?.signUp;
+        const err =
+          clientSignIn?.firstFactorVerification?.error ||
+          clientSignUp?.verifications?.externalAccount?.error ||
+          null;
+        if (err) {
+          console.error("[ClerkSsoCallback] Delayed OAuth verification diagnostic:", {
+            errorCode: err.code || "oauth_verification_error",
+            errorMessage: err.longMessage || err.long_message || err.message,
+            strategy: OAUTH_STRATEGY,
+            callbackUrl: OAUTH_CALLBACK_PATH,
+            flow: clientSignUp?.status ? "signUp" : "signIn",
+          });
+          setCallbackError(
+            err.longMessage ||
+              err.long_message ||
+              err.message ||
+              "Google authentication could not be completed. Please try again."
+          );
+        }
         setShowRetry(true);
-      });
-  }, [isLoaded, isSignedIn, callbackError, clerk, hasOAuthParams]);
+      }
+    }, 5500);
+
+    return () => clearTimeout(timer);
+  }, [isLoaded, isSignedIn, clerk]);
 
   return (
     <div className="min-h-screen grid place-items-center bg-[#EAF7F0]">
+      {!callbackError && (
+        <AuthenticateWithRedirectCallback
+          signInUrl={CLERK_SIGN_IN_URL}
+          signUpUrl={CLERK_SIGN_UP_URL}
+          signInFallbackRedirectUrl={CLERK_SIGN_IN_FALLBACK_REDIRECT_URL}
+          signUpFallbackRedirectUrl={CLERK_SIGN_UP_FALLBACK_REDIRECT_URL}
+          signInForceRedirectUrl={CLERK_SIGN_IN_FORCE_REDIRECT_URL}
+          signUpForceRedirectUrl={CLERK_SIGN_UP_FORCE_REDIRECT_URL}
+          continueSignUpUrl={CLERK_SIGN_UP_URL}
+        />
+      )}
+
       <div className="flex flex-col items-center gap-3 p-6 text-center max-w-sm">
         {!callbackError && (
           <div
@@ -631,7 +637,7 @@ export function ClerkSsoCallback() {
         </p>
 
         {!callbackError && (
-          <p className="text-xs text-[#737373]">
+          <p className="text-xs text-[#525252]">
             Establishing secure BILZET session
           </p>
         )}
@@ -639,7 +645,7 @@ export function ClerkSsoCallback() {
         {showRetry && (
           <div className="mt-4 flex flex-col items-center gap-2">
             {!callbackError && (
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-[#525252]">
                 Taking longer than usual?
               </p>
             )}
