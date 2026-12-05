@@ -23,6 +23,7 @@ import { useAuth } from "../store/auth";
 import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
 import Button from "../components/common/Button";
+import SearchableSelect from "../components/common/SearchableSelect";
 
 // Predefined palette of soft, professional colors for deterministic avatar assignment
 const PRODUCT_AVATAR_PALETTES = [
@@ -1164,21 +1165,20 @@ export default function Inventory() {
         <form id="adjust-stock-form" onSubmit={handleSaveAdjust} className="space-y-4 text-xs">
           {/* Product selection */}
           <div>
-            <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-              Product <span className="text-[var(--text-heading)]">*</span>
-            </label>
-            <select
-              value={formProductId || (selectedProduct?.id || selectedProduct?._id || "")}
-              onChange={(e) => setFormProductId(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-medium text-[var(--text-heading)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition"
+            <SearchableSelect
+              label="Product"
               required
-            >
-              {inventory.map((prod) => (
-                <option key={prod.id || prod._id || prod.sku} value={prod.id || prod._id}>
-                  {prod.name} ({prod.sku || "No SKU"}) — Available: {prod.stock ?? prod.currentStock ?? 0} {prod.unit || "pcs"}
-                </option>
-              ))}
-            </select>
+              value={formProductId || (selectedProduct?.id || selectedProduct?._id || "")}
+              onChange={(val) => setFormProductId(val)}
+              placeholder="Select a product..."
+              searchPlaceholder="Search product by name or SKU..."
+              options={inventory.map((prod) => ({
+                value: prod.id || prod._id,
+                label: prod.name,
+                subtitle: `${prod.sku || "No SKU"} — Available: ${prod.stock ?? prod.currentStock ?? 0} ${prod.unit || "pcs"}`,
+                keywords: `${prod.name} ${prod.sku || ""}`,
+              }))}
+            />
           </div>
 
           {/* Current Stock info display */}

@@ -45,15 +45,16 @@ export default function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[var(--ink)]/60 backdrop-blur-[2px] animate-in fade-in duration-150"
+      className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[var(--ink)]/60 backdrop-blur-[2px] animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      role="dialog"
-      aria-modal="true"
     >
       <div
-        className={`relative w-full ${maxWidth} bg-[var(--surface)] rounded-[var(--radius-panel)] shadow-[var(--shadow-overlay)] border border-[var(--border)] flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-150`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={typeof title === "string" ? title : "Dialog"}
+        className={`relative w-full ${maxWidth} bg-[var(--surface)] rounded-t-2xl sm:rounded-[var(--radius-panel)] shadow-[var(--shadow-overlay)] border border-[var(--border)] flex flex-col max-h-[92dvh] sm:max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-150 pb-[env(safe-area-inset-bottom)]`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Pinned Modal Header */}

@@ -706,9 +706,9 @@ html, body {
     -webkit-overflow-scrolling: touch;
   }
 
-  [role="dialog"] {
-    max-width: min(calc(100vw - 1rem), 640px) !important;
-    max-height: 92vh !important;
+  [role="dialog"]:not(.fixed) {
+    max-width: 100vw !important;
+    max-height: 92dvh !important;
     overflow-y: auto !important;
   }
 }

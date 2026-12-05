@@ -32,6 +32,7 @@ import { purchasesApi, suppliersApi, productsApi } from "../api";
 import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
 import Button, { CompactIconButton } from "../components/common/Button";
+import SearchableSelect from "../components/common/SearchableSelect";
 import { useRealtimeSync } from "../hooks/useRealtimeSync";
 import { handleSmartFormKeyDown } from "../utils/keyboardNavigation";
 import { useAuth } from "../store/auth";
@@ -1283,19 +1284,19 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
             {invoiceSupplierMode === "existing" ? (
               <div className="space-y-2">
-                <select
+                <SearchableSelect
                   required={invoiceSupplierMode === "existing"}
                   value={invoiceForm.supplierId}
-                  onChange={(e) => setInvoiceForm({ ...invoiceForm, supplierId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--border)] transition"
-                >
-                  <option value="">Select Supplier from Directory</option>
-                  {safeSuppliers.map((s) => (
-                    <option key={s.id || s._id} value={s.id || s._id}>
-                      {s.name} {s.companyName ? `(${s.companyName})` : ""}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(val) => setInvoiceForm({ ...invoiceForm, supplierId: val })}
+                  placeholder="Select Supplier from Directory"
+                  searchPlaceholder="Search supplier by name or company..."
+                  options={safeSuppliers.map((s) => ({
+                    value: s.id || s._id,
+                    label: s.name,
+                    subtitle: s.companyName || s.phone || undefined,
+                    keywords: `${s.name} ${s.companyName || ""} ${s.phone || ""}`,
+                  }))}
+                />
 
                 {selectedInvoiceSupplier && (
                   <div className="p-2.5 bg-white rounded-lg border border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
@@ -1473,25 +1474,26 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 className="p-3 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] space-y-2"
               >
                 <div className="grid grid-cols-12 gap-2 items-center">
-                  <div className="col-span-5">
+                  <div className="col-span-12 sm:col-span-5">
                     <label className="block text-[10px] font-bold text-[var(--text-secondary)] uppercase mb-0.5">
                       Select or Type Product
                     </label>
-                    <select
+                    <SearchableSelect
                       value={row.productId}
-                      onChange={(e) => updateInvoiceItem(idx, "productId", e.target.value)}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs text-[var(--text-heading)] font-medium"
-                    >
-                      <option value="">Manual Entry / Custom Item</option>
-                      {safeProducts.map((p) => (
-                        <option key={p.id || p._id} value={p.id || p._id}>
-                          {p.name} {p.sku ? `[${p.sku}]` : ""}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={(val) => updateInvoiceItem(idx, "productId", val)}
+                      placeholder="Manual Entry / Custom Item"
+                      searchPlaceholder="Search product or SKU..."
+                      clearable
+                      options={safeProducts.map((p) => ({
+                        value: p.id || p._id,
+                        label: p.name,
+                        badge: p.sku || undefined,
+                        keywords: `${p.name} ${p.sku || ""}`,
+                      }))}
+                    />
                   </div>
 
-                  <div className="col-span-7 flex items-center gap-2">
+                  <div className="col-span-12 sm:col-span-7 flex items-center gap-2">
                     <div className="flex-1">
                       <label className="block text-[10px] font-bold text-[var(--text-secondary)] uppercase mb-0.5">
                         Item Name
@@ -1602,7 +1604,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-semibold text-[var(--text-secondary)] mb-1">Payment Status</label>
               <select
@@ -1700,19 +1702,19 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
             {orderSupplierMode === "existing" ? (
               <div className="space-y-2">
-                <select
+                <SearchableSelect
                   required={orderSupplierMode === "existing"}
                   value={orderForm.supplierId}
-                  onChange={(e) => setOrderForm({ ...orderForm, supplierId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--border)] transition"
-                >
-                  <option value="">Select Supplier from Directory</option>
-                  {safeSuppliers.map((s) => (
-                    <option key={s.id || s._id} value={s.id || s._id}>
-                      {s.name} {s.companyName ? `(${s.companyName})` : ""}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(val) => setOrderForm({ ...orderForm, supplierId: val })}
+                  placeholder="Select Supplier from Directory"
+                  searchPlaceholder="Search supplier by name or company..."
+                  options={safeSuppliers.map((s) => ({
+                    value: s.id || s._id,
+                    label: s.name,
+                    subtitle: s.companyName || s.phone || undefined,
+                    keywords: `${s.name} ${s.companyName || ""} ${s.phone || ""}`,
+                  }))}
+                />
 
                 {selectedOrderSupplier && (
                   <div className="p-2.5 bg-white rounded-lg border border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
@@ -1873,25 +1875,26 @@ export default function Purchases({ defaultTab = "invoices" }) {
                 className="p-3 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] space-y-2"
               >
                 <div className="grid grid-cols-12 gap-2 items-center">
-                  <div className="col-span-5">
+                  <div className="col-span-12 sm:col-span-5">
                     <label className="block text-[10px] font-bold text-[var(--text-secondary)] uppercase mb-0.5">
                       Select or Type Product
                     </label>
-                    <select
+                    <SearchableSelect
                       value={row.productId}
-                      onChange={(e) => updateOrderItem(idx, "productId", e.target.value)}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs text-[var(--text-heading)] font-medium"
-                    >
-                      <option value="">Manual Entry / Custom Item</option>
-                      {safeProducts.map((p) => (
-                        <option key={p.id || p._id} value={p.id || p._id}>
-                          {p.name} {p.sku ? `[${p.sku}]` : ""}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={(val) => updateOrderItem(idx, "productId", val)}
+                      placeholder="Manual Entry / Custom Item"
+                      searchPlaceholder="Search product or SKU..."
+                      clearable
+                      options={safeProducts.map((p) => ({
+                        value: p.id || p._id,
+                        label: p.name,
+                        badge: p.sku || undefined,
+                        keywords: `${p.name} ${p.sku || ""}`,
+                      }))}
+                    />
                   </div>
 
-                  <div className="col-span-7 flex items-center gap-2">
+                  <div className="col-span-12 sm:col-span-7 flex items-center gap-2">
                     <div className="flex-1">
                       <label className="block text-[10px] font-bold text-[var(--text-secondary)] uppercase mb-0.5">
                         Item Name

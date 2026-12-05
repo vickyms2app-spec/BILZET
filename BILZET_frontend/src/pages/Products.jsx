@@ -24,6 +24,9 @@ import { apiError } from "../api/http";
 import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
 import Button, { CompactIconButton } from "../components/common/Button";
+import SearchableSelect from "../components/common/SearchableSelect";
+import SearchableCombobox from "../components/common/SearchableCombobox";
+import { usePermissions } from "../hooks/usePermissions";
 import { useRealtimeSync } from "../hooks/useRealtimeSync";
 import { handleSmartFormKeyDown } from "../utils/keyboardNavigation";
 import {
@@ -34,6 +37,8 @@ import {
 } from "../utils/taxCalculation";
 
 export default function Products() {
+  const { hasPermission } = usePermissions();
+  const canCreateCategory = hasPermission("inventory.create");
   // Navigation tabs: 'products' | 'categories'
   const [activeTab, setActiveTab] = useState("products");
 
@@ -209,7 +214,11 @@ export default function Products() {
     setProductErr("");
     setProductSuccess("");
     const f = new FormData(e.currentTarget);
-    const catVal = f.get("category") || f.get("categoryId") || undefined;
+    const catVal = f.get("category") || f.get("categoryId") || modalCategoryId || undefined;
+    if (!catVal) {
+      setProductErr("Please select a category.");
+      return;
+    }
     const unitVal = f.get("unit") || modalUnit || "piece";
 
     const stockRaw = f.get("stock");
@@ -1109,7 +1118,7 @@ export default function Products() {
             />
           </div>
 
-          {/* â”€â”€ ROW 3: Category | Brand â”€â”€ */}
+          {/* ── ROW 3: Category | Brand ── */}
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="block font-semibold text-[var(--text-secondary)]">Category *</label>
@@ -1119,35 +1128,52 @@ export default function Products() {
                 </span>
               )}
             </div>
-            <select
+            <SearchableCombobox
               name="category"
               required
               value={modalCategoryId}
-              onChange={(e) => {
-                const newCatId = e.target.value;
+              placeholder="Choose Category..."
+              searchPlaceholder="Search or type category name..."
+              emptyMessage="No categories match your search."
+              canCreate={canCreateCategory}
+              createLabel="Add category"
+              options={cats.map((c) => ({
+                value: c.id || c._id,
+                label: c.name,
+                badge: `${c.defaultGstRate !== undefined && c.defaultGstRate !== null ? c.defaultGstRate : 18}% GST`,
+                subtitle: c.description || undefined,
+                raw: c,
+              }))}
+              onChange={(newCatId, optRaw) => {
                 setModalCategoryId(newCatId);
-                const cat = cats.find((c) => (c.id || c._id) === newCatId);
+                const cat = optRaw || cats.find((c) => (c.id || c._id) === newCatId);
                 if (cat) {
                   const catRate = Number(
                     cat.defaultGstRate !== undefined && cat.defaultGstRate !== null
                       ? cat.defaultGstRate
                       : 18
                   );
-                  // Auto-populate GST rate for new product if user hasn't manually entered a specific override
                   if (!editProduct && !hasManualGstOverride) {
                     setModalGstRate(catRate);
                   }
                 }
               }}
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] bg-white text-[var(--text-heading)] font-medium"
-            >
-              <option value="">Select Category</option>
-              {cats.map((c) => (
-                <option key={c.id || c._id} value={c.id || c._id}>
-                  {c.name} ({c.defaultGstRate !== undefined && c.defaultGstRate !== null ? c.defaultGstRate : 18}% GST)
-                </option>
-              ))}
-            </select>
+              onCreateOption={async (categoryName) => {
+                const res = await categoriesApi.create({
+                  name: categoryName,
+                  defaultGstRate: Number(modalGstRate ?? 18),
+                  isActive: true,
+                });
+                const createdCat = res?.category || res?.data?.category || res;
+                await loadCategories();
+                window.dispatchEvent(new CustomEvent("bilzet:categories-changed"));
+                const createdId = createdCat?.id || createdCat?._id;
+                if (createdId) {
+                  return { value: createdId, label: createdCat.name || categoryName, raw: createdCat };
+                }
+                return null;
+              }}
+            />
           </div>
 
           <div>
@@ -1160,29 +1186,32 @@ export default function Products() {
             />
           </div>
 
-          {/* â”€â”€ ROW 4: Unit | Purchase Price â”€â”€ */}
+          {/* ── ROW 4: Unit | Purchase Price ── */}
           <div>
             <label className="block font-semibold text-[var(--text-secondary)] mb-1">Unit *</label>
-            <select
+            <SearchableSelect
               name="unit"
+              required
               value={modalUnit}
-              onChange={(e) => setModalUnit(e.target.value)}
-              className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] bg-white text-[var(--text-heading)] font-medium"
-            >
-              <option value="piece">Piece (Pcs)</option>
-              <option value="nos">Nos (Numbers)</option>
-              <option value="kg">Kg (Kilograms)</option>
-              <option value="gram">Gram (G)</option>
-              <option value="litre">Litre (Ltr)</option>
-              <option value="ml">Millilitre (ml)</option>
-              <option value="metre">Metre (M)</option>
-              <option value="box">Box (Boxes)</option>
-              <option value="pack">Pack (Pkt)</option>
-              <option value="dozen">Dozen (Dzn)</option>
-              <option value="roll">Roll (Rll)</option>
-              <option value="set">Set (Sets)</option>
-              <option value="bundle">Bundle (Bndl)</option>
-            </select>
+              onChange={(val) => setModalUnit(val)}
+              placeholder="Select Unit"
+              searchPlaceholder="Search unit..."
+              options={[
+                { value: "piece", label: "Piece (Pcs)" },
+                { value: "nos", label: "Nos (Numbers)" },
+                { value: "kg", label: "Kg (Kilograms)" },
+                { value: "gram", label: "Gram (G)" },
+                { value: "litre", label: "Litre (Ltr)" },
+                { value: "ml", label: "Millilitre (ml)" },
+                { value: "metre", label: "Metre (M)" },
+                { value: "box", label: "Box (Boxes)" },
+                { value: "pack", label: "Pack (Pkt)" },
+                { value: "dozen", label: "Dozen (Dzn)" },
+                { value: "roll", label: "Roll (Rll)" },
+                { value: "set", label: "Set (Sets)" },
+                { value: "bundle", label: "Bundle (Bndl)" },
+              ]}
+            />
           </div>
 
           <div>

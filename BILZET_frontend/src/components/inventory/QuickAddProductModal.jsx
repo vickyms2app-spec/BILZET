@@ -1,19 +1,16 @@
-﻿import { useState, useEffect } from "react";
-import {
-  PackagePlus,
-  X,
-  Barcode,
-  Layers,
-  Sparkles,
-  AlertCircle,
-  CheckCircle2,
-  DollarSign,
-  Boxes,
-} from "lucide-react";
+import { useState, useEffect } from "react";
+import { PackagePlus, AlertCircle } from "lucide-react";
 import { productsApi, categoriesApi } from "../../api";
-import Button from "../common/Button";
+import ResponsiveModal from "../common/ResponsiveModal";
+import SearchableCombobox from "../common/SearchableCombobox";
+import SearchableSelect from "../common/SearchableSelect";
+import FormInput from "../common/FormInput";
+import ConsistentButton from "../common/ConsistentButton";
+import { usePermissions } from "../../hooks/usePermissions";
 
 export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
+  const { hasPermission } = usePermissions();
+  const canCreateCategory = hasPermission("inventory.create");
   const [categories, setCategories] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -106,214 +103,180 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/60 backdrop-blur-xs animate-in fade-in">
-      <div className="bg-white rounded-[var(--radius-panel)] max-w-lg w-full border border-[var(--border)] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
-        {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-[var(--border)] bg-[var(--canvas)]">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-[var(--slate-50)] border border-[var(--border)] text-[var(--text-secondary)] rounded-[var(--radius-control)]">
-              <PackagePlus className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-bold text-[var(--text-heading)] text-base">Quick Add Product</h3>
-              <p className="text-xs text-[var(--text-muted)]">Instantly register new inventory item for billing</p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] p-1.5 rounded-lg transition"
+    <ResponsiveModal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Quick Add Product"
+      subtitle="Instantly register new inventory item for billing"
+      icon={PackagePlus}
+      maxWidth="max-w-lg"
+      footer={
+        <>
+          <ConsistentButton type="button" variant="secondary" size="sm" onClick={onClose}>
+            Cancel
+          </ConsistentButton>
+          <ConsistentButton
+            type="submit"
+            form="quick-add-product-form"
+            variant="primary"
+            size="sm"
+            icon={PackagePlus}
+            loading={submitting}
+            disabled={submitting}
           >
-            <X className="w-4 h-4" />
-          </button>
+            {submitting ? "Adding…" : "Save Product"}
+          </ConsistentButton>
+        </>
+      }
+    >
+      <form id="quick-add-product-form" onSubmit={handleSubmit} className="space-y-4">
+        {error && (
+          <div className="p-3 bg-[var(--surface)] border border-[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        <FormInput
+          label="Product Name"
+          type="text"
+          required
+          placeholder="e.g. Wireless Optical Mouse"
+          value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <FormInput
+            label="SKU / Item Code"
+            type="text"
+            placeholder="SKU-1001"
+            value={form.sku}
+            onChange={(e) => setForm({ ...form, sku: e.target.value })}
+            inputClassName="font-mono"
+          />
+          <FormInput
+            label="Barcode / EAN"
+            type="text"
+            placeholder="890123456789"
+            value={form.barcode}
+            onChange={(e) => setForm({ ...form, barcode: e.target.value })}
+            inputClassName="font-mono"
+          />
         </div>
 
-        {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
-          {error && (
-            <div className="p-3 bg-[var(--surface)] border border-[var(--ink)] rounded-[var(--radius-control)] text-xs text-[var(--text-heading)] flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <SearchableCombobox
+            label="Category"
+            value={form.categoryId}
+            placeholder="Choose Category..."
+            searchPlaceholder="Search or type category..."
+            emptyMessage="No categories found."
+            clearable
+            canCreate={canCreateCategory}
+            createLabel="Add category"
+            options={categories.map((c) => ({
+              value: c.id || c._id,
+              label: c.name,
+              badge: `${c.defaultGstRate !== undefined && c.defaultGstRate !== null ? c.defaultGstRate : 18}% GST`,
+              raw: c,
+            }))}
+            onChange={(newCatId, optRaw) => {
+              const cat = optRaw || categories.find((c) => (c.id || c._id) === newCatId);
+              const newRate =
+                cat?.defaultGstRate !== undefined && cat?.defaultGstRate !== null
+                  ? String(cat.defaultGstRate)
+                  : "18";
+              setForm((prev) => ({
+                ...prev,
+                categoryId: newCatId,
+                gstRate: newRate,
+              }));
+            }}
+            onCreateOption={async (categoryName) => {
+              const res = await categoriesApi.create({
+                name: categoryName,
+                defaultGstRate: Number(form.gstRate || 18),
+                isActive: true,
+              });
+              const createdCat = res?.category || res?.data?.category || res;
+              const listRes = await categoriesApi.list().catch(() => null);
+              if (listRes?.categories) setCategories(listRes.categories);
+              const createdId = createdCat?.id || createdCat?._id;
+              if (createdId) {
+                return { value: createdId, label: createdCat.name || categoryName, raw: createdCat };
+              }
+              return null;
+            }}
+          />
 
-          <div>
-            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-              Product Name <span className="text-[var(--text-heading)]">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              placeholder="e.g. Wireless Optical Mouse"
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full px-3.5 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
-            />
-          </div>
+          <SearchableSelect
+            label="Unit of Measure"
+            value={form.unit}
+            onChange={(val) => setForm({ ...form, unit: val })}
+            placeholder="Select Unit"
+            searchPlaceholder="Search unit..."
+            options={[
+              { value: "PIECE", label: "Piece / Nos" },
+              { value: "BOX", label: "Box" },
+              { value: "PACKET", label: "Packet" },
+              { value: "KG", label: "Kilogram (kg)" },
+              { value: "LITER", label: "Liter (L)" },
+              { value: "METER", label: "Meter (m)" },
+            ]}
+          />
+        </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                SKU / Item Code
-              </label>
-              <input
-                type="text"
-                placeholder="SKU-1001"
-                value={form.sku}
-                onChange={(e) => setForm({ ...form, sku: e.target.value })}
-                className="w-full px-3 py-2 text-xs font-mono bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                Barcode / EAN
-              </label>
-              <input
-                type="text"
-                placeholder="890123456789"
-                value={form.barcode}
-                onChange={(e) => setForm({ ...form, barcode: e.target.value })}
-                className="w-full px-3 py-2 text-xs font-mono bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
-              />
-            </div>
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <FormInput
+            label="Selling Price (₹)"
+            type="number"
+            step="0.01"
+            required
+            placeholder="499"
+            value={form.sellingPrice}
+            onChange={(e) => setForm({ ...form, sellingPrice: e.target.value })}
+            inputClassName="font-semibold"
+          />
+          <FormInput
+            label="Cost Price (₹)"
+            type="number"
+            step="0.01"
+            placeholder="320"
+            value={form.purchasePrice}
+            onChange={(e) => setForm({ ...form, purchasePrice: e.target.value })}
+          />
+          <SearchableSelect
+            label="GST Rate (%)"
+            value={String(form.gstRate)}
+            onChange={(val) => setForm({ ...form, gstRate: val })}
+            placeholder="GST %"
+            searchPlaceholder="Search rate..."
+            options={[
+              { value: "0", label: "0% (Nil)" },
+              { value: "5", label: "5%" },
+              { value: "12", label: "12%" },
+              { value: "18", label: "18%" },
+              { value: "28", label: "28%" },
+            ]}
+          />
+        </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                Category
-              </label>
-              <select
-                value={form.categoryId}
-                onChange={(e) => {
-                  const newCatId = e.target.value;
-                  const cat = categories.find((c) => (c.id || c._id) === newCatId);
-                  const newRate = cat?.defaultGstRate !== undefined && cat?.defaultGstRate !== null ? String(cat.defaultGstRate) : "18";
-                  setForm((prev) => ({
-                    ...prev,
-                    categoryId: newCatId,
-                    gstRate: newRate,
-                  }));
-                }}
-                className="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)]"
-              >
-                <option value="">General / None</option>
-                {categories.map((c) => (
-                  <option key={c.id || c._id} value={c.id || c._id}>
-                    {c.name} ({c.defaultGstRate !== undefined && c.defaultGstRate !== null ? c.defaultGstRate : 18}% GST)
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                Unit of Measure
-              </label>
-              <select
-                value={form.unit}
-                onChange={(e) => setForm({ ...form, unit: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)]"
-              >
-                <option value="PIECE">Piece / Nos</option>
-                <option value="BOX">Box</option>
-                <option value="PACKET">Packet</option>
-                <option value="KG">Kilogram (kg)</option>
-                <option value="LITER">Liter (L)</option>
-                <option value="METER">Meter (m)</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                Selling Price (₹) <span className="text-[var(--text-heading)]">*</span>
-              </label>
-              <input
-                type="number"
-                step="0.01"
-                required
-                placeholder="499"
-                value={form.sellingPrice}
-                onChange={(e) => setForm({ ...form, sellingPrice: e.target.value })}
-                className="w-full px-3 py-2 text-sm font-semibold bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                Cost Price (₹)
-              </label>
-              <input
-                type="number"
-                step="0.01"
-                placeholder="320"
-                value={form.purchasePrice}
-                onChange={(e) => setForm({ ...form, purchasePrice: e.target.value })}
-                className="w-full px-3 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                GST Rate (%)
-              </label>
-              <select
-                value={form.gstRate}
-                onChange={(e) => setForm({ ...form, gstRate: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)]"
-              >
-                <option value="0">0% (Nil)</option>
-                <option value="5">5%</option>
-                <option value="12">12%</option>
-                <option value="18">18%</option>
-                <option value="28">28%</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                Initial Stock Qty
-              </label>
-              <input
-                type="number"
-                value={form.stock}
-                onChange={(e) => setForm({ ...form, stock: e.target.value })}
-                className="w-full px-3 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                Min Stock Alert Level
-              </label>
-              <input
-                type="number"
-                value={form.minStockAlert}
-                onChange={(e) => setForm({ ...form, minStockAlert: e.target.value })}
-                className="w-full px-3 py-2 text-sm bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] focus:outline-none focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)]"
-              />
-            </div>
-          </div>
-
-          {/* Footer */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--border)]">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
-            >
-              <PackagePlus className="w-4 h-4" />
-              <span>{submitting ? "Adding…" : "Save Product"}</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <FormInput
+            label="Initial Stock Qty"
+            type="number"
+            value={form.stock}
+            onChange={(e) => setForm({ ...form, stock: e.target.value })}
+          />
+          <FormInput
+            label="Min Stock Alert Level"
+            type="number"
+            value={form.minStockAlert}
+            onChange={(e) => setForm({ ...form, minStockAlert: e.target.value })}
+          />
+        </div>
+      </form>
+    </ResponsiveModal>
   );
 }
