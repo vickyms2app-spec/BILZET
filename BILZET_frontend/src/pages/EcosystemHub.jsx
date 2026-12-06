@@ -15,6 +15,7 @@ import {
 import { ecosystemApi } from "../api";
 import { apiError } from "../api/http";
 import { useAuth } from "../store/auth";
+import { ResponsiveModal } from "../components/common";
 
 const STATUS_BADGE = {
   APPROVED: "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]",
@@ -287,7 +288,7 @@ export default function EcosystemHub() {
               <button
                 type="button"
                 onClick={() => setShowCaForm((v) => !v)}
-                className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[44px] touch-manipulation py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{caProfile?.status === "REJECTED" ? "Resubmit CA Application" : "Register as CA / Tax Consultant"}</span>
                 <ArrowRight size={14} />
@@ -341,7 +342,7 @@ export default function EcosystemHub() {
               <button
                 type="button"
                 onClick={() => navigate("/dealer-connect")}
-                className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[44px] touch-manipulation py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>
                   {dealerProfile?.status === "PENDING"
@@ -357,28 +358,36 @@ export default function EcosystemHub() {
         </div>
       </div>
 
-      {/* Inline CA Connect Registration Form */}
-      {showCaForm && (
-        <form
-          onSubmit={handleCaSubmit}
-          className="bg-[var(--paper)] border border-[var(--border)] rounded-[var(--radius-panel)] p-5 sm:p-6 space-y-4"
-        >
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-base font-bold text-[var(--text-heading)]">CA / Tax Consultant Registration</h3>
-              <p className="text-xs text-[var(--text-secondary)]">
-                Linked permanently to your Clerk account ({data?.account?.email}).
-              </p>
-            </div>
+      {/* CA Connect Registration Modal */}
+      <ResponsiveModal
+        isOpen={showCaForm}
+        onClose={() => setShowCaForm(false)}
+        title="CA / Tax Consultant Registration"
+        subtitle={`Linked permanently to your Clerk account (${data?.account?.email || ""}).`}
+        icon={ShieldCheck}
+        maxWidth="max-w-2xl"
+        footer={
+          <>
             <button
               type="button"
               onClick={() => setShowCaForm(false)}
-              className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-heading)] cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface)] cursor-pointer"
             >
-              Close
+              Cancel
             </button>
-          </div>
-
+            <button
+              type="submit"
+              form="ecosystem-ca-form"
+              disabled={caSubmitting}
+              className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-60"
+            >
+              {caSubmitting ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
+              <span>{caSubmitting ? "Submitting…" : "Submit CA Application"}</span>
+            </button>
+          </>
+        }
+      >
+        <form id="ecosystem-ca-form" onSubmit={handleCaSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
             <div>
               <label className="block font-semibold text-[var(--text-secondary)] mb-1">Full Name *</label>
@@ -386,7 +395,7 @@ export default function EcosystemHub() {
                 required
                 value={caForm.fullName}
                 onChange={(e) => setCaForm({ ...caForm, fullName: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
               />
             </div>
             <div>
@@ -395,7 +404,7 @@ export default function EcosystemHub() {
                 required
                 value={caForm.firmName}
                 onChange={(e) => setCaForm({ ...caForm, firmName: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
               />
             </div>
             <div>
@@ -404,7 +413,7 @@ export default function EcosystemHub() {
                 required
                 value={caForm.icaiMembershipNo}
                 onChange={(e) => setCaForm({ ...caForm, icaiMembershipNo: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
               />
             </div>
             <div>
@@ -413,7 +422,7 @@ export default function EcosystemHub() {
                 required
                 value={caForm.phone}
                 onChange={(e) => setCaForm({ ...caForm, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
               />
             </div>
             <div>
@@ -421,7 +430,7 @@ export default function EcosystemHub() {
               <input
                 value={caForm.panNumber}
                 onChange={(e) => setCaForm({ ...caForm, panNumber: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
               />
             </div>
             <div>
@@ -429,7 +438,7 @@ export default function EcosystemHub() {
               <input
                 value={caForm.gstin}
                 onChange={(e) => setCaForm({ ...caForm, gstin: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
               />
             </div>
             <div>
@@ -437,7 +446,7 @@ export default function EcosystemHub() {
               <input
                 value={caForm.city}
                 onChange={(e) => setCaForm({ ...caForm, city: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
               />
             </div>
             <div>
@@ -445,7 +454,7 @@ export default function EcosystemHub() {
               <input
                 value={caForm.state}
                 onChange={(e) => setCaForm({ ...caForm, state: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
               />
             </div>
             <div>
@@ -455,23 +464,12 @@ export default function EcosystemHub() {
                 min="0"
                 value={caForm.experienceYears}
                 onChange={(e) => setCaForm({ ...caForm, experienceYears: e.target.value })}
-                className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
               />
             </div>
           </div>
-
-          <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="submit"
-              disabled={caSubmitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-60"
-            >
-              {caSubmitting ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
-              <span>{caSubmitting ? "Submitting…" : "Submit CA Application"}</span>
-            </button>
-          </div>
         </form>
-      )}
+      </ResponsiveModal>
     </div>
   );
 }

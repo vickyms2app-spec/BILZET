@@ -24,6 +24,7 @@ import { roleInvitationApi, caInvitationApi, ecosystemApi } from "../api";
 import { apiError } from "../api/http";
 import { getWorkspaceRedirectPath } from "../utils/workspaceRouter";
 import Logo from "../components/common/Logo";
+import { ResponsiveModal, SearchableSelect } from "../components/common";
 
 export default function JoinTeam() {
   const { user, refreshUser, logout } = useAuth();
@@ -669,7 +670,7 @@ export default function JoinTeam() {
               <button
                 type="button"
                 onClick={() => setActiveApplyPanel(activeApplyPanel === "business" ? null : "business")}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
+                className="w-full min-h-[44px] touch-manipulation inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
               >
                 <Store size={15} />
                 <span>{(ecosystem?.businesses?.length || 0) > 0 ? "Apply for Another Business" : "Apply to Create Workspace"}</span>
@@ -765,7 +766,7 @@ export default function JoinTeam() {
                 <button
                   type="button"
                   onClick={() => setActiveApplyPanel(activeApplyPanel === "ca" ? null : "ca")}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
+                  className="w-full min-h-[44px] touch-manipulation inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
                 >
                   <ShieldCheck size={15} />
                   <span>
@@ -849,7 +850,7 @@ export default function JoinTeam() {
                 <button
                   type="button"
                   onClick={() => setActiveApplyPanel(activeApplyPanel === "dealer" ? null : "dealer")}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
+                  className="w-full min-h-[44px] touch-manipulation inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
                 >
                   <Briefcase size={15} />
                   <span>
@@ -913,8 +914,8 @@ export default function JoinTeam() {
 
                 <button
                   type="submit"
-                  disabled={tokenLoading || !tokenInput.trim()}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer mt-5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] active:scale-[0.99] disabled:opacity-50"
+                  disabled={tokenLoading}
+                  className="w-full min-h-[44px] touch-manipulation inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer mt-5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] active:scale-[0.99] disabled:opacity-50"
                 >
                   {tokenLoading ? (
                     <>
@@ -933,273 +934,273 @@ export default function JoinTeam() {
           </div>
         </section>
 
-        {/* Inline Business Registration Application Form */}
-        {activeApplyPanel === "business" && (
-          <section className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 mb-6">
-            <form onSubmit={handleBusinessApplySubmit} className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-[17px] font-bold text-[var(--text-heading)]">Create Your Business — Application</h3>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    Submitted under your verified Clerk account ({userEmail}). Super Admin approval activates your Business ID.
-                  </p>
-                </div>
+        {/* Business Registration Application Modal */}
+        <ResponsiveModal
+          isOpen={activeApplyPanel === "business"}
+          onClose={() => setActiveApplyPanel(null)}
+          title="Create Your Business — Application"
+          subtitle={`Submitted under ${userEmail}. Super Admin approval activates your Business ID.`}
+          icon={Store}
+          maxWidth="max-w-2xl"
+          footer={
+            <>
+              <button
+                type="button"
+                onClick={() => setActiveApplyPanel(null)}
+                className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface)] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                form="join-team-business-form"
+                disabled={ecoSubmitting}
+                className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
+                <span>Submit Business Application</span>
+              </button>
+            </>
+          }
+        >
+          <form id="join-team-business-form" onSubmit={handleBusinessApplySubmit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <input
+                required
+                placeholder="Business Name *"
+                value={businessForm.businessName}
+                onChange={(e) => setBusinessForm({ ...businessForm, businessName: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                required
+                placeholder="Owner Name *"
+                value={businessForm.ownerName}
+                onChange={(e) => setBusinessForm({ ...businessForm, ownerName: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                required
+                placeholder="Mobile Number *"
+                value={businessForm.phone}
+                onChange={(e) => setBusinessForm({ ...businessForm, phone: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                required
+                placeholder="Business Address *"
+                value={businessForm.address}
+                onChange={(e) => setBusinessForm({ ...businessForm, address: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                required
+                placeholder="State *"
+                value={businessForm.state}
+                onChange={(e) => setBusinessForm({ ...businessForm, state: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                placeholder="District"
+                value={businessForm.district}
+                onChange={(e) => setBusinessForm({ ...businessForm, district: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                placeholder="GSTIN (Optional)"
+                value={businessForm.gstin}
+                onChange={(e) => setBusinessForm({ ...businessForm, gstin: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <SearchableSelect
+                value={businessForm.subscriptionPlan}
+                onChange={(val) => setBusinessForm({ ...businessForm, subscriptionPlan: val })}
+                placeholder="Select Plan"
+                searchPlaceholder="Search plan..."
+                options={[
+                  { value: "FREE", label: "Free Starter Plan" },
+                  { value: "PRO", label: "Pro Plan" },
+                  { value: "PREMIUM", label: "Premium Plan" },
+                ]}
+              />
+              <input
+                placeholder="Dealer Referral Code (Optional)"
+                value={businessForm.referringPartnerCode}
+                onChange={(e) => setBusinessForm({ ...businessForm, referringPartnerCode: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+            </div>
+          </form>
+        </ResponsiveModal>
+
+        {/* CA Connect Registration Modal */}
+        <ResponsiveModal
+          isOpen={activeApplyPanel === "ca"}
+          onClose={() => setActiveApplyPanel(null)}
+          title="CA / Tax Consultant Registration"
+          subtitle={`Saved against ${userEmail}. Admin approval is required before CA Dashboard access.`}
+          icon={ShieldCheck}
+          maxWidth="max-w-2xl"
+          footer={
+            <>
+              <button
+                type="button"
+                onClick={() => setActiveApplyPanel(null)}
+                className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface)] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                form="join-team-ca-form"
+                disabled={ecoSubmitting}
+                className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
+                <span>Submit CA Application</span>
+              </button>
+            </>
+          }
+        >
+          <form id="join-team-ca-form" onSubmit={handleCaApplySubmit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <input
+                required
+                placeholder="Full Name *"
+                value={caForm.fullName}
+                onChange={(e) => setCaForm({ ...caForm, fullName: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                required
+                placeholder="Firm / Practice Name *"
+                value={caForm.firmName}
+                onChange={(e) => setCaForm({ ...caForm, firmName: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                required
+                placeholder="ICAI / Tax Reg. Number *"
+                value={caForm.icaiMembershipNo}
+                onChange={(e) => setCaForm({ ...caForm, icaiMembershipNo: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                required
+                placeholder="Mobile Number *"
+                value={caForm.phone}
+                onChange={(e) => setCaForm({ ...caForm, phone: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                placeholder="PAN Number (Optional)"
+                value={caForm.panNumber}
+                onChange={(e) => setCaForm({ ...caForm, panNumber: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                placeholder="City"
+                value={caForm.city}
+                onChange={(e) => setCaForm({ ...caForm, city: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+            </div>
+          </form>
+        </ResponsiveModal>
+
+        {/* Dealer Connect Registration Modal */}
+        <ResponsiveModal
+          isOpen={activeApplyPanel === "dealer"}
+          onClose={() => setActiveApplyPanel(null)}
+          title="Dealer Connect Partner Registration"
+          subtitle="Select your partner category and submit for admin approval."
+          icon={Briefcase}
+          maxWidth="max-w-2xl"
+          footer={
+            <>
+              <button
+                type="button"
+                onClick={() => setActiveApplyPanel(null)}
+                className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface)] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                form="join-team-dealer-form"
+                disabled={ecoSubmitting}
+                className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
+                <span>Submit Dealer Application</span>
+              </button>
+            </>
+          }
+        >
+          <form id="join-team-dealer-form" onSubmit={handleDealerApplySubmit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              {[
+                { code: "RETAIL_STORE_OWNER", label: "Retail Store Owner" },
+                { code: "HARDWARE_STORE_OWNER", label: "Hardware Store Owner" },
+              ].map((cat) => (
                 <button
+                  key={cat.code}
                   type="button"
-                  onClick={() => setActiveApplyPanel(null)}
-                  className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-heading)] cursor-pointer"
+                  onClick={() => setDealerForm({ ...dealerForm, partnerCategory: cat.code })}
+                  className={`min-h-[44px] p-3.5 rounded-[var(--radius-control)] border text-left font-semibold cursor-pointer ${
+                    dealerForm.partnerCategory === cat.code
+                      ? "bg-[var(--light-green)] border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+                      : "bg-[var(--canvas)] border-[var(--border)] text-[var(--text-heading)]"
+                  }`}
                 >
-                  Close
+                  {cat.label}
                 </button>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-                <input
-                  required
-                  placeholder="Business Name *"
-                  value={businessForm.businessName}
-                  onChange={(e) => setBusinessForm({ ...businessForm, businessName: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  required
-                  placeholder="Owner Name *"
-                  value={businessForm.ownerName}
-                  onChange={(e) => setBusinessForm({ ...businessForm, ownerName: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  required
-                  placeholder="Mobile Number *"
-                  value={businessForm.phone}
-                  onChange={(e) => setBusinessForm({ ...businessForm, phone: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  required
-                  placeholder="Business Address *"
-                  value={businessForm.address}
-                  onChange={(e) => setBusinessForm({ ...businessForm, address: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  required
-                  placeholder="State *"
-                  value={businessForm.state}
-                  onChange={(e) => setBusinessForm({ ...businessForm, state: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  placeholder="District"
-                  value={businessForm.district}
-                  onChange={(e) => setBusinessForm({ ...businessForm, district: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  placeholder="GSTIN (Optional)"
-                  value={businessForm.gstin}
-                  onChange={(e) => setBusinessForm({ ...businessForm, gstin: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <select
-                  value={businessForm.subscriptionPlan}
-                  onChange={(e) => setBusinessForm({ ...businessForm, subscriptionPlan: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                >
-                  <option value="FREE">Free Starter Plan</option>
-                  <option value="PRO">Pro Plan</option>
-                  <option value="PREMIUM">Premium Plan</option>
-                </select>
-                <input
-                  placeholder="Dealer Referral Code (Optional)"
-                  value={businessForm.referringPartnerCode}
-                  onChange={(e) => setBusinessForm({ ...businessForm, referringPartnerCode: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-              </div>
-              <div className="flex justify-end">
-                <button
-                  type="submit"
-                  disabled={ecoSubmitting}
-                  className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
-                >
-                  {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
-                  <span>Submit Business Application</span>
-                </button>
-              </div>
-            </form>
-          </section>
-        )}
+              ))}
+            </div>
 
-        {/* Inline CA Connect Registration Form */}
-        {activeApplyPanel === "ca" && (
-          <section className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 mb-6">
-            <form onSubmit={handleCaApplySubmit} className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-[17px] font-bold text-[var(--text-heading)]">CA / Tax Consultant Registration</h3>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    Saved against your verified account ({userEmail}). Admin approval is required before CA Dashboard access.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveApplyPanel(null)}
-                  className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-heading)] cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-                <input
-                  required
-                  placeholder="Full Name *"
-                  value={caForm.fullName}
-                  onChange={(e) => setCaForm({ ...caForm, fullName: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  required
-                  placeholder="Firm / Practice Name *"
-                  value={caForm.firmName}
-                  onChange={(e) => setCaForm({ ...caForm, firmName: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  required
-                  placeholder="ICAI / Tax Reg. Number *"
-                  value={caForm.icaiMembershipNo}
-                  onChange={(e) => setCaForm({ ...caForm, icaiMembershipNo: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  required
-                  placeholder="Mobile Number *"
-                  value={caForm.phone}
-                  onChange={(e) => setCaForm({ ...caForm, phone: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  placeholder="PAN Number (Optional)"
-                  value={caForm.panNumber}
-                  onChange={(e) => setCaForm({ ...caForm, panNumber: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  placeholder="City"
-                  value={caForm.city}
-                  onChange={(e) => setCaForm({ ...caForm, city: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-              </div>
-              <div className="flex justify-end">
-                <button
-                  type="submit"
-                  disabled={ecoSubmitting}
-                  className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
-                >
-                  {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
-                  <span>Submit CA Application</span>
-                </button>
-              </div>
-            </form>
-          </section>
-        )}
-
-        {/* Inline Dealer Connect Registration Form */}
-        {activeApplyPanel === "dealer" && (
-          <section className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 mb-6">
-            <form onSubmit={handleDealerApplySubmit} className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-[17px] font-bold text-[var(--text-heading)]">Dealer Connect Partner Registration</h3>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    Select your partner category (Retail Store Owner or Hardware Store Owner) and submit for admin approval.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveApplyPanel(null)}
-                  className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-heading)] cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                {[
-                  { code: "RETAIL_STORE_OWNER", label: "Retail Store Owner" },
-                  { code: "HARDWARE_STORE_OWNER", label: "Hardware Store Owner" },
-                ].map((cat) => (
-                  <button
-                    key={cat.code}
-                    type="button"
-                    onClick={() => setDealerForm({ ...dealerForm, partnerCategory: cat.code })}
-                    className={`p-3.5 rounded-[var(--radius-control)] border text-left font-semibold cursor-pointer ${
-                      dealerForm.partnerCategory === cat.code
-                        ? "bg-[var(--light-green)] border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                        : "bg-[var(--canvas)] border-[var(--border)] text-[var(--text-heading)]"
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-                <input
-                  required
-                  placeholder="Owner Name *"
-                  value={dealerForm.ownerName}
-                  onChange={(e) => setDealerForm({ ...dealerForm, ownerName: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  required
-                  placeholder="Store / Business Name *"
-                  value={dealerForm.businessName}
-                  onChange={(e) => setDealerForm({ ...dealerForm, businessName: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  required
-                  placeholder="Mobile Number *"
-                  value={dealerForm.phone}
-                  onChange={(e) => setDealerForm({ ...dealerForm, phone: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  placeholder="City"
-                  value={dealerForm.city}
-                  onChange={(e) => setDealerForm({ ...dealerForm, city: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  placeholder="State"
-                  value={dealerForm.state}
-                  onChange={(e) => setDealerForm({ ...dealerForm, state: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-                <input
-                  placeholder="GSTIN (Optional)"
-                  value={dealerForm.gstin}
-                  onChange={(e) => setDealerForm({ ...dealerForm, gstin: e.target.value })}
-                  className="px-3 py-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-                />
-              </div>
-
-              <div className="flex justify-end">
-                <button
-                  type="submit"
-                  disabled={ecoSubmitting}
-                  className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
-                >
-                  {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
-                  <span>Submit Dealer Application</span>
-                </button>
-              </div>
-            </form>
-          </section>
-        )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <input
+                required
+                placeholder="Owner Name *"
+                value={dealerForm.ownerName}
+                onChange={(e) => setDealerForm({ ...dealerForm, ownerName: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                required
+                placeholder="Store / Business Name *"
+                value={dealerForm.businessName}
+                onChange={(e) => setDealerForm({ ...dealerForm, businessName: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                required
+                placeholder="Mobile Number *"
+                value={dealerForm.phone}
+                onChange={(e) => setDealerForm({ ...dealerForm, phone: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                placeholder="City"
+                value={dealerForm.city}
+                onChange={(e) => setDealerForm({ ...dealerForm, city: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                placeholder="State"
+                value={dealerForm.state}
+                onChange={(e) => setDealerForm({ ...dealerForm, state: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+              <input
+                placeholder="GSTIN (Optional)"
+                value={dealerForm.gstin}
+                onChange={(e) => setDealerForm({ ...dealerForm, gstin: e.target.value })}
+                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
+              />
+            </div>
+          </form>
+        </ResponsiveModal>
 
         {/* 6. Pending Store Invitations */}
         <section

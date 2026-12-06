@@ -32,6 +32,13 @@ export const useStore = create((set, get) => ({
       if (active) {
         localStorage.setItem("bilzet_active_store_id", active.id);
         localStorage.setItem("bilzet_active_store", JSON.stringify(active));
+        if (cachedId !== active.id && typeof window !== "undefined") {
+          window.dispatchEvent(
+            new CustomEvent("bilzet:store-changed", {
+              detail: { storeId: active.id, store: active },
+            })
+          );
+        }
       } else {
         // No valid store found — clear any stale cached store ID so it stops
         // being sent as x-business-id on every request and flooding backend logs.

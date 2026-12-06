@@ -15,7 +15,8 @@ let accessToken = localStorage.getItem("bilzet_access_token") || localStorage.ge
   try {
     const storedStoreId = localStorage.getItem("bilzet_active_store_id");
     const hasToken = localStorage.getItem("bilzet_access_token") || localStorage.getItem("token");
-    if (storedStoreId && !hasToken) {
+    const hasActiveUser = localStorage.getItem("bilzet_active_user_id");
+    if (storedStoreId && !hasToken && !hasActiveUser) {
       localStorage.removeItem("bilzet_active_store_id");
       localStorage.removeItem("bilzet_active_store");
     }
