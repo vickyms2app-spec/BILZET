@@ -53,10 +53,14 @@ export const useStore = create((set, get) => ({
       });
       return { stores: list, currentStore: active };
     } catch (err) {
-      // Do not trust unverified cached store if backend membership check fails
-      localStorage.removeItem("bilzet_active_store_id");
-      localStorage.removeItem("bilzet_active_store");
-      set({ stores: [], currentStore: null, loading: false });
+      // Only clear cached store on explicit 403 forbidden; preserve during transient 401/boot races
+      if (err?.response?.status === 403) {
+        localStorage.removeItem("bilzet_active_store_id");
+        localStorage.removeItem("bilzet_active_store");
+        set({ stores: [], currentStore: null, loading: false });
+      } else {
+        set({ loading: false });
+      }
     }
   },
 

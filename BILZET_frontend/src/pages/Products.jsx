@@ -28,6 +28,7 @@ import SearchableSelect from "../components/common/SearchableSelect";
 import SearchableCombobox from "../components/common/SearchableCombobox";
 import { usePermissions } from "../hooks/usePermissions";
 import { useRealtimeSync } from "../hooks/useRealtimeSync";
+import { useStore } from "../store/storeContext";
 import { handleSmartFormKeyDown } from "../utils/keyboardNavigation";
 import {
   GST_RATES,
@@ -273,6 +274,9 @@ export default function Products() {
     };
     setSavingProduct(true);
     try {
+      if (!localStorage.getItem("bilzet_active_store_id")) {
+        await useStore.getState().fetchStores();
+      }
       const editId = editProduct?.id || editProduct?._id;
       if (editId) {
         await productsApi.update(editId, p);
@@ -354,6 +358,9 @@ export default function Products() {
 
     setSavingCategory(true);
     try {
+      if (!localStorage.getItem("bilzet_active_store_id")) {
+        await useStore.getState().fetchStores();
+      }
       const catId = editCategory?.id || editCategory?._id;
       if (catId) {
         await categoriesApi.update(catId, {

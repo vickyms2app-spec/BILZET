@@ -51,15 +51,17 @@ export default function StoreSwitcher({ variant = "header" }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Initial fetch of stores on mount & listen to store changes across app
+  // Initial fetch of stores on mount / user hydration & listen to store changes across app
   useEffect(() => {
-    fetchStores();
+    if (user?.id || localStorage.getItem("bilzet_access_token") || localStorage.getItem("token")) {
+      fetchStores();
+    }
     const handleStoreChange = () => {
       fetchStores();
     };
     window.addEventListener("bilzet:store-changed", handleStoreChange);
     return () => window.removeEventListener("bilzet:store-changed", handleStoreChange);
-  }, [fetchStores]);
+  }, [fetchStores, user?.id]);
 
   const handleSelect = async (storeId) => {
     if (storeId === currentStore?.id) {
