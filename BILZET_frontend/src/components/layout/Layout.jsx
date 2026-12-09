@@ -1328,7 +1328,7 @@ export default function Layout({ children }) {
                     if (searchQuery.trim()) setSearchOpen(true);
                   }}
                   placeholder="Search customers, products, bills..."
-                  className="bg-transparent outline-none w-full text-[var(--ink)] text-xs placeholder:text-[var(--text-muted)] font-normal"
+                  className="bg-transparent outline-none focus:outline-none focus-visible:outline-none w-full text-[var(--ink)] text-xs placeholder:text-[var(--text-muted)] font-normal"
                 />
                 {searchQuery ? (
                   <button
