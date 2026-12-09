@@ -20,6 +20,7 @@ import {
   Gift,
   HelpCircle,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { caReferralApi } from "../api";
 import { useAuth } from "../store/auth";
 
@@ -244,12 +245,10 @@ export default function CaReferral() {
         </div>
         <h3 className="text-base font-bold text-[var(--text-heading)]">CA Refer & Earn Access</h3>
         <p className="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">{error}</p>
-        <button
+        <LiquidButton variant="primary"
           onClick={fetchDashboard}
-          className="mt-5 inline-flex items-center gap-2 px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-semibold rounded-[var(--radius-control)] transition"
-        >
-          <RefreshCw size={14} /> Retry
-        </button>
+          className="mt-5"
+        > <RefreshCw size={14} /> Retry </LiquidButton>
       </div>
     );
   }
@@ -277,7 +276,7 @@ export default function CaReferral() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <button
+            <LiquidButton variant="primary"
               onClick={() => setIsRedeemModalOpen(true)}
               disabled={!canRedeem}
               className={`px-5 py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition ${
@@ -285,15 +284,7 @@ export default function CaReferral() {
                   ? "bg-[var(--ink)] hover:bg-[#E7EAE8] text-white cursor-pointer"
                   : "bg-[var(--ink-hover)] text-[var(--text-secondary)] border border-[var(--ink-hover)] cursor-not-allowed"
               }`}
-            >
-              <Coins size={18} />
-              Redeem Coins
-              {!canRedeem && (
-                <span className="text-[11px] font-normal opacity-75">
-                  (Min {config.minRedemptionCoins || 500})
-                </span>
-              )}
-            </button>
+            > <Coins size={18} /> Redeem Coins {!canRedeem && ( <span className="text-[11px] font-normal opacity-75"> (Min {config.minRedemptionCoins || 500}) </span> )} </LiquidButton>
           </div>
         </div>
       </div>
@@ -390,32 +381,24 @@ export default function CaReferral() {
                   {profile.referralCode || "CA-..."}
                 </span>
               </div>
-              <button
+              <LiquidButton variant="secondary"
                 onClick={handleCopyCode}
-                className="p-1.5 hover:bg-white rounded-lg text-[var(--text-secondary)] hover:bg-[var(--slate-600)] border border-transparent hover:border-[var(--border)] transition"
+                
                 title="Copy Code"
-              >
-                {copiedCode ? <Check size={16} className="text-[var(--text-secondary)]" /> : <Copy size={16} />}
-              </button>
+              > {copiedCode ? <Check size={16} className="text-[var(--text-secondary)]" /> : <Copy size={16} />} </LiquidButton>
             </div>
 
             {/* Share Link Action */}
             <div className="flex items-center gap-2">
-              <button
+              <LiquidButton variant="primary"
                 onClick={handleCopyLink}
-                className="flex-1 sm:flex-initial px-4 py-2.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
-              >
-                {copiedLink ? <Check size={14} /> : <Copy size={14} />}
-                {copiedLink ? "Link Copied!" : "Copy Link"}
-              </button>
-              <button
+                className="flex-1 sm:flex-initial"
+              > {copiedLink ? <Check size={14} /> : <Copy size={14} />} {copiedLink ? "Link Copied!" : "Copy Link"} </LiquidButton>
+              <LiquidButton variant="secondary"
                 onClick={handleNativeShare}
-                className="px-3.5 py-2.5 bg-[var(--canvas)] hover:bg-[var(--slate-50)] text-[var(--text-secondary)] rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                
                 title="Share via Apps"
-              >
-                <Share2 size={14} />
-                Share
-              </button>
+              > <Share2 size={14} /> Share </LiquidButton>
             </div>
           </div>
         </div>
@@ -564,20 +547,16 @@ export default function CaReferral() {
                   Showing page {referralPagination.page} of {referralPagination.totalPages}
                 </span>
                 <div className="flex items-center gap-2">
-                  <button
+                  <LiquidButton variant="secondary"
                     disabled={referralPage <= 1}
                     onClick={() => fetchReferrals(referralPage - 1)}
-                    className="px-2.5 py-1 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--canvas)] transition"
-                  >
-                    Previous
-                  </button>
-                  <button
+                    
+                  > Previous </LiquidButton>
+                  <LiquidButton variant="secondary"
                     disabled={referralPage >= referralPagination.totalPages}
                     onClick={() => fetchReferrals(referralPage + 1)}
-                    className="px-2.5 py-1 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--canvas)] transition"
-                  >
-                    Next
-                  </button>
+                    
+                  > Next </LiquidButton>
                 </div>
               </div>
             )}
@@ -695,20 +674,16 @@ export default function CaReferral() {
                   Showing page {payoutPagination.page} of {payoutPagination.totalPages}
                 </span>
                 <div className="flex items-center gap-2">
-                  <button
+                  <LiquidButton variant="secondary"
                     disabled={payoutPage <= 1}
                     onClick={() => fetchPayouts(payoutPage - 1)}
-                    className="px-2.5 py-1 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--canvas)] transition"
-                  >
-                    Previous
-                  </button>
-                  <button
+                    
+                  > Previous </LiquidButton>
+                  <LiquidButton variant="secondary"
                     disabled={payoutPage >= payoutPagination.totalPages}
                     onClick={() => fetchPayouts(payoutPage + 1)}
-                    className="px-2.5 py-1 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--canvas)] transition"
-                  >
-                    Next
-                  </button>
+                    
+                  > Next </LiquidButton>
                 </div>
               </div>
             )}
@@ -882,20 +857,16 @@ export default function CaReferral() {
               </p>
 
               <div className="flex items-center gap-2 pt-2">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setIsRedeemModalOpen(false)}
-                  className="flex-1 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-bold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  className="flex-1"
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={redeemSubmitting}
-                  className="flex-1 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-bold transition disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  {redeemSubmitting ? "Submitting…" : `Submit (₹${redeemCoins})`}
-                </button>
+                  className="flex-1 disabled:opacity-50"
+                > {redeemSubmitting ? "Submitting…" : `Submit (₹${redeemCoins})`} </LiquidButton>
               </div>
             </form>
           </div>

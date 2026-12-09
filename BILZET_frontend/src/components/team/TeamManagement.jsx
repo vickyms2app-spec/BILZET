@@ -30,6 +30,7 @@ import {
   Printer,
   FileSpreadsheet,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import { teamApi, rolesApi, subscriptionApi } from "../../api";
 import { usePermissions } from "../../hooks/usePermissions";
 import { useAuth } from "../../store/auth";
@@ -663,12 +664,10 @@ export default function TeamManagement() {
               <strong>Subscription Expired:</strong> Your subscription has expired. Existing team data and roles remain preserved, but adding new members and permission overrides require an active subscription.
             </span>
           </div>
-          <button
+          <LiquidButton variant="secondary"
             onClick={() => navigate("/plans")}
-            className="px-3.5 py-1.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] font-semibold rounded-lg shrink-0 transition cursor-pointer"
-          >
-            Renew Subscription
-          </button>
+            className="shrink-0"
+          > Renew Subscription </LiquidButton>
         </div>
       )}
 
@@ -681,12 +680,10 @@ export default function TeamManagement() {
               <strong>Free Starter Plan:</strong> Team &amp; Sub-User access requires a Pro or Premium subscription. You have 1 Owner account (0 sub-users). Upgrade to Pro to invite up to 5 team members.
             </span>
           </div>
-          <button
+          <LiquidButton variant="primary"
             onClick={() => navigate("/plans?tier=PRO")}
-            className="px-4 py-2 bg-[var(--ink)] hover:bg-[#111111] text-white font-bold rounded-[var(--radius-control)] shrink-0 transition cursor-pointer"
-          >
-            Upgrade to Pro
-          </button>
+            className="shrink-0"
+          > Upgrade to Pro </LiquidButton>
         </div>
       )}
 
@@ -813,17 +810,14 @@ export default function TeamManagement() {
           </button>
 
           {/* Quick Access to Roles Registration Links */}
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={() => {
               navigate("/settings?tab=roles");
             }}
-            className="h-9 px-3 text-xs font-semibold rounded-lg flex items-center gap-1.5 bg-[#EAF7F0] border border-[#F7F8F7] text-[#111111] hover:bg-[#EAF7F0] transition cursor-pointer"
+            className="text-[#111111]"
             title="View and copy shareable registration links in Roles Studio"
-          >
-            <Copy className="w-3.5 h-3.5 text-[var(--text-heading)]" />
-            <span className="hidden sm:inline">Role Registration Links</span>
-          </button>
+          > <Copy className="w-3.5 h-3.5 text-[var(--text-heading)]" /> <span className="hidden sm:inline">Role Registration Links</span> </LiquidButton>
 
           {/* Add Team Member Button (Guarded by Subscription) */}
           <button
@@ -1048,18 +1042,16 @@ export default function TeamManagement() {
             </div>
             {Math.ceil(filteredUsers.length / pageSize) > 1 && (
               <div className="flex items-center gap-1.5">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="px-2.5 py-1 border border-[#F7F8F7] rounded-md hover:bg-[#EAF7F0] disabled:opacity-40 disabled:pointer-events-none text-[#111111] font-medium transition cursor-pointer"
-                >
-                  Previous
-                </button>
+                  className="text-[#111111]"
+                > Previous </LiquidButton>
                 <span className="px-2 font-medium text-[#111111]">
                   {currentPage} / {Math.ceil(filteredUsers.length / pageSize)}
                 </span>
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() =>
                     setCurrentPage((p) =>
@@ -1067,10 +1059,8 @@ export default function TeamManagement() {
                     )
                   }
                   disabled={currentPage === Math.ceil(filteredUsers.length / pageSize)}
-                  className="px-2.5 py-1 border border-[#F7F8F7] rounded-md hover:bg-[#EAF7F0] disabled:opacity-40 disabled:pointer-events-none text-[#111111] font-medium transition cursor-pointer"
-                >
-                  Next
-                </button>
+                  className="text-[#111111]"
+                > Next </LiquidButton>
               </div>
             )}
           </div>
@@ -1263,14 +1253,11 @@ export default function TeamManagement() {
                     {editingUser ? "Reset Password (Optional)" : "Login Password"}
                   </label>
                   {!editingUser && (
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={generateSecurePassword}
-                      className="text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--slate-700)] flex items-center gap-1 cursor-pointer"
-                    >
-                      <Sparkles className="w-3 h-3 text-[var(--text-heading)]" />
-                      Generate Secure Password
-                    </button>
+                      
+                    > <Sparkles className="w-3 h-3 text-[var(--text-heading)]" /> Generate Secure Password </LiquidButton>
                   )}
                 </div>
                 <div className="relative">
@@ -1299,20 +1286,16 @@ export default function TeamManagement() {
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--border)]">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
-                >
-                  Cancel
-                </button>
-                <button
+                  
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50"
-                >
-                  {submitting ? "Saving…" : editingUser ? "Update Member" : "Create Member"}
-                </button>
+                  className="disabled:opacity-50"
+                > {submitting ? "Saving…" : editingUser ? "Update Member" : "Create Member"} </LiquidButton>
               </div>
             </form>
           </div>
@@ -1391,13 +1374,11 @@ export default function TeamManagement() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={handleResetAllOverrides}
-                    className="px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--slate-700)] bg-white hover:bg-[var(--canvas)] border border-[var(--border)] rounded-lg transition cursor-pointer"
-                  >
-                    Reset All to Defaults
-                  </button>
+                    
+                  > Reset All to Defaults </LiquidButton>
                   <input
                     type="text"
                     placeholder="Filter permissions…"
@@ -1419,13 +1400,11 @@ export default function TeamManagement() {
                       Permissions assigned to <strong>{permissionModalUser.name}</strong> according to role <strong>{permissionModalUser.role}</strong> and active overrides.
                     </span>
                   </div>
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => setFormData((p) => ({ ...p, _permTab: "overrides" }))}
-                    className="px-2.5 py-1 bg-white hover:bg-[var(--slate-50)] border border-[var(--ink)]/30 rounded-lg font-bold text-[var(--brand-green-hover)] transition shrink-0 cursor-pointer"
-                  >
-                    Customize Overrides →
-                  </button>
+                    className="shrink-0"
+                  > Customize Overrides → </LiquidButton>
                 </div>
 
                 <div className="border border-[var(--border)] rounded-[var(--radius-control)] overflow-hidden">
@@ -1539,26 +1518,22 @@ export default function TeamManagement() {
                         </div>
 
                         <div className="flex items-center gap-1.5 text-[11px]">
-                          <button
+                          <LiquidButton variant="secondary"
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               handleSetModuleOverrides(mod, true);
                             }}
-                            className="px-2 py-0.5 text-[var(--text-heading)] hover:bg-[var(--slate-50)] border border-[var(--ink)]/30 rounded font-semibold transition"
-                          >
-                            Grant All
-                          </button>
-                          <button
+                            className="rounded"
+                          > Grant All </LiquidButton>
+                          <LiquidButton variant="secondary"
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               handleSetModuleOverrides(mod, false);
                             }}
-                            className="px-2 py-0.5 text-[var(--text-heading)] hover:bg-[var(--surface)] border border-[var(--ink)] rounded font-semibold transition"
-                          >
-                            Deny All
-                          </button>
+                            className="rounded"
+                          > Deny All </LiquidButton>
                         </div>
                       </div>
 
@@ -1631,21 +1606,17 @@ export default function TeamManagement() {
                 Overrides take immediate precedence over role inheritance.
               </p>
               <div className="flex items-center gap-2">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setPermissionModalUser(null)}
-                  className="px-3.5 py-1.5 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-white cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="button"
                   disabled={submitting}
                   onClick={handleSavePermissions}
-                  className="px-4 py-1.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 cursor-pointer"
-                >
-                  {submitting ? "Saving…" : "Save Permissions"}
-                </button>
+                  className="disabled:opacity-50"
+                > {submitting ? "Saving…" : "Save Permissions"} </LiquidButton>
               </div>
             </div>
           </div>
@@ -1690,18 +1661,15 @@ export default function TeamManagement() {
                 <div className="pt-2 border-t border-[var(--border)] space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[var(--text-secondary)] font-medium">Invitation Link:</span>
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={() => {
                         navigator.clipboard.writeText(createdCredentials.inviteLink);
                         setCopiedLink(true);
                         setTimeout(() => setCopiedLink(false), 2000);
                       }}
-                      className="text-[11px] text-[var(--text-heading)] hover:bg-[var(--slate-700)] font-semibold inline-flex items-center gap-1 cursor-pointer transition"
-                    >
-                      {copiedLink ? <Check size={12} className="text-[var(--text-secondary)]" /> : <Copy size={12} />}
-                      <span>{copiedLink ? "Link Copied!" : "Copy Link"}</span>
-                    </button>
+                      
+                    > {copiedLink ? <Check size={12} className="text-[var(--text-secondary)]" /> : <Copy size={12} />} <span>{copiedLink ? "Link Copied!" : "Copy Link"}</span> </LiquidButton>
                   </div>
                   <div className="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-[var(--border)]">
                     <ExternalLink size={13} className="text-[var(--text-heading)] shrink-0" />
@@ -1714,7 +1682,7 @@ export default function TeamManagement() {
             </div>
 
             <div className="flex items-center gap-2 pt-1">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => {
                   const details = [
@@ -1732,18 +1700,13 @@ export default function TeamManagement() {
                   setCopiedKey(true);
                   setTimeout(() => setCopiedKey(false), 2500);
                 }}
-                className="flex-1 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
-              >
-                {copiedKey ? <Check size={14} /> : <Copy size={14} />}
-                <span>{copiedKey ? "Copied to Clipboard!" : "Copy Login Credentials"}</span>
-              </button>
-              <button
+                className="flex-1"
+              > {copiedKey ? <Check size={14} /> : <Copy size={14} />} <span>{copiedKey ? "Copied to Clipboard!" : "Copy Login Credentials"}</span> </LiquidButton>
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => setCreatedCredentials(null)}
-                className="px-4 py-2 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] cursor-pointer"
-              >
-                Done
-              </button>
+                
+              > Done </LiquidButton>
             </div>
           </div>
         </div>
@@ -1766,35 +1729,27 @@ export default function TeamManagement() {
               </p>
             </div>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => setLockedModal(null)}
-                className="w-full sm:w-auto px-5 py-2.5 border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer"
-              >
-                Dismiss
-              </button>
-              <button
+                className="w-full sm:w-auto"
+              > Dismiss </LiquidButton>
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => {
                   setLockedModal(null);
                   navigate("/plans?tier=PRO&redirect=/team");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
-              >
-                <Lock className="w-3.5 h-3.5 text-[var(--text-heading)]" />
-                <span>Choose Pro (5 Seats)</span>
-              </button>
-              <button
+                className="w-full sm:w-auto"
+              > <Lock className="w-3.5 h-3.5 text-[var(--text-heading)]" /> <span>Choose Pro (5 Seats)</span> </LiquidButton>
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={() => {
                   setLockedModal(null);
                   navigate("/plans?tier=PREMIUM&redirect=/team");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[var(--ink)] hover:bg-[#E7EAE8] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
-              >
-                <Crown className="w-3.5 h-3.5" />
-                <span>Choose Premium (Unlimited Seats)</span>
-              </button>
+                className="w-full sm:w-auto"
+              > <Crown className="w-3.5 h-3.5" /> <span>Choose Premium (Unlimited Seats)</span> </LiquidButton>
             </div>
           </div>
         </div>

@@ -30,6 +30,7 @@ import {
   Smartphone,
   MessageCircle,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { settingsApi, productsApi, customersApi, salesApi, subscriptionApi, quotationsApi, scannerApi, whatsappApi } from "../api";
 import TaxInvoice from "../components/invoice/TaxInvoice";
 import LiveBrandingEditor from "../components/billing/LiveBrandingEditor";
@@ -1546,63 +1547,33 @@ export default function Billing() {
           <div className="flex flex-wrap items-center gap-2.5 self-start md:self-center">
             {/* Document Type Segmented Control */}
             <div className="inline-flex p-1 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)]">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 id="doc-type-invoice-btn"
-                onClick={() => handleSwitchDocumentType("invoice")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${documentType === "invoice"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
-                  }`}
-              >
-                <Receipt size={13} className={documentType === "invoice" ? "text-[var(--text-heading)]" : ""} />
-                <span>Invoice</span>
-              </button>
-              <button
+                onClick={() => handleSwitchDocumentType("invoice")} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${documentType === "invoice" ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]" : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]" }`} > <Receipt size={13} className={documentType === "invoice" ? "text-[var(--text-heading)]" : ""} /> <span>Invoice</span> </LiquidButton>
+              <LiquidButton variant="secondary"
                 type="button"
                 id="doc-type-quotation-btn"
-                onClick={() => handleSwitchDocumentType("quotation")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${documentType === "quotation"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
-                  }`}
-              >
-                <FileSpreadsheet size={13} className={documentType === "quotation" ? "text-[var(--text-heading)]" : ""} />
-                <span>Quotation</span>
-              </button>
+                onClick={() => handleSwitchDocumentType("quotation")} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${documentType === "quotation" ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]" : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]" }`} > <FileSpreadsheet size={13} className={documentType === "quotation" ? "text-[var(--text-heading)]" : ""} /> <span>Quotation</span> </LiquidButton>
             </div>
 
             {/* Held Bills button (Invoices only) */}
             {documentType === "invoice" && (
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => setShowHeldBillsModal(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
+                
                 title="View & Resume Parked Bills"
-              >
-                <Clock
-                  size={14}
-                  className={heldBills.length > 0 ? "text-[var(--text-heading)]" : "text-[var(--text-secondary)]"}
-                />
-                <span>Held Bills</span>
-                {heldBills.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 text-[10px] font-bold">
-                    {heldBills.length}
-                  </span>
-                )}
-              </button>
+              > <Clock size={14} className={heldBills.length > 0 ? "text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} /> <span>Held Bills</span> {heldBills.length > 0 && ( <span className="px-1.5 py-0.2 rounded-full bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 text-[10px] font-bold"> {heldBills.length} </span> )} </LiquidButton>
             )}
 
             {/* Scan Barcode button */}
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => setShowBarcodeScanner(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
+              
               title="Scan product barcode with device camera"
-            >
-              <Scan size={14} className="text-[var(--text-heading)]" />
-              <span>Scan Barcode</span>
-            </button>
+            > <Scan size={14} className="text-[var(--text-heading)]" /> <span>Scan Barcode</span> </LiquidButton>
 
             {/* Mobile Scanner Button */}
             <button
@@ -1629,15 +1600,12 @@ export default function Billing() {
             </button>
 
             {/* New Bill / Fresh Document button */}
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => handleStartNewBill(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
+              
               title={documentType === "quotation" ? "Start a fresh blank quotation" : "Start a fresh blank invoice"}
-            >
-              <FilePlus size={14} className="text-[var(--text-secondary)]" />
-              <span>{documentType === "quotation" ? "New Quotation" : "New Bill"}</span>
-            </button>
+            > <FilePlus size={14} className="text-[var(--text-secondary)]" /> <span>{documentType === "quotation" ? "New Quotation" : "New Bill"}</span> </LiquidButton>
           </div>
         </header>
 
@@ -1686,13 +1654,11 @@ export default function Billing() {
               >
                 + Buy 500-Bill Pack (₹299)
               </button>
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={() => nav("/plans?tier=PRO")}
-                className="px-3.5 py-1.5 rounded-full bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-semibold transition cursor-pointer"
-              >
-                Upgrade to Pro (Unlimited) &rarr;
-              </button>
+                
+              > Upgrade to Pro (Unlimited) &rarr; </LiquidButton>
             </div>
           </div>
         )}
@@ -1788,23 +1754,15 @@ export default function Billing() {
                               c.name?.toLowerCase().includes(customerName.toLowerCase())
                             )
                             .map((c) => (
-                              <button
+                              <LiquidButton variant="secondary"
                                 key={c.id || c._id}
                                 type="button"
                                 onClick={() => {
                                   handleCustomerSelect(c);
                                   setShowCustDropdown(false);
                                 }}
-                                className="w-full p-2.5 text-left text-xs hover:bg-[var(--canvas)] transition flex items-center justify-between cursor-pointer"
-                              >
-                                <div>
-                                  <p className="font-semibold text-[var(--text-heading)]">{c.name}</p>
-                                  <p className="text-[11px] text-[var(--text-secondary)]">
-                                    {c.phone || "No phone"} {c.gstin ? `· GSTIN: ${c.gstin}` : ""}
-                                  </p>
-                                </div>
-                                <span className="text-[11px] text-[var(--text-heading)] font-bold hover:underline">Select</span>
-                              </button>
+                                className="w-full text-left justify-between"
+                              > <div> <p className="font-semibold text-[var(--text-heading)]">{c.name}</p> <p className="text-[11px] text-[var(--text-secondary)]"> {c.phone || "No phone"} {c.gstin ? `· GSTIN: ${c.gstin}` : ""} </p> </div> <span className="text-[11px] text-[var(--text-heading)] font-bold hover:underline">Select</span> </LiquidButton>
                             ))}
                         </div>
                       </>
@@ -1993,7 +1951,7 @@ export default function Billing() {
                           </div>
                         ) : (
                           filteredProducts.map((p) => (
-                            <button
+                            <LiquidButton variant="primary"
                               key={p.id || p._id}
                               type="button"
                               onClick={() => {
@@ -2001,24 +1959,8 @@ export default function Billing() {
                                 setProductSearchQuery("");
                                 setShowProductSearchResults(false);
                               }}
-                              className="w-full p-2.5 text-left text-xs hover:bg-[var(--canvas)] transition flex items-center justify-between cursor-pointer"
-                            >
-                              <div>
-                                <p className="font-semibold text-[var(--text-heading)]">{p.name}</p>
-                                <p className="text-[11px] text-[var(--text-secondary)]">
-                                  SKU: {p.sku || p.barcode || "N/A"} &bull; HSN: {p.hsn || "1904"}{" "}
-                                  &bull; Stock: {p.stock ?? 0}
-                                </p>
-                              </div>
-                              <div className="text-right">
-                                <span className="font-semibold text-[var(--text-heading)]">
-                                  ₹{p.sellingPrice || p.price || 0}
-                                </span>
-                                <span className="block text-[10px] text-[var(--brand-green-hover)] font-bold">
-                                  + Add to Bill
-                                </span>
-                              </div>
-                            </button>
+                              className="w-full text-left justify-between"
+                            > <div> <p className="font-semibold text-[var(--text-heading)]">{p.name}</p> <p className="text-[11px] text-[var(--text-secondary)]"> SKU: {p.sku || p.barcode || "N/A"} &bull; HSN: {p.hsn || "1904"}{" "} &bull; Stock: {p.stock ?? 0} </p> </div> <div className="text-right"> <span className="font-semibold text-[var(--text-heading)]"> ₹{p.sellingPrice || p.price || 0} </span> <span className="block text-[10px] text-[var(--brand-green-hover)] font-bold"> + Add to Bill </span> </div> </LiquidButton>
                           ))
                         )}
                       </div>
@@ -2053,16 +1995,13 @@ export default function Billing() {
                 </div>
 
                 {/* Primary Dark "Add Item" Button */}
-                <button
+                <LiquidButton variant="primary"
                   type="button"
                   id="primary-add-item-btn"
                   onClick={handleOpenAddItem}
-                  className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="shrink-0"
                   title="Add custom line item or select from inventory"
-                >
-                  <Plus size={15} strokeWidth={2.5} className="text-[var(--text-heading)]" />
-                  <span>Add Item</span>
-                </button>
+                > <Plus size={15} strokeWidth={2.5} className="" /> <span>Add Item</span> </LiquidButton>
               </div>
 
               {/* 2. Product Table or Empty State */}
@@ -2080,22 +2019,16 @@ export default function Billing() {
                     </p>
                   </div>
                   <div className="flex justify-center gap-2.5 pt-2">
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={() => setShowBarcodeScanner(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] text-xs font-medium transition cursor-pointer"
-                    >
-                      <Scan size={14} className="text-[var(--text-heading)]" />
-                      <span>Scan Barcode</span>
-                    </button>
-                    <button
+                      
+                    > <Scan size={14} className="text-[var(--text-heading)]" /> <span>Scan Barcode</span> </LiquidButton>
+                    <LiquidButton variant="primary"
                       type="button"
                       onClick={handleOpenAddItem}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer"
-                    >
-                      <Plus size={14} className="text-[var(--text-heading)]" />
-                      <span>Add First Item</span>
-                    </button>
+                      
+                    > <Plus size={14} className="" /> <span>Add First Item</span> </LiquidButton>
                   </div>
                 </div>
               ) : (
@@ -2194,7 +2127,7 @@ export default function Billing() {
                             {/* 4. Qty */}
                             <td className="py-2.5 px-2 text-center">
                               <div className="inline-flex items-center border border-[#F7F8F7] rounded-lg bg-white overflow-hidden h-7">
-                                <button
+                                <LiquidButton variant="secondary"
                                   type="button"
                                   onClick={() => {
                                     const updated = [...items];
@@ -2205,11 +2138,9 @@ export default function Billing() {
                                     updated[idx].qty = newQty;
                                     setItems(updated);
                                   }}
-                                  className="w-6 h-7 flex items-center justify-center text-[#737373] hover:text-[#16A36A] hover:bg-[#EAF7F0] transition cursor-pointer select-none font-bold text-xs"
+                                  className="w-6 text-[#737373] hover:text-[#16A36A] select-none"
                                   title="Decrease quantity"
-                                >
-                                  -
-                                </button>
+                                > - </LiquidButton>
                                 <input
                                   type="number"
                                   step="any"
@@ -2243,7 +2174,7 @@ export default function Billing() {
                                   }}
                                   className="w-10 h-7 text-center font-bold text-[#16A36A] outline-none border-x border-[#F7F8F7] bg-transparent text-xs"
                                 />
-                                <button
+                                <LiquidButton variant="secondary"
                                   type="button"
                                   onClick={() => {
                                     const updated = [...items];
@@ -2256,11 +2187,9 @@ export default function Billing() {
                                     updated[idx].qty = newQty;
                                     setItems(updated);
                                   }}
-                                  className="w-6 h-7 flex items-center justify-center text-[#737373] hover:text-[#16A36A] hover:bg-[#EAF7F0] transition cursor-pointer select-none font-bold text-xs"
+                                  className="w-6 text-[#737373] hover:text-[#16A36A] select-none"
                                   title="Increase quantity"
-                                >
-                                  +
-                                </button>
+                                > + </LiquidButton>
                               </div>
                             </td>
 
@@ -2381,16 +2310,13 @@ export default function Billing() {
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pt-4 mt-3 border-t border-[#F7F8F7]/70">
                   {/* Bottom Left: Add Another Item Button (Requirement 3) */}
                   <div>
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       id="add-another-item-btn"
                       onClick={handleOpenAddItem}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--text-heading)] text-xs font-semibold transition cursor-pointer"
+                      
                       title="Add another line item to bill"
-                    >
-                      <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" />
-                      <span>Add another item</span>
-                    </button>
+                    > <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" /> <span>Add another item</span> </LiquidButton>
                   </div>
 
                   {/* Bottom Right: Compact Billing Summary Card (Requirement 4) */}
@@ -2591,23 +2517,17 @@ export default function Billing() {
                     <span className={paymentMode === "UPI" && paymentStatus === "Paid" ? "text-[var(--text-heading)]" : ""}>✓</span> UPI Paid
                   </button>
 
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => setShowUpiModal(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                  >
-                    <QrCode size={14} className="text-[var(--text-heading)]" />
-                    <span>Request UPI (QR)</span>
-                  </button>
+                    
+                  > <QrCode size={14} className="text-[var(--text-heading)]" /> <span>Request UPI (QR)</span> </LiquidButton>
 
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => setShowBarcodeScanner(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                  >
-                    <Scan size={14} className="text-[var(--text-secondary)]" />
-                    <span>Barcode Scanner</span>
-                  </button>
+                    
+                  > <Scan size={14} className="text-[var(--text-secondary)]" /> <span>Barcode Scanner</span> </LiquidButton>
                 </div>
 
                 {/* Form Grid */}
@@ -2774,48 +2694,28 @@ export default function Billing() {
               {documentType === "quotation" ? (
                 <>
                   {/* Quotation Primary Action: Save & Print */}
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     id="save-print-quotation-btn"
-                    onClick={() => handleSaveQuotation("print")}
-                    disabled={savingBill || items.length === 0}
-                    className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] disabled:opacity-40 text-[var(--brand-green-text)] text-xs sm:text-[13px] font-semibold transition cursor-pointer flex items-center justify-center gap-2"
-                    title="Save quotation and open printable document"
-                  >
-                    <Printer size={15} className="text-[var(--text-heading)]" />
-                    <span>{savingBill ? "Saving Quotation..." : "Save & Print Quotation"}</span>
-                  </button>
+                    onClick={() => handleSaveQuotation("print")} disabled={savingBill || items.length === 0} className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] disabled:opacity-40 text-[var(--brand-green-text)] text-xs sm:text-[13px] font-semibold transition cursor-pointer flex items-center justify-center gap-2" title="Save quotation and open printable document" > <Printer size={15} className="text-[var(--text-heading)]" /> <span>{savingBill ? "Saving Quotation..." : "Save & Print Quotation"}</span> </LiquidButton>
 
                   {/* Quotation Secondary Action: Save Quotation */}
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     id="save-quotation-btn"
-                    onClick={() => handleSaveQuotation("modal")}
-                    disabled={savingBill || items.length === 0}
-                    className="w-full py-2 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 text-[var(--text-heading)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
-                    title="Save quotation draft/proposal without immediate print"
-                  >
-                    <Check size={14} className="text-[var(--text-heading)]" />
-                    <span>Save Quotation (View Options)</span>
-                  </button>
+                    onClick={() => handleSaveQuotation("modal")} disabled={savingBill || items.length === 0} className="w-full py-2 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 text-[var(--text-heading)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5" title="Save quotation draft/proposal without immediate print" > <Check size={14} className="text-[var(--text-heading)]" /> <span>Save Quotation (View Options)</span> </LiquidButton>
 
                   {/* Convert to Invoice Button if quotation was saved or editing */}
                   {(editingQuotationId || savedQuotationRecord) && (
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       id="convert-quote-to-invoice-btn"
-                      onClick={() => handleConvertLoadedQuotationToInvoice(savedQuotationRecord)}
-                      className="w-full py-2.5 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--text-heading)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
-                      title="Convert this quotation into an active Tax Invoice"
-                    >
-                      <ArrowRight size={14} className="text-[var(--text-heading)]" />
-                      <span>Convert to Tax Invoice &rarr;</span>
-                    </button>
+                      onClick={() => handleConvertLoadedQuotationToInvoice(savedQuotationRecord)} className="w-full py-2.5 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--text-heading)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5" title="Convert this quotation into an active Tax Invoice" > <ArrowRight size={14} className="text-[var(--text-heading)]" /> <span>Convert to Tax Invoice &rarr;</span> </LiquidButton>
                   )}
 
                   {/* Quotation Utility Row: Preview, Share, Clear */}
                   <div className="grid grid-cols-3 gap-1.5 pt-1">
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={() => {
                         const snapshot = generateCurrentInvoiceSnapshot();
@@ -2823,87 +2723,66 @@ export default function Billing() {
                         setShowInvoiceModal(true);
                       }}
                       disabled={items.length === 0}
-                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 text-[var(--text-heading)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
+                      
                       title="Preview quotation document"
-                    >
-                      <Eye size={13} className="text-[var(--text-secondary)]" />
-                      <span>Preview</span>
-                    </button>
+                    > <Eye size={13} className="text-[var(--text-secondary)]" /> <span>Preview</span> </LiquidButton>
 
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={() => handleShareQuotation()}
                       disabled={items.length === 0}
-                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 text-[var(--text-heading)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
+                      
                       title="Share quotation via WhatsApp or copy details"
-                    >
-                      <Share2 size={13} className="text-[var(--text-secondary)]" />
-                      <span>Share</span>
-                    </button>
+                    > <Share2 size={13} className="text-[var(--text-secondary)]" /> <span>Share</span> </LiquidButton>
 
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={() => handleStartNewBill(true)}
-                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[#F7F8F7] text-[var(--text-heading)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
+                      
                       title="Clear current quotation form"
-                    >
-                      <RotateCcw size={13} />
-                      <span>Clear</span>
-                    </button>
+                    > <RotateCcw size={13} /> <span>Clear</span> </LiquidButton>
                   </div>
 
                   {/* Direct Business WhatsApp Invoice Sharing */}
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => setShowWhatsAppModal(true)}
                     disabled={items.length === 0}
-                    className="w-full py-2.5 px-3 rounded-[var(--radius-control)] bg-[#111111] hover:bg-[#111111] disabled:opacity-40 text-white text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full"
                     title="Connect WhatsApp and send invoice PDF directly to customer"
-                  >
-                    <MessageCircle size={14} />
-                    <span>Send via WhatsApp</span>
-                  </button>
+                  > <MessageCircle size={14} /> <span>Send via WhatsApp</span> </LiquidButton>
                 </>
               ) : (
                 <>
                   {/* Primary action: Save & Print */}
-                  <button
+                  <LiquidButton variant="primary"
                     type="button"
                     onClick={() => handleSaveBill(true)}
                     disabled={savingBill || items.length === 0}
-                    className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] disabled:opacity-40 text-[var(--brand-green-text)] text-xs sm:text-[13px] font-semibold transition cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full sm:text-[13px]"
                     title="Save sale permanently to database and open printable Tax Invoice"
-                  >
-                    <Printer size={15} className="text-[var(--text-heading)]" />
-                    <span>{savingBill ? "Processing Invoice..." : "Save & Print Invoice"}</span>
-                  </button>
+                  > <Printer size={15} className="text-[var(--text-heading)]" /> <span>{savingBill ? "Processing Invoice..." : "Save & Print Invoice"}</span> </LiquidButton>
 
                   {/* Secondary action: Complete Sale (Save without print modal) */}
-                  <button
+                  <LiquidButton variant="primary"
                     type="button"
                     onClick={() => handleSaveBill(false)}
                     disabled={savingBill || items.length === 0}
-                    className="w-full py-2 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 text-[var(--text-heading)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full"
                     title="Save sale and prepare fresh bill"
-                  >
-                    <Check size={14} className="text-[var(--text-heading)]" />
-                    <span>Complete Sale (Quick Save)</span>
-                  </button>
+                  > <Check size={14} className="text-[var(--text-heading)]" /> <span>Complete Sale (Quick Save)</span> </LiquidButton>
 
                   {/* Utility Row: Hold Bill, PDF View, Clear */}
                   <div className="grid grid-cols-3 gap-1.5 pt-1">
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={handleHoldBill}
                       disabled={items.length === 0}
-                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 text-[var(--text-heading)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
+                      
                       title="Hold bill to serve next customer without losing cart"
-                    >
-                      <Clock size={13} className="text-[var(--text-secondary)]" />
-                      <span>Hold</span>
-                    </button>
+                    > <Clock size={13} className="text-[var(--text-secondary)]" /> <span>Hold</span> </LiquidButton>
 
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={() => {
                         const snapshot = generateCurrentInvoiceSnapshot();
@@ -2911,35 +2790,26 @@ export default function Billing() {
                         setShowInvoiceModal(true);
                       }}
                       disabled={items.length === 0}
-                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 text-[var(--text-heading)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
+                      
                       title="View PDF preview modal"
-                    >
-                      <Eye size={13} className="text-[var(--text-secondary)]" />
-                      <span>PDF View</span>
-                    </button>
+                    > <Eye size={13} className="text-[var(--text-secondary)]" /> <span>PDF View</span> </LiquidButton>
 
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={() => handleStartNewBill(true)}
-                      className="py-1.5 px-2 rounded-lg border border-[var(--border)] bg-white hover:bg-[#F7F8F7] text-[var(--text-heading)] text-[11px] font-medium transition cursor-pointer flex items-center justify-center gap-1"
+                      
                       title="Clear current invoice"
-                    >
-                      <RotateCcw size={13} />
-                      <span>Clear</span>
-                    </button>
+                    > <RotateCcw size={13} /> <span>Clear</span> </LiquidButton>
                   </div>
 
                   {/* Direct Business WhatsApp Invoice Sharing */}
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => setShowWhatsAppModal(true)}
                     disabled={items.length === 0}
-                    className="w-full py-2.5 px-3 rounded-[var(--radius-control)] bg-[#111111] hover:bg-[#111111] disabled:opacity-40 text-white text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full"
                     title="Connect WhatsApp and send invoice PDF directly to customer"
-                  >
-                    <MessageCircle size={14} />
-                    <span>Send via WhatsApp</span>
-                  </button>
+                  > <MessageCircle size={14} /> <span>Send via WhatsApp</span> </LiquidButton>
                 </>
               )}
             </div>
@@ -3230,20 +3100,15 @@ export default function Billing() {
                 </div>
 
                 <div className="flex justify-end gap-2.5 pt-3.5 border-t border-[var(--border)]">
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => setShowAddItemModal(false)}
-                    className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] bg-white hover:bg-[var(--canvas)] hover:bg-[var(--slate-600)] transition cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
+                    
+                  > Cancel </LiquidButton>
+                  <LiquidButton variant="primary"
                     type="submit"
-                    className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <Plus size={14} className="text-[var(--text-heading)]" />
-                    <span>Add to Bill</span>
-                  </button>
+                    
+                  > <Plus size={14} className="" /> <span>Add to Bill</span> </LiquidButton>
                 </div>
               </form>
             </div>
@@ -3397,74 +3262,37 @@ export default function Billing() {
               {/* Actions Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {/* 1. Preview & Download PDF */}
-                <button
+                <LiquidButton variant="primary"
                   type="button"
                   onClick={() => {
                     setShowQuotationActionsModal(false);
                     setShowInvoiceModal(true);
                   }}
-                  className="p-3 rounded-[var(--radius-control)] border border-[var(--border)] hover:bg-[var(--ink)] bg-white hover:bg-[var(--canvas)] transition cursor-pointer text-left flex items-center gap-3 group"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 transition flex items-center justify-center shrink-0">
-                    <Eye size={16} />
-                  </div>
-                  <div>
-                    <strong className="text-xs font-semibold text-[#16A36A] block">Preview &amp; PDF</strong>
-                    <span className="text-[10px] text-[#737373]">Inspect document or download PDF</span>
-                  </div>
-                </button>
+                  className="text-left group"
+                > <div className="w-8 h-8 rounded-lg bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 transition flex items-center justify-center shrink-0"> <Eye size={16} /> </div> <div> <strong className="text-xs font-semibold text-[#16A36A] block">Preview &amp; PDF</strong> <span className="text-[10px] text-[#737373]">Inspect document or download PDF</span> </div> </LiquidButton>
 
                 {/* 2. Print Quotation */}
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => {
                     setShowQuotationActionsModal(false);
                     setShowInvoiceModal(true);
                   }}
-                  className="p-3 rounded-[var(--radius-control)] border border-[#F7F8F7] hover:border-[var(--border)] bg-white hover:bg-[#EAF7F0] transition cursor-pointer text-left flex items-center gap-3 group"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-[var(--canvas)] text-[var(--text-heading)] group-hover:bg-[var(--ink)] group-hover:text-white transition flex items-center justify-center shrink-0">
-                    <Printer size={16} />
-                  </div>
-                  <div>
-                    <strong className="text-xs font-semibold text-[#16A36A] block">Print Quotation</strong>
-                    <span className="text-[10px] text-[#737373]">Send to printer or save to PDF</span>
-                  </div>
-                </button>
+                  className="text-left group"
+                > <div className="w-8 h-8 rounded-lg bg-[var(--canvas)] text-[var(--text-heading)] group-hover:bg-[var(--ink)] group-hover: transition flex items-center justify-center shrink-0"> <Printer size={16} /> </div> <div> <strong className="text-xs font-semibold text-[#16A36A] block">Print Quotation</strong> <span className="text-[10px] text-[#737373]">Send to printer or save to PDF</span> </div> </LiquidButton>
 
                 {/* 3. Send Quotation via WhatsApp (PDF Document) */}
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => handleShareQuotation(savedQuotationRecord)}
-                  className="p-3 rounded-[var(--radius-control)] border border-[var(--border)] hover:border-[#111111] bg-[var(--slate-50)] hover:bg-[var(--slate-50)] transition cursor-pointer text-left flex items-center gap-3 group"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-[#111111] text-white transition flex items-center justify-center shrink-0">
-                    <MessageCircle size={16} className="fill-current" />
-                  </div>
-                  <div>
-                    <strong className="text-xs font-bold text-[var(--brand-green-hover)] block">Send via WhatsApp (PDF)</strong>
-                    <span className="text-[10px] text-[var(--text-heading)]">Attach professional PDF quotation</span>
-                  </div>
-                </button>
+                  className="text-left group"
+                > <div className="w-8 h-8 rounded-lg bg-[#111111] transition flex items-center justify-center shrink-0"> <MessageCircle size={16} className="fill-current" /> </div> <div> <strong className="text-xs font-bold text-[var(--brand-green-hover)] block">Send via WhatsApp (PDF)</strong> <span className="text-[10px] text-[var(--text-heading)]">Attach professional PDF quotation</span> </div> </LiquidButton>
 
                 {/* 4. Convert to Tax Invoice */}
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   id="modal-convert-invoice-btn"
-                  onClick={() => {
-                    setShowQuotationActionsModal(false);
-                    handleConvertLoadedQuotationToInvoice(savedQuotationRecord);
-                  }}
-                  className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--canvas)] transition cursor-pointer text-left flex items-center gap-3 group"
-                >
-                  <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
-                    <ArrowRight size={16} />
-                  </div>
-                  <div>
-                    <strong className="text-xs font-bold text-[var(--text-heading)] block">Convert to Invoice</strong>
-                    <span className="text-[11px] text-[var(--text-secondary)]">Pre-fill details into POS for sale</span>
-                  </div>
-                </button>
+                  onClick={() => { setShowQuotationActionsModal(false); handleConvertLoadedQuotationToInvoice(savedQuotationRecord); }} className="p-3.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--canvas)] transition cursor-pointer text-left flex items-center gap-3 group" > <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0"> <ArrowRight size={16} /> </div> <div> <strong className="text-xs font-bold text-[var(--text-heading)] block">Convert to Invoice</strong> <span className="text-[11px] text-[var(--text-secondary)]">Pre-fill details into POS for sale</span> </div> </LiquidButton>
               </div>
 
               {/* Footer buttons */}
@@ -3480,13 +3308,11 @@ export default function Billing() {
                   <Plus size={13} className="text-[var(--text-heading)]" />
                   <span>Create Another Quotation</span>
                 </button>
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShowQuotationActionsModal(false)}
-                  className="px-4 py-1.5 text-xs font-semibold rounded-[var(--radius-control)] bg-[#EAF7F0] hover:bg-[#F7F8F7] text-[#16A36A] transition cursor-pointer"
-                >
-                  Done
-                </button>
+                  className="text-[#16A36A]"
+                > Done </LiquidButton>
               </div>
             </div>
           </div>

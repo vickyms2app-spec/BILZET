@@ -17,6 +17,7 @@ import {
   Server,
   Gift,
 } from "lucide-react";
+import LiquidButton from "../../components/ui/LiquidButton";
 
 const adminNav = [
   { label: "Platform Overview", path: "/app-admin", icon: LayoutDashboard, exact: true },
@@ -43,12 +44,10 @@ export default function SuperAdminLayout({ children }) {
       {/* Top Super Admin Banner */}
       <header className="h-16 bg-white border-b border-[#EAF7F0] px-6 flex items-center justify-between sticky top-0 z-40">
         <div className="flex items-center gap-4">
-          <button
+          <LiquidButton variant="secondary"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-[#111111] hover:text-[#111111] hover:bg-[#F7F8F7]"
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+            className="md:hidden text-[#111111] hover:text-[#111111]"
+          > {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />} </LiquidButton>
 
           {/* Logo */}
           <div className="flex items-center gap-3">
@@ -139,13 +138,10 @@ export default function SuperAdminLayout({ children }) {
               </div>
             </div>
 
-            <button
+            <LiquidButton variant="danger"
               onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-[var(--radius-control)] text-xs font-semibold text-[var(--ink)] hover:bg-[#EAF7F0] border border-transparent transition"
-            >
-              <LogOut size={14} />
-              Sign Out Master
-            </button>
+              className="w-full"
+            > <LogOut size={14} /> Sign Out Master </LiquidButton>
           </div>
         </aside>
 

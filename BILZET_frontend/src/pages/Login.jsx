@@ -19,6 +19,7 @@ import {
   Users,
   BarChart3,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 
 // BILZET Brand Header
 function BrandHeader({ className = "", logoHeight = "h-10" }) {
@@ -645,31 +646,12 @@ export default function Login({ initialMode = "login" }) {
               </div>
 
               {/* Sign-in button */}
-              <button
+              <LiquidButton variant="primary"
                 type="submit"
                 id="signin-submit-btn"
                 disabled={busy}
-                className="w-full h-[56px] rounded-full font-semibold text-[15px] text-[var(--brand-green-text)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed mt-3"
-              >
-                {busy ? (
-                  <>
-                    <Loader2
-                      size={18}
-                      className="animate-spin text-[var(--text-heading)]"
-                    />
-                    <span>Signing in…</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Sign In</span>
-                    <ArrowRight
-                      size={17}
-                      strokeWidth={2.4}
-                      className="text-[var(--text-heading)]"
-                    />
-                  </>
-                )}
-              </button>
+                className="w-full text-[15px] hover:-translate-y-0.5 active:translate-y-0 duration-200 mt-3"
+              > {busy ? ( <> <Loader2 size={18} className="animate-spin text-[var(--text-heading)]" /> <span>Signing in…</span> </> ) : ( <> <span>Sign In</span> <ArrowRight size={17} strokeWidth={2.4} className="text-[var(--text-heading)]" /> </> )} </LiquidButton>
 
               {/* Divider */}
               <div className="relative flex items-center justify-center my-3">
@@ -692,51 +674,11 @@ export default function Login({ initialMode = "login" }) {
                   className="w-full h-[54px] rounded-full border border-[#F7F8F7] bg-white hover:bg-[var(--surface)] text-[var(--text-heading)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer"
                 />
               ) : (
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   id="signin-google-btn"
                   disabled={busy}
-                  onClick={() => {
-                    if (window.google?.accounts?.id) {
-                      window.google.accounts.id.prompt();
-                    } else {
-                      setError(
-                        "Google Sign-In is initializing. Please wait a moment or sign in with your email."
-                      );
-                    }
-                  }}
-                  className="w-full h-[54px] rounded-full border border-[#F7F8F7] bg-white hover:bg-[var(--surface)] text-[var(--text-heading)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer"
-                >
-                  <svg
-                    className="w-4 h-4 shrink-0"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill="#111111"
-                      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3h3.88c2.27-2.09 3.665-5.17 3.665-9.09z"
-                    />
-
-                    <path
-                      fill="#111111"
-                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.26v3.09C3.29 21.43 7.37 24 12 24z"
-                    />
-
-                    <path
-                      fill="#E7EAE8"
-                      d="M5.28 14.32c-.25-.72-.38-1.49-.38-2.32s.13-1.6.38-2.32V6.59H1.26C.46 8.19 0 9.99 0 12s.46 3.81 1.26 5.41l4.02-3.09z"
-                    />
-
-                    <path
-                      fill="#111111"
-                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.29 2.57 1.26 6.59l4.02 3.09c.95-2.83 3.6-4.93 6.72-4.93z"
-                    />
-                  </svg>
-
-                  <span className="text-[var(--text-heading)]">
-                    Continue with Google
-                  </span>
-                </button>
+                  onClick={() => { if (window.google?.accounts?.id) { window.google.accounts.id.prompt(); } else { setError( "Google Sign-In is initializing. Please wait a moment or sign in with your email." ); } }} className="w-full h-[54px] rounded-full border border-[#F7F8F7] bg-white hover:bg-[var(--surface)] text-[var(--text-heading)] text-[14px] font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer" > <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true" > <path fill="#111111" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3h3.88c2.27-2.09 3.665-5.17 3.665-9.09z" /> <path fill="#111111" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.26v3.09C3.29 21.43 7.37 24 12 24z" /> <path fill="#E7EAE8" d="M5.28 14.32c-.25-.72-.38-1.49-.38-2.32s.13-1.6.38-2.32V6.59H1.26C.46 8.19 0 9.99 0 12s.46 3.81 1.26 5.41l4.02-3.09z" /> <path fill="#111111" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.29 2.57 1.26 6.59l4.02 3.09c.95-2.83 3.6-4.93 6.72-4.93z" /> </svg> <span className="text-[var(--text-heading)]"> Continue with Google </span> </LiquidButton>
               )}
 
               {/* Registration link */}

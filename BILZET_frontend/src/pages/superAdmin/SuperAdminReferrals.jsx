@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
+import LiquidButton from "../../components/ui/LiquidButton";
 import { caReferralApi } from "../../api";
 import { useAuth } from "../../store/auth";
 
@@ -369,47 +370,39 @@ export default function SuperAdminReferrals() {
                           <td className="px-5 py-3.5 text-right space-x-1.5 whitespace-nowrap">
                             {isPending && (
                               <>
-                                <button
+                                <LiquidButton variant="primary"
                                   onClick={() => {
                                     setSelectedRedemption(r);
                                     setActionType("APPROVE");
                                   }}
-                                  className="px-2.5 py-1 rounded-lg bg-[#EAF7F0] hover:bg-[#F7F8F7] text-[#111111] border border-[#F7F8F7] text-[11px] font-bold transition cursor-pointer"
-                                >
-                                  Approve
-                                </button>
-                                <button
+                                  className="text-[#111111]"
+                                > Approve </LiquidButton>
+                                <LiquidButton variant="danger"
                                   onClick={() => {
                                     setSelectedRedemption(r);
                                     setActionType("REJECT");
                                   }}
-                                  className="px-2.5 py-1 rounded-lg bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] border border-[#E7EAE8] text-[11px] font-bold transition cursor-pointer"
-                                >
-                                  Reject
-                                </button>
+                                  className="text-[#111111]"
+                                > Reject </LiquidButton>
                               </>
                             )}
                             {isApproved && (
-                              <button
+                              <LiquidButton variant="primary"
                                 onClick={() => {
                                   setSelectedRedemption(r);
                                   setActionType("PAYOUT");
                                 }}
-                                className="px-3 py-1 rounded-lg bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] font-bold text-[11px] transition cursor-pointer"
-                              >
-                                Record Payment (₹{r.rupeeAmount})
-                              </button>
+                                className="text-[#111111]"
+                              > Record Payment (₹{r.rupeeAmount}) </LiquidButton>
                             )}
                             {(isPaid || isRejected) && (
-                              <button
+                              <LiquidButton variant="secondary"
                                 onClick={() => {
                                   setSelectedRedemption(r);
                                   setActionType("VIEW");
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-[#EAF7F0] hover:bg-[#F7F8F7] text-[#111111] text-[11px] font-semibold transition cursor-pointer"
-                              >
-                                Details
-                              </button>
+                                className="text-[#111111]"
+                              > Details </LiquidButton>
                             )}
                           </td>
                         </tr>
@@ -425,20 +418,16 @@ export default function SuperAdminReferrals() {
               <div className="flex items-center justify-between px-5 py-3 border-t border-[#F7F8F7] text-xs text-[#111111]">
                 <span>Page {redemptionPagination.page} of {redemptionPagination.totalPages}</span>
                 <div className="flex items-center gap-2">
-                  <button
+                  <LiquidButton variant="secondary"
                     disabled={redemptionPage <= 1}
                     onClick={() => fetchRedemptions(redemptionPage - 1)}
-                    className="px-2.5 py-1 rounded bg-[#EAF7F0] border border-[#F7F8F7] disabled:opacity-40 hover:text-[#111111] transition"
-                  >
-                    Prev
-                  </button>
-                  <button
+                    className="rounded hover:text-[#111111]"
+                  > Prev </LiquidButton>
+                  <LiquidButton variant="secondary"
                     disabled={redemptionPage >= redemptionPagination.totalPages}
                     onClick={() => fetchRedemptions(redemptionPage + 1)}
-                    className="px-2.5 py-1 rounded bg-[#EAF7F0] border border-[#F7F8F7] disabled:opacity-40 hover:text-[#111111] transition"
-                  >
-                    Next
-                  </button>
+                    className="rounded hover:text-[#111111]"
+                  > Next </LiquidButton>
                 </div>
               </div>
             )}
@@ -679,13 +668,11 @@ export default function SuperAdminReferrals() {
               </div>
 
               <div className="pt-2">
-                <button
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={savingConfig}
-                  className="px-5 py-2.5 bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] font-black rounded-[var(--radius-control)] transition disabled:opacity-50 cursor-pointer"
-                >
-                  {savingConfig ? "Saving Changes…" : "Save Program Settings"}
-                </button>
+                  className="text-[#111111]"
+                > {savingConfig ? "Saving Changes…" : "Save Program Settings"} </LiquidButton>
               </div>
             </form>
           )}
@@ -838,17 +825,15 @@ export default function SuperAdminReferrals() {
                 )}
 
                 <div className="flex justify-end gap-2 pt-2">
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => {
                       setSelectedRedemption(null);
                       setActionType(null);
                     }}
-                    className="px-4 py-2 rounded-[var(--radius-control)] border border-[#F7F8F7] text-[#111111] hover:text-[#111111] hover:bg-[#EAF7F0] transition cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
+                    className="text-[#111111] hover:text-[#111111]"
+                  > Cancel </LiquidButton>
+                  <LiquidButton variant="danger"
                     type="submit"
                     disabled={actionSubmitting}
                     className={`px-5 py-2 rounded-[var(--radius-control)] font-bold transition cursor-pointer ${
@@ -858,29 +843,19 @@ export default function SuperAdminReferrals() {
                         ? "bg-[#EAF7F0] text-[#111111] border border-[#F7F8F7] hover:bg-[#F7F8F7]"
                         : "bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] font-black"
                     }`}
-                  >
-                    {actionSubmitting
-                      ? "Processing…"
-                      : actionType === "APPROVE"
-                      ? "Confirm Approval"
-                      : actionType === "REJECT"
-                      ? "Confirm Rejection"
-                      : "Confirm & Finalize Payout"}
-                  </button>
+                  > {actionSubmitting ? "Processing…" : actionType === "APPROVE" ? "Confirm Approval" : actionType === "REJECT" ? "Confirm Rejection" : "Confirm & Finalize Payout"} </LiquidButton>
                 </div>
               </form>
             ) : (
               <div className="flex justify-end pt-2">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => {
                     setSelectedRedemption(null);
                     setActionType(null);
                   }}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#EAF7F0] text-[#111111] hover:bg-[#F7F8F7] transition cursor-pointer"
-                >
-                  Close
-                </button>
+                  className="text-[#111111]"
+                > Close </LiquidButton>
               </div>
             )}
           </div>

@@ -27,6 +27,7 @@ import {
   Trash2,
   Edit,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { salesApi, settingsApi, quotationsApi } from "../api";
 import TaxInvoice from "../components/invoice/TaxInvoice";
 import ReturnModal from "../components/invoice/ReturnModal";
@@ -417,14 +418,11 @@ export default function Invoices() {
           </Button>
 
           {activeTab === "quotations" ? (
-            <button
+            <LiquidButton variant="primary"
               type="button"
               onClick={() => nav("/billing?type=quotation")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold text-white bg-[var(--ink)] hover:bg-[var(--ink)] transition cursor-pointer"
-            >
-              <Plus size={14} strokeWidth={2.5} />
-              <span>Create Quotation</span>
-            </button>
+              
+            > <Plus size={14} strokeWidth={2.5} /> <span>Create Quotation</span> </LiquidButton>
           ) : (
             <NewBillButton
               size="sm"
@@ -442,13 +440,11 @@ export default function Invoices() {
             <AlertCircle size={16} className="text-[var(--text-heading)] shrink-0" />
             <span>{loadError}</span>
           </div>
-          <button
+          <LiquidButton variant="primary"
             type="button"
             onClick={loadInvoices}
-            className="px-2.5 py-1 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-bold text-[11px] cursor-pointer"
-          >
-            Retry
-          </button>
+            className="text-[11px]"
+          > Retry </LiquidButton>
         </div>
       )}
 
@@ -458,13 +454,11 @@ export default function Invoices() {
             <AlertCircle size={16} className="text-[var(--text-heading)] shrink-0" />
             <span>{quotationError}</span>
           </div>
-          <button
+          <LiquidButton variant="primary"
             type="button"
             onClick={loadQuotations}
-            className="px-2.5 py-1 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-bold text-[11px] cursor-pointer"
-          >
-            Retry
-          </button>
+            className="text-[11px]"
+          > Retry </LiquidButton>
         </div>
       )}
 
@@ -790,13 +784,10 @@ export default function Invoices() {
                       <p className="text-xs text-[var(--text-muted)] mt-1 max-w-sm mx-auto">
                         Create a formal price proposal for prospective clients from the billing screen.
                       </p>
-                      <button
+                      <LiquidButton variant="primary"
                         onClick={() => nav("/billing?type=quotation")}
-                        className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
-                      >
-                        <Plus size={13} strokeWidth={2.5} />
-                        <span>Create Quotation</span>
-                      </button>
+                        className="mt-4"
+                      > <Plus size={13} strokeWidth={2.5} /> <span>Create Quotation</span> </LiquidButton>
                     </td>
                   </tr>
                 ) : (
@@ -930,15 +921,12 @@ export default function Invoices() {
                         <td className="py-3.5 px-4 text-center" onClick={(e) => e.stopPropagation()}>
                           <div className="flex items-center justify-center gap-1.5">
                             {/* Convert to Invoice button */}
-                            <button
+                            <LiquidButton variant="primary"
                               type="button"
                               onClick={(e) => handleConvertQuotation(q, e)}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--slate-50)] hover:bg-[var(--slate-50)] text-[var(--brand-green-hover)] font-semibold text-[11px] border border-[var(--ink)]/30 transition cursor-pointer"
+                              
                               title="Convert this quotation into an official Tax Invoice"
-                            >
-                              <ArrowRight size={12} />
-                              <span>Convert</span>
-                            </button>
+                            > <ArrowRight size={12} /> <span>Convert</span> </LiquidButton>
 
                             {/* Preview */}
                             <CompactIconButton

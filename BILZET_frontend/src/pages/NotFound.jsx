@@ -1,5 +1,6 @@
 ﻿import { useNavigate } from "react-router-dom";
 import { LayoutGrid, FilePlus, LifeBuoy, ArrowLeft, AlertCircle } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 
 export default function NotFound() {
   const nav = useNavigate();
@@ -24,28 +25,19 @@ export default function NotFound() {
         </div>
 
         <div className="space-y-2 pt-2">
-          <button
+          <LiquidButton variant="primary"
             onClick={() => nav("/dashboard")}
-            className="btn-primary w-full py-2.5 text-xs flex items-center justify-center gap-2"
-          >
-            <LayoutGrid size={15} />
-            <span>Return to Dashboard</span>
-          </button>
+            className="w-full"
+          > <LayoutGrid size={15} /> <span>Return to Dashboard</span> </LiquidButton>
           <div className="grid grid-cols-2 gap-2">
-            <button
+            <LiquidButton variant="secondary"
               onClick={() => nav("/billing")}
-              className="btn-secondary w-full py-2 text-xs flex items-center justify-center gap-1.5"
-            >
-              <FilePlus size={14} />
-              <span>New Bill (POS)</span>
-            </button>
-            <button
+              className="w-full"
+            > <FilePlus size={14} /> <span>New Bill (POS)</span> </LiquidButton>
+            <LiquidButton variant="secondary"
               onClick={() => nav("/support")}
-              className="btn-secondary w-full py-2 text-xs flex items-center justify-center gap-1.5"
-            >
-              <LifeBuoy size={14} />
-              <span>Help &amp; Support</span>
-            </button>
+              className="w-full"
+            > <LifeBuoy size={14} /> <span>Help &amp; Support</span> </LiquidButton>
           </div>
         </div>
       </div>

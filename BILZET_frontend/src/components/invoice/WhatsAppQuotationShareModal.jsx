@@ -15,6 +15,7 @@ import {
   Loader2,
   Calendar,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import html2canvas from "html2canvas-pro";
 import { jsPDF } from "jspdf";
 import TaxInvoice from "./TaxInvoice";
@@ -373,14 +374,11 @@ export default function WhatsAppQuotationShareModal({
                     <MessageCircle size={13} className="text-[var(--text-secondary)]" />
                     <span>WhatsApp Message Caption (Optional)</span>
                   </label>
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={handleCopyCaption}
-                    className="text-[10px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--slate-600)] flex items-center gap-1 cursor-pointer"
-                  >
-                    {copiedCaption ? <Check size={11} className="text-[var(--text-heading)]" /> : <Copy size={11} />}
-                    <span>{copiedCaption ? "Copied" : "Copy text"}</span>
-                  </button>
+                    
+                  > {copiedCaption ? <Check size={11} className="text-[var(--text-heading)]" /> : <Copy size={11} />} <span>{copiedCaption ? "Copied" : "Copy text"}</span> </LiquidButton>
                 </div>
                 <textarea
                   rows={6}
@@ -413,45 +411,28 @@ export default function WhatsAppQuotationShareModal({
             {/* Action Buttons */}
             <div className="pt-3 border-t border-[var(--border)] space-y-2">
               {/* Primary Send via WhatsApp Button */}
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={handleSendViaWhatsApp}
                 disabled={generatingPdf}
-                className="w-full py-3 rounded-[var(--radius-panel)] bg-[#111111] hover:bg-[#111111] active:scale-[0.99] disabled:opacity-50 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer"
-              >
-                {generatingPdf ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin text-white" />
-                    <span>Generating Quotation PDF...</span>
-                  </>
-                ) : (
-                  <>
-                    <MessageCircle size={16} className="fill-current" />
-                    <span>Send via WhatsApp (PDF Document)</span>
-                  </>
-                )}
-              </button>
+                className="w-full sm:text-sm"
+              > {generatingPdf ? ( <> <Loader2 size={16} className="animate-spin " /> <span>Generating Quotation PDF...</span> </> ) : ( <> <MessageCircle size={16} className="fill-current" /> <span>Send via WhatsApp (PDF Document)</span> </> )} </LiquidButton>
 
               <div className="flex items-center gap-2">
                 {/* Download PDF Only Button */}
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={handleDownloadOnly}
                   disabled={generatingPdf}
-                  className="flex-1 py-2 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--surface)] text-[var(--text-heading)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
-                >
-                  <Download size={14} className="text-[var(--text-secondary)]" />
-                  <span>Download PDF Only</span>
-                </button>
+                  className="flex-1"
+                > <Download size={14} className="text-[var(--text-secondary)]" /> <span>Download PDF Only</span> </LiquidButton>
 
                 {/* Cancel / Done */}
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={onClose}
-                  className="py-2 px-4 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-600)] text-xs font-semibold transition cursor-pointer"
-                >
-                  Close
-                </button>
+                  
+                > Close </LiquidButton>
               </div>
             </div>
           </div>

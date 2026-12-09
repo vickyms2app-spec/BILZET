@@ -19,6 +19,7 @@ import {
   Layers,
   Sparkles,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { caInvitationApi, roleInvitationApi } from "../api";
 import { useAuth } from "../store/auth";
 import Button from "../components/common/Button";
@@ -430,16 +431,13 @@ export default function AcceptCaInvitation() {
                             {user.email}
                           </strong>
                         </p>
-                        <button
+                        <LiquidButton variant="danger"
                           onClick={async () => {
                             if (logout) await logout();
                             navigate(`/sign-in?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--slate-50)] text-[var(--brand-green-text)] rounded-lg text-xs font-semibold transition"
-                        >
-                          <LogOut className="w-3.5 h-3.5" />
-                          Sign Out & Switch Account
-                        </button>
+                          
+                        > <LogOut className="w-3.5 h-3.5" /> Sign Out & Switch Account </LiquidButton>
                       </div>
                     </div>
                   </div>
@@ -474,50 +472,32 @@ export default function AcceptCaInvitation() {
                           className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--ink-hover)] border border-[var(--ink-hover)] text-[var(--on-ink-muted)] placeholder-[var(--text-muted)] focus:outline-hidden"
                         />
                         <div className="flex items-center justify-end gap-2 pt-1">
-                          <button
+                          <LiquidButton variant="secondary"
                             type="button"
                             onClick={() => setShowDeclineConfirm(false)}
-                            className="px-3 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--on-ink-muted)]"
-                          >
-                            Cancel
-                          </button>
-                          <button
+                            className="hover:text-[var(--on-ink-muted)]"
+                          > Cancel </LiquidButton>
+                          <LiquidButton variant="primary"
                             type="button"
                             onClick={handleConfirmDecline}
                             disabled={declining}
-                            className="px-3 py-1.5 text-xs bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--slate-50)] text-[var(--brand-green-text)] font-semibold rounded-lg transition disabled:opacity-50"
-                          >
-                            {declining ? "Declining…" : "Confirm Decline"}
-                          </button>
+                            className="disabled:opacity-50"
+                          > {declining ? "Declining…" : "Confirm Decline"} </LiquidButton>
                         </div>
                       </div>
                     ) : (
                       <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
-                        <button
+                        <LiquidButton variant="primary"
                           onClick={handleAccept}
                           disabled={accepting || declining}
-                          className="w-full sm:flex-1 py-3 px-6 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] text-sm font-bold rounded-[var(--radius-control)] transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
-                        >
-                          {accepting ? (
-                            <>
-                              <div className="w-4 h-4 border-2 border-white/30 border-t-[var(--slate-600)] rounded-full animate-spin" />
-                              <span>Connecting Workspace…</span>
-                            </>
-                          ) : (
-                            <>
-                              <ShieldCheck className="w-4 h-4 text-[var(--text-heading)]" />
-                              <span>Accept Invitation & Connect</span>
-                            </>
-                          )}
-                        </button>
+                          className="w-full sm:flex-1 disabled:opacity-60"
+                        > {accepting ? ( <> <div className="w-4 h-4 border-2 border-white/30 border-t-[var(--slate-600)] rounded-full animate-spin" /> <span>Connecting Workspace…</span> </> ) : ( <> <ShieldCheck className="w-4 h-4 " /> <span>Accept Invitation & Connect</span> </> )} </LiquidButton>
 
-                        <button
+                        <LiquidButton variant="danger"
                           onClick={() => setShowDeclineConfirm(true)}
                           disabled={accepting || declining}
-                          className="w-full sm:w-auto py-3 px-5 bg-[var(--ink-hover)] hover:bg-[var(--ink-hover)] text-[var(--text-muted)] text-xs font-semibold rounded-[var(--radius-control)] border border-[var(--ink-hover)] transition cursor-pointer"
-                        >
-                          Decline
-                        </button>
+                          className="w-full sm:w-auto"
+                        > Decline </LiquidButton>
                       </div>
                     )}
                   </div>

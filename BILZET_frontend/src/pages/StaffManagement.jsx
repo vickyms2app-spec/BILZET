@@ -39,6 +39,7 @@ import {
   Edit2,
   CalendarCheck2,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { staffApi, settingsApi } from "../api";
 import RoleInvitationManager from "../components/team/RoleInvitationManager";
 import { apiError } from "../api/http";
@@ -868,49 +869,37 @@ export default function StaffManagement({ defaultTab = "directory" }) {
         {/* Section-Specific Action Buttons */}
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
           {activeTab === "directory" && canCreateStaff && (
-            <button
+            <LiquidButton variant="primary"
               type="button"
               onClick={() => setShowAddModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] transition cursor-pointer"
-            >
-              <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" />
-              <span>Add Staff</span>
-            </button>
+              
+            > <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" /> <span>Add Staff</span> </LiquidButton>
           )}
 
           {activeTab === "attendance" && (
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => setShowSettingsModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer"
-            >
-              <SettingsIcon size={14} className="text-[var(--text-secondary)]" />
-              <span>Attendance Settings</span>
-            </button>
+              
+            > <SettingsIcon size={14} className="text-[var(--text-secondary)]" /> <span>Attendance Settings</span> </LiquidButton>
           )}
 
           {activeTab === "payroll" && (
             <>
               {canViewSalaries && (
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShowSalaries(!showSalaries)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer"
+                  
                   title="Toggle confidential salary visibility"
-                >
-                  {revealSalaries ? <EyeOff size={14} className="text-[var(--text-secondary)]" /> : <Eye size={14} className="text-[var(--text-secondary)]" />}
-                  <span>{revealSalaries ? "Mask Salaries" : "Reveal Salaries"}</span>
-                </button>
+                > {revealSalaries ? <EyeOff size={14} className="text-[var(--text-secondary)]" /> : <Eye size={14} className="text-[var(--text-secondary)]" />} <span>{revealSalaries ? "Mask Salaries" : "Reveal Salaries"}</span> </LiquidButton>
               )}
 
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => setShowPayrollModal(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] transition cursor-pointer"
-              >
-                <DollarSign size={14} className="text-[var(--text-heading)]" />
-                <span>Process Payroll</span>
-              </button>
+                
+              > <DollarSign size={14} className="text-[var(--text-heading)]" /> <span>Process Payroll</span> </LiquidButton>
             </>
           )}
         </div>
@@ -1150,41 +1139,33 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                       </div>
 
                       <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           onClick={() => setDetailsStaff(staff)}
-                          className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#F7F8F7] bg-white hover:bg-[#EAF7F0] text-[#16A36A] transition cursor-pointer"
+                          className="text-[#16A36A]"
                           title="View dossier"
-                        >
-                          Details
-                        </button>
+                        > Details </LiquidButton>
                         {canEditStaff && (
-                          <button
+                          <LiquidButton variant="secondary"
                             type="button"
                             onClick={() => openEditModal(staff)}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#F7F8F7] bg-white hover:bg-[#EAF7F0] text-[#16A36A] transition cursor-pointer"
+                            className="text-[#16A36A]"
                             title="Edit employee"
-                          >
-                            Edit
-                          </button>
+                          > Edit </LiquidButton>
                         )}
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           onClick={() => setHistoryStaff(staff)}
-                          className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#F7F8F7] bg-white hover:bg-[#EAF7F0] text-[#16A36A] transition cursor-pointer"
+                          className="text-[#16A36A]"
                           title="View attendance"
-                        >
-                          Attendance
-                        </button>
+                        > Attendance </LiquidButton>
                         {canDeleteStaff && (
-                          <button
+                          <LiquidButton variant="danger"
                             type="button"
                             onClick={() => setDeleteTarget(staff)}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface)] text-[var(--text-heading)] transition cursor-pointer"
+                            
                             title="Delete employee"
-                          >
-                            Delete
-                          </button>
+                          > Delete </LiquidButton>
                         )}
                       </div>
                     </div>
@@ -1284,27 +1265,19 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   >
                     <ChevronRight size={14} />
                   </button>
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => setSelectedDate(new Date().toISOString().split("T")[0])}
-                    className="px-2.5 py-1 text-xs font-medium rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--text-heading)] transition cursor-pointer"
-                  >
-                    Today
-                  </button>
+                    
+                  > Today </LiquidButton>
 
                   <div className="h-4 w-px bg-[var(--border)] mx-1" />
 
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => setShowMoreStats(!showMoreStats)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                  >
-                    <span>{showMoreStats ? "Less Stats" : "More Statistics"}</span>
-                    <ChevronRight
-                      size={13}
-                      className={`transition-transform duration-200 ${showMoreStats ? "rotate-90" : ""}`}
-                    />
-                  </button>
+                    
+                  > <span>{showMoreStats ? "Less Stats" : "More Statistics"}</span> <ChevronRight size={13} className={`transition-transform duration-200 ${showMoreStats ? "rotate-90" : ""}`} /> </LiquidButton>
                 </div>
               </div>
 
@@ -1430,7 +1403,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                   {/* Actions */}
                   <div className="flex items-center gap-2 self-end sm:self-center">
                     {canManageAttendance && (
-                      <button
+                      <LiquidButton variant="secondary"
                         type="button"
                         onClick={() => {
                           const updated = { ...dailyDrafts };
@@ -1445,27 +1418,17 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                           setDailyDrafts(updated);
                           notify("success", "Marked all staff as Present in draft!");
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-xs font-semibold text-[var(--text-heading)] transition cursor-pointer"
-                      >
-                        <Check size={13} className="text-[var(--brand-green-hover)]" />
-                        <span>Mark All Present</span>
-                      </button>
+                        
+                      > <Check size={13} className="text-[var(--brand-green-hover)]" /> <span>Mark All Present</span> </LiquidButton>
                     )}
 
                     {hasUnsavedChanges && (
-                      <button
+                      <LiquidButton variant="primary"
                         type="button"
                         disabled={submitting}
                         onClick={handleSaveAllDailyAttendance}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
-                      >
-                        {submitting ? (
-                          <RefreshCw size={13} className="animate-spin text-[var(--text-heading)]" />
-                        ) : (
-                          <Save size={13} className="text-[var(--text-heading)]" />
-                        )}
-                        <span>Save Changes</span>
-                      </button>
+                        className="disabled:opacity-50"
+                      > {submitting ? ( <RefreshCw size={13} className="animate-spin " /> ) : ( <Save size={13} className="" /> )} <span>Save Changes</span> </LiquidButton>
                     )}
                   </div>
                 </div>
@@ -1655,19 +1618,12 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                         <span className="w-1.5 h-1.5 rounded-full bg-[#111111] animate-pulse" />
                         Unsaved changes
                       </span>
-                      <button
+                      <LiquidButton variant="primary"
                         type="button"
                         disabled={submitting}
                         onClick={handleSaveAllDailyAttendance}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
-                      >
-                        {submitting ? (
-                          <RefreshCw size={13} className="animate-spin text-[var(--text-heading)]" />
-                        ) : (
-                          <Save size={13} className="text-[var(--text-heading)]" />
-                        )}
-                        <span>Save Changes</span>
-                      </button>
+                        className="disabled:opacity-50"
+                      > {submitting ? ( <RefreshCw size={13} className="animate-spin " /> ) : ( <Save size={13} className="" /> )} <span>Save Changes</span> </LiquidButton>
                     </div>
                   )}
                 </div>
@@ -2149,23 +2105,17 @@ export default function StaffManagement({ defaultTab = "directory" }) {
 
               <div className="flex items-center gap-2">
                 {canViewSalaries && (
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => setShowSalaries(!showSalaries)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer"
-                  >
-                    {revealSalaries ? <EyeOff size={13} className="text-[var(--text-secondary)]" /> : <Eye size={13} className="text-[var(--text-secondary)]" />}
-                    <span>{revealSalaries ? "Mask" : "Reveal"}</span>
-                  </button>
+                    
+                  > {revealSalaries ? <EyeOff size={13} className="text-[var(--text-secondary)]" /> : <Eye size={13} className="text-[var(--text-secondary)]" />} <span>{revealSalaries ? "Mask" : "Reveal"}</span> </LiquidButton>
                 )}
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShowPayrollModal(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer"
-                >
-                  <DollarSign size={13} className="text-[var(--text-heading)]" />
-                  <span>Process Payroll</span>
-                </button>
+                  
+                > <DollarSign size={13} className="text-[var(--text-heading)]" /> <span>Process Payroll</span> </LiquidButton>
               </div>
             </div>
 
@@ -2221,14 +2171,11 @@ export default function StaffManagement({ defaultTab = "directory" }) {
                           </span>
                         </td>
                         <td className="py-2.5 px-3.5 text-right">
-                          <button
+                          <LiquidButton variant="secondary"
                             type="button"
                             onClick={() => setPayslipModalData(p)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#F7F8F7] bg-white hover:bg-[#EAF7F0] text-xs font-medium text-[#16A36A] transition cursor-pointer"
-                          >
-                            <FileText size={12} className="text-[#737373]" />
-                            <span>Payslip</span>
-                          </button>
+                            className="text-[#16A36A]"
+                          > <FileText size={12} className="text-[#737373]" /> <span>Payslip</span> </LiquidButton>
                         </td>
                       </tr>
                     ))

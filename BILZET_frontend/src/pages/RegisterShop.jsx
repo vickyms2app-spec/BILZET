@@ -22,6 +22,7 @@ import {
   Edit3,
   Sparkles,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { useAuth } from "../store/auth";
 import { storesApi } from "../api";
 import { useStore } from "../store/storeContext";
@@ -458,12 +459,10 @@ export default function RegisterShop() {
             Staff members and Chartered Accountants are not authorized to create independent stores.
           </p>
           <div className="mt-6">
-            <button
+            <LiquidButton variant="secondary"
               onClick={() => navigate(getWorkspaceRedirectPath(user), { replace: true })}
-              className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-semibold text-xs transition cursor-pointer"
-            >
-              Return to Your Assigned Workspace
-            </button>
+              className="w-full"
+            > Return to Your Assigned Workspace </LiquidButton>
           </div>
         </div>
       </div>
@@ -905,13 +904,10 @@ export default function RegisterShop() {
 
                   {/* Primary Step 1 Action */}
                   <div className="pt-4 flex items-center justify-end">
-                    <button
+                    <LiquidButton variant="primary"
                       type="submit"
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95"
-                    >
-                      <span>Continue to Business Information</span>
-                      <ArrowRight size={14} className="text-[var(--text-heading)]" />
-                    </button>
+                      className="w-full sm:w-auto active:scale-95"
+                    > <span>Continue to Business Information</span> <ArrowRight size={14} className="" /> </LiquidButton>
                   </div>
                 </form>
               )}
@@ -1106,21 +1102,15 @@ export default function RegisterShop() {
 
                   {/* Actions: Back & Continue */}
                   <div className="pt-4 flex items-center justify-between gap-3 border-t border-[var(--border)]">
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={() => handleGoBack(1)}
-                      className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--canvas)] text-[var(--text-heading)] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <ChevronLeft size={14} />
-                      <span>Back to Shop Details</span>
-                    </button>
-                    <button
+                      
+                    > <ChevronLeft size={14} /> <span>Back to Shop Details</span> </LiquidButton>
+                    <LiquidButton variant="primary"
                       type="submit"
-                      className="px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95"
-                    >
-                      <span>Continue to Review</span>
-                      <ArrowRight size={14} className="text-[var(--text-heading)]" />
-                    </button>
+                      className="active:scale-95"
+                    > <span>Continue to Review</span> <ArrowRight size={14} className="" /> </LiquidButton>
                   </div>
                 </form>
               )}
@@ -1148,14 +1138,11 @@ export default function RegisterShop() {
                             Shop Details
                           </h3>
                         </div>
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           onClick={() => handleGoBack(1)}
-                          className="text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--slate-700)] flex items-center gap-1 cursor-pointer"
-                        >
-                          <Edit3 size={11} />
-                          <span>Edit</span>
-                        </button>
+                          
+                        > <Edit3 size={11} /> <span>Edit</span> </LiquidButton>
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-xs">
                         <div>
@@ -1182,14 +1169,11 @@ export default function RegisterShop() {
                             Owner &amp; Contact
                           </h3>
                         </div>
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           onClick={() => handleGoBack(1)}
-                          className="text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--slate-700)] flex items-center gap-1 cursor-pointer"
-                        >
-                          <Edit3 size={11} />
-                          <span>Edit</span>
-                        </button>
+                          
+                        > <Edit3 size={11} /> <span>Edit</span> </LiquidButton>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                         <div>
@@ -1216,14 +1200,11 @@ export default function RegisterShop() {
                             Address &amp; GST Compliance
                           </h3>
                         </div>
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           onClick={() => handleGoBack(2)}
-                          className="text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--slate-700)] flex items-center gap-1 cursor-pointer"
-                        >
-                          <Edit3 size={11} />
-                          <span>Edit</span>
-                        </button>
+                          
+                        > <Edit3 size={11} /> <span>Edit</span> </LiquidButton>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                         <div>
@@ -1286,32 +1267,17 @@ export default function RegisterShop() {
 
                   {/* Actions: Back & Final Submit */}
                   <div className="pt-4 flex items-center justify-between gap-3 border-t border-[var(--border)]">
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       disabled={loading}
                       onClick={() => handleGoBack(2)}
-                      className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--canvas)] text-[var(--text-heading)] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                    >
-                      <ChevronLeft size={14} />
-                      <span>Back to Business Info</span>
-                    </button>
-                    <button
+                      
+                    > <ChevronLeft size={14} /> <span>Back to Business Info</span> </LiquidButton>
+                    <LiquidButton variant="primary"
                       type="submit"
                       disabled={loading}
-                      className="px-7 py-3 rounded-full bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#E7EAE8] text-[var(--brand-green-hover)] font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 active:scale-95"
-                    >
-                      {loading ? (
-                        <>
-                          <Loader2 size={16} className="animate-spin text-[var(--brand-green-hover)]" />
-                          <span>Creating Your Store…</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Complete Store Registration</span>
-                          <CheckCircle2 size={16} />
-                        </>
-                      )}
-                    </button>
+                      
+                    > {loading ? ( <> <Loader2 size={16} className="animate-spin text-[var(--brand-green-hover)]" /> <span>Creating Your Store…</span> </> ) : ( <> <span>Complete Store Registration</span> <CheckCircle2 size={16} /> </> )} </LiquidButton>
                   </div>
                 </form>
               )}

@@ -19,6 +19,7 @@ import {
   AlertTriangle,
   Loader2,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { useAuth } from "../store/auth";
 import { roleInvitationApi, caInvitationApi, ecosystemApi } from "../api";
 import { apiError } from "../api/http";
@@ -70,19 +71,6 @@ export default function JoinTeam() {
     state: "",
     gstin: "",
   });
-  const [businessForm, setBusinessForm] = useState({
-    businessName: "",
-    ownerName: "",
-    phone: "",
-    businessCategory: "RETAIL",
-    address: "",
-    state: "Tamil Nadu",
-    district: "",
-    gstRegistered: false,
-    gstin: "",
-    subscriptionPlan: "FREE",
-    referringPartnerCode: searchParams.get("ref") || "",
-  });
 
   const fetchEcosystem = useCallback(async () => {
     try {
@@ -118,9 +106,6 @@ export default function JoinTeam() {
         }));
       } else if (res?.account?.name) {
         setDealerForm((prev) => ({ ...prev, ownerName: prev.ownerName || res.account.name }));
-      }
-      if (res?.account?.name) {
-        setBusinessForm((prev) => ({ ...prev, ownerName: prev.ownerName || res.account.name }));
       }
     } catch (err) {
       console.warn("Failed to fetch ecosystem status:", err);
@@ -216,33 +201,6 @@ export default function JoinTeam() {
       setStatusMessage({
         type: "success",
         text: res?.message || "Dealer Connect application submitted for admin approval.",
-      });
-      setActiveApplyPanel(null);
-      await fetchEcosystem();
-    } catch (err) {
-      setStatusMessage({ type: "error", text: apiError(err) });
-    } finally {
-      setEcoSubmitting(false);
-    }
-  };
-
-  const handleBusinessApplySubmit = async (e) => {
-    e.preventDefault();
-    if (ecoSubmitting) return;
-    setEcoSubmitting(true);
-    setStatusMessage(null);
-    try {
-      const latestApp = ecosystem?.businessApplications?.[0];
-      const payload = {
-        ...businessForm,
-        ...(latestApp && ["REJECTED", "ADDITIONAL_INFORMATION_REQUIRED"].includes(latestApp.status)
-          ? { applicationId: latestApp.id }
-          : {}),
-      };
-      const res = await ecosystemApi.applyBusiness(payload);
-      setStatusMessage({
-        type: "success",
-        text: res?.message || "Business registration submitted for Super Admin approval.",
       });
       setActiveApplyPanel(null);
       await fetchEcosystem();
@@ -487,15 +445,12 @@ export default function JoinTeam() {
               </div>
             </div>
 
-            <button
+            <LiquidButton variant="danger"
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--canvas)] text-xs font-semibold text-[var(--text-heading)] transition cursor-pointer active:scale-95"
+              
               title="Sign out of your account"
-            >
-              <LogOut size={13} className="text-[var(--text-secondary)]" />
-              <span className="hidden sm:inline">Sign Out</span>
-            </button>
+            > <LogOut size={13} className="text-[var(--text-secondary)]" /> <span className="hidden sm:inline">Sign Out</span> </LiquidButton>
           </div>
         </div>
       </header>
@@ -576,24 +531,12 @@ export default function JoinTeam() {
             </div>
 
             {/* Copy Email button */}
-            <button
+            <LiquidButton variant="primary"
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer active:scale-95 shrink-0 self-start sm:self-center"
+              className="active:scale-95 shrink-0 self-start sm:self-center"
               aria-label="Copy verified account email"
-            >
-              {copiedEmail ? (
-                <>
-                  <Check size={13} className="text-[var(--text-heading)]" />
-                  <span className="text-[var(--text-heading)]">Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy size={13} />
-                  <span>Copy Email</span>
-                </>
-              )}
-            </button>
+            > {copiedEmail ? ( <> <Check size={13} className="" /> <span className="">Copied!</span> </> ) : ( <> <Copy size={13} /> <span>Copy Email</span> </> )} </LiquidButton>
           </div>
         </section>
 
@@ -658,30 +601,17 @@ export default function JoinTeam() {
 
             <div className="mt-6 flex flex-col gap-2">
               {(ecosystem?.businesses?.length || 0) > 0 && (
-                <button
+                <LiquidButton variant="primary"
                   type="button"
                   onClick={() => navigate("/dashboard")}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-[13px] font-semibold transition cursor-pointer"
-                >
-                  <span>Open Business Dashboard</span>
-                  <ArrowRight size={14} />
-                </button>
+                  className="w-full"
+                > <span>Open Business Dashboard</span> <ArrowRight size={14} /> </LiquidButton>
               )}
-              <button
+              <LiquidButton variant="primary"
                 type="button"
-                onClick={() => setActiveApplyPanel(activeApplyPanel === "business" ? null : "business")}
-                className="w-full min-h-[44px] touch-manipulation inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
-              >
-                <Store size={15} />
-                <span>{(ecosystem?.businesses?.length || 0) > 0 ? "Apply for Another Business" : "Apply to Create Workspace"}</span>
-                <ArrowRight size={14} />
-              </button>
-              <Link
-                to="/register-shop"
-                className="text-center text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-heading)] underline"
-              >
-                Or open full Store Setup Wizard →
-              </Link>
+                onClick={() => navigate("/register-shop")}
+                className="w-full touch-manipulation"
+              > <Store size={15} /> <span>Open Your Store</span> <ArrowRight size={14} /> </LiquidButton>
             </div>
           </div>
 
@@ -730,24 +660,12 @@ export default function JoinTeam() {
             <div className="mt-6 space-y-2">
               {ecosystem?.caProfile?.status === "APPROVED" ? (
                 <>
-                  <button
+                  <LiquidButton variant="primary"
                     type="button"
                     disabled={caLaunching}
                     onClick={handleOpenCaDashboard}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] disabled:opacity-60 text-white text-[13px] font-semibold transition cursor-pointer"
-                  >
-                    {caLaunching ? (
-                      <>
-                        <Loader2 size={14} className="animate-spin" />
-                        <span>Loading CA Workspace…</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Open CA Dashboard</span>
-                        <ArrowRight size={14} />
-                      </>
-                    )}
-                  </button>
+                    className="w-full"
+                  > {caLaunching ? ( <> <Loader2 size={14} className="animate-spin" /> <span>Loading CA Workspace…</span> </> ) : ( <> <span>Open CA Dashboard</span> <ArrowRight size={14} /> </> )} </LiquidButton>
                   {caLaunchError && (
                     <p className="text-[11px] font-semibold text-[#DC2626]">{caLaunchError}</p>
                   )}
@@ -763,19 +681,11 @@ export default function JoinTeam() {
                   <span>CA Access Suspended</span>
                 </div>
               ) : (
-                <button
+                <LiquidButton variant="primary"
                   type="button"
                   onClick={() => setActiveApplyPanel(activeApplyPanel === "ca" ? null : "ca")}
-                  className="w-full min-h-[44px] touch-manipulation inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
-                >
-                  <ShieldCheck size={15} />
-                  <span>
-                    {ecosystem?.caProfile?.status === "REJECTED"
-                      ? "Resubmit CA Application"
-                      : "Register as CA / Tax Consultant"}
-                  </span>
-                  <ArrowRight size={14} />
-                </button>
+                  className="w-full touch-manipulation"
+                > <ShieldCheck size={15} /> <span> {ecosystem?.caProfile?.status === "REJECTED" ? "Resubmit CA Application" : "Register as CA / Tax Consultant"} </span> <ArrowRight size={14} /> </LiquidButton>
               )}
             </div>
           </div>
@@ -828,14 +738,11 @@ export default function JoinTeam() {
 
             <div className="mt-6">
               {ecosystem?.dealerProfile?.status === "APPROVED" ? (
-                <button
+                <LiquidButton variant="primary"
                   type="button"
                   onClick={() => navigate("/dealer-connect")}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-[13px] font-semibold transition cursor-pointer"
-                >
-                  <span>Open Dealer Dashboard</span>
-                  <ArrowRight size={14} />
-                </button>
+                  className="w-full"
+                > <span>Open Dealer Dashboard</span> <ArrowRight size={14} /> </LiquidButton>
               ) : ecosystem?.dealerProfile?.status === "PENDING" ? (
                 <div className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-secondary)] text-[13px] font-semibold">
                   <Clock size={14} />
@@ -847,19 +754,11 @@ export default function JoinTeam() {
                   <span>Dealer Access Suspended</span>
                 </div>
               ) : (
-                <button
+                <LiquidButton variant="primary"
                   type="button"
                   onClick={() => setActiveApplyPanel(activeApplyPanel === "dealer" ? null : "dealer")}
-                  className="w-full min-h-[44px] touch-manipulation inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer"
-                >
-                  <Briefcase size={15} />
-                  <span>
-                    {ecosystem?.dealerProfile?.status === "REJECTED"
-                      ? "Resubmit Dealer Application"
-                      : "Apply for Dealer Connect"}
-                  </span>
-                  <ArrowRight size={14} />
-                </button>
+                  className="w-full touch-manipulation"
+                > <Briefcase size={15} /> <span> {ecosystem?.dealerProfile?.status === "REJECTED" ? "Resubmit Dealer Application" : "Apply for Dealer Connect"} </span> <ArrowRight size={14} /> </LiquidButton>
               )}
             </div>
           </div>
@@ -912,126 +811,15 @@ export default function JoinTeam() {
                   </div>
                 )}
 
-                <button
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={tokenLoading}
-                  className="w-full min-h-[44px] touch-manipulation inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[var(--radius-control)] text-[var(--brand-green-text)] text-[13px] font-semibold transition cursor-pointer mt-5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] active:scale-[0.99] disabled:opacity-50"
-                >
-                  {tokenLoading ? (
-                    <>
-                      <RefreshCw size={14} className="animate-spin text-[var(--brand-green-text)]" />
-                      <span>Joining Workspace…</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Join Workspace</span>
-                      <ArrowRight size={14} className="text-[var(--brand-green-text)]" />
-                    </>
-                  )}
-                </button>
+                  className="w-full touch-manipulation text-[13px] mt-5 active:scale-[0.99] disabled:opacity-50"
+                > {tokenLoading ? ( <> <RefreshCw size={14} className="animate-spin " /> <span>Joining Workspace…</span> </> ) : ( <> <span>Join Workspace</span> <ArrowRight size={14} className="" /> </> )} </LiquidButton>
               </form>
             </div>
           </div>
         </section>
-
-        {/* Business Registration Application Modal */}
-        <ResponsiveModal
-          isOpen={activeApplyPanel === "business"}
-          onClose={() => setActiveApplyPanel(null)}
-          title="Create Your Business — Application"
-          subtitle={`Submitted under ${userEmail}. Super Admin approval activates your Business ID.`}
-          icon={Store}
-          maxWidth="max-w-2xl"
-          footer={
-            <>
-              <button
-                type="button"
-                onClick={() => setActiveApplyPanel(null)}
-                className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface)] cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                form="join-team-business-form"
-                disabled={ecoSubmitting}
-                className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
-              >
-                {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
-                <span>Submit Business Application</span>
-              </button>
-            </>
-          }
-        >
-          <form id="join-team-business-form" onSubmit={handleBusinessApplySubmit} className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-              <input
-                required
-                placeholder="Business Name *"
-                value={businessForm.businessName}
-                onChange={(e) => setBusinessForm({ ...businessForm, businessName: e.target.value })}
-                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-              />
-              <input
-                required
-                placeholder="Owner Name *"
-                value={businessForm.ownerName}
-                onChange={(e) => setBusinessForm({ ...businessForm, ownerName: e.target.value })}
-                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-              />
-              <input
-                required
-                placeholder="Mobile Number *"
-                value={businessForm.phone}
-                onChange={(e) => setBusinessForm({ ...businessForm, phone: e.target.value })}
-                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-              />
-              <input
-                required
-                placeholder="Business Address *"
-                value={businessForm.address}
-                onChange={(e) => setBusinessForm({ ...businessForm, address: e.target.value })}
-                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-              />
-              <input
-                required
-                placeholder="State *"
-                value={businessForm.state}
-                onChange={(e) => setBusinessForm({ ...businessForm, state: e.target.value })}
-                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-              />
-              <input
-                placeholder="District"
-                value={businessForm.district}
-                onChange={(e) => setBusinessForm({ ...businessForm, district: e.target.value })}
-                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-              />
-              <input
-                placeholder="GSTIN (Optional)"
-                value={businessForm.gstin}
-                onChange={(e) => setBusinessForm({ ...businessForm, gstin: e.target.value })}
-                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-              />
-              <SearchableSelect
-                value={businessForm.subscriptionPlan}
-                onChange={(val) => setBusinessForm({ ...businessForm, subscriptionPlan: val })}
-                placeholder="Select Plan"
-                searchPlaceholder="Search plan..."
-                options={[
-                  { value: "FREE", label: "Free Starter Plan" },
-                  { value: "PRO", label: "Pro Plan" },
-                  { value: "PREMIUM", label: "Premium Plan" },
-                ]}
-              />
-              <input
-                placeholder="Dealer Referral Code (Optional)"
-                value={businessForm.referringPartnerCode}
-                onChange={(e) => setBusinessForm({ ...businessForm, referringPartnerCode: e.target.value })}
-                className="min-h-[44px] sm:min-h-[38px] px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
-              />
-            </div>
-          </form>
-        </ResponsiveModal>
 
         {/* CA Connect Registration Modal */}
         <ResponsiveModal
@@ -1043,22 +831,17 @@ export default function JoinTeam() {
           maxWidth="max-w-2xl"
           footer={
             <>
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => setActiveApplyPanel(null)}
-                className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface)] cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
+                className="sm:min-h-[38px]"
+              > Cancel </LiquidButton>
+              <LiquidButton variant="primary"
                 type="submit"
                 form="join-team-ca-form"
                 disabled={ecoSubmitting}
-                className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
-              >
-                {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
-                <span>Submit CA Application</span>
-              </button>
+                className="sm:min-h-[38px]"
+              > {ecoSubmitting && <Loader2 size={14} className="animate-spin" />} <span>Submit CA Application</span> </LiquidButton>
             </>
           }
         >
@@ -1118,22 +901,17 @@ export default function JoinTeam() {
           maxWidth="max-w-2xl"
           footer={
             <>
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => setActiveApplyPanel(null)}
-                className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface)] cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
+                className="sm:min-h-[38px]"
+              > Cancel </LiquidButton>
+              <LiquidButton variant="primary"
                 type="submit"
                 form="join-team-dealer-form"
                 disabled={ecoSubmitting}
-                className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
-              >
-                {ecoSubmitting && <Loader2 size={14} className="animate-spin" />}
-                <span>Submit Dealer Application</span>
-              </button>
+                className="sm:min-h-[38px]"
+              > {ecoSubmitting && <Loader2 size={14} className="animate-spin" />} <span>Submit Dealer Application</span> </LiquidButton>
             </>
           }
         >
@@ -1226,19 +1004,13 @@ export default function JoinTeam() {
               )}
             </div>
 
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={fetchInvitations}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-xs font-semibold text-[var(--text-heading)] transition cursor-pointer disabled:opacity-60"
+              
               title="Check for new invitations"
-            >
-              <RefreshCw
-                size={12}
-                className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"}
-              />
-              <span>{loading ? "Refreshing…" : "Refresh"}</span>
-            </button>
+            > <RefreshCw size={12} className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} /> <span>{loading ? "Refreshing…" : "Refresh"}</span> </LiquidButton>
           </div>
 
           {/* Invitation Rows or Clean Empty State */}
@@ -1297,29 +1069,19 @@ export default function JoinTeam() {
 
                   {/* Accept & Decline Actions */}
                   <div className="flex items-center gap-2 shrink-0">
-                    <button
+                    <LiquidButton variant="primary"
                       type="button"
                       onClick={() => handleAcceptInvite(inv)}
                       disabled={actionLoadingId === inv.id}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-[var(--brand-green-hover)] bg-[var(--ink)] hover:bg-[#E7EAE8] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
-                    >
-                      {actionLoadingId === inv.id ? (
-                        <RefreshCw size={12} className="animate-spin" />
-                      ) : (
-                        <Check size={13} />
-                      )}
-                      <span>Accept</span>
-                    </button>
-                    <button
+                      
+                    > {actionLoadingId === inv.id ? ( <RefreshCw size={12} className="animate-spin" /> ) : ( <Check size={13} /> )} <span>Accept</span> </LiquidButton>
+                    <LiquidButton variant="danger"
                       type="button"
                       onClick={() => handleDeclineInvite(inv)}
                       disabled={actionLoadingId === inv.id}
-                      className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[var(--surface)] hover:bg-[#E7EAE8] text-[var(--text-heading)] text-xs font-semibold transition border border-[#111111]/30 disabled:opacity-50 cursor-pointer"
+                      
                       title="Decline invitation"
-                    >
-                      <X size={13} />
-                      <span>Decline</span>
-                    </button>
+                    > <X size={13} /> <span>Decline</span> </LiquidButton>
                   </div>
                 </div>
               ))}

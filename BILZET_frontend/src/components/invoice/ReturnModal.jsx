@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Percent,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import Button from "../common/Button";
 import { salesApi } from "../../api";
 
@@ -257,20 +258,16 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
               </span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={handleReturnAllItems}
-                className="px-2.5 py-1 text-xs font-semibold text-[var(--text-heading)] hover:bg-[var(--slate-50)] rounded-lg transition"
-              >
-                Return All
-              </button>
-              <button
+                
+              > Return All </LiquidButton>
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={handleReset}
-                className="px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--slate-50)]/50 rounded-lg transition"
-              >
-                Reset
-              </button>
+                
+              > Reset </LiquidButton>
             </div>
           </div>
 
@@ -327,14 +324,12 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                         <td className="py-3 px-3 text-center">
                           {it.remainingQty > 0 ? (
                             <div className="flex items-center justify-center gap-1">
-                              <button
+                              <LiquidButton variant="secondary"
                                 type="button"
                                 onClick={() => handleQtyChange(it.id, retQty - 1, it.remainingQty)}
                                 disabled={retQty <= 0}
-                                className="w-6 h-6 rounded-md bg-[var(--canvas)] hover:bg-[var(--slate-50)] disabled:opacity-40 text-[var(--text-secondary)] font-bold grid place-items-center text-xs"
-                              >
-                                -
-                              </button>
+                                className="w-6 grid place-items-center"
+                              > - </LiquidButton>
                               <input
                                 type="number"
                                 min="0"
@@ -343,14 +338,12 @@ export default function ReturnModal({ invoice, onClose, onSuccess }) {
                                 onChange={(e) => handleQtyChange(it.id, e.target.value, it.remainingQty)}
                                 className="w-12 h-7 text-center font-mono font-bold text-xs rounded-md border border-[var(--border)] focus:outline-none focus:ring-1 focus:border-[var(--slate-600)]"
                               />
-                              <button
+                              <LiquidButton variant="secondary"
                                 type="button"
                                 onClick={() => handleQtyChange(it.id, retQty + 1, it.remainingQty)}
                                 disabled={retQty >= it.remainingQty}
-                                className="w-6 h-6 rounded-md bg-[var(--canvas)] hover:bg-[var(--slate-50)] disabled:opacity-40 text-[var(--text-secondary)] font-bold grid place-items-center text-xs"
-                              >
-                                +
-                              </button>
+                                className="w-6 grid place-items-center"
+                              > + </LiquidButton>
                               <button
                                 type="button"
                                 onClick={() => handleReturnAllItem(it.id, it.remainingQty)}

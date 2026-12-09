@@ -16,6 +16,7 @@ import {
   Plus,
   ArrowLeft,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { ecosystemApi } from "../api";
 import { apiError } from "../api/http";
 
@@ -168,14 +169,11 @@ export default function DealerConnect() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={() => navigate("/ecosystem")}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-heading)] mb-2 cursor-pointer"
-          >
-            <ArrowLeft size={14} />
-            <span>Back to Business Ecosystem</span>
-          </button>
+            className="hover:text-[var(--text-heading)] mb-2"
+          > <ArrowLeft size={14} /> <span>Back to Business Ecosystem</span> </LiquidButton>
           <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)]">Dealer Connect</h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Partner Portal for Retail Store Owners &amp; Hardware Store Owners
@@ -317,14 +315,11 @@ export default function DealerConnect() {
           </div>
 
           <div className="flex justify-end">
-            <button
+            <LiquidButton variant="primary"
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-60"
-            >
-              {submitting && <Loader2 size={14} className="animate-spin" />}
-              <span>{dealerProfile?.status === "REJECTED" ? "Resubmit Dealer Application" : "Submit Dealer Application"}</span>
-            </button>
+              
+            > {submitting && <Loader2 size={14} className="animate-spin" />} <span>{dealerProfile?.status === "REJECTED" ? "Resubmit Dealer Application" : "Submit Dealer Application"}</span> </LiquidButton>
           </div>
         </form>
       )}
@@ -355,18 +350,15 @@ export default function DealerConnect() {
                   value={`${window.location.origin}${dashboard.referralLink}`}
                   className="flex-1 px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--text-heading)]"
                 />
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => {
                     navigator.clipboard?.writeText(`${window.location.origin}${dashboard.referralLink}`);
                     setCopied(true);
                     setTimeout(() => setCopied(false), 2000);
                   }}
-                  className="px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-                >
-                  {copied ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copied ? "Copied" : "Copy"}</span>
-                </button>
+                  
+                > {copied ? <Check size={14} /> : <Copy size={14} />} <span>{copied ? "Copied" : "Copy"}</span> </LiquidButton>
               </div>
               <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
                 <LifeBuoy size={14} />
@@ -428,14 +420,11 @@ export default function DealerConnect() {
                   className="px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
                 />
               </div>
-              <button
+              <LiquidButton variant="primary"
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] text-white font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <Plus size={14} />
-                <span>Add Referral</span>
-              </button>
+                
+              > <Plus size={14} /> <span>Add Referral</span> </LiquidButton>
             </form>
 
             <form onSubmit={handlePayoutRequest} className="bg-[var(--paper)] border border-[var(--border)] rounded-[var(--radius-panel)] p-5 space-y-3 text-xs">
@@ -467,14 +456,11 @@ export default function DealerConnect() {
                   className="px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]"
                 />
               </div>
-              <button
+              <LiquidButton variant="primary"
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <Wallet size={14} />
-                <span>Request Payout</span>
-              </button>
+                
+              > <Wallet size={14} /> <span>Request Payout</span> </LiquidButton>
             </form>
           </div>
 

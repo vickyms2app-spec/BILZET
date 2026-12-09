@@ -278,9 +278,10 @@ export default function Layout({ children }) {
       return next;
     });
   }, []);
-  const [collapsedSections, setCollapsedSections] = useState(() => {
+  // All main sidebar menu topics start collapsed by default; clicking a topic opens its sub-topics
+  const [expandedSections, setExpandedSections] = useState(() => {
     try {
-      const saved = sessionStorage.getItem("bilzet_sidebar_sections");
+      const saved = sessionStorage.getItem("bilzet_sidebar_expanded_sections_v1");
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
@@ -303,13 +304,13 @@ export default function Layout({ children }) {
   const location = useLocation();
 
   const toggleSection = (key) => {
-    setCollapsedSections((prev) => {
+    setExpandedSections((prev) => {
       const next = {
         ...prev,
         [key]: !prev[key],
       };
       try {
-        sessionStorage.setItem("bilzet_sidebar_sections", JSON.stringify(next));
+        sessionStorage.setItem("bilzet_sidebar_expanded_sections_v1", JSON.stringify(next));
       } catch (_) {}
       return next;
     });
@@ -956,20 +957,23 @@ export default function Layout({ children }) {
             className="flex-1 overflow-y-auto px-2.5 py-2 space-y-1.5"
           >
             {displayedNavSections.map((section, sIdx) => {
-              const isSectionCollapsed = !!collapsedSections[section.key];
+              const sectionKey = section.key || section.title || String(sIdx);
+              const isSectionExpanded = !!expandedSections[sectionKey];
 
               return (
-                <div key={section.key || section.title || sIdx} className="space-y-0.5">
+                <div key={sectionKey} className="space-y-0.5">
                   {sidebarOpen ? (
                     <button
-                      onClick={() => toggleSection(section.key)}
-                      className="w-full flex items-center justify-between px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] transition cursor-pointer"
+                      type="button"
+                      onClick={() => toggleSection(sectionKey)}
+                      aria-expanded={isSectionExpanded}
+                      className="w-full flex items-center justify-between px-3 pt-3 pb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] transition cursor-pointer rounded-[var(--radius-control)]"
                     >
                       <span className="truncate">{section.title}</span>
                       <ChevronDown
                         size={12}
                         className={`text-[var(--on-ink-muted)] transition-transform duration-200 ${
-                          isSectionCollapsed ? "-rotate-90" : ""
+                          isSectionExpanded ? "" : "-rotate-90"
                         }`}
                       />
                     </button>
@@ -977,7 +981,7 @@ export default function Layout({ children }) {
                     sIdx > 0 && <div className="mx-3 my-1.5 border-t border-[var(--ink-hover)]" />
                   )}
 
-                  {(!isSectionCollapsed || !sidebarOpen) && (
+                  {(isSectionExpanded || !sidebarOpen) && (
                     <div className="space-y-0.5">
                       {section.items.map((item) => {
                         const Icon = item.icon;
@@ -1179,12 +1183,27 @@ export default function Layout({ children }) {
               </div>
             ) : (
               <nav className="flex-1 overflow-y-auto py-2 space-y-1.5">
-                {displayedNavSections.map((section) => (
-                  <div key={section.title} className="space-y-0.5">
-                    <div className="px-2.5 pt-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--on-ink-muted)]">
-                      {section.title}
-                    </div>
-                    {section.items.map((item) => {
+                {displayedNavSections.map((section, sIdx) => {
+                  const sectionKey = section.key || section.title || String(sIdx);
+                  const isSectionExpanded = !!expandedSections[sectionKey];
+
+                  return (
+                  <div key={sectionKey} className="space-y-0.5">
+                    <button
+                      type="button"
+                      onClick={() => toggleSection(sectionKey)}
+                      aria-expanded={isSectionExpanded}
+                      className="w-full flex items-center justify-between px-2.5 pt-2.5 pb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--on-ink-muted)] hover:text-[var(--on-ink)] transition cursor-pointer rounded-[var(--radius-control)]"
+                    >
+                      <span className="truncate">{section.title}</span>
+                      <ChevronDown
+                        size={12}
+                        className={`text-[var(--on-ink-muted)] transition-transform duration-200 ${
+                          isSectionExpanded ? "" : "-rotate-90"
+                        }`}
+                      />
+                    </button>
+                    {isSectionExpanded && section.items.map((item) => {
                       const Icon = item.icon;
                       const isActive =
                         location.pathname === item.path ||
@@ -1211,7 +1230,8 @@ export default function Layout({ children }) {
                       );
                     })}
                   </div>
-                ))}
+                  );
+                })}
               </nav>
             )}
 

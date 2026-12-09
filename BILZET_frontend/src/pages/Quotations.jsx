@@ -34,6 +34,7 @@ import {
   Check,
   MessageCircle,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { quotationsApi, productsApi, customersApi, settingsApi } from "../api";
 import TaxInvoice from "../components/invoice/TaxInvoice";
 import WhatsAppQuotationShareModal from "../components/invoice/WhatsAppQuotationShareModal";
@@ -607,13 +608,10 @@ export default function Quotations() {
             <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-[var(--text-heading)]" : ""}`} />
           </button>
 
-          <button
+          <LiquidButton variant="primary"
             onClick={handleOpenNew}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-semibold text-xs sm:text-sm transition-all"
-          >
-            <Plus className="w-4 h-4 text-[var(--text-heading)]" />
-            <span>New Quotation</span>
-          </button>
+            className="sm:text-sm"
+          > <Plus className="w-4 h-4 " /> <span>New Quotation</span> </LiquidButton>
         </div>
       </div>
 
@@ -678,13 +676,10 @@ export default function Quotations() {
                 ? "No quotations match your current search or status filter."
                 : "Create your first professional quotation to send to prospective clients and convert to sales."}
             </p>
-            <button
+            <LiquidButton variant="primary"
               onClick={handleOpenNew}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] text-sm font-semibold transition-all"
-            >
-              <Plus className="w-4 h-4 text-[var(--text-heading)]" />
-              <span>Create Quotation</span>
-            </button>
+              
+            > <Plus className="w-4 h-4 " /> <span>Create Quotation</span> </LiquidButton>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -826,15 +821,12 @@ export default function Quotations() {
                             <span>{quote.invoiceNumber || "Converted"}</span>
                           </div>
                         ) : (
-                          <button
+                          <LiquidButton variant="primary"
                             onClick={(e) => handleConvertToInvoice(quote, e)}
                             disabled={convertingId === (quote.id || quote._id)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--slate-50)] hover:bg-[var(--slate-50)] text-[var(--brand-green-hover)] text-xs font-semibold border border-[var(--ink)]/30 transition-colors"
+                            
                             title="Convert to Sales Tax Invoice"
-                          >
-                            <span>Convert to Invoice</span>
-                            <ArrowRight className="w-3 h-3" />
-                          </button>
+                          > <span>Convert to Invoice</span> <ArrowRight className="w-3 h-3" /> </LiquidButton>
                         )}
                       </td>
 
@@ -1111,14 +1103,11 @@ export default function Quotations() {
                     <Layers className="w-4 h-4 text-[var(--text-heading)]" />
                     Quotation Line Items & GST Calculations
                   </h3>
-                  <button
+                  <LiquidButton variant="primary"
                     type="button"
                     onClick={handleAddItem}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--slate-50)] text-[var(--text-heading)] hover:bg-[var(--slate-50)] font-semibold text-xs transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    Add Another Item
-                  </button>
+                    
+                  > <Plus className="w-3.5 h-3.5" /> Add Another Item </LiquidButton>
                 </div>
 
                 <div className="border border-[var(--border)] rounded-[var(--radius-panel)] overflow-hidden">
@@ -1188,15 +1177,13 @@ export default function Quotations() {
                             {/* Qty with buttons */}
                             <td className="py-2 px-3 text-center">
                               <div className="flex items-center justify-center gap-1">
-                                <button
+                                <LiquidButton variant="secondary"
                                   type="button"
                                   onClick={() =>
                                     handleItemChange(idx, "quantity", Math.max(1, Number(item.quantity) - 1))
                                   }
-                                  className="w-6 h-6 rounded bg-[var(--canvas)] hover:bg-[var(--slate-50)] text-[var(--text-secondary)] font-bold flex items-center justify-center"
-                                >
-                                  -
-                                </button>
+                                  className="w-6 rounded"
+                                > - </LiquidButton>
                                 <input
                                   type="number"
                                   min="0.01"
@@ -1206,15 +1193,13 @@ export default function Quotations() {
                                   onChange={(e) => handleItemChange(idx, "quantity", e.target.value)}
                                   className="w-12 text-center px-1 py-1 rounded border border-[var(--border)] text-xs font-bold"
                                 />
-                                <button
+                                <LiquidButton variant="secondary"
                                   type="button"
                                   onClick={() =>
                                     handleItemChange(idx, "quantity", Number(item.quantity) + 1)
                                   }
-                                  className="w-6 h-6 rounded bg-[var(--canvas)] hover:bg-[var(--slate-50)] text-[var(--text-secondary)] font-bold flex items-center justify-center"
-                                >
-                                  +
-                                </button>
+                                  className="w-6 rounded"
+                                > + </LiquidButton>
                               </div>
                             </td>
 
@@ -1392,20 +1377,16 @@ export default function Quotations() {
 
               {/* Modal Actions */}
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--border)]">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] hover:bg-[var(--canvas)] font-semibold text-xs sm:text-sm"
-                >
-                  Cancel
-                </button>
-                <button
+                  className="sm:text-sm"
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-semibold text-xs sm:text-sm transition-all cursor-pointer"
-                >
-                  {submitting ? "Saving..." : editingId ? "Update Quotation" : "Save Quotation"}
-                </button>
+                  className="sm:text-sm"
+                > {submitting ? "Saving..." : editingId ? "Update Quotation" : "Save Quotation"} </LiquidButton>
               </div>
             </form>
           </div>
@@ -1430,27 +1411,21 @@ export default function Quotations() {
               </div>
 
               <div className="flex items-center gap-2">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShareQuotationTarget(previewQuotation)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold transition-all cursor-pointer"
+                  
                   title="Send Quotation PDF Document via WhatsApp"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 fill-current" />
-                  <span>Send via WhatsApp</span>
-                </button>
+                > <MessageCircle className="w-3.5 h-3.5 fill-current" /> <span>Send via WhatsApp</span> </LiquidButton>
 
                 {!previewQuotation.convertedToInvoice && !previewQuotation.invoiceNumber && (
-                  <button
+                  <LiquidButton variant="primary"
                     onClick={(e) => {
                       handleConvertToInvoice(previewQuotation, e);
                       setPreviewQuotation(null);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold transition-all"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    Convert to Invoice
-                  </button>
+                    
+                  > <CheckCircle2 className="w-3.5 h-3.5" /> Convert to Invoice </LiquidButton>
                 )}
                 <button
                   onClick={() => setPreviewQuotation(null)}

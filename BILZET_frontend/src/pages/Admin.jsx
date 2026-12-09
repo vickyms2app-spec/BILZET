@@ -33,6 +33,7 @@ import {
   Activity,
   Gift,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { useSecurityStore } from "../store/securityStore";
 import { maskAccountNumber, maskIFSC, maskUPI, maskSecret } from "../utils/security";
 import { Link, useSearchParams } from "react-router-dom";
@@ -164,19 +165,16 @@ export default function Admin({ forcedTab = null }) {
 
         <div className="flex items-center gap-2.5 self-start sm:self-center">
           {/* Global Master Privacy Switch */}
-          <button
+          <LiquidButton variant="primary"
             type="button"
             onClick={toggleAdminReveal}
             className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold transition ${
               adminRevealed
-                ? "bg-[var(--slate-50)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                : "bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)]"
+                ? "bg-[var(--slate-50)] hover:bg-[var(--brand-green)] border border-[var(--brand-green)] text-white"
+                : "bg-[var(--brand-green)] border border-[var(--brand-green)] hover:bg-[var(--brand-green-hover)] hover:border-[var(--brand-green)] text-white"
             }`}
             title="Toggle sensitive data masking across the entire application"
-          >
-            {adminRevealed ? <Unlock size={14} /> : <Lock size={14} />}
-            <span>{adminRevealed ? "Vault Unmasked" : "Masking Active: Click to Unmask"}</span>
-          </button>
+          > {adminRevealed ? <Unlock size={14} /> : <Lock size={14} />} <span>{adminRevealed ? "Vault Unmasked" : "Masking Active: Click to Unmask"}</span> </LiquidButton>
 
           <button
             onClick={loadData}

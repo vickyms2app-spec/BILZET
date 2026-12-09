@@ -11,6 +11,7 @@ import {
   AlertTriangle,
   ArrowRight,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 
 export default function HeldBillsModal({
   isOpen,
@@ -136,24 +137,17 @@ export default function HeldBillsModal({
 
                     {/* Bottom Action Buttons */}
                     <div className="pt-2 flex items-center justify-between border-t border-[var(--border)]">
-                      <button
+                      <LiquidButton variant="secondary"
                         type="button"
                         onClick={() => onDeleteHeldBill(bill.id)}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--slate-600)] hover:bg-[var(--surface)] px-2.5 py-1 rounded-lg transition cursor-pointer"
-                      >
-                        <Trash2 size={13} />
-                        <span>Discard Bill</span>
-                      </button>
+                        
+                      > <Trash2 size={13} /> <span>Discard Bill</span> </LiquidButton>
 
-                      <button
+                      <LiquidButton variant="secondary"
                         type="button"
                         onClick={() => onResumeBill(bill)}
-                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-bold transition active:scale-95 cursor-pointer"
-                      >
-                        <Play size={13} fill="currentColor" className="text-[var(--text-heading)]" />
-                        <span>Resume &amp; Settle</span>
-                        <ArrowRight size={13} />
-                      </button>
+                        
+                      > <Play size={13} fill="currentColor" className="text-[var(--text-heading)]" /> <span>Resume &amp; Settle</span> <ArrowRight size={13} /> </LiquidButton>
                     </div>
                   </div>
                 );
@@ -169,21 +163,17 @@ export default function HeldBillsModal({
           </span>
           <div className="flex items-center gap-2">
             {heldBills.length > 1 && (
-              <button
+              <LiquidButton variant="danger"
                 type="button"
                 onClick={onClearAllHeld}
-                className="text-[var(--text-secondary)] hover:bg-[var(--slate-600)] font-semibold text-xs px-2 py-1"
-              >
-                Clear All
-              </button>
+                
+              > Clear All </LiquidButton>
             )}
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={onClose}
-              className="px-4 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-white transition"
-            >
-              Close
-            </button>
+              
+            > Close </LiquidButton>
           </div>
         </div>
       </div>

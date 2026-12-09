@@ -12,6 +12,7 @@ import {
   Loader2,
   Plus,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { ecosystemApi } from "../api";
 import { apiError } from "../api/http";
 import { useAuth } from "../store/auth";
@@ -150,14 +151,11 @@ export default function EcosystemHub() {
             {" · "}Clerk ID: <code className="text-[11px] bg-[var(--canvas)] px-1.5 py-0.5 rounded">{data?.account?.clerkUserId || user?.id}</code>
           </p>
         </div>
-        <button
+        <LiquidButton variant="primary"
           type="button"
           onClick={() => navigate("/register-shop")}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0"
-        >
-          <Plus size={16} />
-          <span>Create Your Business</span>
-        </button>
+          className="sm:text-sm shrink-0"
+        > <Plus size={16} /> <span>Create Your Business</span> </LiquidButton>
       </div>
 
       {error && (
@@ -205,23 +203,17 @@ export default function EcosystemHub() {
           </div>
           <div className="flex flex-col gap-2 pt-2">
             {businesses.length > 0 && (
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={() => navigate("/dashboard")}
-                className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Open Business Dashboard</span>
-                <ArrowRight size={14} />
-              </button>
+                className="w-full"
+              > <span>Open Business Dashboard</span> <ArrowRight size={14} /> </LiquidButton>
             )}
-            <button
+            <LiquidButton variant="primary"
               type="button"
               onClick={() => navigate("/register-shop")}
-              className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Plus size={14} />
-              <span>{businesses.length > 0 ? "Register Another Business" : "Create Your Business"}</span>
-            </button>
+              className="w-full"
+            > <Plus size={14} /> <span>{businesses.length > 0 ? "Register Another Business" : "Create Your Business"}</span> </LiquidButton>
           </div>
         </div>
 
@@ -256,24 +248,12 @@ export default function EcosystemHub() {
           </div>
           <div className="pt-2 space-y-2">
             {caProfile?.status === "APPROVED" ? (
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 disabled={caLaunching}
                 onClick={handleOpenCaDashboard}
-                className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] disabled:opacity-60 text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                {caLaunching ? (
-                  <>
-                    <Loader2 size={14} className="animate-spin" />
-                    <span>Loading CA Workspace…</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Open CA Dashboard</span>
-                    <ArrowRight size={14} />
-                  </>
-                )}
-              </button>
+                className="w-full"
+              > {caLaunching ? ( <> <Loader2 size={14} className="animate-spin" /> <span>Loading CA Workspace…</span> </> ) : ( <> <span>Open CA Dashboard</span> <ArrowRight size={14} /> </> )} </LiquidButton>
             ) : caProfile?.status === "PENDING" ? (
               <div className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-secondary)] text-xs font-semibold flex items-center justify-center gap-2">
                 <Clock size={14} />
@@ -285,14 +265,11 @@ export default function EcosystemHub() {
                 <span>Access Suspended</span>
               </div>
             ) : (
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={() => setShowCaForm((v) => !v)}
-                className="w-full min-h-[44px] touch-manipulation py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>{caProfile?.status === "REJECTED" ? "Resubmit CA Application" : "Register as CA / Tax Consultant"}</span>
-                <ArrowRight size={14} />
-              </button>
+                className="w-full touch-manipulation"
+              > <span>{caProfile?.status === "REJECTED" ? "Resubmit CA Application" : "Register as CA / Tax Consultant"}</span> <ArrowRight size={14} /> </LiquidButton>
             )}
           </div>
         </div>
@@ -330,29 +307,17 @@ export default function EcosystemHub() {
           </div>
           <div className="pt-2">
             {dealerProfile?.status === "APPROVED" ? (
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={() => navigate("/dealer-connect")}
-                className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Open Dealer Dashboard</span>
-                <ArrowRight size={14} />
-              </button>
+                className="w-full"
+              > <span>Open Dealer Dashboard</span> <ArrowRight size={14} /> </LiquidButton>
             ) : (
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={() => navigate("/dealer-connect")}
-                className="w-full min-h-[44px] touch-manipulation py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>
-                  {dealerProfile?.status === "PENDING"
-                    ? "View Pending Application"
-                    : dealerProfile?.status === "REJECTED"
-                    ? "Resubmit Dealer Application"
-                    : "Apply for Dealer Connect"}
-                </span>
-                <ArrowRight size={14} />
-              </button>
+                className="w-full touch-manipulation"
+              > <span> {dealerProfile?.status === "PENDING" ? "View Pending Application" : dealerProfile?.status === "REJECTED" ? "Resubmit Dealer Application" : "Apply for Dealer Connect"} </span> <ArrowRight size={14} /> </LiquidButton>
             )}
           </div>
         </div>
@@ -368,22 +333,17 @@ export default function EcosystemHub() {
         maxWidth="max-w-2xl"
         footer={
           <>
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => setShowCaForm(false)}
-              className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface)] cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
+              className="sm:min-h-[38px]"
+            > Cancel </LiquidButton>
+            <LiquidButton variant="primary"
               type="submit"
               form="ecosystem-ca-form"
               disabled={caSubmitting}
-              className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink-hover)] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-60"
-            >
-              {caSubmitting ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
-              <span>{caSubmitting ? "Submitting…" : "Submit CA Application"}</span>
-            </button>
+              className="sm:min-h-[38px]"
+            > {caSubmitting ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />} <span>{caSubmitting ? "Submitting…" : "Submit CA Application"}</span> </LiquidButton>
           </>
         }
       >

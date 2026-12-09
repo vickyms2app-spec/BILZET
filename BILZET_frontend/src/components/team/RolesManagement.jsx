@@ -23,6 +23,7 @@ import {
   Sparkles,
   Share2,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import { rolesApi, subscriptionApi, roleInvitationApi } from "../../api";
 import { usePermissions } from "../../hooks/usePermissions";
 import { useAuth } from "../../store/auth";
@@ -367,14 +368,11 @@ export default function RolesManagement() {
               </p>
             </div>
           </div>
-          <button
+          <LiquidButton variant="primary"
             type="button"
             onClick={() => navigate("/plans?tier=PREMIUM&redirect=/roles")}
-            className="px-5 py-2.5 bg-[var(--ink)] hover:bg-[#111111] text-white rounded-[var(--radius-control)] text-xs font-bold flex items-center gap-2 transition shrink-0 cursor-pointer"
-          >
-            <Crown className="w-4 h-4 text-[var(--text-heading)]" />
-            Upgrade to Premium
-          </button>
+            className="shrink-0"
+          > <Crown className="w-4 h-4 text-[var(--text-heading)]" /> Upgrade to Premium </LiquidButton>
         </div>
       )}
 
@@ -391,24 +389,15 @@ export default function RolesManagement() {
         </div>
 
         {isPremium ? (
-          <button
+          <LiquidButton variant="primary"
             onClick={handleOpenCreate}
-            className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            Create Custom Role
-          </button>
+            
+          > <Plus className="w-4 h-4" /> Create Custom Role </LiquidButton>
         ) : (
-          <button
+          <LiquidButton variant="primary"
             onClick={handleOpenCreate}
-            className="px-4 py-2 bg-[var(--canvas)] hover:bg-[var(--slate-50)] text-[var(--text-secondary)] border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
-          >
-            <Lock className="w-4 h-4 text-[var(--text-heading)]" />
-            <span>Create Custom Role</span>
-            <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--canvas)] text-[var(--text-heading)]">
-              PREMIUM
-            </span>
-          </button>
+            
+          > <Lock className="w-4 h-4 text-[var(--text-heading)]" /> <span>Create Custom Role</span> <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--canvas)] text-[var(--text-heading)]"> PREMIUM </span> </LiquidButton>
         )}
       </div>
 
@@ -481,30 +470,13 @@ export default function RolesManagement() {
               </div>
 
               {/* Requirement 2: Dedicated Copy Registration Link button on each role */}
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={(e) => handleCopyRoleLink(role, e)}
                 disabled={linkLoadingId === (role.id || role._id)}
-                className="w-full py-2 px-3 bg-[var(--slate-50)]/80 hover:bg-[var(--canvas)] text-[var(--text-heading)] hover:bg-[var(--slate-600)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center justify-center gap-1.5 transition border border-[var(--border)]/70 cursor-pointer active:scale-[0.98]"
+                className="w-full"
                 title="Copy Registration Link for this role"
-              >
-                {copiedRoleId === (role.id || role._id) ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
-                    <span className="text-[var(--text-heading)] font-bold">Registration Link Copied!</span>
-                  </>
-                ) : linkLoadingId === (role.id || role._id) ? (
-                  <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-[var(--text-heading)]" />
-                    <span>Generating Link…</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-[var(--text-heading)]" />
-                    <span>Copy Registration Link</span>
-                  </>
-                )}
-              </button>
+              > {copiedRoleId === (role.id || role._id) ? ( <> <Check className="w-3.5 h-3.5 text-[var(--text-secondary)]" /> <span className="text-[var(--text-heading)] font-bold">Registration Link Copied!</span> </> ) : linkLoadingId === (role.id || role._id) ? ( <> <RefreshCw className="w-3.5 h-3.5 animate-spin text-[var(--text-heading)]" /> <span>Generating Link…</span> </> ) : ( <> <Copy className="w-3.5 h-3.5 text-[var(--text-heading)]" /> <span>Copy Registration Link</span> </> )} </LiquidButton>
             </div>
           </div>
         ))}
@@ -540,25 +512,20 @@ export default function RolesManagement() {
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => setCreatedLinkModal(null)}
-                className="px-4 py-2 border border-[var(--border)] hover:bg-[var(--canvas)] text-[var(--text-secondary)] text-xs font-semibold rounded-[var(--radius-control)] transition"
-              >
-                Close
-              </button>
-              <button
+                
+              > Close </LiquidButton>
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={async () => {
                   await navigator.clipboard.writeText(createdLinkModal.link);
                   showNotification("Registration link copied to clipboard!");
                   setCreatedLinkModal(null);
                 }}
-                className="px-4 py-2 bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-semibold rounded-[var(--radius-control)] flex items-center gap-1.5 transition"
-              >
-                <Copy className="w-3.5 h-3.5" />
-                Copy Registration Link
-              </button>
+                
+              > <Copy className="w-3.5 h-3.5" /> Copy Registration Link </LiquidButton>
             </div>
           </div>
         </div>
@@ -634,16 +601,14 @@ export default function RolesManagement() {
                 </div>
 
                 <div className="flex items-center justify-between pt-3 border-t border-[var(--border)]">
-                  <button
+                  <LiquidButton variant="danger"
                     type="button"
                     onClick={() => handleRegenerateRoleLink(linkSettingsModal.role)}
                     disabled={linkSettingsModal.actionLoading}
-                    className="px-3 py-1.5 text-xs text-[var(--text-heading)] hover:bg-[var(--surface)] border border-[var(--ink)] rounded-[var(--radius-control)] font-semibold transition cursor-pointer"
-                  >
-                    {linkSettingsModal.actionLoading ? "Regenerating…" : "Revoke & Regenerate Link"}
-                  </button>
+                    
+                  > {linkSettingsModal.actionLoading ? "Regenerating…" : "Revoke & Regenerate Link"} </LiquidButton>
 
-                  <button
+                  <LiquidButton variant="primary"
                     type="button"
                     onClick={async () => {
                       const link = linkSettingsModal.linkData.registrationLink || linkSettingsModal.linkData.inviteLink;
@@ -651,11 +616,8 @@ export default function RolesManagement() {
                       showNotification("Registration link copied!");
                       setLinkSettingsModal(null);
                     }}
-                    className="px-4 py-2 bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-semibold rounded-[var(--radius-control)] flex items-center gap-1.5 transition"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                    Copy Link &amp; Close
-                  </button>
+                    
+                  > <Copy className="w-3.5 h-3.5" /> Copy Link &amp; Close </LiquidButton>
                 </div>
               </div>
             ) : null}
@@ -793,20 +755,16 @@ export default function RolesManagement() {
 
               {/* Footer */}
               <div className="p-4 border-t border-[var(--border)] bg-[var(--canvas)] flex items-center justify-end gap-2">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-white"
-                >
-                  Cancel
-                </button>
-                <button
+                  
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50"
-                >
-                  {submitting ? "Saving…" : editingRole ? "Update Role" : "Create Role"}
-                </button>
+                  className="disabled:opacity-50"
+                > {submitting ? "Saving…" : editingRole ? "Update Role" : "Create Role"} </LiquidButton>
               </div>
             </form>
           </div>
@@ -830,25 +788,20 @@ export default function RolesManagement() {
               </p>
             </div>
             <div className="pt-2 flex items-center justify-center gap-3">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => setLockedModal(null)}
-                className="px-4 py-2 border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer"
-              >
-                Dismiss
-              </button>
-              <button
+                
+              > Dismiss </LiquidButton>
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={() => {
                   const target = lockedModal.requiredPlan;
                   setLockedModal(null);
                   navigate(`/plans?tier=${target}&redirect=/roles`);
                 }}
-                className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
-              >
-                <Crown className="w-4 h-4" />
-                Upgrade to Premium
-              </button>
+                
+              > <Crown className="w-4 h-4" /> Upgrade to Premium </LiquidButton>
             </div>
           </div>
         </div>

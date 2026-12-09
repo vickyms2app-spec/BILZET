@@ -18,6 +18,7 @@ import {
   Loader2,
   Check,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { smsApi, customersApi } from "../api";
 import { apiError } from "../api/http";
 
@@ -359,14 +360,11 @@ export default function SmsMarketing() {
             />
           </button>
 
-          <button
+          <LiquidButton variant="primary"
             type="button"
             onClick={() => handleOpenCreateModal("ALL")}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] active:scale-98 text-white font-semibold text-xs transition cursor-pointer"
-          >
-            <Plus size={14} strokeWidth={2.5} />
-            <span>Create Campaign</span>
-          </button>
+            
+          > <Plus size={14} strokeWidth={2.5} /> <span>Create Campaign</span> </LiquidButton>
         </div>
       </div>
 
@@ -524,14 +522,11 @@ export default function SmsMarketing() {
 
                 {/* Clear Filter */}
                 {hasActiveFilters && (
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={clearFilters}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-lg transition cursor-pointer"
-                  >
-                    <X size={12} />
-                    <span>Clear</span>
-                  </button>
+                    
+                  > <X size={12} /> <span>Clear</span> </LiquidButton>
                 )}
               </div>
 
@@ -558,22 +553,17 @@ export default function SmsMarketing() {
                     : "Create your first campaign to announce offers and engage with customers."}
                 </p>
                 {hasActiveFilters ? (
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={clearFilters}
-                    className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-xs font-medium text-[var(--text-heading)] transition cursor-pointer"
-                  >
-                    <span>Clear active filters</span>
-                  </button>
+                    className="mt-3.5"
+                  > <span>Clear active filters</span> </LiquidButton>
                 ) : (
-                  <button
+                  <LiquidButton variant="primary"
                     type="button"
                     onClick={() => handleOpenCreateModal("ALL")}
-                    className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer"
-                  >
-                    <Plus size={13} className="text-[var(--text-heading)]" />
-                    <span>Create Campaign</span>
-                  </button>
+                    className="mt-3.5"
+                  > <Plus size={13} className="text-[var(--text-heading)]" /> <span>Create Campaign</span> </LiquidButton>
                 )}
               </div>
             ) : (
@@ -701,14 +691,11 @@ export default function SmsMarketing() {
 
                 <div className="pt-3 mt-3 border-t border-[#F7F8F7] flex items-center justify-between">
                   <span className="text-[11px] text-[var(--text-secondary)]">Target group ID: {seg.id}</span>
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => handleOpenCreateModal(seg.id)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-xs font-semibold text-[var(--text-heading)] transition cursor-pointer"
-                  >
-                    <span>Launch</span>
-                    <ArrowUpRight size={12} />
-                  </button>
+                    
+                  > <span>Launch</span> <ArrowUpRight size={12} /> </LiquidButton>
                 </div>
               </div>
             ))}
@@ -730,15 +717,12 @@ export default function SmsMarketing() {
                   : "Live transmission receipts confirmed by SMS gateway provider."}
               </p>
             </div>
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => loadData(true)}
               disabled={refreshing}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#F7F8F7] bg-white hover:bg-[#EAF7F0] text-xs font-medium text-[#16A36A] transition cursor-pointer self-start sm:self-center"
-            >
-              <RefreshCw size={12} className={refreshing ? "animate-spin text-[var(--text-heading)]" : ""} />
-              <span>Refresh Log</span>
-            </button>
+              className="text-[#16A36A] self-start sm:self-center"
+            > <RefreshCw size={12} className={refreshing ? "animate-spin text-[var(--text-heading)]" : ""} /> <span>Refresh Log</span> </LiquidButton>
           </div>
 
           <div className="overflow-x-auto">
@@ -915,14 +899,12 @@ export default function SmsMarketing() {
                   <div className="flex items-center gap-1 text-[11px]">
                     <span className="text-[var(--text-secondary)]">Tags:</span>
                     {["{customer_name}", "{shop_name}"].map((tag) => (
-                      <button
+                      <LiquidButton variant="secondary"
                         key={tag}
                         type="button"
                         onClick={() => handleInsertTag(tag)}
-                        className="px-1.5 py-0.5 rounded bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#16A36A] font-mono text-[10px] cursor-pointer"
-                      >
-                        +{tag}
-                      </button>
+                        className="rounded text-[#16A36A]"
+                      > +{tag} </LiquidButton>
                     ))}
                   </div>
                 </div>
@@ -984,15 +966,12 @@ export default function SmsMarketing() {
                     onChange={(e) => setTestPhone(e.target.value)}
                     className="flex-1 px-3 py-1.5 rounded-lg border border-[#F7F8F7] text-xs bg-white text-[#16A36A] outline-none focus:border-[var(--ink)]"
                   />
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={handleSendTestSms}
                     disabled={testSending}
-                    className="px-3 py-1.5 rounded-lg border border-[#F7F8F7] bg-white hover:bg-[#EAF7F0] text-[#16A36A] font-medium text-xs flex items-center gap-1 cursor-pointer disabled:opacity-50"
-                  >
-                    {testSending ? <RefreshCw size={12} className="animate-spin text-[var(--text-heading)]" /> : <Send size={12} />}
-                    <span>{testSending ? "Sending…" : "Test SMS"}</span>
-                  </button>
+                    className="text-[#16A36A]"
+                  > {testSending ? <RefreshCw size={12} className="animate-spin text-[var(--text-heading)]" /> : <Send size={12} />} <span>{testSending ? "Sending…" : "Test SMS"}</span> </LiquidButton>
                 </div>
                 {testFeedback && (
                   <p
@@ -1007,30 +986,17 @@ export default function SmsMarketing() {
 
               {/* Action Buttons */}
               <div className="pt-3 border-t border-[#F7F8F7] flex items-center justify-end gap-2">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   disabled={submitting}
                   onClick={() => setIsCreateOpen(false)}
-                  className="px-3.5 py-2 rounded-[var(--radius-control)] border border-[#F7F8F7] text-[#16A36A] hover:bg-[#EAF7F0] font-medium text-xs transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  className="text-[#16A36A]"
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] active:scale-98 text-[var(--brand-green-text)] font-semibold text-xs transition disabled:opacity-50 cursor-pointer"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 size={13} className="animate-spin" />
-                      <span>Dispatching…</span>
-                    </>
-                  ) : (
-                    <span>
-                      {scheduledDate ? "Schedule Campaign" : "Confirm & Send Campaign"}
-                    </span>
-                  )}
-                </button>
+                  className="active:scale-98 disabled:opacity-50"
+                > {submitting ? ( <> <Loader2 size={13} className="animate-spin" /> <span>Dispatching…</span> </> ) : ( <span> {scheduledDate ? "Schedule Campaign" : "Confirm & Send Campaign"} </span> )} </LiquidButton>
               </div>
             </form>
           </div>
@@ -1099,13 +1065,11 @@ export default function SmsMarketing() {
             </div>
 
             <div className="pt-2 flex items-center justify-end gap-2 border-t border-[#F7F8F7]">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => setSelectedCampaignDetails(null)}
-                className="px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[#F7F8F7] text-[#16A36A] hover:bg-[#EAF7F0] text-xs font-medium cursor-pointer"
-              >
-                Close
-              </button>
+                className="text-[#16A36A]"
+              > Close </LiquidButton>
             </div>
           </div>
         </div>

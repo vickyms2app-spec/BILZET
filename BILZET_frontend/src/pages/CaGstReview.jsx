@@ -24,6 +24,7 @@ import {
   Clock,
   ShieldCheck,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import Button from "../components/common/Button";
 import { caPortalApi } from "../api";
 
@@ -473,52 +474,35 @@ export default function CaGstReview({
           {/* Primary Actions */}
           <div className="flex items-center gap-2 flex-wrap">
             {/* Exceptions Inbox */}
-            <button
+            <LiquidButton variant="secondary"
               onClick={() => onNavigateTab("exceptions")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--ink)]/30 bg-[var(--slate-50)] text-[var(--brand-green-hover)] hover:bg-[var(--slate-50)] transition"
+              
               title="Open CA Exceptions Inbox"
-            >
-              <AlertTriangle size={14} className="text-[var(--text-heading)]" />
-              <span>Exceptions Inbox</span>
-            </button>
+            > <AlertTriangle size={14} className="text-[var(--text-heading)]" /> <span>Exceptions Inbox</span> </LiquidButton>
 
             {/* Review Errors */}
-            <button
+            <LiquidButton variant="secondary"
               onClick={() => setErrorsModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--ink)] bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition"
+              
               title="Review potential GST reporting errors"
-            >
-              <AlertTriangle size={14} className="text-[var(--text-heading)]" />
-              Review Errors
-              {validationErrors.length > 0 && (
-                <span className="ml-0.5 px-1.5 py-0.2 bg-[var(--slate-50)] text-[var(--text-heading)] rounded-full text-[10px] font-black">
-                  {validationErrors.length}
-                </span>
-              )}
-            </button>
+            > <AlertTriangle size={14} className="text-[var(--text-heading)]" /> Review Errors {validationErrors.length > 0 && ( <span className="ml-0.5 px-1.5 py-0.2 bg-[var(--slate-50)] text-[var(--text-heading)] rounded-full text-[10px] font-black"> {validationErrors.length} </span> )} </LiquidButton>
 
             {/* Export Report */}
-            <button
+            <LiquidButton variant="secondary"
               onClick={handleExportReport}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition"
+              
               title="Export complete GST Review Report"
-            >
-              <Download size={14} className="text-[var(--text-secondary)]" />
-              Export Report
-            </button>
+            > <Download size={14} className="text-[var(--text-secondary)]" /> Export Report </LiquidButton>
 
             {/* Mark Ready for Review */}
-            <button
+            <LiquidButton variant="primary"
               onClick={handleMarkReadyForReview}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold transition ${
                 returnStatus === "READY_FOR_REVIEW"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)]"
-                  : "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)]"
+                  ? "bg-[var(--brand-green)] border border-[var(--brand-green)] text-white hover:bg-[var(--brand-green-hover)] hover:border-[var(--brand-green)]"
+                  : "bg-[var(--brand-green)] border border-[var(--brand-green)] text-white hover:bg-[var(--brand-green-hover)] hover:border-[var(--brand-green)]"
               }`}
-            >
-              <CheckCircle2 size={14} />
-              {returnStatus === "READY_FOR_REVIEW" ? "Mark as Draft" : "Mark Ready for Review"}
-            </button>
+            > <CheckCircle2 size={14} /> {returnStatus === "READY_FOR_REVIEW" ? "Mark as Draft" : "Mark Ready for Review"} </LiquidButton>
 
             {/* Refresh */}
             <button
@@ -1010,12 +994,10 @@ export default function CaGstReview({
                         </span>
                       </td>
                       <td className="py-3 px-4 text-center">
-                        <button
+                        <LiquidButton variant="secondary"
                           onClick={() => setSelectedReconcileItem(rec)}
-                          className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--canvas)] hover:bg-[var(--slate-50)] text-[var(--text-secondary)] transition"
-                        >
-                          Notes
-                        </button>
+                          
+                        > Notes </LiquidButton>
                       </td>
                     </tr>
                   ))}

@@ -1,5 +1,6 @@
 ﻿import { X, Keyboard, Command, ArrowRight, CornerDownLeft, Sparkles } from "lucide-react";
 import Modal from "./Modal";
+import LiquidButton from "../ui/LiquidButton";
 
 export default function KeyboardShortcutsModal({ isOpen, onClose }) {
   if (!isOpen) return null;
@@ -45,13 +46,11 @@ export default function KeyboardShortcutsModal({ isOpen, onClose }) {
       icon={Keyboard}
       maxWidth="max-w-xl"
       footer={
-        <button
+        <LiquidButton variant="primary"
           type="button"
           onClick={onClose}
-          className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
-        >
-          Got it (Esc)
-        </button>
+          
+        > Got it (Esc) </LiquidButton>
       }
     >
       <div className="space-y-5 text-xs text-[#171717]">

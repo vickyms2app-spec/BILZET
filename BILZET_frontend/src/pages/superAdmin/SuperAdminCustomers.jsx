@@ -9,6 +9,7 @@ import {
   MapPin,
   Building,
 } from "lucide-react";
+import LiquidButton from "../../components/ui/LiquidButton";
 
 export default function SuperAdminCustomers() {
   const [customers, setCustomers] = useState([]);
@@ -52,13 +53,10 @@ export default function SuperAdminCustomers() {
           </p>
         </div>
 
-        <button
+        <LiquidButton variant="secondary"
           onClick={loadCustomers}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[#EAF7F0] hover:bg-[#F7F8F7] text-xs font-bold text-[#111111] transition w-fit border border-[#F7F8F7]"
-        >
-          <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
-          Refresh
-        </button>
+          className="text-[#111111] w-fit"
+        > <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Refresh </LiquidButton>
       </div>
 
       {/* Search Bar */}

@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   RefreshCw,
 } from "lucide-react";
+import LiquidButton from "../../components/ui/LiquidButton";
 
 export default function SuperAdminDashboard() {
   const [data, setData] = useState(null);
@@ -52,12 +53,10 @@ export default function SuperAdminDashboard() {
       <div className="p-6 rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[#1F2340]/30 text-[var(--text-heading)]">
         <p className="font-bold text-sm mb-2 font-heading">Error</p>
         <p className="text-xs">{error}</p>
-        <button
+        <LiquidButton variant="secondary"
           onClick={loadData}
-          className="mt-4 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--indigo-600)] text-[var(--surface)] text-xs font-bold hover:bg-[#1F2340]"
-        >
-          Try Again
-        </button>
+          className="mt-4"
+        > Try Again </LiquidButton>
       </div>
     );
   }
@@ -111,13 +110,10 @@ export default function SuperAdminDashboard() {
           </p>
         </div>
 
-        <button
+        <LiquidButton variant="secondary"
           onClick={loadData}
-          className="flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--bg-page)] text-xs font-bold text-[var(--text-heading)] transition w-fit border border-[var(--border)] cursor-pointer"
-        >
-          <RefreshCw size={14} className="text-[var(--text-heading)]" />
-          <span>Refresh Stats</span>
-        </button>
+          className="w-fit"
+        > <RefreshCw size={14} className="text-[var(--text-heading)]" /> <span>Refresh Stats</span> </LiquidButton>
       </div>
 
       {/* KPI Cards */}

@@ -17,6 +17,7 @@ import {
   LogOut,
   Camera,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { BrowserMultiFormatReader } from "@zxing/browser";
 import { BarcodeFormat, DecodeHintType } from "@zxing/library";
 import { scannerApi } from "../api";
@@ -578,14 +579,11 @@ export default function MobileScanner() {
                 <div className="absolute inset-0 bg-[var(--ink)]/95 flex flex-col items-center justify-center p-5 text-center text-[var(--on-ink)] space-y-2.5">
                   <AlertCircle size={28} className="text-[var(--on-ink)] mx-auto" />
                   <p className="text-xs leading-relaxed">{cameraError}</p>
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={startCamera}
-                    className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--slate-50)] text-[var(--ink)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Camera size={14} />
-                    <span>Allow Camera &amp; Retry</span>
-                  </button>
+                    
+                  > <Camera size={14} /> <span>Allow Camera &amp; Retry</span> </LiquidButton>
                 </div>
               )}
 
@@ -677,24 +675,18 @@ export default function MobileScanner() {
           {/* Action Trigger Buttons */}
           <div className="p-4 pt-0">
             {isScanning ? (
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={stopCamera}
-                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--surface)] hover:bg-[var(--surface)] text-[var(--text-heading)] font-bold text-sm transition flex items-center justify-center gap-2 border border-[var(--brand-green)] cursor-pointer active:scale-[0.99]"
-              >
-                <Power size={18} />
-                <span>Stop Camera Scanning</span>
-              </button>
+                className="w-full"
+              > <Power size={18} /> <span>Stop Camera Scanning</span> </LiquidButton>
             ) : (
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={startCamera}
                 disabled={connectionStatus !== "connected"}
-                className="w-full py-3.5 rounded-[var(--radius-panel)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] disabled:opacity-50 text-[var(--brand-green-text)] font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
-              >
-                <Camera size={18} className="text-[var(--on-ink)]" />
-                <span>Start Scanning</span>
-              </button>
+                className="w-full disabled:opacity-50 active:scale-[0.99]"
+              > <Camera size={18} className="text-[var(--on-ink)]" /> <span>Start Scanning</span> </LiquidButton>
             )}
           </div>
         </section>
@@ -715,13 +707,11 @@ export default function MobileScanner() {
                 className="w-full pl-8 pr-3 py-2 text-xs bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] font-mono text-[var(--text-heading)]"
               />
             </div>
-            <button
+            <LiquidButton variant="primary"
               type="submit"
               disabled={sendingManual || !manualCode.trim() || connectionStatus !== "connected"}
-              className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] disabled:opacity-50 text-[var(--brand-green-text)] text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
-            >
-              {sendingManual ? "Sending…" : "Send"}
-            </button>
+              className="disabled:opacity-50"
+            > {sendingManual ? "Sending…" : "Send"} </LiquidButton>
           </form>
         </section>
 

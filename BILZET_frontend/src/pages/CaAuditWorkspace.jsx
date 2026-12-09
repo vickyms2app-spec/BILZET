@@ -28,6 +28,7 @@ import {
   AlertCircle,
   FileCheck,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import Button from "../components/common/Button";
 import { caPortalApi } from "../api";
 
@@ -714,40 +715,28 @@ export default function CaAuditWorkspace({
           {/* Primary Actions */}
           <div className="flex items-center gap-2 flex-wrap">
             {/* Exceptions Inbox */}
-            <button
+            <LiquidButton variant="secondary"
               onClick={() => onNavigateTab("exceptions")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--ink)]/30 bg-[var(--slate-50)] text-[var(--brand-green-hover)] hover:bg-[var(--slate-50)] transition"
-            >
-              <ShieldAlert size={14} className="text-[var(--text-heading)]" />
-              <span>Exceptions Inbox</span>
-            </button>
+              
+            > <ShieldAlert size={14} className="text-[var(--text-heading)]" /> <span>Exceptions Inbox</span> </LiquidButton>
 
             {/* Add Working Paper */}
-            <button
+            <LiquidButton variant="primary"
               onClick={() => setAddWpModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition"
-            >
-              <Plus size={14} className="text-[var(--text-heading)]" />
-              Add Working Paper
-            </button>
+              
+            > <Plus size={14} className="text-[var(--text-heading)]" /> Add Working Paper </LiquidButton>
 
             {/* Add Finding */}
-            <button
+            <LiquidButton variant="primary"
               onClick={() => setAddFindingModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] text-xs font-bold border border-[var(--ink)] bg-[var(--surface)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition"
-            >
-              <AlertTriangle size={14} className="text-[var(--text-heading)]" />
-              Add Finding
-            </button>
+              
+            > <AlertTriangle size={14} className="text-[var(--text-heading)]" /> Add Finding </LiquidButton>
 
             {/* Export Audit Report */}
-            <button
+            <LiquidButton variant="primary"
               onClick={handleExportAuditReport}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition"
-            >
-              <Download size={14} />
-              Export Audit Report
-            </button>
+              
+            > <Download size={14} /> Export Audit Report </LiquidButton>
 
             {/* Refresh */}
             <button

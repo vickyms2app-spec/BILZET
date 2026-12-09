@@ -14,6 +14,7 @@ import {
   Zap,
   Radio,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import { scannerApi } from "../../api";
 
 export default function MobileScannerPairingModal({
@@ -131,7 +132,7 @@ export default function MobileScannerPairingModal({
 
             {/* View Switcher Button */}
             {pairedDevices.length > 0 && (
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => {
                   const next = !showQrView;
@@ -140,10 +141,8 @@ export default function MobileScannerPairingModal({
                     generatePairSession();
                   }
                 }}
-                className="px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold border border-[var(--border-strong)] bg-[var(--paper)] hover:bg-[var(--slate-50)] text-[var(--text-heading)] transition cursor-pointer"
-              >
-                {showQrView ? "View Paired Device" : "+ Pair New Device"}
-              </button>
+                
+              > {showQrView ? "View Paired Device" : "+ Pair New Device"} </LiquidButton>
             )}
           </div>
 
@@ -187,23 +186,18 @@ export default function MobileScannerPairingModal({
 
               {/* Device Actions */}
               <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => onDeviceDisconnected && onDeviceDisconnected(activeDevice.deviceId)}
-                  className="px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border-strong)] text-xs font-semibold text-[var(--text-heading)] hover:bg-[var(--slate-50)] transition cursor-pointer"
-                >
-                  Disconnect Session
-                </button>
+                  
+                > Disconnect Session </LiquidButton>
 
-                <button
+                <LiquidButton variant="danger"
                   type="button"
                   onClick={() => onDeviceRevoked && onDeviceRevoked(activeDevice.deviceId)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--surface)] text-[var(--text-heading)] text-xs font-bold transition cursor-pointer"
+                  
                   title="Revoke device credentials permanently"
-                >
-                  <Trash2 size={13} />
-                  <span>Revoke Device</span>
-                </button>
+                > <Trash2 size={13} /> <span>Revoke Device</span> </LiquidButton>
               </div>
             </div>
           )}
@@ -229,13 +223,11 @@ export default function MobileScannerPairingModal({
                 <div className="p-4 rounded-[var(--radius-control)] bg-[var(--paper)] border border-[var(--border)] border-l-[3px] border-l-[var(--ink)] text-xs text-[var(--text-heading)] space-y-2">
                   <AlertCircle size={20} className="mx-auto" />
                   <p>{error}</p>
-                  <button
+                  <LiquidButton variant="primary"
                     type="button"
                     onClick={generatePairSession}
-                    className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-semibold cursor-pointer"
-                  >
-                    Retry QR
-                  </button>
+                    
+                  > Retry QR </LiquidButton>
                 </div>
               ) : pairSession?.qrDataUrl ? (
                 <div className="space-y-3">
@@ -255,14 +247,11 @@ export default function MobileScannerPairingModal({
                       value={pairSession.pairingUrl || ""}
                       className="flex-1 px-3 py-1.5 text-[11px] font-mono bg-[var(--slate-50)] border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-secondary)] truncate outline-none select-all"
                     />
-                    <button
+                    <LiquidButton variant="primary"
                       type="button"
                       onClick={handleCopyLink}
-                      className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer flex items-center gap-1 shrink-0"
-                    >
-                      {copiedUrl ? <Check size={13} /> : <Copy size={13} />}
-                      <span>{copiedUrl ? "Copied" : "Copy"}</span>
-                    </button>
+                      className="shrink-0"
+                    > {copiedUrl ? <Check size={13} /> : <Copy size={13} />} <span>{copiedUrl ? "Copied" : "Copy"}</span> </LiquidButton>
                     <button
                       type="button"
                       onClick={generatePairSession}
@@ -319,13 +308,11 @@ export default function MobileScannerPairingModal({
 
           {/* Footer Close */}
           <div className="pt-2 border-t border-[var(--border)] flex justify-end">
-            <button
+            <LiquidButton variant="primary"
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-bold transition cursor-pointer"
-            >
-              Close Window
-            </button>
+              
+            > Close Window </LiquidButton>
           </div>
         </div>
       </div>

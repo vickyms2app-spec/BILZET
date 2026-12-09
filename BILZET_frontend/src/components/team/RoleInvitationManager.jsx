@@ -22,6 +22,7 @@ import {
   Filter,
   Eye,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import { roleInvitationApi, memberApi, rolesApi } from "../../api";
 import { useAuth } from "../../store/auth";
 
@@ -313,14 +314,11 @@ export default function RoleInvitationManager() {
           >
             <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
           </button>
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={() => setShowInviteModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-bold transition cursor-pointer"
-          >
-            <Plus size={15} />
-            <span>Invite Team Member</span>
-          </button>
+            
+          > <Plus size={15} /> <span>Invite Team Member</span> </LiquidButton>
         </div>
       </div>
 
@@ -462,18 +460,12 @@ export default function RoleInvitationManager() {
                         <div className="flex items-center justify-end gap-1.5">
                           {inv.status === "PENDING" && (
                             <>
-                              <button
+                              <LiquidButton variant="secondary"
                                 type="button"
                                 onClick={() => handleCopyLink(inv)}
-                                className="p-1.5 rounded-md hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:bg-[var(--slate-600)] transition cursor-pointer"
+                                
                                 title="Copy Registration Link"
-                              >
-                                {copiedId === inv.id ? (
-                                  <Check size={14} className="text-[var(--text-secondary)]" />
-                                ) : (
-                                  <Copy size={14} />
-                                )}
-                              </button>
+                              > {copiedId === inv.id ? ( <Check size={14} className="text-[var(--text-secondary)]" /> ) : ( <Copy size={14} /> )} </LiquidButton>
                               <button
                                 type="button"
                                 onClick={() => handleResend(inv.id)}
@@ -718,21 +710,16 @@ export default function RoleInvitationManager() {
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-3 border-t border-[var(--border)]">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShowInviteModal(false)}
-                  className="px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-bold transition disabled:opacity-50 cursor-pointer"
-                >
-                  {submitting ? <RefreshCw size={14} className="animate-spin" /> : <Send size={14} />}
-                  <span>Dispatch Invitation</span>
-                </button>
+                  className="disabled:opacity-50"
+                > {submitting ? <RefreshCw size={14} className="animate-spin" /> : <Send size={14} />} <span>Dispatch Invitation</span> </LiquidButton>
               </div>
             </form>
           </div>
@@ -792,21 +779,16 @@ export default function RoleInvitationManager() {
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-3 border-t border-[var(--border)]">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setEditingMember(null)}
-                  className="px-4 py-2 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-bold transition disabled:opacity-50 cursor-pointer"
-                >
-                  {submitting && <RefreshCw size={14} className="animate-spin" />}
-                  <span>Save Role</span>
-                </button>
+                  className="disabled:opacity-50"
+                > {submitting && <RefreshCw size={14} className="animate-spin" />} <span>Save Role</span> </LiquidButton>
               </div>
             </form>
           </div>

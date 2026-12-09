@@ -11,6 +11,7 @@ import {
   AlertCircle,
   X,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import { useStore } from "../../store/storeContext";
 import { useAuth } from "../../store/auth";
 
@@ -421,13 +422,11 @@ export default function StoreSwitcher({ variant = "header" }) {
                 >
                   Cancel
                 </button>
-                <button
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={switching || !newStoreName.trim()}
-                  className="flex-1 py-2 px-3 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-bold shadow-blue-500/20 disabled:opacity-50 cursor-pointer"
-                >
-                  {switching ? "Creating…" : "Create Store"}
-                </button>
+                  className="flex-1 shadow-blue-500/20 disabled:opacity-50"
+                > {switching ? "Creating…" : "Create Store"} </LiquidButton>
               </div>
             </form>
           </div>

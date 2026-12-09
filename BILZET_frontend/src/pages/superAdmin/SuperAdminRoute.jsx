@@ -2,6 +2,7 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "../../store/auth";
 import { isSuperAdminUser } from "../../utils/security";
 import { ShieldAlert, ArrowRight, Lock } from "lucide-react";
+import LiquidButton from "../../components/ui/LiquidButton";
 
 export const SUPER_ADMIN_EMAIL = "vickyms2app@gmail.com";
 
@@ -42,16 +43,13 @@ export default function SuperAdminRoute({ children }) {
             You are currently signed in as <span className="text-[#111111] font-medium">{user.email}</span>.
           </p>
           <div className="space-y-3">
-            <button
+            <LiquidButton variant="secondary"
               onClick={() => {
                 logout();
                 window.location.href = "/app-admin/login";
               }}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-[var(--radius-control)] font-bold text-sm bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] transition-all"
-            >
-              <Lock size={15} />
-              Sign in as Platform Admin
-            </button>
+              className="w-full text-[#111111]"
+            > <Lock size={15} /> Sign in as Platform Admin </LiquidButton>
             <a
               href="/dashboard"
               className="block w-full py-2.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[#111111] transition"

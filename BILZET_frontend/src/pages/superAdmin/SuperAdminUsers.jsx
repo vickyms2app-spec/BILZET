@@ -13,6 +13,7 @@ import {
   AlertCircle,
   X,
 } from "lucide-react";
+import LiquidButton from "../../components/ui/LiquidButton";
 
 export default function SuperAdminUsers() {
   const [users, setUsers] = useState([]);
@@ -112,13 +113,10 @@ export default function SuperAdminUsers() {
           </p>
         </div>
 
-        <button
+        <LiquidButton variant="secondary"
           onClick={loadUsers}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[#EAF7F0] text-xs font-bold text-[#111111] transition w-fit border border-[#F7F8F7]"
-        >
-          <RefreshCw size={14} className={loading ? "animate-spin text-[#111111]" : "text-[#111111]"} />
-          Refresh
-        </button>
+          className="text-[#111111] w-fit"
+        > <RefreshCw size={14} className={loading ? "animate-spin text-[#111111]" : "text-[#111111]"} /> Refresh </LiquidButton>
       </div>
 
       {/* Notification Banner */}
@@ -344,20 +342,16 @@ export default function SuperAdminUsers() {
               />
 
               <div className="flex justify-end gap-2 pt-2">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setResetModalUser(null)}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#EAF7F0] text-xs font-semibold text-[#111111] hover:bg-[#F7F8F7] transition"
-                >
-                  Cancel
-                </button>
-                <button
+                  className="text-[#111111]"
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={modalBusy}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] text-xs font-bold transition disabled:opacity-50"
-                >
-                  {modalBusy ? "Updating…" : "Set Password"}
-                </button>
+                  className="text-[#111111]"
+                > {modalBusy ? "Updating…" : "Set Password"} </LiquidButton>
               </div>
             </form>
           </div>

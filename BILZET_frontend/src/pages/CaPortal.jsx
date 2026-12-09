@@ -53,6 +53,7 @@ import {
   Sparkles,
   CheckCheck,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { useAuth } from "../store/auth";
 import { caPortalApi } from "../api";
 import TaxInvoice from "../components/invoice/TaxInvoice";
@@ -2075,30 +2076,22 @@ export default function CaPortal() {
                       Auditor Quick Actions
                     </span>
                     <div className="flex items-center gap-2 flex-wrap text-xs">
-                      <button
+                      <LiquidButton variant="secondary"
                         onClick={() => setNewTaskModalOpen(true)}
-                        className="px-2.5 py-1.5 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-lg font-medium flex items-center gap-1.5 transition text-xs"
-                      >
-                        <Plus size={13} /> New Audit Task
-                      </button>
-                      <button
+                        
+                      > <Plus size={13} /> New Audit Task </LiquidButton>
+                      <LiquidButton variant="secondary"
                         onClick={() => setImportBankModalOpen(true)}
-                        className="px-2.5 py-1.5 bg-white hover:bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] rounded-lg font-medium flex items-center gap-1.5 transition text-xs"
-                      >
-                        <Scale size={13} /> Import Bank Statement
-                      </button>
-                      <button
+                        
+                      > <Scale size={13} /> Import Bank Statement </LiquidButton>
+                      <LiquidButton variant="secondary"
                         onClick={() => setFlagModalOpen(true)}
-                        className="px-2.5 py-1.5 bg-[var(--surface)] hover:bg-[var(--surface)] text-[var(--text-heading)] border border-[var(--ink)] rounded-lg font-medium flex items-center gap-1.5 transition text-xs"
-                      >
-                        <Flag size={13} /> Flag Discrepancy
-                      </button>
-                      <button
+                        
+                      > <Flag size={13} /> Flag Discrepancy </LiquidButton>
+                      <LiquidButton variant="secondary"
                         onClick={() => setNewQueryModalOpen(true)}
-                        className="px-2.5 py-1.5 bg-[var(--slate-50)] hover:bg-[var(--slate-50)] text-[var(--brand-green-hover)] border border-[var(--ink)]/30 rounded-lg font-medium flex items-center gap-1.5 transition text-xs"
-                      >
-                        <MessageSquare size={13} /> Raise Query to Client
-                      </button>
+                        
+                      > <MessageSquare size={13} /> Raise Query to Client </LiquidButton>
                     </div>
                   </div>
                 </div>
@@ -2141,12 +2134,10 @@ export default function CaPortal() {
                         <span className="font-semibold text-[var(--text-heading)] block">Period Closing Sign-Off</span>
                         <span className="text-[10px] text-[var(--text-secondary)]">Lock immutable ledger</span>
                       </div>
-                      <button
+                      <LiquidButton variant="primary"
                         onClick={() => setCloseModalOpen(true)}
-                        className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-[var(--ink)] text-white"
-                      >
-                        Freeze Period
-                      </button>
+                        
+                      > Freeze Period </LiquidButton>
                     </div>
                   </div>
                 </div>
@@ -3635,18 +3626,14 @@ export default function CaPortal() {
                             <td className="py-3 px-4 text-center">
                               {row.matchStatus !== "RECONCILED" && row.matchedTransaction && (
                                 <div className="flex items-center justify-center gap-1">
-                                  <button
+                                  <LiquidButton variant="primary"
                                     onClick={() => handleUpdateBankMatch(row.id, "CONFIRM")}
-                                    className="px-2 py-1 rounded-md bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-[10px] font-bold hover:bg-[var(--light-green-hover)] transition"
-                                  >
-                                    Confirm
-                                  </button>
-                                  <button
+                                    
+                                  > Confirm </LiquidButton>
+                                  <LiquidButton variant="danger"
                                     onClick={() => handleUpdateBankMatch(row.id, "REJECT")}
-                                    className="px-2 py-1 rounded-md bg-[var(--slate-50)] text-[var(--text-secondary)] text-[10px] font-bold hover:bg-[var(--slate-50)] transition"
-                                  >
-                                    Reject
-                                  </button>
+                                    
+                                  > Reject </LiquidButton>
                                 </div>
                               )}
                               {row.matchStatus === "RECONCILED" && (
@@ -4110,44 +4097,34 @@ export default function CaPortal() {
                                 )}
                                 <div className="flex-1 text-right">
                                   {col.id === "PENDING" && (
-                                    <button
+                                    <LiquidButton variant="secondary"
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
-                                      className="px-2 py-0.5 rounded bg-[var(--slate-50)] text-[var(--brand-green-hover)] font-bold text-[10px] hover:bg-[var(--slate-50)]"
-                                    >
-                                      Start →
-                                    </button>
+                                      className="rounded"
+                                    > Start → </LiquidButton>
                                   )}
                                   {col.id === "IN_PROGRESS" && (
-                                    <button
+                                    <LiquidButton variant="secondary"
                                       onClick={() => handleUpdateTaskStatus(task.id, "READY_FOR_APPROVAL")}
-                                      className="px-2 py-0.5 rounded bg-[var(--slate-50)] text-[var(--text-heading)] font-bold text-[10px] hover:bg-[var(--canvas)]"
-                                    >
-                                      Review →
-                                    </button>
+                                      className="rounded"
+                                    > Review → </LiquidButton>
                                   )}
                                   {col.id === "WAITING_FOR_CLIENT" && (
-                                    <button
+                                    <LiquidButton variant="secondary"
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
-                                      className="px-2 py-0.5 rounded bg-[var(--slate-50)] text-[var(--brand-green-hover)] font-bold text-[10px] hover:bg-[var(--slate-50)]"
-                                    >
-                                      Resume →
-                                    </button>
+                                      className="rounded"
+                                    > Resume → </LiquidButton>
                                   )}
                                   {col.id === "READY_FOR_APPROVAL" && (
-                                    <button
+                                    <LiquidButton variant="primary"
                                       onClick={() => handleUpdateTaskStatus(task.id, "COMPLETED")}
-                                      className="px-2 py-0.5 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-bold text-[10px] hover:bg-[var(--light-green-hover)]"
-                                    >
-                                      Approve ✓
-                                    </button>
+                                      className="rounded"
+                                    > Approve ✓ </LiquidButton>
                                   )}
                                   {col.id === "CORRECTION_REQUIRED" && (
-                                    <button
+                                    <LiquidButton variant="secondary"
                                       onClick={() => handleUpdateTaskStatus(task.id, "IN_PROGRESS")}
-                                      className="px-2 py-0.5 rounded bg-[var(--surface)] text-[var(--text-heading)] font-bold text-[10px] hover:bg-[var(--surface)]"
-                                    >
-                                      Re-verify →
-                                    </button>
+                                      className="rounded"
+                                    > Re-verify → </LiquidButton>
                                   )}
                                 </div>
                               </div>

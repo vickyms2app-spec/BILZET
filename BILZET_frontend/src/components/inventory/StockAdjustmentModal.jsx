@@ -13,6 +13,7 @@ import {
   TrendingUp,
   TrendingDown,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import { productsApi, inventoryApi } from "../../api";
 
 export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initialProductId }) {
@@ -330,21 +331,16 @@ export default function StockAdjustmentModal({ isOpen, onClose, onSuccess, initi
 
           {/* Footer Actions */}
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--border)]">
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-[var(--border)] rounded-[var(--radius-control)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition"
-            >
-              Cancel
-            </button>
-            <button
+              
+            > Cancel </LiquidButton>
+            <LiquidButton variant="primary"
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] text-xs font-semibold disabled:opacity-50 transition flex items-center gap-1.5"
-            >
-              <Boxes className="w-4 h-4" />
-              <span>{submitting ? "Updating…" : "Apply Adjustment"}</span>
-            </button>
+              className="disabled:opacity-50"
+            > <Boxes className="w-4 h-4" /> <span>{submitting ? "Updating…" : "Apply Adjustment"}</span> </LiquidButton>
           </div>
         </form>
       </div>

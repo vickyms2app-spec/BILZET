@@ -8,6 +8,7 @@ import {
   customersApi,
   productsApi,
 } from "../api";
+import LiquidButton from "../components/ui/LiquidButton";
 import {
   BarChart3,
   TrendingUp,
@@ -842,14 +843,11 @@ export default function Reports() {
         {/* Breadcrumb if inside category drill-down */}
         {activeCategory && (
           <div className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={handleBackToHub}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] font-bold transition cursor-pointer"
-            >
-              <ArrowLeft size={13} />
-              <span>Back to Report Categories</span>
-            </button>
+              
+            > <ArrowLeft size={13} /> <span>Back to Report Categories</span> </LiquidButton>
             <span>/</span>
             <span className="font-bold text-[var(--ink)]">{currentCategoryObj?.name}</span>
             {activeSubReport && (
@@ -1112,17 +1110,15 @@ export default function Reports() {
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {cat.subReports.map((sub) => (
-                          <button
+                          <LiquidButton variant="secondary"
                             key={sub.id}
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               handleOpenCategory(cat.id, sub.id);
                             }}
-                            className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white hover:bg-[var(--light-green)] border border-[var(--light-green-border)] hover:text-[var(--brand-green-text)] text-[var(--text-secondary)] border border-[var(--border)] transition cursor-pointer"
-                          >
-                            {sub.name}
-                          </button>
+                            className="hover:text-[var(--brand-green-text)]"
+                          > {sub.name} </LiquidButton>
                         ))}
                       </div>
                     </div>

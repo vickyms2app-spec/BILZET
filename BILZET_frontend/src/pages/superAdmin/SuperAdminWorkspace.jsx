@@ -29,6 +29,7 @@ import {
   Eye,
   X,
 } from "lucide-react";
+import LiquidButton from "../../components/ui/LiquidButton";
 import { superAdminApi, supportApi, notificationApi } from "../../api";
 import { apiError } from "../../api/http";
 import Admin from "../Admin";
@@ -362,15 +363,12 @@ export default function SuperAdminWorkspace() {
             BILZET Super Admin Platform Control · Real PostgreSQL Data
           </p>
         </div>
-        <button
+        <LiquidButton variant="secondary"
           type="button"
           onClick={loadModuleData}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--canvas)] text-xs font-semibold text-[var(--text-heading)] cursor-pointer"
-        >
-          <RefreshCw size={13} className={loading ? "animate-spin" : ""} />
-          <span>Refresh</span>
-        </button>
+          
+        > <RefreshCw size={13} className={loading ? "animate-spin" : ""} /> <span>Refresh</span> </LiquidButton>
       </div>
 
       {error && (
@@ -455,8 +453,8 @@ export default function SuperAdminWorkspace() {
                       <p className="text-[11px] text-[var(--text-secondary)]">{item.sub}</p>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <button type="button" disabled={busyId === item.id} onClick={() => reviewApplication(item.kind, item.id, "APPROVED")} className="px-2 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold cursor-pointer">Approve</button>
-                      <button type="button" disabled={busyId === item.id} onClick={() => reviewApplication(item.kind, item.id, "REJECTED")} className="px-2 py-1 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] font-semibold cursor-pointer">Reject</button>
+                      <LiquidButton variant="primary" type="button" disabled={busyId === item.id} onClick={() => reviewApplication(item.kind, item.id, "APPROVED")} className="rounded">Approve</LiquidButton>
+                      <LiquidButton variant="danger" type="button" disabled={busyId === item.id} onClick={() => reviewApplication(item.kind, item.id, "REJECTED")} className="rounded text-[#DC2626]">Reject</LiquidButton>
                     </div>
                   </div>
                 ))}
@@ -547,12 +545,8 @@ export default function SuperAdminWorkspace() {
                       <button type="button" onClick={() => setSelectedUser(u)} className="px-2 py-1 rounded border border-[var(--border)] font-semibold cursor-pointer"><Eye size={12} /></button>
                       {u.role !== "SUPER_ADMIN" && (
                         <>
-                          <button type="button" disabled={busyId === u.id} onClick={() => toggleUserStatus(u)} className="px-2 py-1 rounded border border-[var(--border)] font-semibold cursor-pointer">
-                            {u.isActive ? "Suspend" : "Reactivate"}
-                          </button>
-                          <button type="button" disabled={busyId === u.id} onClick={() => changeUserRole(u)} className="px-2 py-1 rounded border border-[var(--border)] font-semibold cursor-pointer">
-                            Set Role
-                          </button>
+                          <LiquidButton variant="secondary" type="button" disabled={busyId === u.id} onClick={() => toggleUserStatus(u)} className="rounded"> {u.isActive ? "Suspend" : "Reactivate"} </LiquidButton>
+                          <LiquidButton variant="secondary" type="button" disabled={busyId === u.id} onClick={() => changeUserRole(u)} className="rounded"> Set Role </LiquidButton>
                         </>
                       )}
                     </td>
@@ -596,10 +590,8 @@ export default function SuperAdminWorkspace() {
                     <td className="py-2 pr-3">{b.subscription?.planTier || "FREE"}</td>
                     <td className="py-2 pr-3"><StatusBadge status={b.accountStatus} /></td>
                     <td className="py-2 flex gap-1.5">
-                      <button type="button" onClick={() => setSelectedBusiness(b)} className="px-2 py-1 rounded border border-[var(--border)] font-semibold cursor-pointer">Details</button>
-                      <button type="button" disabled={busyId === b.id} onClick={() => toggleBusinessStatus(b)} className="px-2 py-1 rounded border border-[var(--border)] font-semibold cursor-pointer">
-                        {b.accountStatus === "ACTIVE" ? "Suspend" : "Reactivate"}
-                      </button>
+                      <LiquidButton variant="secondary" type="button" onClick={() => setSelectedBusiness(b)} className="rounded">Details</LiquidButton>
+                      <LiquidButton variant="secondary" type="button" disabled={busyId === b.id} onClick={() => toggleBusinessStatus(b)} className="rounded"> {b.accountStatus === "ACTIVE" ? "Suspend" : "Reactivate"} </LiquidButton>
                     </td>
                   </tr>
                 ))}
@@ -645,9 +637,9 @@ export default function SuperAdminWorkspace() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <StatusBadge status={a.status} />
-                    {a.status !== "APPROVED" && <button type="button" disabled={busyId === a.id} onClick={() => reviewApplication("business", a.id, "APPROVED")} className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold cursor-pointer">Approve</button>}
-                    {a.status !== "REJECTED" && <button type="button" disabled={busyId === a.id} onClick={() => reviewApplication("business", a.id, "REJECTED")} className="px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] font-semibold cursor-pointer">Reject</button>}
-                    {a.status === "PENDING" && <button type="button" disabled={busyId === a.id} onClick={() => reviewApplication("business", a.id, "ADDITIONAL_INFORMATION_REQUIRED")} className="px-2.5 py-1 rounded bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] font-semibold cursor-pointer">Request Info</button>}
+                    {a.status !== "APPROVED" && <LiquidButton variant="primary" type="button" disabled={busyId === a.id} onClick={() => reviewApplication("business", a.id, "APPROVED")} className="rounded">Approve</LiquidButton>}
+                    {a.status !== "REJECTED" && <LiquidButton variant="danger" type="button" disabled={busyId === a.id} onClick={() => reviewApplication("business", a.id, "REJECTED")} className="rounded text-[#DC2626]">Reject</LiquidButton>}
+                    {a.status === "PENDING" && <LiquidButton variant="secondary" type="button" disabled={busyId === a.id} onClick={() => reviewApplication("business", a.id, "ADDITIONAL_INFORMATION_REQUIRED")} className="rounded text-[#B45309]">Request Info</LiquidButton>}
                   </div>
                 </div>
               ))}
@@ -665,9 +657,9 @@ export default function SuperAdminWorkspace() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <StatusBadge status={d.status} />
-                    {d.status !== "APPROVED" && <button type="button" disabled={busyId === d.id} onClick={() => reviewApplication("dealer", d.id, "APPROVED")} className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold cursor-pointer">Approve</button>}
-                    {d.status !== "REJECTED" && <button type="button" disabled={busyId === d.id} onClick={() => reviewApplication("dealer", d.id, "REJECTED")} className="px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] font-semibold cursor-pointer">Reject</button>}
-                    {d.status === "PENDING" && <button type="button" disabled={busyId === d.id} onClick={() => reviewApplication("dealer", d.id, "ADDITIONAL_INFORMATION_REQUIRED")} className="px-2.5 py-1 rounded bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] font-semibold cursor-pointer">Request Info</button>}
+                    {d.status !== "APPROVED" && <LiquidButton variant="primary" type="button" disabled={busyId === d.id} onClick={() => reviewApplication("dealer", d.id, "APPROVED")} className="rounded">Approve</LiquidButton>}
+                    {d.status !== "REJECTED" && <LiquidButton variant="danger" type="button" disabled={busyId === d.id} onClick={() => reviewApplication("dealer", d.id, "REJECTED")} className="rounded text-[#DC2626]">Reject</LiquidButton>}
+                    {d.status === "PENDING" && <LiquidButton variant="secondary" type="button" disabled={busyId === d.id} onClick={() => reviewApplication("dealer", d.id, "ADDITIONAL_INFORMATION_REQUIRED")} className="rounded text-[#B45309]">Request Info</LiquidButton>}
                   </div>
                 </div>
               ))}
@@ -685,9 +677,9 @@ export default function SuperAdminWorkspace() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <StatusBadge status={c.status} />
-                    {c.status !== "APPROVED" && <button type="button" disabled={busyId === c.id} onClick={() => reviewApplication("ca", c.id, "APPROVED")} className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold cursor-pointer">Approve</button>}
-                    {c.status !== "REJECTED" && <button type="button" disabled={busyId === c.id} onClick={() => reviewApplication("ca", c.id, "REJECTED")} className="px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] font-semibold cursor-pointer">Reject</button>}
-                    {c.status === "PENDING" && <button type="button" disabled={busyId === c.id} onClick={() => reviewApplication("ca", c.id, "ADDITIONAL_INFORMATION_REQUIRED")} className="px-2.5 py-1 rounded bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] font-semibold cursor-pointer">Request Info</button>}
+                    {c.status !== "APPROVED" && <LiquidButton variant="primary" type="button" disabled={busyId === c.id} onClick={() => reviewApplication("ca", c.id, "APPROVED")} className="rounded">Approve</LiquidButton>}
+                    {c.status !== "REJECTED" && <LiquidButton variant="danger" type="button" disabled={busyId === c.id} onClick={() => reviewApplication("ca", c.id, "REJECTED")} className="rounded text-[#DC2626]">Reject</LiquidButton>}
+                    {c.status === "PENDING" && <LiquidButton variant="secondary" type="button" disabled={busyId === c.id} onClick={() => reviewApplication("ca", c.id, "ADDITIONAL_INFORMATION_REQUIRED")} className="rounded text-[#B45309]">Request Info</LiquidButton>}
                   </div>
                 </div>
               ))}
@@ -769,7 +761,7 @@ export default function SuperAdminWorkspace() {
               </div>
               <div className="flex items-center gap-1.5">
                 <StatusBadge status={c.status} />
-                {c.status === "PENDING" && <button type="button" disabled={busyId === c.id} onClick={() => handleCommissionAction(c.id, "APPROVED")} className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold cursor-pointer">Approve</button>}
+                {c.status === "PENDING" && <LiquidButton variant="primary" type="button" disabled={busyId === c.id} onClick={() => handleCommissionAction(c.id, "APPROVED")} className="rounded">Approve</LiquidButton>}
               </div>
             </div>
           ))}
@@ -790,8 +782,8 @@ export default function SuperAdminWorkspace() {
                 <StatusBadge status={p.status} />
                 {p.status === "PENDING" && (
                   <>
-                    <button type="button" disabled={busyId === p.id} onClick={() => handlePayoutAction(p.id, "PAID")} className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold cursor-pointer">Mark Paid</button>
-                    <button type="button" disabled={busyId === p.id} onClick={() => handlePayoutAction(p.id, "REJECTED")} className="px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] font-semibold cursor-pointer">Reject</button>
+                    <LiquidButton variant="secondary" type="button" disabled={busyId === p.id} onClick={() => handlePayoutAction(p.id, "PAID")} className="rounded">Mark Paid</LiquidButton>
+                    <LiquidButton variant="danger" type="button" disabled={busyId === p.id} onClick={() => handlePayoutAction(p.id, "REJECTED")} className="rounded text-[#DC2626]">Reject</LiquidButton>
                   </>
                 )}
               </div>
@@ -839,8 +831,8 @@ export default function SuperAdminWorkspace() {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <StatusBadge status={t.status} />
-                  <button type="button" disabled={busyId === t.id} onClick={() => handleTicketReply(t.id)} className="px-2.5 py-1 rounded border border-[var(--border)] font-semibold cursor-pointer">Reply</button>
-                  {t.status !== "RESOLVED" && <button type="button" disabled={busyId === t.id} onClick={() => handleTicketStatus(t.id, "RESOLVED")} className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold cursor-pointer">Resolve</button>}
+                  <LiquidButton variant="secondary" type="button" disabled={busyId === t.id} onClick={() => handleTicketReply(t.id)} className="rounded">Reply</LiquidButton>
+                  {t.status !== "RESOLVED" && <LiquidButton variant="secondary" type="button" disabled={busyId === t.id} onClick={() => handleTicketStatus(t.id, "RESOLVED")} className="rounded">Resolve</LiquidButton>}
                 </div>
               </div>
             ))}

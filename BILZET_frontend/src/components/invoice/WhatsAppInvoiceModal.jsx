@@ -11,6 +11,7 @@ import {
   X,
   Smartphone,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import { whatsappApi } from "../../api";
 
 const STATUS_META = {
@@ -345,15 +346,12 @@ export default function WhatsAppInvoiceModal({
                       Connect your business WhatsApp account to send invoices directly to your customers.
                     </p>
                   </div>
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={handleConnect}
                     disabled={connecting}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
-                  >
-                    {connecting ? <Loader2 size={14} className="animate-spin" /> : <MessageCircle size={14} />}
-                    <span>{connecting ? "Initializing..." : "Connect WhatsApp"}</span>
-                  </button>
+                    
+                  > {connecting ? <Loader2 size={14} className="animate-spin" /> : <MessageCircle size={14} />} <span>{connecting ? "Initializing..." : "Connect WhatsApp"}</span> </LiquidButton>
                 </div>
               ) : (
                 <div className="p-5 rounded-[var(--radius-panel)] bg-[#EAF7F0] border border-[#F7F8F7] flex flex-col items-center text-center space-y-3">
@@ -384,15 +382,12 @@ export default function WhatsAppInvoiceModal({
                     </p>
                   )}
 
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={handleRefreshQr}
                     disabled={refreshingQr}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-[var(--border)] hover:bg-[var(--canvas)] text-xs font-semibold text-[var(--text-secondary)] transition cursor-pointer disabled:opacity-50"
-                  >
-                    <RefreshCw size={13} className={refreshingQr ? "animate-spin" : ""} />
-                    <span>{refreshingQr ? "Refreshing..." : "Regenerate QR"}</span>
-                  </button>
+                    
+                  > <RefreshCw size={13} className={refreshingQr ? "animate-spin" : ""} /> <span>{refreshingQr ? "Refreshing..." : "Regenerate QR"}</span> </LiquidButton>
                 </div>
               )}
             </div>
@@ -410,23 +405,18 @@ export default function WhatsAppInvoiceModal({
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={handleRefreshQr}
                     disabled={refreshingQr || disconnecting}
-                    className="px-2.5 py-1 rounded-lg bg-white border border-[var(--border)] text-[11px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                  >
-                    Reconnect
-                  </button>
-                  <button
+                    
+                  > Reconnect </LiquidButton>
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={handleDisconnect}
                     disabled={disconnecting}
-                    className="px-2.5 py-1 rounded-lg bg-white border border-[var(--brand-green)] text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer inline-flex items-center gap-1"
-                  >
-                    <Unplug size={11} />
-                    <span>{disconnecting ? "Disconnecting..." : "Disconnect"}</span>
-                  </button>
+                    
+                  > <Unplug size={11} /> <span>{disconnecting ? "Disconnecting..." : "Disconnect"}</span> </LiquidButton>
                 </div>
               </div>
 
@@ -496,21 +486,16 @@ export default function WhatsAppInvoiceModal({
               )}
 
               <div className="flex items-center justify-end gap-2 pt-1">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                >
-                  Close
-                </button>
-                <button
+                  
+                > Close </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={sending}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60"
-                >
-                  {sending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
-                  <span>{sending ? "Sending PDF..." : "Send Invoice"}</span>
-                </button>
+                  
+                > {sending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />} <span>{sending ? "Sending PDF..." : "Send Invoice"}</span> </LiquidButton>
               </div>
 
               {/* Invoice-level Message History */}
@@ -553,14 +538,12 @@ export default function WhatsAppInvoiceModal({
                               {m.messageStatus === "SENT" ? "Sent" : m.messageStatus}
                             </span>
                             {m.messageStatus === "FAILED" && (
-                              <button
+                              <LiquidButton variant="secondary"
                                 type="button"
                                 onClick={() => handleRetryMessage(m)}
                                 disabled={retryingId === m.id}
-                                className="px-2 py-0.5 rounded-md bg-white border border-[var(--border)] text-[10px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] cursor-pointer"
-                              >
-                                {retryingId === m.id ? "Retrying..." : "Retry"}
-                              </button>
+                                
+                              > {retryingId === m.id ? "Retrying..." : "Retry"} </LiquidButton>
                             )}
                           </div>
                         </div>

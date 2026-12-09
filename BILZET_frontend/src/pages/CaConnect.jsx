@@ -32,6 +32,7 @@ import {
   Square,
   ChevronDown,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { caConnectApi, caInvitationApi, subscriptionApi } from "../api";
 import { useAuth } from "../store/auth";
 import { useStore } from "../store/storeContext";
@@ -766,14 +767,11 @@ export default function CaConnect() {
               Connected CAs receive instant, authorized access to audit ledgers, GSTR filing packs, and discrepancy workflows.
             </p>
           </div>
-          <button
+          <LiquidButton variant="primary"
             type="button"
             onClick={() => navigate("/ca-portal/dashboard")}
-            className="px-6 py-3 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[#E7EAE8] text-white font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 shrink-0"
-          >
-            <span>Preview CA Workspace</span>
-            <ArrowRight size={14} />
-          </button>
+            className="shrink-0"
+          > <span>Preview CA Workspace</span> <ArrowRight size={14} /> </LiquidButton>
         </div>
 
         {/* Pillar links */}
@@ -786,13 +784,11 @@ export default function CaConnect() {
             { label: "Bank Reconciliation", path: "/ca-portal/reconciliation" },
             { label: "Audit Workpapers", path: "/ca-portal/reports" },
           ].map((item, idx) => (
-            <button
+            <LiquidButton variant="secondary"
               key={idx}
               onClick={() => navigate(item.path)}
-              className="p-2.5 rounded-[var(--radius-control)] bg-white/5 hover:bg-white/10 text-[var(--on-ink-muted)] hover:text-white font-semibold text-center border border-white/10 transition"
-            >
-              {item.label} →
-            </button>
+              className="hover:text-white text-center"
+            > {item.label} → </LiquidButton>
           ))}
         </div>
       </div>

@@ -13,6 +13,7 @@ import {
   Pie,
   Cell,
 } from "recharts";
+import LiquidButton from "../components/ui/LiquidButton";
 import {
   RefreshCw,
   UserPlus,
@@ -670,13 +671,11 @@ export default function Dashboard() {
                   className="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--paper)] border border-[var(--border)] text-xs font-medium text-[var(--ink)] focus:outline-none focus:border-[var(--ink)]"
                 />
               </div>
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={() => refreshAllData(true)}
-                className="px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-semibold transition-colors cursor-pointer"
-              >
-                Apply Range
-              </button>
+                
+              > Apply Range </LiquidButton>
             </div>
           )}
         </div>
@@ -1022,14 +1021,11 @@ export default function Dashboard() {
           </div>
 
           <div className="pt-3 border-t border-[var(--border)]">
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => nav("/invoices")}
-              className="w-full py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] text-xs font-medium border border-[var(--border)] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-            >
-              <span>View All Transactions &amp; Invoices</span>
-              <ArrowRight size={13} />
-            </button>
+              className="w-full"
+            > <span>View All Transactions &amp; Invoices</span> <ArrowRight size={13} /> </LiquidButton>
           </div>
         </div>
       </section>
@@ -1038,54 +1034,35 @@ export default function Dashboard() {
           4. QUICK ACTIONS BAR
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <section className="flex flex-wrap items-center gap-2.5 p-3 sm:p-4 rounded-[var(--radius-panel)] bg-[var(--paper)] border border-[var(--border)]">
-        <button
+        <LiquidButton variant="secondary"
           type="button"
           onClick={() => nav("/ca-connect")}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
-        >
-          <BriefcaseIcon />
-          <span>CA Collaboration</span>
-          <ArrowRight size={13} className="text-[var(--text-secondary)]" />
-        </button>
+          
+        > <BriefcaseIcon /> <span>CA Collaboration</span> <ArrowRight size={13} className="text-[var(--text-secondary)]" /> </LiquidButton>
 
-        <button
+        <LiquidButton variant="primary"
           type="button"
           onClick={() => setShowAddExpenseModal(true)}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
-        >
-          <Wallet size={15} />
-          <span>Add Expense</span>
-        </button>
+          
+        > <Wallet size={15} /> <span>Add Expense</span> </LiquidButton>
 
-        <button
+        <LiquidButton variant="primary"
           type="button"
           onClick={() => setShowAddCustomerModal(true)}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
-        >
-          <UserPlus size={15} />
-          <span>Add Customer</span>
-        </button>
+          
+        > <UserPlus size={15} /> <span>Add Customer</span> </LiquidButton>
 
-        <button
+        <LiquidButton variant="primary"
           type="button"
           onClick={() => setShowAddProductModal(true)}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] font-medium text-xs transition-colors cursor-pointer"
-        >
-          <PackagePlus size={15} />
-          <span>Add Product</span>
-        </button>
+          
+        > <PackagePlus size={15} /> <span>Add Product</span> </LiquidButton>
 
-        <button
+        <LiquidButton variant="primary"
           type="button"
           onClick={() => nav("/billing")}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-xs sm:text-sm transition-colors cursor-pointer sm:ml-auto"
-        >
-          <Plus size={16} strokeWidth={2.2} />
-          <span>Create Invoice</span>
-          <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-mono font-semibold text-[var(--paper)]">
-            F2
-          </kbd>
-        </button>
+          className="sm:text-sm sm:ml-auto"
+        > <Plus size={16} strokeWidth={2.2} /> <span>Create Invoice</span> <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-mono font-semibold text-[var(--paper)]"> F2 </kbd> </LiquidButton>
       </section>
 
       {/* 4. GST CONTROL ROOM & COMPLIANCE CENTER */}
@@ -1148,14 +1125,11 @@ export default function Dashboard() {
                   </button>
                 </div>
 
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => nav("/gst")}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--canvas)] text-[var(--ink)] font-bold text-xs transition cursor-pointer border border-[var(--border)]"
-                >
-                  <FileSpreadsheet size={14} />
-                  <span>GSTR Reports Suite</span>
-                </button>
+                  
+                > <FileSpreadsheet size={14} /> <span>GSTR Reports Suite</span> </LiquidButton>
               </div>
             </div>
 
@@ -1280,13 +1254,11 @@ export default function Dashboard() {
                             {disc.vendor || disc.customerName || "Invoice"} • <span className="text-[var(--ink)] font-medium">{disc.amount || disc.severity || "Review"}</span>
                           </p>
                         </div>
-                        <button
+                        <LiquidButton variant="primary"
                           type="button"
                           onClick={() => setSelectedDiscrepancy(disc)}
-                          className="shrink-0 px-3 py-1.5 rounded-full bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-black text-[var(--brand-green-text)] font-semibold text-[11px] transition cursor-pointer"
-                        >
-                          Review
-                        </button>
+                          className="shrink-0"
+                        > Review </LiquidButton>
                       </div>
                     ))
                   )}
@@ -1312,14 +1284,11 @@ export default function Dashboard() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => nav("/invoices")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--canvas)] text-[var(--ink)] font-semibold text-xs border border-[var(--border)] transition cursor-pointer"
-            >
-              <span>View All Invoices</span>
-              <ArrowRight size={13} />
-            </button>
+              
+            > <span>View All Invoices</span> <ArrowRight size={13} /> </LiquidButton>
           </div>
         </div>
 
@@ -1559,22 +1528,17 @@ export default function Dashboard() {
             </div>
 
             <div className="flex items-center gap-2">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => nav("/ca-connect")}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-xs transition-colors cursor-pointer"
-              >
-                <span>Open CA Workspace</span>
-                <ArrowRight size={13} />
-              </button>
-              <button
+                className="flex-1"
+              > <span>Open CA Workspace</span> <ArrowRight size={13} /> </LiquidButton>
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => nav("/ca-portal")}
-                className="inline-flex items-center justify-center px-4 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-[var(--ink)] font-medium text-xs border border-[var(--border)] transition-colors cursor-pointer"
+                
                 title="Auditor Portal View"
-              >
-                Auditor Portal
-              </button>
+              > Auditor Portal </LiquidButton>
             </div>
           </div>
         </div>
@@ -1628,13 +1592,11 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={() => nav("/expenses")}
-            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer"
-          >
-            Manage All Expenses →
-          </button>
+            className="w-full"
+          > Manage All Expenses → </LiquidButton>
         </div>
 
         {/* Inventory & Warehouse Distribution (Col 6) */}
@@ -1681,13 +1643,11 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={() => nav("/warehouses")}
-            className="w-full py-2.5 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer"
-          >
-            Warehouse Stock Movements →
-          </button>
+            className="w-full"
+          > Warehouse Stock Movements → </LiquidButton>
         </div>
       </section>
 
@@ -1702,20 +1662,16 @@ export default function Dashboard() {
         maxWidth="max-w-md"
         footer={
           <>
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => setShowAddCustomerModal(false)}
-              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
+              
+            > Cancel </LiquidButton>
+            <LiquidButton variant="primary"
               type="button"
               onClick={handleCreateCustomer}
-              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-black text-[var(--brand-green-text)] font-bold text-xs transition cursor-pointer"
-            >
-              Save Customer
-            </button>
+              
+            > Save Customer </LiquidButton>
           </>
         }
       >
@@ -1777,20 +1733,16 @@ export default function Dashboard() {
         maxWidth="max-w-lg"
         footer={
           <>
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => setShowAddProductModal(false)}
-              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
+              
+            > Cancel </LiquidButton>
+            <LiquidButton variant="primary"
               type="button"
               onClick={handleCreateProduct}
-              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-black text-[var(--brand-green-text)] font-bold text-xs transition cursor-pointer"
-            >
-              Save Product
-            </button>
+              
+            > Save Product </LiquidButton>
           </>
         }
       >
@@ -1928,20 +1880,16 @@ export default function Dashboard() {
         maxWidth="max-w-md"
         footer={
           <>
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => setShowAddExpenseModal(false)}
-              className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
+              
+            > Cancel </LiquidButton>
+            <LiquidButton variant="primary"
               type="button"
               onClick={handleCreateExpense}
-              className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-black text-[var(--brand-green-text)] font-bold text-xs transition cursor-pointer"
-            >
-              Save Expense
-            </button>
+              
+            > Save Expense </LiquidButton>
           </>
         }
       >
@@ -2026,21 +1974,17 @@ export default function Dashboard() {
           maxWidth="max-w-md"
           footer={
             <>
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => setSelectedDiscrepancy(null)}
-                className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
-              >
-                Close
-              </button>
-              <button
+                
+              > Close </LiquidButton>
+              <LiquidButton variant="primary"
                 type="button"
                 disabled={resolvingDiscrepancy}
                 onClick={() => handleResolveDiscrepancy(selectedDiscrepancy)}
-                className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-black text-[var(--ink)] font-bold text-xs transition cursor-pointer disabled:opacity-50"
-              >
-                {resolvingDiscrepancy ? "Resolving..." : "Accept CA Adjustment"}
-              </button>
+                
+              > {resolvingDiscrepancy ? "Resolving..." : "Accept CA Adjustment"} </LiquidButton>
             </>
           }
         >

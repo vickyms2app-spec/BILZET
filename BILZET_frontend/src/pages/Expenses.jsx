@@ -19,6 +19,7 @@ import {
   Building2,
   ChevronDown,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { expensesApi, settingsApi } from "../api";
 import { useAuth } from "../store/auth";
 import { apiError } from "../api/http";
@@ -398,20 +399,13 @@ export default function Expenses() {
           </button>
 
           {/* Export PDF Button */}
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={handleExportPdf}
             disabled={exportingPdf || loading || filteredExpenses.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--text-heading)] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            
             title="Download PDF report of current expenses"
-          >
-            {exportingPdf ? (
-              <Loader2 size={13} className="animate-spin text-[var(--text-heading)]" />
-            ) : (
-              <Download size={13} className="text-[var(--text-secondary)]" />
-            )}
-            <span>Export PDF</span>
-          </button>
+          > {exportingPdf ? ( <Loader2 size={13} className="animate-spin text-[var(--text-heading)]" /> ) : ( <Download size={13} className="text-[var(--text-secondary)]" /> )} <span>Export PDF</span> </LiquidButton>
 
           {/* Print Button (Optional Print Support) */}
           <button
@@ -426,14 +420,11 @@ export default function Expenses() {
 
           {/* + Add Expense Button */}
           {canManage && (
-            <button
+            <LiquidButton variant="primary"
               type="button"
               onClick={handleOpenAddModal}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-bold text-xs transition cursor-pointer"
-            >
-              <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" />
-              <span>Add Expense</span>
-            </button>
+              
+            > <Plus size={14} strokeWidth={2.5} className="" /> <span>Add Expense</span> </LiquidButton>
           )}
         </div>
       </div>
@@ -554,14 +545,11 @@ export default function Expenses() {
 
             {/* Clear Filter Action */}
             {hasActiveFilters && (
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-full transition cursor-pointer"
-              >
-                <X size={12} />
-                <span>Clear</span>
-              </button>
+                
+              > <X size={12} /> <span>Clear</span> </LiquidButton>
             )}
           </div>
 
@@ -587,22 +575,17 @@ export default function Expenses() {
                 : "Record operational costs, utility bills, or rent to track store expenditure."}
             </p>
             {hasActiveFilters ? (
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={clearFilters}
-                className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#F7F8F7] bg-white hover:bg-[#EAF7F0] text-xs font-medium text-[#16A36A] transition cursor-pointer"
-              >
-                <span>Clear active filters</span>
-              </button>
+                className="mt-3.5 text-[#16A36A]"
+              > <span>Clear active filters</span> </LiquidButton>
             ) : canManage ? (
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={handleOpenAddModal}
-                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer"
-              >
-                <Plus size={13} />
-                <span>Record First Expense</span>
-              </button>
+                className="mt-3.5"
+              > <Plus size={13} /> <span>Record First Expense</span> </LiquidButton>
             ) : null}
           </div>
         ) : (
@@ -885,28 +868,17 @@ export default function Expenses() {
 
               {/* Action Buttons */}
               <div className="pt-3 border-t border-[var(--border)] flex items-center justify-end gap-2.5">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   disabled={submitting}
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] hover:bg-[var(--canvas)] font-semibold text-xs transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] font-bold text-xs transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 size={13} className="animate-spin text-[var(--text-heading)]" />
-                      <span>Saving…</span>
-                    </>
-                  ) : (
-                    <span>{editingExpense ? "Update Expense" : "Create Expense"}</span>
-                  )}
-                </button>
+                  className="disabled:opacity-50 disabled:cursor-not-allowed"
+                > {submitting ? ( <> <Loader2 size={13} className="animate-spin " /> <span>Saving…</span> </> ) : ( <span>{editingExpense ? "Update Expense" : "Create Expense"}</span> )} </LiquidButton>
               </div>
             </form>
           </div>
@@ -940,29 +912,18 @@ export default function Expenses() {
             </div>
 
             <div className="flex items-center justify-end gap-2.5 pt-2">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 disabled={deleting}
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] text-[var(--text-heading)] hover:bg-[var(--canvas)] text-xs font-semibold transition cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
+                
+              > Cancel </LiquidButton>
+              <LiquidButton variant="danger"
                 type="button"
                 disabled={deleting}
                 onClick={handleConfirmDelete}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[var(--radius-control)] bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold transition cursor-pointer disabled:opacity-50"
-              >
-                {deleting ? (
-                  <>
-                    <Loader2 size={13} className="animate-spin" />
-                    <span>Deleting…</span>
-                  </>
-                ) : (
-                  <span>Delete</span>
-                )}
-              </button>
+                
+              > {deleting ? ( <> <Loader2 size={13} className="animate-spin" /> <span>Deleting…</span> </> ) : ( <span>Delete</span> )} </LiquidButton>
             </div>
           </div>
         </div>

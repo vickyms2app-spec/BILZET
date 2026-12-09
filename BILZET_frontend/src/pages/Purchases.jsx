@@ -27,6 +27,7 @@ import {
   Check,
   Download,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { useLocation, useNavigate } from "react-router-dom";
 import { purchasesApi, suppliersApi, productsApi } from "../api";
 import Modal from "../components/common/Modal";
@@ -695,14 +696,11 @@ export default function Purchases({ defaultTab = "invoices" }) {
           </div>
         </div>
 
-        <button
+        <LiquidButton variant="primary"
           type="button"
           onClick={pageMeta.onAction}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-[13.5px] font-medium bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] transition cursor-pointer self-start sm:self-auto"
-        >
-          <Plus size={15} strokeWidth={2.5} className="text-[var(--text-heading)]" />
-          <span>{pageMeta.actionLabel}</span>
-        </button>
+          className="text-[13.5px] self-start sm:self-auto"
+        > <Plus size={15} strokeWidth={2.5} className="" /> <span>{pageMeta.actionLabel}</span> </LiquidButton>
       </div>
 
       {/* Notifications */}
@@ -765,30 +763,21 @@ export default function Purchases({ defaultTab = "invoices" }) {
         {/* Export & Action Buttons */}
         <div className="flex items-center gap-2 self-end md:self-center">
           {activeTab === "invoices" && (
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={handleExportInvoices}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer"
+              className="text-[13.5px]"
               title="Export filtered invoices as CSV"
-            >
-              <Download size={14} className="text-[var(--text-secondary)]" />
-              <span>Export CSV</span>
-            </button>
+            > <Download size={14} className="text-[var(--text-secondary)]" /> <span>Export CSV</span> </LiquidButton>
           )}
 
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={loadData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-[13.5px] font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer"
+            className="text-[13.5px]"
             title="Refresh records"
-          >
-            <RefreshCw
-              size={14}
-              className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"}
-            />
-            <span>Refresh</span>
-          </button>
+          > <RefreshCw size={14} className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} /> <span>Refresh</span> </LiquidButton>
         </div>
       </div>
 
@@ -918,15 +907,12 @@ export default function Purchases({ defaultTab = "invoices" }) {
 
                         {/* Action: View Button */}
                         <td className="py-3 px-4 text-center">
-                          <button
+                          <LiquidButton variant="secondary"
                             type="button"
                             onClick={() => setSelectedInvoice(inv)}
-                            className="inline-flex items-center gap-1 px-3 py-1 text-[13.5px] font-semibold rounded-lg text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
+                            className="text-[13.5px]"
                             title="View Invoice Details"
-                          >
-                            <span>View</span>
-                            <span aria-hidden="true">&rarr;</span>
-                          </button>
+                          > <span>View</span> <span aria-hidden="true">&rarr;</span> </LiquidButton>
                         </td>
                       </tr>
                     );
@@ -956,27 +942,23 @@ export default function Purchases({ defaultTab = "invoices" }) {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="px-3 py-1.5 text-[12.5px] font-medium border border-[#F7F8F7] rounded-lg bg-white text-[#16A36A] hover:bg-[#EAF7F0] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
-                >
-                  Previous
-                </button>
+                  className="text-[12.5px] text-[#16A36A]"
+                > Previous </LiquidButton>
 
                 <span className="px-2.5 py-1 text-[12.5px] font-medium text-[#16A36A]">
                   {currentPage} / {totalPages}
                 </span>
 
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1.5 text-[12.5px] font-medium border border-[#F7F8F7] rounded-lg bg-white text-[#16A36A] hover:bg-[#EAF7F0] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
-                >
-                  Next
-                </button>
+                  className="text-[12.5px] text-[#16A36A]"
+                > Next </LiquidButton>
               </div>
             </div>
           )}
@@ -1060,14 +1042,11 @@ export default function Purchases({ defaultTab = "invoices" }) {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-center">
-                        <button
+                        <LiquidButton variant="primary"
                           onClick={() => handleConvertPO(po)}
-                          className="px-2.5 py-1 text-xs font-semibold rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--brand-green-hover)] border border-[var(--ink)]/30 hover:bg-[#F7F8F7] transition inline-flex items-center gap-1 cursor-pointer"
+                          
                           title="Convert to Purchase Invoice"
-                        >
-                          <span>Convert to Bill</span>
-                          <ArrowRight size={12} />
-                        </button>
+                        > <span>Convert to Bill</span> <ArrowRight size={12} /> </LiquidButton>
                       </td>
                     </tr>
                   );
@@ -1085,13 +1064,10 @@ export default function Purchases({ defaultTab = "invoices" }) {
               <h3 className="font-bold text-[var(--text-heading)] text-sm">Debit Notes &amp; Purchase Returns</h3>
               <p className="text-[12px] text-[var(--text-secondary)] mt-0.5">Claims and return credits against vendor invoices</p>
             </div>
-            <button
+            <LiquidButton variant="secondary"
               onClick={() => setShowDebitModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] hover:bg-[var(--light-green-hover)] transition cursor-pointer"
-            >
-              <Plus size={13} className="text-[var(--text-heading)]" />
-              <span>Issue Debit Note</span>
-            </button>
+              
+            > <Plus size={13} className="text-[var(--text-heading)]" /> <span>Issue Debit Note</span> </LiquidButton>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs bg-white">
@@ -1149,22 +1125,17 @@ export default function Purchases({ defaultTab = "invoices" }) {
         maxWidth="max-w-3xl"
         footer={
           <>
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => setShowInvoiceModal(false)}
-              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-medium text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition text-xs"
-            >
-              Cancel
-            </button>
-            <button
+              
+            > Cancel </LiquidButton>
+            <LiquidButton variant="primary"
               type="submit"
               form="invoice-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
-            >
-              {submitting && <RefreshCw size={13} className="animate-spin" />}
-              <span>Save &amp; Update Inventory</span>
-            </button>
+              className="disabled:opacity-50"
+            > {submitting && <RefreshCw size={13} className="animate-spin" />} <span>Save &amp; Update Inventory</span> </LiquidButton>
           </>
         }
       >
@@ -1577,22 +1548,17 @@ export default function Purchases({ defaultTab = "invoices" }) {
         maxWidth="max-w-3xl"
         footer={
           <>
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => setShowOrderModal(false)}
-              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-medium text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition text-xs"
-            >
-              Cancel
-            </button>
-            <button
+              
+            > Cancel </LiquidButton>
+            <LiquidButton variant="primary"
               type="submit"
               form="order-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
-            >
-              {submitting && <RefreshCw size={13} className="animate-spin" />}
-              <span>Generate PO</span>
-            </button>
+              className="disabled:opacity-50"
+            > {submitting && <RefreshCw size={13} className="animate-spin" />} <span>Generate PO</span> </LiquidButton>
           </>
         }
       >
@@ -1962,22 +1928,17 @@ export default function Purchases({ defaultTab = "invoices" }) {
         maxWidth="max-w-md"
         footer={
           <>
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => setShowDebitModal(false)}
-              className="px-4 py-2.5 rounded-[var(--radius-control)] border border-[var(--border)] font-medium text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition text-xs"
-            >
-              Cancel
-            </button>
-            <button
+              
+            > Cancel </LiquidButton>
+            <LiquidButton variant="primary"
               type="submit"
               form="debit-form"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition text-xs disabled:opacity-50"
-            >
-              {submitting && <RefreshCw size={13} className="animate-spin" />}
-              <span>Issue Debit Note</span>
-            </button>
+              className="disabled:opacity-50"
+            > {submitting && <RefreshCw size={13} className="animate-spin" />} <span>Issue Debit Note</span> </LiquidButton>
           </>
         }
       >

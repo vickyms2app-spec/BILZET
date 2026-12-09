@@ -14,6 +14,7 @@ import {
   FileText,
   MapPin,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { suppliersApi } from "../api";
 import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
@@ -251,15 +252,12 @@ export default function Suppliers() {
             className="max-w-md"
           />
 
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={loadSuppliers}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] text-xs font-semibold transition cursor-pointer self-start sm:self-auto"
+            className="self-start sm:self-auto"
             title="Refresh Suppliers"
-          >
-            <RefreshCw size={14} className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} />
-            <span>Refresh</span>
-          </button>
+          > <RefreshCw size={14} className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} /> <span>Refresh</span> </LiquidButton>
         </div>
 
         <div className="overflow-x-auto">

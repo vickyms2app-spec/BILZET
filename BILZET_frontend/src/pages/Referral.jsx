@@ -2,6 +2,7 @@
 import { Star, Copy, Check, Gift, Share2, Award, Users, Percent, MessageCircle } from "lucide-react";
 import { useAuth } from "../store/auth";
 import { referralApi } from "../api";
+import LiquidButton from "../components/ui/LiquidButton";
 
 export default function Referral() {
   const { user } = useAuth();
@@ -110,13 +111,10 @@ export default function Referral() {
               <span className="font-mono text-base font-bold text-[var(--text-heading)] tracking-wider flex-1 px-2">
                 {referralCode}
               </span>
-              <button
+              <LiquidButton variant="primary"
                 onClick={handleCopyCode}
-                className="btn-primary text-xs py-1.5 px-3 inline-flex items-center gap-1.5 shrink-0"
-              >
-                {copiedCode ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copiedCode ? "Copied" : "Copy"}</span>
-              </button>
+                className="shrink-0"
+              > {copiedCode ? <Check size={13} /> : <Copy size={13} />} <span>{copiedCode ? "Copied" : "Copy"}</span> </LiquidButton>
             </div>
           </div>
 
@@ -128,25 +126,19 @@ export default function Referral() {
               <span className="text-xs text-[var(--text-secondary)] truncate flex-1 px-1 font-mono">
                 {referralLink}
               </span>
-              <button
+              <LiquidButton variant="secondary"
                 onClick={handleCopyLink}
-                className="btn-secondary text-xs py-1.5 px-3 inline-flex items-center gap-1.5 shrink-0"
-              >
-                {copiedLink ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copiedLink ? "Copied" : "Copy Link"}</span>
-              </button>
+                className="shrink-0"
+              > {copiedLink ? <Check size={13} /> : <Copy size={13} />} <span>{copiedLink ? "Copied" : "Copy Link"}</span> </LiquidButton>
             </div>
           </div>
         </div>
 
         <div className="mt-5 pt-5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-          <button
+          <LiquidButton variant="primary"
             onClick={handleShareWhatsApp}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] transition-colors"
-          >
-            <MessageCircle size={15} />
-            <span>Share via WhatsApp</span>
-          </button>
+            
+          > <MessageCircle size={15} /> <span>Share via WhatsApp</span> </LiquidButton>
           <div className="flex items-center gap-4 text-[11px] text-[var(--text-secondary)] font-medium">
             <span className="flex items-center gap-1">
               <Percent size={13} className="text-[var(--text-heading)]" /> 10% Discount for referee

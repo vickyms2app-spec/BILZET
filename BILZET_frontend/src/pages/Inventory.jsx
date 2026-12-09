@@ -19,6 +19,7 @@ import {
   FileSpreadsheet,
   Scan,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { inventoryApi, productsApi, warehousesApi } from "../api";
 import { useAuth } from "../store/auth";
 import Modal from "../components/common/Modal";
@@ -591,49 +592,32 @@ export default function Inventory() {
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={handleSyncData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-50"
+            
             title="Sync Inventory Data"
-          >
-            <RefreshCw
-              size={13}
-              className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"}
-            />
-            <span>{loading ? "Syncing…" : "Sync"}</span>
-          </button>
+          > <RefreshCw size={13} className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} /> <span>{loading ? "Syncing…" : "Sync"}</span> </LiquidButton>
 
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={handleExportStockCsv}
             disabled={filtered.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-50"
+            
             title="Export Stock Report to Excel/CSV"
-          >
-            <FileSpreadsheet size={13} className="text-[var(--brand-green-hover)]" />
-            <span>Export Stock</span>
-          </button>
+          > <FileSpreadsheet size={13} className="text-[var(--brand-green-hover)]" /> <span>Export Stock</span> </LiquidButton>
 
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={() => setShowScannerModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-white border border-[var(--border)] hover:bg-[var(--canvas)] text-[var(--text-heading)] transition cursor-pointer"
-          >
-            <Scan size={14} />
-            <span>Scan Barcode</span>
-          </button>
+            
+          > <Scan size={14} /> <span>Scan Barcode</span> </LiquidButton>
 
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             id="adjust-stock-btn"
-            onClick={() => openAdjustModalFor(null)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] transition cursor-pointer"
-          >
-            <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" />
-            <span>Adjust Stock</span>
-          </button>
+            onClick={() => openAdjustModalFor(null)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] transition cursor-pointer" > <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" /> <span>Adjust Stock</span> </LiquidButton>
         </div>
       </div>
 
@@ -861,13 +845,11 @@ export default function Inventory() {
                             : "No items cataloged in inventory. Add products to get started."}
                         </p>
                         {hasActiveFilters && (
-                          <button
+                          <LiquidButton variant="secondary"
                             type="button"
                             onClick={clearFilters}
-                            className="mt-3 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[#EAF7F0] hover:bg-[#F7F8F7] text-[#16A36A] border border-[#F7F8F7] transition cursor-pointer"
-                          >
-                            Reset filters
-                          </button>
+                            className="mt-3 text-[#16A36A]"
+                          > Reset filters </LiquidButton>
                         )}
                       </td>
                     </tr>
@@ -999,14 +981,11 @@ export default function Inventory() {
 
                           {/* 11. Actions */}
                           <td className="py-3 px-3.5 text-center">
-                            <button
+                            <LiquidButton variant="secondary"
                               type="button"
                               onClick={() => openAdjustModalFor(item)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                            >
-                              <ArrowUpDown size={12} className="text-[var(--text-heading)]" />
-                              <span>Adjust</span>
-                            </button>
+                              
+                            > <ArrowUpDown size={12} className="text-[var(--text-heading)]" /> <span>Adjust</span> </LiquidButton>
                           </td>
                         </tr>
                       );
@@ -1032,32 +1011,20 @@ export default function Inventory() {
               </p>
             </div>
             <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={handleExportPdf}
                 disabled={history.length === 0 || pdfExporting}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                
                 title="Export Stock Adjustment History as PDF"
-              >
-                <FileText
-                  size={13}
-                  className={pdfExporting ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-heading)]"}
-                />
-                <span>{pdfExporting ? "Exporting PDF…" : "Export PDF"}</span>
-              </button>
+              > <FileText size={13} className={pdfExporting ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-heading)]"} /> <span>{pdfExporting ? "Exporting PDF…" : "Export PDF"}</span> </LiquidButton>
 
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={loadHistory}
                 disabled={historyLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition cursor-pointer"
-              >
-                <RefreshCw
-                  size={12}
-                  className={historyLoading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"}
-                />
-                <span>Refresh Log</span>
-              </button>
+                
+              > <RefreshCw size={12} className={historyLoading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} /> <span>Refresh Log</span> </LiquidButton>
             </div>
           </div>
 

@@ -12,6 +12,7 @@ import {
   RefreshCw,
   X,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { warehousesApi } from "../api";
 import { apiError } from "../api/http";
 import SearchBar from "../components/common/SearchBar";
@@ -129,17 +130,14 @@ export default function Warehouses() {
           </div>
         </div>
 
-        <button
+        <LiquidButton variant="primary"
           type="button"
           onClick={() => {
             setErrorMsg("");
             setShowAddModal(true);
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] transition cursor-pointer self-start sm:self-auto"
-        >
-          <Plus size={14} className="text-[var(--text-heading)]" />
-          <span>Add Godown</span>
-        </button>
+          className="self-start sm:self-auto"
+        > <Plus size={14} className="text-[var(--text-heading)]" /> <span>Add Godown</span> </LiquidButton>
       </div>
 
       {/* â”€â”€ Notifications â”€â”€ */}
@@ -170,16 +168,13 @@ export default function Warehouses() {
           <span className="text-xs text-[var(--text-secondary)] font-medium">
             Total Godowns: <strong className="text-[var(--text-heading)] font-bold">{filteredWarehouses.length}</strong>
           </span>
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             disabled={loading}
             onClick={fetchData}
             title="Refresh godown list"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
-          >
-            <RefreshCw size={13} className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} />
-            <span>Refresh</span>
-          </button>
+            
+          > <RefreshCw size={13} className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} /> <span>Refresh</span> </LiquidButton>
         </div>
       </div>
 
@@ -198,14 +193,11 @@ export default function Warehouses() {
           <p className="text-xs text-[var(--text-secondary)] mt-1 max-w-sm mx-auto">
             Organize inventory across central warehouses, regional storage hubs, and retail storerooms.
           </p>
-          <button
+          <LiquidButton variant="primary"
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] hover:bg-[var(--light-green-hover)] transition cursor-pointer"
-          >
-            <Plus size={14} className="text-[var(--text-heading)]" />
-            <span>Add Godown</span>
-          </button>
+            className="mt-4"
+          > <Plus size={14} className="text-[var(--text-heading)]" /> <span>Add Godown</span> </LiquidButton>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -352,21 +344,16 @@ export default function Warehouses() {
               </div>
 
               <div className="flex justify-end gap-2.5 pt-4 border-t border-[var(--border)]">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] text-xs font-semibold transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
-                >
-                  <CheckCircle2 size={13} className="text-[var(--text-heading)]" />
-                  <span>{submitting ? "Saving..." : "Save Godown"}</span>
-                </button>
+                  className="disabled:opacity-50"
+                > <CheckCircle2 size={13} className="" /> <span>{submitting ? "Saving..." : "Save Godown"}</span> </LiquidButton>
               </div>
             </form>
           </div>

@@ -21,6 +21,7 @@ import {
   Building2,
   Scan,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { apiError } from "../api/http";
 import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
@@ -769,16 +770,13 @@ export default function Products() {
                     ? `No products match "${search}". Try a different keyword.`
                     : 'Click "Add Product" to catalog your first item.'}
                 </p>
-                <button
+                <LiquidButton variant="primary"
                   onClick={() => {
                     setEditProduct(null);
                     setOpenProductModal(true);
                   }}
-                  className="mt-4 btn-primary btn-sm inline-flex items-center gap-1.5"
-                >
-                  <Plus size={14} />
-                  <span>Add Product</span>
-                </button>
+                  className="mt-4"
+                > <Plus size={14} /> <span>Add Product</span> </LiquidButton>
               </div>
             ) : (
               <div className="overflow-x-auto">
@@ -951,16 +949,13 @@ export default function Products() {
                     ? `No categories match "${categorySearch}".`
                     : 'Click "Add Category" to create your first category classification.'}
                 </p>
-                <button
+                <LiquidButton variant="primary"
                   onClick={() => {
                     setEditCategory(null);
                     setOpenCategoryModal(true);
                   }}
-                  className="mt-4 btn-primary btn-sm inline-flex items-center gap-1.5"
-                >
-                  <Plus size={14} />
-                  <span>Add Category</span>
-                </button>
+                  className="mt-4"
+                > <Plus size={14} /> <span>Add Category</span> </LiquidButton>
               </div>
             ) : (
               <div className="overflow-x-auto">
@@ -1340,17 +1335,15 @@ export default function Products() {
                     );
                     if (Number(modalGstRate) !== catRate) {
                       return (
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           onClick={() => {
                             setModalGstRate(catRate);
                             setHasManualGstOverride(false);
                           }}
-                          className="text-[10px] text-[var(--text-heading)] bg-[var(--canvas)] hover:bg-[var(--canvas)] px-1.5 py-0.5 rounded border border-[var(--border)] font-medium transition cursor-pointer"
+                          className="rounded"
                           title="Click to reset to category default rate"
-                        >
-                          Use Cat ({catRate}%)
-                        </button>
+                        > Use Cat ({catRate}%) </LiquidButton>
                       );
                     }
                     return (

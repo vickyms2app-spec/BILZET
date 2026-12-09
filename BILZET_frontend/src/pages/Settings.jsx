@@ -38,6 +38,7 @@ import {
   FileSignature,
   Loader2,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import TeamManagement from "../components/team/TeamManagement";
 import RolesManagement from "../components/team/RolesManagement";
 import { settingsApi, subscriptionApi } from "../api";
@@ -1019,24 +1020,18 @@ export default function Settings({ defaultTab: initialTab }) {
                       />
                     </div>
                     <div className="flex items-center gap-2 w-full justify-end">
-                      <button
+                      <LiquidButton variant="secondary"
                         type="button"
                         onClick={() => logoInputRef.current?.click()}
                         disabled={uploadingLogo}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer flex items-center gap-1.5"
-                      >
-                        {uploadingLogo ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
-                        <span>Replace Logo</span>
-                      </button>
-                      <button
+                        
+                      > {uploadingLogo ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />} <span>Replace Logo</span> </LiquidButton>
+                      <LiquidButton variant="secondary"
                         type="button"
                         onClick={handleRemoveLogo}
                         disabled={uploadingLogo}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--brand-green)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
-                      >
-                        <Trash2 size={13} />
-                        <span>Remove</span>
-                      </button>
+                        
+                      > <Trash2 size={13} /> <span>Remove</span> </LiquidButton>
                     </div>
                   </div>
                 ) : (
@@ -1212,24 +1207,18 @@ export default function Settings({ defaultTab: initialTab }) {
                       />
                     </div>
                     <div className="flex items-center gap-2 w-full justify-end">
-                      <button
+                      <LiquidButton variant="secondary"
                         type="button"
                         onClick={() => signatureInputRef.current?.click()}
                         disabled={uploadingSignature}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer flex items-center gap-1.5"
-                      >
-                        {uploadingSignature ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
-                        <span>Replace Signature</span>
-                      </button>
-                      <button
+                        
+                      > {uploadingSignature ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />} <span>Replace Signature</span> </LiquidButton>
+                      <LiquidButton variant="secondary"
                         type="button"
                         onClick={handleRemoveSignature}
                         disabled={uploadingSignature}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--brand-green)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
-                      >
-                        <Trash2 size={13} />
-                        <span>Remove</span>
-                      </button>
+                        
+                      > <Trash2 size={13} /> <span>Remove</span> </LiquidButton>
                     </div>
                   </div>
                 ) : (
@@ -1875,14 +1864,11 @@ export default function Settings({ defaultTab: initialTab }) {
                 </Button>
               ) : (
                 isAuthorizedAdmin && (
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     onClick={() => setShowFullBankDetails(!showFullBankDetails)}
-                    className="text-xs font-semibold text-[var(--text-heading)] hover:bg-[var(--slate-700)] flex items-center gap-1"
-                  >
-                    {showFullBankDetails ? <EyeOff size={13} /> : <Eye size={13} />}
-                    <span>{showFullBankDetails ? "Mask Details" : "Reveal Numbers"}</span>
-                  </button>
+                    
+                  > {showFullBankDetails ? <EyeOff size={13} /> : <Eye size={13} />} <span>{showFullBankDetails ? "Mask Details" : "Reveal Numbers"}</span> </LiquidButton>
                 )
               )}
             </div>
@@ -2161,24 +2147,18 @@ export default function Settings({ defaultTab: initialTab }) {
                         />
                       </div>
                       <div className="flex items-center gap-2 w-full justify-end">
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           onClick={() => logoInputRef.current?.click()}
                           disabled={uploadingLogo}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer flex items-center gap-1.5"
-                        >
-                          {uploadingLogo ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
-                          <span>Replace Logo</span>
-                        </button>
-                        <button
+                          
+                        > {uploadingLogo ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />} <span>Replace Logo</span> </LiquidButton>
+                        <LiquidButton variant="secondary"
                           type="button"
                           onClick={handleRemoveLogo}
                           disabled={uploadingLogo}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--brand-green)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
-                        >
-                          <Trash2 size={13} />
-                          <span>Remove</span>
-                        </button>
+                          
+                        > <Trash2 size={13} /> <span>Remove</span> </LiquidButton>
                       </div>
                     </div>
                   ) : (
@@ -2255,24 +2235,18 @@ export default function Settings({ defaultTab: initialTab }) {
                         />
                       </div>
                       <div className="flex items-center gap-2 w-full justify-end">
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           onClick={() => signatureInputRef.current?.click()}
                           disabled={uploadingSignature}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer flex items-center gap-1.5"
-                        >
-                          {uploadingSignature ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
-                          <span>Replace Signature</span>
-                        </button>
-                        <button
+                          
+                        > {uploadingSignature ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />} <span>Replace Signature</span> </LiquidButton>
+                        <LiquidButton variant="secondary"
                           type="button"
                           onClick={handleRemoveSignature}
                           disabled={uploadingSignature}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--brand-green)] text-[var(--text-heading)] hover:bg-[var(--surface)] transition cursor-pointer flex items-center gap-1.5"
-                        >
-                          <Trash2 size={13} />
-                          <span>Remove</span>
-                        </button>
+                          
+                        > <Trash2 size={13} /> <span>Remove</span> </LiquidButton>
                       </div>
                     </div>
                   ) : (
@@ -2660,14 +2634,11 @@ export default function Settings({ defaultTab: initialTab }) {
                   </p>
                 </div>
               </div>
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => navigate("/referral")}
-                className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] text-xs font-bold shrink-0 transition-colors cursor-pointer flex items-center justify-center gap-2 self-start sm:self-center"
-              >
-                <span>View Refer &amp; Earn</span>
-                <ArrowRight size={13} className="text-[var(--text-heading)]" />
-              </button>
+                className="shrink-0 self-start sm:self-center"
+              > <span>View Refer &amp; Earn</span> <ArrowRight size={13} className="text-[var(--text-heading)]" /> </LiquidButton>
             </div>
 
             <div className="pt-4 border-t border-[var(--border)] flex items-center justify-end gap-3">

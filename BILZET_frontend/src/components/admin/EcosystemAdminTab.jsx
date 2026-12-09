@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Loader2, CheckCircle2, XCircle, PauseCircle, PlayCircle, RefreshCw, MessageSquare, HelpCircle } from "lucide-react";
 import { superAdminApi, supportApi } from "../../api";
 import { apiError } from "../../api/http";
+import LiquidButton from "../ui/LiquidButton";
 
 export default function EcosystemAdminTab() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -188,14 +189,11 @@ export default function EcosystemAdminTab() {
             Review business registrations, CA Connect &amp; Dealer Connect applications, partner categories, referrals, commissions, and payouts.
           </p>
         </div>
-        <button
+        <LiquidButton variant="secondary"
           type="button"
           onClick={loadOverview}
-          className="px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-        >
-          <RefreshCw size={13} />
-          <span>Refresh</span>
-        </button>
+          
+        > <RefreshCw size={13} /> <span>Refresh</span> </LiquidButton>
       </div>
 
       {error && <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs font-medium">{error}</div>}
@@ -228,30 +226,24 @@ export default function EcosystemAdminTab() {
                     <td className="py-2 flex flex-wrap gap-1.5">
                       {app.status !== "APPROVED" && (
                         <>
-                          <button
+                          <LiquidButton variant="primary"
                             type="button"
                             disabled={busyId === app.id}
                             onClick={() => handleReviewBusiness(app.id, "APPROVED")}
-                            className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                          >
-                            <CheckCircle2 size={12} /> Approve
-                          </button>
-                          <button
+                            className="rounded"
+                          > <CheckCircle2 size={12} /> Approve </LiquidButton>
+                          <LiquidButton variant="secondary"
                             type="button"
                             disabled={busyId === app.id}
                             onClick={() => handleReviewBusiness(app.id, "ADDITIONAL_INFORMATION_REQUIRED")}
-                            className="px-2.5 py-1 rounded bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-heading)] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                          >
-                            <HelpCircle size={12} /> Request Info
-                          </button>
-                          <button
+                            className="rounded"
+                          > <HelpCircle size={12} /> Request Info </LiquidButton>
+                          <LiquidButton variant="danger"
                             type="button"
                             disabled={busyId === app.id}
                             onClick={() => handleReviewBusiness(app.id, "REJECTED")}
-                            className="px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                          >
-                            <XCircle size={12} /> Reject
-                          </button>
+                            className="rounded text-[#DC2626]"
+                          > <XCircle size={12} /> Reject </LiquidButton>
                         </>
                       )}
                     </td>
@@ -289,43 +281,35 @@ export default function EcosystemAdminTab() {
                     <td className="py-2 pr-3 font-bold">{ca.status}</td>
                     <td className="py-2 flex flex-wrap gap-1.5">
                       {ca.status !== "APPROVED" && (
-                        <button
+                        <LiquidButton variant="primary"
                           type="button"
                           disabled={busyId === ca.id}
                           onClick={() => handleReviewCa(ca.id, "APPROVED")}
-                          className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <CheckCircle2 size={12} /> Approve
-                        </button>
+                          className="rounded"
+                        > <CheckCircle2 size={12} /> Approve </LiquidButton>
                       )}
                       {ca.status !== "REJECTED" && (
-                        <button
+                        <LiquidButton variant="danger"
                           type="button"
                           disabled={busyId === ca.id}
                           onClick={() => handleReviewCa(ca.id, "REJECTED")}
-                          className="px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <XCircle size={12} /> Reject
-                        </button>
+                          className="rounded text-[#DC2626]"
+                        > <XCircle size={12} /> Reject </LiquidButton>
                       )}
                       {ca.status === "APPROVED" ? (
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           disabled={busyId === ca.id}
                           onClick={() => handleReviewCa(ca.id, "SUSPENDED")}
-                          className="px-2.5 py-1 rounded bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-heading)] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <PauseCircle size={12} /> Suspend
-                        </button>
+                          className="rounded"
+                        > <PauseCircle size={12} /> Suspend </LiquidButton>
                       ) : ca.status === "SUSPENDED" ? (
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           disabled={busyId === ca.id}
                           onClick={() => handleReviewCa(ca.id, "APPROVED")}
-                          className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <PlayCircle size={12} /> Reactivate
-                        </button>
+                          className="rounded"
+                        > <PlayCircle size={12} /> Reactivate </LiquidButton>
                       ) : null}
                     </td>
                   </tr>
@@ -377,34 +361,28 @@ export default function EcosystemAdminTab() {
               </div>
               <div className="flex flex-wrap gap-2 pt-1">
                 {selectedDealer.status !== "APPROVED" && (
-                  <button
+                  <LiquidButton variant="primary"
                     type="button"
                     disabled={busyId === selectedDealer.id}
                     onClick={() => handleReviewDealer(selectedDealer.id, "APPROVED")}
-                    className="px-3 py-1.5 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    <CheckCircle2 size={13} /> Approve
-                  </button>
+                    className="rounded"
+                  > <CheckCircle2 size={13} /> Approve </LiquidButton>
                 )}
                 {selectedDealer.status !== "REJECTED" && (
-                  <button
+                  <LiquidButton variant="danger"
                     type="button"
                     disabled={busyId === selectedDealer.id}
                     onClick={() => handleReviewDealer(selectedDealer.id, "REJECTED")}
-                    className="px-3 py-1.5 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    <XCircle size={13} /> Reject
-                  </button>
+                    className="rounded text-[#DC2626]"
+                  > <XCircle size={13} /> Reject </LiquidButton>
                 )}
                 {selectedDealer.status === "PENDING" && (
-                  <button
+                  <LiquidButton variant="secondary"
                     type="button"
                     disabled={busyId === selectedDealer.id}
                     onClick={() => handleReviewDealer(selectedDealer.id, "ADDITIONAL_INFORMATION_REQUIRED")}
-                    className="px-3 py-1.5 rounded bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    <HelpCircle size={13} /> Request Info
-                  </button>
+                    className="rounded text-[#B45309]"
+                  > <HelpCircle size={13} /> Request Info </LiquidButton>
                 )}
               </div>
             </div>
@@ -433,53 +411,43 @@ export default function EcosystemAdminTab() {
                     <td className="py-2 pr-3 font-bold">{d.status}</td>
                     <td className="py-2 flex flex-wrap gap-1.5">
                       {d.status !== "APPROVED" && (
-                        <button
+                        <LiquidButton variant="primary"
                           type="button"
                           disabled={busyId === d.id}
                           onClick={() => handleReviewDealer(d.id, "APPROVED")}
-                          className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <CheckCircle2 size={12} /> Approve
-                        </button>
+                          className="rounded"
+                        > <CheckCircle2 size={12} /> Approve </LiquidButton>
                       )}
                       {d.status !== "REJECTED" && (
-                        <button
+                        <LiquidButton variant="danger"
                           type="button"
                           disabled={busyId === d.id}
                           onClick={() => handleReviewDealer(d.id, "REJECTED")}
-                          className="px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <XCircle size={12} /> Reject
-                        </button>
+                          className="rounded text-[#DC2626]"
+                        > <XCircle size={12} /> Reject </LiquidButton>
                       )}
                       {d.status === "PENDING" && (
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           disabled={busyId === d.id}
                           onClick={() => handleReviewDealer(d.id, "ADDITIONAL_INFORMATION_REQUIRED")}
-                          className="px-2.5 py-1 rounded bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <HelpCircle size={12} /> Request Info
-                        </button>
+                          className="rounded text-[#B45309]"
+                        > <HelpCircle size={12} /> Request Info </LiquidButton>
                       )}
                       {d.status === "APPROVED" ? (
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           disabled={busyId === d.id}
                           onClick={() => handleReviewDealer(d.id, "SUSPENDED")}
-                          className="px-2.5 py-1 rounded bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-heading)] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <PauseCircle size={12} /> Suspend
-                        </button>
+                          className="rounded"
+                        > <PauseCircle size={12} /> Suspend </LiquidButton>
                       ) : d.status === "SUSPENDED" ? (
-                        <button
+                        <LiquidButton variant="secondary"
                           type="button"
                           disabled={busyId === d.id}
                           onClick={() => handleReviewDealer(d.id, "APPROVED")}
-                          className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <PlayCircle size={12} /> Reactivate
-                        </button>
+                          className="rounded"
+                        > <PlayCircle size={12} /> Reactivate </LiquidButton>
                       ) : null}
                     </td>
                   </tr>
@@ -501,7 +469,7 @@ export default function EcosystemAdminTab() {
                   <div className="font-bold text-[var(--text-heading)]">{cat.label}</div>
                   <div className="text-[11px] text-[var(--text-secondary)]">Default Commission: {cat.defaultCommissionRate}%</div>
                 </div>
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   disabled={busyId === cat.id}
                   onClick={() => handleToggleCategory(cat)}
@@ -510,9 +478,7 @@ export default function EcosystemAdminTab() {
                       ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
                       : "bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626]"
                   }`}
-                >
-                  {cat.isActive ? "Active" : "Inactive"}
-                </button>
+                > {cat.isActive ? "Active" : "Inactive"} </LiquidButton>
               </div>
             ))}
           </div>
@@ -550,20 +516,16 @@ export default function EcosystemAdminTab() {
                 </div>
                 {p.status === "REQUESTED" && (
                   <div className="flex gap-1.5">
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       onClick={() => handlePayoutAction(p.id, "PAID")}
-                      className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold cursor-pointer"
-                    >
-                      Mark Paid
-                    </button>
-                    <button
+                      className="rounded"
+                    > Mark Paid </LiquidButton>
+                    <LiquidButton variant="danger"
                       type="button"
                       onClick={() => handlePayoutAction(p.id, "REJECTED")}
-                      className="px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] font-semibold cursor-pointer"
-                    >
-                      Reject
-                    </button>
+                      className="rounded text-[#DC2626]"
+                    > Reject </LiquidButton>
                   </div>
                 )}
               </div>
@@ -591,23 +553,19 @@ export default function EcosystemAdminTab() {
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  <button
+                  <LiquidButton variant="primary"
                     type="button"
                     disabled={busyId === t.id}
                     onClick={() => handleReplyTicket(t.id)}
-                    className="px-2.5 py-1 rounded bg-[var(--ink)] text-white font-semibold cursor-pointer"
-                  >
-                    Reply
-                  </button>
+                    className="rounded"
+                  > Reply </LiquidButton>
                   {t.status !== "RESOLVED" && (
-                    <button
+                    <LiquidButton variant="secondary"
                       type="button"
                       disabled={busyId === t.id}
                       onClick={() => handleResolveTicket(t.id, "RESOLVED")}
-                      className="px-2.5 py-1 rounded bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold cursor-pointer"
-                    >
-                      Resolve
-                    </button>
+                      className="rounded"
+                    > Resolve </LiquidButton>
                   )}
                 </div>
               </div>

@@ -13,6 +13,7 @@ import {
   ShieldAlert,
   Upload,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import { BrowserMultiFormatReader } from "@zxing/browser";
 import { BarcodeFormat, DecodeHintType } from "@zxing/library";
 import { productsApi } from "../../api";
@@ -776,14 +777,11 @@ export default function BarcodeScannerModal({
               <p className="text-xs text-[var(--on-ink)] leading-relaxed font-medium max-w-sm">
                 {cameraError}
               </p>
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => startCamera()}
-                className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--paper)] hover:bg-[var(--slate-50)] text-[var(--ink)] text-xs font-semibold inline-flex items-center gap-1.5 border border-[var(--border-strong)] cursor-pointer transition"
-              >
-                <Camera size={14} />
-                <span>Allow Camera &amp; Retry</span>
-              </button>
+                
+              > <Camera size={14} /> <span>Allow Camera &amp; Retry</span> </LiquidButton>
             </div>
           )}
         </div>
@@ -838,25 +836,19 @@ export default function BarcodeScannerModal({
             </div>
 
             {scanStatus.type === "error" && scanStatus.barcode && (
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => processBarcode(scanStatus.barcode, true)}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--canvas)] border border-[var(--border)] hover:bg-[var(--paper)] text-[var(--text-heading)] text-xs font-bold transition cursor-pointer"
-              >
-                <RefreshCw size={12} />
-                <span>Retry</span>
-              </button>
+                className="shrink-0"
+              > <RefreshCw size={12} /> <span>Retry</span> </LiquidButton>
             )}
 
             {scanStatus.type === "not_found" && onRegisterNewProduct && (
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 onClick={() => onRegisterNewProduct(scanStatus.barcode)}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-bold transition cursor-pointer"
-              >
-                <PackagePlus size={13} />
-                <span>+ Add Product</span>
-              </button>
+                className="shrink-0"
+              > <PackagePlus size={13} /> <span>+ Add Product</span> </LiquidButton>
             )}
           </div>
         )}
@@ -884,13 +876,11 @@ export default function BarcodeScannerModal({
                   className="w-full min-h-[38px] pl-8 pr-3 py-2 text-xs bg-white border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] font-mono font-medium text-[var(--text-heading)] transition"
                 />
               </div>
-              <button
+              <LiquidButton variant="primary"
                 type="submit"
                 disabled={searching || !manualCode.trim()}
-                className="min-h-[38px] px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] disabled:opacity-50 text-[var(--brand-green-text)] text-xs font-bold rounded-[var(--radius-control)] transition cursor-pointer"
-              >
-                {searching ? "Searching…" : mode === "inventory" ? "Lookup" : "Add"}
-              </button>
+                className="disabled:opacity-50"
+              > {searching ? "Searching…" : mode === "inventory" ? "Lookup" : "Add"} </LiquidButton>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -898,15 +888,12 @@ export default function BarcodeScannerModal({
                 onChange={handleImageScan}
                 className="sr-only"
               />
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 title="Scan barcode from image"
-                className="min-h-[38px] px-3 py-2 bg-[var(--canvas)] hover:bg-[var(--paper)] border border-[var(--border)] text-[var(--text-heading)] text-xs font-semibold rounded-[var(--radius-control)] inline-flex items-center gap-1.5 transition cursor-pointer shrink-0"
-              >
-                <Upload size={13} />
-                <span className="hidden sm:inline">Image</span>
-              </button>
+                className="shrink-0"
+              > <Upload size={13} /> <span className="hidden sm:inline">Image</span> </LiquidButton>
             </form>
           </div>
 
@@ -920,15 +907,13 @@ export default function BarcodeScannerModal({
                 {availableProducts.slice(0, 6).map((p) => {
                   const code = p.barcode || p.sku || p.code || p.id;
                   return (
-                    <button
+                    <LiquidButton variant="secondary"
                       key={p.id || p._id}
                       type="button"
                       onClick={() => processBarcode(code)}
-                      className="px-2.5 py-1 rounded-lg bg-white hover:bg-[var(--canvas)] border border-[var(--border)] text-[11px] font-medium text-[var(--text-heading)] transition cursor-pointer"
+                      
                       title={p.name}
-                    >
-                      {p.name} ({code})
-                    </button>
+                    > {p.name} ({code}) </LiquidButton>
                   );
                 })}
               </div>
@@ -970,13 +955,11 @@ export default function BarcodeScannerModal({
                   ? "Scan a barcode to inspect, adjust, or register a product."
                   : "Items are added to active bill automatically.")}
             </span>
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--canvas)] border border-[var(--border)] text-[var(--text-heading)] font-bold transition cursor-pointer"
-            >
-              Done Scanning
-            </button>
+              
+            > Done Scanning </LiquidButton>
           </div>
         </div>
       </div>

@@ -17,6 +17,7 @@ import {
   Check,
   AlertCircle,
 } from "lucide-react";
+import LiquidButton from "../../components/ui/LiquidButton";
 
 export default function SuperAdminSubscriptions() {
   const [activeTab, setActiveTab] = useState("subscribers"); // 'subscribers' | 'dealerOffers'
@@ -353,13 +354,10 @@ export default function SuperAdminSubscriptions() {
 
         <div className="flex items-center gap-2">
           {activeTab === "dealerOffers" && (
-            <button
+            <LiquidButton variant="primary"
               onClick={openCreateOffer}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-bold transition cursor-pointer"
-            >
-              <Plus size={14} />
-              <span>Create Offer</span>
-            </button>
+              
+            > <Plus size={14} /> <span>Create Offer</span> </LiquidButton>
           )}
 
           <button
@@ -529,13 +527,10 @@ export default function SuperAdminSubscriptions() {
                           </td>
 
                           <td className="py-3.5 px-4 text-right">
-                            <button
+                            <LiquidButton variant="secondary"
                               onClick={() => openEdit(s)}
-                              className="px-3 py-1.5 rounded-lg bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] border border-[#F7F8F7] text-xs font-bold transition flex items-center gap-1.5 ml-auto cursor-pointer"
-                            >
-                              <Edit2 size={12} />
-                              Modify Plan
-                            </button>
+                              className="text-[#111111] ml-auto"
+                            > <Edit2 size={12} /> Modify Plan </LiquidButton>
                           </td>
                         </tr>
                       );
@@ -741,20 +736,16 @@ export default function SuperAdminSubscriptions() {
               </div>
 
               <div className="flex justify-end gap-2 pt-3">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setEditSub(null)}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#EAF7F0] text-xs font-semibold text-[#111111] hover:bg-[#F7F8F7] transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  className="text-[#111111]"
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={modalBusy}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
-                >
-                  {modalBusy ? "Saving…" : "Update Subscription"}
-                </button>
+                  className="text-[#111111]"
+                > {modalBusy ? "Saving…" : "Update Subscription"} </LiquidButton>
               </div>
             </form>
           </div>
@@ -952,20 +943,16 @@ export default function SuperAdminSubscriptions() {
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-[var(--border)]">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setOfferModalOpen(false)}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[#EAF7F0] text-xs font-semibold text-[#111111] hover:bg-[#F7F8F7] transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  className="text-[#111111]"
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={offerModalBusy}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
-                >
-                  {offerModalBusy ? "Saving…" : editingOffer ? "Save Changes" : "Create Offer"}
-                </button>
+                  className="disabled:opacity-50"
+                > {offerModalBusy ? "Saving…" : editingOffer ? "Save Changes" : "Create Offer"} </LiquidButton>
               </div>
             </form>
           </div>

@@ -18,6 +18,7 @@ import {
   Mail,
   ChevronRight,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import { useAuth } from "../../store/auth";
 import { notificationApi, roleInvitationApi } from "../../api";
 import { getWorkspaceRedirectPath } from "../../utils/workspaceRouter";
@@ -269,24 +270,10 @@ export default function NotificationBell({ theme = "light" }) {
   return (
     <div className="relative" ref={panelRef}>
       {/* Bell Trigger Button */}
-      <button
+      <LiquidButton variant="secondary"
         type="button"
         id="notification-bell-btn"
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] transition cursor-pointer flex items-center justify-center relative"
-        title="Notifications & Invitations"
-        aria-label="Notifications"
-      >
-        <Bell size={16} />
-        {unreadCount > 0 && (
-          <span
-            data-testid="notification-unread-badge"
-            className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--ink)] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[var(--surface)]"
-          >
-            {unreadCount > 99 ? "99+" : unreadCount}
-          </span>
-        )}
-      </button>
+        onClick={() => setIsOpen(!isOpen)} className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--surface)] hover:bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)] transition cursor-pointer flex items-center justify-center relative" title="Notifications & Invitations" aria-label="Notifications" > <Bell size={16} /> {unreadCount > 0 && ( <span data-testid="notification-unread-badge" className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--ink)] text-[10px] font-bold flex items-center justify-center ring-2 ring-[var(--surface)]" > {unreadCount > 99 ? "99+" : unreadCount} </span> )} </LiquidButton>
 
       {/* Dropdown Panel */}
       {isOpen && (
@@ -424,19 +411,12 @@ export default function NotificationBell({ theme = "light" }) {
 
                     {/* Action buttons */}
                     <div className="mt-3 flex items-center gap-2 pt-2 border-t border-[var(--border)]">
-                      <button
+                      <LiquidButton variant="secondary"
                         type="button"
                         onClick={() => handleAcceptInvite(inv)}
                         disabled={actionLoadingId === inv.id}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] text-xs font-bold transition disabled:opacity-50 cursor-pointer"
-                      >
-                        {actionLoadingId === inv.id ? (
-                          <RefreshCw size={13} className="animate-spin" />
-                        ) : (
-                          <Check size={13} />
-                        )}
-                        <span>Accept Invitation</span>
-                      </button>
+                        className="flex-1"
+                      > {actionLoadingId === inv.id ? ( <RefreshCw size={13} className="animate-spin" /> ) : ( <Check size={13} /> )} <span>Accept Invitation</span> </LiquidButton>
                       <button
                         type="button"
                         onClick={() => handleDeclineInvite(inv)}

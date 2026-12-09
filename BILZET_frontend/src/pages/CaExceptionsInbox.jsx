@@ -29,6 +29,7 @@ import {
   FileCheck2,
   DollarSign
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { caPortalApi } from "../api";
 
 export default function CaExceptionsInbox({
@@ -499,15 +500,12 @@ export default function CaExceptionsInbox({
               </p>
             </div>
 
-            <button
+            <LiquidButton variant="primary"
               id="sync-now-button"
               onClick={handleSyncNow}
               disabled={syncing}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs sm:text-sm font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] transition-all disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
-            >
-              <RefreshCw size={14} className={syncing ? "animate-spin" : ""} />
-              <span>{syncing ? "Syncing..." : "Sync Now"}</span>
-            </button>
+              className="sm:text-sm disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
+            > <RefreshCw size={14} className={syncing ? "animate-spin" : ""} /> <span>{syncing ? "Syncing..." : "Sync Now"}</span> </LiquidButton>
           </div>
         </div>
       </div>
@@ -607,21 +605,17 @@ export default function CaExceptionsInbox({
             <span className="text-[var(--text-muted)]">Choose action for selected transactions:</span>
           </div>
           <div className="flex items-center gap-2">
-            <button
+            <LiquidButton variant="secondary"
               onClick={() => {
                 showNotification(`Bulk action applied to ${selectedCheckboxes.size} exceptions`, "success");
                 setSelectedCheckboxes(new Set());
               }}
-              className="px-2.5 py-1 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-lg font-semibold text-xs transition-colors"
-            >
-              Mark In Review
-            </button>
-            <button
+              
+            > Mark In Review </LiquidButton>
+            <LiquidButton variant="secondary"
               onClick={() => setSelectedCheckboxes(new Set())}
-              className="px-2.5 py-1 text-[var(--text-muted)] hover:text-white text-xs"
-            >
-              Clear
-            </button>
+              className="hover:text-white"
+            > Clear </LiquidButton>
           </div>
         </div>
       )}
@@ -862,25 +856,19 @@ export default function CaExceptionsInbox({
           </div>
 
           <div className="flex items-center gap-1.5">
-            <button
+            <LiquidButton variant="secondary"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 disabled:cursor-not-allowed font-medium text-[var(--text-secondary)] transition-colors flex items-center gap-1"
-            >
-              <ChevronLeft size={13} />
-              <span>Previous</span>
-            </button>
+              
+            > <ChevronLeft size={13} /> <span>Previous</span> </LiquidButton>
             <span className="px-2 font-medium text-[var(--text-secondary)]">
               Page {meta.page} of {meta.totalPages}
             </span>
-            <button
+            <LiquidButton variant="secondary"
               onClick={() => setPage((p) => Math.min(meta.totalPages, p + 1))}
               disabled={page >= meta.totalPages}
-              className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 disabled:cursor-not-allowed font-medium text-[var(--text-secondary)] transition-colors flex items-center gap-1"
-            >
-              <span>Next</span>
-              <ChevronRight size={13} />
-            </button>
+              
+            > <span>Next</span> <ChevronRight size={13} /> </LiquidButton>
           </div>
         </div>
       </div>
@@ -993,7 +981,7 @@ export default function CaExceptionsInbox({
                 <div className="p-4 bg-white border border-[var(--border)] rounded-[var(--radius-control)] space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[var(--text-heading)]">Customer & Supply Profile</span>
-                    <button
+                    <LiquidButton variant="secondary"
                       onClick={() => {
                         setReclassifyForm({
                           customerType: selectedException.customerType || "B2B",
@@ -1002,10 +990,8 @@ export default function CaExceptionsInbox({
                         });
                         setReclassifyModalOpen(true);
                       }}
-                      className="text-xs text-[var(--text-heading)] hover:bg-[var(--slate-700)] font-semibold"
-                    >
-                      Re-classify Customer Type
-                    </button>
+                      
+                    > Re-classify Customer Type </LiquidButton>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[var(--text-secondary)]">
@@ -1047,21 +1033,15 @@ export default function CaExceptionsInbox({
 
                 {/* Source Links */}
                 <div className="flex items-center gap-3 pt-2">
-                  <button
+                  <LiquidButton variant="secondary"
                     onClick={() => onNavigateTab("invoices")}
-                    className="inline-flex items-center gap-1.5 text-xs text-[var(--text-heading)] hover:bg-[var(--slate-700)] font-semibold"
-                  >
-                    <ExternalLink size={13} />
-                    <span>View Original Invoice</span>
-                  </button>
+                    
+                  > <ExternalLink size={13} /> <span>View Original Invoice</span> </LiquidButton>
                   <span className="text-[var(--text-muted)]">•</span>
-                  <button
+                  <LiquidButton variant="secondary"
                     onClick={() => onNavigateTab("clients")}
-                    className="inline-flex items-center gap-1.5 text-xs text-[var(--text-heading)] hover:bg-[var(--slate-700)] font-semibold"
-                  >
-                    <ExternalLink size={13} />
-                    <span>View Client</span>
-                  </button>
+                    
+                  > <ExternalLink size={13} /> <span>View Client</span> </LiquidButton>
                 </div>
               </div>
             )}
@@ -1163,13 +1143,10 @@ export default function CaExceptionsInbox({
               <div className="space-y-4 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[var(--text-heading)]">Attached Documents & Evidence</span>
-                  <button
+                  <LiquidButton variant="secondary"
                     onClick={() => setDocRequestModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--slate-50)] text-[var(--brand-green-hover)] hover:bg-[var(--slate-50)] border border-[var(--ink)]/30 font-semibold transition-colors"
-                  >
-                    <Plus size={13} />
-                    <span>Request Document</span>
-                  </button>
+                    
+                  > <Plus size={13} /> <span>Request Document</span> </LiquidButton>
                 </div>
 
                 {(!selectedException.documents || selectedException.documents.length === 0) ? (
@@ -1234,13 +1211,11 @@ export default function CaExceptionsInbox({
                       onChange={(e) => setNoteInput(e.target.value)}
                       className="flex-1 p-2.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] focus:outline-hidden focus:ring-2 focus:border-[var(--slate-600)] focus:border-[var(--ink)] placeholder:text-[var(--text-muted)] resize-none"
                     />
-                    <button
+                    <LiquidButton variant="primary"
                       type="submit"
                       disabled={savingNote || !noteInput.trim()}
-                      className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] rounded-[var(--radius-control)] font-semibold self-end disabled:opacity-50 transition-colors shrink-0"
-                    >
-                      {savingNote ? "Saving..." : "Add"}
-                    </button>
+                      className="self-end disabled:opacity-50 shrink-0"
+                    > {savingNote ? "Saving..." : "Add"} </LiquidButton>
                   </div>
                 </form>
 
@@ -1279,31 +1254,23 @@ export default function CaExceptionsInbox({
           {/* Drawer Actions Footer */}
           <div className="p-4 border-t border-[var(--border)] bg-[var(--canvas)] flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <button
+              <LiquidButton variant="secondary"
                 onClick={() => setDocRequestModalOpen(true)}
-                className="px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--text-secondary)] font-semibold text-xs transition-colors"
-              >
-                Request Document
-              </button>
+                
+              > Request Document </LiquidButton>
             </div>
 
             <div className="flex items-center gap-2">
               {selectedException.status === "RESOLVED" ? (
-                <button
+                <LiquidButton variant="secondary"
                   onClick={() => setReopenModalOpen(true)}
-                  className="px-3.5 py-2 rounded-[var(--radius-control)] border border-[var(--ink)]/30 bg-[var(--slate-50)] hover:bg-[var(--slate-50)] text-[var(--brand-green-hover)] font-semibold text-xs transition-colors flex items-center gap-1.5"
-                >
-                  <RotateCcw size={13} />
-                  <span>Reopen Exception</span>
-                </button>
+                  
+                > <RotateCcw size={13} /> <span>Reopen Exception</span> </LiquidButton>
               ) : (
-                <button
+                <LiquidButton variant="primary"
                   onClick={() => setResolveModalOpen(true)}
-                  className="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white font-semibold text-xs transition-all flex items-center gap-1.5"
-                >
-                  <CheckCircle2 size={14} />
-                  <span>Mark as Resolved</span>
-                </button>
+                  
+                > <CheckCircle2 size={14} /> <span>Mark as Resolved</span> </LiquidButton>
               )}
             </div>
           </div>
@@ -1421,16 +1388,14 @@ export default function CaExceptionsInbox({
               >
                 Reset All
               </button>
-              <button
+              <LiquidButton variant="primary"
                 onClick={() => {
                   setFilterDrawerOpen(false);
                   setPage(1);
                   loadExceptions();
                 }}
-                className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-xs rounded-[var(--radius-control)] transition-colors"
-              >
-                Apply Filters
-              </button>
+                
+              > Apply Filters </LiquidButton>
             </div>
           </div>
         </div>
@@ -1464,19 +1429,15 @@ export default function CaExceptionsInbox({
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2">
-              <button
+              <LiquidButton variant="secondary"
                 onClick={() => setResolveModalOpen(false)}
-                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition-colors"
-              >
-                Cancel
-              </button>
-              <button
+                
+              > Cancel </LiquidButton>
+              <LiquidButton variant="primary"
                 onClick={handleMarkResolved}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
-              >
-                {actionLoading ? "Resolving..." : "Confirm Resolution"}
-              </button>
+                className="disabled:opacity-50"
+              > {actionLoading ? "Resolving..." : "Confirm Resolution"} </LiquidButton>
             </div>
           </div>
         </div>
@@ -1510,19 +1471,15 @@ export default function CaExceptionsInbox({
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2">
-              <button
+              <LiquidButton variant="secondary"
                 onClick={() => setReopenModalOpen(false)}
-                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition-colors"
-              >
-                Cancel
-              </button>
-              <button
+                
+              > Cancel </LiquidButton>
+              <LiquidButton variant="primary"
                 onClick={handleReopen}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
-              >
-                {actionLoading ? "Reopening..." : "Reopen Exception"}
-              </button>
+                className="disabled:opacity-50"
+              > {actionLoading ? "Reopening..." : "Reopen Exception"} </LiquidButton>
             </div>
           </div>
         </div>
@@ -1573,19 +1530,15 @@ export default function CaExceptionsInbox({
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2">
-              <button
+              <LiquidButton variant="secondary"
                 onClick={() => setDocRequestModalOpen(false)}
-                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition-colors"
-              >
-                Cancel
-              </button>
-              <button
+                
+              > Cancel </LiquidButton>
+              <LiquidButton variant="primary"
                 onClick={handleRequestDocument}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] text-[var(--brand-green-text)] font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
-              >
-                {actionLoading ? "Requesting..." : "Send Request"}
-              </button>
+                className="disabled:opacity-50"
+              > {actionLoading ? "Requesting..." : "Send Request"} </LiquidButton>
             </div>
           </div>
         </div>
@@ -1649,19 +1602,15 @@ export default function CaExceptionsInbox({
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2">
-              <button
+              <LiquidButton variant="secondary"
                 onClick={() => setReclassifyModalOpen(false)}
-                className="px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] rounded-[var(--radius-control)] transition-colors"
-              >
-                Cancel
-              </button>
-              <button
+                
+              > Cancel </LiquidButton>
+              <LiquidButton variant="primary"
                 onClick={handleReclassify}
                 disabled={actionLoading}
-                className="px-4 py-2 bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold text-xs rounded-[var(--radius-control)] transition-colors disabled:opacity-50"
-              >
-                {actionLoading ? "Updating..." : "Save Classification"}
-              </button>
+                className="disabled:opacity-50"
+              > {actionLoading ? "Updating..." : "Save Classification"} </LiquidButton>
             </div>
           </div>
         </div>

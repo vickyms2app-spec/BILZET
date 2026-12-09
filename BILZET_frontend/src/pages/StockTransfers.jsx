@@ -12,6 +12,7 @@ import {
   Clock,
   ArrowRight,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { warehousesApi, productsApi } from "../api";
 import { apiError } from "../api/http";
 import SearchBar from "../components/common/SearchBar";
@@ -183,17 +184,14 @@ export default function StockTransfers() {
           </div>
         </div>
 
-        <button
+        <LiquidButton variant="secondary"
           type="button"
           onClick={() => {
             setErrorMsg("");
             setShowModal(true);
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] transition cursor-pointer self-start sm:self-auto"
-        >
-          <Plus size={14} className="text-[var(--text-heading)]" />
-          <span>New Stock Transfer</span>
-        </button>
+          className="self-start sm:self-auto"
+        > <Plus size={14} className="text-[var(--text-heading)]" /> <span>New Stock Transfer</span> </LiquidButton>
       </div>
 
       {/* â”€â”€ Notifications â”€â”€ */}
@@ -224,16 +222,13 @@ export default function StockTransfers() {
           <span className="text-xs text-[var(--text-secondary)] font-medium">
             Total Transfers: <strong className="text-[var(--text-heading)] font-bold">{filteredTransfers.length}</strong>
           </span>
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={loadData}
             disabled={loading}
             title="Refresh transfer history"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
-          >
-            <RefreshCw size={13} className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} />
-            <span>Refresh</span>
-          </button>
+            
+          > <RefreshCw size={13} className={loading ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} /> <span>Refresh</span> </LiquidButton>
         </div>
       </div>
 
@@ -253,14 +248,11 @@ export default function StockTransfers() {
             Easily move inventory items between different godown locations with atomic balance validation.
           </p>
           <div className="mt-4 flex justify-center">
-            <button
+            <LiquidButton variant="primary"
               type="button"
               onClick={() => setShowModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] transition cursor-pointer"
-            >
-              <Plus size={14} className="text-[var(--text-heading)]" />
-              <span>Create First Transfer</span>
-            </button>
+              
+            > <Plus size={14} className="text-[var(--text-heading)]" /> <span>Create First Transfer</span> </LiquidButton>
           </div>
         </div>
       ) : (
@@ -428,21 +420,16 @@ export default function StockTransfers() {
               </div>
 
               <div className="pt-2 flex items-center justify-end gap-2.5 border-t border-[var(--border)]">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-3.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] text-xs font-semibold transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] text-xs font-semibold transition cursor-pointer disabled:opacity-50"
-                >
-                  <ArrowRightLeft size={13} className="text-[var(--text-heading)]" />
-                  <span>{submitting ? "Transferring..." : "Confirm & Transfer"}</span>
-                </button>
+                  className="disabled:opacity-50"
+                > <ArrowRightLeft size={13} className="" /> <span>{submitting ? "Transferring..." : "Confirm & Transfer"}</span> </LiquidButton>
               </div>
             </form>
           </div>

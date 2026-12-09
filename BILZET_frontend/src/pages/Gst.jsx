@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   XCircle,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { reportsApi, settingsApi } from "../api";
 import { downloadGstr1Json, generateGstr1Pdf } from "../utils/gstr1Helper";
 
@@ -266,22 +267,16 @@ export default function Gst() {
             </p>
           </div>
           <div className="mt-5 space-y-2">
-            <button
+            <LiquidButton variant="secondary"
               onClick={handleDownloadGstr1Json}
               disabled={exportingJson}
-              className="btn-secondary text-xs font-semibold w-full justify-between cursor-pointer disabled:opacity-50"
-            >
-              <span>{exportingJson ? "Generating JSON..." : "Export GSTR-1 JSON"}</span>
-              {exportingJson ? <RefreshCw size={13} className="animate-spin" /> : <Download size={13} />}
-            </button>
-            <button
+              className="w-full justify-between disabled:opacity-50"
+            > <span>{exportingJson ? "Generating JSON..." : "Export GSTR-1 JSON"}</span> {exportingJson ? <RefreshCw size={13} className="animate-spin" /> : <Download size={13} />} </LiquidButton>
+            <LiquidButton variant="primary"
               onClick={handleDownloadGstr1Pdf}
               disabled={exportingPdf}
-              className="btn-primary text-xs font-semibold w-full justify-between cursor-pointer disabled:opacity-50"
-            >
-              <span>{exportingPdf ? "Generating PDF..." : "Export GSTR-1 PDF"}</span>
-              {exportingPdf ? <RefreshCw size={13} className="animate-spin" /> : <FileText size={13} />}
-            </button>
+              className="w-full justify-between disabled:opacity-50"
+            > <span>{exportingPdf ? "Generating PDF..." : "Export GSTR-1 PDF"}</span> {exportingPdf ? <RefreshCw size={13} className="animate-spin" /> : <FileText size={13} />} </LiquidButton>
           </div>
         </div>
 
@@ -296,13 +291,10 @@ export default function Gst() {
               Net outward tax payable, CGST &amp; SGST breakdown, and monthly filing figures.
             </p>
           </div>
-          <button
+          <LiquidButton variant="secondary"
             onClick={() => setShowTable(!showTable)}
-            className="mt-5 btn-secondary text-xs font-semibold w-full justify-between"
-          >
-            <span>{showTable ? "Hide Summary Table" : "View Summary Table"}</span>
-            {showTable ? <ChevronUp size={13} /> : <TableIcon size={13} />}
-          </button>
+            className="mt-5 w-full justify-between"
+          > <span>{showTable ? "Hide Summary Table" : "View Summary Table"}</span> {showTable ? <ChevronUp size={13} /> : <TableIcon size={13} />} </LiquidButton>
         </div>
 
         {/* HSN Summary */}
@@ -316,13 +308,10 @@ export default function Gst() {
               HSN-wise invoice details, quantity totals, rate brackets, and tax breakdown.
             </p>
           </div>
-          <button
+          <LiquidButton variant="primary"
             onClick={handleExportHsnCsv}
-            className="mt-5 px-4 py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] text-xs font-semibold w-full flex items-center justify-between transition cursor-pointer"
-          >
-            <span>Export HSN CSV</span>
-            <Download size={13} className="text-[var(--text-heading)]" />
-          </button>
+            className="mt-5 w-full justify-between"
+          > <span>Export HSN CSV</span> <Download size={13} className="" /> </LiquidButton>
         </div>
       </div>
 

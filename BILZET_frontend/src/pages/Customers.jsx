@@ -18,6 +18,7 @@ import {
   ChevronDown,
   Pencil,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { customersApi } from "../api";
 import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
@@ -317,14 +318,11 @@ export default function Customers() {
           </div>
         </div>
 
-        <button
+        <LiquidButton variant="primary"
           type="button"
           onClick={() => setOpenAddModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] transition cursor-pointer"
-        >
-          <UserPlus size={15} className="text-[var(--text-heading)]" />
-          <span>Add Customer</span>
-        </button>
+          
+        > <UserPlus size={15} className="text-[var(--text-heading)]" /> <span>Add Customer</span> </LiquidButton>
       </div>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -460,13 +458,10 @@ export default function Customers() {
                         ? `No customer matching "${search}". Try a different name, phone, or address.`
                         : "Get started by adding your first customer."}
                     </p>
-                    <button
+                    <LiquidButton variant="primary"
                       onClick={() => setOpenAddModal(true)}
-                      className="mt-4 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <UserPlus size={13} className="text-[var(--text-heading)]" />
-                      <span>Add Customer</span>
-                    </button>
+                      className="mt-4"
+                    > <UserPlus size={13} className="text-[var(--text-heading)]" /> <span>Add Customer</span> </LiquidButton>
                   </td>
                 </tr>
               ) : (
@@ -593,23 +588,17 @@ export default function Customers() {
                         onClick={(e) => e.stopPropagation()}
                       >
                         <div className="inline-flex items-center gap-1.5 justify-center">
-                          <button
+                          <LiquidButton variant="secondary"
                             type="button"
                             onClick={() => handleOpenEdit(c)}
                             title="Edit Customer"
-                            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg text-[var(--text-secondary)] hover:bg-[var(--slate-600)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                          >
-                            <Pencil size={12} />
-                            <span>Edit</span>
-                          </button>
-                          <button
+                            
+                          > <Pencil size={12} /> <span>Edit</span> </LiquidButton>
+                          <LiquidButton variant="secondary"
                             type="button"
                             onClick={() => setSelectedCustomer(c)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg text-[var(--text-heading)] hover:bg-[var(--canvas)] transition cursor-pointer"
-                          >
-                            <span>Details</span>
-                            <span aria-hidden="true">&rarr;</span>
-                          </button>
+                            
+                          > <span>Details</span> <span aria-hidden="true">&rarr;</span> </LiquidButton>
                         </div>
                       </td>
                     </tr>
@@ -636,18 +625,15 @@ export default function Customers() {
           footer={
             <div className="w-full flex items-center justify-between">
               {(selectedCustomer.balance || 0) > 0 ? (
-                <button
+                <LiquidButton variant="primary"
                   type="button"
                   onClick={() => {
                     const custName = selectedCustomer.name;
                     setSelectedCustomer(null);
                     navigate("/sales/payments-in", { state: { prefillCustomer: custName } });
                   }}
-                  className="px-3.5 py-2 rounded-[var(--radius-control)] bg-[#111111] hover:bg-[#111111] text-white font-semibold text-xs transition inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <IndianRupee size={14} />
-                  <span>Record Payment-In</span>
-                </button>
+                  
+                > <IndianRupee size={14} /> <span>Record Payment-In</span> </LiquidButton>
               ) : (
                 <div className="flex items-center gap-1.5 text-xs text-[#111111] font-medium">
                   <ShieldCheck size={16} />
@@ -656,14 +642,11 @@ export default function Customers() {
               )}
 
               <div className="flex items-center gap-2">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => handleOpenEdit(selectedCustomer)}
-                  className="px-3.5 py-2 rounded-[var(--radius-control)] bg-white hover:bg-[var(--canvas)] border border-[#F7F8F7] text-[#16A36A] font-semibold text-xs transition inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Pencil size={13} className="text-[var(--text-heading)]" />
-                  <span>Edit</span>
-                </button>
+                  className="text-[#16A36A]"
+                > <Pencil size={13} className="text-[var(--text-heading)]" /> <span>Edit</span> </LiquidButton>
                 <Button
                   variant="neutral"
                   size="sm"

@@ -1,5 +1,6 @@
 ﻿import React, { useRef } from "react";
 import { Upload, Trash2, RotateCcw, Check, X, Image as ImageIcon, FileSignature, Loader2 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 
 /**
  * Inline branding customization panel rendered inside New Bill -> Live Bill Preview.
@@ -109,23 +110,17 @@ export default function LiveBrandingEditor({
           {/* Upload / Replace / Remove */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => logoInputRef.current?.click()}
-                className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[var(--slate-50)] text-[var(--text-heading)] hover:bg-[var(--canvas)] border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5"
-              >
-                <Upload size={12} />
-                <span>{hasLogo ? "Replace Logo" : "Upload Logo"}</span>
-              </button>
+                
+              > <Upload size={12} /> <span>{hasLogo ? "Replace Logo" : "Upload Logo"}</span> </LiquidButton>
               {hasLogo && (
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => onRemoveAsset("logo")}
-                  className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--surface)] border border-[var(--ink)] transition cursor-pointer flex items-center gap-1"
-                >
-                  <Trash2 size={12} />
-                  <span>Remove</span>
-                </button>
+                  
+                > <Trash2 size={12} /> <span>Remove</span> </LiquidButton>
               )}
             </div>
             <label className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-heading)] cursor-pointer">
@@ -232,23 +227,17 @@ export default function LiveBrandingEditor({
           {/* Upload / Replace / Remove */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={() => signatureInputRef.current?.click()}
-                className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[var(--slate-50)] text-[var(--text-heading)] hover:bg-[var(--canvas)] border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5"
-              >
-                <Upload size={12} />
-                <span>{hasSignature ? "Replace Signature" : "Upload Signature"}</span>
-              </button>
+                
+              > <Upload size={12} /> <span>{hasSignature ? "Replace Signature" : "Upload Signature"}</span> </LiquidButton>
               {hasSignature && (
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => onRemoveAsset("signature")}
-                  className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[var(--text-heading)] hover:bg-[var(--surface)] border border-[var(--ink)] transition cursor-pointer flex items-center gap-1"
-                >
-                  <Trash2 size={12} />
-                  <span>Remove</span>
-                </button>
+                  
+                > <Trash2 size={12} /> <span>Remove</span> </LiquidButton>
               )}
             </div>
             <label className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-heading)] cursor-pointer">
@@ -355,35 +344,26 @@ export default function LiveBrandingEditor({
 
       {/* Action Bar: Reset, Cancel, Save */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <button
+        <LiquidButton variant="secondary"
           type="button"
           onClick={onResetDefaults}
           disabled={saving}
-          className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[#737373] hover:bg-[var(--slate-600)] hover:bg-white border border-[var(--border)] transition cursor-pointer flex items-center gap-1 disabled:opacity-50"
-        >
-          <RotateCcw size={12} />
-          <span>Reset</span>
-        </button>
+          className="text-[#737373]"
+        > <RotateCcw size={12} /> <span>Reset</span> </LiquidButton>
 
         <div className="flex items-center gap-2">
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={onCancel}
             disabled={saving}
-            className="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-[#737373] hover:bg-[var(--slate-600)] bg-white border border-[var(--border)] transition cursor-pointer flex items-center gap-1 disabled:opacity-50"
-          >
-            <X size={12} />
-            <span>Cancel</span>
-          </button>
-          <button
+            className="text-[#737373]"
+          > <X size={12} /> <span>Cancel</span> </LiquidButton>
+          <LiquidButton variant="primary"
             type="button"
             onClick={onSave}
             disabled={saving}
-            className="px-3.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#171717] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
-          >
-            {saving ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
-            <span>{saving ? "Saving..." : "Save Customization"}</span>
-          </button>
+            className="text-[11px] disabled:opacity-50"
+          > {saving ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />} <span>{saving ? "Saving..." : "Save Customization"}</span> </LiquidButton>
         </div>
       </div>
     </div>

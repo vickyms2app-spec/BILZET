@@ -5,6 +5,7 @@ import { apiError } from "../../api/http";
 import { Lock, Eye, EyeOff, ShieldCheck, ArrowRight, ShieldAlert, Sparkles } from "lucide-react";
 
 import Logo from "../../components/common/Logo";
+import LiquidButton from "../../components/ui/LiquidButton";
 
 export default function SuperAdminLogin() {
   const [email, setEmail] = useState("Vickyms2app@gmail.com");
@@ -135,23 +136,11 @@ export default function SuperAdminLogin() {
             </div>
 
             {/* Submit */}
-            <button
+            <LiquidButton variant="primary"
               type="submit"
               disabled={busy}
-              className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-[var(--radius-control)] font-bold text-sm bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] hover:brightness-105 active:scale-[0.98] transition-all mt-6 disabled:opacity-50"
-            >
-              {busy ? (
-                <>
-                  <span className="w-4 h-4 rounded-full border-2 border-[#111111]/30 border-t-[#111111] animate-spin" />
-                  Verifying Master Keys…
-                </>
-              ) : (
-                <>
-                  Access Platform Control
-                  <ArrowRight size={16} />
-                </>
-              )}
-            </button>
+              className="w-full text-[#111111] hover:brightness-105 mt-6"
+            > {busy ? ( <> <span className="w-4 h-4 rounded-full border-2 border-[#111111]/30 border-t-[#111111] animate-spin" /> Verifying Master Keys… </> ) : ( <> Access Platform Control <ArrowRight size={16} /> </> )} </LiquidButton>
           </form>
 
           {/* Initial credentials reminder badge */}

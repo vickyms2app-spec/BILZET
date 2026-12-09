@@ -10,6 +10,7 @@ import {
   KeyRound,
   Lock,
 } from "lucide-react";
+import LiquidButton from "../../components/ui/LiquidButton";
 
 export default function SuperAdminSettings() {
   const [config, setConfig] = useState({
@@ -146,14 +147,11 @@ export default function SuperAdminSettings() {
           </div>
 
           <div className="pt-2">
-            <button
+            <LiquidButton variant="primary"
               type="submit"
               disabled={saving}
-              className="px-5 py-2.5 rounded-[var(--radius-control)] bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] font-bold text-xs flex items-center gap-2 transition disabled:opacity-50"
-            >
-              <Save size={14} />
-              {saving ? "Saving…" : "Save Platform Settings"}
-            </button>
+              className="text-[#111111]"
+            > <Save size={14} /> {saving ? "Saving…" : "Save Platform Settings"} </LiquidButton>
           </div>
         </form>
       </div>

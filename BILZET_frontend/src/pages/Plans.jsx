@@ -22,6 +22,7 @@ import {
   Receipt,
   HelpCircle,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import Button, { CompactIconButton } from "../components/common/Button";
 import { subscriptionApi } from "../api";
 import { useAuth } from "../store/auth";
@@ -867,14 +868,11 @@ export default function Plans() {
             Annual billing cycle
           </span>
           {["PREMIUM", "PRO"].includes(subData.currentPlan?.toUpperCase()) && (
-            <button
+            <LiquidButton variant="secondary"
               type="button"
               onClick={() => navigate("/team")}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] transition cursor-pointer"
-            >
-              <Users className="w-3.5 h-3.5 text-[var(--text-heading)]" />
-              <span>Manage Team &amp; Sub-Users</span>
-            </button>
+              
+            > <Users className="w-3.5 h-3.5 text-[var(--text-heading)]" /> <span>Manage Team &amp; Sub-Users</span> </LiquidButton>
           )}
         </div>
       </div>
@@ -999,14 +997,11 @@ export default function Plans() {
           </p>
         </div>
 
-        <button
+        <LiquidButton variant="primary"
           type="button"
           onClick={handleExtraBillsClick}
-          className="shrink-0 self-start sm:self-center px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-bold bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] transition cursor-pointer flex items-center gap-2"
-        >
-          <Plus size={14} className="text-[var(--text-heading)]" />
-          <span>Get Extra 500 Bills</span>
-        </button>
+          className="shrink-0 self-start sm:self-center"
+        > <Plus size={14} className="" /> <span>Get Extra 500 Bills</span> </LiquidButton>
       </div>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -1282,39 +1277,27 @@ export default function Plans() {
 
             <div className="pt-2 flex flex-col gap-2">
               <div className="flex items-center gap-2">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   disabled={paymentProcessing}
                   onClick={() => setCheckoutModal({ open: false, plan: null, extraBills: false })}
-                  className="px-4 py-2.5 rounded-[var(--radius-control)] bg-[var(--canvas)] hover:bg-[#F7F8F7] text-[var(--text-heading)] text-xs font-semibold cursor-pointer transition border border-[var(--border)]"
-                >
-                  Cancel
-                </button>
-                <button
+                  
+                > Cancel </LiquidButton>
+                <LiquidButton variant="secondary"
                   type="button"
                   disabled={paymentProcessing}
                   onClick={checkoutModal.extraBills ? () => confirmPayment() : handleRazorpayCheckout}
-                  className="flex-1 py-2.5 rounded-full bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--brand-green-text)] text-xs font-bold transition flex items-center justify-center gap-2 disabled:opacity-50"
-                >
-                  <CreditCard size={14} className="text-[var(--text-heading)]" />
-                  <span>
-                    {checkoutModal.extraBills
-                      ? `Pay ${checkoutModal.plan.price}`
-                      : `Pay with Razorpay (${checkoutModal.plan.price})`}
-                  </span>
-                </button>
+                  className="flex-1"
+                > <CreditCard size={14} className="text-[var(--text-heading)]" /> <span> {checkoutModal.extraBills ? `Pay ${checkoutModal.plan.price}` : `Pay with Razorpay (${checkoutModal.plan.price})`} </span> </LiquidButton>
               </div>
 
               {!checkoutModal.extraBills && (
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   disabled={paymentProcessing}
                   onClick={handleOpenUpiModal}
-                  className="w-full py-2.5 rounded-full bg-[var(--canvas)] hover:bg-[var(--canvas)] text-[var(--text-heading)] text-xs font-semibold border border-[var(--border)] transition flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <QrCode size={14} className="text-[var(--text-heading)]" />
-                  <span>Pay via Direct UPI QR instead</span>
-                </button>
+                  className="w-full"
+                > <QrCode size={14} className="text-[var(--text-heading)]" /> <span>Pay via Direct UPI QR instead</span> </LiquidButton>
               )}
             </div>
           </div>

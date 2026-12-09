@@ -15,6 +15,7 @@ import {
   MapPin,
   FileText,
 } from "lucide-react";
+import LiquidButton from "../components/ui/LiquidButton";
 import { useNavigate } from "react-router-dom";
 import { onlineOrdersApi, productsApi } from "../api";
 import SearchBar from "../components/common/SearchBar";
@@ -137,13 +138,10 @@ export default function OnlineOrders() {
           </div>
         </div>
 
-        <button
+        <LiquidButton variant="primary"
           onClick={() => setShowCreateModal(true)}
-          className="h-10 px-4 rounded-[var(--radius-control)] bg-[var(--ink)] hover:bg-[var(--ink)] text-white text-xs font-semibold shrink-0 inline-flex items-center justify-center gap-1.5 transition cursor-pointer self-start sm:self-center"
-        >
-          <Plus size={15} className="text-[var(--text-heading)]" />
-          <span>New Online Order</span>
-        </button>
+          className="shrink-0 self-start sm:self-center"
+        > <Plus size={15} className="text-[var(--text-heading)]" /> <span>New Online Order</span> </LiquidButton>
       </div>
 
       {/* Notifications */}
@@ -353,16 +351,13 @@ export default function OnlineOrders() {
               </div>
 
               {/* Quick Action: Convert to Sales Invoice */}
-              <button
+              <LiquidButton variant="primary"
                 onClick={() => {
                   setSelectedOrder(null);
                   nav("/billing");
                 }}
-                className="w-full py-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] text-[var(--brand-green-text)] font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
-              >
-                <FileText size={14} className="text-[var(--text-heading)]" />
-                <span>Convert to Tax Invoice</span>
-              </button>
+                className="w-full"
+              > <FileText size={14} className="text-[var(--text-heading)]" /> <span>Convert to Tax Invoice</span> </LiquidButton>
             </div>
           </div>
         </div>
@@ -490,21 +485,16 @@ export default function OnlineOrders() {
               </div>
 
               <div className="flex justify-end gap-2.5 pt-4 border-t border-[var(--border)]">
-                <button
+                <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border)] font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] hover:bg-[var(--slate-600)] transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
+                  
+                > Cancel </LiquidButton>
+                <LiquidButton variant="primary"
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold flex items-center gap-2 transition cursor-pointer"
-                >
-                  {submitting && <RefreshCw size={13} className="animate-spin text-[var(--text-heading)]" />}
-                  <span>Create Order</span>
-                </button>
+                  
+                > {submitting && <RefreshCw size={13} className="animate-spin " />} <span>Create Order</span> </LiquidButton>
               </div>
             </form>
           </div>

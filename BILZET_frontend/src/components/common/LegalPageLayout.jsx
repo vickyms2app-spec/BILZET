@@ -1,6 +1,7 @@
 ﻿import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import Logo from "./Logo";
+import LiquidButton from "../ui/LiquidButton";
 
 const POLICY_TABS = [
   { label: "About Us", path: "/about-us" },
@@ -19,14 +20,11 @@ export default function LegalPageLayout({ title, lastUpdated = "November 2026", 
       {/* Top Bar */}
       <header className="h-16 bg-[var(--canvas)] border-b border-[#F7F8F7] px-4 sm:px-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <button
+          <LiquidButton variant="secondary"
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text-heading)] transition cursor-pointer"
-          >
-            <ArrowLeft size={14} />
-            <span>Back</span>
-          </button>
+            
+          > <ArrowLeft size={14} /> <span>Back</span> </LiquidButton>
           <Link to="/" className="flex items-center">
             <Logo theme="light" size="sm" />
           </Link>

@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Smartphone,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import Button, { CompactIconButton } from "../common/Button";
 
 export default function UpiPaymentModal({
@@ -114,14 +115,11 @@ export default function UpiPaymentModal({
             <div className="p-3.5 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] text-xs font-mono text-[var(--text-secondary)]">
               Reference: <strong className="text-[var(--text-heading)]">{utrNumber || "UPI-VERIFIED-TXN"}</strong>
             </div>
-            <button
+            <LiquidButton variant="primary"
               type="button"
               onClick={onClose}
-              className="w-full py-3 rounded-full bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--text-heading)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2"
-            >
-              <CheckCircle2 size={16} />
-              <span>Continue to Print Invoice</span>
-            </button>
+              className="w-full"
+            > <CheckCircle2 size={16} /> <span>Continue to Print Invoice</span> </LiquidButton>
           </div>
         ) : (
           /* Active Payment Flow */
@@ -156,14 +154,11 @@ export default function UpiPaymentModal({
                 </span>
                 <span className="font-mono font-bold text-[var(--text-heading)]">{upiId}</span>
               </div>
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={handleCopyLink}
-                className="px-3 py-1.5 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--text-heading)] text-xs font-semibold border border-[var(--border)] transition cursor-pointer flex items-center gap-1.5"
-              >
-                {copied ? <CheckCircle2 size={13} className="text-[var(--brand-green-hover)]" /> : <Copy size={13} />}
-                <span>{copied ? "Copied!" : "Copy"}</span>
-              </button>
+                
+              > {copied ? <CheckCircle2 size={13} className="text-[var(--brand-green-hover)]" /> : <Copy size={13} />} <span>{copied ? "Copied!" : "Copy"}</span> </LiquidButton>
             </div>
 
             {/* Manual UTR Reference Input */}
@@ -192,15 +187,12 @@ export default function UpiPaymentModal({
                 <span>Open UPI App</span>
               </a>
 
-              <button
+              <LiquidButton variant="primary"
                 type="button"
                 disabled={status === "VERIFYING"}
                 onClick={handleConfirmPayment}
-                className="flex-1 py-3 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[#111111] text-[var(--text-heading)] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
-              >
-                {status === "VERIFYING" ? <RefreshCw size={14} className="animate-spin text-[var(--text-heading)]" /> : <CheckCircle2 size={14} />}
-                <span>{status === "VERIFYING" ? "Verifying..." : "Confirm Payment Received"}</span>
-              </button>
+                className="flex-1"
+              > {status === "VERIFYING" ? <RefreshCw size={14} className="animate-spin text-[var(--text-heading)]" /> : <CheckCircle2 size={14} />} <span>{status === "VERIFYING" ? "Verifying..." : "Confirm Payment Received"}</span> </LiquidButton>
             </div>
           </div>
         )}

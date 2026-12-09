@@ -19,6 +19,7 @@ import {
   Sparkles,
   Loader2,
 } from "lucide-react";
+import LiquidButton from "../ui/LiquidButton";
 import html2canvas from "html2canvas-pro";
 import { jsPDF } from "jspdf";
 import { preloadPrintableImages, sanitizeClonedDocumentForPdf } from "../../utils/pdfRenderUtils";
@@ -802,55 +803,28 @@ export default function TaxInvoice({
             </div>
 
             <div className="flex items-center gap-2">
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={handlePrint}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#F7F8F7] hover:bg-[#F7F8F7] text-[#111111] border border-[#F7F8F7] shadow-2xs transition active:scale-95 cursor-pointer"
+                className="text-[#111111]"
                 title="Print Invoice"
-              >
-                <Printer size={13} />
-                <span>Print</span>
-              </button>
+              > <Printer size={13} /> <span>Print</span> </LiquidButton>
 
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={handleDownloadPdf}
                 disabled={downloadingPdf || sharingWhatsApp}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-[#EAF7F0] text-[#111111] border border-[#F7F8F7] transition active:scale-95 cursor-pointer disabled:opacity-60 shadow-2xs"
+                className="text-[#111111]"
                 title="Download official PDF file"
-              >
-                {downloadingPdf ? (
-                  <>
-                    <Loader2 size={13} className="animate-spin text-[#111111]" />
-                    <span>Generating...</span>
-                  </>
-                ) : (
-                  <>
-                    <Download size={13} />
-                    <span>Export PDF</span>
-                  </>
-                )}
-              </button>
+              > {downloadingPdf ? ( <> <Loader2 size={13} className="animate-spin text-[#111111]" /> <span>Generating...</span> </> ) : ( <> <Download size={13} /> <span>Export PDF</span> </> )} </LiquidButton>
 
-              <button
+              <LiquidButton variant="secondary"
                 type="button"
                 onClick={!isQuotationDoc ? () => setShowDirectWhatsAppModal(true) : handleShareWhatsApp}
                 disabled={sharingWhatsApp || downloadingPdf}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#111111] hover:bg-[#111111] text-white shadow-2xs transition active:scale-95 cursor-pointer disabled:opacity-60"
+                
                 title={customerPhone ? `Send official ${isQuotationDoc ? "Quotation" : "Invoice"} PDF to ${customerPhone} via WhatsApp` : "Share PDF via WhatsApp"}
-              >
-                {sharingWhatsApp ? (
-                  <>
-                    <Loader2 size={13} className="animate-spin text-white" />
-                    <span>Preparing...</span>
-                  </>
-                ) : (
-                  <>
-                    <MessageCircle size={13} className="fill-current" />
-                    <span>WhatsApp</span>
-                  </>
-                )}
-              </button>
+              > {sharingWhatsApp ? ( <> <Loader2 size={13} className="animate-spin " /> <span>Preparing...</span> </> ) : ( <> <MessageCircle size={13} className="fill-current" /> <span>WhatsApp</span> </> )} </LiquidButton>
 
               {isModal && onClose && (
                 <button
