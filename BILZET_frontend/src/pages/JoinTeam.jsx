@@ -501,45 +501,6 @@ export default function JoinTeam() {
           </p>
         </section>
 
-        {/* 4. Verified Email Section */}
-        <section
-          className="rounded-[var(--radius-panel)] bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 mb-6"
-          aria-label="Account verified email"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--canvas)] border border-[#F7F8F7] flex items-center justify-center shrink-0 mt-0.5 text-[var(--text-heading)]">
-                <Mail size={18} />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[13px] font-semibold text-[var(--text-heading)]">
-                    Verified email address
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-heading)]">
-                    <CheckCircle2 size={11} className="text-[var(--brand-green-hover)]" />
-                    <span>Verified</span>
-                  </span>
-                </div>
-                <div className="text-[14px] sm:text-[15px] font-medium text-[var(--text-heading)] font-mono mt-0.5 truncate">
-                  {userEmail}
-                </div>
-                <p className="text-[12px] sm:text-[13px] text-[var(--text-secondary)] mt-0.5 leading-normal">
-                  Store invitations will be linked to this email address.
-                </p>
-              </div>
-            </div>
-
-            {/* Copy Email button */}
-            <LiquidButton variant="primary"
-              type="button"
-              onClick={handleCopyEmail}
-              className="active:scale-95 shrink-0 self-start sm:self-center"
-              aria-label="Copy verified account email"
-            > {copiedEmail ? ( <> <Check size={13} className="" /> <span className="">Copied!</span> </> ) : ( <> <Copy size={13} /> <span>Copy Email</span> </> )} </LiquidButton>
-          </div>
-        </section>
-
         {/* 5. Four-Option Business Ecosystem Cards */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 items-stretch">
           {/* OPTION 1 — CREATE YOUR BUSINESS */}
