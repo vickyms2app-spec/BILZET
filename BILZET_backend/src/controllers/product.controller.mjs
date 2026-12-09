@@ -109,12 +109,19 @@ export const getProductById = asyncHandler(async (req, res) => {
 });
 
 export const getProductByBarcode = asyncHandler(async (req, res) => {
-  const activeBusinessId = requireTenantId(req);
+  const activeBusinessId = requireTenantId(req) || req.query.businessId;
+  if (!activeBusinessId) {
+    throw ApiError.forbidden('Business store context is required');
+  }
+  const rawBarcode = String(req.params.barcode || '').trim();
+  if (!rawBarcode) {
+    throw ApiError.badRequest('Barcode is required');
+  }
+
   const product = await prisma.product.findFirst({
     where: {
-      barcode: req.params.barcode,
-      isActive: true,
-      ...(activeBusinessId ? { businessId: activeBusinessId } : {}),
+      barcode: rawBarcode,
+      businessId: activeBusinessId,
     },
     include: {
       category: { select: { id: true, name: true } },
@@ -122,7 +129,10 @@ export const getProductByBarcode = asyncHandler(async (req, res) => {
     },
   });
   if (!product) {
-    throw ApiError.notFound(`No active product found with barcode '${req.params.barcode}'`);
+    throw ApiError.notFound(`No product found with barcode '${rawBarcode}'`);
+  }
+  if (!product.isActive) {
+    throw ApiError.conflict(`Product '${product.name}' with barcode '${rawBarcode}' is inactive in Inventory`);
   }
   return sendResponse(res, 200, { product: mapProduct(product) }, 'Product fetched successfully');
 });
@@ -206,15 +216,18 @@ export const createProduct = asyncHandler(async (req, res) => {
     throw ApiError.conflict(`Product with SKU '${sku}' already exists`);
   }
 
-  if (barcode) {
+  const normalizedBarcode =
+    barcode !== undefined && barcode !== null ? String(barcode).trim() : '';
+
+  if (normalizedBarcode) {
     const existingBarcode = await prisma.product.findFirst({
       where: {
-        barcode,
-        ...(activeBusinessId ? { businessId: activeBusinessId } : {}),
+        barcode: normalizedBarcode,
+        businessId: activeBusinessId,
       },
     });
     if (existingBarcode) {
-      throw ApiError.conflict(`Product with barcode '${barcode}' already exists`);
+      throw ApiError.conflict(`Product with barcode '${normalizedBarcode}' already exists in this business`);
     }
   }
 
@@ -222,7 +235,7 @@ export const createProduct = asyncHandler(async (req, res) => {
     data: {
       name,
       sku: sku.toUpperCase(),
-      barcode: barcode || generateBarcodeString(),
+      barcode: normalizedBarcode || generateBarcodeString(),
       categoryId: resolvedCategoryId,
       brand,
       unit,
@@ -316,15 +329,18 @@ export const updateProduct = asyncHandler(async (req, res) => {
     }
   }
 
-  if (barcode && barcode !== existing.barcode) {
+  const normalizedUpdateBarcode =
+    barcode !== undefined && barcode !== null ? String(barcode).trim() : undefined;
+
+  if (normalizedUpdateBarcode && normalizedUpdateBarcode !== existing.barcode) {
     const existingBarcode = await prisma.product.findFirst({
       where: {
-        barcode,
+        barcode: normalizedUpdateBarcode,
         ...(scopeBusinessId ? { businessId: scopeBusinessId } : {}),
       },
     });
     if (existingBarcode && existingBarcode.id !== id) {
-      throw ApiError.conflict(`Product with barcode '${barcode}' already exists`);
+      throw ApiError.conflict(`Product with barcode '${normalizedUpdateBarcode}' already exists in this business`);
     }
   }
 
@@ -340,7 +356,7 @@ export const updateProduct = asyncHandler(async (req, res) => {
     data: {
       ...(name && { name }),
       ...(sku && { sku: sku.toUpperCase() }),
-      ...(barcode && { barcode }),
+      ...(normalizedUpdateBarcode && { barcode: normalizedUpdateBarcode }),
       ...(resolvedCategoryId !== undefined && { categoryId: resolvedCategoryId }),
       ...(brand !== undefined && { brand }),
       ...(unit && { unit }),

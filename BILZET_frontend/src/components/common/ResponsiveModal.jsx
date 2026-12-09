@@ -18,6 +18,7 @@ export default function ResponsiveModal({
   children,
   footer,
   maxWidth = "max-w-lg",
+  zIndexClass = "z-[9999]",
 }) {
   useEffect(() => {
     if (!isOpen) return;
@@ -40,7 +41,7 @@ export default function ResponsiveModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[var(--ink)]/60 backdrop-blur-[2px] animate-in fade-in duration-150"
+      className={`fixed inset-0 ${zIndexClass} flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[var(--ink)]/60 backdrop-blur-[2px] animate-in fade-in duration-150`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.();
       }}

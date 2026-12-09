@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import {
   Store,
@@ -390,10 +390,9 @@ export default function RegisterShop() {
         localStorage.setItem("token", res.token);
       }
 
-      // Immediately cache store in localStorage for instant synchronization
+      // Immediately cache store in localStorage & Zustand for instant synchronization
       if (res?.store) {
-        localStorage.setItem("bilzet_active_store_id", res.store.id);
-        localStorage.setItem("bilzet_active_store", JSON.stringify(res.store));
+        useStore.getState().setActiveStore(res.store);
         try {
           const prevSettings = JSON.parse(localStorage.getItem("bilzet_invoice_settings") || "{}");
           localStorage.setItem(

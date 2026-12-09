@@ -17,6 +17,8 @@ import {
   LogOut,
   Camera,
 } from "lucide-react";
+import { BrowserMultiFormatReader } from "@zxing/browser";
+import { BarcodeFormat, DecodeHintType } from "@zxing/library";
 import { scannerApi } from "../api";
 
 // Subtle Web Audio Feedback chime
@@ -248,6 +250,12 @@ export default function MobileScanner() {
   };
 
   const stopCamera = () => {
+    try {
+      if (videoRef.current?._zxingControls) {
+        videoRef.current._zxingControls.stop();
+        videoRef.current._zxingControls = null;
+      }
+    } catch (_) {}
     if (scanIntervalRef.current) {
       clearInterval(scanIntervalRef.current);
       scanIntervalRef.current = null;
@@ -286,19 +294,52 @@ export default function MobileScanner() {
   };
 
   // 3. Continuous Barcode Recognition & Transmission Loop
-  const initBarcodeDetection = () => {
+  const initBarcodeDetection = async () => {
     if (scanIntervalRef.current) {
       clearInterval(scanIntervalRef.current);
+    }
+
+    try {
+      const hints = new Map();
+      hints.set(DecodeHintType.POSSIBLE_FORMATS, [
+        BarcodeFormat.EAN_13,
+        BarcodeFormat.EAN_8,
+        BarcodeFormat.UPC_A,
+        BarcodeFormat.UPC_E,
+        BarcodeFormat.CODE_128,
+        BarcodeFormat.CODE_39,
+        BarcodeFormat.ITF,
+        BarcodeFormat.CODABAR,
+        BarcodeFormat.QR_CODE,
+      ]);
+      hints.set(DecodeHintType.TRY_HARDER, true);
+      const reader = new BrowserMultiFormatReader(hints, {
+        delayBetweenScanAttempts: 120,
+        delayBetweenScanSuccess: 800,
+      });
+      if (videoRef.current) {
+        const controls = await reader.decodeFromVideoElement(videoRef.current, (result) => {
+          const text = result?.getText?.();
+          if (text) transmitBarcode(text);
+        });
+        if (videoRef.current) {
+          videoRef.current._zxingControls = controls;
+        } else {
+          controls?.stop();
+        }
+      }
+    } catch (e) {
+      console.warn("ZXing init note:", e);
     }
 
     if ("BarcodeDetector" in window) {
       try {
         const detector = new window.BarcodeDetector({
-          formats: ["code_128", "code_39", "ean_13", "ean_8", "upc_a", "upc_e", "qr_code", "itf"],
+          formats: ["code_128", "code_39", "ean_13", "ean_8", "upc_a", "upc_e", "qr_code", "itf", "codabar"],
         });
 
         scanIntervalRef.current = setInterval(async () => {
-          if (videoRef.current && videoRef.current.readyState === videoRef.current.HAVE_ENOUGH_DATA) {
+          if (videoRef.current && videoRef.current.readyState >= 2) {
             try {
               const barcodes = await detector.detect(videoRef.current);
               if (barcodes && barcodes.length > 0) {
@@ -309,7 +350,7 @@ export default function MobileScanner() {
               }
             } catch (_) {}
           }
-        }, 280);
+        }, 220);
       } catch (e) {
         console.warn("BarcodeDetector init note:", e);
       }
@@ -517,14 +558,24 @@ export default function MobileScanner() {
         <section className="bg-white rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden space-y-3">
           {/* Active Camera Viewport or Idle Dashboard */}
           {isScanning ? (
-            <div className="relative bg-[var(--ink)] aspect-4/3 w-full flex items-center justify-center overflow-hidden">
-              {cameraLoading ? (
-                <div className="text-center text-[var(--on-ink-muted)] space-y-2">
+            <div className="relative bg-black aspect-[4/3] w-full flex items-center justify-center overflow-hidden">
+              <video
+                ref={videoRef}
+                autoPlay
+                playsInline
+                muted
+                className={`w-full h-full object-cover ${cameraError ? "hidden" : "block"}`}
+              />
+
+              {cameraLoading && (
+                <div className="absolute inset-0 bg-[var(--ink)]/90 flex flex-col items-center justify-center text-center text-[var(--on-ink-muted)] space-y-2">
                   <RefreshCw size={28} className="animate-spin text-[var(--on-ink)] mx-auto" />
                   <p className="text-xs font-medium">Starting mobile camera stream...</p>
                 </div>
-              ) : cameraError ? (
-                <div className="p-5 text-center text-[var(--on-ink)] space-y-2.5">
+              )}
+
+              {cameraError && (
+                <div className="absolute inset-0 bg-[var(--ink)]/95 flex flex-col items-center justify-center p-5 text-center text-[var(--on-ink)] space-y-2.5">
                   <AlertCircle size={28} className="text-[var(--on-ink)] mx-auto" />
                   <p className="text-xs leading-relaxed">{cameraError}</p>
                   <button
@@ -536,24 +587,18 @@ export default function MobileScanner() {
                     <span>Allow Camera &amp; Retry</span>
                   </button>
                 </div>
-              ) : (
-                <>
-                  <video
-                    ref={videoRef}
-                    autoPlay
-                    playsInline
-                    muted
-                    className="w-full h-full object-cover"
-                  />
+              )}
 
+              {!cameraLoading && !cameraError && (
+                <>
                   {/* Centered Reticle & Laser Beam */}
                   <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                    <div className="w-64 h-40 border-2 bg-[var(--ink)]/80 rounded-[var(--radius-panel)] relative overflow-hidden">
-                      <div className="absolute left-2 right-2 h-0.5 bg-[var(--ink)] animate-scan-laser pointer-events-none" />
-                      <span className="absolute -top-1 -left-1 w-4 h-4 border-t-3 border-l-3 bg-[var(--ink)] rounded-tl-sm" />
-                      <span className="absolute -top-1 -right-1 w-4 h-4 border-t-3 border-r-3 bg-[var(--ink)] rounded-tr-sm" />
-                      <span className="absolute -bottom-1 -left-1 w-4 h-4 border-b-3 border-l-3 bg-[var(--ink)] rounded-bl-sm" />
-                      <span className="absolute -bottom-1 -right-1 w-4 h-4 border-b-3 border-r-3 bg-[var(--ink)] rounded-br-sm" />
+                    <div className="w-64 h-40 border-2 border-[var(--brand-green)]/70 bg-transparent rounded-[var(--radius-panel)] relative overflow-hidden">
+                      <div className="absolute left-2 right-2 h-0.5 bg-[var(--brand-green)] animate-scan-laser pointer-events-none" />
+                      <span className="absolute -top-1 -left-1 w-4 h-4 border-t-3 border-l-3 border-[var(--brand-green)] rounded-tl-sm" />
+                      <span className="absolute -top-1 -right-1 w-4 h-4 border-t-3 border-r-3 border-[var(--brand-green)] rounded-tr-sm" />
+                      <span className="absolute -bottom-1 -left-1 w-4 h-4 border-b-3 border-l-3 border-[var(--brand-green)] rounded-bl-sm" />
+                      <span className="absolute -bottom-1 -right-1 w-4 h-4 border-b-3 border-r-3 border-[var(--brand-green)] rounded-br-sm" />
                     </div>
                   </div>
 

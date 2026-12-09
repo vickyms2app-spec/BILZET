@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   Plus,
@@ -73,9 +73,7 @@ export default function Invoices() {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const tabParam = params.get("tab");
-    if (tabParam === "quotations" || tabParam === "invoices") {
-      setActiveTab(tabParam);
-    }
+    setActiveTab(tabParam === "quotations" ? "quotations" : "invoices");
   }, [location.search]);
 
   // Common filters & states
@@ -407,42 +405,6 @@ export default function Invoices() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
-          {/* Top Document Tab Switcher (Sales Invoices vs Quotations) */}
-          <div className="inline-flex p-1 bg-[var(--canvas)] rounded-full border border-[#F7F8F7]">
-            <button
-              type="button"
-              id="invoices-tab-btn"
-              onClick={() => handleSwitchTab("invoices")}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
-                activeTab === "invoices"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
-              }`}
-            >
-              <FileText size={13} className={activeTab === "invoices" ? "text-[var(--text-heading)]" : ""} />
-              <span>Invoices</span>
-              <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${activeTab === "invoices" ? "bg-white/20 text-white" : "bg-white text-[var(--text-secondary)]"}`}>
-                {safeInvoices.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              id="quotations-tab-btn"
-              onClick={() => handleSwitchTab("quotations")}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
-                activeTab === "quotations"
-                  ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
-              }`}
-            >
-              <FileSpreadsheet size={13} className={activeTab === "quotations" ? "text-[var(--text-heading)]" : ""} />
-              <span>Quotations</span>
-              <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${activeTab === "quotations" ? "bg-white/20 text-white" : "bg-white text-[var(--text-secondary)]"}`}>
-                {safeQuotations.length}
-              </span>
-            </button>
-          </div>
-
           <Button
             variant="neutral"
             size="sm"

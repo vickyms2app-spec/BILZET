@@ -17,6 +17,7 @@ import {
   FileText,
   Download,
   FileSpreadsheet,
+  Scan,
 } from "lucide-react";
 import { inventoryApi, productsApi, warehousesApi } from "../api";
 import { useAuth } from "../store/auth";
@@ -24,6 +25,8 @@ import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
 import Button from "../components/common/Button";
 import SearchableSelect from "../components/common/SearchableSelect";
+import BarcodeScannerModal from "../components/pos/BarcodeScannerModal";
+import QuickAddProductModal from "../components/inventory/QuickAddProductModal";
 
 // Predefined palette of soft, professional colors for deterministic avatar assignment
 const PRODUCT_AVATAR_PALETTES = [
@@ -70,6 +73,9 @@ export default function Inventory() {
   const [adjustQty, setAdjustQty] = useState("10");
   const [reasonSelect, setReasonSelect] = useState("New Purchase");
   const [customReason, setCustomReason] = useState("");
+  const [showScannerModal, setShowScannerModal] = useState(false);
+  const [showQuickAddModal, setShowQuickAddModal] = useState(false);
+  const [quickAddBarcode, setQuickAddBarcode] = useState("");
 
   const loadData = async () => {
     setLoading(true);
@@ -608,6 +614,15 @@ export default function Inventory() {
           >
             <FileSpreadsheet size={13} className="text-[var(--brand-green-hover)]" />
             <span>Export Stock</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowScannerModal(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-control)] text-xs font-semibold bg-white border border-[var(--border)] hover:bg-[var(--canvas)] text-[var(--text-heading)] transition cursor-pointer"
+          >
+            <Scan size={14} />
+            <span>Scan Barcode</span>
           </button>
 
           <button
@@ -1326,6 +1341,43 @@ export default function Inventory() {
           </div>
         </form>
       </Modal>
+
+      <BarcodeScannerModal
+        isOpen={showScannerModal}
+        onClose={() => setShowScannerModal(false)}
+        mode="inventory"
+        title="Scan Inventory Barcode"
+        footerText="Scan a product barcode to open stock adjustment or register a new product."
+        availableProducts={inventory}
+        onProductScanned={(prod) => {
+          setShowScannerModal(false);
+          openAdjustModalFor(prod);
+          return { success: true, message: `Selected "${prod.name}" for adjustment` };
+        }}
+        onRegisterNewProduct={(code) => {
+          setShowScannerModal(false);
+          setQuickAddBarcode(String(code || "").trim());
+          setShowQuickAddModal(true);
+        }}
+      />
+
+      <QuickAddProductModal
+        isOpen={showQuickAddModal}
+        onClose={() => {
+          setShowQuickAddModal(false);
+          setQuickAddBarcode("");
+        }}
+        initialBarcode={quickAddBarcode}
+        onSuccess={(createdProduct) => {
+          loadInventory();
+          if (createdProduct?.name) {
+            setNotification({
+              type: "success",
+              message: `Product "${createdProduct.name}" added to inventory.`,
+            });
+          }
+        }}
+      />
     </div>
   );
 }

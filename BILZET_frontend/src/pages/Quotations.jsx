@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Plus,
@@ -169,16 +169,34 @@ export default function Quotations() {
         settingsApi.get().catch(() => null),
       ]);
 
-      const quotesList = Array.isArray(quotesRes)
+      const rawQuotes = Array.isArray(quotesRes)
         ? quotesRes
-        : quotesRes?.data || quotesRes?.quotations || [];
-      setQuotations(quotesList);
+        : Array.isArray(quotesRes?.quotations)
+          ? quotesRes.quotations
+          : Array.isArray(quotesRes?.data?.quotations)
+            ? quotesRes.data.quotations
+            : Array.isArray(quotesRes?.data)
+              ? quotesRes.data
+              : [];
+      setQuotations(rawQuotes);
 
-      const prods = prodsRes?.products || (Array.isArray(prodsRes) ? prodsRes : []);
-      setCatalogProducts(prods);
+      const rawProds = Array.isArray(prodsRes?.products)
+        ? prodsRes.products
+        : Array.isArray(prodsRes?.data?.products)
+          ? prodsRes.data.products
+          : Array.isArray(prodsRes)
+            ? prodsRes
+            : [];
+      setCatalogProducts(rawProds);
 
-      const custs = custsRes?.customers || (Array.isArray(custsRes) ? custsRes : []);
-      setCustomerList(custs);
+      const rawCusts = Array.isArray(custsRes?.customers)
+        ? custsRes.customers
+        : Array.isArray(custsRes?.data?.customers)
+          ? custsRes.data.customers
+          : Array.isArray(custsRes)
+            ? custsRes
+            : [];
+      setCustomerList(rawCusts);
 
       if (setsRes) {
         setShopSettings(setsRes.settings ? { ...setsRes, ...setsRes.settings } : setsRes);
@@ -516,7 +534,8 @@ export default function Quotations() {
 
   // Filtered Quotations
   const filteredQuotations = useMemo(() => {
-    return quotations.filter((q) => {
+    const safeList = Array.isArray(quotations) ? quotations : [];
+    return safeList.filter((q) => {
       const qNum = (q.quotationNumber || q.number || "").toLowerCase();
       const cName = (q.customerName || q.customer?.name || "").toLowerCase();
       const cPhone = (q.customerPhone || q.customer?.phone || "").toLowerCase();

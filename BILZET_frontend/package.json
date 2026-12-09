@@ -13,6 +13,8 @@
     "@hookform/resolvers": "^5.2.1",
     "@tailwindcss/vite": "^4.1.13",
     "@vitejs/plugin-react": "^4.3.4",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
     "axios": "^1.12.2",
     "framer-motion": "^12.23.22",
     "html2canvas-pro": "^2.6.4",

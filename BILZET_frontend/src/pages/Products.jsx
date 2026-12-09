@@ -19,11 +19,13 @@ import {
   Folder,
   ArrowUpDown,
   Building2,
+  Scan,
 } from "lucide-react";
 import { apiError } from "../api/http";
 import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
 import Button, { CompactIconButton } from "../components/common/Button";
+import BarcodeScannerModal from "../components/pos/BarcodeScannerModal";
 import SearchableSelect from "../components/common/SearchableSelect";
 import SearchableCombobox from "../components/common/SearchableCombobox";
 import { usePermissions } from "../hooks/usePermissions";
@@ -113,6 +115,8 @@ export default function Products() {
   const [categoryLoading, setCategoryLoading] = useState(false);
   const [savingCategory, setSavingCategory] = useState(false);
   const [savingProduct, setSavingProduct] = useState(false);
+  const [showScannerModal, setShowScannerModal] = useState(false);
+  const [prefillBarcode, setPrefillBarcode] = useState("");
   const productFormRef = useRef(null);
   const categoryFormRef = useRef(null);
 
@@ -495,17 +499,28 @@ export default function Products() {
 
         <div className="flex items-center gap-2.5">
           {activeTab === "products" ? (
-            <Button
-              variant="primary"
-              size="sm"
-              icon={Plus}
-              onClick={() => {
-                setEditProduct(null);
-                setOpenProductModal(true);
-              }}
-            >
-              Add Product
-            </Button>
+            <>
+              <Button
+                variant="secondary"
+                size="sm"
+                icon={Scan}
+                onClick={() => setShowScannerModal(true)}
+              >
+                Scan Barcode
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                icon={Plus}
+                onClick={() => {
+                  setEditProduct(null);
+                  setPrefillBarcode("");
+                  setOpenProductModal(true);
+                }}
+              >
+                Add Product
+              </Button>
+            </>
           ) : (
             <Button
               variant="primary"
@@ -1080,6 +1095,7 @@ export default function Products() {
         }
       >
         <form
+          key={editProduct?.id || editProduct?._id || prefillBarcode || "new-product"}
           id="product-form"
           ref={productFormRef}
           onKeyDown={(e) => handleSmartFormKeyDown(e, productFormRef.current)}
@@ -1119,7 +1135,7 @@ export default function Products() {
             <label className="block font-semibold text-[var(--text-secondary)] mb-1">Barcode</label>
             <input
               name="barcode"
-              defaultValue={editProduct?.barcode}
+              defaultValue={editProduct?.barcode || prefillBarcode}
               placeholder="e.g. 8901030383822 (auto-generated if empty)"
               className="w-full px-3 py-2 border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)] font-mono text-[var(--text-heading)]"
             />
@@ -1622,6 +1638,27 @@ export default function Products() {
           </div>
         </form>
       </Modal>
+
+      <BarcodeScannerModal
+        isOpen={showScannerModal}
+        onClose={() => setShowScannerModal(false)}
+        mode="inventory"
+        title="Scan Product Barcode"
+        footerText="Found products open for editing; unknown barcodes can be registered immediately."
+        availableProducts={rawProducts}
+        onProductScanned={(prod) => {
+          setShowScannerModal(false);
+          setEditProduct(prod);
+          setOpenProductModal(true);
+          return { success: true, message: `Loaded "${prod.name}"` };
+        }}
+        onRegisterNewProduct={(code) => {
+          setShowScannerModal(false);
+          setEditProduct(null);
+          setPrefillBarcode(code || "");
+          setOpenProductModal(true);
+        }}
+      />
     </div>
   );
 }

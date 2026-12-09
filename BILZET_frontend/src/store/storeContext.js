@@ -1,14 +1,48 @@
 import { create } from "zustand";
 import { storesApi } from "../api";
 
+function getCachedActiveStore() {
+  try {
+    const id = localStorage.getItem("bilzet_active_store_id");
+    const raw = localStorage.getItem("bilzet_active_store");
+    if (!id || !raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && (parsed.id === id || parsed._id === id) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 export const useStore = create((set, get) => ({
   stores: [],
-  currentStore: null,
+  currentStore: getCachedActiveStore(),
   loading: false,
   switching: false,
   toast: null, // { message: string, type: 'info' | 'success' | 'error' }
 
   clearToast: () => set({ toast: null }),
+
+  setActiveStore: (store) => {
+    if (!store?.id) return;
+    try {
+      localStorage.setItem("bilzet_active_store_id", store.id);
+      localStorage.setItem("bilzet_active_store", JSON.stringify(store));
+    } catch (_) {}
+    set((state) => {
+      const exists = state.stores.some((s) => s.id === store.id);
+      return {
+        currentStore: store,
+        stores: exists ? state.stores : [store, ...state.stores],
+      };
+    });
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("bilzet:store-changed", {
+          detail: { storeId: store.id, businessId: store.id, store },
+        })
+      );
+    }
+  },
 
   resetStore: () =>
     set({
@@ -140,8 +174,7 @@ export const useStore = create((set, get) => ({
       }
 
       if (newStore?.id) {
-        localStorage.setItem("bilzet_active_store_id", newStore.id);
-        localStorage.setItem("bilzet_active_store", JSON.stringify(newStore));
+        get().setActiveStore(newStore);
       }
 
       const updated = await get().fetchStores();

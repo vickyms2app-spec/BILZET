@@ -7,8 +7,9 @@ import SearchableSelect from "../common/SearchableSelect";
 import FormInput from "../common/FormInput";
 import ConsistentButton from "../common/ConsistentButton";
 import { usePermissions } from "../../hooks/usePermissions";
+import { useStore } from "../../store/storeContext";
 
-export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
+export default function QuickAddProductModal({ isOpen, onClose, onSuccess, initialBarcode = "" }) {
   const { hasPermission } = usePermissions();
   const canCreateCategory = hasPermission("inventory.create");
   const [categories, setCategories] = useState([]);
@@ -23,9 +24,9 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
     sellingPrice: "",
     purchasePrice: "",
     gstRate: "18",
-    stock: "10",
-    minStockAlert: "5",
-    unit: "PIECE",
+        stock: "0",
+        minStockAlert: "5",
+        unit: "piece",
   });
 
   useEffect(() => {
@@ -34,14 +35,14 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
       setForm({
         name: "",
         sku: `SKU-${Date.now().toString().slice(-5)}`,
-        barcode: "",
+        barcode: String(initialBarcode || "").trim(),
         categoryId: "",
         sellingPrice: "",
         purchasePrice: "",
         gstRate: "18",
-        stock: "10",
+        stock: "0",
         minStockAlert: "5",
-        unit: "PIECE",
+        unit: "piece",
       });
 
       categoriesApi.list().then((res) => {
@@ -58,7 +59,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
         }
       }).catch(() => {});
     }
-  }, [isOpen]);
+  }, [isOpen, initialBarcode]);
 
   if (!isOpen) return null;
 
@@ -68,8 +69,13 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
       setError("Product name is required.");
       return;
     }
-    if (!form.sellingPrice || Number(form.sellingPrice) < 0) {
-      setError("Please enter a valid selling price.");
+    if (!form.sellingPrice || Number.isNaN(Number(form.sellingPrice)) || Number(form.sellingPrice) <= 0) {
+      setError("Please enter a valid selling price greater than 0.");
+      return;
+    }
+    const parsedGst = Number(form.gstRate);
+    if (![0, 3, 5, 12, 18, 28].includes(parsedGst)) {
+      setError("Please select a valid GST rate (0%, 3%, 5%, 12%, 18%, or 28%).");
       return;
     }
 
@@ -77,14 +83,22 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
     setError("");
 
     try {
+      if (!localStorage.getItem("bilzet_active_store_id")) {
+        await useStore.getState().fetchStores();
+      }
+      if (!localStorage.getItem("bilzet_active_store_id")) {
+        setError("Business store context is required. Please select a business first.");
+        return;
+      }
+      const normalizedBarcode = String(form.barcode || "").trim();
       const payload = {
         name: form.name.trim(),
         sku: form.sku.trim() || undefined,
-        barcode: form.barcode.trim() || undefined,
+        barcode: normalizedBarcode || undefined,
         categoryId: form.categoryId || undefined,
         sellingPrice: Number(form.sellingPrice),
         purchasePrice: Number(form.purchasePrice || 0),
-        gstRate: Number(form.gstRate || 0),
+        gstRate: parsedGst,
         stock: Number(form.stock || 0),
         stockQuantity: Number(form.stock || 0),
         minimumStock: Number(form.minStockAlert || 0),
@@ -93,10 +107,35 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
       };
 
       const res = await productsApi.create(payload);
-      if (onSuccess) onSuccess(res?.product || res);
+      const created = res?.product || res?.data?.product || res;
+      window.dispatchEvent(new CustomEvent("bilzet:inventory-changed"));
+      window.dispatchEvent(new CustomEvent("bilzet:products-changed"));
+      if (onSuccess) onSuccess(created);
       onClose();
     } catch (err) {
-      setError(err?.response?.data?.message || err?.message || "Failed to add product.");
+      // Concurrent creation recovery: if barcode already exists in this business, fetch and reuse it
+      if (err?.response?.status === 409 && String(form.barcode || "").trim()) {
+        try {
+          const existingRes = await productsApi.barcode(String(form.barcode).trim());
+          const existingProd = existingRes?.product || existingRes?.data?.product || existingRes;
+          if (existingProd && (existingProd.id || existingProd._id)) {
+            window.dispatchEvent(new CustomEvent("bilzet:inventory-changed"));
+            window.dispatchEvent(new CustomEvent("bilzet:products-changed"));
+            if (onSuccess) onSuccess(existingProd);
+            onClose();
+            return;
+          }
+        } catch {
+          // fall through to standard conflict message
+        }
+      }
+      const fieldErr = err?.response?.data?.errors?.[0];
+      setError(
+        (fieldErr?.message ? `${fieldErr.field ? `${fieldErr.field}: ` : ""}${fieldErr.message}` : null) ||
+        err?.response?.data?.message ||
+        err?.message ||
+        "Failed to add product."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -110,6 +149,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
       subtitle="Instantly register new inventory item for billing"
       icon={PackagePlus}
       maxWidth="max-w-lg"
+      zIndexClass="z-[10050]"
       footer={
         <>
           <ConsistentButton type="button" variant="secondary" size="sm" onClick={onClose}>
@@ -124,7 +164,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
             loading={submitting}
             disabled={submitting}
           >
-            {submitting ? "Adding…" : "Save Product"}
+            {submitting ? "Saving product to Inventory..." : "Save & Add to Bill"}
           </ConsistentButton>
         </>
       }
@@ -217,12 +257,20 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
             placeholder="Select Unit"
             searchPlaceholder="Search unit..."
             options={[
-              { value: "PIECE", label: "Piece / Nos" },
-              { value: "BOX", label: "Box" },
-              { value: "PACKET", label: "Packet" },
-              { value: "KG", label: "Kilogram (kg)" },
-              { value: "LITER", label: "Liter (L)" },
-              { value: "METER", label: "Meter (m)" },
+              { value: "piece", label: "Piece (Pcs)" },
+              { value: "nos", label: "Nos (Numbers)" },
+              { value: "packet", label: "Packet" },
+              { value: "pack", label: "Pack (Pkt)" },
+              { value: "box", label: "Box" },
+              { value: "kg", label: "Kilogram (kg)" },
+              { value: "gram", label: "Gram (g)" },
+              { value: "litre", label: "Litre (L)" },
+              { value: "ml", label: "Millilitre (ml)" },
+              { value: "metre", label: "Metre (m)" },
+              { value: "dozen", label: "Dozen (Dzn)" },
+              { value: "roll", label: "Roll" },
+              { value: "set", label: "Set" },
+              { value: "bundle", label: "Bundle" },
             ]}
           />
         </div>
@@ -254,6 +302,7 @@ export default function QuickAddProductModal({ isOpen, onClose, onSuccess }) {
             searchPlaceholder="Search rate..."
             options={[
               { value: "0", label: "0% (Nil)" },
+              { value: "3", label: "3%" },
               { value: "5", label: "5%" },
               { value: "12", label: "12%" },
               { value: "18", label: "18%" },

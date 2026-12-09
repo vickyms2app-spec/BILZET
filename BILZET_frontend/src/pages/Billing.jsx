@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   Plus,
@@ -36,6 +36,7 @@ import LiveBrandingEditor from "../components/billing/LiveBrandingEditor";
 import WhatsAppInvoiceModal from "../components/invoice/WhatsAppInvoiceModal";
 import UpiPaymentModal from "../components/payment/UpiPaymentModal";
 import BarcodeScannerModal from "../components/pos/BarcodeScannerModal";
+import QuickAddProductModal from "../components/inventory/QuickAddProductModal";
 import HeldBillsModal from "../components/pos/HeldBillsModal";
 import MobileScannerPairingModal from "../components/pos/MobileScannerPairingModal";
 import WhatsAppQuotationShareModal from "../components/invoice/WhatsAppQuotationShareModal";
@@ -103,6 +104,8 @@ export default function Billing() {
   const [editingQuotationId, setEditingQuotationId] = useState(null);
   const [savedQuotationRecord, setSavedQuotationRecord] = useState(null);
   const [showQuotationActionsModal, setShowQuotationActionsModal] = useState(false);
+  const [showQuickAddModal, setShowQuickAddModal] = useState(false);
+  const [quickAddBarcode, setQuickAddBarcode] = useState("");
 
   // Customer Information
   const [customerName, setCustomerName] = useState("");
@@ -118,6 +121,8 @@ export default function Billing() {
   const [availableProducts, setAvailableProducts] = useState([]);
   const [availableCustomers, setAvailableCustomers] = useState([]);
   const [items, setItems] = useState([]);
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
 
   // Toolbar search
   const [productSearchQuery, setProductSearchQuery] = useState("");
@@ -958,84 +963,65 @@ export default function Billing() {
     if (!product) return { success: false, reason: "Invalid product scanned" };
     const prodId = product.id || product._id;
     const isStockManaged = product.stock !== undefined && product.stock !== null;
+    const currentItems = itemsRef.current || [];
 
-    let scanResult = { success: true };
+    const existingIndex = currentItems.findIndex(
+      (i) =>
+        (prodId && i.productId === prodId) ||
+        (product.barcode && String(i.barcode || "").trim() === String(product.barcode).trim()) ||
+        (product.sku && String(i.sku || "").trim().toUpperCase() === String(product.sku).trim().toUpperCase())
+    );
 
-    setItems((prevItems) => {
-      const existingIndex = prevItems.findIndex(
-        (i) =>
-          (i.productId && i.productId === prodId) ||
-          (product.barcode && i.barcode === product.barcode) ||
-          (product.sku && i.sku === product.sku)
-      );
-
-      if (existingIndex >= 0) {
-        const updated = [...prevItems];
-        const nextQty = updated[existingIndex].qty + 1;
-        if (isStockManaged && nextQty > product.stock) {
-          notify("warning", `Insufficient stock for "${product.name}". Only ${product.stock} available in inventory.`);
-          scanResult = { success: false, reason: `Insufficient stock! Only ${product.stock} available.` };
-          return prevItems; // Do not increment if stock exceeded
-        }
-        updated[existingIndex] = {
-          ...updated[existingIndex],
-          qty: nextQty,
-        };
-        notify(
-          "success",
-          `Increased "${product.name}" quantity to ${updated[existingIndex].qty}!`
-        );
-        scanResult = { success: true, qty: updated[existingIndex].qty, product };
-        return updated;
-      } else {
-        if (isStockManaged && product.stock <= 0) {
-          notify("warning", `Cannot add "${product.name}". Product is currently out of stock.`);
-          scanResult = { success: false, reason: `Cannot add "${product.name}". Out of stock.` };
-          return prevItems; // Do not add if out of stock
-        }
-        const newItem = {
-          id: prodId || `scan-${Date.now()}`,
-          productId: prodId,
-          name: product.name,
-          barcode: product.barcode,
-          sku: product.sku || product.code,
-          hsn: product.hsn || product.hsnCode || "1904",
-          unit: product.unit || "piece",
-          qty: 1,
-          rate: Number(product.sellingPrice || product.price || 0),
-          discount: 0,
-          gst: Number(product.gstRate || 18),
-          isTaxInclusive: Boolean(product.isTaxInclusive || product.pricingMethod === "INCLUSIVE"),
-          stock: product.stock,
-        };
-        notify("success", `Added "${product.name}" (₹${newItem.rate}) to bill!`);
-        scanResult = { success: true, qty: 1, product };
-        return [...prevItems, newItem];
+    if (existingIndex >= 0) {
+      const nextQty = currentItems[existingIndex].qty + 1;
+      if (isStockManaged && nextQty > Number(product.stock)) {
+        notify("warning", `Insufficient stock for "${product.name}". Only ${product.stock} available in inventory.`);
+        return { success: false, reason: `Insufficient stock! Only ${product.stock} available.` };
       }
-    });
+      const nextItems = [...currentItems];
+      nextItems[existingIndex] = {
+        ...nextItems[existingIndex],
+        qty: nextQty,
+      };
+      itemsRef.current = nextItems;
+      setItems(nextItems);
+      notify("success", `Increased "${product.name}" quantity to ${nextQty}!`);
+      return { success: true, qty: nextQty, product };
+    }
 
-    return scanResult;
+    if (isStockManaged && Number(product.stock) <= 0) {
+      notify("warning", `Cannot add "${product.name}". Product is currently out of stock.`);
+      return { success: false, reason: `Cannot add "${product.name}". Out of stock.` };
+    }
+
+    const newItem = {
+      id: prodId || `scan-${Date.now()}`,
+      productId: prodId,
+      name: product.name,
+      barcode: product.barcode,
+      sku: product.sku || product.code,
+      hsn: product.hsn || product.hsnCode || "1904",
+      unit: product.unit || "piece",
+      qty: 1,
+      rate: Number(product.sellingPrice ?? product.price ?? 0),
+      discount: 0,
+      gst: Number(product.gstRate ?? 18),
+      isTaxInclusive: Boolean(product.isTaxInclusive ?? product.pricingMethod === "INCLUSIVE"),
+      stock: product.stock,
+    };
+
+    const nextItems = [...currentItems, newItem];
+    itemsRef.current = nextItems;
+    setItems(nextItems);
+    notify("success", `Added "${product.name}" (₹${newItem.rate}) to bill!`);
+    return { success: true, qty: 1, product };
   };
 
-  // Register Unknown Barcode as New Product Workflow
+  // Register Unknown Barcode as New Product Workflow (keeps scanner open, saves to DB, and adds to active invoice)
   const handleRegisterNewProduct = (scannedBarcode) => {
-    setShowBarcodeScanner(false);
-    setItemForm({
-      productId: "",
-      name: "",
-      sku: scannedBarcode || "",
-      barcode: scannedBarcode || "",
-      hsn: "1904",
-      unit: "piece",
-      quantity: 1,
-      rate: 100,
-      discount: 0,
-      taxRate: 18,
-      isTaxInclusive: false,
-      stock: 50,
-    });
-    setShowAddItemModal(true);
-    notify("info", `Registering new product with barcode: ${scannedBarcode}`);
+    setQuickAddBarcode(String(scannedBarcode || "").trim());
+    setShowQuickAddModal(true);
+    notify("info", `Product not found for barcode "${scannedBarcode}". Enter details to save and add to bill.`);
   };
 
   // Filter products for the inline toolbar search
@@ -3282,13 +3268,39 @@ export default function Billing() {
           />
         )}
 
-        {/* â”€â”€ Barcode Scanner Modal â”€â”€ */}
+        {/* ── Barcode Scanner Modal ── */}
         <BarcodeScannerModal
           isOpen={showBarcodeScanner}
           onClose={() => setShowBarcodeScanner(false)}
           onProductScanned={handleProductScanned}
           onRegisterNewProduct={handleRegisterNewProduct}
+          autoCreateOnNotFound={true}
+          paused={showQuickAddModal}
           availableProducts={availableProducts}
+        />
+
+        {/* ── Quick Add Product Modal (from unknown barcode scan) ── */}
+        <QuickAddProductModal
+          isOpen={showQuickAddModal}
+          onClose={() => {
+            setShowQuickAddModal(false);
+            setQuickAddBarcode("");
+          }}
+          initialBarcode={quickAddBarcode}
+          onSuccess={(createdProduct) => {
+            if (createdProduct) {
+              setAvailableProducts((prev) => [
+                createdProduct,
+                ...prev.filter((p) => (p.id || p._id) !== (createdProduct.id || createdProduct._id)),
+              ]);
+              const addRes = handleProductScanned(createdProduct);
+              if (addRes && addRes.success === false) {
+                notify("error", addRes.reason || `Product "${createdProduct.name}" saved to Inventory, but could not be added to bill.`);
+              } else {
+                notify("success", `New product added to Inventory and Invoice: "${createdProduct.name}".`);
+              }
+            }
+          }}
         />
 
         {/* â”€â”€ Persistent Mobile Scanner Pairing Modal â”€â”€ */}

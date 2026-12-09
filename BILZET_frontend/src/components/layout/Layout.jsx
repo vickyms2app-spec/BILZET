@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import {
   LayoutGrid,
@@ -256,22 +256,37 @@ const navSections = [
 ];
 
 export default function Layout({ children }) {
-  // Sidebar is closed/collapsed by default across all screens, initial loads, and refreshes
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  // Desktop sidebar preserves user's expanded/collapsed preference across route transitions
+  const [sidebarOpen, setSidebarOpen] = useState(() => {
+    try {
+      const saved = localStorage.getItem("bilzet_sidebar_open");
+      if (saved !== null) return saved === "true";
+      return typeof window !== "undefined" ? window.innerWidth >= 1024 : true;
+    } catch {
+      return true;
+    }
+  });
 
   const [mobileDrawer, setMobileDrawer] = useState(false);
 
   const toggleSidebar = useCallback(() => {
-    setSidebarOpen((prev) => !prev);
+    setSidebarOpen((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("bilzet_sidebar_open", String(next));
+      } catch (_) {}
+      return next;
+    });
   }, []);
-
-  // Ensure no stale expanded state from older sessions overrides the closed-by-default requirement
-  useEffect(() => {
+  const [collapsedSections, setCollapsedSections] = useState(() => {
     try {
-      localStorage.removeItem("bilzet_sidebar_state");
-    } catch (_) {}
-  }, []);
-  const [collapsedSections, setCollapsedSections] = useState({});
+      const saved = sessionStorage.getItem("bilzet_sidebar_sections");
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+  const desktopNavRef = useRef(null);
   const [userDropdown, setUserDropdown] = useState(false);
   const [quickCreateOpen, setQuickCreateOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -288,11 +303,28 @@ export default function Layout({ children }) {
   const location = useLocation();
 
   const toggleSection = (key) => {
-    setCollapsedSections((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+    setCollapsedSections((prev) => {
+      const next = {
+        ...prev,
+        [key]: !prev[key],
+      };
+      try {
+        sessionStorage.setItem("bilzet_sidebar_sections", JSON.stringify(next));
+      } catch (_) {}
+      return next;
+    });
   };
+
+  useLayoutEffect(() => {
+    const navEl = desktopNavRef.current;
+    if (!navEl) return;
+    try {
+      const savedScroll = Number(sessionStorage.getItem("bilzet_sidebar_scroll") || 0);
+      if (savedScroll > 0) {
+        navEl.scrollTop = savedScroll;
+      }
+    } catch (_) {}
+  }, [location.pathname]);
 
   const displayName = user?.name || "Admin User";
   const displayRole =
@@ -468,7 +500,7 @@ export default function Layout({ children }) {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         setMobileDrawer(false);
-        setSidebarOpen(false);
+        setSearchOpen(false);
         setQuickCreateOpen(false);
         setHelpOpen(false);
         setUserDropdown(false);
@@ -914,7 +946,15 @@ export default function Layout({ children }) {
             </div>
           </div>
         ) : (
-          <nav className="flex-1 overflow-y-auto px-2.5 py-2 space-y-1.5">
+          <nav
+            ref={desktopNavRef}
+            onScroll={(e) => {
+              try {
+                sessionStorage.setItem("bilzet_sidebar_scroll", String(e.currentTarget.scrollTop));
+              } catch (_) {}
+            }}
+            className="flex-1 overflow-y-auto px-2.5 py-2 space-y-1.5"
+          >
             {displayedNavSections.map((section, sIdx) => {
               const isSectionCollapsed = !!collapsedSections[section.key];
 

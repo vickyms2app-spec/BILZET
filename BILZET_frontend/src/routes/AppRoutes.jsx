@@ -543,7 +543,11 @@ export default function AppRoutes() {
       />
       <Route
         path="/quotations"
-        element={<Navigate to="/invoices?tab=quotations" replace />}
+        element={
+          <Protected permission="billing.view">
+            <Quotations />
+          </Protected>
+        }
       />
       <Route
         path="/invoices"

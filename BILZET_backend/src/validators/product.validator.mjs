@@ -9,7 +9,13 @@ export const createProductSchema = z.object({
   categoryId: z.string().trim().optional().nullable(),
   brand: z.string().trim().optional().nullable(),
   description: z.string().trim().optional().nullable(),
-  unit: z.enum(PRODUCT_UNITS).optional().default('piece'),
+  unit: z
+    .preprocess(
+      (v) => (typeof v === 'string' ? v.trim().toLowerCase() : v),
+      z.enum(PRODUCT_UNITS)
+    )
+    .optional()
+    .default('piece'),
   purchasePrice: z.number().nonnegative('Purchase price cannot be negative'),
   sellingPrice: z.number().nonnegative('Selling price cannot be negative'),
   gstRate: z.number().min(0).max(100).optional(),

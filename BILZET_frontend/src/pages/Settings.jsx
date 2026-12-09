@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import {
   Building2,
@@ -94,8 +94,10 @@ export default function Settings({ defaultTab: initialTab }) {
       setActiveTab(resolveTab(tabParam));
       if (tabParam === "roles") setUsersSubTab("roles");
       if (tabParam === "team") setUsersSubTab("staff");
+    } else {
+      setActiveTab(resolveTab(initialTab));
     }
-  }, [searchParams]);
+  }, [searchParams, initialTab]);
 
   // Subscription state: verify from backend, fall back to FREE (the only safe default)
   const authUser = useAuth((s) => s.user);
