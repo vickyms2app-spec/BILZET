@@ -165,7 +165,17 @@ export const clerkSync = asyncHandler(async (req, res) => {
     emailVerified,
   };
 
-  const result = await authService.clerkSync(payload);
+  let result;
+  try {
+    result = await authService.clerkSync(payload);
+  } catch (err) {
+    console.error('[authController.clerkSync error]:', {
+      code: err?.code,
+      message: err?.message,
+      clerkId: verifiedClerkId,
+    });
+    throw err;
+  }
   return sendResponse(res, 200, result, 'Clerk user identity synchronized successfully');
 });
 

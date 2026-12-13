@@ -1097,18 +1097,21 @@ export const clerkSync = async ({ clerkId, email, emailVerified = false, name, a
           }).catch(() => {});
         }
       } catch (createErr) {
-        console.warn('[clerkSync] create user warning:', createErr.message);
-        // Fallback: search again in case of race condition
-        try {
+        if (createErr?.code === 'P2002') {
           user = await prisma.user.findFirst({
             where: {
               OR: [
                 { email: { equals: normalizedEmail, mode: 'insensitive' } },
-                ...(clerkId ? [{ googleId: clerkId }] : [])
-              ]
-            }
+                ...(clerkId ? [{ googleId: clerkId }] : []),
+              ],
+            },
           });
-        } catch (_) {}
+          if (!user) {
+            throw createErr;
+          }
+        } else {
+          throw createErr;
+        }
       }
     } else {
       const isSuper = isSuperAdminIdentity({
@@ -1247,8 +1250,12 @@ export const clerkSync = async ({ clerkId, email, emailVerified = false, name, a
       ...tokens,
     };
   } catch (err) {
+    console.error('[clerkSync service error]:', {
+      code: err?.code,
+      message: err?.message,
+      meta: err?.meta,
+    });
     if (err instanceof ApiError) throw err;
-    console.error('[clerkSync error]:', err?.message || err);
     throw ApiError.internal('Unable to synchronize authenticated session with database.');
   }
 };
