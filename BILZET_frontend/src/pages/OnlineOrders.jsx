@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   ShoppingBag,
   Plus,
@@ -18,6 +18,8 @@ import {
 import LiquidButton from "../components/ui/LiquidButton";
 import { useNavigate } from "react-router-dom";
 import { onlineOrdersApi, productsApi } from "../api";
+import { apiError } from "../api/http";
+import ApiErrorBanner from "../components/common/ApiErrorBanner";
 import SearchBar from "../components/common/SearchBar";
 
 export default function OnlineOrders() {
@@ -43,6 +45,7 @@ export default function OnlineOrders() {
 
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
+  const [loadError, setLoadError] = useState(null);
 
   const notify = (type, text) => {
     setMessage({ type, text });
@@ -51,6 +54,7 @@ export default function OnlineOrders() {
 
   const loadData = async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const [ordRes, prodRes] = await Promise.all([
         onlineOrdersApi.list(),
@@ -59,7 +63,7 @@ export default function OnlineOrders() {
       setOrders(ordRes?.orders || []);
       setProducts(prodRes?.data?.products || prodRes?.products || []);
     } catch (err) {
-      console.error(err);
+      setLoadError(apiError(err));
     } finally {
       setLoading(false);
     }
@@ -122,6 +126,7 @@ export default function OnlineOrders() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto fade-up">
+      <ApiErrorBanner error={loadError} onRetry={loadData} />
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">

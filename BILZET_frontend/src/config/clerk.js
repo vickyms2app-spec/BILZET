@@ -44,17 +44,25 @@ export const CLERK_SIGN_IN_URL =
 export const CLERK_SIGN_UP_URL =
   import.meta.env.VITE_CLERK_SIGN_UP_URL || "/sign-up";
 
+// Route post-auth redirects through "/" so ClerkAuthSync always applies
+// role-based routing (getWorkspaceRedirectPath) instead of forcing /dashboard.
+const normalizePostAuthRedirect = (raw) => {
+  const val = String(raw || "").trim();
+  if (!val || val === "/dashboard") return "/";
+  return val;
+};
+
 export const CLERK_SIGN_IN_FALLBACK_REDIRECT_URL =
-  import.meta.env.VITE_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL || "/dashboard";
+  normalizePostAuthRedirect(import.meta.env.VITE_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL);
 
 export const CLERK_SIGN_UP_FALLBACK_REDIRECT_URL =
-  import.meta.env.VITE_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL || "/dashboard";
+  normalizePostAuthRedirect(import.meta.env.VITE_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL);
 
 export const CLERK_SIGN_IN_FORCE_REDIRECT_URL =
-  import.meta.env.VITE_CLERK_SIGN_IN_FORCE_REDIRECT_URL || "/dashboard";
+  normalizePostAuthRedirect(import.meta.env.VITE_CLERK_SIGN_IN_FORCE_REDIRECT_URL);
 
 export const CLERK_SIGN_UP_FORCE_REDIRECT_URL =
-  import.meta.env.VITE_CLERK_SIGN_UP_FORCE_REDIRECT_URL || "/dashboard";
+  normalizePostAuthRedirect(import.meta.env.VITE_CLERK_SIGN_UP_FORCE_REDIRECT_URL);
 
 export const clerkDiagnostics = {
   environment: isProd ? (isLocalhost ? "development" : "production") : "development",

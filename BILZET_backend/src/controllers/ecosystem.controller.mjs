@@ -83,14 +83,28 @@ export const getMyEcosystem = asyncHandler(async (req, res) => {
   ] = await Promise.all([
     prisma.business.findMany({
       where: { ownerId: userId },
-      include: { subscriptions: { orderBy: { createdAt: 'desc' }, take: 1 } },
+      include: {
+        owner: {
+          select: {
+            id: true,
+            subscriptions: { orderBy: { createdAt: 'desc' }, take: 1 },
+          },
+        },
+      },
       orderBy: { createdAt: 'desc' },
     }),
     prisma.businessMember.findMany({
       where: { userId, status: 'ACTIVE' },
       include: {
         business: {
-          include: { subscriptions: { orderBy: { createdAt: 'desc' }, take: 1 } },
+          include: {
+            owner: {
+              select: {
+                id: true,
+                subscriptions: { orderBy: { createdAt: 'desc' }, take: 1 },
+              },
+            },
+          },
         },
       },
     }),
@@ -123,7 +137,7 @@ export const getMyEcosystem = asyncHandler(async (req, res) => {
       phone: b.phone,
       address: b.address,
       state: b.state,
-      subscription: b.subscriptions?.[0] || null,
+      subscription: b.owner?.subscriptions?.[0] || null,
       accessRole: 'BUSINESS_OWNER',
       createdAt: b.createdAt,
     });
@@ -138,7 +152,7 @@ export const getMyEcosystem = asyncHandler(async (req, res) => {
         phone: m.business.phone,
         address: m.business.address,
         state: m.business.state,
-        subscription: m.business.subscriptions?.[0] || null,
+        subscription: m.business.owner?.subscriptions?.[0] || null,
         accessRole: m.role || 'STAFF',
         createdAt: m.business.createdAt,
       });

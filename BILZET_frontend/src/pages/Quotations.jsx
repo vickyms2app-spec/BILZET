@@ -36,6 +36,8 @@ import {
 } from "lucide-react";
 import LiquidButton from "../components/ui/LiquidButton";
 import { quotationsApi, productsApi, customersApi, settingsApi } from "../api";
+import { apiError } from "../api/http";
+import ApiErrorBanner from "../components/common/ApiErrorBanner";
 import TaxInvoice from "../components/invoice/TaxInvoice";
 import WhatsAppQuotationShareModal from "../components/invoice/WhatsAppQuotationShareModal";
 import SearchBar from "../components/common/SearchBar";
@@ -157,14 +159,16 @@ export default function Quotations() {
   };
 
   const [form, setForm] = useState(initialForm);
+  const [loadError, setLoadError] = useState(null);
 
   // Load Initial Data
   const loadData = async (isSilent = false) => {
     if (!isSilent) setLoading(true);
     setRefreshing(true);
+    setLoadError(null);
     try {
       const [quotesRes, prodsRes, custsRes, setsRes] = await Promise.all([
-        quotationsApi.list().catch(() => ({ data: [] })),
+        quotationsApi.list(),
         productsApi.list().catch(() => ({ products: [] })),
         customersApi.list().catch(() => ({ customers: [] })),
         settingsApi.get().catch(() => null),
@@ -203,7 +207,7 @@ export default function Quotations() {
         setShopSettings(setsRes.settings ? { ...setsRes, ...setsRes.settings } : setsRes);
       }
     } catch (err) {
-      console.error("Failed to load quotations:", err);
+      setLoadError(apiError(err));
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -569,6 +573,7 @@ export default function Quotations() {
 
   return (
     <div className="p-4 sm:p-6 max-w-[1600px] mx-auto space-y-6">
+      <ApiErrorBanner error={loadError} onRetry={() => loadData(false)} />
       {/* Toast Notification */}
       {successToast && (
         <div className="fixed top-5 right-5 z-50 flex items-center gap-2.5 bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] px-4 py-3 rounded-[var(--radius-control)] shadow-xl font-medium text-sm animate-in fade-in slide-in-from-top-2">

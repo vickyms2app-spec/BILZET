@@ -109,6 +109,8 @@ model Business {
   auditDocuments     AuditDocument[]
   periodClosings     PeriodClosing[]
   dealerRelationships DealerBusinessRelationship[]
+  billCreditBalance  BillCreditBalance?
+  billCreditLedgers  BillCreditLedger[]
 
   @@index([ownerId])
   @@map("businesses")
@@ -156,6 +158,8 @@ model User {
   businessApplications     BusinessRegistrationApplication[]
   supportTickets           SupportTicket[]
   notificationPreferences  Json?            @map("notification_preferences")
+  billCreditBalances       BillCreditBalance[]
+  billCreditLedgers        BillCreditLedger[]
 
   @@index([businessId])
   @@map("users")
@@ -1611,6 +1615,45 @@ model TicketAssignment {
 
   @@index([ticketId])
   @@map("ticket_assignments")
+}
+
+model BillCreditBalance {
+  id               String    @id @default(uuid())
+  businessId       String?   @unique @map("business_id")
+  business         Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId           String?   @map("user_id")
+  user             User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  includedCredits  Int       @default(100) @map("included_credits")
+  includedUsed     Int       @default(0) @map("included_used")
+  purchasedCredits Int       @default(0) @map("purchased_credits")
+  purchasedUsed    Int       @default(0) @map("purchased_used")
+  cycleStartDate   DateTime  @default(now()) @map("cycle_start_date")
+  cycleEndDate     DateTime  @map("cycle_end_date")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@map("bill_credit_balances")
+}
+
+model BillCreditLedger {
+  id               String    @id @default(uuid())
+  businessId       String?   @map("business_id")
+  business         Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId           String?   @map("user_id")
+  user             User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type             String
+  amount           Int
+  balanceAfter     Int       @map("balance_after")
+  referenceId      String?   @map("reference_id")
+  paymentReference String?   @unique @map("payment_reference")
+  description      String?
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  @@index([businessId])
+  @@index([userId])
+  @@index([referenceId])
+  @@map("bill_credit_ledgers")
 }
 
 

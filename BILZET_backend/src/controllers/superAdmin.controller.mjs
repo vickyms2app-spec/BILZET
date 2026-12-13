@@ -515,8 +515,15 @@ export const getEcosystemOverview = async (req, res, next) => {
     ] = await Promise.all([
       prisma.business.findMany({
         include: {
-          owner: { select: { id: true, name: true, email: true, phone: true } },
-          subscriptions: { orderBy: { createdAt: 'desc' }, take: 1 },
+          owner: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              phone: true,
+              subscriptions: { orderBy: { createdAt: 'desc' }, take: 1 },
+            },
+          },
         },
         orderBy: { createdAt: 'desc' },
         take: 100,
@@ -552,7 +559,10 @@ export const getEcosystemOverview = async (req, res, next) => {
     res.json({
       success: true,
       data: {
-        businesses,
+        businesses: businesses.map((b) => ({
+          ...b,
+          subscriptions: b.owner?.subscriptions || [],
+        })),
         businessApplications,
         caApplications,
         dealerApplications: dealerApplications.map((d) => ({
@@ -1059,12 +1069,12 @@ export const getPlatformDashboard = async (req, res, next) => {
         select: { id: true, amount: true, status: true },
       }),
       prisma.partnerCommission.findMany({
-        select: { id: true, commissionAmount: true, status: true },
+        select: { id: true, amount: true, status: true },
       }),
       prisma.businessRegistrationApplication.findMany({
         take: 6,
         orderBy: { createdAt: 'desc' },
-        select: { id: true, businessName: true, ownerName: true, email: true, status: true, createdAt: true },
+        select: { id: true, businessName: true, ownerName: true, ownerEmail: true, status: true, createdAt: true },
       }),
       prisma.dealerProfile.findMany({
         take: 6,
@@ -1121,11 +1131,11 @@ export const getPlatformDashboard = async (req, res, next) => {
     const failedOrders = subscriptionOrders.filter((o) => o.status === 'FAILED');
     const totalPaymentsAmount = paidOrders.reduce((acc, o) => acc + Number(o.amount || 0) / 100, 0);
 
-    const pendingPayoutsList = payouts.filter((p) => p.status === 'PENDING');
+    const pendingPayoutsList = payouts.filter((p) => p.status === 'PENDING' || p.status === 'REQUESTED');
     const pendingPayoutsAmount = pendingPayoutsList.reduce((acc, p) => acc + Number(p.amount || 0), 0);
     const approvedCommissionsAmount = commissions
       .filter((c) => c.status === 'APPROVED' || c.status === 'PAID')
-      .reduce((acc, c) => acc + Number(c.commissionAmount || 0), 0);
+      .reduce((acc, c) => acc + Number(c.amount || 0), 0);
 
     res.json({
       success: true,
@@ -1145,7 +1155,7 @@ export const getPlatformDashboard = async (req, res, next) => {
           suspendedAccounts,
         },
         recentRegistrations: {
-          businesses: recentBizApps,
+          businesses: recentBizApps.map((b) => ({ ...b, email: b.ownerEmail })),
           dealers: recentDealerApps,
           cas: recentCaApps,
         },

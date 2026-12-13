@@ -205,10 +205,12 @@ function ClerkProtectedWrapper({ children, roles, permission, minPlan, featureKe
     userRole === "CA" ||
     userRole === "ACCOUNTANT"
   );
-  const isOwner = Boolean(user.isOwner) || userRole === "ADMIN" || userRole === "OWNER" || userRole === "SUPER_ADMIN" || isAdminUser(user);
+  const isSuper = isSuperAdminUser(user);
+  const isOwner = Boolean(user.isOwner) || userRole === "ADMIN" || userRole === "OWNER" || isAdminUser(user);
 
   // Strict RBAC: Unassigned users or non-owner members without a business store cannot access protected workspaces
   const isUnassignedMember =
+    !isSuper &&
     !hasApprovedCa &&
     (userRole === "NONE" ||
       userRole === "UNASSIGNED" ||
@@ -296,10 +298,12 @@ function StandardProtectedWrapper({ children, roles, permission, minPlan, featur
     userRole === "CA" ||
     userRole === "ACCOUNTANT"
   );
-  const isOwner = Boolean(user.isOwner) || userRole === "ADMIN" || userRole === "OWNER" || userRole === "SUPER_ADMIN" || isAdminUser(user);
+  const isSuper = isSuperAdminUser(user);
+  const isOwner = Boolean(user.isOwner) || userRole === "ADMIN" || userRole === "OWNER" || isAdminUser(user);
 
   // Strict RBAC: Unassigned users or non-owner members without a business store cannot access protected workspaces
   const isUnassignedMember =
+    !isSuper &&
     !hasApprovedCa &&
     (userRole === "NONE" ||
       userRole === "UNASSIGNED" ||

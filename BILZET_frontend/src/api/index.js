@@ -1,4 +1,4 @@
-import { http } from "./http";
+import { http } from "./http.js";
 
 const unwrap = (r) => r.data.data;
 
@@ -42,12 +42,7 @@ export const EMPTY_DASHBOARD_DATA = {
   gstSummary: null,
 };
 
-// Gracefully return empty state instead of fake demo numbers if backend is unreachable
-const withFallback = (promise, fallbackValue) =>
-  promise.catch((err) => {
-    console.warn("Backend API unreachable:", err?.message || err);
-    return fallbackValue;
-  });
+// API errors propagate directly so callers handle loading, empty, and error states explicitly.
 
 export const authApi = {
   login: (p) => http.post("/auth/login", p).then(unwrap),
@@ -66,11 +61,7 @@ export const authApi = {
 };
 
 export const productsApi = {
-  list: (p) =>
-    withFallback(
-      http.get("/products", { params: p }).then((r) => r.data),
-      { products: [], total: 0 }
-    ),
+  list: (p) => http.get("/products", { params: p }).then((r) => r.data),
   get: (id) => http.get(`/products/${id}`).then(unwrap),
   create: (p) => http.post("/products", p).then(unwrap),
   update: (id, p) => http.patch(`/products/${id}`, p).then(unwrap),
@@ -82,22 +73,14 @@ export const productsApi = {
 };
 
 export const categoriesApi = {
-  list: (params) =>
-    withFallback(
-      http.get("/categories", { params }).then(unwrap),
-      { categories: [] }
-    ),
+  list: (params) => http.get("/categories", { params }).then(unwrap),
   create: (p) => http.post("/categories", p).then(unwrap),
   update: (id, p) => http.patch(`/categories/${id}`, p).then(unwrap),
   remove: (id) => http.delete(`/categories/${id}`).then(unwrap),
 };
 
 export const customersApi = {
-  list: (p) =>
-    withFallback(
-      http.get("/customers", { params: p }).then((r) => r.data),
-      { customers: [], total: 0 }
-    ),
+  list: (p) => http.get("/customers", { params: p }).then((r) => r.data),
   get: (id) => http.get(`/customers/${id}`).then(unwrap),
   create: (p) => http.post("/customers", p).then(unwrap),
   update: (id, p) => http.patch(`/customers/${id}`, p).then(unwrap),
@@ -117,21 +100,16 @@ export const salesApi = {
   auditTrail: (id) => http.get(`/sales/${id}/audit-trail`).then(unwrap),
   activity: (p) => http.get("/sales/activity", { params: p }).then(unwrap),
   void: (id, reason) => http.post(`/sales/${id}/void`, { reason }).then(unwrap),
-  returns: () => withFallback(http.get("/sales/returns").then(unwrap), []),
-  challans: () => withFallback(http.get("/sales/challans").then(unwrap), []),
+  returns: () => http.get("/sales/returns").then(unwrap),
+  challans: () => http.get("/sales/challans").then(unwrap),
   createChallan: (p) => http.post("/sales/challans", p).then(unwrap),
-  paymentsInList: (p) =>
-    withFallback(http.get("/sales/payments-in", { params: p }).then(unwrap), { payments: [] }),
+  paymentsInList: (p) => http.get("/sales/payments-in", { params: p }).then(unwrap),
   paymentIn: (p) => http.post("/sales/payments-in", p).then(unwrap),
 };
 
 export const quotationsApi = {
-  list: (p) => withFallback(http.get("/quotations", { params: p }).then((r) => r.data), { quotations: [], total: 0 }),
-  getNextNumber: (p) =>
-    http
-      .get("/quotations/next-number", { params: p })
-      .then(unwrap)
-      .catch(() => ({ quotationNumber: `QUO-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}` })),
+  list: (p) => http.get("/quotations", { params: p }).then((r) => r.data),
+  getNextNumber: (p) => http.get("/quotations/next-number", { params: p }).then(unwrap),
   get: (id) => http.get(`/quotations/${id}`).then(unwrap),
   create: (p) => http.post("/quotations", p).then(unwrap),
   update: (id, p) => http.patch(`/quotations/${id}`, p).then(unwrap),
@@ -141,108 +119,80 @@ export const quotationsApi = {
 };
 
 export const dashboardApi = {
-  get: (params) => withFallback(http.get("/dashboard", { params }).then(unwrap), EMPTY_DASHBOARD_DATA),
+  get: (params) => http.get("/dashboard", { params }).then(unwrap),
 };
 
 export const inventoryApi = {
-  list: (p) =>
-    withFallback(
-      http.get("/inventory", { params: p }).then((r) => r.data),
-      { data: { inventory: [] }, total: 0 }
-    ),
-  low: (p) =>
-    withFallback(
-      http.get("/inventory/low-stock", { params: p }).then((r) => r.data),
-      { data: { inventory: [] } }
-    ),
-  history: (p) =>
-    withFallback(
-      http.get("/inventory/history", { params: p }).then((r) => r.data),
-      { data: [] }
-    ),
+  list: (p) => http.get("/inventory", { params: p }).then((r) => r.data),
+  low: (p) => http.get("/inventory/low-stock", { params: p }).then((r) => r.data),
+  history: (p) => http.get("/inventory/history", { params: p }).then((r) => r.data),
   adjust: (p) => http.post("/inventory/adjust", p).then(unwrap),
 };
 
 export const warehousesApi = {
-  list: () => withFallback(http.get("/warehouses").then(unwrap), { warehouses: [] }),
+  list: () => http.get("/warehouses").then(unwrap),
   create: (p) => http.post("/warehouses", p).then(unwrap),
   update: (id, p) => http.patch(`/warehouses/${id}`, p).then(unwrap),
   remove: (id) => http.delete(`/warehouses/${id}`).then(unwrap),
   transfer: (p) => http.post("/warehouses/transfer", p).then(unwrap),
-  transfers: () => withFallback(http.get("/warehouses/transfers").then(unwrap), { transfers: [] }),
+  transfers: () => http.get("/warehouses/transfers").then(unwrap),
 };
 
 export const suppliersApi = {
-  list: (p) =>
-    withFallback(
-      http.get("/suppliers", { params: p }).then((r) => r.data),
-      { data: { suppliers: [] }, total: 0 }
-    ),
+  list: (p) => http.get("/suppliers", { params: p }).then((r) => r.data),
   create: (p) => http.post("/suppliers", p).then(unwrap),
   update: (id, p) => http.patch(`/suppliers/${id}`, p).then(unwrap),
   get: (id) => http.get(`/suppliers/${id}`).then(unwrap),
 };
 
 export const purchasesApi = {
-  list: (p) => withFallback(http.get("/purchases", { params: p }).then(unwrap), { purchases: [] }),
+  list: (p) => http.get("/purchases", { params: p }).then(unwrap),
   get: (id) => http.get(`/purchases/${id}`).then(unwrap),
   create: (p) => http.post("/purchases", p).then(unwrap),
-  orders: (p) => withFallback(http.get("/purchases/orders", { params: p }).then(unwrap), { purchaseOrders: [] }),
+  orders: (p) => http.get("/purchases/orders", { params: p }).then(unwrap),
   createOrder: (p) => http.post("/purchases/orders", p).then(unwrap),
   updateOrderStatus: (id, status) => http.patch(`/purchases/orders/${id}/status`, { status }).then(unwrap),
   returns: (p) => http.post("/purchases/returns", p).then(unwrap),
-  debitNotes: (p) => withFallback(http.get("/purchases/debit-notes", { params: p }).then(unwrap), { debitNotes: [] }),
+  debitNotes: (p) => http.get("/purchases/debit-notes", { params: p }).then(unwrap),
   createDebitNote: (p) => http.post("/purchases/debit-notes", p).then(unwrap),
 };
 
 export const staffApi = {
-  list: (p) => withFallback(http.get("/staff", { params: p }).then(unwrap), { staff: [] }),
+  list: (p) => http.get("/staff", { params: p }).then(unwrap),
   create: (p) => http.post("/staff", p).then(unwrap),
   update: (id, p) => http.patch(`/staff/${id}`, p).then(unwrap),
   remove: (id) => http.delete(`/staff/${id}`).then(unwrap),
-  attendance: (params) => withFallback(http.get("/staff/attendance", { params }).then(unwrap), { attendances: [] }),
+  attendance: (params) => http.get("/staff/attendance", { params }).then(unwrap),
   markAttendance: (p) => http.post("/staff/attendance", p).then(unwrap),
   updateAttendance: (id, p) => http.patch(`/staff/attendance/${id}`, p).then(unwrap),
   deleteAttendance: (id) => http.delete(`/staff/attendance/${id}`).then(unwrap),
   checkInSelf: () => http.post("/staff/attendance/check-in").then(unwrap),
   checkOutSelf: () => http.post("/staff/attendance/check-out").then(unwrap),
-  getMyAttendanceToday: () => withFallback(http.get("/staff/attendance/me").then(unwrap), null),
-  getMyAttendanceHistory: (params) => withFallback(http.get("/staff/attendance/history", { params }).then(unwrap), { attendances: [] }),
-  payroll: (params) => withFallback(http.get("/staff/payroll", { params }).then(unwrap), { payrolls: [] }),
+  getMyAttendanceToday: () => http.get("/staff/attendance/me").then(unwrap),
+  getMyAttendanceHistory: (params) => http.get("/staff/attendance/history", { params }).then(unwrap),
+  payroll: (params) => http.get("/staff/payroll", { params }).then(unwrap),
   generatePayroll: (p) => http.post("/staff/payroll", p).then(unwrap),
 };
 
 export const onlineOrdersApi = {
-  list: (p) => withFallback(http.get("/online-orders", { params: p }).then(unwrap), { orders: [] }),
+  list: (p) => http.get("/online-orders", { params: p }).then(unwrap),
   create: (p) => http.post("/online-orders", p).then(unwrap),
   updateStatus: (id, status) => http.patch(`/online-orders/${id}/status`, { status }).then(unwrap),
 };
 
 export const smsApi = {
-  list: () => withFallback(http.get("/sms-campaigns").then(unwrap), { campaigns: [] }),
+  list: () => http.get("/sms-campaigns").then(unwrap),
   create: (p) => http.post("/sms-campaigns", p).then(unwrap),
-  status: () =>
-    withFallback(http.get("/sms-campaigns/status").then(unwrap), {
-      provider: {
-        status: "SANDBOX",
-        provider: "Standard SMS Engine",
-        creditsRemaining: 1000,
-        costPerSms: 0.25,
-      },
-    }),
+  status: () => http.get("/sms-campaigns/status").then(unwrap),
   sendTest: (p) => http.post("/sms-campaigns/send-test", p).then(unwrap),
 };
 
 export const auditLogsApi = {
-  list: () => withFallback(http.get("/audit-logs").then(unwrap), { logs: [] }),
+  list: () => http.get("/audit-logs").then(unwrap),
 };
 
 export const expensesApi = {
-  list: (p) =>
-    withFallback(
-      http.get("/expenses", { params: p }).then((r) => r.data),
-      { data: { expenses: [] }, total: 0 }
-    ),
+  list: (p) => http.get("/expenses", { params: p }).then((r) => r.data),
   create: (p) => http.post("/expenses", p).then(unwrap),
   update: (id, p) => http.patch(`/expenses/${id}`, p).then(unwrap),
   remove: (id) => http.delete(`/expenses/${id}`).then(unwrap),
@@ -256,28 +206,11 @@ export const reportsApi = {
   profit: (p) => http.get("/reports/profit", { params: p }).then(unwrap),
   inventory: () => http.get("/reports/inventory").then(unwrap),
   gst: (p) => http.get("/reports/gst", { params: p }).then(unwrap),
-  analytics: () => withFallback(http.get("/reports/analytics").then(unwrap), { report: {} }),
+  analytics: () => http.get("/reports/analytics").then(unwrap),
 };
 
 export const settingsApi = {
-  get: () =>
-    withFallback(http.get("/settings/shop").then(unwrap), {
-      shopName: "",
-      ownerName: "",
-      phone: "",
-      email: "",
-      address: "",
-      gstin: "",
-      state: "",
-      stateCode: "",
-      invoicePrefix: "INV-",
-      paperSize: "A4",
-      terms: "",
-      logoUrl: "",
-      signatureUrl: "",
-      showLogoOnInvoices: true,
-      showSignatureOnInvoices: true,
-    }),
+  get: () => http.get("/settings/shop").then(unwrap),
   update: (p) => http.patch("/settings/shop", p).then(unwrap),
   uploadBranding: (data) => http.post("/settings/branding/upload", data).then(unwrap),
   removeBranding: (type) => http.delete(`/settings/branding/${type}`).then(unwrap),
@@ -285,21 +218,13 @@ export const settingsApi = {
 };
 
 export const usersApi = {
-  list: (p) =>
-    withFallback(
-      http.get("/users", { params: p }).then(unwrap),
-      { users: [], usage: null }
-    ),
+  list: (p) => http.get("/users", { params: p }).then(unwrap),
   get: (id) => http.get(`/users/${id}`).then(unwrap),
   create: (p) => http.post("/users", p).then(unwrap),
   update: (id, p) => http.patch(`/users/${id}`, p).then(unwrap),
   toggleStatus: (id, isActive) => http.patch(`/users/${id}/status`, { isActive }).then(unwrap),
   remove: (id) => http.delete(`/users/${id}`).then(unwrap),
-  getPermissions: (id) =>
-    withFallback(
-      http.get(`/users/${id}/permissions`).then(unwrap),
-      { permissions: [] }
-    ),
+  getPermissions: (id) => http.get(`/users/${id}/permissions`).then(unwrap),
   updatePermissions: (id, overrides) => http.patch(`/users/${id}/permissions`, { overrides }).then(unwrap),
 };
 
@@ -473,27 +398,15 @@ export const subscriptionApi = {
 };
 
 export const rolesApi = {
-  list: () =>
-    withFallback(
-      http.get("/roles").then(unwrap),
-      { roles: [] }
-    ),
-  permissionsCatalog: () =>
-    withFallback(
-      http.get("/roles/permissions").then(unwrap),
-      { permissions: [] }
-    ),
+  list: () => http.get("/roles").then(unwrap),
+  permissionsCatalog: () => http.get("/roles/permissions").then(unwrap),
   create: (p) => http.post("/roles", p).then(unwrap),
   update: (id, p) => http.patch(`/roles/${id}`, p).then(unwrap),
   remove: (id) => http.delete(`/roles/${id}`).then(unwrap),
 };
 
 export const subscriptionUsageApi = {
-  get: () =>
-    withFallback(
-      http.get("/subscription/usage").then(unwrap),
-      null
-    ),
+  get: () => http.get("/subscription/usage").then(unwrap),
 };
 
 export const caConnectApi = {
@@ -626,8 +539,8 @@ export const caInvitationApi = {
 
 export const roleInvitationApi = {
   invite: (payload) => http.post("/invitations", payload).then(unwrap),
-  list: (params) => withFallback(http.get("/invitations", { params }).then(unwrap), { invitations: [] }),
-  getMyInvitations: () => withFallback(http.get("/invitations/my").then(unwrap), { invitations: [] }),
+  list: (params) => http.get("/invitations", { params }).then(unwrap),
+  getMyInvitations: () => http.get("/invitations/my").then(unwrap),
   verify: (token) => http.get("/invitations/verify", { params: { token } }).then(unwrap),
   accept: (payload) => http.post("/invitations/accept", payload).then(unwrap),
   decline: (payload) => http.post("/invitations/decline", payload).then(unwrap),
@@ -638,10 +551,10 @@ export const roleInvitationApi = {
 };
 
 export const notificationApi = {
-  list: (params) => withFallback(http.get("/notifications", { params }).then(unwrap), { notifications: [], unreadCount: 0, total: 0 }),
-  getUnreadCount: () => withFallback(http.get("/notifications/unread-count").then(unwrap), { unreadCount: 0 }),
-  markRead: (id) => withFallback(http.patch(`/notifications/${id}/read`).then(unwrap), { isRead: true }),
-  markAllRead: () => withFallback(http.post("/notifications/mark-all-read").then(unwrap), { count: 0 }),
+  list: (params) => http.get("/notifications", { params }).then(unwrap),
+  getUnreadCount: () => http.get("/notifications/unread-count").then(unwrap),
+  markRead: (id) => http.patch(`/notifications/${id}/read`).then(unwrap),
+  markAllRead: () => http.post("/notifications/mark-all-read").then(unwrap),
 };
 
 export const memberApi = {

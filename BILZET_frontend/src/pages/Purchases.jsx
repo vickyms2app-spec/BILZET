@@ -30,6 +30,8 @@ import {
 import LiquidButton from "../components/ui/LiquidButton";
 import { useLocation, useNavigate } from "react-router-dom";
 import { purchasesApi, suppliersApi, productsApi } from "../api";
+import { apiError } from "../api/http";
+import ApiErrorBanner from "../components/common/ApiErrorBanner";
 import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
 import Button, { CompactIconButton } from "../components/common/Button";
@@ -162,8 +164,10 @@ export default function Purchases({ defaultTab = "invoices" }) {
     return isFeatureAllowed("purchase_orders", String(planTier || "FREE").toUpperCase());
   };
 
+  const [loadError, setLoadError] = useState(null);
   const loadData = async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const [invRes, ordRes, debRes, supRes, prodRes] = await Promise.all([
         purchasesApi.list(),
@@ -179,7 +183,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
       setSuppliers(extractList(supRes, "suppliers"));
       setProducts(extractList(prodRes, "products"));
     } catch (err) {
-      console.error(err);
+      setLoadError(apiError(err));
     } finally {
       setLoading(false);
     }
@@ -680,6 +684,7 @@ export default function Purchases({ defaultTab = "invoices" }) {
       className="space-y-6 max-w-7xl mx-auto pb-12 fade-up text-[var(--text-heading)]"
       style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
     >
+      <ApiErrorBanner error={loadError} onRetry={loadData} />
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">

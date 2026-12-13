@@ -1,5 +1,6 @@
 import { asyncHandler } from '../utils/asyncHandler.mjs';
 import { sendResponse } from '../utils/apiResponse.mjs';
+import { ApiError } from '../utils/ApiError.mjs';
 import prisma from '../config/prisma.mjs';
 import { round2 } from '../utils/calculations.mjs';
 import dateUtils, { DEFAULT_TIMEZONE } from '../utils/dateUtils.mjs';
@@ -87,6 +88,12 @@ const computeGstSummaryForWindow = (salesList = [], returnsList = [], storeState
 
 export const getDashboardStats = asyncHandler(async (req, res) => {
   const isSuperAdmin = req.user?.role === 'SUPER_ADMIN' || Boolean(req.user?.isSuperAdmin);
+  if (!isSuperAdmin) {
+    const requestedStore = req.query.businessId || req.query.storeId;
+    if (requestedStore && req.user?.businessId && requestedStore !== req.user.businessId) {
+      throw ApiError.forbidden('Access denied: businessId does not match authenticated organization');
+    }
+  }
   const businessId = isSuperAdmin
     ? (req.headers['x-business-id'] || req.query.businessId || req.query.storeId || req.user?.businessId || null)
     : (req.user?.businessId || null);
@@ -305,12 +312,12 @@ export const getDashboardStats = asyncHandler(async (req, res) => {
       _sum: { balance: true },
     }),
 
-    // Total products
-    prisma.product.count({ where: { isActive: true } }),
+    // Total products for store
+    prisma.product.count({ where: { ...baseStoreFilter, isActive: true } }),
 
-    // All active products to calculate inventory valuation & low stock
+    // All active products for store to calculate inventory valuation & low stock
     prisma.product.findMany({
-      where: { isActive: true },
+      where: { ...baseStoreFilter, isActive: true },
       select: {
         id: true,
         name: true,
@@ -327,8 +334,8 @@ export const getDashboardStats = asyncHandler(async (req, res) => {
     // Total customers for store
     prisma.customer.count({ where: { ...baseStoreFilter, isActive: true } }),
 
-    // Total suppliers
-    prisma.supplier.count({ where: { isActive: true } }),
+    // Total suppliers for store
+    prisma.supplier.count({ where: { ...baseStoreFilter, isActive: true } }),
 
     // Recent 10 sales for store
     prisma.sale.findMany({

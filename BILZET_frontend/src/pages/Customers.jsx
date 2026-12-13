@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Users,
@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import LiquidButton from "../components/ui/LiquidButton";
 import { customersApi } from "../api";
+import { apiError } from "../api/http";
+import ApiErrorBanner from "../components/common/ApiErrorBanner";
 import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
 import Button from "../components/common/Button";
@@ -35,6 +37,7 @@ import {
 export default function Customers() {
   const navigate = useNavigate();
   const [customers, setCustomers] = useState([]);
+  const [customersError, setCustomersError] = useState(null);
   const [search, setSearch] = useState("");
   const [filterDueOnly, setFilterDueOnly] = useState("all"); // 'all' | 'due' | 'settled'
   const [openAddModal, setOpenAddModal] = useState(false);
@@ -110,13 +113,17 @@ export default function Customers() {
   };
 
   const loadCustomers = () => {
+    setCustomersError(null);
     customersApi
       .list({ search })
       .then((res) => {
         const list = res?.customers || res?.data?.customers || [];
         setCustomers(list);
       })
-      .catch(() => setCustomers([]));
+      .catch((err) => {
+        setCustomers([]);
+        setCustomersError(apiError(err));
+      });
   };
 
   useEffect(() => {
@@ -295,6 +302,7 @@ export default function Customers() {
 
   return (
     <div className="space-y-5 pb-12 fade-up text-[var(--text-heading)]">
+      <ApiErrorBanner error={customersError} onRetry={loadCustomers} />
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}

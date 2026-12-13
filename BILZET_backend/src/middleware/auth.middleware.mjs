@@ -17,17 +17,18 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
   }
 
   try {
-  let effectiveBusinessId = user.businessId || null;
-  let memberRole = null;
-  let isOwner =
-    Boolean(user.isOwner) ||
-    user.role === 'ADMIN' ||
-    user.role === 'OWNER' ||
-    user.role === 'BUSINESS_OWNER';
-
   const isMasterAdmin =
     user.role === 'SUPER_ADMIN' ||
     Boolean(user.isSuperAdmin);
+
+  let effectiveBusinessId = isMasterAdmin ? null : (user.businessId || null);
+  let memberRole = null;
+  let isOwner =
+    !isMasterAdmin &&
+    (Boolean(user.isOwner) ||
+      user.role === 'ADMIN' ||
+      user.role === 'OWNER' ||
+      user.role === 'BUSINESS_OWNER');
 
   // If a specific store was requested via headers or query, verify authorization
   if (requestedStoreId && requestedStoreId !== effectiveBusinessId) {
@@ -119,7 +120,7 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
     }
   }
 
-  if (!effectiveBusinessId) {
+  if (!effectiveBusinessId && !isMasterAdmin) {
     try {
       // Check if user is an active member of any business
       const activeMember = user.id
@@ -155,7 +156,7 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
   }
 
   // Final check: if user owns the effective business or has owned businesses, ensure owner authority
-  if (!isOwner && user.id && effectiveBusinessId) {
+  if (!isOwner && !isMasterAdmin && user.id && effectiveBusinessId) {
     const biz = await prisma.business.findUnique({
       where: { id: effectiveBusinessId },
       select: { ownerId: true },
@@ -165,8 +166,8 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
     }
   }
 
-  // Non-owner roles (Cashier, Staff, CA) must NEVER be auto-promoted to ADMIN
-  const isGenuineOwner = isOwner && user.role !== 'CASHIER' && user.role !== 'STAFF' && user.role !== 'CA' && user.role !== 'ACCOUNTANT';
+  // Non-owner roles (Cashier, Staff, CA, Super Admin) must NEVER be auto-promoted to ADMIN/Owner
+  const isGenuineOwner = isOwner && !isMasterAdmin && user.role !== 'CASHIER' && user.role !== 'STAFF' && user.role !== 'CA' && user.role !== 'ACCOUNTANT';
   const caProfile = user.id
     ? await prisma.caProfile.findUnique({
         where: { userId: user.id },

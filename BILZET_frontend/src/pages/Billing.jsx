@@ -83,10 +83,9 @@ export default function Billing() {
   );
   const [billDate, setBillDate] = useState(new Date().toISOString().split("T")[0]);
 
-  // Quotation specific identifiers & properties
-  const [quotationNumber, setQuotationNumber] = useState(
-    `QUO-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`
-  );
+  // Quotation specific identifiers & properties (assigned strictly by backend sequence)
+  const [quotationNumber, setQuotationNumber] = useState("");
+  const [quotationSequenceError, setQuotationSequenceError] = useState(null);
   const [quotationValidityDate, setQuotationValidityDate] = useState(() => {
     const d = new Date(Date.now() + 15 * 86400000);
     return d.toISOString().split("T")[0];
@@ -584,8 +583,9 @@ export default function Billing() {
     }
   }, [savingBranding, draftBranding, shopSettings, normalizeShopSettings, clearPendingBrandingMedia]);
 
-  // Fetch sequential quotation number from backend
+  // Fetch sequential quotation number from backend (never generate random client fallback)
   const fetchNextQuotationNumber = useCallback(async () => {
+    setQuotationSequenceError(null);
     try {
       const activeStoreId = localStorage.getItem("bilzet_active_store_id") || undefined;
       const res = await quotationsApi.getNextNumber({ businessId: activeStoreId });
@@ -593,10 +593,16 @@ export default function Billing() {
         setQuotationNumber(res.quotationNumber);
         return res.quotationNumber;
       }
-    } catch (_) { }
-    const fallback = `QUO-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    setQuotationNumber(fallback);
-    return fallback;
+      const msg = "Server did not return a valid quotation number.";
+      setQuotationNumber("");
+      setQuotationSequenceError(msg);
+      return null;
+    } catch (err) {
+      const msg = apiError(err) || "Failed to fetch sequential quotation number from server.";
+      setQuotationNumber("");
+      setQuotationSequenceError(msg);
+      return null;
+    }
   }, []);
 
   useEffect(() => {
@@ -1353,9 +1359,19 @@ export default function Billing() {
     setSavingBill(true);
 
     try {
+      let activeQuotationNumber = quotationNumber;
+      if (!editingQuotationId && !activeQuotationNumber) {
+        activeQuotationNumber = await fetchNextQuotationNumber();
+        if (!activeQuotationNumber) {
+          const msg = quotationSequenceError || "Unable to generate quotation number from server. Please retry.";
+          notify("error", msg);
+          setSaving(false);
+          return;
+        }
+      }
       const activeStoreId = localStorage.getItem("bilzet_active_store_id") || undefined;
       const quotationPayload = {
-        quotationNumber,
+        quotationNumber: activeQuotationNumber,
         quotationDate: billDate,
         expiryDate: quotationValidityDate,
         businessId: activeStoreId,

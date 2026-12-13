@@ -147,65 +147,82 @@ export const purchaseBillPack = async ({
 
   const cleanRef = String(paymentReference).trim();
 
-  // 1. Idempotency Check: Prevent duplicate crediting from repeated requests or webhooks
-  const existingLedger = await prisma.billCreditLedger.findFirst({
-    where: { referenceId: cleanRef },
-  }).catch(() => null);
-
-  if (existingLedger) {
-    return getBillCreditBalance(businessId, userId);
-  }
-
-  const targetId = businessId || userId;
+  // Ensure balance row exists before transactional pack credit
+  const currentBalance = await getBillCreditBalance(businessId, userId);
   const now = new Date();
 
-  // Get current balance
-  const currentBalance = await getBillCreditBalance(businessId, userId);
+  try {
+    await prisma.$transaction(async (tx) => {
+      // 1. Idempotency Check inside transaction: prevent duplicate crediting from repeated requests/webhooks
+      const existingLedger = await tx.billCreditLedger.findFirst({
+        where: {
+          OR: [
+            { paymentReference: cleanRef },
+            { referenceId: cleanRef, type: 'PACK_PURCHASE' },
+          ],
+        },
+      });
+      if (existingLedger) {
+        return;
+      }
 
-  const updatedPurchased = currentBalance.purchasedCredits + packSize;
-  const newTotalRemaining = currentBalance.includedRemaining + (updatedPurchased - currentBalance.purchasedUsed);
+      const freshBalance = currentBalance.id
+        ? await tx.billCreditBalance.findUnique({ where: { id: currentBalance.id } })
+        : null;
 
-  // Atomically update balance record
-  if (currentBalance.id) {
-    await prisma.billCreditBalance.update({
-      where: { id: currentBalance.id },
-      data: {
-        purchasedCredits: updatedPurchased,
-        updatedAt: now,
-      },
-    }).catch(async () => {
-      await prisma.billCreditBalance.create({
+      let updatedRecord;
+      if (freshBalance) {
+        updatedRecord = await tx.billCreditBalance.update({
+          where: { id: freshBalance.id },
+          data: {
+            purchasedCredits: { increment: packSize },
+            updatedAt: now,
+          },
+        });
+      } else {
+        updatedRecord = await tx.billCreditBalance.create({
+          data: {
+            id: `bc-${crypto.randomUUID()}`,
+            businessId: businessId || null,
+            userId: userId || null,
+            includedCredits: currentBalance.includedCredits,
+            includedUsed: currentBalance.includedUsed,
+            purchasedCredits: packSize,
+            purchasedUsed: currentBalance.purchasedUsed,
+            cycleStartDate: currentBalance.cycleStartDate || now,
+            cycleEndDate: currentBalance.cycleEndDate || new Date(now.getTime() + 365 * 24 * 3600 * 1000),
+            createdAt: now,
+            updatedAt: now,
+          },
+        });
+      }
+
+      const newTotalRemaining =
+        Math.max(0, updatedRecord.includedCredits - updatedRecord.includedUsed) +
+        Math.max(0, updatedRecord.purchasedCredits - updatedRecord.purchasedUsed);
+
+      await tx.billCreditLedger.create({
         data: {
-          id: `bc-${crypto.randomUUID()}`,
+          id: `bcl-${crypto.randomUUID()}`,
           businessId: businessId || null,
           userId: userId || null,
-          includedCredits: currentBalance.includedCredits,
-          includedUsed: currentBalance.includedUsed,
-          purchasedCredits: updatedPurchased,
-          purchasedUsed: currentBalance.purchasedUsed,
-          cycleStartDate: currentBalance.cycleStartDate || now,
-          cycleEndDate: currentBalance.cycleEndDate || new Date(now.getTime() + 365 * 24 * 3600 * 1000),
+          type: 'PACK_PURCHASE',
+          amount: packSize,
+          balanceAfter: newTotalRemaining,
+          referenceId: cleanRef,
+          paymentReference: cleanRef,
+          description: `Purchased ${packSize}-bill pack via ${paymentMethod} (${cleanRef})`,
           createdAt: now,
-          updatedAt: now,
         },
-      }).catch(() => {});
+      });
     });
+  } catch (err) {
+    // Database-enforced unique constraint P2002 on paymentReference under concurrent requests:
+    // transaction rolled back safely; return current authoritative balance without double-crediting.
+    if (err?.code !== 'P2002') {
+      throw err;
+    }
   }
-
-  // Record auditable ledger entry
-  await prisma.billCreditLedger.create({
-    data: {
-      id: `bcl-${crypto.randomUUID()}`,
-      businessId: businessId || null,
-      userId: userId || null,
-      type: 'PACK_PURCHASE',
-      amount: packSize,
-      balanceAfter: newTotalRemaining,
-      referenceId: cleanRef,
-      description: `Purchased ${packSize}-bill pack via ${paymentMethod} (${cleanRef})`,
-      createdAt: now,
-    },
-  }).catch(() => {});
 
   return getBillCreditBalance(businessId, userId);
 };
@@ -236,7 +253,7 @@ export const assertAndConsumeBillCredit = async ({
 
   const balance = await getBillCreditBalance(businessId, userId);
 
-  if (!balance.canCreateBill || balance.totalRemaining <= 0) {
+  const buildLimitError = () => {
     const error = ApiError.forbidden(
       'You have reached the Free plan limit of 100 bills. Upgrade to Pro for unlimited bills or purchase an additional 500-bill pack.'
     );
@@ -248,47 +265,72 @@ export const assertAndConsumeBillCredit = async ({
       includedRemaining: 0,
       purchasedRemaining: 0,
     };
-    throw error;
+    return error;
+  };
+
+  if (!balance.canCreateBill || balance.totalRemaining <= 0) {
+    throw buildLimitError();
   }
 
   const now = new Date();
-  let updatedIncludedUsed = balance.includedUsed;
-  let updatedPurchasedUsed = balance.purchasedUsed;
+  let newTotalRemaining = Math.max(0, balance.totalRemaining - 1);
 
-  // Consume from included allowance first; once exhausted, consume from purchased pack
-  if (balance.includedUsed < balance.includedCredits) {
-    updatedIncludedUsed += 1;
-  } else {
-    updatedPurchasedUsed += 1;
-  }
+  if (balance.id && tx?.billCreditBalance) {
+    let consumed = false;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const current = await tx.billCreditBalance.findUnique({ where: { id: balance.id } });
+      if (!current) break;
 
-  const newTotalRemaining = Math.max(0, balance.totalRemaining - 1);
+      const incRem = Math.max(0, current.includedCredits - current.includedUsed);
+      const purRem = Math.max(0, current.purchasedCredits - current.purchasedUsed);
+      if (incRem + purRem <= 0) {
+        throw buildLimitError();
+      }
 
-  if (balance.id) {
-    await tx.billCreditBalance.update({
-      where: { id: balance.id },
-      data: {
-        includedUsed: updatedIncludedUsed,
-        purchasedUsed: updatedPurchasedUsed,
-        updatedAt: now,
-      },
-    }).catch(() => {});
+      if (incRem > 0) {
+        const res = await tx.billCreditBalance.updateMany({
+          where: { id: current.id, includedUsed: current.includedUsed },
+          data: { includedUsed: { increment: 1 }, updatedAt: now },
+        });
+        if (res.count === 1) {
+          consumed = true;
+          newTotalRemaining = Math.max(0, incRem - 1 + purRem);
+          break;
+        }
+      } else {
+        const res = await tx.billCreditBalance.updateMany({
+          where: { id: current.id, purchasedUsed: current.purchasedUsed },
+          data: { purchasedUsed: { increment: 1 }, updatedAt: now },
+        });
+        if (res.count === 1) {
+          consumed = true;
+          newTotalRemaining = Math.max(0, purRem - 1);
+          break;
+        }
+      }
+    }
+
+    if (!consumed && typeof tx.billCreditBalance.updateMany === 'function') {
+      throw ApiError.conflict('Concurrent bill credit update detected. Please retry.');
+    }
   }
 
   // Record bill consumption in auditable ledger
-  await tx.billCreditLedger.create({
-    data: {
-      id: `bcl-${crypto.randomUUID()}`,
-      businessId: businessId || null,
-      userId: userId || null,
-      type: 'BILL_CONSUMPTION',
-      amount: -1,
-      balanceAfter: newTotalRemaining,
-      referenceId: saleId || invoiceNumber || `BILL-${Date.now()}`,
-      description: `Bill generated: ${invoiceNumber || 'Invoice'}`,
-      createdAt: now,
-    },
-  }).catch(() => {});
+  if (tx?.billCreditLedger) {
+    await tx.billCreditLedger.create({
+      data: {
+        id: `bcl-${crypto.randomUUID()}`,
+        businessId: businessId || null,
+        userId: userId || null,
+        type: 'BILL_CONSUMPTION',
+        amount: -1,
+        balanceAfter: newTotalRemaining,
+        referenceId: saleId || invoiceNumber || `BILL-${Date.now()}`,
+        description: `Bill generated: ${invoiceNumber || 'Invoice'}`,
+        createdAt: now,
+      },
+    }).catch(() => {});
+  }
 
   return {
     allowed: true,

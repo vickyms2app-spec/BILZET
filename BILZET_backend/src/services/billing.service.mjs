@@ -663,8 +663,8 @@ export const createSale = async (saleData, user, context = {}) => {
 
     let invoiceNumber = saleData.invoiceNumber && String(saleData.invoiceNumber).trim();
     if (invoiceNumber) {
-      const existing = await tx.sale.findUnique({
-        where: { invoiceNumber },
+      const existing = await tx.sale.findFirst({
+        where: { businessId: activeBusinessId, invoiceNumber },
         include: {
           items: true,
           customer: true,

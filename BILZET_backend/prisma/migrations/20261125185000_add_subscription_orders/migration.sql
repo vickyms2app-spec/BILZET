@@ -1,4 +1,4 @@
-﻿-- CreateEnum
+-- CreateEnum
 CREATE TYPE "SubscriptionOrderStatus" AS ENUM ('CREATED', 'PAID', 'FAILED');
 
 -- CreateTable

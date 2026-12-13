@@ -41,6 +41,7 @@ import {
 } from "lucide-react";
 import LiquidButton from "../components/ui/LiquidButton";
 import { staffApi, settingsApi } from "../api";
+import ApiErrorBanner from "../components/common/ApiErrorBanner";
 import RoleInvitationManager from "../components/team/RoleInvitationManager";
 import { apiError } from "../api/http";
 import { useAuth } from "../store/auth";
@@ -238,8 +239,10 @@ export default function StaffManagement({ defaultTab = "directory" }) {
   };
 
   // Load all staff, attendance, and payroll data
+  const [loadError, setLoadError] = useState(null);
   const loadData = async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const [sRes, aRes, pRes] = await Promise.all([
         staffApi.list(),
@@ -258,7 +261,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
       // Initialize daily drafts for currently selected date
       initDailyDrafts(list, atts, selectedDate);
     } catch (err) {
-      console.error("Failed to load staff data", err);
+      setLoadError(apiError(err));
     } finally {
       setLoading(false);
     }
@@ -837,6 +840,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
       style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
       className="space-y-4 max-w-7xl mx-auto fade-up pb-12 text-[var(--text-heading)]"
     >
+      <ApiErrorBanner error={loadError} onRetry={loadData} />
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-4 sm:p-5 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div>

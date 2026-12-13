@@ -14,6 +14,8 @@ import {
   Cell,
 } from "recharts";
 import LiquidButton from "../components/ui/LiquidButton";
+import ApiErrorBanner from "../components/common/ApiErrorBanner";
+import { apiError } from "../api/http";
 import {
   RefreshCw,
   UserPlus,
@@ -111,6 +113,7 @@ export default function Dashboard() {
   const [recentSales, setRecentSales] = useState([]);
   const [discrepancies, setDiscrepancies] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [dashboardError, setDashboardError] = useState(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [gstCopied, setGstCopied] = useState(false);
   const [gstPeriod, setGstPeriod] = useState("daily");
@@ -196,6 +199,7 @@ export default function Dashboard() {
   // Load Real Data from APIs
   const refreshAllData = async (manual = false, overrideRange = null) => {
     if (manual) setIsRefreshing(true);
+    setDashboardError(null);
     const activeRange = overrideRange || dateRange;
     try {
       const queryParams = { range: activeRange, timezone: "Asia/Kolkata" };
@@ -214,6 +218,9 @@ export default function Dashboard() {
 
       if (dashRes.status === "fulfilled" && dashRes.value) {
         setData(dashRes.value);
+      } else if (dashRes.status === "rejected") {
+        setData(null);
+        setDashboardError(apiError(dashRes.reason));
       }
       if (prodsRes.status === "fulfilled") {
         const pList =
@@ -257,7 +264,7 @@ export default function Dashboard() {
         }
       }
     } catch (e) {
-      console.warn("Dashboard sync completed with fallbacks:", e);
+      setDashboardError(apiError(e));
     } finally {
       setLoading(false);
       if (manual) setTimeout(() => setIsRefreshing(false), 500);
@@ -529,58 +536,12 @@ export default function Dashboard() {
       });
     }
 
-    const fallbacks = [
-      {
-        id: "act-khata",
-        title: "Khata Payment Received",
-        desc: "₹25,000.00 from Sri Murugan Stores via NEFT",
-        time: "42 mins ago",
-        icon: CheckCircle2,
-        color: "bg-[var(--slate-50)] text-[var(--ink)] border-[var(--ink)]/30",
-        status: "SETTLED",
-        statusBadge: "bg-[var(--slate-50)] text-[var(--ink-hover)]",
-      },
-      {
-        id: "act-gstr",
-        title: "GSTR-2B Auto-Reconciled",
-        desc: "142 invoices matched with ITC portal, ₹36,400 confirmed",
-        time: "2 hours ago",
-        icon: ShieldCheck,
-        color: "bg-[var(--paper)] text-[var(--ink)] border-[var(--border)]",
-        status: "MATCHED",
-        statusBadge: "bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)]",
-      },
-      {
-        id: "act-purchase",
-        title: "Purchase Bill PO-2026-042 Logged",
-        desc: "₹18,500.00 from ITC Agrotech • Stock updated",
-        time: "4 hours ago",
-        icon: ShoppingBag,
-        color: "bg-[var(--canvas)] text-[var(--text-secondary)] border-[var(--border)]",
-        status: "PURCHASE",
-        statusBadge: "bg-[var(--canvas)] text-[var(--text-secondary)] border border-[var(--border)]",
-      },
-      {
-        id: "act-ca",
-        title: "CA Ramanathan Synced Audit Notes",
-        desc: "Return invoices verified for Q2 filing",
-        time: "Yesterday",
-        icon: MessageSquare,
-        color: "bg-[var(--slate-50)] text-[var(--ink-hover)] border-[var(--ink)]/30",
-        status: "AUDIT",
-        statusBadge: "bg-[var(--slate-50)] text-[var(--ink-hover)]",
-      },
-    ];
-
-    for (const fb of fallbacks) {
-      if (items.length >= 5) break;
-      items.push(fb);
-    }
     return items.slice(0, 5);
   }, [recentSales, availableProducts]);
 
   return (
     <div className="w-full max-w-full text-[var(--ink)] space-y-5 font-sans antialiased min-w-0 overflow-hidden">
+      <ApiErrorBanner error={dashboardError} onRetry={() => refreshAllData(true)} />
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           1. HEADER & BUSINESS OVERVIEW CONTROLS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}

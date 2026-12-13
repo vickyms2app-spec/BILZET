@@ -690,26 +690,15 @@ export default function Admin({ forcedTab = null }) {
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[var(--text-secondary)] flex items-center gap-1.5">
                     <Database size={14} className="text-[var(--text-secondary)]" />
-                    <span>PostgreSQL Database (NeonDB)</span>
+                    <span>PostgreSQL Database</span>
                   </span>
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleItemReveal("dbUri")}
-                      className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] p-0.5"
-                    >
-                      {revealedItems.dbUri ? <EyeOff size={13} /> : <Eye size={13} />}
-                    </button>
-                  </div>
                 </div>
-                <p className="font-mono text-[11px] font-semibold text-[var(--text-heading)] bg-white p-2.5 rounded-lg border border-[var(--border)] break-all">
-                  {revealedItems.dbUri || adminRevealed
-                    ? "postgresql://neondb_owner:***@ep-cool-mountain.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"
-                    : "postgresql://neondb_owner:••••••••@ep-cool-mountain.neon.tech/neondb?sslmode=require"}
+                <p className="font-mono text-[11px] font-semibold text-[var(--text-heading)] bg-white p-2.5 rounded-lg border border-[var(--border)]">
+                  Managed server-side via environment configuration
                 </p>
                 <div className="flex items-center gap-2 text-[10px] text-[var(--text-secondary)]">
-                  <span className="w-2 h-2 rounded-full bg-[var(--slate-50)] animate-pulse" />
-                  <span>Status: Connected &middot; Resilient In-Memory Fallback Active</span>
+                  <span className="w-2 h-2 rounded-full bg-gray-400" />
+                  <span>Database status unavailable</span>
                 </div>
               </div>
             </div>

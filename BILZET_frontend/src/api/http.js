@@ -1,7 +1,7 @@
 import axios from "axios";
 const API =
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD ? "/api/v1" : "http://localhost:5000/api/v1");
+  import.meta.env?.VITE_API_URL ||
+  (import.meta.env?.PROD ? "/api/v1" : "http://localhost:5000/api/v1");
 export const http = axios.create({
   baseURL: API,
   timeout: 25000,
@@ -229,27 +229,37 @@ http.interceptors.response.use(
   },
 );
 export function apiError(e) {
+  const sanitize = (msg) => String(msg || "").split(/\r?\n\s+at\s+/)[0].trim();
+
   if (e?.code === "ECONNABORTED" || e?.message?.toLowerCase().includes("timeout")) {
     return "Request timed out while waiting for the server. Please check your connection and try again.";
   }
-  if (e?.response?.status === 500) {
-    return (
-      e?.response?.data?.message ||
-      "Unable to connect to the authentication service. Please verify your credentials or click 'Create Account'."
-    );
+  if (!e?.response) {
+    return "Network error: Unable to reach the server. Please check your connection and try again.";
+  }
+  const status = e.response.status;
+  const serverMsg = e?.response?.data?.message ? sanitize(e.response.data.message) : "";
+
+  if (status === 401) {
+    return serverMsg || "Authentication required. Please sign in again.";
+  }
+  if (status === 403) {
+    return serverMsg || "Access denied. You do not have permission to perform this action.";
+  }
+  if (status === 503) {
+    return serverMsg || "Service temporarily unavailable. Please try again shortly.";
+  }
+  if (status >= 500) {
+    return serverMsg || "Server error occurred. Please try again later.";
   }
   const fieldErrors = e?.response?.data?.errors;
   if (Array.isArray(fieldErrors) && fieldErrors.length > 0) {
     const detailed = fieldErrors
-      .map((err) => err?.message)
+      .map((err) => sanitize(err?.message))
       .filter(Boolean)
       .join(", ");
     if (detailed) return detailed;
   }
-  return (
-    e?.response?.data?.message ||
-    e?.message ||
-    "Something went wrong"
-  );
+  return serverMsg || sanitize(e?.message) || "Something went wrong";
 }
 export { API };

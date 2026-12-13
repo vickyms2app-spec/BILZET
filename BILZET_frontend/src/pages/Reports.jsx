@@ -8,6 +8,8 @@ import {
   customersApi,
   productsApi,
 } from "../api";
+import { apiError } from "../api/http";
+import ApiErrorBanner from "../components/common/ApiErrorBanner";
 import LiquidButton from "../components/ui/LiquidButton";
 import {
   BarChart3,
@@ -323,8 +325,10 @@ export default function Reports() {
   }, [selectedPreset, customStartDate, customEndDate]);
 
   // Load backend analytics
+  const [loadError, setLoadError] = useState(null);
   const fetchAnalytics = async () => {
     setLoading(true);
+    setLoadError(null);
     const queryParams = {
       from: dateRange.start.toISOString(),
       to: dateRange.end.toISOString(),
@@ -353,6 +357,9 @@ export default function Reports() {
         settingsApi.get(),
       ]);
 
+      if (salesRes.status === "rejected" && profitRes.status === "rejected") {
+        setLoadError(apiError(salesRes.reason || profitRes.reason));
+      }
       if (salesRes.status === "fulfilled" && salesRes.value) setSalesReport(salesRes.value);
       if (profitRes.status === "fulfilled" && profitRes.value) setProfitReport(profitRes.value);
       if (gstRes.status === "fulfilled" && gstRes.value) setGstReport(gstRes.value);
@@ -378,7 +385,7 @@ export default function Reports() {
         setShopSettings(shopRes.value?.settings || shopRes.value);
       }
     } catch (err) {
-      console.error("Failed to load business analytics:", err);
+      setLoadError(apiError(err));
     } finally {
       setLoading(false);
     }
@@ -836,6 +843,7 @@ export default function Reports() {
 
   return (
     <div className="w-full max-w-full text-[var(--ink)] space-y-6 font-sans antialiased selection:bg-[var(--ink)] selection:text-[var(--ink-hover)] min-w-0 pb-12">
+      <ApiErrorBanner error={loadError} onRetry={fetchAnalytics} />
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PAGE HEADER: BREADCRUMBS, TITLE, ACTIONS & PRESETS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
@@ -864,17 +872,6 @@ export default function Reports() {
         {/* Title, Subtitle and Top Actions */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink)]">
-                <BarChart3 size={13} className="text-[var(--ink)]" />
-                <span>BILZET Enterprise Analytics</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink)]">
-                <span className="w-2 h-2 rounded-full bg-[var(--ink)] animate-pulse" />
-                <span>Period: {dateRange.displayPeriod}</span>
-              </span>
-            </div>
-
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight tabular-nums">
               {activeCategory ? currentCategoryObj?.name : "Reports & Analytics"}
             </h1>

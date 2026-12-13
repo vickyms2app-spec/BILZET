@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   History,
   Filter,
@@ -11,22 +11,26 @@ import {
   Lock,
 } from "lucide-react";
 import { auditLogsApi } from "../api";
+import { apiError } from "../api/http";
+import ApiErrorBanner from "../components/common/ApiErrorBanner";
 import SearchBar from "../components/common/SearchBar";
 import Button from "../components/common/Button";
 
 export default function AuditLogs() {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
   const [filterModule, setFilterModule] = useState("ALL");
   const [search, setSearch] = useState("");
 
   const loadData = async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const res = await auditLogsApi.list();
       setLogs(res?.logs || []);
     } catch (err) {
-      console.error(err);
+      setLoadError(apiError(err));
     } finally {
       setLoading(false);
     }
@@ -47,6 +51,7 @@ export default function AuditLogs() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto fade-up">
+      <ApiErrorBanner error={loadError} onRetry={loadData} />
       {/* â”€â”€ Page Header â”€â”€ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div className="flex items-center gap-3.5">

@@ -19,6 +19,7 @@ import {
   setTokens,
 } from "../../api/http";
 import { getWorkspaceRedirectPath } from "../../utils/workspaceRouter";
+import { isSuperAdminUser } from "../../utils/security";
 import {
   CLERK_SIGN_IN_URL,
   CLERK_SIGN_UP_URL,
@@ -211,7 +212,8 @@ export function ClerkAuthSync() {
       returnUrl !== "/login" &&
       returnUrl !== "/register";
 
-    if (isSafeReturnUrl) {
+    const isSuper = isSuperAdminUser(appUser);
+    if (isSafeReturnUrl && !isSuper) {
       navigate(returnUrl, { replace: true });
       return;
     }
@@ -235,6 +237,7 @@ export function ClerkAuthSync() {
     }
 
     const needsOnboarding =
+      !isSuper &&
       appUser?.isNewUser &&
       !appUser?.hasShopConfig &&
       !hasLocalSettings;

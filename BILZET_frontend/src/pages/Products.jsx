@@ -174,6 +174,7 @@ export default function Products() {
         setCategoryLoading(false);
       })
       .catch((e) => {
+        setCategoryErr(apiError(e));
         setCategoryLoading(false);
       });
   };
@@ -586,9 +587,18 @@ export default function Products() {
             <AlertCircle size={16} className="shrink-0 text-[var(--text-heading)]" />
             <span>{productErr}</span>
           </div>
-          <button onClick={() => setProductErr("")} className="text-[var(--text-heading)] hover:bg-[var(--slate-600)]">
-            <X size={14} />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={loadProducts}
+              className="px-2 py-1 rounded border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[11px] font-semibold cursor-pointer"
+            >
+              Retry
+            </button>
+            <button onClick={() => setProductErr("")} className="text-[var(--text-heading)] hover:bg-[var(--slate-600)]">
+              <X size={14} />
+            </button>
+          </div>
         </div>
       )}
 

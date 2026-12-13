@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import LiquidButton from "../components/ui/LiquidButton";
 import { inventoryApi, productsApi, warehousesApi } from "../api";
+import { apiError } from "../api/http";
+import ApiErrorBanner from "../components/common/ApiErrorBanner";
 import { useAuth } from "../store/auth";
 import Modal from "../components/common/Modal";
 import SearchBar from "../components/common/SearchBar";
@@ -77,9 +79,11 @@ export default function Inventory() {
   const [showScannerModal, setShowScannerModal] = useState(false);
   const [showQuickAddModal, setShowQuickAddModal] = useState(false);
   const [quickAddBarcode, setQuickAddBarcode] = useState("");
+  const [loadError, setLoadError] = useState(null);
 
   const loadData = async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       // Query both inventory and product catalog to guarantee 100% automatic synchronization
       const [invRes, prodRes, whRes] = await Promise.allSettled([
@@ -87,6 +91,10 @@ export default function Inventory() {
         productsApi.list({ limit: 500 }),
         warehousesApi.list().catch(() => ({ warehouses: [] })),
       ]);
+
+      if (invRes.status === "rejected" && prodRes.status === "rejected") {
+        setLoadError(apiError(invRes.reason || prodRes.reason));
+      }
 
       const invList =
         invRes.status === "fulfilled"
@@ -154,7 +162,7 @@ export default function Inventory() {
         setWarehouses(whList);
       }
     } catch (err) {
-      console.error("Error loading inventory:", err);
+      setLoadError(apiError(err));
     } finally {
       setLoading(false);
     }
@@ -573,6 +581,7 @@ export default function Inventory() {
       style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
       className="space-y-4 pb-12 fade-up text-[var(--text-heading)]"
     >
+      <ApiErrorBanner error={loadError} onRetry={loadData} />
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PAGE HEADER — MONOCHROME + NEON MINT FINTECH STYLE
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}

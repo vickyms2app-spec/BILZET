@@ -1117,13 +1117,14 @@ export const clerkSync = async ({ clerkId, email, emailVerified = false, name, a
         emailVerified,
       });
 
-      if (isSuper && (user.role !== 'SUPER_ADMIN' || user.isOwner)) {
+      if (isSuper && (user.role !== 'SUPER_ADMIN' || user.isOwner || user.businessId)) {
         try {
           user = await prisma.user.update({
             where: { id: user.id },
             data: {
               role: 'SUPER_ADMIN',
               isOwner: false,
+              businessId: null,
               ...(clerkId && !user.googleId ? { googleId: clerkId } : {}),
             },
           });
@@ -1216,13 +1217,17 @@ export const clerkSync = async ({ clerkId, email, emailVerified = false, name, a
 
     const platformRole = effectiveUserRole === 'SUPER_ADMIN' ? 'SUPER_ADMIN' : 'STANDARD_USER';
     const workspaceRole = effectiveUserRole === 'SUPER_ADMIN'
-      ? (user.businessId ? 'BUSINESS_OWNER' : null)
+      ? null
       : (user.isOwner ? 'BUSINESS_OWNER' : (effectiveUserRole && effectiveUserRole !== 'NONE' ? effectiveUserRole : null));
 
+    const isSuperUser = effectiveUserRole === 'SUPER_ADMIN';
     return {
       user: {
         ...(userWithSub || sanitizeUser(user)),
         role: effectiveUserRole,
+        isSuperAdmin: isSuperUser,
+        isOwner: isSuperUser ? false : Boolean(user.isOwner),
+        businessId: isSuperUser ? null : (user.businessId || null),
         clerkUserId: clerkId || user.googleId || user.id,
         platformRole,
         workspaceRole,

@@ -14,7 +14,13 @@ export function getWorkspaceRedirectPath(user) {
   if (!user) return "/sign-in";
 
   const platformRole = String(user.platformRole || "").toUpperCase();
-  if (platformRole === "SUPER_ADMIN" || Boolean(user.isSuperAdmin)) {
+  const role = String(user.role || "").toUpperCase();
+  const isSuper =
+    platformRole === "SUPER_ADMIN" ||
+    role === "SUPER_ADMIN" ||
+    Boolean(user.isSuperAdmin);
+
+  if (isSuper) {
     try {
       if (
         typeof window !== "undefined" &&
@@ -28,7 +34,6 @@ export function getWorkspaceRedirectPath(user) {
     return "/admin";
   }
 
-  const role = String(user.role || "").toUpperCase();
   const hasApprovedCa = Boolean(
     user.hasApprovedCaProfile || user.caProfile?.status === "APPROVED"
   );
@@ -42,7 +47,7 @@ export function getWorkspaceRedirectPath(user) {
     role === "NONE" ||
     role === "UNASSIGNED" ||
     role === "" ||
-    (!user.businessId && !user.isOwner && !user.isSuperAdmin && role !== "CA" && role !== "ACCOUNTANT" && !hasApprovedCa)
+    (!user.businessId && !user.isOwner && !isSuper && role !== "SUPER_ADMIN" && role !== "CA" && role !== "ACCOUNTANT" && !hasApprovedCa)
   ) {
     return "/join-team";
   }
