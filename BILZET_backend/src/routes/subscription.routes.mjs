@@ -177,12 +177,46 @@ router.post(
 router.post(
   '/switch',
   asyncHandler(async (req, res) => {
-    const { targetTier, paymentReference, paymentMethod, dealerOfferCode, billingCycle = 'YEARLY' } = req.body;
+    const {
+      targetTier,
+      paymentReference,
+      dealerOfferCode,
+      billingCycle = 'YEARLY',
+      orderId,
+      paymentId,
+      signature,
+    } = req.body;
     const normalizedTier = String(targetTier || 'FREE').toUpperCase();
 
     if (normalizedTier === 'FREE') {
       const updated = await cancelSubscription(req.user.businessId, req.user.id);
       return sendResponse(res, 200, updated, 'Successfully switched to Free Starter plan.');
+    }
+
+    if (!['PRO', 'PREMIUM'].includes(normalizedTier)) {
+      throw ApiError.badRequest(`Invalid target subscription tier: '${targetTier}'.`);
+    }
+
+    const isSuperAdmin = req.user?.role === 'SUPER_ADMIN' || Boolean(req.user?.isSuperAdmin);
+
+    // Paid plan upgrades require either verified Razorpay payment or platform Super Admin authorization
+    if (!isSuperAdmin) {
+      if (!orderId || !paymentId || !signature) {
+        return res.status(402).json({
+          success: false,
+          message: 'Verified Razorpay payment is required to upgrade to a paid plan.',
+        });
+      }
+      const verified = await razorpayService.verifyAndActivateRazorpayPayment({
+        businessId: req.user.businessId,
+        userId: req.user.id,
+        planTier: normalizedTier,
+        orderId,
+        paymentId,
+        signature,
+        billingCycle: String(billingCycle).toUpperCase() === 'MONTHLY' ? 'MONTHLY' : 'ANNUAL',
+      });
+      return sendResponse(res, 200, verified.subscription, verified.message);
     }
 
     let finalAmount = PLAN_DETAILS[normalizedTier]?.amount;
@@ -205,7 +239,7 @@ router.post(
       planTier: normalizedTier,
       billingCycle: String(billingCycle).toUpperCase() === 'MONTHLY' ? 'MONTHLY' : 'ANNUAL',
       amount: finalAmount,
-      paymentReference: paymentReference || `SW-${Date.now()}`,
+      paymentReference: paymentReference || `ADMIN-SW-${Date.now()}`,
       durationDays: String(billingCycle).toUpperCase() === 'MONTHLY' ? 30 : 365,
     });
 

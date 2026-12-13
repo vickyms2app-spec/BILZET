@@ -1,5 +1,4 @@
 import prisma from '../config/prisma.mjs';
-import { AuditLog } from '../models/AuditLog.mjs';
 import { getPaginationParams, buildPaginationMeta } from '../utils/pagination.mjs';
 
 /**
@@ -53,36 +52,47 @@ export const recordCreationHistory = async ({
   }
 };
 
-export const getAuditLogs = async (query = {}) => {
-  const { page, limit, skip, sort } = getPaginationParams(query);
-  const filter = {};
+export const getAuditLogs = async (query = {}, user = null) => {
+  const { page, limit, skip } = getPaginationParams(query);
+  const where = {};
 
-  if (query.action) filter.action = query.action;
-  if (query.entity) filter.entity = query.entity;
-  if (query.userId) filter.user = query.userId;
+  if (user && user.role !== 'SUPER_ADMIN' && !user.isSuperAdmin) {
+    if (user.businessId) {
+      where.businessId = user.businessId;
+    }
+  } else if (query.businessId) {
+    where.businessId = query.businessId;
+  }
+
+  if (query.action) where.action = query.action;
+  if (query.entity) where.entity = query.entity;
+  if (query.userId) where.userId = query.userId;
   if (query.startDate || query.endDate) {
-    filter.createdAt = {};
-    if (query.startDate) filter.createdAt.$gte = new Date(query.startDate);
+    where.createdAt = {};
+    if (query.startDate) where.createdAt.gte = new Date(query.startDate);
     if (query.endDate) {
       const end = new Date(query.endDate);
       end.setHours(23, 59, 59, 999);
-      filter.createdAt.$lte = end;
+      where.createdAt.lte = end;
     }
   }
 
   const [logs, total] = await Promise.all([
-    AuditLog.find(filter)
-      .sort(sort)
-      .skip(skip)
-      .limit(limit)
-      .populate('user', 'name email role')
-      .exec(),
-    AuditLog.countDocuments(filter)
+    prisma.auditLog.findMany({
+      where,
+      skip,
+      take: limit,
+      orderBy: { createdAt: 'desc' },
+      include: {
+        user: { select: { id: true, name: true, email: true, role: true } },
+      },
+    }),
+    prisma.auditLog.count({ where }),
   ]);
 
   return {
     logs,
-    meta: buildPaginationMeta(total, page, limit)
+    meta: buildPaginationMeta(total, page, limit),
   };
 };
 

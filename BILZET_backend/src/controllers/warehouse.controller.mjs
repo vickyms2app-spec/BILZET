@@ -2,13 +2,25 @@ import { asyncHandler } from '../utils/asyncHandler.mjs';
 import { sendResponse } from '../utils/apiResponse.mjs';
 import { ApiError } from '../utils/ApiError.mjs';
 import prisma from '../config/prisma.mjs';
+import { requireTenantId, assertTenantOwnership } from '../middleware/auth.middleware.mjs';
+
+const isSuperAdminUser = (req) =>
+  req.user?.role === 'SUPER_ADMIN' || Boolean(req.user?.isSuperAdmin);
+
+const resolveScopedTenantId = (req, suppliedBusinessId) => {
+  const isSuperAdmin = isSuperAdminUser(req);
+  const tenantId = requireTenantId(req);
+
+  if (!isSuperAdmin && suppliedBusinessId && suppliedBusinessId !== tenantId) {
+    throw ApiError.forbidden('Access denied: businessId does not match authenticated organization');
+  }
+
+  return isSuperAdmin ? (suppliedBusinessId || tenantId || null) : tenantId;
+};
 
 // ─── WAREHOUSES ───
 export const getWarehouses = asyncHandler(async (req, res) => {
-  const activeBusinessId =
-    req.query.businessId ||
-    req.headers['x-business-id'] ||
-    req.user?.businessId;
+  const activeBusinessId = resolveScopedTenantId(req, req.query?.businessId);
 
   const where = {};
   if (activeBusinessId) {
@@ -38,11 +50,10 @@ export const createWarehouse = asyncHandler(async (req, res) => {
     throw ApiError.badRequest('Warehouse name and unique code are required');
   }
 
-  const activeBusinessId =
-    businessId ||
-    req.headers['x-business-id'] ||
-    req.user?.businessId ||
-    'busi-01';
+  const activeBusinessId = resolveScopedTenantId(req, businessId);
+  if (!activeBusinessId) {
+    throw ApiError.badRequest('Business store context is required to create a warehouse');
+  }
 
   const existing = await prisma.warehouse.findFirst({
     where: {
@@ -75,6 +86,12 @@ export const updateWarehouse = asyncHandler(async (req, res) => {
   const { id } = req.params;
   const { name, address, contactPerson, manager, phone, capacity, isActive } = req.body;
 
+  const existing = await prisma.warehouse.findUnique({ where: { id } });
+  if (!existing) {
+    throw ApiError.notFound('Warehouse not found');
+  }
+  assertTenantOwnership(req, existing.businessId, 'Warehouse');
+
   const warehouse = await prisma.warehouse.update({
     where: { id },
     data: {
@@ -93,6 +110,12 @@ export const updateWarehouse = asyncHandler(async (req, res) => {
 
 export const deleteWarehouse = asyncHandler(async (req, res) => {
   const { id } = req.params;
+
+  const existing = await prisma.warehouse.findUnique({ where: { id } });
+  if (!existing) {
+    throw ApiError.notFound('Warehouse not found');
+  }
+  assertTenantOwnership(req, existing.businessId, 'Warehouse');
 
   // Safe deletion check: prevent deletion if warehouse has active stock
   const hasStock = await prisma.warehouseStock.count({
@@ -137,10 +160,7 @@ export const transferStock = asyncHandler(async (req, res) => {
     throw ApiError.badRequest('Source and destination warehouses cannot be the same');
   }
 
-  const activeBusinessId =
-    req.body.businessId ||
-    req.headers['x-business-id'] ||
-    req.user?.businessId;
+  const activeBusinessId = resolveScopedTenantId(req, req.body?.businessId);
 
   const [srcWh, destWh, product] = await Promise.all([
     prisma.warehouse.findUnique({ where: { id: srcWhId } }),
@@ -157,22 +177,23 @@ export const transferStock = asyncHandler(async (req, res) => {
     throw ApiError.notFound('Product not found');
   }
 
-  // Cross-store isolation check: cannot transfer across different stores
-  if (srcWh.businessId && destWh.businessId && srcWh.businessId !== destWh.businessId) {
-    throw ApiError.badRequest('Cannot transfer stock between different stores');
-  }
+  // Enforce strict tenant ownership for source, destination, and product
+  assertTenantOwnership(req, srcWh.businessId, 'Source warehouse');
+  assertTenantOwnership(req, destWh.businessId, 'Destination warehouse');
+  assertTenantOwnership(req, product.businessId, 'Product');
 
-  // Store authorization: cannot transfer stock if warehouse or product belongs to another store
-  if (activeBusinessId) {
-    if (srcWh.businessId && srcWh.businessId !== activeBusinessId) {
-      throw ApiError.forbidden('Unauthorized: Source godown belongs to another store');
-    }
-    if (destWh.businessId && destWh.businessId !== activeBusinessId) {
-      throw ApiError.forbidden('Unauthorized: Destination godown belongs to another store');
-    }
-    if (product.businessId && product.businessId !== activeBusinessId) {
-      throw ApiError.forbidden('Unauthorized: Product belongs to another store');
-    }
+  // Cross-store isolation check: source, destination, and product must belong to the same store
+  if (
+    !srcWh.businessId ||
+    !destWh.businessId ||
+    !product.businessId ||
+    srcWh.businessId !== destWh.businessId ||
+    srcWh.businessId !== product.businessId
+  ) {
+    throw ApiError.forbidden('Cannot transfer stock between different stores');
+  }
+  if (activeBusinessId && srcWh.businessId !== activeBusinessId) {
+    throw ApiError.forbidden('Unauthorized: Warehouse belongs to another store');
   }
 
   const transferNumber = `TRF-${Date.now().toString().slice(-6)}`;
@@ -242,12 +263,12 @@ export const transferStock = asyncHandler(async (req, res) => {
 });
 
 export const getStockTransfers = asyncHandler(async (req, res) => {
-  const activeBusinessId =
-    req.query.businessId ||
-    req.headers['x-business-id'] ||
-    req.user?.businessId;
+  const activeBusinessId = resolveScopedTenantId(req, req.query?.businessId);
+
+  const where = activeBusinessId ? { businessId: activeBusinessId } : {};
 
   const transfers = await prisma.stockTransfer.findMany({
+    where,
     orderBy: { createdAt: 'desc' },
     include: {
       product: { select: { id: true, name: true, sku: true, unit: true } },
@@ -256,16 +277,7 @@ export const getStockTransfers = asyncHandler(async (req, res) => {
     },
   });
 
-  const filtered = activeBusinessId
-    ? transfers.filter(
-        (t) =>
-          !t.businessId ||
-          t.businessId === activeBusinessId ||
-          t.fromWarehouse?.businessId === activeBusinessId
-      )
-    : transfers;
-
-  return sendResponse(res, 200, { transfers: filtered }, 'Stock transfers fetched successfully');
+  return sendResponse(res, 200, { transfers }, 'Stock transfers fetched successfully');
 });
 
 export default {

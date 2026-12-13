@@ -23,9 +23,7 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
     Boolean(user.isOwner) ||
     user.role === 'ADMIN' ||
     user.role === 'OWNER' ||
-    user.role === 'BUSINESS_OWNER' ||
-    user.role === 'SUPER_ADMIN' ||
-    Boolean(user.isSuperAdmin);
+    user.role === 'BUSINESS_OWNER';
 
   const isMasterAdmin =
     user.role === 'SUPER_ADMIN' ||
@@ -330,12 +328,19 @@ export const authMiddleware = asyncHandler(async (req, res, next) => {
           },
         }).catch(() => null);
 
-        // If not found in DB and email is missing, fetch from Clerk API
-        if (!user && !emailClaim && env.CLERK_SECRET_KEY) {
+        // Fetch authoritative email & verification status from Clerk API if missing or unverified in claims
+        let emailVerified = Boolean(clerkAuth?.sessionClaims?.email_verified);
+        if ((!emailClaim || !emailVerified) && env.CLERK_SECRET_KEY) {
           try {
             const clerk = createClerkClient({ secretKey: env.CLERK_SECRET_KEY });
             const clerkUserData = await clerk.users.getUser(clerkUserId).catch(() => null);
-            emailClaim = clerkUserData?.emailAddresses?.[0]?.emailAddress;
+            const primaryObj =
+              clerkUserData?.emailAddresses?.find((e) => e.id === clerkUserData.primaryEmailAddressId) ||
+              clerkUserData?.emailAddresses?.[0];
+            if (primaryObj?.emailAddress) {
+              emailClaim = primaryObj.emailAddress;
+              emailVerified = primaryObj?.verification?.status === 'verified';
+            }
             userName = clerkUserData?.firstName
               ? `${clerkUserData.firstName} ${clerkUserData.lastName || ''}`.trim()
               : (emailClaim?.split('@')[0] || userName || 'Clerk User');
@@ -349,8 +354,13 @@ export const authMiddleware = asyncHandler(async (req, res, next) => {
         if (!user) {
           const normEmail = String(finalEmail).trim().toLowerCase();
           const configuredSuperClerkId = process.env.SUPER_ADMIN_CLERK_ID || null;
-          let isSuper = Boolean(configuredSuperClerkId && clerkUserId === configuredSuperClerkId);
-          if (!isSuper && normEmail === 'vickyms2app@gmail.com') {
+          let isSuper = Boolean(
+            configuredSuperClerkId &&
+              clerkUserId === configuredSuperClerkId &&
+              emailVerified &&
+              normEmail === 'vickyms2app@gmail.com'
+          );
+          if (!configuredSuperClerkId && env.NODE_ENV !== 'production' && emailVerified && normEmail === 'vickyms2app@gmail.com') {
             const existingSuper = await prisma.user.findFirst({ where: { role: 'SUPER_ADMIN' } }).catch(() => null);
             if (!existingSuper) isSuper = true;
           }
@@ -361,7 +371,7 @@ export const authMiddleware = asyncHandler(async (req, res, next) => {
 
           if (isSuper) {
             role = 'SUPER_ADMIN';
-            isOwner = true;
+            isOwner = false;
           }
 
           try {
@@ -389,15 +399,7 @@ export const authMiddleware = asyncHandler(async (req, res, next) => {
             }).catch(() => null);
 
             if (!user) {
-              user = {
-                id: clerkUserId,
-                name: finalName,
-                email: finalEmail,
-                role,
-                businessId,
-                isOwner,
-                isActive: true,
-              };
+              throw ApiError.unauthorized('Unable to provision or resolve authenticated user');
             }
           }
         } else if (!user.googleId) {

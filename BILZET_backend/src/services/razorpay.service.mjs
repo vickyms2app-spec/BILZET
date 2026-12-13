@@ -229,10 +229,40 @@ export const verifyAndActivateRazorpayPayment = async ({
     throw ApiError.badRequest('Invalid Razorpay payment signature. Payment could not be verified.');
   }
 
+  // Verify order ownership, plan match, and idempotency when persisted order exists
+  let existingOrder = null;
+  if (orderId) {
+    existingOrder = await prisma.subscriptionOrder.findUnique({ where: { orderId } }).catch(() => null);
+    if (existingOrder) {
+      if (existingOrder.businessId && businessId && existingOrder.businessId !== businessId) {
+        throw ApiError.forbidden('Order does not belong to the active business.');
+      }
+      if (existingOrder.planTier && existingOrder.planTier !== normalizedTier) {
+        throw ApiError.badRequest('Plan tier does not match the created Razorpay order.');
+      }
+      if (existingOrder.status === 'PAID') {
+        const currentSub = await prisma.subscription
+          .findFirst({ where: businessId ? { businessId } : { userId }, orderBy: { updatedAt: 'desc' } })
+          .catch(() => null);
+        return {
+          success: true,
+          idempotent: true,
+          message: 'Payment already verified and processed.',
+          subscription: currentSub,
+        };
+      }
+    }
+  }
+
   const paymentReference = paymentId || orderId || `RZP-${Date.now()}`;
 
   if (normalizedTier === 'EXTRA_BILLS') {
     const billCredits = await purchaseBillPack(businessId, userId, 1, paymentReference);
+    if (existingOrder) {
+      await prisma.subscriptionOrder
+        .update({ where: { orderId }, data: { status: 'PAID', paymentId: paymentReference } })
+        .catch(() => {});
+    }
     return {
       success: true,
       message: 'Payment confirmed. 500 Extra Bill Credits added successfully.',
@@ -248,10 +278,16 @@ export const verifyAndActivateRazorpayPayment = async ({
     userId,
     planTier: normalizedTier,
     billingCycle,
-    amount: planInfo.amount,
+    amount: existingOrder?.amount ? existingOrder.amount / 100 : planInfo.amount,
     paymentReference,
     durationDays: 365,
   });
+
+  if (existingOrder) {
+    await prisma.subscriptionOrder
+      .update({ where: { orderId }, data: { status: 'PAID', paymentId: paymentReference } })
+      .catch(() => {});
+  }
 
   return {
     success: true,

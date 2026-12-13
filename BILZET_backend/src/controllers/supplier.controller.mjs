@@ -5,6 +5,7 @@ import prisma from '../config/prisma.mjs';
 import { recordAudit } from '../middleware/audit.middleware.mjs';
 import { AUDIT_ACTIONS } from '../utils/constants.mjs';
 import { getPaginationParams, buildPaginationMeta } from '../utils/pagination.mjs';
+import { requireTenantId, assertTenantOwnership } from '../middleware/auth.middleware.mjs';
 
 const mapSupplier = (s) => {
   if (!s) return null;
@@ -20,7 +21,8 @@ const mapSupplier = (s) => {
 
 export const getSuppliers = asyncHandler(async (req, res) => {
   const { page, limit, skip } = getPaginationParams(req.query);
-  const where = {};
+  const activeBusinessId = requireTenantId(req);
+  const where = activeBusinessId ? { businessId: activeBusinessId } : {};
 
   if (req.query.isActive !== undefined) {
     where.isActive = req.query.isActive === 'true';
@@ -76,15 +78,18 @@ export const getSupplierById = asyncHandler(async (req, res) => {
   if (!supplier) {
     throw ApiError.notFound('Supplier not found');
   }
+  assertTenantOwnership(req, supplier.businessId, 'Supplier');
 
   return sendResponse(res, 200, { supplier: mapSupplier(supplier) }, 'Supplier fetched successfully');
 });
 
 export const createSupplier = asyncHandler(async (req, res) => {
   const { name, companyName, phone, email, address, gstin, openingBalance = 0, isActive = true } = req.body;
+  const activeBusinessId = requireTenantId(req);
 
   const supplier = await prisma.supplier.create({
     data: {
+      ...(activeBusinessId ? { businessId: activeBusinessId } : {}),
       name: name.trim(),
       companyName: companyName?.trim() || null,
       phone: phone?.trim() || null,
@@ -115,6 +120,7 @@ export const updateSupplier = asyncHandler(async (req, res) => {
   if (!existing) {
     throw ApiError.notFound('Supplier not found');
   }
+  assertTenantOwnership(req, existing.businessId, 'Supplier');
 
   const { name, companyName, phone, email, address, gstin, balance, openingBalance, isActive } = req.body;
   const updateData = {};
@@ -150,15 +156,25 @@ export const updateSupplier = asyncHandler(async (req, res) => {
 
 export const getSupplierPurchases = asyncHandler(async (req, res) => {
   const { page, limit, skip } = getPaginationParams(req.query);
+  const supplier = await prisma.supplier.findUnique({ where: { id: req.params.id } });
+  if (!supplier) {
+    throw ApiError.notFound('Supplier not found');
+  }
+  assertTenantOwnership(req, supplier.businessId, 'Supplier');
+
+  const purchaseWhere = {
+    supplierId: req.params.id,
+    ...(supplier.businessId ? { businessId: supplier.businessId } : {}),
+  };
 
   const [purchases, total] = await Promise.all([
     prisma.purchase.findMany({
-      where: { supplierId: req.params.id },
+      where: purchaseWhere,
       skip,
       take: limit,
       orderBy: { createdAt: 'desc' },
     }),
-    prisma.purchase.count({ where: { supplierId: req.params.id } }),
+    prisma.purchase.count({ where: purchaseWhere }),
   ]);
 
   return sendResponse(

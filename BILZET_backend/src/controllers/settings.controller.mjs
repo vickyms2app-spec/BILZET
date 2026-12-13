@@ -31,23 +31,30 @@ const resolveUserStoreId = async (req) => {
     const owned = await prisma.business.findFirst({ where: { ownerId: req.user.id } });
     if (owned?.id) return owned.id;
   }
-  return 'busi-01';
+  return null;
 };
 
 export const getShopSettings = asyncHandler(async (req, res) => {
-  let settings = await prisma.shopSettings.findFirst();
+  const businessId = await resolveUserStoreId(req);
+  if (!businessId) {
+    return sendResponse(res, 200, { settings: null, customizer: customizerStore }, 'No active store settings found');
+  }
+
+  let settings = await prisma.shopSettings.findUnique({ where: { businessId } });
   if (!settings) {
+    const business = await prisma.business.findUnique({ where: { id: businessId } });
     settings = await prisma.shopSettings.create({
       data: {
-        shopName: 'BILZET Retail Mart',
-        ownerName: 'demo',
-        phone: '+91 9876543210',
-        email: 'billing@bilzet.app',
-        address: '123 Commercial Plaza, Main Market',
-        gstin: '33AAAAA0000A1Z5',
-        state: 'Tamil Nadu',
-        stateCode: '33',
-        invoicePrefix: 'INV-2026-',
+        businessId,
+        shopName: business?.name || 'My Store',
+        ownerName: req.user?.name || '',
+        phone: business?.phone || req.user?.phone || '',
+        email: business?.email || req.user?.email || '',
+        address: business?.address || '',
+        gstin: business?.gstin || '',
+        state: business?.state || '',
+        stateCode: business?.stateCode || '',
+        invoicePrefix: 'INV-',
         paperSize: 'A4',
       },
     });

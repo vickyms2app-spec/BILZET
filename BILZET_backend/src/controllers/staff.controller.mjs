@@ -133,8 +133,8 @@ export const updateStaff = asyncHandler(async (req, res) => {
     throw ApiError.notFound('Staff member not found');
   }
 
-  const activeBusinessId = req.headers['x-business-id'] || req.user?.businessId;
-  if (existing.businessId && activeBusinessId && existing.businessId !== activeBusinessId) {
+  const activeBusinessId = req.user?.businessId;
+  if (req.user?.role !== 'SUPER_ADMIN' && existing.businessId && existing.businessId !== activeBusinessId) {
     throw ApiError.forbidden('Unauthorized store access for staff profile');
   }
 
@@ -184,8 +184,8 @@ export const deleteStaff = asyncHandler(async (req, res) => {
     throw ApiError.notFound('Staff member not found');
   }
 
-  const activeBusinessId = req.headers['x-business-id'] || req.user?.businessId;
-  if (staff.businessId && activeBusinessId && staff.businessId !== activeBusinessId && req.user?.role !== 'SUPER_ADMIN') {
+  const activeBusinessId = req.user?.businessId;
+  if (req.user?.role !== 'SUPER_ADMIN' && staff.businessId && staff.businessId !== activeBusinessId) {
     throw ApiError.forbidden('Unauthorized: Staff member belongs to another store');
   }
 

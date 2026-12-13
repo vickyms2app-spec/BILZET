@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   MessageSquare,
   Send,
@@ -46,15 +46,10 @@ export default function SmsMarketing() {
   const [notification, setNotification] = useState(null);
   const [validationErrors, setValidationErrors] = useState({});
 
-  // Provider Info
-  const [providerInfo, setProviderInfo] = useState({
-    configured: false,
-    provider: "Simulated Sandbox Gateway",
-    status: "SANDBOX",
-    mode: "SANDBOX",
-    creditsRemaining: 1000,
-    costPerSms: 0.25,
-  });
+  // Provider Info (neutral loading state until smsApi.status() resolves)
+  const [providerInfo, setProviderInfo] = useState(null);
+  const [providerStatusLoading, setProviderStatusLoading] = useState(true);
+  const [providerStatusError, setProviderStatusError] = useState(null);
 
   // Test SMS State
   const [testPhone, setTestPhone] = useState("");
@@ -71,10 +66,14 @@ export default function SmsMarketing() {
     else setRefreshing(true);
 
     try {
+      setProviderStatusLoading(true);
+      setProviderStatusError(null);
       const [cRes, custRes, provRes] = await Promise.all([
         smsApi.list().catch(() => ({ campaigns: [] })),
         customersApi.list({ limit: 500 }).catch(() => ({ customers: [] })),
-        smsApi.status().catch(() => null),
+        smsApi.status().catch((err) => ({
+          __error: err?.message || "Failed to load SMS gateway status",
+        })),
       ]);
 
       const campList = cRes?.campaigns || cRes?.data?.campaigns || [];
@@ -86,11 +85,21 @@ export default function SmsMarketing() {
         (Array.isArray(custRes) ? custRes : []);
       setCustomers(custList);
 
-      if (provRes?.provider) {
+      if (provRes?.__error) {
+        setProviderInfo(null);
+        setProviderStatusError(provRes.__error);
+      } else if (provRes?.provider) {
         setProviderInfo(provRes.provider);
+        setProviderStatusError(null);
+      } else {
+        setProviderInfo(null);
+        setProviderStatusError("SMS gateway status unavailable");
       }
+      setProviderStatusLoading(false);
     } catch (err) {
       console.error("Failed to load SMS marketing data:", err);
+      setProviderStatusLoading(false);
+      setProviderStatusError(err?.message || "Failed to load SMS gateway status");
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -118,7 +127,7 @@ export default function SmsMarketing() {
   const deliveryRate =
     messagesSent > 0 ? ((delivered / messagesSent) * 100).toFixed(1) + "%" : "—";
 
-  const isSandbox = providerInfo?.status === "SANDBOX" || !providerInfo?.configured;
+  const isSandbox = Boolean(providerInfo && (providerInfo.status === "SANDBOX" || !providerInfo.configured));
 
   // Real Customer Segments derived from live customer database
   const validPhoneCustomers = useMemo(() => {
@@ -328,7 +337,17 @@ export default function SmsMarketing() {
             <h1 className="text-lg sm:text-xl font-semibold text-[#16A36A] tracking-tight">
               SMS Marketing
             </h1>
-            {isSandbox ? (
+            {providerStatusLoading ? (
+              <span className="text-[11px] font-medium text-[#737373] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-gray-400 shrink-0 animate-pulse" />
+                <span>Checking gateway status...</span>
+              </span>
+            ) : providerStatusError ? (
+              <span className="text-[11px] font-medium text-red-600 flex items-center gap-1" title={providerStatusError}>
+                <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
+                <span>Gateway Status Unavailable</span>
+              </span>
+            ) : isSandbox ? (
               <span className="text-[11px] font-medium text-[#737373] flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--slate-50)] shrink-0" />
                 <span>Sandbox Mode</span>
@@ -481,7 +500,11 @@ export default function SmsMarketing() {
         <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
           <span className="font-medium">Gateway:</span>
           <span className="font-mono text-[#16A36A]">
-            {providerInfo?.provider || "Standard Gateway"}
+            {providerStatusLoading
+              ? "Loading..."
+              : providerStatusError
+                ? "Unavailable"
+                : providerInfo?.provider || "Standard Gateway"}
           </span>
         </div>
       </div>

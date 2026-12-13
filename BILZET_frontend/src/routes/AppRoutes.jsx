@@ -371,7 +371,7 @@ function StandardProtectedWrapper({ children, roles, permission, minPlan, featur
 function AdminEmailGuard({ children }) {
   const { user } = useAuth();
   const location = useLocation();
-  const allowed = isSuperAdminUser(user) || isAdminEmail(user?.email);
+  const allowed = isSuperAdminUser(user);
 
   if (!allowed) {
     if (location.pathname !== "/dashboard") {

@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { z } from 'zod';
 
@@ -11,44 +12,56 @@ const backendRoot = path.resolve(__dirname, '../../');
 dotenv.config({ path: path.join(backendRoot, '.env') });
 dotenv.config();
 
+const isProd = process.env.NODE_ENV === 'production';
+const ephemeralDevJwtSecret = !isProd ? crypto.randomBytes(32).toString('hex') : undefined;
+const ephemeralDevRefreshSecret = !isProd ? crypto.randomBytes(32).toString('hex') : undefined;
+
+const cleanEnvStr = (val) => {
+  if (val == null) return '';
+  return String(val).trim().replace(/^["']|["']$/g, '');
+};
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.string().transform((val) => parseInt(val, 10)).default('5000'),
-  MONGODB_URI: z.string().default('mongodb://127.0.0.1:27017/shop_billing'),
-  JWT_SECRET: z.string().optional().transform((val) => (val && val.length >= 32 ? val : 'bilzet_super_secure_jwt_secret_key_2026_production_grade_pos')).default('bilzet_super_secure_jwt_secret_key_2026_production_grade_pos'),
+  DATABASE_URL: z.string().optional().default(''),
+  JWT_SECRET: z
+    .string()
+    .optional()
+    .transform((val) => {
+      const clean = cleanEnvStr(val);
+      if (clean.length >= 32) return clean;
+      return ephemeralDevJwtSecret || '';
+    }),
   JWT_EXPIRES_IN: z.string().default('7d'),
-  JWT_REFRESH_SECRET: z.string().optional().transform((val) => (val && val.length >= 32 ? val : 'bilzet_super_secure_jwt_refresh_secret_key_2026_production_pos')).default('bilzet_super_secure_jwt_refresh_secret_key_2026_production_pos'),
+  JWT_REFRESH_SECRET: z
+    .string()
+    .optional()
+    .transform((val) => {
+      const clean = cleanEnvStr(val);
+      if (clean.length >= 32) return clean;
+      return ephemeralDevRefreshSecret || '';
+    }),
   JWT_REFRESH_EXPIRES_IN: z.string().default('30d'),
   FRONTEND_URL: z.string().default('http://localhost:5173'),
-  SHOP_NAME: z.string().default('Bilzet Retail Mart'),
-  SHOP_PHONE: z.string().default('+91 88254 54486'),
-  SHOP_EMAIL: z.string().default('contact@bilzet.com'),
-  SHOP_ADDRESS: z.string().default('123 Commercial Plaza, Main Market'),
-  SHOP_GSTIN: z.string().default('33AAAAA0000A1Z5'),
-  SHOP_STATE: z.string().default('Tamil Nadu'),
-  SHOP_STATE_CODE: z.string().default('33'),
-  CLERK_SECRET_KEY: z.string().optional().transform((val) => {
-    const raw = val || process.env.CLERK_SECRET_KEY;
-    const clean = String(raw || '').trim().replace(/^["']|["']$/g, '');
-    return clean || 'sk_test_alCaCb1Zy67kRtR6zaGbUibJWm2kjo34eFPLTu5fcu';
-  }).default('sk_test_alCaCb1Zy67kRtR6zaGbUibJWm2kjo34eFPLTu5fcu'),
-  CLERK_PUBLISHABLE_KEY: z.string().optional().transform((val) => {
-    const raw = val || process.env.CLERK_PUBLISHABLE_KEY || process.env.VITE_CLERK_PUBLISHABLE_KEY;
-    const clean = String(raw || '').trim().replace(/^["']|["']$/g, '');
-    return clean || 'pk_test_dW5pdGVkLWJlZGJ1Zy03NTkzLmNsZXJrLmFjY291bnRzLmRldiQ';
-  }).default('pk_test_dW5pdGVkLWJlZGJ1Zy03NTkzLmNsZXJrLmFjY291bnRzLmRldiQ'),
-  SMTP_HOST: z.string().optional().default('smtp.gmail.com'),
+  ALLOWED_ORIGINS: z.string().optional().default(''),
+  SUPER_ADMIN_CLERK_ID: z.string().optional().default(''),
+  CLERK_SECRET_KEY: z.string().optional().transform(cleanEnvStr),
+  CLERK_PUBLISHABLE_KEY: z.string().optional().transform((val) =>
+    cleanEnvStr(val || process.env.VITE_CLERK_PUBLISHABLE_KEY)
+  ),
+  SMTP_HOST: z.string().optional().default(''),
   SMTP_PORT: z.string().optional().default('587'),
   SMTP_USER: z.string().optional().default(''),
   SMTP_PASS: z.string().optional().default(''),
   SMTP_SECURE: z.string().optional().default('false'),
-  SMTP_FROM: z.string().optional().default('no-reply@bilzet.com'),
-  ALLOW_MOCK_EMAIL: z.string().optional().default('true'),
-  RAZORPAY_KEY_ID: z.string().optional().default('rzp_test_bilzet2026'),
-  RAZORPAY_KEY_SECRET: z.string().optional().default('bilzet_rzp_secret_key_2026'),
-  RAZORPAY_WEBHOOK_SECRET: z.string().optional().default('bilzet_webhook_secret_2026'),
-  RAZORPAY_PRO_PLAN_ID: z.string().optional().default('plan_bilzet_pro_annual'),
-  RAZORPAY_PREMIUM_PLAN_ID: z.string().optional().default('plan_bilzet_premium_annual'),
+  SMTP_FROM: z.string().optional().default('no-reply@bilzet.in'),
+  ALLOW_MOCK_EMAIL: z.string().optional().default('false'),
+  RAZORPAY_KEY_ID: z.string().optional().transform(cleanEnvStr),
+  RAZORPAY_KEY_SECRET: z.string().optional().transform(cleanEnvStr),
+  RAZORPAY_WEBHOOK_SECRET: z.string().optional().transform(cleanEnvStr),
+  RAZORPAY_PRO_PLAN_ID: z.string().optional().default(''),
+  RAZORPAY_PREMIUM_PLAN_ID: z.string().optional().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -58,17 +71,26 @@ if (!parsed.success) {
   process.exit(1);
 }
 
-// Environment & Clerk Configuration Checks
+// Fail safely in production when required secrets or configuration are missing
 if (parsed.data.NODE_ENV === 'production') {
-  if (!process.env.CLERK_SECRET_KEY) {
-    console.error('[Clerk Config Error] Missing CLERK_SECRET_KEY in production environment variables.');
-  } else if (parsed.data.CLERK_SECRET_KEY.startsWith('sk_test_')) {
-    console.warn('[Clerk Config Warning] CLERK_SECRET_KEY is using a development test key (sk_test_...) in production.');
+  const missing = [];
+  if (!parsed.data.DATABASE_URL) missing.push('DATABASE_URL');
+  if (!parsed.data.JWT_SECRET || parsed.data.JWT_SECRET.length < 32) missing.push('JWT_SECRET (>= 32 chars)');
+  if (!parsed.data.JWT_REFRESH_SECRET || parsed.data.JWT_REFRESH_SECRET.length < 32) {
+    missing.push('JWT_REFRESH_SECRET (>= 32 chars)');
+  }
+  if (!parsed.data.CLERK_SECRET_KEY) missing.push('CLERK_SECRET_KEY');
+  if (!parsed.data.CLERK_PUBLISHABLE_KEY) missing.push('CLERK_PUBLISHABLE_KEY');
+
+  if (missing.length > 0) {
+    console.error(`[Security Config Error] Missing required production environment variables: ${missing.join(', ')}`);
+    process.exit(1);
   }
 
-  if (!process.env.CLERK_PUBLISHABLE_KEY) {
-    console.error('[Clerk Config Error] Missing CLERK_PUBLISHABLE_KEY in production environment variables.');
-  } else if (parsed.data.CLERK_PUBLISHABLE_KEY.startsWith('pk_test_')) {
+  if (parsed.data.CLERK_SECRET_KEY.startsWith('sk_test_')) {
+    console.warn('[Clerk Config Warning] CLERK_SECRET_KEY is using a development test key (sk_test_...) in production.');
+  }
+  if (parsed.data.CLERK_PUBLISHABLE_KEY.startsWith('pk_test_')) {
     console.warn('[Clerk Config Warning] CLERK_PUBLISHABLE_KEY is using a development test key (pk_test_...) in production.');
   }
 } else if (parsed.data.NODE_ENV === 'development') {

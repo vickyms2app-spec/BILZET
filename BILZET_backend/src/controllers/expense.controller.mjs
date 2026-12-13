@@ -6,6 +6,10 @@ import { recordAudit } from '../middleware/audit.middleware.mjs';
 import { AUDIT_ACTIONS } from '../utils/constants.mjs';
 import { getPaginationParams, buildPaginationMeta } from '../utils/pagination.mjs';
 import realtimeService from '../services/realtime.service.mjs';
+import { requireTenantId, assertTenantOwnership } from '../middleware/auth.middleware.mjs';
+
+const isSuperAdminUser = (req) =>
+  req.user?.role === 'SUPER_ADMIN' || Boolean(req.user?.isSuperAdmin);
 
 const normalizePaymentMethod = (method) => {
   if (!method) return 'CASH';
@@ -32,13 +36,16 @@ const mapExpense = (e) => {
 export const getExpenses = asyncHandler(async (req, res) => {
   const { page, limit, skip, sort } = getPaginationParams(req.query);
   const where = {};
+  const isSuperAdmin = isSuperAdminUser(req);
+  const tenantId = requireTenantId(req);
 
-  if (req.user && req.user.role !== 'SUPER_ADMIN' && req.user.businessId) {
-    where.OR = [
-      { businessId: req.user.businessId },
-      { recordedById: req.user.id },
-      { businessId: null }
-    ];
+  if (!isSuperAdmin) {
+    if (req.query?.businessId && req.query.businessId !== tenantId) {
+      throw ApiError.forbidden('Access denied: businessId does not match authenticated organization');
+    }
+    where.businessId = tenantId;
+  } else if (req.query?.businessId) {
+    where.businessId = req.query.businessId;
   }
 
   if (req.query.category && req.query.category !== 'ALL') {
@@ -94,6 +101,7 @@ export const getExpenseById = asyncHandler(async (req, res) => {
   if (!expense) {
     throw ApiError.notFound('Expense record not found');
   }
+  assertTenantOwnership(req, expense.businessId, 'Expense');
 
   return sendResponse(res, 200, { expense: mapExpense(expense) }, 'Expense fetched successfully');
 });
@@ -112,7 +120,15 @@ export const createExpense = asyncHandler(async (req, res) => {
     throw ApiError.badRequest('Expense amount must be greater than zero');
   }
 
-  const effectiveBusinessId = req.user?.businessId || null;
+  const isSuperAdmin = isSuperAdminUser(req);
+  const tenantId = requireTenantId(req);
+  if (!isSuperAdmin && req.body?.businessId && req.body.businessId !== tenantId) {
+    throw ApiError.forbidden('Access denied: cannot create expense for another organization');
+  }
+  const effectiveBusinessId = isSuperAdmin ? (req.body?.businessId || tenantId) : tenantId;
+  if (!effectiveBusinessId) {
+    throw ApiError.badRequest('Business store context is required to create an expense');
+  }
   const effectiveUserId = req.user?.id || null;
 
   // Prevent duplicate submissions within last 3 seconds
@@ -179,6 +195,10 @@ export const updateExpense = asyncHandler(async (req, res) => {
   if (!existing) {
     throw ApiError.notFound('Expense not found');
   }
+  assertTenantOwnership(req, existing.businessId, 'Expense');
+  if (!isSuperAdminUser(req) && req.body?.businessId && req.body.businessId !== existing.businessId) {
+    throw ApiError.forbidden('Access denied: cannot reassign expense to another organization');
+  }
 
   const updateData = {};
   if (req.body.title !== undefined) updateData.title = req.body.title.trim();
@@ -215,6 +235,7 @@ export const deleteExpense = asyncHandler(async (req, res) => {
   if (!existing) {
     throw ApiError.notFound('Expense not found');
   }
+  assertTenantOwnership(req, existing.businessId, 'Expense');
 
   await prisma.expense.delete({
     where: { id: req.params.id },

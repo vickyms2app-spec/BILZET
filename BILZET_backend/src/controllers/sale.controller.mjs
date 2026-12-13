@@ -4,6 +4,7 @@ import { ApiError } from '../utils/ApiError.mjs';
 import billingService from '../services/billing.service.mjs';
 import prisma from '../config/prisma.mjs';
 import realtimeService from '../services/realtime.service.mjs';
+import { requireTenantId, assertTenantOwnership } from '../middleware/auth.middleware.mjs';
 
 export const createSale = asyncHandler(async (req, res) => {
   const sale = await billingService.createSale(req.body, req.user, { req });
@@ -169,9 +170,25 @@ export const createPaymentIn = asyncHandler(async (req, res) => {
   const selectedTxId = transactionId || referenceNumber || null;
   const selectedNote = note || notes || null;
 
+  const activeBusinessId = requireTenantId(req);
+
   const payment = await prisma.$transaction(async (tx) => {
+    if (customerId) {
+      const cust = await tx.customer.findUnique({ where: { id: customerId } });
+      if (!cust) throw ApiError.notFound('Customer not found');
+      assertTenantOwnership(req, cust.businessId, 'Customer');
+    }
+
+    let existingSale = null;
+    if (saleId) {
+      existingSale = await tx.sale.findUnique({ where: { id: saleId } });
+      if (!existingSale) throw ApiError.notFound('Sale not found');
+      assertTenantOwnership(req, existingSale.businessId, 'Sale');
+    }
+
     const pay = await tx.payment.create({
       data: {
+        ...(activeBusinessId ? { businessId: activeBusinessId } : {}),
         customerId: customerId || null,
         saleId: saleId || null,
         amount: amt,
@@ -188,17 +205,14 @@ export const createPaymentIn = asyncHandler(async (req, res) => {
       });
     }
 
-    if (saleId) {
-      const sale = await tx.sale.findUnique({ where: { id: saleId } });
-      if (sale) {
-        const newPaid = Number(sale.paidAmount || 0) + amt;
-        const grand = Number(sale.grandTotal);
-        const status = newPaid >= grand ? 'PAID' : 'PARTIAL';
-        await tx.sale.update({
-          where: { id: saleId },
-          data: { paidAmount: newPaid, paymentStatus: status },
-        });
-      }
+    if (saleId && existingSale) {
+      const newPaid = Number(existingSale.paidAmount || 0) + amt;
+      const grand = Number(existingSale.grandTotal);
+      const status = newPaid >= grand ? 'PAID' : 'PARTIAL';
+      await tx.sale.update({
+        where: { id: saleId },
+        data: { paidAmount: newPaid, paymentStatus: status },
+      });
     }
 
     return pay;

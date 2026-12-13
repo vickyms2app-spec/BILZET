@@ -24,8 +24,7 @@ export const resolveAndAuthorizeBusiness = async (inviterUser, requestedBusiness
 
   const isSuperAdmin =
     inviterUser.role === 'SUPER_ADMIN' ||
-    Boolean(inviterUser.isSuperAdmin) ||
-    (inviterUser.email && inviterUser.email.toLowerCase() === 'vickyms2app@gmail.com');
+    Boolean(inviterUser.isSuperAdmin);
 
   let targetBusiness = null;
 

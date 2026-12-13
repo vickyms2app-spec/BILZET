@@ -13,7 +13,7 @@ export const makeSupplierPayment = asyncHandler(async (req, res) => {
 });
 
 export const getPayments = asyncHandler(async (req, res) => {
-  const { payments, meta } = await paymentService.getPayments(req.query);
+  const { payments, meta } = await paymentService.getPayments(req.query, req.user, { req });
   return sendResponse(res, 200, { payments }, 'Payments fetched successfully', meta);
 });
 

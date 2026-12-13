@@ -1642,10 +1642,28 @@ function createModelHandler(rawModelName) {
 
 // Resilient Prisma Proxy
 const prismaTarget = rawPrisma || {};
+const allowTestMemoryFallback = () => process.env.NODE_ENV === 'test';
+
+const createDbUnavailableError = (cause) => {
+  const err = new Error(cause?.message || 'Database connection is unavailable');
+  err.statusCode = 503;
+  err.isOperational = true;
+  return err;
+};
+
 export const resilientPrisma = new Proxy(prismaTarget, {
   get(target, prop, receiver) {
     if (prop === '$transaction') {
       return async (arg) => {
+        if (!isDbAvailable && rawPrisma) {
+          await checkDbConnection();
+        }
+        if (isDbAvailable && rawPrisma && typeof rawPrisma.$transaction === 'function') {
+          return rawPrisma.$transaction(arg);
+        }
+        if (!allowTestMemoryFallback()) {
+          throw createDbUnavailableError();
+        }
         if (Array.isArray(arg)) {
           return Promise.all(arg);
         }
@@ -1656,10 +1674,22 @@ export const resilientPrisma = new Proxy(prismaTarget, {
       };
     }
     if (prop === '$queryRaw' || prop === '$executeRaw') {
-      return async () => [];
+      return async (...args) => {
+        if (rawPrisma && typeof rawPrisma[prop] === 'function') {
+          return rawPrisma[prop](...args);
+        }
+        if (!allowTestMemoryFallback()) {
+          throw createDbUnavailableError();
+        }
+        return [];
+      };
     }
     if (prop === '$connect' || prop === '$disconnect') {
-      return async () => {};
+      return async () => {
+        if (rawPrisma && typeof rawPrisma[prop] === 'function') {
+          return rawPrisma[prop]();
+        }
+      };
     }
     if (prop === 'isDbAvailable') {
       return isDbAvailable;
@@ -1676,7 +1706,6 @@ export const resilientPrisma = new Proxy(prismaTarget, {
             if (!isDbAvailable && rawModel) {
               await checkDbConnection();
             }
-            // If DB is known to be available, try Prisma first with a safety timeout
             if (isDbAvailable && rawModel && typeof rawModel[mProp] === 'function') {
               try {
                 const callPromise = rawModel[mProp](...args);
@@ -1685,20 +1714,27 @@ export const resilientPrisma = new Proxy(prismaTarget, {
                 );
                 return await Promise.race([callPromise, timeoutPromise]);
               } catch (err) {
-                // If DB connection dropped, switch to in-memory mode
-                if (err.message?.includes("Can't reach database server") || err.message?.includes('timeout')) {
+                const isConnErr =
+                  err?.message?.includes("Can't reach database server") ||
+                  err?.message?.includes('Prisma query timeout');
+                if (isConnErr) {
                   isDbAvailable = false;
                   lastDbCheck = Date.now();
+                  if (!allowTestMemoryFallback()) {
+                    throw createDbUnavailableError(err);
+                  }
+                } else {
+                  throw err;
                 }
               }
             }
 
-            // High-performance instant in-memory fallback
-            if (fallbackModel && typeof fallbackModel[mProp] === 'function') {
+            // In-memory fallback is strictly restricted to isolated NODE_ENV=test
+            if (allowTestMemoryFallback() && fallbackModel && typeof fallbackModel[mProp] === 'function') {
               return fallbackModel[mProp](...args);
             }
 
-            return null;
+            throw createDbUnavailableError();
           };
         },
       });

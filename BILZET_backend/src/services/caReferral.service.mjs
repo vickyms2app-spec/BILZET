@@ -41,8 +41,7 @@ export const verifyCaEligibility = (user) => {
 
   const isMasterAdmin =
     user.role === 'SUPER_ADMIN' ||
-    Boolean(user.isSuperAdmin) ||
-    (user.email && user.email.toLowerCase() === 'vickyms2app@gmail.com');
+    Boolean(user.isSuperAdmin);
 
   if (isMasterAdmin) {
     return user;
@@ -67,8 +66,7 @@ export const verifyAdminAuthorization = (user) => {
 
   const isMasterAdmin =
     user.role === 'SUPER_ADMIN' ||
-    Boolean(user.isSuperAdmin) ||
-    (user.email && user.email.toLowerCase() === 'vickyms2app@gmail.com');
+    Boolean(user.isSuperAdmin);
 
   if (!isMasterAdmin) {
     throw ApiError.forbidden('Administrative privileges required to access this endpoint.');

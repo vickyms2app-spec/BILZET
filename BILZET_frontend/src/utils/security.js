@@ -1,26 +1,12 @@
 // BILZET Enterprise Security & Data Masking Utility
 
-export const ADMIN_EMAILS = [
-  "vickyms2app@gmail.com",
-  "vicky@bilzet.com",
-  "admin@bilzet.com",
-  "karthik@bilzet.com",
-  "m.karthikeyan5225@gmail.com",
-];
+export const DESIGNATED_SUPER_ADMIN_EMAIL = "vickyms2app@gmail.com";
+
+export const ADMIN_EMAILS = [DESIGNATED_SUPER_ADMIN_EMAIL];
 
 export function isAdminEmail(email) {
   if (!email) return false;
-  const em = String(email).toLowerCase().trim();
-  const envAdmins = (typeof import.meta !== "undefined" && import.meta.env?.VITE_ADMIN_EMAILS || "")
-    .toLowerCase()
-    .split(",")
-    .map((e) => e.trim())
-    .filter(Boolean);
-
-  return (
-    ADMIN_EMAILS.includes(em) ||
-    envAdmins.includes(em)
-  );
+  return String(email).toLowerCase().trim() === DESIGNATED_SUPER_ADMIN_EMAIL;
 }
 
 export function isSuperAdminUser(user) {

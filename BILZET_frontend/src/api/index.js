@@ -1,15 +1,4 @@
 import { http } from "./http";
-import {
-  mockDashboardData,
-  mockProducts,
-  mockCustomers,
-  mockCategories,
-  mockInventory,
-  mockTeamMembers,
-  mockRoles,
-  mockPermissionsCatalog,
-  mockSubscriptionUsage,
-} from "./mockData";
 
 const unwrap = (r) => r.data.data;
 
@@ -96,7 +85,7 @@ export const categoriesApi = {
   list: (params) =>
     withFallback(
       http.get("/categories", { params }).then(unwrap),
-      { categories: mockCategories }
+      { categories: [] }
     ),
   create: (p) => http.post("/categories", p).then(unwrap),
   update: (id, p) => http.patch(`/categories/${id}`, p).then(unwrap),
@@ -299,7 +288,7 @@ export const usersApi = {
   list: (p) =>
     withFallback(
       http.get("/users", { params: p }).then(unwrap),
-      { users: mockTeamMembers, usage: mockSubscriptionUsage }
+      { users: [], usage: null }
     ),
   get: (id) => http.get(`/users/${id}`).then(unwrap),
   create: (p) => http.post("/users", p).then(unwrap),
@@ -309,7 +298,7 @@ export const usersApi = {
   getPermissions: (id) =>
     withFallback(
       http.get(`/users/${id}/permissions`).then(unwrap),
-      { permissions: mockPermissionsCatalog.permissions }
+      { permissions: [] }
     ),
   updatePermissions: (id, overrides) => http.patch(`/users/${id}/permissions`, { overrides }).then(unwrap),
 };
@@ -487,12 +476,12 @@ export const rolesApi = {
   list: () =>
     withFallback(
       http.get("/roles").then(unwrap),
-      { roles: mockRoles }
+      { roles: [] }
     ),
   permissionsCatalog: () =>
     withFallback(
       http.get("/roles/permissions").then(unwrap),
-      mockPermissionsCatalog
+      { permissions: [] }
     ),
   create: (p) => http.post("/roles", p).then(unwrap),
   update: (id, p) => http.patch(`/roles/${id}`, p).then(unwrap),
@@ -503,7 +492,7 @@ export const subscriptionUsageApi = {
   get: () =>
     withFallback(
       http.get("/subscription/usage").then(unwrap),
-      mockSubscriptionUsage
+      null
     ),
 };
 

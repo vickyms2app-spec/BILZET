@@ -463,9 +463,6 @@ export const updateUser = asyncHandler(async (req, res) => {
 
   const targetUser = await prisma.user.findUnique({ where: { id } });
   if (!targetUser) {
-    if (String(id).startsWith('mock-')) {
-      return sendResponse(res, 200, { user: { id, name, phone, role } }, 'Team member updated successfully.');
-    }
     throw ApiError.notFound('Team member not found.');
   }
 
@@ -496,8 +493,9 @@ export const updateUser = asyncHandler(async (req, res) => {
   }
 
   if (role !== undefined && !targetUser.isOwner) {
-    if (role === 'SUPER_ADMIN') throw ApiError.forbidden('Cannot assign SUPER_ADMIN role.');
-    updateData.role = role;
+    const normalizedRole = String(role).toUpperCase();
+    if (normalizedRole === 'SUPER_ADMIN') throw ApiError.forbidden('Cannot assign SUPER_ADMIN role.');
+    updateData.role = normalizedRole;
   }
 
   if (customRoleId !== undefined && !targetUser.isOwner) {
@@ -550,9 +548,6 @@ export const toggleUserStatus = asyncHandler(async (req, res) => {
 
   const targetUser = await prisma.user.findUnique({ where: { id } });
   if (!targetUser) {
-    if (String(id).startsWith('mock-')) {
-      return sendResponse(res, 200, { user: { id, isActive: !isActive } }, 'Status updated successfully.');
-    }
     throw ApiError.notFound('Team member not found.');
   }
 
@@ -605,9 +600,6 @@ export const deleteUser = asyncHandler(async (req, res) => {
 
   const targetUser = await prisma.user.findUnique({ where: { id } });
   if (!targetUser) {
-    if (String(id).startsWith('mock-')) {
-      return sendResponse(res, 200, { success: true }, 'Team member removed successfully.');
-    }
     throw ApiError.notFound('Team member not found.');
   }
 

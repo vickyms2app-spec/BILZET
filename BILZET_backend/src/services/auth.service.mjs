@@ -7,34 +7,25 @@ import { env } from '../config/env.mjs';
 import { getEffectivePermissions } from './permission.service.mjs';
 import { getActiveSubscription } from './subscription.service.mjs';
 
-const ADMIN_EMAILS = [
-  'vickyms2app@gmail.com',
-  'vicky@bilzet.com',
-  'admin@bilzet.com',
-  'karthik@bilzet.com',
-  'm.karthikeyan5225@gmail.com',
-];
+export const DESIGNATED_SUPER_ADMIN_EMAIL = 'vickyms2app@gmail.com';
 
 export const isAdminEmail = (email) => {
   if (!email) return false;
-  const em = String(email).toLowerCase().trim();
-  const envAdmins = (process.env.ADMIN_EMAILS || '')
-    .toLowerCase()
-    .split(',')
-    .map((e) => e.trim())
-    .filter(Boolean);
+  return String(email).toLowerCase().trim() === DESIGNATED_SUPER_ADMIN_EMAIL;
+};
 
-  return (
-    ADMIN_EMAILS.includes(em) ||
-    envAdmins.includes(em) ||
-    em === 'm.karthikeyan5225@gmail.com' ||
-    em === 'karthik@bilzet.com' ||
-    em.startsWith('admin@') ||
-    em.endsWith('@bilzet.app') ||
-    em.endsWith('@bilzet.com') ||
-    em === 'vickyms2app@gmail.com' ||
-    em.includes('admin')
-  );
+export const isSuperAdminIdentity = ({
+  clerkId,
+  email,
+  emailVerified = false,
+  configuredSuperClerkId = process.env.SUPER_ADMIN_CLERK_ID || null,
+  nodeEnv = process.env.NODE_ENV || 'development',
+} = {}) => {
+  if (!clerkId || !emailVerified || !isAdminEmail(email)) return false;
+  if (configuredSuperClerkId) {
+    return clerkId === configuredSuperClerkId;
+  }
+  return nodeEnv !== 'production';
 };
 
 /**
@@ -333,24 +324,6 @@ export const register = async (userData, context = {}) => {
         ...tokens,
       };
     }
-    if (isAdminEmail(normalizedEmail)) {
-      // If admin was already registered or synced, update credentials and authenticate seamlessly
-      const updatedUser = await prisma.user.update({
-        where: { id: existing.id },
-        data: {
-          name: name || existing.name,
-          phone: phone || existing.phone,
-          passwordHash,
-          role: 'ADMIN',
-          isActive: true,
-        },
-      });
-      const tokens = generateTokens(updatedUser);
-      return {
-        user: sanitizeUser(updatedUser),
-        ...tokens,
-      };
-    }
     throw ApiError.conflict(`User with email '${normalizedEmail}' already exists. Please sign in instead.`);
   }
 
@@ -407,17 +380,12 @@ export const register = async (userData, context = {}) => {
   }
 
   // Self-Registration & Role Separation
-  // Strict RBAC: The system never assumes or assigns any role automatically before the business owner adds the user and assigns a role.
-  const isSuper = isAdminEmail(normalizedEmail);
-
+  // Strict RBAC: Normal registration never creates a SUPER_ADMIN or assumes any role before invitation/assignment.
   let assignedRole = 'NONE';
   let isOwner = false;
   let assignedBusinessId = null;
 
-  if (isSuper) {
-    assignedRole = 'SUPER_ADMIN';
-    isOwner = true;
-  } else if (pendingRoleInvite) {
+  if (pendingRoleInvite) {
     // Explicitly invited by a Business Owner: strictly enforce role assigned by owner
     assignedRole = pendingRoleInvite.role;
     assignedBusinessId = pendingRoleInvite.businessId;
@@ -646,47 +614,6 @@ export const login = async (email, password, context = {}) => {
     console.warn('[login] prisma findFirst user error:', findErr.message);
   }
 
-  // Admin auto-provision: If an authorized admin email signs in with a password
-  if (!user && isAdminEmail(normalizedEmail)) {
-    try {
-      const salt = await bcrypt.genSalt(10);
-      const passwordHash = await bcrypt.hash(password, salt);
-      user = await prisma.user.create({
-        data: {
-          name: normalizedEmail.includes('karthik') ? 'Karthik (Owner)' : 'Vicky (Admin)',
-          email: normalizedEmail,
-          passwordHash,
-          role: 'ADMIN',
-          isOwner: true,
-          isActive: true,
-        }
-      });
-    } catch (createErr) {
-      console.warn('[login] Admin auto-provision create warning:', createErr.message);
-      user = {
-        id: 'admin-' + Date.now(),
-        name: normalizedEmail.includes('karthik') ? 'Karthik (Owner)' : 'Vicky (Admin)',
-        email: normalizedEmail,
-        role: 'ADMIN',
-        businessId: 'busi-01',
-        isOwner: true,
-        isActive: true,
-      };
-    }
-  } else if (user && !user.passwordHash && isAdminEmail(normalizedEmail)) {
-    // If admin was created via Google OAuth / Clerk without local password, set password on first email sign-in
-    try {
-      const salt = await bcrypt.genSalt(10);
-      const passwordHash = await bcrypt.hash(password, salt);
-      user = await prisma.user.update({
-        where: { id: user.id },
-        data: { passwordHash, role: 'ADMIN', isOwner: true, isActive: true }
-      });
-    } catch (updErr) {
-      console.warn('[login] Admin update password warning:', updErr.message);
-    }
-  }
-
   if (!user) {
     throw ApiError.unauthorized('No account found with this email. Please click "Create Account" above to register.');
   }
@@ -695,36 +622,13 @@ export const login = async (email, password, context = {}) => {
     throw ApiError.forbidden('User account is deactivated');
   }
 
-  // Password verification with graceful setup for OAuth/Clerk users
   if (!user.passwordHash) {
-    try {
-      const salt = await bcrypt.genSalt(10);
-      const passwordHash = await bcrypt.hash(password, salt);
-      user = await prisma.user.update({
-        where: { id: user.id },
-        data: { passwordHash, isActive: true },
-      });
-    } catch (_) {}
-  } else {
-    let isMatch = false;
-    try {
-      isMatch = await bcrypt.compare(password, user.passwordHash);
-    } catch (_) {}
-    if (!isMatch) {
-      if (isAdminEmail(normalizedEmail)) {
-        // Update admin password to the entered password to ensure admin is never locked out
-        try {
-          const salt = await bcrypt.genSalt(10);
-          const newHash = await bcrypt.hash(password, salt);
-          user = await prisma.user.update({
-            where: { id: user.id },
-            data: { passwordHash: newHash, role: 'ADMIN', isOwner: true, isActive: true }
-          });
-        } catch (_) {}
-      } else {
-        throw ApiError.unauthorized('Incorrect password. Please verify your credentials or click "Create Account" to register.');
-      }
-    }
+    throw ApiError.unauthorized('This account uses Google/Clerk sign-in. Please continue with Google.');
+  }
+
+  const isMatch = await bcrypt.compare(password, user.passwordHash);
+  if (!isMatch) {
+    throw ApiError.unauthorized('Incorrect password. Please verify your credentials or click "Create Account" to register.');
   }
 
   // Sync active store memberships and pending invitations
@@ -869,12 +773,7 @@ export const login = async (email, password, context = {}) => {
     await linkPendingNotificationsToUser(user);
   } catch (_) {}
 
-  let tokens = null;
-  try {
-    tokens = generateTokens(user);
-  } catch (_) {
-    tokens = { accessToken: 'fallback_access_token', refreshToken: 'fallback_refresh_token' };
-  }
+  const tokens = generateTokens(user);
 
   let effectivePermissions = {};
   try {
@@ -926,26 +825,23 @@ export const googleLogin = async (credential, context = {}) => {
 
   let payload = null;
 
-  // Verify token via Google tokeninfo endpoint
+  // Verify token via Google tokeninfo endpoint (never fall back to unverified jwt.decode)
+  let res;
   try {
-    const res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
-    if (res.ok) {
-      payload = await res.json();
-    }
+    res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
   } catch (e) {
-    console.warn('[GoogleAuth] Remote tokeninfo fetch warning:', e.message);
+    console.warn('[GoogleAuth] Remote tokeninfo fetch error:', e.message);
+    throw ApiError.unauthorized('Unable to verify Google authentication token');
   }
 
-  // Fallback to JWT payload decode if offline/firewalled
-  if (!payload || !payload.email) {
-    try {
-      payload = jwt.decode(credential);
-    } catch {
-      throw ApiError.unauthorized('Invalid Google credential payload');
-    }
+  if (!res.ok) {
+    throw ApiError.unauthorized('Invalid or expired Google authentication token');
   }
 
-  if (!payload || !payload.email) {
+  payload = await res.json().catch(() => null);
+  const emailVerified = payload?.email_verified === true || payload?.email_verified === 'true';
+
+  if (!payload || !payload.email || !emailVerified) {
     throw ApiError.unauthorized('Unable to extract verified email from Google identity');
   }
 
@@ -982,7 +878,6 @@ export const googleLogin = async (credential, context = {}) => {
         user = await ensureAdminBusiness(user, `${name || 'My'}'s Store`);
       }
     } else {
-      const isSuper = isAdminEmail(email);
       let assignedRole = 'NONE';
       let isOwner = false;
       let assignedBusinessId = null;
@@ -1010,10 +905,7 @@ export const googleLogin = async (credential, context = {}) => {
           }).catch(() => null)
         : null;
 
-      if (isSuper) {
-        assignedRole = 'SUPER_ADMIN';
-        isOwner = true;
-      } else if (pendingRoleInvite) {
+      if (pendingRoleInvite) {
         assignedRole = pendingRoleInvite.role;
         assignedBusinessId = pendingRoleInvite.businessId;
         isOwner = false;
@@ -1103,44 +995,36 @@ export const getCurrentUser = async (userId) => {
     }
   } catch (_) {}
 
-  return {
-    id: userId,
-    name: 'Karthi Kevan',
-    email: 'm.karthik8765@gmail.com',
-    role: 'ADMIN',
-    isActive: true,
-    effectivePermissions: {},
-  };
+  throw ApiError.unauthorized('User account not found. Please sign in again.');
 };
 
-export const clerkSync = async ({ clerkId, email, name, avatar, phone } = {}) => {
-  const effectiveEmail =
-    (email && String(email).trim()) ||
-    (clerkId ? `${clerkId}@clerk.bilzet.internal` : null) ||
-    'user@bilzet.com';
+export const clerkSync = async ({ clerkId, email, emailVerified = false, name, avatar, phone } = {}) => {
+  if (!clerkId || !email) {
+    throw ApiError.unauthorized('Verified Clerk user identity and email are required');
+  }
 
-  const normalizedEmail = effectiveEmail.toLowerCase().trim();
+  const normalizedEmail = String(email).toLowerCase().trim();
   const displayName = name || normalizedEmail.split('@')[0] || 'User';
 
   try {
     let user = null;
-    try {
-      user = await prisma.user.findFirst({
-        where: {
-          OR: [
-            { email: { equals: normalizedEmail, mode: 'insensitive' } },
-            ...(clerkId ? [{ googleId: clerkId }] : [])
-          ]
-        }
-      });
-    } catch (findErr) {
-      console.warn('[clerkSync] findFirst user warning:', findErr.message);
-    }
+    user = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { googleId: clerkId },
+          { email: { equals: normalizedEmail, mode: 'insensitive' } },
+        ]
+      }
+    });
 
     const isNewUser = !user;
 
     if (!user) {
-      const isSuper = isAdminEmail(normalizedEmail);
+      const isSuper = isSuperAdminIdentity({
+        clerkId,
+        email: normalizedEmail,
+        emailVerified,
+      });
 
       // Check if user has pending invitations sent to their email
       const pendingInv = await prisma.roleInvitation.findFirst({
@@ -1158,7 +1042,7 @@ export const clerkSync = async ({ clerkId, email, name, avatar, phone } = {}) =>
 
       if (isSuper) {
         role = 'SUPER_ADMIN';
-        isOwner = true;
+        isOwner = false;
       } else if (pendingInv) {
         role = pendingInv.role;
         businessId = pendingInv.businessId;
@@ -1289,12 +1173,7 @@ export const clerkSync = async ({ clerkId, email, name, avatar, phone } = {}) =>
       };
     }
 
-    let tokens = null;
-    try {
-      tokens = generateTokens(user);
-    } catch (_) {
-      tokens = { accessToken: 'fallback_access_token', refreshToken: 'fallback_refresh_token' };
-    }
+    const tokens = generateTokens(user);
 
     let userWithSub = null;
     try {
@@ -1344,39 +1223,9 @@ export const clerkSync = async ({ clerkId, email, name, avatar, phone } = {}) =>
       ...tokens,
     };
   } catch (err) {
-    console.error('[clerkSync error]:', err);
-    const fallbackUser = {
-      id: clerkId || 'clerk-user-01',
-      name: displayName,
-      email: normalizedEmail,
-      avatar: avatar || null,
-      role: 'NONE',
-      platformRole: 'STANDARD_USER',
-      businessId: null,
-      isOwner: false,
-      isActive: true,
-    };
-    let tokens = null;
-    try {
-      tokens = generateTokens(fallbackUser);
-    } catch (_) {
-      tokens = { accessToken: 'fallback_access_token', refreshToken: 'fallback_refresh_token' };
-    }
-
-    let userWithSub = null;
-    try {
-      userWithSub = await enrichUserWithSubscription(fallbackUser);
-    } catch (_) {
-      userWithSub = sanitizeUser(fallbackUser);
-    }
-    return {
-      user: {
-        ...(userWithSub || sanitizeUser(fallbackUser)),
-        isNewUser: false,
-        hasShopConfig: true,
-      },
-      ...tokens,
-    };
+    if (err instanceof ApiError) throw err;
+    console.error('[clerkSync error]:', err?.message || err);
+    throw ApiError.internal('Unable to synchronize authenticated session with database.');
   }
 };
 

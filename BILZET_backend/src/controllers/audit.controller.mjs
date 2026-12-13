@@ -13,7 +13,10 @@ export const getAuditLogs = asyncHandler(async (req, res) => {
     if (!req.user?.businessId) {
       throw ApiError.forbidden('Business context is required to view audit history');
     }
-    where.user = { businessId: req.user.businessId };
+    where.OR = [
+      { businessId: req.user.businessId },
+      { user: { businessId: req.user.businessId } },
+    ];
   }
 
   if (req.query.action) where.action = { contains: req.query.action, mode: 'insensitive' };

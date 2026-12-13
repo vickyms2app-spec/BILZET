@@ -22,8 +22,7 @@ export const subscribeStream = asyncHandler(async (req, res) => {
   // 1. Enforce Multi-Tenant Access Control & Client Isolation (Req 7)
   const isSuperAdmin =
     req.user.role === 'SUPER_ADMIN' ||
-    Boolean(req.user.isSuperAdmin) ||
-    (req.user.email && req.user.email.toLowerCase() === 'vickyms2app@gmail.com');
+    Boolean(req.user.isSuperAdmin);
   const isCA = req.user.role === 'CA';
   const isStoreAdminOrOwner = req.user.role === 'ADMIN' || req.user.role === 'OWNER';
 
@@ -40,15 +39,19 @@ export const subscribeStream = asyncHandler(async (req, res) => {
     }
   }
 
-  // 2. Setup Server-Sent Events (SSE) Headers
-  res.writeHead(200, {
+  // 2. Setup Server-Sent Events (SSE) Headers (only reflect trusted origin)
+  const reqOrigin = req.headers.origin;
+  const sseHeaders = {
     'Content-Type': 'text/event-stream',
     'Cache-Control': 'no-cache, no-transform',
     'Connection': 'keep-alive',
     'X-Accel-Buffering': 'no',
-    'Access-Control-Allow-Origin': req.headers.origin || '*',
-    'Access-Control-Allow-Credentials': 'true',
-  });
+  };
+  if (reqOrigin && (reqOrigin === process.env.FRONTEND_URL || reqOrigin === 'https://bilzet.in' || reqOrigin === 'https://www.bilzet.in' || reqOrigin.startsWith('http://localhost:') || reqOrigin.startsWith('http://127.0.0.1:'))) {
+    sseHeaders['Access-Control-Allow-Origin'] = reqOrigin;
+    sseHeaders['Access-Control-Allow-Credentials'] = 'true';
+  }
+  res.writeHead(200, sseHeaders);
 
   if (res.flushHeaders) {
     res.flushHeaders();
@@ -107,8 +110,7 @@ export const getReconciliationState = asyncHandler(async (req, res) => {
   // Access validation
   const isSuperAdmin =
     req.user.role === 'SUPER_ADMIN' ||
-    Boolean(req.user.isSuperAdmin) ||
-    (req.user.email && req.user.email.toLowerCase() === 'vickyms2app@gmail.com');
+    Boolean(req.user.isSuperAdmin);
   const isCA = req.user.role === 'CA';
   const isStoreAdminOrOwner = req.user.role === 'ADMIN' || req.user.role === 'OWNER';
 

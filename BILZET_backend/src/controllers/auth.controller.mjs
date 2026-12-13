@@ -4,7 +4,7 @@ import { ApiError } from '../utils/ApiError.mjs';
 import authService from '../services/auth.service.mjs';
 import { getActiveSubscription } from '../services/subscription.service.mjs';
 import prisma from '../config/prisma.mjs';
-import { getAuth, verifyToken } from '@clerk/express';
+import { getAuth, verifyToken, createClerkClient } from '@clerk/express';
 import { env } from '../config/env.mjs';
 
 export const register = asyncHandler(async (req, res) => {
@@ -103,12 +103,14 @@ export const google = asyncHandler(async (req, res) => {
 export const clerkSync = asyncHandler(async (req, res) => {
   let verifiedClerkId = null;
   let verifiedEmail = null;
+  let emailVerified = false;
 
   try {
     const auth = getAuth(req);
     if (auth?.userId) {
       verifiedClerkId = auth.userId;
       verifiedEmail = auth.sessionClaims?.email || auth.sessionClaims?.email_address || null;
+      emailVerified = Boolean(auth.sessionClaims?.email_verified);
     }
   } catch (_) {}
 
@@ -124,6 +126,7 @@ export const clerkSync = asyncHandler(async (req, res) => {
       if (verified?.sub) {
         verifiedClerkId = verified.sub;
         verifiedEmail = verified.email || verified.email_address || verifiedEmail;
+        emailVerified = Boolean(verified.email_verified ?? emailVerified);
       }
     } catch (_) {}
   }
@@ -132,10 +135,34 @@ export const clerkSync = asyncHandler(async (req, res) => {
     throw ApiError.unauthorized('Valid Clerk session token is required');
   }
 
+  // Fetch authoritative email & verification status from Clerk Backend API if not in session claims
+  if ((!verifiedEmail || !emailVerified) && env.CLERK_SECRET_KEY) {
+    try {
+      const clerk = createClerkClient({ secretKey: env.CLERK_SECRET_KEY });
+      const clerkUserData = await clerk.users.getUser(verifiedClerkId);
+      const primaryObj =
+        clerkUserData?.emailAddresses?.find((e) => e.id === clerkUserData.primaryEmailAddressId) ||
+        clerkUserData?.emailAddresses?.[0];
+      if (primaryObj?.emailAddress) {
+        verifiedEmail = primaryObj.emailAddress;
+        emailVerified = primaryObj?.verification?.status === 'verified';
+      }
+    } catch (clerkFetchErr) {
+      console.warn('[clerkSync] Unable to fetch Clerk user record:', clerkFetchErr?.message);
+    }
+  }
+
+  if (!verifiedEmail) {
+    throw ApiError.unauthorized('Verified Clerk email address is required');
+  }
+
   const payload = {
-    ...req.body,
+    name: req.body?.name,
+    avatar: req.body?.avatar,
+    phone: req.body?.phone,
     clerkId: verifiedClerkId,
-    ...(verifiedEmail ? { email: verifiedEmail } : {}),
+    email: verifiedEmail,
+    emailVerified,
   };
 
   const result = await authService.clerkSync(payload);

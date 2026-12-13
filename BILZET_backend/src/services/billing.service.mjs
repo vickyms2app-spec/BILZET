@@ -417,6 +417,22 @@ export const createSale = async (saleData, user, context = {}) => {
     throw ApiError.badRequest('At least one item is required to generate an invoice');
   }
 
+  const isSuperAdmin = user?.role === 'SUPER_ADMIN' || Boolean(user?.isSuperAdmin);
+  if (!isSuperAdmin) {
+    if (!user?.businessId) {
+      throw ApiError.forbidden('Business store context is required');
+    }
+    if (saleData.businessId && saleData.businessId !== user.businessId) {
+      throw ApiError.forbidden('Access denied: cannot create invoice for another organization');
+    }
+  }
+  const activeBusinessId = isSuperAdmin
+    ? (saleData.businessId || user?.businessId || null)
+    : user.businessId;
+  if (!activeBusinessId) {
+    throw ApiError.badRequest('Business store context is required');
+  }
+
   const result = await prisma.$transaction(async (tx) => {
     // 1. Resolve or Automatically Create Customer Record
     let customer = null;
@@ -426,11 +442,12 @@ export const createSale = async (saleData, user, context = {}) => {
     const cleanEmail = customerEmail && String(customerEmail).trim() ? String(customerEmail).trim() : null;
     const cleanGstin = customerGstin && String(customerGstin).trim() ? String(customerGstin).trim() : null;
 
-    const activeBusinessId = user?.businessId || saleData.businessId || null;
-
     if (customerId) {
       const foundCustomer = await tx.customer.findUnique({ where: { id: customerId } });
-      if (foundCustomer && (!foundCustomer.businessId || !activeBusinessId || foundCustomer.businessId === activeBusinessId)) {
+      if (foundCustomer) {
+        if (foundCustomer.businessId && foundCustomer.businessId !== activeBusinessId) {
+          throw ApiError.forbidden('Access denied: Customer belongs to another organization');
+        }
         customer = foundCustomer;
       }
     }
@@ -453,7 +470,7 @@ export const createSale = async (saleData, user, context = {}) => {
       try {
         customer = await tx.customer.create({
           data: {
-            businessId: user?.businessId || null,
+            businessId: activeBusinessId,
             name: cleanName || `Customer ${cleanPhone}`,
             phone: cleanPhone || '',
             email: cleanEmail || '',
@@ -546,6 +563,9 @@ export const createSale = async (saleData, user, context = {}) => {
           product = productById.get(item.productId) || null;
           if (!product) {
             throw ApiError.badRequest(`Product with ID '${item.productId}' does not exist.`);
+          }
+          if (product.businessId && product.businessId !== activeBusinessId) {
+            throw ApiError.forbidden(`Access denied: Product '${product.name || item.productId}' belongs to another organization`);
           }
         }
       }
@@ -657,7 +677,7 @@ export const createSale = async (saleData, user, context = {}) => {
         // Idempotency check: if existing invoice matches active store and either:
         // 1. Matches customer & grandTotal (repeated click / network retry)
         // 2. Was created within the last 5 minutes with identical grandTotal
-        const isSameStore = !activeBusinessId || !existing.businessId || existing.businessId === activeBusinessId;
+        const isSameStore = existing.businessId === activeBusinessId;
         const isSameAmount = Math.abs(Number(existing.grandTotal) - grandTotal) < 0.01;
         const isSameCustomer = !existing.customerId || !customer || existing.customerId === customer.id;
         const isRecent = (Date.now() - new Date(existing.createdAt).getTime()) < 300000;
@@ -839,7 +859,7 @@ export const createSale = async (saleData, user, context = {}) => {
 
   // Broadcast real-time change event to CA Connect & Admin
   try {
-    const targetBusinessId = result.businessId || user?.businessId || saleData.businessId;
+    const targetBusinessId = result.businessId || user?.businessId;
     if (targetBusinessId) {
       realtimeService.broadcastBusinessEvent(targetBusinessId, 'SALE_CREATED', {
         saleId: result.id,

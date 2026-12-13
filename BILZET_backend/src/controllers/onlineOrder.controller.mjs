@@ -2,6 +2,7 @@ import { asyncHandler } from '../utils/asyncHandler.mjs';
 import { sendResponse } from '../utils/apiResponse.mjs';
 import { ApiError } from '../utils/ApiError.mjs';
 import prisma from '../config/prisma.mjs';
+import { requireTenantId, assertTenantOwnership } from '../middleware/auth.middleware.mjs';
 
 const mapOrder = (o) => {
   if (!o) return null;
@@ -15,7 +16,8 @@ const mapOrder = (o) => {
 };
 
 export const getOnlineOrders = asyncHandler(async (req, res) => {
-  const where = {};
+  const activeBusinessId = requireTenantId(req);
+  const where = activeBusinessId ? { businessId: activeBusinessId } : {};
   if (req.query.status) {
     where.orderStatus = req.query.status.toUpperCase();
   }
@@ -36,9 +38,11 @@ export const createOnlineOrder = asyncHandler(async (req, res) => {
   }
 
   const orderNumber = `ORD-${Date.now().toString().slice(-6)}`;
+  const activeBusinessId = requireTenantId(req);
 
   const order = await prisma.onlineOrder.create({
     data: {
+      ...(activeBusinessId ? { businessId: activeBusinessId } : {}),
       orderNumber,
       customerName,
       customerPhone: customerPhone || null,
@@ -57,6 +61,12 @@ export const createOnlineOrder = asyncHandler(async (req, res) => {
 export const updateOrderStatus = asyncHandler(async (req, res) => {
   const { id } = req.params;
   const { status, paymentStatus } = req.body;
+
+  const existing = await prisma.onlineOrder.findUnique({ where: { id } });
+  if (!existing) {
+    throw ApiError.notFound('Online order not found');
+  }
+  assertTenantOwnership(req, existing.businessId, 'OnlineOrder');
 
   const order = await prisma.onlineOrder.update({
     where: { id },

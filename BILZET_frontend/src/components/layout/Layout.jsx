@@ -298,7 +298,7 @@ export default function Layout({ children }) {
   const { currentStore, switching: storeSwitching } = useStore();
   const { adminRevealed, toggleAdminReveal } = useSecurityStore();
   const { hasPermission, isOwner, isSuperAdmin } = usePermissions();
-  const isAuthorizedAdmin = isAdminUser(user) || isAdminEmail(user?.email);
+  const isAuthorizedAdmin = isAdminUser(user);
   const { status: connStatus, checkConnection } = useConnectionStatus();
   const nav = useNavigate();
   const location = useLocation();

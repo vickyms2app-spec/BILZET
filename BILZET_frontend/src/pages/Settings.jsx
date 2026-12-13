@@ -65,7 +65,7 @@ export default function Settings({ defaultTab: initialTab }) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { adminRevealed } = useSecurityStore();
-  const isAuthorizedAdmin = isAdminUser(user) || isAdminEmail(user?.email);
+  const isAuthorizedAdmin = isAdminUser(user);
   const isStoreOwner = Boolean(user?.isOwner) || Boolean(user?.ownedBusinesses?.length > 0);
   const isCAUser = (user?.role === "CA") && !isStoreOwner;
   const canModifySettings = !isCAUser && (isAuthorizedAdmin || isStoreOwner || user?.role === "ADMIN" || user?.role === "SUPER_ADMIN" || user?.role === "OWNER");

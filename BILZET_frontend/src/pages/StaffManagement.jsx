@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   UserCheck,
@@ -124,7 +124,7 @@ export default function StaffManagement({ defaultTab = "directory" }) {
   const { user } = useAuth();
   const { adminRevealed } = useSecurityStore();
   const { hasPermission } = usePermissions();
-  const isAuthorizedAdmin = isAdminUser(user) || isAdminEmail(user?.email);
+  const isAuthorizedAdmin = isAdminUser(user);
   const canDeleteStaff = isAuthorizedAdmin || hasPermission("staff.delete");
   const canEditStaff = isAuthorizedAdmin || hasPermission("staff.edit");
   const canCreateStaff = isAuthorizedAdmin || hasPermission("staff.create");

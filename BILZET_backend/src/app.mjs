@@ -51,24 +51,35 @@ import { sendResponse } from './utils/apiResponse.mjs';
 
 const app = express();
 
+const configuredOrigins = (env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+
+export const isTrustedOrigin = (origin) => {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/$/, '');
+  const frontendUrl = env.FRONTEND_URL ? env.FRONTEND_URL.replace(/\/$/, '') : '';
+  const isLocal =
+    normalized.startsWith('http://localhost:') ||
+    normalized.startsWith('http://127.0.0.1:') ||
+    normalized === 'http://localhost' ||
+    normalized === 'http://127.0.0.1';
+
+  return (
+    (frontendUrl && normalized === frontendUrl) ||
+    configuredOrigins.includes(normalized) ||
+    normalized === 'https://bilzet.in' ||
+    normalized === 'https://www.bilzet.in' ||
+    (env.NODE_ENV !== 'production' && isLocal)
+  );
+};
+
 // Security Middlewares
 app.use(helmet());
 app.use(
   cors({
-    origin: (origin, callback) => {
-      if (!origin) return callback(null, true);
-      // Allow configured frontend, local dev, bilzet.in, or any vercel.app deployment
-      const isAllowed =
-        !env.FRONTEND_URL ||
-        origin === env.FRONTEND_URL ||
-        origin.includes('localhost') ||
-        origin.includes('127.0.0.1') ||
-        origin === 'https://bilzet.in' ||
-        origin === 'https://www.bilzet.in' ||
-        origin.endsWith('.bilzet.in') ||
-        origin.endsWith('.vercel.app');
-      return callback(null, isAllowed);
-    },
+    origin: (origin, callback) => callback(null, isTrustedOrigin(origin)),
     credentials: true
   })
 );

@@ -71,7 +71,6 @@ import {
   caConnectApi,
   expensesApi,
 } from "../api";
-import { mockDashboardData } from "../api/mockData";
 import { useAuth } from "../store/auth";
 import Modal from "../components/common/Modal";
 import TaxInvoice from "../components/invoice/TaxInvoice";

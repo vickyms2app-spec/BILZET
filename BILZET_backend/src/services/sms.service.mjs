@@ -47,52 +47,52 @@ export function getSmsProviderStatus() {
 
   return {
     configured: false,
-    provider: 'Simulated Sandbox Gateway',
-    status: 'SANDBOX',
-    creditsRemaining: 1000,
-    costPerSms: 0.25,
-    senderId: 'BLZET-DEMO',
-    mode: 'SANDBOX',
-    notice: 'No third-party SMS provider credentials detected in environment. Operating in zero-drop sandbox mode for preview and demonstration.',
+    provider: null,
+    status: 'NOT_CONFIGURED',
+    creditsRemaining: 0,
+    costPerSms: 0,
+    senderId: null,
+    mode: 'UNCONFIGURED',
+    notice: 'No SMS provider credentials configured (FAST2SMS_API_KEY, MSG91_AUTH_KEY, or TWILIO_ACCOUNT_SID).',
   };
 }
 
 export async function sendSms({ to, message }) {
   const provider = getSmsProviderStatus();
 
-  // If Fast2SMS configured
-  if (provider.provider.startsWith('Fast2SMS') && process.env.FAST2SMS_API_KEY) {
-    try {
-      const response = await fetch('https://www.fast2sms.com/dev/bulkV2', {
-        method: 'POST',
-        headers: {
-          authorization: process.env.FAST2SMS_API_KEY,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          route: 'q',
-          message,
-          language: 'english',
-          flash: 0,
-          numbers: String(to).replace(/[^0-9]/g, ''),
-        }),
-      });
-      const data = await response.json();
-      return { success: data.return === true, details: data };
-    } catch (err) {
-      console.warn('[SMS] Fast2SMS dispatch warning:', err.message);
+  if (!provider.configured) {
+    if (process.env.NODE_ENV === 'test') {
+      return {
+        success: false,
+        mode: 'UNCONFIGURED',
+        recipient: to,
+        error: 'SMS provider is not configured',
+      };
     }
+    throw new Error('SMS provider is not configured. Configure Fast2SMS, MSG91, or Twilio credentials.');
   }
 
-  // Fallback or Sandbox
-  return {
-    success: true,
-    mode: provider.mode,
-    recipient: to,
-    characterCount: message.length,
-    creditsCharged: Math.ceil(message.length / 160),
-    simulated: true,
-  };
+  // If Fast2SMS configured
+  if (provider.provider.startsWith('Fast2SMS') && process.env.FAST2SMS_API_KEY) {
+    const response = await fetch('https://www.fast2sms.com/dev/bulkV2', {
+      method: 'POST',
+      headers: {
+        authorization: process.env.FAST2SMS_API_KEY,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        route: 'q',
+        message,
+        language: 'english',
+        flash: 0,
+        numbers: String(to).replace(/[^0-9]/g, ''),
+      }),
+    });
+    const data = await response.json();
+    return { success: data.return === true, details: data };
+  }
+
+  throw new Error(`SMS dispatch not implemented for provider: ${provider.provider}`);
 }
 
 export default {
