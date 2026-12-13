@@ -1111,7 +1111,26 @@ export const clerkSync = async ({ clerkId, email, emailVerified = false, name, a
         } catch (_) {}
       }
     } else {
-      if (!user.googleId && clerkId) {
+      const isSuper = isSuperAdminIdentity({
+        clerkId,
+        email: normalizedEmail,
+        emailVerified,
+      });
+
+      if (isSuper && (user.role !== 'SUPER_ADMIN' || user.isOwner)) {
+        try {
+          user = await prisma.user.update({
+            where: { id: user.id },
+            data: {
+              role: 'SUPER_ADMIN',
+              isOwner: false,
+              ...(clerkId && !user.googleId ? { googleId: clerkId } : {}),
+            },
+          });
+        } catch (promoteErr) {
+          console.warn('[clerkSync] super admin sync warning:', promoteErr.message);
+        }
+      } else if (!user.googleId && clerkId) {
         try {
           user = await prisma.user.update({
             where: { id: user.id },

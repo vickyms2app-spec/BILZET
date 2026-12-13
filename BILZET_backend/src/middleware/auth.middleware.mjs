@@ -141,15 +141,9 @@ const attachTenantContext = async (user, requestedStoreId = null) => {
         if (owned) {
           effectiveBusinessId = owned.id;
           isOwner = true;
-        } else if (isMasterAdmin) {
-          const latestBiz = await prisma.business.findFirst({ orderBy: { createdAt: 'desc' } }).catch(() => null);
-          if (latestBiz) {
-            effectiveBusinessId = latestBiz.id;
-            isOwner = true;
-          }
         } else {
           // User has no store yet — they need to go through /register-shop onboarding.
-          // Do NOT auto-provision here; that bypasses the registration flow.
+          // Platform-only Super Admins also remain businessId: null, isOwner: false by default.
           isOwner = Boolean(user.isOwner);
         }
       }

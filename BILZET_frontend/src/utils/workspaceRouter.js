@@ -19,7 +19,8 @@ export function getWorkspaceRedirectPath(user) {
       if (
         typeof window !== "undefined" &&
         localStorage.getItem("bilzet_active_workspace") === "BUSINESS_OWNER" &&
-        (user.businessId || user.isOwner)
+        Boolean(user.isOwner) &&
+        Boolean(user.businessId)
       ) {
         return "/dashboard";
       }
