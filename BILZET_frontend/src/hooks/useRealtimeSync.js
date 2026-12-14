@@ -66,6 +66,17 @@ export function useRealtimeSync(optionsOrEvents = {}, maybeCallback = null) {
       return;
     }
 
+    // Vercel Serverless closes long-lived SSE sockets (causing ERR_CONNECTION_RESET loops).
+    // In production builds, skip EventSource unless VITE_ENABLE_SSE === "true".
+    const sseEnabled =
+      typeof import.meta !== "undefined" &&
+      (!import.meta.env?.PROD || import.meta.env?.VITE_ENABLE_SSE === "true");
+    if (!sseEnabled) {
+      setStatus("connected");
+      setLastError(null);
+      return;
+    }
+
     // Clean up any existing connection
     if (eventSourceRef.current) {
       eventSourceRef.current.close();
