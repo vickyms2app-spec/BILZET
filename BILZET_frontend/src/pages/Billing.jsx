@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import LiquidButton from "../components/ui/LiquidButton";
 import { settingsApi, productsApi, customersApi, salesApi, subscriptionApi, quotationsApi, scannerApi, whatsappApi } from "../api";
+import { apiError } from "../api/http";
 import TaxInvoice from "../components/invoice/TaxInvoice";
 import LiveBrandingEditor from "../components/billing/LiveBrandingEditor";
 import WhatsAppInvoiceModal from "../components/invoice/WhatsAppInvoiceModal";
@@ -1679,19 +1680,20 @@ export default function Billing() {
           </div>
         )}
 
-        {/* Notifications Banner */}
+        {/* Notifications Banner / Floating Toast */}
         {notification.text && (
           <div
-            className={`px-4 py-3 rounded-[var(--radius-panel)] text-xs font-medium flex items-center justify-between gap-3 ${notification.type === "success"
-              ? "bg-[#EAF7F0] border border-[#F7F8F7] text-[#111111]"
-              : "bg-[#F7F8F7] border border-[#F7F8F7] text-[#111111]"
+            role="status"
+            className={`fixed bottom-5 right-5 z-50 max-w-md px-4 py-3 rounded-[var(--radius-panel)] text-xs font-medium flex items-center justify-between gap-3 shadow-lg ${notification.type === "success"
+              ? "bg-[#EAF7F0] border border-[#16A34A]/30 text-[#111111]"
+              : "bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B]"
               }`}
           >
             <div className="flex items-center gap-2">
               {notification.type === "success" ? (
-                <CheckCircle2 size={16} className="text-[#111111] shrink-0" />
+                <CheckCircle2 size={16} className="text-[#16A34A] shrink-0" />
               ) : (
-                <AlertTriangle size={16} className="text-[#111111] shrink-0" />
+                <AlertTriangle size={16} className="text-[#DC2626] shrink-0" />
               )}
               <span>{notification.text}</span>
             </div>
@@ -1699,7 +1701,7 @@ export default function Billing() {
               <button
                 type="button"
                 onClick={() => nav("/invoices")}
-                className="text-[11px] font-semibold text-[#111111] hover:underline cursor-pointer"
+                className="text-[11px] font-semibold text-[#111111] hover:underline cursor-pointer shrink-0"
               >
                 View in History &rarr;
               </button>
@@ -2786,7 +2788,7 @@ export default function Billing() {
                     disabled={savingBill || items.length === 0}
                     className="w-full"
                     title="Save sale and prepare fresh bill"
-                  > <Check size={14} className="text-[var(--text-heading)]" /> <span>Complete Sale (Quick Save)</span> </LiquidButton>
+                  > <Check size={14} className="text-[var(--text-heading)]" /> <span>{savingBill ? "Saving Sale..." : "Complete Sale (Quick Save)"}</span> </LiquidButton>
 
                   {/* Utility Row: Hold Bill, PDF View, Clear */}
                   <div className="grid grid-cols-3 gap-1.5 pt-1">
