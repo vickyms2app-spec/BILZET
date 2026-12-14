@@ -3107,13 +3107,19 @@ export default function Billing() {
 
                 {/* Line total preview */}
                 <div className="p-3 bg-white rounded-[var(--radius-control)] border border-[var(--border)] flex items-center justify-between">
-                  <span className="font-semibold text-[var(--text-secondary)]">Calculated Line Total:</span>
+                  <span className="font-semibold text-[var(--text-secondary)]">
+                    Calculated Line Total ({(itemForm.isTaxInclusive !== undefined ? Boolean(itemForm.isTaxInclusive) : taxInclusive) ? "GST Inclusive" : "GST Exclusive"}):
+                  </span>
                   <span className="font-bold text-[var(--text-heading)] font-mono text-sm">
                     ₹
-                    {(
-                      (Math.max(0, parseFloat(itemForm.rate) || 0) * (parseFloat(itemForm.quantity) || 0) - Math.max(0, parseFloat(itemForm.discount) || 0)) *
-                      (1 + Math.max(0, parseFloat(itemForm.taxRate) || 0) / 100)
-                    ).toFixed(2)}
+                    {calculateLineItemTax({
+                      rate: Math.max(0, parseFloat(itemForm.rate) || 0),
+                      qty: Math.max(0, parseFloat(itemForm.quantity) || 0),
+                      discount: Math.max(0, parseFloat(itemForm.discount) || 0),
+                      gstRate: Math.max(0, parseFloat(itemForm.taxRate) || 0),
+                      isTaxInclusive: itemForm.isTaxInclusive !== undefined ? Boolean(itemForm.isTaxInclusive) : taxInclusive,
+                      placeOfSupply,
+                    }).total.toFixed(2)}
                   </span>
                 </div>
 
