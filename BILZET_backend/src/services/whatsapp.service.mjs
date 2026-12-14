@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import makeWASocket, {
@@ -16,7 +17,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const backendRoot = path.resolve(__dirname, '../../');
 
-export const WHATSAPP_SESSIONS_DIR = path.join(backendRoot, '.whatsapp-sessions');
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+export const WHATSAPP_SESSIONS_DIR = isServerless
+  ? path.join(os.tmpdir(), 'bilzet-whatsapp-sessions')
+  : path.join(backendRoot, '.whatsapp-sessions');
 const QR_TTL_MS = 60_000;
 const MAX_RECONNECT_ATTEMPTS = 5;
 const BASE_RECONNECT_DELAY_MS = 2000;
@@ -53,10 +57,18 @@ function extractPhoneFromJid(jid) {
 }
 
 function ensureSessionDir(safeBusinessId, baseDir = WHATSAPP_SESSIONS_DIR) {
-  if (!fs.existsSync(baseDir)) {
-    fs.mkdirSync(baseDir, { recursive: true, mode: 0o700 });
+  let targetBase = baseDir;
+  try {
+    if (!fs.existsSync(targetBase)) {
+      fs.mkdirSync(targetBase, { recursive: true, mode: 0o700 });
+    }
+  } catch (_) {
+    targetBase = path.join(os.tmpdir(), 'bilzet-whatsapp-sessions');
+    if (!fs.existsSync(targetBase)) {
+      fs.mkdirSync(targetBase, { recursive: true, mode: 0o700 });
+    }
   }
-  const dir = path.join(baseDir, safeBusinessId);
+  const dir = path.join(targetBase, safeBusinessId);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   }
