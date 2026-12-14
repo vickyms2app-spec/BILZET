@@ -452,9 +452,17 @@ export const createSale = async (saleData, user, context = {}) => {
       }
     }
 
-    if (!customer && cleanPhone) {
-      const foundByPhone = await tx.customer.findUnique({ where: { phone: cleanPhone } });
-      if (foundByPhone && (!foundByPhone.businessId || !activeBusinessId || foundByPhone.businessId === activeBusinessId)) {
+    const findCustomerByPhone = (phoneVal) =>
+      tx.customer.findFirst({
+        where: {
+          businessId: activeBusinessId,
+          phone: phoneVal,
+        },
+      });
+
+    if (!customer && cleanPhone && activeBusinessId) {
+      const foundByPhone = await findCustomerByPhone(cleanPhone);
+      if (foundByPhone) {
         customer = foundByPhone;
       }
     }
@@ -481,9 +489,9 @@ export const createSale = async (saleData, user, context = {}) => {
           },
         });
       } catch (_) {
-        // Fallback gracefully if duplicate phone exists
-        if (cleanPhone) {
-          customer = await tx.customer.findUnique({ where: { phone: cleanPhone } });
+        // Fallback gracefully if duplicate phone exists within the same business
+        if (cleanPhone && activeBusinessId) {
+          customer = await findCustomerByPhone(cleanPhone);
         }
       }
     }
