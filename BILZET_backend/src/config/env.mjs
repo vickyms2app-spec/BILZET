@@ -43,7 +43,14 @@ const envSchema = z.object({
       return ephemeralDevRefreshSecret || '';
     }),
   JWT_REFRESH_EXPIRES_IN: z.string().default('30d'),
-  FRONTEND_URL: z.string().default('http://localhost:5173'),
+  FRONTEND_URL: z
+    .string()
+    .optional()
+    .transform((val) => {
+      const clean = cleanEnvStr(val);
+      if (clean) return clean;
+      return process.env.NODE_ENV === 'production' ? 'https://bilzet.in' : 'http://localhost:5173';
+    }),
   ALLOWED_ORIGINS: z.string().optional().default(''),
   SUPER_ADMIN_CLERK_ID: z.string().optional().default(''),
   CLERK_SECRET_KEY: z.string().optional().transform(cleanEnvStr),

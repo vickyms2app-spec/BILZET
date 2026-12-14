@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import {
   Building2,
   Calendar,
@@ -106,16 +106,13 @@ export default function CaAuditWorkspace({
       category: "Sales",
       objective: "Verify unbroken sequential invoice numbering and completeness of turnover.",
       sampleSize: "100% automated check of invoice sequences",
-      testedCount: 45,
+      testedCount: 0,
       evidence: "Sales Register Export, Void Invoices Log",
       preparer: "Audit Senior",
       reviewer: "Chartered Accountant",
-      status: "VERIFIED",
-      notes: "Sequential numbering verified without gaps. All voided bills have documented reasons.",
-      history: [
-        { date: "2026-10-15", action: "Tested 45 invoice samples", by: "Audit Senior" },
-        { date: "2026-10-16", action: "Signed off procedure", by: "Partner CA" },
-      ],
+      status: "PENDING",
+      notes: "",
+      history: [],
     },
     {
       id: "REV-02",
@@ -123,15 +120,13 @@ export default function CaAuditWorkspace({
       category: "Sales",
       objective: "Ensure sales recorded in the current financial year belong to this accounting period.",
       sampleSize: "Last 5 days before & first 5 days after cutoff",
-      testedCount: 14,
+      testedCount: 0,
       evidence: "Delivery Challans, Dispatch Slips",
       preparer: "Staff Auditor",
       reviewer: "Audit Senior",
-      status: "IN_PROGRESS",
-      notes: "3 high-value sales on month-end being corroborated against delivery confirmations.",
-      history: [
-        { date: "2026-10-16", action: "Sample selected from billing ledger", by: "Staff Auditor" },
-      ],
+      status: "PENDING",
+      notes: "",
+      history: [],
     },
     // 2. Purchases
     {
@@ -140,15 +135,13 @@ export default function CaAuditWorkspace({
       category: "Purchases",
       objective: "Confirm purchase bills are authorized and match received inventory quantities.",
       sampleSize: "All purchases > ₹20,000",
-      testedCount: 22,
+      testedCount: 0,
       evidence: "Vendor Invoices, Purchase Orders",
       preparer: "Audit Senior",
       reviewer: "Chartered Accountant",
-      status: "VERIFIED",
-      notes: "All purchases over ₹20,000 reconciled with purchase orders and goods received notes.",
-      history: [
-        { date: "2026-10-14", action: "Matched POs with vendor bills", by: "Audit Senior" },
-      ],
+      status: "PENDING",
+      notes: "",
+      history: [],
     },
     {
       id: "PUR-02",
@@ -277,106 +270,9 @@ export default function CaAuditWorkspace({
 
   const [procedures, setProcedures] = useState(initialProcedures);
 
-  // Local Working Papers
-  const [workingPapers, setWorkingPapers] = useState([
-    {
-      id: "WP-SAL-01",
-      title: "Sales Turnover & Return Analysis",
-      area: "Sales",
-      evidenceCount: 3,
-      preparer: "Audit Senior",
-      reviewer: "Partner CA",
-      status: "APPROVED",
-      updatedAt: "2026-10-16",
-      scope: "Substantive testing of outward billing and credit note authorizations.",
-      files: ["sales_register_q2.xlsx", "void_bills_log.pdf", "sample_selection_workings.pdf"],
-    },
-    {
-      id: "WP-PUR-01",
-      title: "Inward Supplies & ITC Claim Eligibility",
-      area: "Purchases",
-      evidenceCount: 2,
-      preparer: "Staff Auditor",
-      reviewer: "Audit Senior",
-      status: "UNDER_REVIEW",
-      updatedAt: "2026-10-15",
-      scope: "Verification of supplier GSTIN status, tax invoice conformity, and Section 16(2) compliance.",
-      files: ["purchase_itc_audit.xlsx", "supplier_gstin_mismatch.pdf"],
-    },
-    {
-      id: "WP-BNK-01",
-      title: "Bank Accounts & Cash Verification",
-      area: "Bank",
-      evidenceCount: 4,
-      preparer: "Audit Senior",
-      reviewer: "Partner CA",
-      status: "APPROVED",
-      updatedAt: "2026-10-12",
-      scope: "Independent bank reconciliation, direct bank confirmation, and cash count certificates.",
-      files: ["brs_current_ac_01.pdf", "bank_confirmation_letter.pdf", "cash_count_sheet.pdf"],
-    },
-    {
-      id: "WP-GST-01",
-      title: "GSTR-1, 2B and 3B Triangulation",
-      area: "GST",
-      evidenceCount: 2,
-      preparer: "Tax Senior",
-      reviewer: "Audit Senior",
-      status: "UNDER_REVIEW",
-      updatedAt: "2026-10-16",
-      scope: "Automated triangulation of book sales against monthly portal filings and e-way bill threshold review.",
-      files: ["gstr1_vs_3b_variance.xlsx", "e_way_bill_register.pdf"],
-    },
-    {
-      id: "WP-INV-01",
-      title: "Inventory Valuation & Cutoff Workpaper",
-      area: "Inventory",
-      evidenceCount: 1,
-      preparer: "Audit Senior",
-      reviewer: "Partner CA",
-      status: "DRAFT",
-      updatedAt: "2026-10-15",
-      scope: "Stock count observation report, testing of unit costing, and slow-moving stock provisioning.",
-      files: ["stock_valuation_summary.xlsx"],
-    },
-  ]);
-
-  // Local Audit Findings
-  const [findings, setFindings] = useState([
-    {
-      id: "FND-001",
-      title: "Supplier GSTIN Inactive during Invoice Date",
-      category: "TAX_MISMATCH",
-      financialImpact: 14500,
-      responsiblePerson: "Finance Manager (Client)",
-      dueDate: "2026-10-25",
-      status: "OPEN",
-      description: "Vendor bill #V-4420 claimed ₹14,500 ITC, but supplier GSTIN was marked suspended during delivery.",
-      resolutionNotes: "Client notified to seek revised invoice or credit note from vendor.",
-    },
-    {
-      id: "FND-002",
-      title: "B2B Sales Invoice Lacking Customer GSTIN",
-      category: "COMPLIANCE",
-      financialImpact: 8400,
-      responsiblePerson: "Billing Counter Staff",
-      dueDate: "2026-10-22",
-      status: "IN_REVIEW",
-      description: "Invoice #INV-2049 for ₹48,000 issued to corporate firm without recording buyer GSTIN.",
-      resolutionNotes: "Buyer GSTIN received via email; amendment pending in GSTR-1 Table 9A.",
-    },
-    {
-      id: "FND-003",
-      title: "Bank Credit Unreconciled in Accounts",
-      category: "RECONCILIATION",
-      financialImpact: 25000,
-      responsiblePerson: "Accountant (Client)",
-      dueDate: "2026-10-18",
-      status: "RESOLVED",
-      description: "Direct NEFT credit of ₹25,000 received on 14th without customer reference.",
-      resolutionNotes: "Party identified as Sri Ram Traders; advance receipt entry created in books.",
-    },
-  ]);
+  // Local Working Papers & Findings (loaded from backend APIs; empty on fresh accounts)
+  const [workingPapers, setWorkingPapers] = useState([]);
+  const [findings, setFindings] = useState([]);
 
   // Load backend store audit tasks and discrepancies
   const loadWorkspaceData = useCallback(async () => {

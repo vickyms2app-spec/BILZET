@@ -206,8 +206,12 @@ export const resolveAssetUrl = (url) => {
   ) {
     return url;
   }
-  const backendBase = (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_URL)
-    ? import.meta.env.VITE_API_URL.replace(/\/api\/v1\/?$/, "")
+  const configuredApiUrl = typeof import.meta !== "undefined" ? import.meta.env?.VITE_API_URL : "";
+  const isProdBuild = typeof import.meta !== "undefined" && Boolean(import.meta.env?.PROD);
+  const backendBase = configuredApiUrl
+    ? configuredApiUrl.replace(/\/api\/v1\/?$/, "")
+    : isProdBuild
+    ? ""
     : "http://localhost:5000";
   return `${backendBase}${url.startsWith("/") ? "" : "/"}${url}`;
 };

@@ -395,42 +395,51 @@ export default function Reports() {
     fetchAnalytics();
   }, [dateRange]);
 
-  // Derived Financial Metrics
-  const rawSales = salesReport?.sales || salesReport?.data?.sales || [];
-  const totalRevenue = Number(salesReport?.totalRevenue ?? salesReport?.totalSales ?? 1245850);
+  // Derived Financial Metrics (strictly from real API records; zero when empty)
+  const rawSales = Array.isArray(salesReport?.sales)
+    ? salesReport.sales
+    : Array.isArray(salesReport?.data?.sales)
+    ? salesReport.data.sales
+    : [];
+  const totalRevenue = Number(salesReport?.totalRevenue ?? salesReport?.totalSales ?? 0);
   const netSales = Number(salesReport?.netSales ?? totalRevenue);
   const totalInvoices = Number(
-    salesReport?.totalInvoices ?? (Array.isArray(rawSales) && rawSales.length > 0 ? rawSales.length : 142)
+    salesReport?.totalInvoices ?? rawSales.length
   );
-  const totalDiscounts = Number(salesReport?.totalDiscounts ?? 12500);
-  const totalTaxes = Number(salesReport?.totalGST ?? Math.round((totalRevenue * 0.18) / 1.18));
-  const totalCollected = Number(salesReport?.totalCollected ?? Math.round(totalRevenue * 0.82));
+  const totalDiscounts = Number(salesReport?.totalDiscounts ?? 0);
+  const totalTaxes = Number(salesReport?.totalGST ?? 0);
+  const totalCollected = Number(
+    salesReport?.totalCollected ??
+      rawSales.reduce((acc, s) => acc + Number(s.paidAmount ?? s.amountPaid ?? (s.paymentStatus === "PAID" ? s.grandTotal || s.totalAmount || 0 : 0)), 0)
+  );
   const totalPending = Number(salesReport?.totalPending ?? Math.max(0, totalRevenue - totalCollected));
 
-  const totalCost = Number(profitReport?.totalCost ?? Math.round(totalRevenue * 0.65));
-  const totalExpenses = expensesList.reduce((acc, e) => acc + Number(e.amount || 0), 420000);
+  const totalCost = Number(profitReport?.totalCost ?? 0);
+  const totalExpenses = expensesList.reduce((acc, e) => acc + Number(e.amount || 0), 0);
   const grossProfit = Math.max(0, totalRevenue - totalCost);
   const calculatedNetProfit = profitReport?.netProfit !== undefined
     ? Number(profitReport.netProfit)
-    : Math.max(0, grossProfit - (totalExpenses * 0.3));
+    : totalRevenue > 0 || totalExpenses > 0
+    ? grossProfit - totalExpenses
+    : 0;
   const grossMargin = totalRevenue > 0
     ? Math.round((calculatedNetProfit / totalRevenue) * 100)
-    : 24;
+    : 0;
 
-  const averageOrderValue = totalInvoices > 0 ? Math.round(totalRevenue / totalInvoices) : 8773;
+  const averageOrderValue = totalInvoices > 0 ? Math.round(totalRevenue / totalInvoices) : 0;
 
   // GST metrics
   const outputGst = totalTaxes;
-  const itcAmount = Number(gstReport?.totalItc ?? Math.round(totalTaxes * 0.314));
+  const itcAmount = Number(gstReport?.totalItc ?? 0);
   const netGstPayable = Math.max(0, outputGst - itcAmount);
 
   // Inventory metrics
-  const totalCatalogSkus = productsList.length > 0 ? productsList.length : 148;
+  const totalCatalogSkus = productsList.length;
   const inventoryValuation = productsList.reduce(
     (acc, p) => acc + Number(p.stock || 0) * Number(p.purchasePrice || p.sellingPrice || 0),
-    625000
+    0
   );
-  const lowStockCount = productsList.filter((p) => Number(p.stock || 0) <= 5).length || 8;
+  const lowStockCount = productsList.filter((p) => Number(p.stock || 0) <= Number(p.minStockAlert || 5)).length;
 
   // Filter Categories by Global Search Query
   const filteredCategories = useMemo(() => {
@@ -475,97 +484,87 @@ export default function Reports() {
     setCurrentPage(1);
   };
 
-  // Recharts Sales Trend Data
+  // Recharts Sales Trend Data (computed strictly from real sales & expenses)
   const trendData = useMemo(() => {
-    if (selectedPreset === "TODAY" || selectedPreset === "YESTERDAY") {
-      return [
-        { time: "9 AM", sales: 12500, orders: 4, expenses: 2000, profit: 3200 },
-        { time: "11 AM", sales: 28400, orders: 9, expenses: 4500, profit: 7100 },
-        { time: "1 PM", sales: 46200, orders: 15, expenses: 6000, profit: 11500 },
-        { time: "3 PM", sales: 38900, orders: 12, expenses: 3500, profit: 9700 },
-        { time: "5 PM", sales: 64500, orders: 21, expenses: 8000, profit: 16100 },
-        { time: "7 PM", sales: 82000, orders: 26, expenses: 9500, profit: 20500 },
-        { time: "9 PM", sales: 41200, orders: 14, expenses: 4000, profit: 10300 },
-      ];
+    if (Array.isArray(salesReport?.trendData) && salesReport.trendData.length > 0) {
+      return salesReport.trendData;
     }
-    if (selectedPreset === "THIS_WEEK") {
-      return [
-        { time: "Mon", sales: 142000, orders: 38, expenses: 45000, profit: 35500 },
-        { time: "Tue", sales: 165000, orders: 44, expenses: 52000, profit: 41200 },
-        { time: "Wed", sales: 138000, orders: 36, expenses: 41000, profit: 34500 },
-        { time: "Thu", sales: 189000, orders: 49, expenses: 58000, profit: 47200 },
-        { time: "Fri", sales: 210000, orders: 56, expenses: 64000, profit: 52500 },
-        { time: "Sat", sales: 265000, orders: 72, expenses: 78000, profit: 66200 },
-        { time: "Sun", sales: 136850, orders: 35, expenses: 42000, profit: 34200 },
-      ];
+    if (rawSales.length === 0 && expensesList.length === 0) {
+      return [];
     }
-    if (selectedPreset === "THIS_YEAR") {
-      return [
-        { time: "Apr", sales: 820000, orders: 210, expenses: 240000, profit: 205000 },
-        { time: "May", sales: 940000, orders: 245, expenses: 270000, profit: 235000 },
-        { time: "Jun", sales: 890000, orders: 230, expenses: 260000, profit: 222000 },
-        { time: "Jul", sales: 1050000, orders: 280, expenses: 310000, profit: 262000 },
-        { time: "Aug", sales: 1120000, orders: 310, expenses: 330000, profit: 280000 },
-        { time: "Sep", sales: 1245850, orders: 340, expenses: 365000, profit: 311000 },
-        { time: "Oct", sales: 1450000, orders: 395, expenses: 420000, profit: 362000 },
-        { time: "Nov", sales: 1245850, orders: 342, expenses: 370000, profit: 311000 },
-      ];
+    const buckets = new Map();
+    for (const s of rawSales) {
+      const dt = s.createdAt ? new Date(s.createdAt) : null;
+      const key = dt && !Number.isNaN(dt.getTime())
+        ? dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short" })
+        : "Period";
+      const cur = buckets.get(key) || { time: key, sales: 0, orders: 0, expenses: 0, profit: 0 };
+      const amt = Number(s.grandTotal || s.totalAmount || 0);
+      cur.sales += amt;
+      cur.orders += 1;
+      cur.profit = cur.sales - cur.expenses;
+      buckets.set(key, cur);
     }
-    // Default: This Month (4 Weeks)
-    return [
-      { time: "Week 1", sales: 285000, orders: 78, expenses: 85000, profit: 71200 },
-      { time: "Week 2", sales: 342000, orders: 92, expenses: 98000, profit: 85500 },
-      { time: "Week 3", sales: 310500, orders: 84, expenses: 91000, profit: 77600 },
-      { time: "Week 4", sales: 308350, orders: 88, expenses: 96000, profit: 77100 },
-    ];
-  }, [selectedPreset]);
+    for (const e of expensesList) {
+      const dt = e.date || e.createdAt ? new Date(e.date || e.createdAt) : null;
+      const key = dt && !Number.isNaN(dt.getTime())
+        ? dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short" })
+        : "Period";
+      const cur = buckets.get(key) || { time: key, sales: 0, orders: 0, expenses: 0, profit: 0 };
+      cur.expenses += Number(e.amount || 0);
+      cur.profit = cur.sales - cur.expenses;
+      buckets.set(key, cur);
+    }
+    return Array.from(buckets.values());
+  }, [salesReport, rawSales, expensesList]);
 
-  // Category-specific KPI cards
+  // Category-specific KPI cards (strictly from real data)
   const categoryKpis = useMemo(() => {
     if (!activeCategory) return [];
+    const realizationPct = totalRevenue > 0 ? Math.round((totalCollected / totalRevenue) * 100) : 0;
 
     switch (activeCategory) {
       case "sales":
         return [
-          { label: "Total Sales Turnover", value: `₹${totalRevenue.toLocaleString("en-IN")}`, sub: `${totalInvoices} Invoices recorded`, change: "+14.2% vs last cycle", positive: true, icon: ShoppingBag },
-          { label: "Realized Collections", value: `₹${totalCollected.toLocaleString("en-IN")}`, sub: `${Math.round((totalCollected / totalRevenue) * 100)}% payment realization`, change: "Live Synced", positive: true, icon: CheckCircle2 },
-          { label: "Average Order Value", value: `₹${averageOrderValue.toLocaleString("en-IN")}`, sub: "Per bill transaction", change: "+6.8% AOV growth", positive: true, icon: BarChart3 },
-          { label: "Total Tax Collected", value: `₹${totalTaxes.toLocaleString("en-IN")}`, sub: "CGST + SGST Output", change: "100% GSTR-1 ready", positive: true, icon: Percent },
+          { label: "Total Sales Turnover", value: `₹${totalRevenue.toLocaleString("en-IN")}`, sub: `${totalInvoices} Invoices recorded`, change: totalInvoices > 0 ? "Live Synced" : "No sales yet", positive: true, icon: ShoppingBag },
+          { label: "Realized Collections", value: `₹${totalCollected.toLocaleString("en-IN")}`, sub: `${realizationPct}% payment realization`, change: "Live Synced", positive: true, icon: CheckCircle2 },
+          { label: "Average Order Value", value: `₹${averageOrderValue.toLocaleString("en-IN")}`, sub: "Per bill transaction", change: totalInvoices > 0 ? `${totalInvoices} bills` : "No data", positive: true, icon: BarChart3 },
+          { label: "Total Tax Collected", value: `₹${totalTaxes.toLocaleString("en-IN")}`, sub: "CGST + SGST Output", change: "From saved invoices", positive: true, icon: Percent },
         ];
       case "profit_loss":
         return [
-          { label: "Gross Business Income", value: `₹${totalRevenue.toLocaleString("en-IN")}`, sub: "Core retail & B2B turnover", change: "+12.4% vs last period", positive: true, icon: DollarSign },
-          { label: "Total Expenditure & COGS", value: `₹${(totalCost + totalExpenses).toLocaleString("en-IN")}`, sub: "Vendor purchases + store costs", change: "Within target budget", positive: true, icon: Wallet },
-          { label: "Net Operating Profit", value: `₹${calculatedNetProfit.toLocaleString("en-IN")}`, sub: "After taxes, write-offs & rent", change: `${grossMargin}% Net Margin`, positive: true, icon: TrendingUp },
-          { label: "Operating Margin Ratio", value: `${grossMargin}%`, sub: "Healthy retail standard (18-25%)", change: "+2.1% margin expansion", positive: true, icon: Sparkles },
+          { label: "Gross Business Income", value: `₹${totalRevenue.toLocaleString("en-IN")}`, sub: "Core retail & B2B turnover", change: totalInvoices > 0 ? "Live Synced" : "No sales yet", positive: true, icon: DollarSign },
+          { label: "Total Expenditure & COGS", value: `₹${(totalCost + totalExpenses).toLocaleString("en-IN")}`, sub: "Vendor purchases + store costs", change: `${expensesList.length} expenses`, positive: true, icon: Wallet },
+          { label: "Net Operating Profit", value: `₹${calculatedNetProfit.toLocaleString("en-IN")}`, sub: "Revenue minus COGS & expenses", change: `${grossMargin}% Net Margin`, positive: calculatedNetProfit >= 0, icon: TrendingUp },
+          { label: "Operating Margin Ratio", value: `${grossMargin}%`, sub: "Calculated from period data", change: totalRevenue > 0 ? "Live Synced" : "No data", positive: true, icon: Sparkles },
         ];
       case "financial":
         return [
-          { label: "Accounts Receivable (Khata)", value: `₹${totalPending.toLocaleString("en-IN")}`, sub: `Across ${customersList.length || 42} credit customers`, change: "Due within 30 days", positive: false, icon: CreditCard },
-          { label: "Accounts Payable", value: `₹${(totalCost * 0.28).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`, sub: "Supplier invoices pending", change: "Due on 15th prox", positive: true, icon: Building2 },
-          { label: "Realized Liquid Inflow", value: `₹${totalCollected.toLocaleString("en-IN")}`, sub: "Bank & UPI cash deposits", change: "+18.2% vs last month", positive: true, icon: Wallet },
-          { label: "Net Liquid Working Capital", value: `₹${(totalCollected - (totalCost * 0.4)).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`, sub: "Available cash reserves", change: "Strong liquidity", positive: true, icon: ShieldCheck },
+          { label: "Accounts Receivable (Khata)", value: `₹${totalPending.toLocaleString("en-IN")}`, sub: `Across ${customersList.length} customers`, change: totalPending > 0 ? "Pending balance" : "Settled", positive: totalPending === 0, icon: CreditCard },
+          { label: "Purchases Cost (COGS)", value: `₹${totalCost.toLocaleString("en-IN")}`, sub: `${purchasesList.length} purchase bills`, change: "From saved bills", positive: true, icon: Building2 },
+          { label: "Realized Liquid Inflow", value: `₹${totalCollected.toLocaleString("en-IN")}`, sub: "Collected invoice payments", change: "Live Synced", positive: true, icon: Wallet },
+          { label: "Net Operating Balance", value: `₹${Math.max(0, totalCollected - totalExpenses).toLocaleString("en-IN")}`, sub: "Collections minus expenses", change: "Live Synced", positive: true, icon: ShieldCheck },
         ];
       case "gst":
         return [
-          { label: "Total Output GST", value: `₹${outputGst.toLocaleString("en-IN")}`, sub: "Collected from outward sales", change: "Matched with invoices", positive: true, icon: Scale },
-          { label: "Input Tax Credit (ITC)", value: `₹${itcAmount.toLocaleString("en-IN")}`, sub: "From 38 verified vendor bills", change: "2B Reconciled 98.4%", positive: true, icon: ShieldCheck },
-          { label: "Net GST Payable", value: `₹${netGstPayable.toLocaleString("en-IN")}`, sub: "Output GST minus eligible ITC", change: "Due on 20th", positive: false, icon: Percent },
-          { label: "Statutory GSTR Status", value: "Ready to File", sub: "GSTR-1 & 3B verified by system", change: "Audit Synced with CA", positive: true, icon: CheckCircle2 },
+          { label: "Total Output GST", value: `₹${outputGst.toLocaleString("en-IN")}`, sub: "Collected from outward sales", change: "From saved invoices", positive: true, icon: Scale },
+          { label: "Input Tax Credit (ITC)", value: `₹${itcAmount.toLocaleString("en-IN")}`, sub: `From ${purchasesList.length} purchase bills`, change: "From GST report", positive: true, icon: ShieldCheck },
+          { label: "Net GST Payable", value: `₹${netGstPayable.toLocaleString("en-IN")}`, sub: "Output GST minus eligible ITC", change: "Calculated", positive: netGstPayable === 0, icon: Percent },
+          { label: "Statutory GSTR Status", value: totalInvoices > 0 ? "Ready to Review" : "No Data", sub: "Based on recorded bills", change: "Live Synced", positive: true, icon: CheckCircle2 },
         ];
       case "inventory":
         return [
-          { label: "Total Catalog Valuation", value: `₹${inventoryValuation.toLocaleString("en-IN")}`, sub: "Current stock asset worth", change: "FIFO valuation", positive: true, icon: Boxes },
-          { label: "Active In-Stock SKUs", value: `${totalCatalogSkus - lowStockCount} SKUs`, sub: `Out of ${totalCatalogSkus} catalog items`, change: "High turnover velocity", positive: true, icon: ShoppingBag },
-          { label: "Low-Stock Alerts", value: `${lowStockCount} Products`, sub: "Require immediate restocking", change: "Reorder triggered", positive: false, icon: AlertTriangle },
-          { label: "Average Stock Turn Days", value: "18.4 Days", sub: "Fast-moving retail items", change: "-2.3 days cycle", positive: true, icon: Clock },
+          { label: "Total Catalog Valuation", value: `₹${inventoryValuation.toLocaleString("en-IN")}`, sub: "Current stock asset worth", change: "Live Synced", positive: true, icon: Boxes },
+          { label: "Active In-Stock SKUs", value: `${Math.max(0, totalCatalogSkus - lowStockCount)} SKUs`, sub: `Out of ${totalCatalogSkus} catalog items`, change: "Live Synced", positive: true, icon: ShoppingBag },
+          { label: "Low-Stock Alerts", value: `${lowStockCount} Products`, sub: "At or below alert threshold", change: lowStockCount > 0 ? "Needs restock" : "All healthy", positive: lowStockCount === 0, icon: AlertTriangle },
+          { label: "Total Catalog Items", value: `${totalCatalogSkus}`, sub: "Registered products", change: "Live Synced", positive: true, icon: Clock },
         ];
       case "transactions":
         return [
-          { label: "Total Tax Invoices", value: `${totalInvoices}`, sub: "Completed sales transactions", change: "100% digitally recorded", positive: true, icon: Receipt },
-          { label: "Purchase Bills Recorded", value: `${purchasesList.length || 38}`, sub: "Inward stock deliveries", change: "All GRNs confirmed", positive: true, icon: ShoppingBag },
-          { label: "Sales Returns / Credit Notes", value: "3 Notes", sub: "₹4,250 refunded / adjusted", change: "0.3% return rate", positive: true, icon: RotateCcw },
-          { label: "Cancelled / Void Invoices", value: "0 Invoices", sub: "Clean audit log", change: "Zero discrepancies", positive: true, icon: CheckCircle2 },
+          { label: "Total Tax Invoices", value: `${totalInvoices}`, sub: "Completed sales transactions", change: "Live Synced", positive: true, icon: Receipt },
+          { label: "Purchase Bills Recorded", value: `${purchasesList.length}`, sub: "Inward stock deliveries", change: "Live Synced", positive: true, icon: ShoppingBag },
+          { label: "Expenses Recorded", value: `${expensesList.length}`, sub: `₹${totalExpenses.toLocaleString("en-IN")} total`, change: "Live Synced", positive: true, icon: RotateCcw },
+          { label: "Cancelled / Void Invoices", value: `${rawSales.filter((s) => String(s.status || "").toUpperCase() === "CANCELLED").length} Invoices`, sub: "From recorded sales", change: "Live Synced", positive: true, icon: CheckCircle2 },
         ];
       default:
         return [];
@@ -590,27 +589,16 @@ export default function Reports() {
     totalCatalogSkus,
     lowStockCount,
     purchasesList,
+    expensesList,
+    rawSales,
   ]);
 
-  // Category-specific Table Data
+  // Category-specific Table Data (strictly from real API records)
   const categoryTableData = useMemo(() => {
     if (!activeCategory) return [];
 
     if (activeCategory === "sales" || activeCategory === "transactions") {
-      const source = rawSales.length > 0 ? rawSales : [
-        { id: "inv-1", invoiceNumber: "INV-2026-088", customer: { name: "Anand Textiles", phone: "9876543210" }, createdAt: "2026-11-20T14:30:00Z", paymentMethod: "UPI / QR", paymentStatus: "PAID", taxTotal: 5250, grandTotal: 34500, itemsCount: 4 },
-        { id: "inv-2", invoiceNumber: "INV-2026-087", customer: { name: "Sri Murugan Stores", phone: "9841029384" }, createdAt: "2026-11-20T11:15:00Z", paymentMethod: "Bank Transfer", paymentStatus: "PAID", taxTotal: 3800, grandTotal: 25000, itemsCount: 6 },
-        { id: "inv-3", invoiceNumber: "INV-2026-086", customer: { name: "Kaveri Agro Traders", phone: "9443218765" }, createdAt: "2026-11-19T16:45:00Z", paymentMethod: "Credit / Due", paymentStatus: "UNPAID", taxTotal: 2750, grandTotal: 18200, itemsCount: 3 },
-        { id: "inv-4", invoiceNumber: "INV-2026-085", customer: { name: "Meenakshi Supermarket", phone: "9789012345" }, createdAt: "2026-11-19T13:20:00Z", paymentMethod: "Card", paymentStatus: "PAID", taxTotal: 6300, grandTotal: 41500, itemsCount: 8 },
-        { id: "inv-5", invoiceNumber: "INV-2026-084", customer: { name: "Walk-in Retail Customer", phone: "9123456789" }, createdAt: "2026-11-18T18:10:00Z", paymentMethod: "Cash", paymentStatus: "PAID", taxTotal: 420, grandTotal: 2800, itemsCount: 2 },
-        { id: "inv-6", invoiceNumber: "INV-2026-083", customer: { name: "Lakshmi Provision Stores", phone: "9840192837" }, createdAt: "2026-11-18T15:00:00Z", paymentMethod: "UPI / QR", paymentStatus: "PARTIALLY_PAID", taxTotal: 2280, grandTotal: 15200, itemsCount: 5 },
-        { id: "inv-7", invoiceNumber: "INV-2026-082", customer: { name: "Vasantham Departmental", phone: "9940123456" }, createdAt: "2026-11-17T17:30:00Z", paymentMethod: "UPI / QR", paymentStatus: "PAID", taxTotal: 8100, grandTotal: 53800, itemsCount: 11 },
-        { id: "inv-8", invoiceNumber: "INV-2026-081", customer: { name: "Rajesh Kumar (Wholesale)", phone: "9842109876" }, createdAt: "2026-11-17T12:00:00Z", paymentMethod: "Bank Transfer", paymentStatus: "PAID", taxTotal: 4500, grandTotal: 29500, itemsCount: 7 },
-        { id: "inv-9", invoiceNumber: "INV-2026-080", customer: { name: "Raja Traders", phone: "9790123456" }, createdAt: "2026-11-16T16:15:00Z", paymentMethod: "Credit / Due", paymentStatus: "UNPAID", taxTotal: 1800, grandTotal: 12000, itemsCount: 3 },
-        { id: "inv-10", invoiceNumber: "INV-2026-079", customer: { name: "Selvi Stores", phone: "9841234567" }, createdAt: "2026-11-16T10:45:00Z", paymentMethod: "Cash", paymentStatus: "PAID", taxTotal: 720, grandTotal: 4800, itemsCount: 2 },
-      ];
-
-      return source.map((s) => ({
+      return rawSales.map((s) => ({
         id: s.id || s.invoiceNumber,
         col1: s.invoiceNumber,
         col2: new Date(s.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
@@ -623,61 +611,78 @@ export default function Reports() {
     }
 
     if (activeCategory === "profit_loss") {
-      return [
-        { id: "pl-1", col1: "Retail In-Store Billing", col2: "Revenue", col3: "Direct Sales", col4: "Daily Settlement", col5: "ACTIVE", col6: 124500, col7: 825000 },
-        { id: "pl-2", col1: "Wholesale & B2B Distribution", col2: "Revenue", col3: "B2B Khata", col4: "Net 15 Days", col5: "ACTIVE", col6: 63200, col7: 420850 },
-        { id: "pl-3", col1: "Vendor Stock Procurement (COGS)", col2: "Cost of Goods", col3: "Purchases", col4: "Supplier Bills", col5: "EXPENSE", col6: 48200, col7: 625000 },
-        { id: "pl-4", col1: "Godown & Commercial Rent", col2: "Overhead", col3: "Fixed Lease", col4: "Monthly Recurring", col5: "EXPENSE", col6: 0, col7: 65000 },
-        { id: "pl-5", col1: "Staff Payroll & Attendance Payout", col2: "Overhead", col3: "Wages", col4: "Monthly Payout", col5: "EXPENSE", col6: 0, col7: 55000 },
-        { id: "pl-6", col1: "Power, Utilities & Internet Leased Line", col2: "Overhead", col3: "Utilities", col4: "Utility Bills", col5: "EXPENSE", col6: 3200, col7: 24500 },
-        { id: "pl-7", col1: "Local Logistics & Customer Delivery", col2: "Operating", col3: "Logistics", col4: "Per Trip Ledger", col5: "EXPENSE", col6: 1800, col7: 15500 },
-      ];
+      const rows = [];
+      if (totalRevenue > 0) {
+        rows.push({ id: "pl-rev", col1: "Sales Turnover", col2: "Revenue", col3: `${totalInvoices} Invoices`, col4: "Period Sales", col5: "ACTIVE", col6: totalTaxes, col7: totalRevenue });
+      }
+      if (totalCost > 0) {
+        rows.push({ id: "pl-cogs", col1: "Cost of Goods Sold (COGS)", col2: "Cost of Goods", col3: "Purchases", col4: "Supplier Bills", col5: "EXPENSE", col6: 0, col7: totalCost });
+      }
+      expensesList.forEach((e, idx) => {
+        rows.push({
+          id: e.id || `exp-${idx}`,
+          col1: e.title || e.category || "Business Expense",
+          col2: "Expense",
+          col3: e.category || "Operating",
+          col4: e.paymentMethod || "Cash/Bank",
+          col5: "EXPENSE",
+          col6: 0,
+          col7: Number(e.amount || 0),
+        });
+      });
+      return rows;
     }
 
     if (activeCategory === "financial") {
-      return [
-        { id: "fin-1", col1: "Kaveri Agro Traders", col2: "Due in 5 days", col3: "Khata Credit", col4: "INV-2026-086", col5: "DUE", col6: 2750, col7: 18200 },
-        { id: "fin-2", col1: "Raja Traders", col2: "Due in 12 days", col3: "Khata Credit", col4: "INV-2026-080", col5: "DUE", col6: 1800, col7: 12000 },
-        { id: "fin-3", col1: "Lakshmi Provision Stores", col2: "Partially Settled", col3: "Khata Balance", col4: "INV-2026-083", col5: "PARTIAL", col6: 1140, col7: 7600 },
-        { id: "fin-4", col1: "Sri Balaji Superstore", col2: "Overdue 14 days", col3: "Khata Credit", col4: "INV-2026-068", col5: "OVERDUE", col6: 3400, col7: 22500 },
-        { id: "fin-5", col1: "Anand Textiles", col2: "Settled Today", col3: "UPI Collection", col4: "INV-2026-088", col5: "SETTLED", col6: 5250, col7: 34500 },
-        { id: "fin-6", col1: "Sri Murugan Stores", col2: "Settled Yesterday", col3: "NEFT Bank", col4: "INV-2026-087", col5: "SETTLED", col6: 3800, col7: 25000 },
-      ];
+      return rawSales.map((s) => ({
+        id: s.id || s.invoiceNumber,
+        col1: s.customer?.name || "Walk-in Customer",
+        col2: new Date(s.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        col3: s.paymentMethod || "Payment",
+        col4: s.invoiceNumber,
+        col5: (s.paymentStatus || "PAID").toUpperCase(),
+        col6: Number(s.taxTotal || 0),
+        col7: Number(s.grandTotal || s.totalAmount || 0),
+      }));
     }
 
     if (activeCategory === "gst") {
-      return [
-        { id: "gst-1", col1: "18% Standard GST Slab", col2: "Outward Tax", col3: "Taxable: ₹6,80,000", col4: "CGST 9% + SGST 9%", col5: "RECONCILED", col6: 122400, col7: 802400 },
-        { id: "gst-2", col1: "12% Intermediate Slab", col2: "Outward Tax", col3: "Taxable: ₹3,45,000", col4: "CGST 6% + SGST 6%", col5: "RECONCILED", col6: 41400, col7: 386400 },
-        { id: "gst-3", col1: "5% Essential Goods Slab", col2: "Outward Tax", col3: "Taxable: ₹1,85,000", col4: "CGST 2.5% + SGST 2.5%", col5: "RECONCILED", col6: 9250, col7: 194250 },
-        { id: "gst-4", col1: "0% Nil-Rated / Exempt Goods", col2: "Exempt", col3: "Turnover: ₹35,850", col4: "No Tax Applicable", col5: "EXEMPT", col6: 0, col7: 35850 },
-        { id: "gst-5", col1: "ITC from Raw Spice PO #442", col2: "Input Credit", col3: "Kaveri Agro Traders", col4: "GSTR-2B Matched", col5: "ITC AVAILABLE", col6: 14500, col7: 96000 },
-        { id: "gst-6", col1: "ITC from FMCG Staples PO #418", col2: "Input Credit", col3: "ITC Agrotech", col4: "GSTR-2B Matched", col5: "ITC AVAILABLE", col6: 24100, col7: 158000 },
-      ];
+      const slabs = Array.isArray(gstReport?.slabs) ? gstReport.slabs : [];
+      if (slabs.length > 0) {
+        return slabs.map((slab, idx) => ({
+          id: slab.rate ?? `gst-${idx}`,
+          col1: `${slab.rate ?? 0}% GST Slab`,
+          col2: "Outward Tax",
+          col3: `Taxable: ₹${Number(slab.taxableAmount || 0).toLocaleString("en-IN")}`,
+          col4: "CGST + SGST",
+          col5: "RECORDED",
+          col6: Number(slab.taxAmount || 0),
+          col7: Number(slab.totalAmount || 0),
+        }));
+      }
+      return rawSales.map((s) => ({
+        id: s.id || s.invoiceNumber,
+        col1: s.invoiceNumber,
+        col2: "Outward GST",
+        col3: s.customer?.gstin || s.customer?.name || "B2C",
+        col4: new Date(s.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        col5: (s.paymentStatus || "PAID").toUpperCase(),
+        col6: Number(s.taxTotal || 0),
+        col7: Number(s.grandTotal || s.totalAmount || 0),
+      }));
     }
 
     if (activeCategory === "inventory") {
-      const source = productsList.length > 0 ? productsList : [
-        { id: "prd-1", name: "Premium Sona Masoori Rice (25kg)", category: "Grains & Cereals", stock: 45, unit: "bag", purchasePrice: 1250, sellingPrice: 1450, code: "GRN-001" },
-        { id: "prd-2", name: "Refined Sunflower Oil (15L Tin)", category: "Oils & Ghee", stock: 18, unit: "tin", purchasePrice: 1680, sellingPrice: 1850, code: "OIL-002" },
-        { id: "prd-3", name: "Toor Dal Desi Grade A (1kg)", category: "Pulses", stock: 4, unit: "kg", purchasePrice: 145, sellingPrice: 175, code: "PLS-003" },
-        { id: "prd-4", name: "Tata Salt Vacuum Evaporated (1kg)", category: "Spices & Seasoning", stock: 85, unit: "packet", purchasePrice: 22, sellingPrice: 28, code: "SPC-004" },
-        { id: "prd-5", name: "Aashirvaad Shudh Chakki Atta (10kg)", category: "Flours", stock: 2, unit: "bag", purchasePrice: 380, sellingPrice: 440, code: "FLR-005" },
-        { id: "prd-6", name: "Fortune Sunlite Refined Pouch (1L)", category: "Oils & Ghee", stock: 65, unit: "pouch", purchasePrice: 115, sellingPrice: 135, code: "OIL-006" },
-        { id: "prd-7", name: "Everest Turmeric Powder (500g)", category: "Spices & Seasoning", stock: 3, unit: "box", purchasePrice: 110, sellingPrice: 135, code: "SPC-007" },
-        { id: "prd-8", name: "Red Label Natural Care Tea (1kg)", category: "Beverages", stock: 24, unit: "box", purchasePrice: 420, sellingPrice: 490, code: "BEV-008" },
-      ];
-
-      return source.map((p) => {
+      return productsList.map((p) => {
         const stockNum = Number(p.stock || 0);
-        const cost = Number(p.purchasePrice || p.sellingPrice || 100);
+        const cost = Number(p.purchasePrice || p.sellingPrice || 0);
         return {
           id: p.id || p.code,
           col1: p.name,
-          col2: p.category || "General",
-          col3: p.code || "SKU-AUTO",
+          col2: p.category?.name || p.category || "General",
+          col3: p.code || p.sku || "SKU",
           col4: `${stockNum} ${p.unit || "units"}`,
-          col5: stockNum <= 5 ? "LOW STOCK" : stockNum === 0 ? "OUT OF STOCK" : "IN STOCK",
+          col5: stockNum === 0 ? "OUT OF STOCK" : stockNum <= Number(p.minStockAlert || 5) ? "LOW STOCK" : "IN STOCK",
           col6: cost,
           col7: stockNum * cost,
         };
@@ -685,7 +690,7 @@ export default function Reports() {
     }
 
     return [];
-  }, [activeCategory, rawSales, productsList]);
+  }, [activeCategory, rawSales, productsList, expensesList, gstReport, totalRevenue, totalInvoices, totalTaxes, totalCost]);
 
   // Filtered & Sorted Table Rows
   const filteredTableRows = useMemo(() => {

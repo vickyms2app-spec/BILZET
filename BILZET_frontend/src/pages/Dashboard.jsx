@@ -910,7 +910,9 @@ export default function Dashboard() {
               </div>
               <div>
                 <p className="text-[11px] font-medium uppercase text-[var(--text-secondary)]">Peak Sales Period</p>
-                <p className="text-xs font-semibold text-[var(--ink)]">Saturdays &amp; Festive Eves</p>
+                <p className="text-xs font-semibold text-[var(--ink)]">
+                  {Number(data?.rangeBills || 0) > 0 ? `${data.rangeBills} bills in period` : "No sales recorded yet"}
+                </p>
               </div>
             </div>
 
@@ -920,7 +922,14 @@ export default function Dashboard() {
               </div>
               <div>
                 <p className="text-[11px] font-medium uppercase text-[var(--text-secondary)]">Digital Payment Ratio</p>
-                <p className="text-xs font-semibold text-[var(--ink)]">68% UPI &amp; Cards • 32% Cash</p>
+                <p className="text-xs font-semibold text-[var(--ink)]">
+                  {Array.isArray(data?.paymentMethodSummary) && data.paymentMethodSummary.length > 0
+                    ? data.paymentMethodSummary
+                        .slice(0, 2)
+                        .map((m) => `${m.method || m._id || "Other"}: ${formatCurrencyINR(m.total || m.amount || 0)}`)
+                        .join(" • ")
+                    : "No payments recorded yet"}
+                </p>
               </div>
             </div>
 
@@ -930,7 +939,7 @@ export default function Dashboard() {
               </div>
               <div>
                 <p className="text-[11px] font-medium uppercase text-[var(--text-secondary)]">Average Order Value</p>
-                <p className="text-xs font-semibold text-[var(--ink)] tabular-nums">{formatCurrencyINR(data?.averageOrderValue ?? 8773)}</p>
+                <p className="text-xs font-semibold text-[var(--ink)] tabular-nums">{formatCurrencyINR(data?.averageOrderValue ?? 0)}</p>
               </div>
             </div>
           </div>
@@ -1252,55 +1261,50 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Horizontal Segmented Progress Bar */}
-        <div className="space-y-2 p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
-          <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-            <span className="font-bold text-[var(--ink)]">Collection Progress Bar</span>
-            <span>Total Billed: ₹12,45,850.00</span>
-          </div>
+        {/* Horizontal Segmented Progress Bar (computed from real sales/dashboard metrics) */}
+        {(() => {
+          const totalBilled = Number(data?.rangeRevenue || 0);
+          const pendingAmt = Number(data?.pendingPayments || 0);
+          const paidAmt = Math.max(0, totalBilled - pendingAmt);
+          const paidPct = totalBilled > 0 ? Math.round((paidAmt / totalBilled) * 100) : 0;
+          const pendingPct = totalBilled > 0 ? Math.max(0, 100 - paidPct) : 0;
+          return (
+            <div className="space-y-2 p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
+              <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+                <span className="font-bold text-[var(--ink)]">Collection Progress Bar</span>
+                <span>Total Billed: {formatCurrencyINR(totalBilled)}</span>
+              </div>
 
-          <div className="h-3.5 w-full rounded-full bg-[var(--border)] overflow-hidden flex">
-            <div
-              className="h-full bg-[var(--ink)]"
-              style={{ width: "72%" }}
-              title="Paid: 72% (₹8,97,000)"
-            />
-            <div
-              className="h-full bg-[var(--ink)]"
-              style={{ width: "15%" }}
-              title="Partially Paid: 15% (₹1,86,850)"
-            />
-            <div
-              className="h-full bg-[#E7EAE8]"
-              style={{ width: "10%" }}
-              title="Pending: 10% (₹1,24,500)"
-            />
-            <div
-              className="h-full bg-[#111111]"
-              style={{ width: "3%" }}
-              title="Returned: 3% (₹37,500)"
-            />
-          </div>
+              <div className="h-3.5 w-full rounded-full bg-[var(--border)] overflow-hidden flex">
+                {paidPct > 0 && (
+                  <div
+                    className="h-full bg-[var(--ink)]"
+                    style={{ width: `${paidPct}%` }}
+                    title={`Paid: ${paidPct}% (${formatCurrencyINR(paidAmt)})`}
+                  />
+                )}
+                {pendingPct > 0 && (
+                  <div
+                    className="h-full bg-[#E7EAE8]"
+                    style={{ width: `${pendingPct}%` }}
+                    title={`Pending: ${pendingPct}% (${formatCurrencyINR(pendingAmt)})`}
+                  />
+                )}
+              </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-[11px] pt-1">
-            <span className="flex items-center gap-1.5 font-medium text-[var(--ink-hover)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
-              Paid (72% • ₹8.97L)
-            </span>
-            <span className="flex items-center gap-1.5 font-medium text-[var(--ink)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
-              Partially Paid (15% • ₹1.86L)
-            </span>
-            <span className="flex items-center gap-1.5 font-medium text-[var(--text-secondary)]">
-              <span className="w-2 h-2 rounded-full bg-[#E7EAE8]" />
-              Pending (10% • ₹1.24L)
-            </span>
-            <span className="flex items-center gap-1.5 font-medium text-[var(--ink)]">
-              <span className="w-2 h-2 rounded-full bg-[#111111]" />
-              Returned (3% • ₹37.5k)
-            </span>
-          </div>
-        </div>
+              <div className="flex flex-wrap items-center gap-4 text-[11px] pt-1">
+                <span className="flex items-center gap-1.5 font-medium text-[var(--ink-hover)]">
+                  <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
+                  Paid ({paidPct}% • {formatCurrencyINR(paidAmt)})
+                </span>
+                <span className="flex items-center gap-1.5 font-medium text-[var(--text-secondary)]">
+                  <span className="w-2 h-2 rounded-full bg-[#E7EAE8]" />
+                  Pending ({pendingPct}% • {formatCurrencyINR(pendingAmt)})
+                </span>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Search & Filter Strip */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1464,9 +1468,13 @@ export default function Dashboard() {
               Every sales invoice, purchase bill, debit note, and credit return is synchronized instantly with your Chartered Accountant’s workspace.
             </p>
             <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs text-[var(--ink)] space-y-1">
-              <p className="font-semibold">CA Partner: R. Ramanathan &amp; Associates (FCA)</p>
+              <p className="font-semibold">
+                {data?.caPartner?.name ? `CA Partner: ${data.caPartner.name}` : "No Chartered Accountant connected yet"}
+              </p>
               <p className="text-xs text-[var(--text-secondary)]">
-                Membership #111111 • Two-way communication &amp; return invoice live sync enabled
+                {data?.caPartner?.membershipNo
+                  ? `Membership #${data.caPartner.membershipNo} • Live audit sync enabled`
+                  : "Invite your CA from CA Connect to enable direct ledger & GST audit sync."}
               </p>
             </div>
           </div>
@@ -1474,16 +1482,18 @@ export default function Dashboard() {
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
             <div className="grid grid-cols-3 gap-2 text-center p-3.5 rounded-[var(--radius-panel)] bg-[var(--canvas)] border border-[var(--border)]">
               <div>
-                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">142</span>
+                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">{Number(data?.rangeBills || 0)}</span>
                 <span className="text-[11px] text-[var(--text-secondary)]">Invoices Synced</span>
               </div>
               <div className="border-x border-[var(--border)] px-2">
-                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">38</span>
+                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">{Number(data?.rangePurchasesCount || 0)}</span>
                 <span className="text-[11px] text-[var(--text-secondary)]">Purchase Bills</span>
               </div>
               <div>
-                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">100%</span>
-                <span className="text-[11px] text-[var(--text-secondary)]">Audit Uptime</span>
+                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">
+                  {Number(data?.rangeBills || 0) > 0 ? "Active" : "Idle"}
+                </span>
+                <span className="text-[11px] text-[var(--text-secondary)]">Sync Status</span>
               </div>
             </div>
 
@@ -1518,38 +1528,49 @@ export default function Dashboard() {
 
           <div className="grid grid-cols-2 gap-3 p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
             <div>
-              <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Opening Balance</span>
-              <p className="text-sm font-bold text-[var(--ink)] font-mono">₹2,45,000</p>
+              <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Period Revenue</span>
+              <p className="text-sm font-bold text-[var(--ink)] font-mono">{formatCurrencyINR(data?.rangeRevenue ?? 0)}</p>
             </div>
             <div>
-              <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Closing Balance</span>
-              <p className="text-sm font-bold text-[var(--ink-hover)] font-mono">₹9,05,000</p>
+              <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Net Cash Flow</span>
+              <p className="text-sm font-bold text-[var(--ink-hover)] font-mono">
+                {formatCurrencyINR(Number(data?.rangeRevenue || 0) - Number(data?.rangeExpenses || 0) - Number(data?.rangePurchases || 0))}
+              </p>
             </div>
           </div>
 
           <div className="space-y-3">
             <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-              Top Expense Allocations
+              Recorded Outflows
             </p>
 
-            <div className="space-y-2.5">
-              {[
-                { label: "Vendor Purchases", amount: "₹2,60,000", pct: 62, color: "bg-[var(--ink)]" },
-                { label: "Rent & Godown Lease", amount: "₹65,000", pct: 15, color: "bg-[var(--ink)]" },
-                { label: "Staff Salaries & Attendance", amount: "₹55,000", pct: 13, color: "bg-[#A1A1AA]" },
-                { label: "Utilities & Logistics", amount: "₹40,000", pct: 10, color: "bg-[#E7EAE8]" },
-              ].map((item, i) => (
-                <div key={i} className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-[var(--ink)]">{item.label}</span>
-                    <span className="font-bold font-mono text-[var(--ink)]">{item.amount}</span>
+            {Number(data?.rangePurchases || 0) === 0 && Number(data?.rangeExpenses || 0) === 0 ? (
+              <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] text-center text-xs text-[var(--text-secondary)]">
+                No expenses or vendor purchases recorded for this period yet.
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {(() => {
+                  const purch = Number(data?.rangePurchases || 0);
+                  const exp = Number(data?.rangeExpenses || 0);
+                  const totalOut = purch + exp || 1;
+                  return [
+                    { label: "Vendor Purchases", amount: formatCurrencyINR(purch), pct: Math.round((purch / totalOut) * 100), color: "bg-[var(--ink)]" },
+                    { label: "Operating Expenses", amount: formatCurrencyINR(exp), pct: Math.round((exp / totalOut) * 100), color: "bg-[#A1A1AA]" },
+                  ];
+                })().map((item, i) => (
+                  <div key={i} className="space-y-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium text-[var(--ink)]">{item.label}</span>
+                      <span className="font-bold font-mono text-[var(--ink)]">{item.amount}</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden">
+                      <div className={`h-full ${item.color} rounded-full`} style={{ width: `${item.pct}%` }} />
+                    </div>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden">
-                    <div className={`h-full ${item.color} rounded-full`} style={{ width: `${item.pct}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <LiquidButton variant="secondary"
@@ -1566,41 +1587,38 @@ export default function Dashboard() {
               Inventory &amp; Warehouses
             </h3>
             <span className="text-[10px] font-bold text-[var(--ink)]">
-              2 Godowns
+              {Number(data?.totalProducts || 0)} Total SKUs
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3 text-center">
             <div className="p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
-              <span className="text-xl font-bold text-[var(--ink-hover)] tabular-nums block">148</span>
+              <span className="text-xl font-bold text-[var(--ink-hover)] tabular-nums block">{Number(data?.totalProducts || 0)}</span>
               <span className="text-[10px] text-[var(--text-secondary)] font-medium">In Stock SKUs</span>
             </div>
             <div className="p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
-              <span className="text-xl font-bold text-[var(--ink)] tabular-nums block">8</span>
+              <span className="text-xl font-bold text-[var(--ink)] tabular-nums block">{Number(data?.lowStockProducts || 0)}</span>
               <span className="text-[10px] text-[var(--text-secondary)] font-medium">Low Stock Alerts</span>
             </div>
           </div>
 
           <div className="space-y-3">
             <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-              Stock Distribution by Godown
+              Stock Valuation Summary
             </p>
-            <div className="space-y-2">
+            {Number(data?.totalProducts || 0) === 0 ? (
+              <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] text-center text-xs text-[var(--text-secondary)]">
+                No products or warehouse stock recorded yet. Add your first product in Inventory.
+              </div>
+            ) : (
               <div className="p-3 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
                 <div>
-                  <p className="font-bold text-[var(--ink)]">Central Godown (Madurai)</p>
-                  <p className="text-[10px] text-[var(--text-secondary)]">65% capacity • Bulk Cereals &amp; Oils</p>
+                  <p className="font-bold text-[var(--ink)]">Active Catalog Valuation</p>
+                  <p className="text-[10px] text-[var(--text-secondary)]">{Number(data?.totalProducts || 0)} catalog items • {Number(data?.lowStockProducts || 0)} low-stock alerts</p>
                 </div>
-                <span className="font-mono font-bold text-[var(--ink)]">₹4.06 L</span>
+                <span className="font-mono font-bold text-[var(--ink)]">{formatCurrencyINR(data?.inventoryValuation ?? 0)}</span>
               </div>
-              <div className="p-3 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
-                <div>
-                  <p className="font-bold text-[var(--ink)]">Store Front Display Godown</p>
-                  <p className="text-[10px] text-[var(--text-secondary)]">35% capacity • Packaged Fast Moving</p>
-                </div>
-                <span className="font-mono font-bold text-[var(--ink)]">₹2.19 L</span>
-              </div>
-            </div>
+            )}
           </div>
 
           <LiquidButton variant="secondary"
