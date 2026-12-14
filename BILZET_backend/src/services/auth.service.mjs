@@ -1256,6 +1256,9 @@ export const clerkSync = async ({ clerkId, email, emailVerified = false, name, a
       meta: err?.meta,
     });
     if (err instanceof ApiError) throw err;
+    if (err?.statusCode === 503) {
+      throw new ApiError(503, err.message || 'Database connection is unavailable');
+    }
     throw ApiError.internal('Unable to synchronize authenticated session with database.');
   }
 };

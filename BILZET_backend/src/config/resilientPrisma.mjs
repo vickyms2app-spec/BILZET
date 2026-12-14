@@ -16,7 +16,9 @@ try {
 
 let isDbAvailable = false;
 let lastDbCheck = 0;
-const DB_CHECK_INTERVAL = 30000;
+let inFlightCheck = null;
+const getDbCheckInterval = () => (process.env.NODE_ENV === 'test' ? 30000 : 2000);
+const DB_PROBE_TIMEOUT_MS = 12000;
 
 // Non-blocking probe to test if PostgreSQL is listening
 export async function checkDbConnection() {
@@ -24,23 +26,34 @@ export async function checkDbConnection() {
     isDbAvailable = false;
     return false;
   }
+  if (inFlightCheck) {
+    return inFlightCheck;
+  }
   const now = Date.now();
-  if (now - lastDbCheck < DB_CHECK_INTERVAL && !isDbAvailable) {
+  if (now - lastDbCheck < getDbCheckInterval() && !isDbAvailable) {
     return false;
   }
   lastDbCheck = now;
-  try {
-    const probePromise = rawPrisma.$queryRaw`SELECT 1`;
-    const timeoutPromise = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error('DB probe timeout')), 5000)
-    );
-    await Promise.race([probePromise, timeoutPromise]);
-    isDbAvailable = true;
-    return true;
-  } catch (err) {
-    isDbAvailable = false;
-    return false;
-  }
+  inFlightCheck = (async () => {
+    try {
+      const probePromise = rawPrisma.$queryRaw`SELECT 1`;
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('DB probe timeout')), DB_PROBE_TIMEOUT_MS)
+      );
+      await Promise.race([probePromise, timeoutPromise]);
+      isDbAvailable = true;
+      return true;
+    } catch (err) {
+      isDbAvailable = false;
+      if (process.env.NODE_ENV !== 'test') {
+        console.warn('[ResilientPrisma] DB probe failed:', err?.message || err);
+      }
+      return false;
+    } finally {
+      inFlightCheck = null;
+    }
+  })();
+  return inFlightCheck;
 }
 
 checkDbConnection().catch(() => {});
