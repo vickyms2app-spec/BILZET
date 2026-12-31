@@ -525,6 +525,16 @@ export default function Layout({ children }) {
       } else if ((e.ctrlKey || e.metaKey) && e.key === "/") {
         e.preventDefault();
         setShowShortcutsModal((prev) => !prev);
+      } else if (e.key === "F2" && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        e.preventDefault();
+        setMobileDrawer(false);
+        setSearchOpen(false);
+        setQuickCreateOpen(false);
+        setHelpOpen(false);
+        setUserDropdown(false);
+        if (!isSuperAdminUser(user) && location.pathname !== "/billing") {
+          nav("/billing");
+        }
       } else if (
         e.key === "?" &&
         !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)
@@ -535,7 +545,7 @@ export default function Layout({ children }) {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [nav, location.pathname, user]);
 
   useEffect(() => {
     const handleOutsideClick = (e) => {
