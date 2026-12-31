@@ -160,7 +160,6 @@ export class QuotationService {
       orderBy: { createdAt: 'desc' },
       include: {
         customer: true,
-        items: true,
       },
     });
 
@@ -192,7 +191,6 @@ export class QuotationService {
       where: { id },
       include: {
         customer: true,
-        items: true,
       },
     });
 
@@ -314,7 +312,6 @@ export class QuotationService {
       },
       include: {
         customer: true,
-        items: true,
       },
     });
 
@@ -342,7 +339,6 @@ export class QuotationService {
   async updateQuotation(id, data, user) {
     const existing = await prisma.quotation.findUnique({
       where: { id },
-      include: { items: true },
     });
 
     assertQuotationOwnership(existing, user);
@@ -425,7 +421,7 @@ export class QuotationService {
     const updated = await prisma.quotation.update({
       where: { id },
       data: updateData,
-      include: { customer: true, items: true },
+      include: { customer: true },
     });
 
     return mapQuotation(updated);
@@ -447,7 +443,7 @@ export class QuotationService {
     const updated = await prisma.quotation.update({
       where: { id },
       data: { status: norm },
-      include: { customer: true, items: true },
+      include: { customer: true },
     });
 
     try {
@@ -471,7 +467,7 @@ export class QuotationService {
   async convertToInvoice(id, payload = {}, user, { req } = {}) {
     const quotation = await prisma.quotation.findUnique({
       where: { id },
-      include: { customer: true, items: true },
+      include: { customer: true },
     });
 
     assertQuotationOwnership(quotation, user);
@@ -537,7 +533,7 @@ export class QuotationService {
         convertedToInvoice: true,
         convertedAt: new Date(),
       },
-      include: { customer: true, items: true },
+      include: { customer: true },
     });
 
     try {

@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { authMiddleware } from '../middleware/auth.middleware.mjs';
-import { requirePremiumPlan } from '../middleware/plan.middleware.mjs';
-import { requireAnyPermission } from '../middleware/permission.middleware.mjs';
+import { superAdminMiddleware } from '../middleware/superAdmin.middleware.mjs';
 import * as caConnectController from '../controllers/caConnect.controller.mjs';
 import caPortalController from '../controllers/caPortal.controller.mjs';
 
@@ -10,10 +9,10 @@ const router = Router();
 // All routes require user authentication
 router.use(authMiddleware);
 
-// Status check (returns whether user has unlocked status or locked status with current plan info)
-router.get('/status', caConnectController.getStatus);
+// Status check (Super Admin only for CA Connect management)
+router.get('/status', superAdminMiddleware, caConnectController.getStatus);
 
-// CA Connect & Invoice History Synchronization Endpoints
+// CA Connect & Invoice History Synchronization Endpoints (CA Portal & discrepancy resolution)
 router.get('/stores', caPortalController.getAuthorizedStores);
 router.get('/invoices', caPortalController.getInvoices);
 router.get('/invoices/:id/audit-trail', caPortalController.getInvoiceAuditTrail);
@@ -44,13 +43,13 @@ router.patch('/discrepancies/:id/reject', caPortalController.rejectInvoiceCorrec
 router.get('/documents', caPortalController.getDocuments);
 router.get('/period-closings', caPortalController.getPeriodClosings);
 
-// Operational CA invitation endpoints guarded by requirePremiumPlan for store merchants
-router.use(requirePremiumPlan);
+// CA Connect management endpoints — strictly Super Admin only
+router.use(superAdminMiddleware);
 
-router.get('/', requireAnyPermission('staff.view', 'team.view', 'gst.view', 'reports.view'), caConnectController.getConnectedAccountants);
-router.get('/accountants', requireAnyPermission('staff.view', 'team.view', 'gst.view', 'reports.view'), caConnectController.getConnectedAccountants);
-router.post('/invite', requireAnyPermission('staff.create', 'team.manage', 'team.create'), caConnectController.inviteAccountant);
-router.delete('/:id', requireAnyPermission('staff.delete', 'team.manage', 'team.delete'), caConnectController.revokeAccountant);
-router.delete('/invite/:id', requireAnyPermission('staff.delete', 'team.manage', 'team.delete'), caConnectController.revokeAccountant);
+router.get('/', caConnectController.getConnectedAccountants);
+router.get('/accountants', caConnectController.getConnectedAccountants);
+router.post('/invite', caConnectController.inviteAccountant);
+router.delete('/:id', caConnectController.revokeAccountant);
+router.delete('/invite/:id', caConnectController.revokeAccountant);
 
 export default router;

@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, Fragment, useCallback, useMemo } from "react";
+import { useState, useEffect, Fragment, useCallback, useMemo } from "react";
 import UpiPaymentModal from "../components/payment/UpiPaymentModal";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import {
@@ -26,13 +26,17 @@ import LiquidButton from "../components/ui/LiquidButton";
 import Button, { CompactIconButton } from "../components/common/Button";
 import { subscriptionApi } from "../api";
 import { useAuth } from "../store/auth";
+import { isSuperAdminUser } from "../utils/security";
+import SuperAdminSubscriptionDashboard from "./superAdmin/SuperAdminSubscriptionDashboard";
 
 export default function Plans() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const targetTier = (searchParams.get("tier") || "").toUpperCase();
+  const viewMode = (searchParams.get("view") || "").toLowerCase();
   const redirectUrl = searchParams.get("redirect") || "";
   const authUser = useAuth((s) => s.user);
+  const isSuperAdmin = isSuperAdminUser(authUser);
   const updateSubscription = useAuth((s) => s.updateSubscription);
   const refreshUser = useAuth((s) => s.refreshUser);
   const refreshSubscription = useAuth((s) => s.refreshSubscription);
@@ -835,6 +839,23 @@ export default function Plans() {
     },
   ];
 
+  useEffect(() => {
+    if (isSuperAdmin) return;
+    if (viewMode === "compare") {
+      document.getElementById("plan-comparison")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (viewMode === "upgrade") {
+      document.getElementById("available-plans")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [viewMode, isSuperAdmin]);
+
+  if (isSuperAdmin) {
+    return (
+      <div className="max-w-7xl mx-auto pb-16 fade-up font-sans">
+        <SuperAdminSubscriptionDashboard />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-8 max-w-7xl mx-auto pb-16 fade-up font-sans">
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -880,7 +901,7 @@ export default function Plans() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           2. THREE PRICING TIERS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="space-y-4">
+      <div id="available-plans" className="space-y-4">
         <div className="text-center sm:text-left">
           <h2 className="text-xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
             Subscription Plans &amp; Feature Access
@@ -1007,7 +1028,7 @@ export default function Plans() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           4. FULL FEATURE COMPARISON MATRIX TABLE
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden space-y-0">
+      <div id="plan-comparison" className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden space-y-0">
         <div className="p-6 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="text-base font-bold text-[var(--text-heading)] tracking-tight font-heading">

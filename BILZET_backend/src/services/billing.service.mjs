@@ -1066,7 +1066,6 @@ export const getSaleById = async (saleId, user = null) => {
       items: true,
       payments: true,
       returns: { include: { items: true } },
-      auditLogs: { include: { user: { select: { id: true, name: true, email: true, role: true } } } },
       createdBy: { select: { id: true, name: true, email: true, businessId: true } },
     },
   });
@@ -1083,7 +1082,17 @@ export const getSaleById = async (saleId, user = null) => {
     }
   }
 
-  return mapSale(sale);
+  const auditLogs = await prisma.auditLog
+    .findMany({
+      where: { entityId: saleId },
+      orderBy: { createdAt: 'desc' },
+      include: {
+        user: { select: { id: true, name: true, email: true, role: true } },
+      },
+    })
+    .catch(() => []);
+
+  return mapSale({ ...sale, auditLogs });
 };
 
 export const getSaleAuditTrail = async (saleId, user = null) => {

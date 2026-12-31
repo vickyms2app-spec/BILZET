@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { authMiddleware } from '../middleware/auth.middleware.mjs';
+import { superAdminMiddleware } from '../middleware/superAdmin.middleware.mjs';
 import * as caInvitationController from '../controllers/caInvitation.controller.mjs';
 
 const router = Router();
@@ -14,7 +15,9 @@ router.use(authMiddleware);
 // Acceptance endpoint (Authenticated CA)
 router.post('/accept', caInvitationController.acceptInvitation);
 
-// Admin invitation management endpoints
+// CA Connect invitation management endpoints — strictly Super Admin only
+router.use(superAdminMiddleware);
+
 router.post('/', caInvitationController.createInvitation);
 router.get('/', caInvitationController.getInvitations);
 router.get('/connected', caInvitationController.getConnectedCas);

@@ -93,8 +93,14 @@ const SUPER_ADMIN_NAV_SECTIONS = [
     items: [
       { label: "User Management", path: "/admin/users", icon: Users },
       { label: "Business Management", path: "/admin/businesses", icon: Building2 },
-      { label: "Dealer Management", path: "/admin/dealers", icon: Briefcase },
-      { label: "CA Management", path: "/admin/cas", icon: ShieldCheck },
+    ],
+  },
+  {
+    title: "TEAM & MANAGEMENT",
+    key: "sa_team_management",
+    items: [
+      { label: "Dealer Connect", path: "/admin/dealers", icon: Briefcase },
+      { label: "CA Connect", path: "/admin/cas", icon: ShieldCheck },
     ],
   },
   {
@@ -107,10 +113,16 @@ const SUPER_ADMIN_NAV_SECTIONS = [
     ],
   },
   {
+    title: "SUBSCRIPTION & PLANS",
+    key: "sa_subscriptions",
+    items: [
+      { label: "Subscription Management", path: "/admin/subscriptions", icon: CreditCard },
+    ],
+  },
+  {
     title: "FINANCE",
     key: "sa_finance",
     items: [
-      { label: "Subscription Management", path: "/admin/subscriptions", icon: CreditCard },
       { label: "Payment Management", path: "/admin/payments", icon: Receipt },
       { label: "Commission Management", path: "/admin/commissions", icon: DollarSign },
       { label: "Payout Management", path: "/admin/payouts", icon: Wallet },
@@ -175,17 +187,17 @@ const navSections = [
     key: "overview",
     items: [
       { label: "Dashboard", path: "/dashboard", icon: LayoutGrid },
+      { label: "Reports & Analytics", path: "/reports", icon: BarChart3 },
     ],
   },
   {
     title: "SALES",
     key: "sales",
     items: [
-      { label: "Reports & Analytics", path: "/reports", icon: BarChart3 },
+      { label: "New Bill", path: "/billing", icon: Plus },
       { label: "Customers", path: "/customers", icon: Users },
       { label: "Quotations", path: "/quotations", icon: ClipboardList },
       { label: "Invoices", path: "/invoices", icon: FileText, highlight: true },
-      { label: "Payment Collection", path: "/sales/payments-in", icon: DollarSign },
       { label: "Credit Notes & Returns", path: "/sales/returns", icon: RotateCcw },
     ],
   },
@@ -195,8 +207,6 @@ const navSections = [
     items: [
       { label: "Purchase Invoices", path: "/purchases", icon: ShoppingBag },
       { label: "Purchase Orders", path: "/purchases/orders", icon: ClipboardList },
-      { label: "Suppliers", path: "/suppliers", icon: Truck },
-      { label: "Debit Notes", path: "/purchases/debit-notes", icon: Receipt },
     ],
   },
   {
@@ -205,8 +215,6 @@ const navSections = [
     items: [
       { label: "Products & Services", path: "/products", icon: Package },
       { label: "Stock Management", path: "/inventory", icon: Boxes },
-      { label: "Warehouse / Godown", path: "/warehouses", icon: Warehouse },
-      { label: "Stock Movements", path: "/stock-transfers", icon: ArrowRightLeft },
     ],
   },
   {
@@ -214,6 +222,16 @@ const navSections = [
     key: "finance",
     items: [
       { label: "Expenses", path: "/expenses", icon: Wallet },
+      { label: "Payment Collection", path: "/sales/payments-in", icon: DollarSign },
+    ],
+  },
+  {
+    title: "SUBSCRIPTION & PLANS",
+    key: "subscription_plans",
+    items: [
+      { label: "Available Subscription Plans", path: "/subscription", icon: CreditCard },
+      { label: "Plan Comparison", path: "/subscription?view=compare", icon: Scale },
+      { label: "Upgrade / Subscribe", path: "/subscription?view=upgrade", icon: Sparkles },
     ],
   },
   {
@@ -224,23 +242,20 @@ const navSections = [
     ],
   },
   {
-    title: "ECOSYSTEM & CONNECT",
-    key: "ca_connect",
-    items: [
-      { label: "Business Ecosystem", path: "/ecosystem", icon: Building2 },
-      { label: "CA Collaboration", path: "/ca-connect", icon: Briefcase },
-      { label: "Dealer Connect", path: "/dealer-connect", icon: Briefcase },
-    ],
-  },
-  {
     title: "BUSINESS MANAGEMENT",
     key: "management",
     items: [
-      { label: "Staff Management", path: "/staff", icon: UserCheck },
-      { label: "Attendance", path: "/staff/attendance", icon: CalendarCheck2 },
-      { label: "Payroll", path: "/staff/payroll", icon: DollarSign },
       { label: "Online Orders", path: "/online-orders", icon: OnlineIcon },
       { label: "SMS Marketing", path: "/sms-marketing", icon: MessageSquare },
+    ],
+  },
+  {
+    title: "TEAM & MANAGEMENT",
+    key: "team_management",
+    superAdminOnly: true,
+    items: [
+      { label: "Dealer Connect", path: "/dealer-connect", icon: Briefcase },
+      { label: "CA Connect", path: "/ca-connect", icon: ShieldCheck },
     ],
   },
   {
@@ -249,7 +264,6 @@ const navSections = [
     items: [
       { label: "Business Settings", path: "/settings", icon: Settings },
       { label: "Team & Permissions", path: "/team", icon: Shield },
-      { label: "Subscription & Plans", path: "/subscription", icon: CreditCard },
       { label: "Audit & Security Logs", path: "/audit-logs", icon: History },
     ],
   },
@@ -684,8 +698,9 @@ export default function Layout({ children }) {
       "/sms-marketing": ["sms.view"],
       "/settings": ["settings.view"],
       "/subscription": ["subscription.manage"],
+      "/subscription?view=compare": ["subscription.manage"],
+      "/subscription?view=upgrade": ["subscription.manage"],
       "/gst": ["gst.view"],
-      "/ca-connect": ["gst.view"],
       "/ca-portal": ["gst.view"],
       "/audit-logs": ["audit_logs.view"],
     };
@@ -699,15 +714,16 @@ export default function Layout({ children }) {
     }
 
     const planRequiredMap = {
-      "/ca-connect": "PREMIUM",
       "/online-orders": "PRO",
       "/sms-marketing": "PRO",
       "/gst": "PRO",
     };
 
     return navSections
+      .filter((sec) => !sec.superAdminOnly || isSuperAdminPlatform)
       .map((sec) => {
         let items = sec.items.filter((item) => {
+          if (sec.superAdminOnly && !isSuperAdminPlatform) return false;
           // Check plan entitlements first
           const requiredPlan = planRequiredMap[item.path];
           if (requiredPlan && !isSuperAdmin) {
@@ -985,15 +1001,18 @@ export default function Layout({ children }) {
                     <div className="space-y-0.5">
                       {section.items.map((item) => {
                         const Icon = item.icon;
-                        const isActive =
-                          location.pathname === item.path ||
-                          (item.path === "/ca-portal/dashboard" && location.pathname === "/ca-portal") ||
-                          (item.path === "/ca-portal/sales" && (location.pathname === "/ca-portal/invoices" || location.pathname === "/ca-portal/sales")) ||
-                          (item.path === "/ca-portal/reports" && (location.pathname === "/ca-portal/workpapers" || location.pathname === "/ca-portal/reports")) ||
-                          (item.path === "/staff/attendance" && location.pathname === "/attendance") ||
-                          (item.path !== "/" &&
-                            !["/staff", "/staff/attendance", "/staff/payroll", "/ca-portal"].includes(item.path) &&
-                            location.pathname.startsWith(`${item.path}/`));
+                        const isActive = item.path.includes("?")
+                          ? `${location.pathname}${location.search}` === item.path
+                          : item.path === "/subscription"
+                          ? (location.pathname === "/subscription" && !location.search) || location.pathname === "/plans"
+                          : location.pathname === item.path ||
+                            (item.path === "/ca-portal/dashboard" && location.pathname === "/ca-portal") ||
+                            (item.path === "/ca-portal/sales" && (location.pathname === "/ca-portal/invoices" || location.pathname === "/ca-portal/sales")) ||
+                            (item.path === "/ca-portal/reports" && (location.pathname === "/ca-portal/workpapers" || location.pathname === "/ca-portal/reports")) ||
+                            (item.path === "/staff/attendance" && location.pathname === "/attendance") ||
+                            (item.path !== "/" &&
+                              !["/staff", "/staff/attendance", "/staff/payroll", "/ca-portal"].includes(item.path) &&
+                              location.pathname.startsWith(`${item.path}/`));
 
                         return (
                           <NavLink
@@ -1205,9 +1224,12 @@ export default function Layout({ children }) {
                     </button>
                     {isSectionExpanded && section.items.map((item) => {
                       const Icon = item.icon;
-                      const isActive =
-                        location.pathname === item.path ||
-                        (item.path === "/staff/attendance" && location.pathname === "/attendance");
+                      const isActive = item.path.includes("?")
+                        ? `${location.pathname}${location.search}` === item.path
+                        : item.path === "/subscription"
+                        ? (location.pathname === "/subscription" && !location.search) || location.pathname === "/plans"
+                        : location.pathname === item.path ||
+                          (item.path === "/staff/attendance" && location.pathname === "/attendance");
 
                       return (
                         <NavLink

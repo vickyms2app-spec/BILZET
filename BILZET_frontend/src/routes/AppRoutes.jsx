@@ -522,11 +522,11 @@ export default function AppRoutes() {
       <Route
         path="/dealer-connect"
         element={
-          <AuthenticatedOnly>
-            <Layout>
+          <Protected roles={["SUPER_ADMIN"]}>
+            <SuperAdminRoute>
               <DealerConnect />
-            </Layout>
-          </AuthenticatedOnly>
+            </SuperAdminRoute>
+          </Protected>
         }
       />
       <Route
@@ -601,8 +601,10 @@ export default function AppRoutes() {
       <Route
         path="/ca-connect"
         element={
-          <Protected roles={["ADMIN", "SUPER_ADMIN", "OWNER", "MANAGER"]} minPlan="PREMIUM" featureKey="ca_connect">
-            <CaConnect />
+          <Protected roles={["SUPER_ADMIN"]}>
+            <SuperAdminRoute>
+              <CaConnect />
+            </SuperAdminRoute>
           </Protected>
         }
       />

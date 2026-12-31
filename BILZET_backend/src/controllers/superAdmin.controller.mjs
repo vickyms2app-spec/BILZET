@@ -292,18 +292,167 @@ export const resetUserPassword = async (req, res, next) => {
 
 export const getSubscriptions = async (req, res, next) => {
   try {
-    const subscriptions = await prisma.subscription.findMany({
-      orderBy: { createdAt: 'desc' },
-      include: {
-        user: {
-          select: { id: true, name: true, email: true, phone: true, role: true },
+    const now = new Date();
+    const [subscriptions, businesses] = await Promise.all([
+      prisma.subscription.findMany({
+        orderBy: { createdAt: 'desc' },
+        include: {
+          user: {
+            select: { id: true, name: true, email: true, phone: true, role: true },
+          },
         },
-      },
+      }),
+      prisma.business.findMany({
+        orderBy: { createdAt: 'desc' },
+        select: {
+          id: true,
+          ownerId: true,
+          name: true,
+          email: true,
+          createdAt: true,
+          owner: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              phone: true,
+              subscriptions: {
+                orderBy: { createdAt: 'desc' },
+              },
+            },
+          },
+          subscriptionOrders: {
+            orderBy: { createdAt: 'desc' },
+          },
+        },
+      }),
+    ]);
+
+    const subsByUserId = new Map();
+    for (const s of subscriptions) {
+      if (!s?.userId) continue;
+      const list = subsByUserId.get(s.userId) || [];
+      list.push(s);
+      subsByUserId.set(s.userId, list);
+    }
+
+    const businessSubscriptions = businesses.map((b) => {
+      const ownerSubs =
+        Array.isArray(b.owner?.subscriptions) && b.owner.subscriptions.length > 0
+          ? b.owner.subscriptions
+          : subsByUserId.get(b.owner?.id || b.ownerId) || [];
+      const orders = Array.isArray(b.subscriptionOrders) ? b.subscriptionOrders : [];
+      const latestSub = ownerSubs[0] || null;
+      const latestPaidOrder = orders.find((o) => o.status === 'PAID') || orders[0] || null;
+
+      const rawTier = latestSub?.planTier || latestPaidOrder?.planTier || 'FREE';
+      const planTier = String(rawTier).toUpperCase();
+      const planName =
+        latestSub?.planName ||
+        (planTier === 'PREMIUM'
+          ? 'Premium Suite'
+          : planTier === 'PRO'
+          ? 'Pro Business'
+          : planTier === 'ENTERPRISE'
+          ? 'Enterprise Business'
+          : planTier === 'TRIAL'
+          ? 'Trial Plan'
+          : 'Free Starter');
+
+      const amount = Number(latestSub?.amount ?? latestPaidOrder?.amount ?? 0);
+      const startDate = latestSub?.startDate || latestSub?.createdAt || latestPaidOrder?.createdAt || null;
+      const expiresAt = latestSub?.expiresAt || latestSub?.endDate || null;
+
+      let status = latestSub?.status
+        ? String(latestSub.status).toUpperCase()
+        : latestPaidOrder?.status === 'PAID'
+        ? 'ACTIVE'
+        : 'NOT_SUBSCRIBED';
+
+      if (status === 'ACTIVE' && expiresAt && new Date(expiresAt) < now) {
+        status = 'EXPIRED';
+      }
+
+      const paymentStatus = latestSub?.paymentStatus
+        ? String(latestSub.paymentStatus).toUpperCase()
+        : latestPaidOrder?.status
+        ? String(latestPaidOrder.status).toUpperCase()
+        : amount > 0
+        ? 'PAID'
+        : 'FREE';
+
+      const history = [
+        ...ownerSubs.map((s) => ({
+          id: s.id,
+          type: 'SUBSCRIPTION',
+          planTier: s.planTier,
+          planName: s.planName,
+          amount: Number(s.amount || 0),
+          status:
+            s.status === 'ACTIVE' && (s.expiresAt || s.endDate) && new Date(s.expiresAt || s.endDate) < now
+              ? 'EXPIRED'
+              : s.status,
+          paymentStatus: s.paymentStatus || (Number(s.amount || 0) > 0 ? 'PAID' : 'FREE'),
+          paymentMethod: s.paymentMethod || null,
+          paymentReference: s.paymentReference || null,
+          startDate: s.startDate || s.createdAt,
+          expiresAt: s.expiresAt || s.endDate || null,
+          createdAt: s.createdAt,
+        })),
+        ...orders.map((o) => ({
+          id: o.id,
+          type: 'ORDER',
+          orderId: o.orderId,
+          paymentId: o.paymentId,
+          planTier: o.planTier,
+          planName: `${o.planTier} Order`,
+          amount: Number(o.amount || 0),
+          status: o.status,
+          paymentStatus: o.status,
+          paymentMethod: 'RAZORPAY',
+          paymentReference: o.paymentId || o.orderId,
+          startDate: o.createdAt,
+          expiresAt: null,
+          createdAt: o.createdAt,
+        })),
+      ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      return {
+        id: latestSub?.id || b.id,
+        subscriptionId: latestSub?.id || null,
+        businessId: b.id,
+        businessName: b.name || 'Unnamed Business',
+        registeredEmail: b.email || b.owner?.email || 'N/A',
+        ownerName: b.owner?.name || 'N/A',
+        ownerPhone: b.owner?.phone || null,
+        planTier,
+        planName,
+        billingCycle: latestSub?.billingCycle || 'ANNUAL',
+        amount,
+        startDate,
+        expiresAt,
+        status,
+        paymentStatus,
+        hasSubscribed: Boolean(latestSub || latestPaidOrder?.status === 'PAID'),
+        history,
+      };
     });
+
+    const stats = {
+      totalRegisteredBusinesses: businessSubscriptions.length,
+      totalSubscribedBusinesses: businessSubscriptions.filter((b) => b.hasSubscribed).length,
+      activeSubscriptions: businessSubscriptions.filter((b) => b.status === 'ACTIVE').length,
+      expiredSubscriptions: businessSubscriptions.filter((b) => b.status === 'EXPIRED').length,
+      trialSubscriptions: businessSubscriptions.filter(
+        (b) => b.status === 'TRIAL' || b.planTier === 'TRIAL'
+      ).length,
+    };
 
     res.json({
       success: true,
       data: {
+        stats,
+        businesses: businessSubscriptions,
         subscriptions: subscriptions.map((s) => ({
           ...s,
           _id: s.id,

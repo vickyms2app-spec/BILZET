@@ -34,6 +34,7 @@ import { superAdminApi, supportApi, notificationApi } from "../../api";
 import { apiError } from "../../api/http";
 import Admin from "../Admin";
 import SuperAdminSettings from "./SuperAdminSettings";
+import SuperAdminSubscriptionDashboard from "./SuperAdminSubscriptionDashboard";
 
 const STATUS_CLASS = {
   APPROVED: "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]",
@@ -689,31 +690,8 @@ export default function SuperAdminWorkspace() {
       )}
 
       {/* ─── SUBSCRIPTIONS ─── */}
-      {!loading && activeModule === "subscriptions" && (
-        <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-4 overflow-x-auto">
-          <table className="w-full text-xs text-left">
-            <thead>
-              <tr className="border-b border-[var(--border)] text-[var(--text-secondary)]">
-                <th className="py-2 pr-3">User / Account</th>
-                <th className="py-2 pr-3">Plan</th>
-                <th className="py-2 pr-3">Amount</th>
-                <th className="py-2 pr-3">Status</th>
-                <th className="py-2 pr-3">Expires</th>
-              </tr>
-            </thead>
-            <tbody>
-              {subscriptions.map((s) => (
-                <tr key={s.id} className="border-b border-[var(--border)]/60">
-                  <td className="py-2 pr-3">{s.user?.name || "N/A"} · <span className="text-[var(--text-secondary)]">{s.user?.email}</span></td>
-                  <td className="py-2 pr-3 font-bold">{s.planTier}</td>
-                  <td className="py-2 pr-3">₹{Number(s.amount || 0).toLocaleString("en-IN")}</td>
-                  <td className="py-2 pr-3"><StatusBadge status={s.status} /></td>
-                  <td className="py-2 pr-3">{s.expiresAt ? new Date(s.expiresAt).toLocaleDateString() : "N/A"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {activeModule === "subscriptions" && (
+        <SuperAdminSubscriptionDashboard />
       )}
 
       {/* ─── PAYMENTS ─── */}

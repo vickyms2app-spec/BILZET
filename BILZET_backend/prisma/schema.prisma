@@ -111,6 +111,7 @@ model Business {
   dealerRelationships DealerBusinessRelationship[]
   billCreditBalance  BillCreditBalance?
   billCreditLedgers  BillCreditLedger[]
+  quotations         Quotation[]
 
   @@index([ownerId])
   @@map("businesses")
@@ -356,6 +357,7 @@ model Customer {
 
   sales       Sale[]
   payments    Payment[]
+  quotations  Quotation[]
 
   @@unique([businessId, phone])
   @@index([businessId])
@@ -1654,6 +1656,41 @@ model BillCreditLedger {
   @@index([userId])
   @@index([referenceId])
   @@map("bill_credit_ledgers")
+}
+
+model Quotation {
+  id                   String    @id @default(uuid())
+  quotationNumber      String    @map("quotation_number")
+  businessId           String    @map("business_id")
+  business             Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customerId           String?   @map("customer_id")
+  customer             Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName         String?   @map("customer_name")
+  customerPhone        String?   @map("customer_phone")
+  customerGstin        String?   @map("customer_gstin")
+  customerAddress      String?   @map("customer_address")
+  status               String    @default("DRAFT")
+  quotationDate        DateTime  @default(now()) @map("quotation_date")
+  expiryDate           DateTime? @map("expiry_date")
+  subtotal             Decimal   @default(0.00) @db.Decimal(12, 2)
+  discountTotal        Decimal   @default(0.00) @db.Decimal(12, 2) @map("discount_total")
+  taxTotal             Decimal   @default(0.00) @db.Decimal(12, 2) @map("tax_total")
+  grandTotal           Decimal   @default(0.00) @db.Decimal(12, 2) @map("grand_total")
+  notes                String?
+  terms                String?
+  createdById          String?   @map("created_by_id")
+  convertedToInvoiceId String?   @map("converted_to_invoice_id")
+  invoiceNumber        String?   @map("invoice_number")
+  items                Json?
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+
+  @@unique([businessId, quotationNumber])
+  @@index([businessId])
+  @@index([customerId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("quotations")
 }
 
 
