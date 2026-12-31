@@ -850,21 +850,21 @@ export default function Plans() {
 
   if (isSuperAdmin) {
     return (
-      <div className="max-w-7xl mx-auto pb-16 fade-up font-sans">
+      <div className="w-full pb-6 fade-up font-sans">
         <SuperAdminSubscriptionDashboard />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto pb-16 fade-up font-sans">
+    <div className="w-full space-y-4 pb-6 fade-up font-sans">
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           1. TOP CURRENT STATUS CARD
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2.5 mb-1">
-            <h2 className="text-xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
+            <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
               Active Plan: {subData.currentPlan}
             </h2>
             <span

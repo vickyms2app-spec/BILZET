@@ -52,6 +52,11 @@ export function generateReportsPdf({
   dateRange = {},
   selectedPreset = "THIS_MONTH",
   searchInvoiceQuery = "",
+  category = null,
+  subReport = null,
+  categoryKpis = [],
+  tableColumns = null,
+  tableRows = [],
   metrics = {},
   paymentMethodData = [],
   topProducts = [],
@@ -132,16 +137,24 @@ export function generateReportsPdf({
     doc.text(contactParts.join("  |  "), storeBlockX, cursorY + 12.8, { maxWidth: 78 });
   }
 
-  // 3. Right Section: EXECUTIVE ANALYTICS REPORT (Right edge aligned)
+  // 3. Right Section: Report-Specific Title (Right edge aligned)
+  const reportTitle = category?.name
+    ? `${category.name.toUpperCase()}${subReport?.name ? ` — ${subReport.name.toUpperCase()}` : ""}`
+    : "EXECUTIVE ANALYTICS REPORT";
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
+  doc.setFontSize(9.5);
   doc.setTextColor(...primaryNavy);
-  doc.text("EXECUTIVE ANALYTICS REPORT", rightMarginX, cursorY + 4.2, { align: "right" });
+  doc.text(reportTitle, rightMarginX, cursorY + 4.2, { align: "right", maxWidth: 85 });
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7.5);
   doc.setTextColor(...textMuted);
-  doc.text("Official Financial Ledger Audit", rightMarginX, cursorY + 8.8, { align: "right" });
+  doc.text(
+    subReport?.desc || "Official Business Report",
+    rightMarginX,
+    cursorY + 8.8,
+    { align: "right", maxWidth: 85 }
+  );
   doc.text(
     `Generated: ${new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}`,
     rightMarginX,
@@ -180,37 +193,55 @@ export function generateReportsPdf({
   cursorY += 13.5;
 
   // ════════════════════════════════════════════════════════════════
-  // 2. EXECUTIVE FINANCIAL SUMMARY (2 x 4 KPI Grid)
+  // 2. REPORT SUMMARY KPIs (Category-specific when provided)
   // ════════════════════════════════════════════════════════════════
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
   doc.setTextColor(...primaryNavy);
-  doc.text("1. Executive Financial Summary", marginX, cursorY);
+  doc.text(
+    category?.name ? `1. ${category.name} Summary` : "1. Executive Financial Summary",
+    marginX,
+    cursorY
+  );
   cursorY += 3;
 
-  const totalRevenue = Number(metrics.totalRevenue || 0);
-  const totalInvoices = Number(metrics.totalInvoices || 0);
-  const calculatedNetProfit = Number(metrics.calculatedNetProfit || 0);
-  const grossMargin = Number(metrics.grossMargin || 0);
-  const averageOrderValue = Number(metrics.averageOrderValue || 0);
-  const totalTaxes = Number(metrics.totalTaxes || 0);
-  const totalCollected = Number(metrics.totalCollected || 0);
-  const totalPending = Number(metrics.totalPending || 0);
+  let kpiTableData;
+  if (Array.isArray(categoryKpis) && categoryKpis.length > 0) {
+    kpiTableData = [
+      categoryKpis.slice(0, 4).map((kpi) => ({
+        content: `${kpi.label}\n${String(kpi.value || "0").replace(/₹/g, "Rs. ")}`,
+        styles: { fontStyle: "bold", halign: "center" },
+      })),
+      categoryKpis.slice(0, 4).map((kpi) => ({
+        content: String(kpi.sub || "").replace(/₹/g, "Rs. "),
+        styles: { halign: "center", fontSize: 7.5, textColor: textMuted },
+      })),
+    ];
+  } else {
+    const totalRevenue = Number(metrics.totalRevenue || 0);
+    const totalInvoices = Number(metrics.totalInvoices || 0);
+    const calculatedNetProfit = Number(metrics.calculatedNetProfit || 0);
+    const grossMargin = Number(metrics.grossMargin || 0);
+    const averageOrderValue = Number(metrics.averageOrderValue || 0);
+    const totalTaxes = Number(metrics.totalTaxes || 0);
+    const totalCollected = Number(metrics.totalCollected || 0);
+    const totalPending = Number(metrics.totalPending || 0);
 
-  const kpiTableData = [
-    [
-      { content: "Gross Sales Revenue\n" + formatCurrency(totalRevenue), styles: { fontStyle: "bold", halign: "center" } },
-      { content: "Bills Generated\n" + `${totalInvoices} Invoices`, styles: { fontStyle: "bold", halign: "center" } },
-      { content: "Estimated Net Profit\n" + formatCurrency(calculatedNetProfit), styles: { fontStyle: "bold", halign: "center", textColor: [16, 120, 70] } },
-      { content: "Profit Margin\n" + `${grossMargin}% Margin`, styles: { fontStyle: "bold", halign: "center", textColor: [37, 99, 235] } },
-    ],
-    [
-      { content: `Average Bill Value: ${formatCurrency(averageOrderValue)}`, styles: { halign: "center", fontSize: 8 } },
-      { content: `Taxes / GST: ${formatCurrency(totalTaxes)}`, styles: { halign: "center", fontSize: 8 } },
-      { content: `Collected: ${formatCurrency(totalCollected)}`, styles: { halign: "center", fontSize: 8, textColor: [16, 120, 70] } },
-      { content: `Pending Dues: ${formatCurrency(totalPending)}`, styles: { halign: "center", fontSize: 8, textColor: [180, 83, 9] } },
-    ],
-  ];
+    kpiTableData = [
+      [
+        { content: "Gross Sales Revenue\n" + formatCurrency(totalRevenue), styles: { fontStyle: "bold", halign: "center" } },
+        { content: "Bills Generated\n" + `${totalInvoices} Invoices`, styles: { fontStyle: "bold", halign: "center" } },
+        { content: "Estimated Net Profit\n" + formatCurrency(calculatedNetProfit), styles: { fontStyle: "bold", halign: "center", textColor: [16, 120, 70] } },
+        { content: "Profit Margin\n" + `${grossMargin}% Margin`, styles: { fontStyle: "bold", halign: "center", textColor: [37, 99, 235] } },
+      ],
+      [
+        { content: `Average Bill Value: ${formatCurrency(averageOrderValue)}`, styles: { halign: "center", fontSize: 8 } },
+        { content: `Taxes / GST: ${formatCurrency(totalTaxes)}`, styles: { halign: "center", fontSize: 8 } },
+        { content: `Collected: ${formatCurrency(totalCollected)}`, styles: { halign: "center", fontSize: 8, textColor: [16, 120, 70] } },
+        { content: `Pending Dues: ${formatCurrency(totalPending)}`, styles: { halign: "center", fontSize: 8, textColor: [180, 83, 9] } },
+      ],
+    ];
+  }
 
   autoTable(doc, {
     startY: cursorY,
@@ -232,170 +263,146 @@ export function generateReportsPdf({
   cursorY = doc.lastAutoTable.finalY + 8;
 
   // ════════════════════════════════════════════════════════════════
-  // 3. PAYMENT METHOD DISTRIBUTION TABLE
+  // 3. CATEGORY-SPECIFIC DETAILED REPORT TABLE OR SALES BREAKDOWN
   // ════════════════════════════════════════════════════════════════
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
-  doc.setTextColor(...primaryNavy);
-  doc.text("2. Payment Tender Collections", marginX, cursorY);
-  cursorY += 3;
+  if (category?.id) {
+    let sectionNum = 2;
 
-  const paymentRows = (paymentMethodData || []).map((pm) => [
-    pm.name || "Other",
-    `${pm.count || 0} bills`,
-    formatCurrency(pm.value || 0),
-    `${pm.percentage || 0}%`,
-  ]);
+    // For Sales Reports, include Payment Tender Collections & Top Products if present
+    if (category.id === "sales" && Array.isArray(paymentMethodData) && paymentMethodData.length > 0) {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.setTextColor(...primaryNavy);
+      doc.text(`${sectionNum++}. Payment Tender Collections`, marginX, cursorY);
+      cursorY += 3;
 
-  if (paymentRows.length === 0) {
-    paymentRows.push(["No payment distribution recorded for this period", "-", "-", "-"]);
+      autoTable(doc, {
+        startY: cursorY,
+        margin: { left: marginX, right: marginX },
+        head: [["Payment Mode", "Transactions Count", "Collected Amount", "Share of Sales"]],
+        body: paymentMethodData.map((pm) => [
+          pm.name || "Other",
+          `${pm.count || 0} bills`,
+          formatCurrency(pm.value || 0),
+          `${pm.percentage || 0}%`,
+        ]),
+        theme: "striped",
+        headStyles: { fillColor: primaryNavy, textColor: [255, 255, 255], fontStyle: "bold", fontSize: 8, cellPadding: 2.5 },
+        styles: { fontSize: 8, cellPadding: 2.2, textColor: textDark, lineColor: borderLight, lineWidth: 0.15 },
+      });
+      cursorY = doc.lastAutoTable.finalY + 8;
+    }
+
+    if (cursorY > pageHeight - 50) {
+      doc.addPage();
+      cursorY = 16;
+    }
+
+    const reportLabel = subReport?.name || category.name;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.setTextColor(...primaryNavy);
+    doc.text(`${sectionNum}. ${reportLabel} Details (${tableRows.length} Records)`, marginX, cursorY);
+    cursorY += 3;
+
+    const headCols = Array.isArray(tableColumns) && tableColumns.length === 6
+      ? tableColumns
+      : category.id === "inventory"
+      ? ["Product Name", "Category", "SKU Code", "Available Stock", "Status", "Valuation"]
+      : ["Reference / ID", "Date / Cycle", "Party / Details", "Method / Terms", "Status", "Total Amount"];
+
+    const bodyRows = (tableRows || []).map((r) => [
+      String(r.col1 ?? "-").replace(/₹/g, "Rs. "),
+      String(r.col2 ?? "-").replace(/₹/g, "Rs. "),
+      String(r.col3 ?? "-").replace(/₹/g, "Rs. "),
+      String(r.col4 ?? "-").replace(/₹/g, "Rs. "),
+      String(r.col5 ?? "-"),
+      formatCurrency(r.col7 || 0),
+    ]);
+
+    if (bodyRows.length === 0) {
+      bodyRows.push(["-", "No records found for this report and date range", "-", "-", "-", "-"]);
+    }
+
+    autoTable(doc, {
+      startY: cursorY,
+      margin: { left: marginX, right: marginX, bottom: 20 },
+      head: [headCols],
+      body: bodyRows,
+      theme: "striped",
+      showHead: "everyPage",
+      headStyles: { fillColor: primaryNavy, textColor: [255, 255, 255], fontStyle: "bold", fontSize: 7.5, cellPadding: 2.2 },
+      styles: { fontSize: 7.5, cellPadding: 2, textColor: textDark, lineColor: borderLight, lineWidth: 0.15, overflow: "linebreak" },
+      columnStyles: {
+        0: { fontStyle: "bold" },
+        5: { halign: "right", fontStyle: "bold" },
+      },
+    });
+  } else {
+    // Fallback generic layout if called without a category
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.setTextColor(...primaryNavy);
+    doc.text("2. Payment Tender Collections", marginX, cursorY);
+    cursorY += 3;
+
+    const paymentRows = (paymentMethodData || []).map((pm) => [
+      pm.name || "Other",
+      `${pm.count || 0} bills`,
+      formatCurrency(pm.value || 0),
+      `${pm.percentage || 0}%`,
+    ]);
+    if (paymentRows.length === 0) {
+      paymentRows.push(["No payment distribution recorded for this period", "-", "-", "-"]);
+    }
+
+    autoTable(doc, {
+      startY: cursorY,
+      margin: { left: marginX, right: marginX },
+      head: [["Payment Mode", "Transactions Count", "Collected Amount", "Share of Sales"]],
+      body: paymentRows,
+      theme: "striped",
+      headStyles: { fillColor: primaryNavy, textColor: [255, 255, 255], fontStyle: "bold", fontSize: 8, cellPadding: 2.5 },
+      styles: { fontSize: 8, cellPadding: 2.2, textColor: textDark, lineColor: borderLight, lineWidth: 0.15 },
+    });
+    cursorY = doc.lastAutoTable.finalY + 8;
+
+    if (cursorY > pageHeight - 50) {
+      doc.addPage();
+      cursorY = 16;
+    }
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.setTextColor(...primaryNavy);
+    doc.text(`3. Period Transaction Audit Log (${transactions.length} Records)`, marginX, cursorY);
+    cursorY += 3;
+
+    const transactionRows = (transactions || []).map((t) => [
+      t.invoiceNumber || t.id?.slice(-8) || "INV",
+      formatDate(t.createdAt || t.date),
+      t.customer?.name || "Walk-in",
+      t.paymentMethod || "CASH",
+      t.paymentStatus || "PAID",
+      `${Array.isArray(t.items) ? t.items.length : 1}`,
+      formatCurrency(t.taxTotal || 0),
+      formatCurrency(t.grandTotal || 0),
+    ]);
+    if (transactionRows.length === 0) {
+      transactionRows.push(["-", "No transactions found matching criteria", "-", "-", "-", "-", "-", "-"]);
+    }
+
+    autoTable(doc, {
+      startY: cursorY,
+      margin: { left: marginX, right: marginX, bottom: 20 },
+      head: [["Invoice #", "Date & Time", "Customer", "Mode", "Status", "Items", "Tax", "Grand Total"]],
+      body: transactionRows,
+      theme: "striped",
+      showHead: "everyPage",
+      headStyles: { fillColor: primaryNavy, textColor: [255, 255, 255], fontStyle: "bold", fontSize: 7.5, cellPadding: 2.2 },
+      styles: { fontSize: 7.5, cellPadding: 2, textColor: textDark, lineColor: borderLight, lineWidth: 0.15, overflow: "linebreak" },
+    });
   }
-
-  autoTable(doc, {
-    startY: cursorY,
-    margin: { left: marginX, right: marginX },
-    head: [["Payment Mode", "Transactions Count", "Collected Amount", "Share of Sales"]],
-    body: paymentRows,
-    theme: "striped",
-    headStyles: {
-      fillColor: primaryNavy,
-      textColor: [255, 255, 255],
-      fontStyle: "bold",
-      fontSize: 8,
-      cellPadding: 2.5,
-    },
-    styles: {
-      fontSize: 8,
-      cellPadding: 2.2,
-      textColor: textDark,
-      lineColor: borderLight,
-      lineWidth: 0.15,
-    },
-    columnStyles: {
-      0: { fontStyle: "bold", cellWidth: 55 },
-      1: { halign: "center", cellWidth: 40 },
-      2: { halign: "right", cellWidth: 50 },
-      3: { halign: "right" },
-    },
-  });
-
-  cursorY = doc.lastAutoTable.finalY + 8;
-
-  // ════════════════════════════════════════════════════════════════
-  // 4. TOP PERFORMING PRODUCTS
-  // ════════════════════════════════════════════════════════════════
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
-  doc.setTextColor(...primaryNavy);
-  doc.text("3. Top Performing Products", marginX, cursorY);
-  cursorY += 3;
-
-  const productRows = (topProducts || []).slice(0, 10).map((p, idx) => [
-    `#${idx + 1}`,
-    p.name || "Product",
-    `${p.quantity || 0} units`,
-    formatCurrency(p.revenue || 0),
-  ]);
-
-  if (productRows.length === 0) {
-    productRows.push(["-", "No product sales data recorded for this period", "-", "-"]);
-  }
-
-  autoTable(doc, {
-    startY: cursorY,
-    margin: { left: marginX, right: marginX },
-    head: [["Rank", "Product Name", "Units Sold", "Total Turnover"]],
-    body: productRows,
-    theme: "striped",
-    headStyles: {
-      fillColor: primaryNavy,
-      textColor: [255, 255, 255],
-      fontStyle: "bold",
-      fontSize: 8,
-      cellPadding: 2.5,
-    },
-    styles: {
-      fontSize: 8,
-      cellPadding: 2.2,
-      textColor: textDark,
-      lineColor: borderLight,
-      lineWidth: 0.15,
-    },
-    columnStyles: {
-      0: { halign: "center", cellWidth: 16, fontStyle: "bold" },
-      1: { fontStyle: "normal" },
-      2: { halign: "center", cellWidth: 35 },
-      3: { halign: "right", cellWidth: 45, fontStyle: "bold" },
-    },
-  });
-
-  cursorY = doc.lastAutoTable.finalY + 8;
-
-  // ════════════════════════════════════════════════════════════════
-  // 5. DETAILED TRANSACTION AUDIT TABLE (Multi-page auto-continuation)
-  // ════════════════════════════════════════════════════════════════
-  // Check if we need to start on a fresh page if space is low
-  if (cursorY > pageHeight - 50) {
-    doc.addPage();
-    cursorY = 16;
-  }
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
-  doc.setTextColor(...primaryNavy);
-  doc.text(`4. Period Transaction Audit Log (${transactions.length} Records)`, marginX, cursorY);
-  cursorY += 3;
-
-  const transactionRows = (transactions || []).map((t) => {
-    const invNo = t.invoiceNumber || t.id?.slice(-8) || "INV";
-    const dateFormatted = formatDate(t.createdAt || t.date);
-    const custName = t.customer?.name || "Walk-in";
-    const mode = t.paymentMethod || "CASH";
-    const status = t.paymentStatus || "PAID";
-    const itemsCount = Array.isArray(t.items) ? t.items.length : 1;
-    const taxAmt = formatCurrency(t.taxTotal || 0);
-    const grandTotalAmt = formatCurrency(t.grandTotal || 0);
-
-    return [invNo, dateFormatted, custName, mode, status, `${itemsCount}`, taxAmt, grandTotalAmt];
-  });
-
-  if (transactionRows.length === 0) {
-    transactionRows.push(["-", "No transactions found matching criteria", "-", "-", "-", "-", "-", "-"]);
-  }
-
-  autoTable(doc, {
-    startY: cursorY,
-    margin: { left: marginX, right: marginX, bottom: 20 },
-    head: [["Invoice #", "Date & Time", "Customer", "Mode", "Status", "Items", "Tax", "Grand Total"]],
-    body: transactionRows,
-    theme: "striped",
-    showHead: "everyPage",
-    headStyles: {
-      fillColor: primaryNavy,
-      textColor: [255, 255, 255],
-      fontStyle: "bold",
-      fontSize: 7.5,
-      cellPadding: 2.2,
-    },
-    styles: {
-      fontSize: 7.5,
-      cellPadding: 2,
-      textColor: textDark,
-      lineColor: borderLight,
-      lineWidth: 0.15,
-      overflow: "linebreak",
-    },
-    columnStyles: {
-      0: { fontStyle: "bold", cellWidth: 26 },
-      1: { cellWidth: 32 },
-      2: { cellWidth: 35 },
-      3: { halign: "center", cellWidth: 16 },
-      4: { halign: "center", cellWidth: 16 },
-      5: { halign: "center", cellWidth: 12 },
-      6: { halign: "right", cellWidth: 20 },
-      7: { halign: "right", fontStyle: "bold" },
-    },
-  });
 
   // ════════════════════════════════════════════════════════════════
   // 6. FINAL SIGN-OFF & PAGE NUMBERING ON ALL PAGES
@@ -428,15 +435,17 @@ export function generateReportsPdf({
   // 7. GENERATE DYNAMIC FILENAME & SAVE FILE
   // ════════════════════════════════════════════════════════════════
   const todayStr = new Date().toISOString().split("T")[0];
-  let fileName = `Reports_Analytics_${todayStr}.pdf`;
+  const catSlug = category?.id ? category.id.toLowerCase().replace(/[^a-z0-9]/g, "_") : "reports_analytics";
+  const subSlug = subReport?.id ? `_${subReport.id.toLowerCase().replace(/[^a-z0-9]/g, "_")}` : "";
+  let fileName = `BILZET_${catSlug}${subSlug}_${todayStr}.pdf`;
 
   if (selectedPreset === "CUSTOM" && dateRange.start && dateRange.end) {
     const sStr = new Date(dateRange.start).toISOString().split("T")[0];
     const eStr = new Date(dateRange.end).toISOString().split("T")[0];
-    fileName = `Sales_Report_${sStr}_to_${eStr}.pdf`;
+    fileName = `BILZET_${catSlug}${subSlug}_${sStr}_to_${eStr}.pdf`;
   } else if (selectedPreset) {
     const safePreset = selectedPreset.toLowerCase().replace(/[^a-z0-9]/g, "_");
-    fileName = `Reports_Analytics_${safePreset}_${todayStr}.pdf`;
+    fileName = `BILZET_${catSlug}${subSlug}_${safePreset}_${todayStr}.pdf`;
   }
 
   // Directly download the PDF file to user device

@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   Receipt,
   Plus,
@@ -8,16 +8,13 @@ import {
   CreditCard,
   Trash2,
   Edit2,
+  Eye,
   X,
   CheckCircle2,
   AlertCircle,
   Loader2,
   Download,
-  Printer,
-  RefreshCw,
   FileText,
-  Building2,
-  ChevronDown,
 } from "lucide-react";
 import LiquidButton from "../components/ui/LiquidButton";
 import { expensesApi, settingsApi } from "../api";
@@ -60,7 +57,11 @@ export default function Expenses() {
   const [refreshing, setRefreshing] = useState(false);
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("ALL");
+  const [dateFilter, setDateFilter] = useState("ALL");
+  const [customFromDate, setCustomFromDate] = useState("");
+  const [customToDate, setCustomToDate] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [viewingExpense, setViewingExpense] = useState(null);
   const [editingExpense, setEditingExpense] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -267,6 +268,13 @@ export default function Expenses() {
 
   // Filtered expenses
   const filteredExpenses = useMemo(() => {
+    const now = new Date();
+    const todayStr = now.toISOString().split("T")[0];
+    const startOfWeek = new Date(now);
+    const day = now.getDay();
+    startOfWeek.setDate(now.getDate() + (day === 0 ? -6 : 1) - day);
+    startOfWeek.setHours(0, 0, 0, 0);
+
     return expenses.filter((item) => {
       const matchesCategory =
         selectedCategory === "ALL" ||
@@ -281,9 +289,37 @@ export default function Expenses() {
         item.note?.toLowerCase().includes(term) ||
         String(item.amount).includes(term);
 
-      return matchesCategory && matchesSearch;
+      let matchesDate = true;
+      const rawDate = item.date || item.createdAt;
+      if (dateFilter !== "ALL" && rawDate) {
+        const expDate = new Date(rawDate);
+        const expDayStr = rawDate.split("T")[0];
+        if (dateFilter === "TODAY") {
+          matchesDate = expDayStr === todayStr;
+        } else if (dateFilter === "THIS_WEEK") {
+          matchesDate = !Number.isNaN(expDate.getTime()) && expDate >= startOfWeek;
+        } else if (dateFilter === "THIS_MONTH") {
+          matchesDate =
+            !Number.isNaN(expDate.getTime()) &&
+            expDate.getMonth() === now.getMonth() &&
+            expDate.getFullYear() === now.getFullYear();
+        } else if (dateFilter === "CUSTOM") {
+          if (customFromDate) {
+            const from = new Date(customFromDate);
+            from.setHours(0, 0, 0, 0);
+            if (expDate < from) matchesDate = false;
+          }
+          if (customToDate) {
+            const to = new Date(customToDate);
+            to.setHours(23, 59, 59, 999);
+            if (expDate > to) matchesDate = false;
+          }
+        }
+      }
+
+      return matchesCategory && matchesSearch && matchesDate;
     });
-  }, [expenses, selectedCategory, search]);
+  }, [expenses, selectedCategory, search, dateFilter, customFromDate, customToDate]);
 
   // Statistics
   const stats = useMemo(() => {
@@ -348,83 +384,52 @@ export default function Expenses() {
     }
   };
 
-  // Browser Print Action
-  const handlePrintExpenses = () => {
-    if (filteredExpenses.length === 0) {
-      setError("No matching expenses available to print.");
-      return;
-    }
-    window.print();
-  };
-
-  const hasActiveFilters = search.trim() !== "" || selectedCategory !== "ALL";
+  const hasActiveFilters =
+    search.trim() !== "" || selectedCategory !== "ALL" || dateFilter !== "ALL";
 
   const clearFilters = () => {
     setSearch("");
     setSelectedCategory("ALL");
+    setDateFilter("ALL");
+    setCustomFromDate("");
+    setCustomToDate("");
   };
 
   return (
-    <div className="space-y-5 max-w-7xl mx-auto px-4 sm:px-6 pb-12 fade-up text-[var(--text-heading)]">
-      {/* â”€â”€ Page Header â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
+    <div className="w-full space-y-4 pb-6 fade-up text-[var(--text-heading)]">
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface)] px-5 py-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
-              Business Expenses
-            </h1>
-            {shopSettings?.name || shopSettings?.shopName ? (
-              <span className="text-[10px] font-bold text-[var(--text-heading)] flex items-center gap-1.5 uppercase tracking-wider">
-                <Building2 size={11} className="text-[var(--text-heading)]" />
-                <span>{shopSettings?.name || shopSettings?.shopName}</span>
-              </span>
-            ) : null}
-          </div>
-          <p className="text-xs text-[var(--text-secondary)] font-medium mt-1">
-            Track and manage business expenses, categorize payouts, and analyze cash outflow.
+          <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
+            Business Expenses
+          </h1>
+          <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">
+            Track business expenses, categorize payouts, and export expense reports.
           </p>
         </div>
 
-        {/* Action Buttons: Sync | Export PDF | + Add Expense */}
-        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
-          {/* Sync Button */}
-          <button
-            type="button"
-            onClick={() => loadExpenses(true)}
-            disabled={refreshing}
-            className="p-2.5 rounded-full border border-[var(--border)] bg-white text-[var(--text-heading)] hover:bg-[var(--canvas)] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-60"
-            title="Sync latest records"
-          >
-            <RefreshCw size={14} className={refreshing ? "animate-spin text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} />
-          </button>
-
-          {/* Export PDF Button */}
-          <LiquidButton variant="secondary"
+        {/* Action Buttons: Export PDF & Add Expense */}
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+          <LiquidButton
+            variant="secondary"
             type="button"
             onClick={handleExportPdf}
             disabled={exportingPdf || loading || filteredExpenses.length === 0}
-            
             title="Download PDF report of current expenses"
-          > {exportingPdf ? ( <Loader2 size={13} className="animate-spin text-[var(--text-heading)]" /> ) : ( <Download size={13} className="text-[var(--text-secondary)]" /> )} <span>Export PDF</span> </LiquidButton>
-
-          {/* Print Button (Optional Print Support) */}
-          <button
-            type="button"
-            onClick={handlePrintExpenses}
-            disabled={loading || filteredExpenses.length === 0}
-            className="p-2.5 rounded-full border border-[var(--border)] bg-white text-[var(--text-secondary)] hover:bg-[var(--slate-600)] hover:bg-[var(--canvas)] transition flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
-            title="Print expenses ledger"
           >
-            <Printer size={14} />
-          </button>
+            {exportingPdf ? (
+              <Loader2 size={13} className="animate-spin text-[var(--text-heading)]" />
+            ) : (
+              <Download size={13} className="text-[var(--text-secondary)]" />
+            )}
+            <span>Export PDF</span>
+          </LiquidButton>
 
-          {/* + Add Expense Button */}
           {canManage && (
-            <LiquidButton variant="primary"
-              type="button"
-              onClick={handleOpenAddModal}
-              
-            > <Plus size={14} strokeWidth={2.5} className="" /> <span>Add Expense</span> </LiquidButton>
+            <LiquidButton variant="primary" type="button" onClick={handleOpenAddModal}>
+              <Plus size={14} strokeWidth={2.5} />
+              <span>Add Expense</span>
+            </LiquidButton>
           )}
         </div>
       </div>
@@ -450,158 +455,198 @@ export default function Expenses() {
         </div>
       )}
 
-      {/* â”€â”€ Summary Metrics (4 Compact Cards) â”€â”€ */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Summary Metrics (4 Compact Cards) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         {/* 1. Total Expenses */}
-        <div className="bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] p-5 rounded-[var(--radius-panel)] border border-white/10 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-white/70 mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Total Outflows</span>
-            <div className="w-8 h-8 rounded-full bg-white/10 text-[var(--text-heading)] flex items-center justify-center">
-              <Receipt size={14} />
+        <div className="bg-[var(--surface)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider">Total Expenses</span>
+            <div className="w-7 h-7 rounded-full bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] flex items-center justify-center">
+              <Receipt size={13} />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[var(--text-heading)] font-mono tracking-tight">
+          <div className="text-xl sm:text-2xl font-black text-[var(--text-heading)] font-mono tracking-tight tabular-nums">
             {formatINR(stats.total)}
           </div>
-          <div className="text-[11px] text-white/60 mt-1">All recorded vouchers</div>
         </div>
 
         {/* 2. This Month */}
-        <div className="bg-[var(--surface)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
+        <div className="bg-[var(--surface)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-1.5">
             <span className="text-[11px] font-bold uppercase tracking-wider">This Month</span>
-            <div className="w-8 h-8 rounded-full bg-[var(--canvas)] text-[var(--text-heading)] flex items-center justify-center">
-              <Calendar size={14} />
+            <div className="w-7 h-7 rounded-full bg-[var(--canvas)] text-[var(--text-heading)] flex items-center justify-center">
+              <Calendar size={13} />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[var(--text-heading)] font-mono tracking-tight">
+          <div className="text-xl sm:text-2xl font-black text-[var(--text-heading)] font-mono tracking-tight tabular-nums">
             {formatINR(stats.thisMonthTotal)}
           </div>
-          <div className="text-[11px] text-[var(--text-secondary)] mt-1 font-medium">Current calendar month</div>
         </div>
 
-        {/* 3. Today's Payouts */}
-        <div className="bg-[var(--surface)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Today's Payouts</span>
-            <div className="w-8 h-8 rounded-full bg-[var(--canvas)] text-[var(--text-heading)] flex items-center justify-center">
-              <CreditCard size={14} />
+        {/* 3. Today's Expenses */}
+        <div className="bg-[var(--surface)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider">Today's Expenses</span>
+            <div className="w-7 h-7 rounded-full bg-[var(--canvas)] text-[var(--text-heading)] flex items-center justify-center">
+              <CreditCard size={13} />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[var(--text-heading)] font-mono tracking-tight">
+          <div className="text-xl sm:text-2xl font-black text-[var(--text-heading)] font-mono tracking-tight tabular-nums">
             {formatINR(stats.todayTotal)}
           </div>
-          <div className="text-[11px] text-[var(--text-secondary)] mt-1 font-medium">Disbursed today</div>
         </div>
 
         {/* 4. Total Entries */}
-        <div className="bg-[var(--surface)] p-5 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
+        <div className="bg-[var(--surface)] p-4 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-1.5">
             <span className="text-[11px] font-bold uppercase tracking-wider">Total Entries</span>
-            <div className="w-8 h-8 rounded-full bg-[var(--canvas)] text-[var(--text-heading)] flex items-center justify-center">
-              <FileText size={14} />
+            <div className="w-7 h-7 rounded-full bg-[var(--canvas)] text-[var(--text-heading)] flex items-center justify-center">
+              <FileText size={13} />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[var(--text-heading)] font-mono tracking-tight">
+          <div className="text-xl sm:text-2xl font-black text-[var(--text-heading)] font-mono tracking-tight tabular-nums">
             {stats.count}
           </div>
-          <div className="text-[11px] text-[var(--text-secondary)] mt-1 font-medium">Recorded vouchers</div>
         </div>
       </div>
 
-      {/* â”€â”€ Table Card & Toolbar â”€â”€ */}
+      {/* Table Card & Filters */}
       <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
-        {/* Compact Search & Category Filter Toolbar */}
-        <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--canvas)]">
-          <div className="flex flex-wrap items-center gap-2.5 flex-1">
-            {/* Search Input */}
-            <div className="relative min-w-48 max-w-sm flex-1">
-              <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search title, payee, or amount…"
-                className="w-full pl-9 pr-3.5 py-2 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] outline-none focus:border-[var(--ink)] transition"
-              />
-            </div>
+        {/* Simple Filter Row */}
+        <div className="p-3.5 border-b border-[var(--border)] space-y-2.5 bg-[var(--canvas)]">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+              {/* Search by title or amount */}
+              <div className="relative min-w-44 max-w-xs flex-1">
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search title or amount..."
+                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-[var(--text-heading)] outline-none focus:border-[var(--ink)] transition"
+                />
+              </div>
 
-            {/* Category Dropdown */}
-            <div className="flex items-center gap-1.5">
-              <Filter size={13} className="text-[var(--text-secondary)] shrink-0" />
+              {/* Category Dropdown */}
+              <div className="flex items-center gap-1.5">
+                <Filter size={13} className="text-[var(--text-secondary)] shrink-0" />
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs font-medium text-[var(--text-heading)] cursor-pointer outline-none focus:border-[var(--ink)] transition"
+                >
+                  <option value="ALL">All Categories</option>
+                  {EXPENSE_CATEGORIES.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Date Range Filter */}
               <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-3.5 py-2 rounded-full border border-[var(--border)] bg-white text-xs font-semibold text-[var(--text-heading)] cursor-pointer outline-none focus:border-[var(--ink)] transition"
+                value={dateFilter}
+                onChange={(e) => setDateFilter(e.target.value)}
+                className="px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--border)] bg-white text-xs font-medium text-[var(--text-heading)] cursor-pointer outline-none focus:border-[var(--ink)] transition"
               >
-                <option value="ALL">All Categories</option>
-                {EXPENSE_CATEGORIES.map((cat) => (
-                  <option key={cat.id} value={cat.id}>
-                    {cat.label}
-                  </option>
-                ))}
+                <option value="ALL">All Dates</option>
+                <option value="TODAY">Today</option>
+                <option value="THIS_WEEK">This Week</option>
+                <option value="THIS_MONTH">This Month</option>
+                <option value="CUSTOM">Custom Range</option>
               </select>
+
+              {/* Clear Filter Action */}
+              {hasActiveFilters && (
+                <LiquidButton variant="secondary" type="button" onClick={clearFilters}>
+                  <X size={12} />
+                  <span>Clear</span>
+                </LiquidButton>
+              )}
             </div>
 
-            {/* Clear Filter Action */}
-            {hasActiveFilters && (
-              <LiquidButton variant="secondary"
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-[var(--text-secondary)] font-medium">
+                {filteredExpenses.length} of {expenses.length}
+              </span>
+              <LiquidButton
+                variant="secondary"
                 type="button"
-                onClick={clearFilters}
-                
-              > <X size={12} /> <span>Clear</span> </LiquidButton>
-            )}
+                onClick={handleExportPdf}
+                disabled={exportingPdf || loading || filteredExpenses.length === 0}
+              >
+                <Download size={12} />
+                <span>Export PDF</span>
+              </LiquidButton>
+            </div>
           </div>
 
-          {/* Compact Result Count */}
-          <div className="text-xs text-[var(--text-secondary)] self-end sm:self-center font-medium">
-            Showing <strong className="text-[var(--text-heading)] font-bold">{filteredExpenses.length}</strong> of {expenses.length} expenses
-          </div>
+          {dateFilter === "CUSTOM" && (
+            <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--border)] text-xs">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[var(--text-secondary)]">From:</span>
+                <input
+                  type="date"
+                  value={customFromDate}
+                  onChange={(e) => setCustomFromDate(e.target.value)}
+                  className="px-2.5 py-1 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] outline-none focus:border-[var(--ink)]"
+                />
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="text-[var(--text-secondary)]">To:</span>
+                <input
+                  type="date"
+                  value={customToDate}
+                  onChange={(e) => setCustomToDate(e.target.value)}
+                  className="px-2.5 py-1 bg-white border border-[var(--border)] rounded-[var(--radius-control)] text-[var(--text-heading)] outline-none focus:border-[var(--ink)]"
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Expenses Table */}
         {loading ? (
-          <div className="py-20 flex flex-col items-center justify-center text-[var(--text-secondary)] gap-2.5">
-            <Loader2 size={24} className="animate-spin text-[var(--text-heading)]" />
-            <p className="text-xs font-medium text-[#737373]">Loading business expenses…</p>
+          <div className="py-10 flex flex-col items-center justify-center text-[var(--text-secondary)] gap-2">
+            <Loader2 size={20} className="animate-spin text-[var(--text-heading)]" />
+            <p className="text-xs font-medium">Loading business expenses…</p>
           </div>
         ) : filteredExpenses.length === 0 ? (
-          <div className="py-16 text-center text-[var(--text-secondary)] px-4">
-            <Receipt size={36} className="mx-auto text-[#E7EAE8] mb-2" />
-            <p className="text-sm font-semibold text-[#16A36A]">No expenses found</p>
-            <p className="text-xs text-[var(--text-secondary)] mt-0.5 max-w-sm mx-auto">
+          <div className="py-8 text-center text-[var(--text-secondary)] px-4">
+            <p className="text-sm font-semibold text-[var(--text-heading)]">No expenses found</p>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">
               {hasActiveFilters
-                ? "No expense records match your active search or category filter."
-                : "Record operational costs, utility bills, or rent to track store expenditure."}
+                ? "Try clearing your search, category, or date filters."
+                : "Record an expense to start tracking your business spending."}
             </p>
             {hasActiveFilters ? (
-              <LiquidButton variant="secondary"
-                type="button"
-                onClick={clearFilters}
-                className="mt-3.5 text-[#16A36A]"
-              > <span>Clear active filters</span> </LiquidButton>
+              <LiquidButton variant="secondary" type="button" onClick={clearFilters} className="mt-3">
+                Clear Filters
+              </LiquidButton>
             ) : canManage ? (
-              <LiquidButton variant="primary"
-                type="button"
-                onClick={handleOpenAddModal}
-                className="mt-3.5"
-              > <Plus size={13} /> <span>Record First Expense</span> </LiquidButton>
+              <LiquidButton variant="primary" type="button" onClick={handleOpenAddModal} className="mt-3">
+                <Plus size={13} />
+                <span>Add Expense</span>
+              </LiquidButton>
             ) : null}
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#EAF7F0] border-b border-[#F7F8F7] text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
-                  <th className="py-2.5 px-3.5">Date</th>
-                  <th className="py-2.5 px-3.5">Expense / Title</th>
-                  <th className="py-2.5 px-3.5">Category</th>
-                  <th className="py-2.5 px-3.5">Payment Method</th>
+                <tr className="bg-[var(--canvas)] border-b border-[var(--border)] text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
+                  <th className="py-2.5 px-3.5">Expense Title</th>
                   <th className="py-2.5 px-3.5 text-right">Amount</th>
-                  {canManage && <th className="py-2.5 px-3.5 text-right">Actions</th>}
+                  <th className="py-2.5 px-3.5">Category</th>
+                  <th className="py-2.5 px-3.5">Date</th>
+                  <th className="py-2.5 px-3.5">Payment Mode</th>
+                  <th className="py-2.5 px-3.5">Notes</th>
+                  <th className="py-2.5 px-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F7F8F7]">
+              <tbody className="divide-y divide-[var(--border)]">
                 {filteredExpenses.map((exp) => {
                   const id = exp.id || exp._id;
                   const dateStr = exp.date
@@ -616,100 +661,65 @@ export default function Expenses() {
                     (c) => c.id.toLowerCase() === exp.category?.toLowerCase()
                   );
                   const catLabel = catObj?.label || exp.category || "General";
+                  const notesText = exp.description || exp.note || "—";
 
                   return (
-                    <tr key={id} className="hover:bg-[#EAF7F0] transition">
-                      {/* Date */}
-                      <td className="py-2.5 px-3.5 font-mono text-[11px] text-[#737373] whitespace-nowrap">
+                    <tr key={id} className="hover:bg-[var(--canvas)]/70 transition">
+                      <td className="py-2.5 px-3.5 font-semibold text-[var(--text-heading)]">
+                        {exp.title}
+                      </td>
+                      <td className="py-2.5 px-3.5 text-right font-mono font-semibold text-[var(--text-heading)] tabular-nums whitespace-nowrap">
+                        {formatINR(exp.amount)}
+                      </td>
+                      <td className="py-2.5 px-3.5 text-[var(--text-secondary)]">
+                        {catLabel}
+                      </td>
+                      <td className="py-2.5 px-3.5 font-mono text-[11px] text-[var(--text-secondary)] whitespace-nowrap">
                         {dateStr}
                       </td>
-
-                      {/* Title / Description */}
-                      <td className="py-2.5 px-3.5">
-                        <div className="font-medium text-[#16A36A] leading-snug">{exp.title}</div>
-                        {(exp.description || exp.note) && (
-                          <div className="text-[11px] text-[var(--text-secondary)] truncate max-w-xs mt-0.5">
-                            {exp.description || exp.note}
-                          </div>
-                        )}
+                      <td className="py-2.5 px-3.5 text-[var(--text-secondary)] capitalize">
+                        {String(exp.paymentMethod || "Cash").replace(/_/g, " ")}
                       </td>
-
-                      {/* Category */}
-                      <td className="py-2.5 px-3.5">
-                        <span className="inline-block text-[11px] font-medium text-[#16A36A]">
-                          {catLabel}
-                        </span>
+                      <td className="py-2.5 px-3.5 text-[var(--text-secondary)] max-w-[180px] truncate" title={notesText}>
+                        {notesText}
                       </td>
-
-                      {/* Payment Method */}
-                      <td className="py-2.5 px-3.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-[#737373] capitalize">
-                          <CreditCard size={12} className="text-[var(--text-secondary)]" />
-                          <span>{String(exp.paymentMethod || "CASH").replace(/_/g, " ")}</span>
-                        </span>
+                      <td className="py-2 px-3.5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center justify-end gap-1">
+                          <button
+                            type="button"
+                            onClick={() => setViewingExpense(exp)}
+                            className="p-1.5 rounded-md hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition cursor-pointer"
+                            title="View expense"
+                          >
+                            <Eye size={13} />
+                          </button>
+                          {canManage && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handleOpenEditModal(exp)}
+                                className="p-1.5 rounded-md hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:text-[var(--brand-green-text)] transition cursor-pointer"
+                                title="Edit expense"
+                              >
+                                <Edit2 size={13} />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setDeleteTarget(exp)}
+                                className="p-1.5 rounded-md hover:bg-[var(--canvas)] text-[var(--text-secondary)] hover:text-[#DC2626] transition cursor-pointer"
+                                title="Delete expense"
+                              >
+                                <Trash2 size={13} />
+                              </button>
+                            </>
+                          )}
+                        </div>
                       </td>
-
-                      {/* Amount */}
-                      <td className="py-2.5 px-3.5 text-right">
-                        <span className="font-mono font-semibold text-[#16A36A] text-xs sm:text-sm">
-                          {formatINR(exp.amount)}
-                        </span>
-                      </td>
-
-                      {/* Actions */}
-                      {canManage && (
-                        <td className="py-2 px-3.5 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center justify-end gap-1">
-                            <button
-                              type="button"
-                              onClick={() => handleOpenEditModal(exp)}
-                              className="p-1.5 rounded-md hover:bg-[#F7F8F7] text-[#737373] hover:text-[#16A36A] transition cursor-pointer"
-                              title="Edit expense details"
-                            >
-                              <Edit2 size={13} />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setDeleteTarget(exp)}
-                              className="p-1.5 rounded-md hover:bg-[var(--surface)] text-[#737373] hover:text-[#111111] transition cursor-pointer"
-                              title="Delete record"
-                            >
-                              <Trash2 size={13} />
-                            </button>
-                          </div>
-                        </td>
-                      )}
                     </tr>
                   );
                 })}
               </tbody>
             </table>
-          </div>
-        )}
-
-        {/* Table Footer Summary */}
-        {filteredExpenses.length > 0 && (
-          <div className="p-3 bg-[#EAF7F0] border-t border-[#F7F8F7] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-            <div>
-              Total filtered expenditure:{" "}
-              <strong className="text-[#16A36A] font-mono font-semibold">
-                {formatINR(
-                  filteredExpenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0)
-                )}
-              </strong>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleExportPdf}
-                disabled={exportingPdf}
-                className="inline-flex items-center gap-1 text-[var(--text-heading)] hover:underline font-semibold cursor-pointer"
-              >
-                <Download size={12} />
-                <span>Export current view as PDF</span>
-              </button>
-            </div>
           </div>
         )}
       </div>
@@ -726,13 +736,8 @@ export default function Expenses() {
             <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
               <div>
                 <h2 className="text-base font-bold text-[var(--text-heading)] leading-tight font-heading">
-                  {editingExpense ? "Edit Expense" : "Record Expense"}
+                  {editingExpense ? "Edit Expense" : "Add Expense"}
                 </h2>
-                <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">
-                  {editingExpense
-                    ? "Update expense details and ledger notes."
-                    : "Record operational outflow with instant ledger persistence."}
-                </p>
               </div>
               <button
                 type="button"
@@ -753,10 +758,10 @@ export default function Expenses() {
             )}
 
             <form onSubmit={handleSaveExpense} className="space-y-4 text-xs">
-              {/* Title / Payee */}
+              {/* Title */}
               <div>
                 <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                  Expense Title / Payee *
+                  Expense Title *
                 </label>
                 <input
                   type="text"
@@ -823,7 +828,7 @@ export default function Expenses() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                    Payment Method
+                    Payment Mode *
                   </label>
                   <select
                     value={formData.paymentMethod}
@@ -840,7 +845,7 @@ export default function Expenses() {
 
                 <div>
                   <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                    Expense Date *
+                    Date *
                   </label>
                   <input
                     type="date"
@@ -852,10 +857,10 @@ export default function Expenses() {
                 </div>
               </div>
 
-              {/* Remarks / Description */}
+              {/* Notes */}
               <div>
                 <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                  Notes / Bill Remarks (Optional)
+                  Notes (Optional)
                 </label>
                 <textarea
                   rows={2}
@@ -878,14 +883,74 @@ export default function Expenses() {
                   type="submit"
                   disabled={submitting}
                   className="disabled:opacity-50 disabled:cursor-not-allowed"
-                > {submitting ? ( <> <Loader2 size={13} className="animate-spin " /> <span>Saving…</span> </> ) : ( <span>{editingExpense ? "Update Expense" : "Create Expense"}</span> )} </LiquidButton>
+                > {submitting ? ( <> <Loader2 size={13} className="animate-spin " /> <span>Saving…</span> </> ) : ( <span>{editingExpense ? "Update Expense" : "Save Expense"}</span> )} </LiquidButton>
               </div>
             </form>
           </div>
         </div>
       )}
 
-      {/* â”€â”€ DELETE CONFIRMATION MODAL â”€â”€ */}
+      {/* VIEW EXPENSE MODAL */}
+      {viewingExpense && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/75 backdrop-blur-xs animate-in fade-in">
+          <div className="fixed inset-0" onClick={() => setViewingExpense(null)} />
+          <div className="relative bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] shadow-2xl max-w-md w-full p-6 space-y-4 z-10 animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+              <h3 className="text-base font-bold text-[var(--text-heading)] font-heading">
+                Expense Details
+              </h3>
+              <button
+                type="button"
+                onClick={() => setViewingExpense(null)}
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--canvas)] transition cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div className="space-y-2.5 text-xs">
+              <div className="flex justify-between">
+                <span className="text-[var(--text-secondary)]">Expense Title</span>
+                <span className="font-semibold text-[var(--text-heading)]">{viewingExpense.title}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[var(--text-secondary)]">Amount</span>
+                <span className="font-mono font-bold text-[var(--text-heading)]">{formatINR(viewingExpense.amount)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[var(--text-secondary)]">Category</span>
+                <span className="font-medium text-[var(--text-heading)]">
+                  {EXPENSE_CATEGORIES.find((c) => c.id.toLowerCase() === viewingExpense.category?.toLowerCase())?.label || viewingExpense.category}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[var(--text-secondary)]">Date</span>
+                <span className="font-mono text-[var(--text-heading)]">
+                  {viewingExpense.date ? new Date(viewingExpense.date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—"}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[var(--text-secondary)]">Payment Mode</span>
+                <span className="capitalize text-[var(--text-heading)]">
+                  {String(viewingExpense.paymentMethod || "Cash").replace(/_/g, " ")}
+                </span>
+              </div>
+              {(viewingExpense.description || viewingExpense.note) && (
+                <div className="pt-2 border-t border-[var(--border)]">
+                  <span className="text-[var(--text-secondary)] block mb-1">Notes</span>
+                  <p className="text-[var(--text-heading)]">{viewingExpense.description || viewingExpense.note}</p>
+                </div>
+              )}
+            </div>
+            <div className="flex justify-end pt-2 border-t border-[var(--border)]">
+              <LiquidButton variant="secondary" type="button" onClick={() => setViewingExpense(null)}>
+                Close
+              </LiquidButton>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* DELETE CONFIRMATION MODAL */}
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ink)]/75 backdrop-blur-xs animate-in fade-in">
           <div

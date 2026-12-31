@@ -875,7 +875,7 @@ export default function Layout({ children }) {
                 <NavLink
                   to="/ca-portal/dashboard"
                   title="CA Audit Suite"
-                  className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-ink)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors"
+                  className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--brand-green-text)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors"
                 >
                   <ShieldCheck size={18} />
                 </NavLink>
@@ -891,7 +891,7 @@ export default function Layout({ children }) {
               <NavLink
                 to="/billing"
                 title="New Bill (F2)"
-                className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--on-ink)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors"
+                className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--brand-green-text)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] hover:border-[var(--brand-green)] transition-colors"
               >
                 <Plus size={18} />
               </NavLink>

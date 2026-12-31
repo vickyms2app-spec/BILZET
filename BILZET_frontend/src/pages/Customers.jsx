@@ -301,29 +301,24 @@ export default function Customers() {
   };
 
   return (
-    <div className="space-y-5 pb-12 fade-up text-[var(--text-heading)]">
+    <div className="w-full space-y-4 pb-6 fade-up text-[var(--text-heading)]">
       <ApiErrorBanner error={customersError} onRetry={loadCustomers} />
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
-        <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">
-            <Users size={20} strokeWidth={2} />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface)] px-5 py-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
+              Customer Details
+            </h1>
+            <span className="text-[10px] font-bold text-[var(--text-heading)] uppercase tracking-wider">
+              Directory
+            </span>
           </div>
-          <div>
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
-                Customer Details
-              </h1>
-              <span className="text-[10px] font-bold text-[var(--text-heading)] uppercase tracking-wider">
-                Directory
-              </span>
-            </div>
-            <p className="text-xs text-[var(--text-secondary)] font-medium mt-1">
-              Customer profiles, contact info, purchase history, and outstanding balances
-            </p>
-          </div>
+          <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">
+            Customer profiles, contact info, purchase history, and outstanding balances
+          </p>
         </div>
 
         <LiquidButton variant="primary"

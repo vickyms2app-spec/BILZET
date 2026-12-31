@@ -577,25 +577,22 @@ export default function Inventory() {
   };
 
   return (
-    <div
-      style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
-      className="space-y-4 pb-12 fade-up text-[var(--text-heading)]"
-    >
+    <div className="w-full space-y-4 pb-6 fade-up text-[var(--text-heading)]">
       <ApiErrorBanner error={loadError} onRetry={loadData} />
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PAGE HEADER — MONOCHROME + NEON MINT FINTECH STYLE
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-4 sm:p-5 rounded-[var(--radius-panel)] border border-[var(--border)]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface)] px-5 py-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-lg sm:text-xl font-bold text-[var(--text-heading)] tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
               Stock Overview
             </h1>
             <span className="text-[11px] font-semibold text-[var(--text-heading)] uppercase tracking-wider">
               Inventory
             </span>
           </div>
-          <p className="text-xs text-[var(--text-secondary)] font-normal mt-0.5">
+          <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">
             Monitor stock levels, inventory value and adjustments.
           </p>
         </div>

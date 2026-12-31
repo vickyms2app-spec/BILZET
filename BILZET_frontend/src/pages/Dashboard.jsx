@@ -540,13 +540,13 @@ export default function Dashboard() {
   }, [recentSales, availableProducts]);
 
   return (
-    <div className="w-full max-w-full text-[var(--ink)] space-y-5 font-sans antialiased min-w-0 overflow-hidden">
+    <div className="w-full max-w-full text-[var(--ink)] space-y-3.5 font-sans antialiased min-w-0 overflow-hidden">
       <ApiErrorBanner error={dashboardError} onRetry={() => refreshAllData(true)} />
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           1. HEADER & BUSINESS OVERVIEW CONTROLS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--paper)] p-4 sm:p-6 min-w-0">
-        <div className="space-y-4">
+      <section className="rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--paper)] px-4 py-3.5 sm:px-5 sm:py-4 min-w-0">
+        <div className="space-y-3">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1">
               <h1 className="text-xl sm:text-2xl font-semibold text-[var(--ink)] tracking-tight">
@@ -644,9 +644,9 @@ export default function Dashboard() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           2. KEY NUMBERS: FOUR PRIMARY FINANCIAL KPI CARDS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 min-w-0">
         {/* Card 1: Total Sales */}
-        <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] p-5 border border-[var(--border)] space-y-3">
+        <div className="bg-[var(--paper)] rounded-[var(--radius-panel)] p-4 border border-[var(--border)] space-y-2">
           <div className="flex items-center justify-between">
             <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--light-green)] text-[var(--brand-green)] border border-[var(--border)] flex items-center justify-center">
               <TrendingUp size={18} />
@@ -751,9 +751,9 @@ export default function Dashboard() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           3. CHARTS & RECENT ACTIVITY
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 min-w-0">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
         {/* Section B: Sales Performance Chart (Col 8) */}
-        <div className="lg:col-span-8 bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 space-y-5 min-w-0">
+        <div className="lg:col-span-8 bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-5 space-y-3.5 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
@@ -821,7 +821,7 @@ export default function Dashboard() {
           </div>
 
           {/* Recharts Composed Chart */}
-          <div className="h-72 sm:h-80 w-full min-w-0">
+          <div className="h-52 sm:h-56 w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
@@ -903,7 +903,7 @@ export default function Dashboard() {
           </div>
 
           {/* 3 Analytics Footnotes */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[var(--border)]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-[var(--border)]">
             <div className="flex items-center gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
               <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <Sparkles size={15} />
@@ -946,8 +946,8 @@ export default function Dashboard() {
         </div>
 
         {/* Recent Activity Panel (Col 4) */}
-        <div className="lg:col-span-4 bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 space-y-4 min-w-0 flex flex-col justify-between">
-          <div className="space-y-4">
+        <div className="lg:col-span-4 bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0 flex flex-col justify-between">
+          <div className="space-y-3">
             <div>
               <h3 className="font-semibold text-[var(--ink)] text-base">
                 Recent Activity
@@ -958,7 +958,7 @@ export default function Dashboard() {
             </div>
 
             <div className="space-y-2">
-              {activityItems.map((item) => {
+              {activityItems.slice(0, 3).map((item) => {
                 const Icon = item.icon;
                 return (
                   <div key={item.id} className="flex items-start gap-3 p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors">
@@ -996,636 +996,6 @@ export default function Dashboard() {
               className="w-full"
             > <span>View All Transactions &amp; Invoices</span> <ArrowRight size={13} /> </LiquidButton>
           </div>
-        </div>
-      </section>
-
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          4. QUICK ACTIONS BAR
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="flex flex-wrap items-center gap-2.5 p-3 sm:p-4 rounded-[var(--radius-panel)] bg-[var(--paper)] border border-[var(--border)]">
-        <LiquidButton variant="secondary"
-          type="button"
-          onClick={() => nav("/ca-connect")}
-          
-        > <BriefcaseIcon /> <span>CA Collaboration</span> <ArrowRight size={13} className="text-[var(--text-secondary)]" /> </LiquidButton>
-
-        <LiquidButton variant="primary"
-          type="button"
-          onClick={() => setShowAddExpenseModal(true)}
-          
-        > <Wallet size={15} /> <span>Add Expense</span> </LiquidButton>
-
-        <LiquidButton variant="primary"
-          type="button"
-          onClick={() => setShowAddCustomerModal(true)}
-          
-        > <UserPlus size={15} /> <span>Add Customer</span> </LiquidButton>
-
-        <LiquidButton variant="primary"
-          type="button"
-          onClick={() => setShowAddProductModal(true)}
-          
-        > <PackagePlus size={15} /> <span>Add Product</span> </LiquidButton>
-
-        <LiquidButton variant="primary"
-          type="button"
-          onClick={() => nav("/billing")}
-          className="sm:text-sm sm:ml-auto"
-        > <Plus size={16} strokeWidth={2.2} /> <span>Create Invoice</span> <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-mono font-semibold text-[var(--paper)]"> F2 </kbd> </LiquidButton>
-      </section>
-
-      {/* 4. GST CONTROL ROOM & COMPLIANCE CENTER */}
-      {(() => {
-        const gstData = data?.gstSummary?.[gstPeriod] || data?.gstSummary?.daily || {
-          totalGstCollected: 0,
-          cgstAmount: 0,
-          sgstAmount: 0,
-          igstAmount: 0,
-          gstFromSales: 0,
-          gstReturnAdjustments: 0,
-          gstCancelledAdjustments: 0,
-          gstTotalAdjustments: 0,
-          taxableSales: 0,
-          activeInvoiceCount: 0,
-          cancelledInvoiceCount: 0,
-          returnCount: 0,
-        };
-        const fmtGst = (val) =>
-          `₹${Number(val || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-        return (
-          <section className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-lg sm:text-xl font-bold text-[var(--ink)] tabular-nums">
-                    GST Summary &amp; Compliance Center
-                  </h2>
-                  <span className="text-[10px] font-bold text-[var(--ink)]">
-                    GSTIN: {storeDisplayGstin}
-                  </span>
-                </div>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Live CGST, SGST, IGST breakdown and adjustments from returns &amp; cancellations ({gstPeriod === "daily" ? "Today" : "This Month"})
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex rounded-full bg-white border border-[var(--border)] p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setGstPeriod("daily")}
-                    className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer ${gstPeriod === "daily"
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
-                      }`}
-                  >
-                    Daily
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setGstPeriod("monthly")}
-                    className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer ${gstPeriod === "monthly"
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
-                      }`}
-                  >
-                    Monthly
-                  </button>
-                </div>
-
-                <LiquidButton variant="secondary"
-                  type="button"
-                  onClick={() => nav("/gst")}
-                  
-                > <FileSpreadsheet size={14} /> <span>GSTR Reports Suite</span> </LiquidButton>
-              </div>
-            </div>
-
-            {/* GST Key Metrics Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {/* 1. Total GST Collected (Net) */}
-              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] border border-[#111111] space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                  Total GST Collected
-                </span>
-                <p className="text-xl sm:text-2xl font-bold text-[var(--ink)] tabular-nums">
-                  {fmtGst(gstData.totalGstCollected)}
-                </p>
-                <p className="text-[10px] text-[var(--text-muted)]">
-                  On {fmtGst(gstData.taxableSales)} Taxable Sales ({gstData.activeInvoiceCount} bills)
-                </p>
-              </div>
-
-              {/* 2. CGST + SGST (Intra-State) */}
-              <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                  CGST &amp; SGST (Intra-State)
-                </span>
-                <p className="text-lg sm:text-xl font-bold text-[var(--ink)] tabular-nums">
-                  {fmtGst(gstData.cgstAmount + gstData.sgstAmount)}
-                </p>
-                <p className="text-[10px] text-[var(--text-secondary)]">
-                  CGST {fmtGst(gstData.cgstAmount)} • SGST {fmtGst(gstData.sgstAmount)}
-                </p>
-              </div>
-
-              {/* 3. IGST (Inter-State) */}
-              <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                  IGST (Inter-State)
-                </span>
-                <p className="text-xl sm:text-2xl font-bold text-[var(--ink)] tabular-nums">
-                  {fmtGst(gstData.igstAmount)}
-                </p>
-                <p className="text-[10px] text-[var(--text-secondary)]">
-                  GST from Sales: {fmtGst(gstData.gstFromSales)}
-                </p>
-              </div>
-
-              {/* 4. Returns & Cancellations Adjustments */}
-              <div className="p-4 rounded-[var(--radius-control)] bg-[var(--slate-50)] border border-[var(--ink)]/30 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--ink-hover)]">
-                  Returns &amp; Cancel Adjustments
-                </span>
-                <p className="text-xl sm:text-2xl font-bold text-[var(--ink-hover)] tabular-nums">
-                  {fmtGst(gstData.gstTotalAdjustments)}
-                </p>
-                <p className="text-[10px] text-[var(--ink-hover)]/80">
-                  Returns {fmtGst(gstData.gstReturnAdjustments)} • Cancelled {fmtGst(gstData.gstCancelledAdjustments)}
-                </p>
-              </div>
-            </div>
-
-            {/* GST Filing Status & Exceptions Inbox */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
-              {/* Left: Filing Status Cards */}
-              <div className="lg:col-span-5 space-y-3">
-                <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--ink-hover)] flex items-center justify-center font-bold">
-                      <CheckCircle2 size={18} />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-[var(--ink)]">GSTR-1 (Outward Sales)</p>
-                      <p className="text-[11px] text-[var(--text-secondary)]">{gstData.activeInvoiceCount} B2B/B2C invoices in {gstPeriod === "daily" ? "today's" : "this month's"} ledger</p>
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-bold text-[var(--ink)]">
-                    Ready to File
-                  </span>
-                </div>
-
-                <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center font-bold">
-                      <Clock size={18} />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-[var(--ink)]">GSTR-3B ({gstPeriod === "daily" ? "Daily" : "Monthly"} Summary)</p>
-                      <p className="text-[11px] text-[var(--text-secondary)]">Net GST collected: {fmtGst(gstData.totalGstCollected)}</p>
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-bold text-[var(--ink)]">
-                    Draft Prepared
-                  </span>
-                </div>
-              </div>
-
-              {/* Right: Exceptions Inbox (Flagged items) */}
-              <div className="lg:col-span-7 p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <AlertTriangle size={16} className="text-[var(--ink)]" />
-                    <h3 className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
-                      Exceptions Inbox (Audit Discrepancies)
-                    </h3>
-                  </div>
-                  <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
-                    {discrepancies.length > 0 ? `${discrepancies.length} items require verification` : "All clear"}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  {discrepancies.length === 0 ? (
-                    <div className="p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs text-[var(--text-secondary)]">
-                      No audit discrepancies flagged for this store.
-                    </div>
-                  ) : (
-                    discrepancies.slice(0, 3).map((disc) => (
-                      <div
-                        key={disc.id}
-                        className="p-3 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] flex items-center justify-between gap-3 text-xs"
-                      >
-                        <div className="space-y-0.5 min-w-0">
-                          <p className="font-bold text-[var(--ink)] truncate">{disc.title || disc.exceptionType || "Audit Discrepancy"}</p>
-                          <p className="text-[11px] text-[var(--text-secondary)]">
-                            {disc.vendor || disc.customerName || "Invoice"} • <span className="text-[var(--ink)] font-medium">{disc.amount || disc.severity || "Review"}</span>
-                          </p>
-                        </div>
-                        <LiquidButton variant="primary"
-                          type="button"
-                          onClick={() => setSelectedDiscrepancy(disc)}
-                          className="shrink-0"
-                        > Review </LiquidButton>
-                      </div>
-                    ))
-                  )}
-                </div>
-              </div>
-            </div>
-          </section>
-        );
-      })()}
-
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          5. INVOICE & PAYMENT OVERVIEW TABLE
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-6 min-w-0">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h2 className="text-lg sm:text-xl font-bold text-[var(--ink)] tabular-nums">
-              Invoice &amp; Payment Overview
-            </h2>
-            <p className="text-xs text-[var(--text-secondary)]">
-              Segmented payment statuses, instant UPI collection, WhatsApp dispatch, and 50-day archive tracker
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <LiquidButton variant="secondary"
-              type="button"
-              onClick={() => nav("/invoices")}
-              
-            > <span>View All Invoices</span> <ArrowRight size={13} /> </LiquidButton>
-          </div>
-        </div>
-
-        {/* Horizontal Segmented Progress Bar (computed from real sales/dashboard metrics) */}
-        {(() => {
-          const totalBilled = Number(data?.rangeRevenue || 0);
-          const pendingAmt = Number(data?.pendingPayments || 0);
-          const paidAmt = Math.max(0, totalBilled - pendingAmt);
-          const paidPct = totalBilled > 0 ? Math.round((paidAmt / totalBilled) * 100) : 0;
-          const pendingPct = totalBilled > 0 ? Math.max(0, 100 - paidPct) : 0;
-          return (
-            <div className="space-y-2 p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
-              <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-                <span className="font-bold text-[var(--ink)]">Collection Progress Bar</span>
-                <span>Total Billed: {formatCurrencyINR(totalBilled)}</span>
-              </div>
-
-              <div className="h-3.5 w-full rounded-full bg-[var(--border)] overflow-hidden flex">
-                {paidPct > 0 && (
-                  <div
-                    className="h-full bg-[var(--ink)]"
-                    style={{ width: `${paidPct}%` }}
-                    title={`Paid: ${paidPct}% (${formatCurrencyINR(paidAmt)})`}
-                  />
-                )}
-                {pendingPct > 0 && (
-                  <div
-                    className="h-full bg-[#E7EAE8]"
-                    style={{ width: `${pendingPct}%` }}
-                    title={`Pending: ${pendingPct}% (${formatCurrencyINR(pendingAmt)})`}
-                  />
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4 text-[11px] pt-1">
-                <span className="flex items-center gap-1.5 font-medium text-[var(--ink-hover)]">
-                  <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
-                  Paid ({paidPct}% • {formatCurrencyINR(paidAmt)})
-                </span>
-                <span className="flex items-center gap-1.5 font-medium text-[var(--text-secondary)]">
-                  <span className="w-2 h-2 rounded-full bg-[#E7EAE8]" />
-                  Pending ({pendingPct}% • {formatCurrencyINR(pendingAmt)})
-                </span>
-              </div>
-            </div>
-          );
-        })()}
-
-        {/* Search & Filter Strip */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          {/* Status Filter Buttons */}
-          <div className="flex items-center gap-1 p-1 rounded-full bg-white border border-[var(--border)] text-xs overflow-x-auto">
-            {["ALL", "PAID", "PARTIAL", "UNPAID", "RETURNED"].map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setInvoiceFilter(st)}
-                className={`px-3 py-1 rounded-full font-semibold transition cursor-pointer shrink-0 ${invoiceFilter === st ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]" : "text-[var(--text-secondary)] hover:text-[var(--ink)]"
-                  }`}
-              >
-                {st === "ALL" ? "All Bills" : st === "PARTIAL" ? "Partially Paid" : st.charAt(0) + st.slice(1).toLowerCase()}
-              </button>
-            ))}
-          </div>
-
-          {/* Search Input */}
-          <div className="relative w-full sm:w-64">
-            <Search size={14} className="absolute left-3.5 top-2.5 text-[var(--text-secondary)]" />
-            <input
-              type="text"
-              value={invoiceSearch}
-              onChange={(e) => setInvoiceSearch(e.target.value)}
-              placeholder="Search invoice # or customer..."
-              className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#111111] text-[var(--ink)]"
-            />
-          </div>
-        </div>
-
-        {/* Invoices Table */}
-        <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)]">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-[var(--canvas)] text-[var(--text-secondary)] font-bold uppercase tracking-wider text-[10px] border-b border-[var(--border)]">
-              <tr>
-                <th className="py-3 px-4">Invoice #</th>
-                <th className="py-3 px-4">Customer</th>
-                <th className="py-3 px-4">GST Tax</th>
-                <th className="py-3 px-4">Total Amount</th>
-                <th className="py-3 px-4">Payment Status</th>
-                <th className="py-3 px-4">Verification</th>
-                <th className="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border)]">
-              {filteredInvoices.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="py-10 text-center text-xs text-[var(--text-secondary)]">
-                    <div className="flex flex-col items-center justify-center gap-1.5">
-                      <FileText size={20} className="text-[var(--text-muted)]" />
-                      <p className="font-semibold text-[var(--ink)]">No invoices recorded for this period yet</p>
-                      <p className="text-[11px] text-[var(--text-secondary)]">Create your first bill using the "Create Invoice" button above.</p>
-                    </div>
-                  </td>
-                </tr>
-              ) : (
-                filteredInvoices.map((inv) => {
-                  const status = (inv.paymentStatus || "PAID").toUpperCase();
-                  return (
-                    <tr key={inv.id || inv.invoiceNumber} className="hover:bg-white transition">
-                      <td className="py-3.5 px-4 font-mono font-bold text-[var(--ink)]">
-                        {inv.invoiceNumber}
-                        <span className="block text-[10px] text-[var(--text-secondary)] font-sans font-normal">
-                          {new Date(inv.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <p className="font-bold text-[var(--ink)]">{inv.customer?.name || "Walk-in Customer"}</p>
-                        <p className="text-[10px] text-[var(--text-secondary)]">{inv.customer?.phone || "No mobile"}</p>
-                      </td>
-                      <td className="py-3.5 px-4 font-mono text-[var(--text-secondary)]">
-                        ₹{(Number(inv.cgst || 0) + Number(inv.sgst || 0)).toLocaleString("en-IN")}
-                      </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[var(--ink)] text-sm">
-                        ₹{Number(inv.grandTotal || inv.totalAmount || 0).toLocaleString("en-IN")}
-                      </td>
-                      <td className="py-3.5 px-4">
-                        {status === "PAID" && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
-                            <CheckCircle2 size={11} /> Paid
-                          </span>
-                        )}
-                        {status === "PARTIALLY_PAID" && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
-                            <Clock size={11} /> Partially Paid
-                          </span>
-                        )}
-                        {(status === "UNPAID" || status === "PENDING") && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--ink)]">
-                            <AlertTriangle size={11} /> Unpaid
-                          </span>
-                        )}
-                        {status === "RETURNED" && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--text-secondary)]">
-                            Returned / Void
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink)]" />
-                          <span className="text-[11px] font-medium text-[var(--text-secondary)]">
-                            {inv.razorpayVerified ? "Razorpay Verified" : "Cashier Settled"}
-                          </span>
-                        </div>
-                        <span className="text-[10px] text-[var(--text-muted)] block">
-                          Active ({50 - (inv.archivedDays || 0)}d until archive)
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedInvoice(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
-                            title="View Tax Invoice"
-                          >
-                            <Eye size={14} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setUpiModalInvoice(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
-                            title="Generate UPI QR"
-                          >
-                            <QrCode size={14} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleWhatsAppShare(inv)}
-                            className="w-8 h-8 rounded-full bg-white hover:bg-[var(--canvas)] text-[var(--ink-hover)] border border-[var(--border)] flex items-center justify-center transition cursor-pointer"
-                            title="Share on WhatsApp"
-                          >
-                            <Share2 size={14} />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                }))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          6. CA CONNECT: YOUR BUSINESS AND YOUR CA
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="bg-[var(--paper)] text-[var(--ink)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-8 relative overflow-hidden min-w-0">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink)]">
-              <ShieldCheck size={13} className="text-[var(--ink)]" />
-              <span>Real-Time Auditor Synchronization</span>
-            </span>
-            <h2 className="text-lg sm:text-xl font-semibold text-[var(--ink)]">
-              Your Business and Your CA. Connected Like Never Before.
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-              Every sales invoice, purchase bill, debit note, and credit return is synchronized instantly with your Chartered Accountant’s workspace.
-            </p>
-            <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs text-[var(--ink)] space-y-1">
-              <p className="font-semibold">
-                {data?.caPartner?.name ? `CA Partner: ${data.caPartner.name}` : "No Chartered Accountant connected yet"}
-              </p>
-              <p className="text-xs text-[var(--text-secondary)]">
-                {data?.caPartner?.membershipNo
-                  ? `Membership #${data.caPartner.membershipNo} • Live audit sync enabled`
-                  : "Invite your CA from CA Connect to enable direct ledger & GST audit sync."}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-            <div className="grid grid-cols-3 gap-2 text-center p-3.5 rounded-[var(--radius-panel)] bg-[var(--canvas)] border border-[var(--border)]">
-              <div>
-                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">{Number(data?.rangeBills || 0)}</span>
-                <span className="text-[11px] text-[var(--text-secondary)]">Invoices Synced</span>
-              </div>
-              <div className="border-x border-[var(--border)] px-2">
-                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">{Number(data?.rangePurchasesCount || 0)}</span>
-                <span className="text-[11px] text-[var(--text-secondary)]">Purchase Bills</span>
-              </div>
-              <div>
-                <span className="text-base font-semibold text-[var(--ink)] block tabular-nums">
-                  {Number(data?.rangeBills || 0) > 0 ? "Active" : "Idle"}
-                </span>
-                <span className="text-[11px] text-[var(--text-secondary)]">Sync Status</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <LiquidButton variant="secondary"
-                type="button"
-                onClick={() => nav("/ca-connect")}
-                className="flex-1"
-              > <span>Open CA Workspace</span> <ArrowRight size={13} /> </LiquidButton>
-              <LiquidButton variant="secondary"
-                type="button"
-                onClick={() => nav("/ca-portal")}
-                
-                title="Auditor Portal View"
-              > Auditor Portal </LiquidButton>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          7. CASH FLOW & INVENTORY VALUATION
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 min-w-0">
-        {/* Cash Flow & Expense Categories (Col 6) */}
-        <div className="lg:col-span-6 bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6  space-y-5 min-w-0">
-          <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[var(--ink)] tabular-nums text-base">
-              Cash Flow Breakdown
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
-            <div>
-              <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Period Revenue</span>
-              <p className="text-sm font-bold text-[var(--ink)] font-mono">{formatCurrencyINR(data?.rangeRevenue ?? 0)}</p>
-            </div>
-            <div>
-              <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase">Net Cash Flow</span>
-              <p className="text-sm font-bold text-[var(--ink-hover)] font-mono">
-                {formatCurrencyINR(Number(data?.rangeRevenue || 0) - Number(data?.rangeExpenses || 0) - Number(data?.rangePurchases || 0))}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-              Recorded Outflows
-            </p>
-
-            {Number(data?.rangePurchases || 0) === 0 && Number(data?.rangeExpenses || 0) === 0 ? (
-              <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] text-center text-xs text-[var(--text-secondary)]">
-                No expenses or vendor purchases recorded for this period yet.
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {(() => {
-                  const purch = Number(data?.rangePurchases || 0);
-                  const exp = Number(data?.rangeExpenses || 0);
-                  const totalOut = purch + exp || 1;
-                  return [
-                    { label: "Vendor Purchases", amount: formatCurrencyINR(purch), pct: Math.round((purch / totalOut) * 100), color: "bg-[var(--ink)]" },
-                    { label: "Operating Expenses", amount: formatCurrencyINR(exp), pct: Math.round((exp / totalOut) * 100), color: "bg-[#A1A1AA]" },
-                  ];
-                })().map((item, i) => (
-                  <div key={i} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-[var(--ink)]">{item.label}</span>
-                      <span className="font-bold font-mono text-[var(--ink)]">{item.amount}</span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden">
-                      <div className={`h-full ${item.color} rounded-full`} style={{ width: `${item.pct}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <LiquidButton variant="secondary"
-            type="button"
-            onClick={() => nav("/expenses")}
-            className="w-full"
-          > Manage All Expenses → </LiquidButton>
-        </div>
-
-        {/* Inventory & Warehouse Distribution (Col 6) */}
-        <div className="lg:col-span-6 bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6  space-y-5 min-w-0">
-          <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[var(--ink)] tabular-nums text-base">
-              Inventory &amp; Warehouses
-            </h3>
-            <span className="text-[10px] font-bold text-[var(--ink)]">
-              {Number(data?.totalProducts || 0)} Total SKUs
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 text-center">
-            <div className="p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
-              <span className="text-xl font-bold text-[var(--ink-hover)] tabular-nums block">{Number(data?.totalProducts || 0)}</span>
-              <span className="text-[10px] text-[var(--text-secondary)] font-medium">In Stock SKUs</span>
-            </div>
-            <div className="p-3.5 rounded-[var(--radius-control)] bg-white border border-[var(--border)]">
-              <span className="text-xl font-bold text-[var(--ink)] tabular-nums block">{Number(data?.lowStockProducts || 0)}</span>
-              <span className="text-[10px] text-[var(--text-secondary)] font-medium">Low Stock Alerts</span>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-              Stock Valuation Summary
-            </p>
-            {Number(data?.totalProducts || 0) === 0 ? (
-              <div className="p-4 rounded-[var(--radius-control)] bg-white border border-[var(--border)] text-center text-xs text-[var(--text-secondary)]">
-                No products or warehouse stock recorded yet. Add your first product in Inventory.
-              </div>
-            ) : (
-              <div className="p-3 rounded-[var(--radius-control)] bg-white border border-[var(--border)] flex items-center justify-between text-xs">
-                <div>
-                  <p className="font-bold text-[var(--ink)]">Active Catalog Valuation</p>
-                  <p className="text-[10px] text-[var(--text-secondary)]">{Number(data?.totalProducts || 0)} catalog items • {Number(data?.lowStockProducts || 0)} low-stock alerts</p>
-                </div>
-                <span className="font-mono font-bold text-[var(--ink)]">{formatCurrencyINR(data?.inventoryValuation ?? 0)}</span>
-              </div>
-            )}
-          </div>
-
-          <LiquidButton variant="secondary"
-            type="button"
-            onClick={() => nav("/warehouses")}
-            className="w-full"
-          > Warehouse Stock Movements → </LiquidButton>
         </div>
       </section>
 

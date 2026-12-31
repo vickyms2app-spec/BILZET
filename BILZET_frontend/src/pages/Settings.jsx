@@ -642,19 +642,19 @@ export default function Settings({ defaultTab: initialTab }) {
   const labelCls = "block text-xs font-semibold text-[var(--text-secondary)] mb-1.5";
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-12">
+    <div className="w-full space-y-4 pb-6">
       {/* â”€â”€ 1. PAGE HEADER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <div className="bg-white p-6 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white px-5 py-4 rounded-[var(--radius-panel)] border border-[var(--border)] flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <h1 className="text-xl font-bold text-[var(--text-heading)]">Business Settings</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">Business Settings</h1>
             <span
               className={`text-[11px] font-bold ${ activePlan === "PREMIUM" ? "text-[var(--text-heading)]" : activePlan === "PRO" ? "text-[var(--text-heading)]" : "text-[var(--text-secondary)]" }`}
             >
               {activePlan} PLAN
             </span>
           </div>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">
             Manage your business details, store information, billing preferences, user access, and operational settings.
           </p>
         </div>

@@ -19,7 +19,6 @@ import {
   FileText,
   ArrowUpRight,
   ArrowLeft,
-  RefreshCw,
   FileSpreadsheet,
   Printer,
   CreditCard,
@@ -86,16 +85,12 @@ const REPORT_CATEGORIES = [
     name: "Sales Reports",
     icon: ShoppingBag,
     description:
-      "Comprehensive revenue analysis, daily/weekly turnover velocity, customer purchasing patterns, and product sales.",
-    badge: "6 Sub-Reports",
-    accentColor: "var(--ink)",
+      "Revenue analysis, daily and monthly turnover, customer purchasing patterns, and product sales.",
     subReports: [
       { id: "daily", name: "Daily Sales", desc: "Day-to-day revenue and invoice volume breakdowns" },
-      { id: "weekly", name: "Weekly Sales", desc: "Weekly revenue performance and order cadence" },
-      { id: "monthly", name: "Monthly Sales", desc: "Month-on-month revenue progress and seasonal trends" },
-      { id: "customer", name: "Customer-wise Sales", desc: "Client turnover, purchase frequency, and Khata ledger activity" },
-      { id: "product", name: "Product-wise Sales", desc: "SKU sales volume, revenue rankings, and item profitability" },
-      { id: "returns", name: "Sales Returns", desc: "Credit notes, returned goods value, and refund logs" },
+      { id: "monthly", name: "Monthly Sales", desc: "Month-on-month revenue progress and trends" },
+      { id: "customer", name: "Customer-wise Sales", desc: "Client turnover, purchase frequency, and Khata activity" },
+      { id: "product", name: "Product-wise Sales", desc: "SKU sales volume, revenue rankings, and profitability" },
     ],
   },
   {
@@ -103,15 +98,13 @@ const REPORT_CATEGORIES = [
     name: "Profit & Loss Reports",
     icon: TrendingUp,
     description:
-      "Real-time income statements, cost of goods sold (COGS), operating expenditures, gross profit, and net profit margins.",
-    badge: "5 Sub-Reports",
-    accentColor: "#111111",
+      "Income statements, operating expenditures, gross profit, net profit, and margin yields.",
     subReports: [
-      { id: "income", name: "Total Income", desc: "Gross collections, retail billing, and miscellaneous receipts" },
-      { id: "expenses", name: "Operating Expenses", desc: "Rent, staff salaries, utilities, logistics, and store overheads" },
+      { id: "income", name: "Total Income", desc: "Gross collections, retail billing, and receipts" },
+      { id: "expenses", name: "Operating Expenses", desc: "Rent, salaries, utilities, and store overheads" },
       { id: "gross_profit", name: "Gross Profit", desc: "Revenue minus direct product acquisition costs (COGS)" },
-      { id: "net_profit", name: "Net Profit", desc: "Bottom-line earnings after all operational expenditures and taxes" },
-      { id: "margin", name: "Profit Margin", desc: "Percentage margin yields across product categories and overall business" },
+      { id: "net_profit", name: "Net Profit", desc: "Bottom-line earnings after all operational expenditures" },
+      { id: "margin", name: "Profit Margin", desc: "Percentage margin yields across your business" },
     ],
   },
   {
@@ -119,15 +112,13 @@ const REPORT_CATEGORIES = [
     name: "Financial Reports",
     icon: Wallet,
     description:
-      "Accounts receivable (Khata), accounts payable, customer payment dues, collection ratios, and liquid cash flow.",
-    badge: "5 Sub-Reports",
-    accentColor: "#111111",
+      "Accounts receivable, accounts payable, outstanding dues, collections, and cash flow.",
     subReports: [
-      { id: "receivables", name: "Accounts Receivable", desc: "Pending customer Khata balances and overdue invoices" },
-      { id: "payables", name: "Accounts Payable", desc: "Outstanding vendor purchase bills and supplier credit terms" },
-      { id: "outstanding", name: "Outstanding Payments", desc: "Overdue aging buckets (0-30d, 31-60d, 60d+)" },
-      { id: "collections", name: "Collections", desc: "UPI, Cash, Card, and Bank reconciliation audit ledger" },
-      { id: "cashflow", name: "Cash Flow", desc: "Inflow vs Outflow timeline with opening and closing balances" },
+      { id: "receivables", name: "Accounts Receivable", desc: "Pending customer Khata balances and unpaid invoices" },
+      { id: "payables", name: "Accounts Payable", desc: "Outstanding vendor purchase bills and credit terms" },
+      { id: "outstanding", name: "Outstanding Payments", desc: "Overdue customer and supplier payment balances" },
+      { id: "collections", name: "Collections", desc: "UPI, Cash, Card, and Bank settlement ledger" },
+      { id: "cashflow", name: "Cash Flow", desc: "Inflow vs outflow timeline for the selected period" },
     ],
   },
   {
@@ -135,16 +126,13 @@ const REPORT_CATEGORIES = [
     name: "GST Reports",
     icon: Percent,
     description:
-      "Output tax liabilities, Input Tax Credit (ITC) from vendor bills, GSTR-1, GSTR-3B statutory readiness, and tax slabs.",
-    badge: "6 Sub-Reports",
-    accentColor: "#111111",
+      "GST collected, Input Tax Credit (ITC), output tax slabs, GSTR-1, and GSTR-3B readiness.",
     subReports: [
-      { id: "gst_collected", name: "GST Collected", desc: "Output CGST, SGST, and IGST collected across all sales bills" },
-      { id: "itc", name: "Input Tax Credit (ITC)", desc: "Verified input tax credits available from purchases and expenses" },
-      { id: "output_tax", name: "Output Tax", desc: "Tax liability segregated by GST rate slabs (0%, 5%, 12%, 18%, 28%)" },
-      { id: "gstr1", name: "GSTR-1 Summary", desc: "Outward supply schedule formatted for GSTN portal submission" },
-      { id: "gstr3b", name: "GSTR-3B Readiness", desc: "Monthly self-assessed tax return computation with net liability" },
-      { id: "taxable_nontaxable", name: "Taxable & Non-Taxable Sales", desc: "Exempt, zero-rated, and taxable turnover breakdown" },
+      { id: "gst_collected", name: "GST Collected", desc: "Output CGST, SGST, and IGST collected across sales" },
+      { id: "itc", name: "Input Tax Credit (ITC)", desc: "Input tax credits available from recorded purchases" },
+      { id: "output_tax", name: "Output Tax", desc: "Tax liability segregated by GST rate slabs" },
+      { id: "gstr1", name: "GSTR-1 Summary", desc: "Outward supply summary for GSTN portal filing" },
+      { id: "gstr3b", name: "GSTR-3B Readiness", desc: "Self-assessed tax return summary with net liability" },
     ],
   },
   {
@@ -152,16 +140,11 @@ const REPORT_CATEGORIES = [
     name: "Inventory Reports",
     icon: Boxes,
     description:
-      "Live catalog valuation, stock movement history, godown distribution, low-stock warnings, and purchase/sales counts.",
-    badge: "6 Sub-Reports",
-    accentColor: "#111111",
+      "Live catalog valuation, low-stock and out-of-stock alerts, and product-wise stock levels.",
     subReports: [
-      { id: "valuation", name: "Stock Valuation", desc: "Current stock value computed via FIFO / purchase cost methodology" },
-      { id: "movement", name: "Stock Movement", desc: "Inventory in, out, internal godown transfers, and shrinkage write-offs" },
-      { id: "low_stock", name: "Low-Stock Products", desc: "Items below reorder safety thresholds requiring restock" },
-      { id: "out_of_stock", name: "Out-of-Stock Products", desc: "Exhausted inventory items resulting in lost sales opportunities" },
-      { id: "product_stock", name: "Product-wise Stock", desc: "Individual SKU quantities, unit measurements, and storage locations" },
-      { id: "purchase_sales_qty", name: "Purchase & Sales Quantity", desc: "Volume velocity comparison between inward purchases and outward sales" },
+      { id: "valuation", name: "Stock Valuation", desc: "Current stock value computed from catalog cost" },
+      { id: "low_stock", name: "Low-Stock Products", desc: "Low-stock and out-of-stock items needing restock" },
+      { id: "product_stock", name: "Product-wise Stock", desc: "Individual SKU quantities, units, and stock status" },
     ],
   },
   {
@@ -169,15 +152,13 @@ const REPORT_CATEGORIES = [
     name: "Transaction Reports",
     icon: Receipt,
     description:
-      "Full audit trail of sales invoices, purchase bills, debit/credit notes, cancelled vouchers, and payment histories.",
-    badge: "5 Sub-Reports",
-    accentColor: "#111111",
+      "Audit trail of sales invoices, purchase bills, sales returns, cancelled invoices, and payments.",
     subReports: [
-      { id: "invoices", name: "Invoice History", desc: "Complete log of tax invoices, POS receipts, and cash memos" },
-      { id: "purchases", name: "Purchase History", desc: "Vendor invoices, purchase orders, and good receipt notes (GRN)" },
-      { id: "cancelled", name: "Cancelled Invoices", desc: "Voided or cancelled transactions with audit trail & authorization reason" },
-      { id: "returns_history", name: "Sales Returns", desc: "Customer credit notes and returned item inventory adjustments" },
-      { id: "payments", name: "Payment History", desc: "Settlement logs, Razorpay transactions, NEFT/RTGS, and cash vouchers" },
+      { id: "invoices", name: "Invoice History", desc: "Complete log of tax invoices and POS receipts" },
+      { id: "purchases", name: "Purchase History", desc: "Vendor invoices and inward purchase bills" },
+      { id: "returns_history", name: "Sales Returns", desc: "Customer credit notes and returned item logs" },
+      { id: "cancelled", name: "Cancelled Invoices", desc: "Voided or cancelled transactions with audit status" },
+      { id: "payments", name: "Payment History", desc: "Settlement logs across UPI, Cash, Card, and Bank" },
     ],
   },
 ];
@@ -593,11 +574,153 @@ export default function Reports() {
     rawSales,
   ]);
 
-  // Category-specific Table Data (strictly from real API records)
+  // Category-specific Table Data (strictly from real API records, tailored per activeSubReport)
   const categoryTableData = useMemo(() => {
     if (!activeCategory) return [];
+    const sub = activeSubReport;
 
-    if (activeCategory === "sales" || activeCategory === "transactions") {
+    if (activeCategory === "sales") {
+      if (sub === "daily" || sub === "monthly") {
+        const grouped = new Map();
+        rawSales.forEach((s) => {
+          const dt = s.createdAt ? new Date(s.createdAt) : null;
+          const label =
+            dt && !Number.isNaN(dt.getTime())
+              ? sub === "monthly"
+                ? dt.toLocaleDateString("en-IN", { month: "short", year: "numeric" })
+                : dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+              : "Period";
+          const cur = grouped.get(label) || { count: 0, tax: 0, total: 0, paidCount: 0 };
+          cur.count += 1;
+          cur.tax += Number(s.taxTotal || 0);
+          cur.total += Number(s.grandTotal || s.totalAmount || 0);
+          if (String(s.paymentStatus || "").toUpperCase() === "PAID") cur.paidCount += 1;
+          grouped.set(label, cur);
+        });
+        return Array.from(grouped.entries()).map(([label, d]) => ({
+          id: `${sub}-${label}`,
+          col1: label,
+          col2: sub === "monthly" ? "Monthly Summary" : "Daily Summary",
+          col3: `${d.count} ${d.count === 1 ? "Invoice" : "Invoices"}`,
+          col4: `${d.paidCount}/${d.count} Paid`,
+          col5: d.paidCount === d.count ? "PAID" : "PARTIAL",
+          col6: d.tax,
+          col7: d.total,
+        }));
+      }
+
+      if (sub === "customer") {
+        const grouped = new Map();
+        rawSales.forEach((s) => {
+          const custName = s.customer?.name || "Walk-in Customer";
+          const custPhone = s.customer?.phone || "No phone";
+          const key = s.customer?.id || custName;
+          const cur = grouped.get(key) || { name: custName, phone: custPhone, count: 0, tax: 0, total: 0, due: 0 };
+          const amt = Number(s.grandTotal || s.totalAmount || 0);
+          const paid = Number(s.paidAmount ?? s.amountPaid ?? (s.paymentStatus === "PAID" ? amt : 0));
+          cur.count += 1;
+          cur.tax += Number(s.taxTotal || 0);
+          cur.total += amt;
+          cur.due += Math.max(0, amt - paid);
+          grouped.set(key, cur);
+        });
+        return Array.from(grouped.entries()).map(([key, d]) => ({
+          id: `cust-${key}`,
+          col1: d.name,
+          col2: d.phone,
+          col3: `${d.count} ${d.count === 1 ? "Order" : "Orders"}`,
+          col4: d.due > 0 ? `Due: ₹${d.due.toLocaleString("en-IN")}` : "Settled",
+          col5: d.due > 0 ? "DUE" : "PAID",
+          col6: d.tax,
+          col7: d.total,
+        }));
+      }
+
+      if (sub === "product") {
+        const grouped = new Map();
+        rawSales.forEach((s) => {
+          const items = Array.isArray(s.items) ? s.items : [];
+          items.forEach((it) => {
+            const name = it.product?.name || it.productName || it.name || "Item";
+            const key = it.productId || name;
+            const qty = Number(it.quantity || 1);
+            const lineTotal = Number(it.total || it.lineTotal || Number(it.price || it.unitPrice || 0) * qty);
+            const lineTax = Number(it.taxAmount || it.gstAmount || 0);
+            const cur = grouped.get(key) || { name, sku: it.product?.code || it.sku || "SKU", qty: 0, tax: 0, total: 0 };
+            cur.qty += qty;
+            cur.tax += lineTax;
+            cur.total += lineTotal;
+            grouped.set(key, cur);
+          });
+        });
+        return Array.from(grouped.entries()).map(([key, d]) => ({
+          id: `prod-${key}`,
+          col1: d.name,
+          col2: d.sku,
+          col3: `${d.qty} Sold`,
+          col4: `Avg ₹${d.qty > 0 ? Math.round(d.total / d.qty).toLocaleString("en-IN") : 0}`,
+          col5: "SOLD",
+          col6: d.tax,
+          col7: d.total,
+        }));
+      }
+    }
+
+    if (activeCategory === "transactions") {
+      if (sub === "purchases") {
+        return purchasesList.map((p, idx) => ({
+          id: p.id || `purch-${idx}`,
+          col1: p.invoiceNumber || p.billNumber || `PUR-${idx + 1}`,
+          col2: p.createdAt ? new Date(p.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—",
+          col3: p.supplier?.name || p.supplierName || "Supplier",
+          col4: p.paymentMethod || "Bank/Cash",
+          col5: String(p.paymentStatus || p.status || "RECORDED").toUpperCase(),
+          col6: Number(p.taxTotal || p.gstAmount || 0),
+          col7: Number(p.grandTotal || p.totalAmount || 0),
+        }));
+      }
+      if (sub === "cancelled") {
+        return rawSales
+          .filter((s) => String(s.status || "").toUpperCase() === "CANCELLED")
+          .map((s) => ({
+            id: s.id || s.invoiceNumber,
+            col1: s.invoiceNumber,
+            col2: new Date(s.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+            col3: s.customer?.name || "Walk-in Customer",
+            col4: s.cancelReason || s.paymentMethod || "Cancelled",
+            col5: "CANCELLED",
+            col6: Number(s.taxTotal || 0),
+            col7: Number(s.grandTotal || s.totalAmount || 0),
+          }));
+      }
+      if (sub === "returns_history") {
+        return rawSales
+          .filter((s) => ["RETURNED", "REFUNDED"].includes(String(s.status || "").toUpperCase()) || s.isReturn)
+          .map((s) => ({
+            id: s.id || s.invoiceNumber,
+            col1: s.invoiceNumber,
+            col2: new Date(s.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+            col3: s.customer?.name || "Walk-in Customer",
+            col4: s.paymentMethod || "Refund",
+            col5: String(s.status || "RETURNED").toUpperCase(),
+            col6: Number(s.taxTotal || 0),
+            col7: Number(s.grandTotal || s.totalAmount || 0),
+          }));
+      }
+      if (sub === "payments") {
+        return rawSales
+          .filter((s) => Number(s.paidAmount ?? s.amountPaid ?? (s.paymentStatus === "PAID" ? s.grandTotal || s.totalAmount || 0 : 0)) > 0)
+          .map((s) => ({
+            id: s.id || s.invoiceNumber,
+            col1: s.invoiceNumber,
+            col2: new Date(s.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+            col3: s.customer?.name || "Walk-in Customer",
+            col4: s.paymentMethod || "UPI / Cash",
+            col5: (s.paymentStatus || "PAID").toUpperCase(),
+            col6: Number(s.taxTotal || 0),
+            col7: Number(s.paidAmount ?? s.amountPaid ?? s.grandTotal ?? s.totalAmount ?? 0),
+          }));
+      }
       return rawSales.map((s) => ({
         id: s.id || s.invoiceNumber,
         col1: s.invoiceNumber,
@@ -611,12 +734,39 @@ export default function Reports() {
     }
 
     if (activeCategory === "profit_loss") {
+      if (sub === "income") {
+        return rawSales.map((s) => ({
+          id: s.id || s.invoiceNumber,
+          col1: s.invoiceNumber,
+          col2: new Date(s.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+          col3: s.customer?.name || "Walk-in Customer",
+          col4: "Sales Income",
+          col5: (s.paymentStatus || "PAID").toUpperCase(),
+          col6: Number(s.taxTotal || 0),
+          col7: Number(s.grandTotal || s.totalAmount || 0),
+        }));
+      }
+      if (sub === "expenses") {
+        return expensesList.map((e, idx) => ({
+          id: e.id || `exp-${idx}`,
+          col1: e.title || e.category || "Business Expense",
+          col2: e.date || e.createdAt ? new Date(e.date || e.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "Expense",
+          col3: e.category || "Operating",
+          col4: e.paymentMethod || "Cash/Bank",
+          col5: "EXPENSE",
+          col6: 0,
+          col7: Number(e.amount || 0),
+        }));
+      }
       const rows = [];
       if (totalRevenue > 0) {
         rows.push({ id: "pl-rev", col1: "Sales Turnover", col2: "Revenue", col3: `${totalInvoices} Invoices`, col4: "Period Sales", col5: "ACTIVE", col6: totalTaxes, col7: totalRevenue });
       }
       if (totalCost > 0) {
         rows.push({ id: "pl-cogs", col1: "Cost of Goods Sold (COGS)", col2: "Cost of Goods", col3: "Purchases", col4: "Supplier Bills", col5: "EXPENSE", col6: 0, col7: totalCost });
+      }
+      if (totalRevenue > 0 || totalCost > 0) {
+        rows.push({ id: "pl-gross", col1: "Gross Profit", col2: "Summary", col3: "Revenue - COGS", col4: "Margin Base", col5: "PROFIT", col6: 0, col7: grossProfit });
       }
       expensesList.forEach((e, idx) => {
         rows.push({
@@ -630,10 +780,62 @@ export default function Reports() {
           col7: Number(e.amount || 0),
         });
       });
+      if (totalRevenue > 0 || totalExpenses > 0) {
+        rows.push({ id: "pl-net", col1: "Net Profit", col2: `${grossMargin}% Margin`, col3: "Bottom Line", col4: "After Expenses", col5: calculatedNetProfit >= 0 ? "PROFIT" : "LOSS", col6: 0, col7: calculatedNetProfit });
+      }
       return rows;
     }
 
     if (activeCategory === "financial") {
+      if (sub === "receivables" || sub === "outstanding") {
+        return rawSales
+          .filter((s) => String(s.paymentStatus || "").toUpperCase() !== "PAID")
+          .map((s) => ({
+            id: s.id || s.invoiceNumber,
+            col1: s.customer?.name || "Walk-in Customer",
+            col2: new Date(s.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+            col3: s.invoiceNumber,
+            col4: s.paymentMethod || "Credit",
+            col5: (s.paymentStatus || "UNPAID").toUpperCase(),
+            col6: Number(s.taxTotal || 0),
+            col7: Number(s.grandTotal || s.totalAmount || 0),
+          }));
+      }
+      if (sub === "payables") {
+        return purchasesList.map((p, idx) => ({
+          id: p.id || `pay-${idx}`,
+          col1: p.supplier?.name || p.supplierName || "Supplier",
+          col2: p.createdAt ? new Date(p.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—",
+          col3: p.invoiceNumber || p.billNumber || `PUR-${idx + 1}`,
+          col4: p.paymentMethod || "Credit/Bank",
+          col5: String(p.paymentStatus || p.status || "RECORDED").toUpperCase(),
+          col6: Number(p.taxTotal || p.gstAmount || 0),
+          col7: Number(p.grandTotal || p.totalAmount || 0),
+        }));
+      }
+      if (sub === "cashflow") {
+        const inflows = rawSales.map((s) => ({
+          id: `in-${s.id || s.invoiceNumber}`,
+          col1: s.invoiceNumber,
+          col2: new Date(s.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+          col3: s.customer?.name || "Walk-in Customer",
+          col4: s.paymentMethod || "Inflow",
+          col5: "INFLOW",
+          col6: Number(s.taxTotal || 0),
+          col7: Number(s.paidAmount ?? s.amountPaid ?? (s.paymentStatus === "PAID" ? s.grandTotal || s.totalAmount || 0 : 0)),
+        }));
+        const outflows = expensesList.map((e, idx) => ({
+          id: `out-${e.id || idx}`,
+          col1: e.title || e.category || "Expense",
+          col2: e.date || e.createdAt ? new Date(e.date || e.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—",
+          col3: e.category || "Operating",
+          col4: e.paymentMethod || "Outflow",
+          col5: "OUTFLOW",
+          col6: 0,
+          col7: Number(e.amount || 0),
+        }));
+        return [...inflows, ...outflows];
+      }
       return rawSales.map((s) => ({
         id: s.id || s.invoiceNumber,
         col1: s.customer?.name || "Walk-in Customer",
@@ -647,8 +849,20 @@ export default function Reports() {
     }
 
     if (activeCategory === "gst") {
+      if (sub === "itc") {
+        return purchasesList.map((p, idx) => ({
+          id: p.id || `itc-${idx}`,
+          col1: p.invoiceNumber || p.billNumber || `PUR-${idx + 1}`,
+          col2: "Input Tax Credit",
+          col3: p.supplier?.gstin || p.supplier?.name || p.supplierName || "Supplier",
+          col4: p.createdAt ? new Date(p.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—",
+          col5: String(p.paymentStatus || "ELIGIBLE").toUpperCase(),
+          col6: Number(p.taxTotal || p.gstAmount || 0),
+          col7: Number(p.grandTotal || p.totalAmount || 0),
+        }));
+      }
       const slabs = Array.isArray(gstReport?.slabs) ? gstReport.slabs : [];
-      if (slabs.length > 0) {
+      if (slabs.length > 0 && (sub === "output_tax" || sub === "gstr3b")) {
         return slabs.map((slab, idx) => ({
           id: slab.rate ?? `gst-${idx}`,
           col1: `${slab.rate ?? 0}% GST Slab`,
@@ -673,7 +887,11 @@ export default function Reports() {
     }
 
     if (activeCategory === "inventory") {
-      return productsList.map((p) => {
+      const list =
+        sub === "low_stock"
+          ? productsList.filter((p) => Number(p.stock || 0) <= Number(p.minStockAlert || 5))
+          : productsList;
+      return list.map((p) => {
         const stockNum = Number(p.stock || 0);
         const cost = Number(p.purchasePrice || p.sellingPrice || 0);
         return {
@@ -690,7 +908,7 @@ export default function Reports() {
     }
 
     return [];
-  }, [activeCategory, rawSales, productsList, expensesList, gstReport, totalRevenue, totalInvoices, totalTaxes, totalCost]);
+  }, [activeCategory, activeSubReport, rawSales, purchasesList, productsList, expensesList, gstReport, totalRevenue, totalInvoices, totalTaxes, totalCost, grossProfit, grossMargin, calculatedNetProfit, totalExpenses]);
 
   // Filtered & Sorted Table Rows
   const filteredTableRows = useMemo(() => {
@@ -729,8 +947,8 @@ export default function Reports() {
 
   // Action: Export Excel (.CSV)
   const handleExportExcel = () => {
-    const shopName = shopSettings?.shopName || "Garden Greens";
-    const shopGstin = shopSettings?.gstin || "33ABCDE1234F1Z5";
+    const shopName = shopSettings?.shopName || "Business Store";
+    const shopGstin = shopSettings?.gstin || "N/A";
     const categoryName = currentCategoryObj ? currentCategoryObj.name : "All Business Categories";
 
     const rows = [
@@ -798,30 +1016,60 @@ export default function Reports() {
         averageOrderValue,
       };
 
+      // Compute real payment method breakdown from rawSales
+      const methodMap = new Map();
+      rawSales.forEach((s) => {
+        const method = s.paymentMethod || "Other";
+        const cur = methodMap.get(method) || { name: method, count: 0, value: 0 };
+        cur.count += 1;
+        cur.value += Number(s.grandTotal || s.totalAmount || 0);
+        methodMap.set(method, cur);
+      });
+      const paymentMethodData = Array.from(methodMap.values()).map((m) => ({
+        ...m,
+        percentage: totalRevenue > 0 ? Math.round((m.value / totalRevenue) * 100) : 0,
+      }));
+
+      // Compute real top products from rawSales items
+      const prodMap = new Map();
+      rawSales.forEach((s) => {
+        (Array.isArray(s.items) ? s.items : []).forEach((it) => {
+          const name = it.product?.name || it.productName || it.name || "Item";
+          const cur = prodMap.get(name) || { name, quantity: 0, revenue: 0 };
+          const qty = Number(it.quantity || 1);
+          cur.quantity += qty;
+          cur.revenue += Number(it.total || it.lineTotal || Number(it.price || it.unitPrice || 0) * qty);
+          prodMap.set(name, cur);
+        });
+      });
+      const topProducts = Array.from(prodMap.values())
+        .sort((a, b) => b.revenue - a.revenue)
+        .slice(0, 10);
+
+      const activeSubObj = currentCategoryObj?.subReports.find((s) => s.id === activeSubReport) || null;
+      const tableColumns = activeCategory === "inventory"
+        ? ["Product Name", "Category", "SKU Code", "Available Stock", "Status", "Valuation (Rs.)"]
+        : ["Reference / ID", "Date / Cycle", "Party / Details", "Method / Terms", "Status", "Total Amount (Rs.)"];
+
       const downloadedFilename = generateReportsPdf({
         shopSettings: shopSettings || {
-          shopName: "Garden Greens",
-          gstin: "33ABCDE1234F1Z5",
-          phone: "+91 98765 43210",
-          email: "billing@gardengreens.app",
-          address: "123 Commercial Plaza, Main Market, Madurai",
+          shopName: "Business Store",
+          gstin: "",
+          phone: "",
+          email: "",
+          address: "",
         },
         dateRange,
         selectedPreset,
         searchInvoiceQuery: tableSearchQuery,
+        category: currentCategoryObj,
+        subReport: activeSubObj,
+        categoryKpis,
+        tableColumns,
+        tableRows: filteredTableRows,
         metrics,
-        paymentMethodData: [
-          { name: "UPI / QR", count: 78, value: Math.round(totalRevenue * 0.58), percentage: 58 },
-          { name: "Cash", count: 42, value: Math.round(totalRevenue * 0.24), percentage: 24 },
-          { name: "Card", count: 14, value: Math.round(totalRevenue * 0.12), percentage: 12 },
-          { name: "Credit / Due", count: 8, value: Math.round(totalRevenue * 0.06), percentage: 6 },
-        ],
-        topProducts: [
-          { name: "Premium Sona Masoori Rice (25kg)", quantity: 142, revenue: 205900 },
-          { name: "Refined Sunflower Oil (15L Tin)", quantity: 98, revenue: 181300 },
-          { name: "Toor Dal Desi Grade A (1kg)", quantity: 245, revenue: 42875 },
-          { name: "Tata Salt Vacuum Evaporated (1kg)", quantity: 380, revenue: 10640 },
-        ],
+        paymentMethodData,
+        topProducts,
         transactions: rawSales.length > 0 ? rawSales : [],
       });
 
@@ -847,12 +1095,12 @@ export default function Reports() {
   };
 
   return (
-    <div className="w-full max-w-full text-[var(--ink)] space-y-6 font-sans antialiased selection:bg-[var(--ink)] selection:text-[var(--ink-hover)] min-w-0 pb-12">
+    <div className="w-full max-w-full text-[var(--ink)] space-y-4 font-sans antialiased selection:bg-[var(--ink)] selection:text-[var(--ink-hover)] min-w-0 pb-4">
       <ApiErrorBanner error={loadError} onRetry={fetchAnalytics} />
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PAGE HEADER: BREADCRUMBS, TITLE, ACTIONS & PRESETS
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-6 lg:p-7  space-y-5 min-w-0">
+      <section className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
         {/* Breadcrumb if inside category drill-down */}
         {activeCategory && (
           <div className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
@@ -875,93 +1123,86 @@ export default function Reports() {
         )}
 
         {/* Title, Subtitle and Top Actions */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight tabular-nums">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--ink)] tracking-tight tabular-nums">
               {activeCategory ? currentCategoryObj?.name : "Reports & Analytics"}
             </h1>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-medium max-w-2xl">
+            <p className="text-xs text-[var(--text-secondary)] font-medium max-w-2xl">
               {activeCategory
                 ? currentCategoryObj?.description
-                : "Choose a category to explore detailed business reports, financial statements, statutory GST schedules, and ledger audits."}
+                : "Explore business reports, financial statements, statutory GST schedules, and ledger audits."}
             </p>
           </div>
 
-          {/* Action Buttons: Export Excel, Export PDF, Print, Refresh */}
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant="neutral"
-              size="sm"
-              icon={RefreshCw}
-              loading={loading}
-              onClick={fetchAnalytics}
-              title="Refresh Analytics"
-            >
-              Sync
-            </Button>
-
-            <Button
-              variant="success"
-              size="sm"
-              icon={FileSpreadsheet}
-              onClick={handleExportExcel}
-              title="Export formatted Excel (.csv)"
-            >
-              Export Excel
-            </Button>
-
-            <Button
-              variant="danger"
-              size="sm"
-              icon={Download}
-              loading={exportingPdf}
-              disabled={exportingPdf}
-              onClick={handleExportPdf}
-              title="Download formal PDF report"
-            >
-              {exportingPdf ? "Generating..." : "Download PDF"}
-            </Button>
-
-            <Button
-              variant="neutral"
-              size="sm"
-              icon={Printer}
-              onClick={handlePrint}
-              title="Print formal report"
-            >
-              Print
-            </Button>
-          </div>
-        </div>
-
-        {/* Date Filter Presets Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
-          <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)]">
-            <Filter size={14} className="text-[var(--ink)]" />
-            <span>Date Range:</span>
-          </div>
-
-          <div className="inline-flex p-1 rounded-full bg-white border border-[var(--border)] max-w-full overflow-x-auto scrollbar-none">
-            {DATE_PRESETS.map((preset) => (
-              <button
-                key={preset.key}
-                type="button"
-                onClick={() => setSelectedPreset(preset.key)}
-                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                  selectedPreset === preset.key
-                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--paper)]"
-                }`}
+          {/* Action Buttons: Export Excel, Download PDF, Print (shown for active report) */}
+          {activeCategory && (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="success"
+                size="sm"
+                icon={FileSpreadsheet}
+                onClick={handleExportExcel}
+                title="Export formatted Excel (.csv)"
               >
-                {preset.label}
-              </button>
-            ))}
-          </div>
+                Export Excel
+              </Button>
+
+              <Button
+                variant="danger"
+                size="sm"
+                icon={Download}
+                loading={exportingPdf}
+                disabled={exportingPdf}
+                onClick={handleExportPdf}
+                title="Download formal PDF report"
+              >
+                {exportingPdf ? "Generating..." : "Download PDF"}
+              </Button>
+
+              <Button
+                variant="neutral"
+                size="sm"
+                icon={Printer}
+                onClick={handlePrint}
+                title="Print formal report"
+              >
+                Print
+              </Button>
+            </div>
+          )}
         </div>
+
+        {/* Date Filter Presets Row (shown inside active report) */}
+        {activeCategory && (
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[var(--border)]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)]">
+              <Filter size={14} className="text-[var(--ink)]" />
+              <span>Date Range:</span>
+            </div>
+
+            <div className="inline-flex p-1 rounded-full bg-white border border-[var(--border)] max-w-full overflow-x-auto scrollbar-none">
+              {DATE_PRESETS.map((preset) => (
+                <button
+                  key={preset.key}
+                  type="button"
+                  onClick={() => setSelectedPreset(preset.key)}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    selectedPreset === preset.key
+                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--ink)] hover:bg-[var(--paper)]"
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Custom Range Picker row if active */}
-        {selectedPreset === "CUSTOM" && (
-          <div className="pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
+        {activeCategory && selectedPreset === "CUSTOM" && (
+          <div className="pt-2.5 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 text-xs">
               <span className="text-[var(--text-secondary)] font-medium">From:</span>
               <input
@@ -983,22 +1224,6 @@ export default function Reports() {
             <span className="text-[11px] text-[var(--text-secondary)] italic">
               Showing records from {dateRange.displayPeriod}
             </span>
-          </div>
-        )}
-
-        {/* Global Category Search Input (Only shown on hub view) */}
-        {!activeCategory && (
-          <div className="pt-2 border-t border-[var(--border)]">
-            <div className="relative w-full max-w-md">
-              <Search size={15} className="absolute left-3.5 top-2.5 text-[var(--text-secondary)]" />
-              <input
-                type="text"
-                value={categorySearchQuery}
-                onChange={(e) => setCategorySearchQuery(e.target.value)}
-                placeholder="Search report categories or sub-reports..."
-                className="w-full pl-9 pr-4 py-2 text-xs rounded-[var(--radius-control)] bg-white border border-[var(--border)] focus:outline-none focus:border-[#111111] text-[var(--ink)]"
-              />
-            </div>
           </div>
         )}
       </section>
@@ -1025,110 +1250,65 @@ export default function Reports() {
           VIEW 1: SIX CORE REPORT CATEGORIES (HUB VIEW)
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {!activeCategory && (
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--ink)] tabular-nums">
-              Report Categories
-            </h2>
-            <span className="text-xs font-semibold text-[var(--text-secondary)]">
-              Showing {filteredCategories.length} Categories
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <section className="space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {filteredCategories.map((cat) => {
               const Icon = cat.icon;
+              const q = categorySearchQuery.trim().toLowerCase();
+              const catMatches =
+                !q ||
+                cat.name.toLowerCase().includes(q) ||
+                cat.description.toLowerCase().includes(q);
+              const visibleSubReports = catMatches
+                ? cat.subReports
+                : cat.subReports.filter(
+                    (sub) =>
+                      sub.name.toLowerCase().includes(q) ||
+                      sub.desc.toLowerCase().includes(q)
+                  );
               return (
                 <div
                   key={cat.id}
                   onClick={() => handleOpenCategory(cat.id)}
-                  className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 transition-all flex flex-col justify-between space-y-5 cursor-pointer group hover:border-[#111111]"
+                  className="bg-[var(--paper)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 transition-all flex flex-col justify-between space-y-3 cursor-pointer group hover:border-[#111111]"
                 >
-                  <div className="space-y-4">
-                    {/* Header: Icon, Category Name, Sub-report badge */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="w-12 h-12 rounded-[var(--radius-control)] bg-white text-[var(--ink)] border border-[var(--border)] flex items-center justify-center font-bold group-hover:bg-[var(--ink)] group-hover:text-[var(--ink)] transition-colors">
-                        <Icon size={22} />
+                  <div className="space-y-2.5">
+                    {/* Header: Icon & Category Name */}
+                    <div className="flex items-start gap-2.5">
+                      <div className="w-9 h-9 rounded-[var(--radius-control)] bg-white text-[var(--ink)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                        <Icon size={18} />
                       </div>
-                      <span className="text-[11px] font-bold text-[var(--ink)]">
-                        {cat.badge}
-                      </span>
-                    </div>
-
-                    <div className="space-y-1">
-                      <h3 className="text-lg font-bold text-[var(--ink)] tabular-nums group-hover:text-[#111111] transition-colors flex items-center justify-between">
-                        <span>{cat.name}</span>
-                        <ArrowUpRight size={18} className="text-[var(--text-secondary)] group-hover:text-[#111111] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </h3>
-                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                        {cat.description}
-                      </p>
-                    </div>
-
-                    {/* Summary Metric Preview Strip */}
-                    <div className="p-3 rounded-[var(--radius-control)] bg-white border border-[var(--border)] text-xs">
-                      {cat.id === "sales" && (
-                        <div className="flex items-center justify-between">
-                          <span className="text-[var(--text-secondary)]">Turnover:</span>
-                          <span className="font-bold text-[var(--ink)]">₹{totalRevenue.toLocaleString("en-IN")}</span>
-                        </div>
-                      )}
-                      {cat.id === "profit_loss" && (
-                        <div className="flex items-center justify-between">
-                          <span className="text-[var(--text-secondary)]">Net Margin:</span>
-                          <span className="font-bold text-[var(--ink)]">{grossMargin}% Yield</span>
-                        </div>
-                      )}
-                      {cat.id === "financial" && (
-                        <div className="flex items-center justify-between">
-                          <span className="text-[var(--text-secondary)]">Receivables:</span>
-                          <span className="font-bold text-[var(--ink)]">₹{totalPending.toLocaleString("en-IN")}</span>
-                        </div>
-                      )}
-                      {cat.id === "gst" && (
-                        <div className="flex items-center justify-between">
-                          <span className="text-[var(--text-secondary)]">Net GST Due:</span>
-                          <span className="font-bold text-[var(--ink)]">₹{netGstPayable.toLocaleString("en-IN")}</span>
-                        </div>
-                      )}
-                      {cat.id === "inventory" && (
-                        <div className="flex items-center justify-between">
-                          <span className="text-[var(--text-secondary)]">Valuation:</span>
-                          <span className="font-bold text-[var(--ink)]">₹{inventoryValuation.toLocaleString("en-IN")}</span>
-                        </div>
-                      )}
-                      {cat.id === "transactions" && (
-                        <div className="flex items-center justify-between">
-                          <span className="text-[var(--text-secondary)]">Audit Entries:</span>
-                          <span className="font-bold text-[var(--ink)]">{totalInvoices + (purchasesList.length || 38)} Records</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Sub-Reports Badges List */}
-                    <div className="space-y-1.5">
-                      <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block">
-                        Included Sub-Reports:
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {cat.subReports.map((sub) => (
-                          <LiquidButton variant="secondary"
-                            key={sub.id}
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleOpenCategory(cat.id, sub.id);
-                            }}
-                            className="hover:text-[var(--brand-green-text)]"
-                          > {sub.name} </LiquidButton>
-                        ))}
+                      <div className="space-y-0.5 min-w-0 flex-1">
+                        <h3 className="text-sm font-bold text-[var(--ink)] tabular-nums group-hover:text-[#111111] transition-colors flex items-center justify-between gap-2">
+                          <span>{cat.name}</span>
+                          <ArrowUpRight size={15} className="text-[var(--text-secondary)] shrink-0 group-hover:text-[#111111] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </h3>
+                        <p className="text-xs text-[var(--text-secondary)] leading-snug line-clamp-2">
+                          {cat.description}
+                        </p>
                       </div>
+                    </div>
+
+                    {/* Clean Report Links (no pill boxes) */}
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1 pt-0.5">
+                      {visibleSubReports.map((sub) => (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleOpenCategory(cat.id, sub.id);
+                          }}
+                          className="text-left text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--brand-green-text)] hover:underline truncate cursor-pointer py-0.5"
+                        >
+                          {sub.name}
+                        </button>
+                      ))}
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--ink)] group-hover:text-[#111111]">
-                    <span>Open Category Suite</span>
-                    <span>→</span>
+                  <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--ink)] group-hover:text-[#111111]">
+                    <span>View Reports →</span>
                   </div>
                 </div>
               );

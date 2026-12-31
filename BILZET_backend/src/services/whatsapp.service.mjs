@@ -565,12 +565,16 @@ export async function sendInvoicePdfViaWhatsApp({
         where: { OR: lookupConditions },
         include: {
           business: { select: { id: true, name: true } },
+          customer: { select: { name: true, phone: true } },
+          items: true,
         },
       })
     : db.sale.findUnique({
         where: { id: cleanInvoiceId },
         include: {
           business: { select: { id: true, name: true } },
+          customer: { select: { name: true, phone: true } },
+          items: true,
         },
       }));
 
@@ -637,22 +641,117 @@ export async function sendInvoicePdfViaWhatsApp({
     );
     const fileName = `${safeInvoiceNo}.pdf`;
     const businessName = sale.business?.name || 'BILZET';
+    const customerLabel = sale.customer?.name || sale.customerName || 'Valued Customer';
+    const invoiceDateStr = sale.createdAt
+      ? new Date(sale.createdAt).toLocaleDateString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        })
+      : new Date().toLocaleDateString('en-IN');
     const grandTotalFormatted = Number(sale.grandTotal || 0).toLocaleString('en-IN', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
+    const subtotalFormatted = Number(sale.subtotal || 0).toLocaleString('en-IN', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    const taxFormatted = Number(sale.taxTotal || 0).toLocaleString('en-IN', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+
+    const itemLines = Array.isArray(sale.items) && sale.items.length > 0
+      ? sale.items
+          .slice(0, 15)
+          .map((it, idx) => {
+            const name = it.productName || it.name || `Item ${idx + 1}`;
+            const qty = Number(it.quantity ?? it.qty ?? 1);
+            const total = Number(it.total || 0).toFixed(2);
+            return `${idx + 1}. ${name} x ${qty} = ₹${total}`;
+          })
+          .join('\n')
+      : '';
+
+    const defaultMessage = [
+      `Hello ${customerLabel},`,
+      '',
+      `Thank you for shopping with *${businessName}*!`,
+      `Invoice No: *${sale.invoiceNumber}*`,
+      `Date: ${invoiceDateStr}`,
+      ...(itemLines ? ['', '*Bill Details:*', itemLines] : []),
+      '',
+      `Subtotal: ₹${subtotalFormatted}`,
+      `Tax (GST): ₹${taxFormatted}`,
+      `*Grand Total: ₹${grandTotalFormatted}*`,
+      `Payment: ${sale.paymentMode || 'Cash'} (${sale.paymentStatus || 'Paid'})`,
+      '',
+      `Thank you!`,
+    ].join('\n');
 
     const caption =
       typeof customMessage === 'string' && customMessage.trim()
         ? customMessage.trim()
-        : `Hello,\n\nYour invoice from ${businessName} is ready.\n\nInvoice Number: ${sale.invoiceNumber}\nAmount: ₹${grandTotalFormatted}\n\nPlease find your invoice attached.\n\nThank you!\n\n${businessName}`;
+        : defaultMessage;
 
-    const sentResult = await socket.sendMessage(normalizedPhone.jid, {
-      document: pdfBuffer,
-      mimetype: 'application/pdf',
-      fileName,
-      caption,
-    });
+    let targetJid = normalizedPhone.jid;
+    const normalizeJid = (jid) =>
+      typeof jid === 'string' ? jid.replace(/:\d+@/, '@') : jid;
+    const selfPhone = extractPhoneFromJid(socket.user?.id);
+    if (selfPhone && selfPhone === normalizedPhone.e164 && socket.user?.id) {
+      targetJid = normalizeJid(socket.user.id);
+    } else if (typeof socket.onWhatsApp === 'function') {
+      try {
+        const lookup = await socket.onWhatsApp(normalizedPhone.digits);
+        if (Array.isArray(lookup) && lookup[0]?.exists && lookup[0]?.jid) {
+          targetJid = normalizeJid(lookup[0].jid);
+        }
+      } catch (_) {}
+    }
+
+    let sentResult;
+    let deliveryMode = 'PDF';
+    try {
+      sentResult = await socket.sendMessage(targetJid, {
+        document: pdfBuffer,
+        mimetype: 'application/pdf',
+        fileName,
+        caption,
+      });
+    } catch (docErr) {
+      const msg = String(docErr?.message || '').toLowerCase();
+      console.warn('[WhatsApp] Document send error:', {
+        message: docErr?.message,
+        statusCode: docErr?.output?.statusCode,
+        data: docErr?.data,
+        targetJid,
+      });
+      if (msg.includes('bad-request') || msg.includes('media') || msg.includes('upload')) {
+        deliveryMode = 'TEXT_FALLBACK';
+        try {
+          sentResult = await socket.sendMessage(targetJid, {
+            text: caption,
+          });
+        } catch (textErr) {
+          const textMsg = String(textErr?.message || '').toLowerCase();
+          if (
+            textMsg.includes('bad-request') &&
+            selfPhone === normalizedPhone.e164 &&
+            socket.user?.lid
+          ) {
+            const lidJid = normalizeJid(socket.user.lid);
+            sentResult = await socket.sendMessage(lidJid, {
+              text: caption,
+            });
+          } else {
+            throw textErr;
+          }
+        }
+      } else {
+        throw docErr;
+      }
+    }
 
     const externalMessageId = sentResult?.key?.id || null;
 
@@ -678,7 +777,11 @@ export async function sendInvoicePdfViaWhatsApp({
       customerPhone: normalizedPhone.e164,
       fileName,
       messageStatus: 'SENT',
-      note: 'Submitted to WhatsApp session. Delivery depends on recipient connectivity.',
+      deliveryMode,
+      note:
+        deliveryMode === 'TEXT_FALLBACK'
+          ? 'Bill details sent as WhatsApp text message (PDF media upload fallback).'
+          : 'Submitted to WhatsApp session. Delivery depends on recipient connectivity.',
     };
   } catch (err) {
     const errMsg = err?.message || 'Failed to send invoice via WhatsApp.';

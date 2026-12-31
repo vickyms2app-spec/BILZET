@@ -117,6 +117,15 @@ export default function Billing() {
   const [placeOfSupply, setPlaceOfSupply] = useState("33 - Tamil Nadu");
   const [showGstOptions, setShowGstOptions] = useState(false);
   const [showCustDropdown, setShowCustDropdown] = useState(false);
+  const [showPhoneDropdown, setShowPhoneDropdown] = useState(false);
+  const [showNewCustomerModal, setShowNewCustomerModal] = useState(false);
+  const [savingNewCustomer, setSavingNewCustomer] = useState(false);
+  const [newCustomerForm, setNewCustomerForm] = useState({
+    name: "",
+    phone: "",
+    gstin: "",
+    address: "",
+  });
 
   // Catalog and line items
   const [availableProducts, setAvailableProducts] = useState([]);
@@ -160,6 +169,8 @@ export default function Billing() {
   const [showHeldBillsModal, setShowHeldBillsModal] = useState(false);
   const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
   const [showLivePreview, setShowLivePreview] = useState(true);
+  const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
+  const [showPostBillModal, setShowPostBillModal] = useState(false);
   const [completedInvoice, setCompletedInvoice] = useState(null);
   const [shopSettings, setShopSettings] = useState(null);
   const [draftBranding, setDraftBranding] = useState(null);
@@ -861,6 +872,36 @@ export default function Billing() {
   };
 
   // Customer Autofill
+  const handleCreateNewCustomer = async (e) => {
+    e.preventDefault();
+    const cleanName = newCustomerForm.name.trim();
+    if (!cleanName) {
+      notify("error", "Customer name is required.");
+      return;
+    }
+    setSavingNewCustomer(true);
+    try {
+      const payload = {
+        name: cleanName,
+        phone: newCustomerForm.phone.trim() || undefined,
+        gstin: newCustomerForm.gstin.trim().toUpperCase() || undefined,
+        address: newCustomerForm.address.trim() || undefined,
+        state: placeOfSupply.includes(" - ") ? placeOfSupply.split(" - ")[1] : placeOfSupply,
+      };
+      const res = await customersApi.create(payload);
+      const created = res?.customer || res?.data?.customer || res?.data || payload;
+      setAvailableCustomers((prev) => [created, ...prev]);
+      handleCustomerSelect(created);
+      setShowNewCustomerModal(false);
+      setNewCustomerForm({ name: "", phone: "", gstin: "", address: "" });
+      notify("success", `Customer "${created.name}" created and selected.`);
+    } catch (err) {
+      notify("error", err?.response?.data?.message || err?.message || "Failed to create customer.");
+    } finally {
+      setSavingNewCustomer(false);
+    }
+  };
+
   const handleCustomerSelect = (cust) => {
     setCustomerName(cust.name || "");
     if (cust.phone) setMobileNumber(cust.phone);
@@ -957,7 +998,8 @@ export default function Billing() {
       rate: Math.max(0, parseFloat(itemForm.rate) || 0),
       discount: Math.max(0, parseFloat(itemForm.discount) || 0),
       gst: Math.max(0, parseFloat(itemForm.taxRate) || 0),
-      isTaxInclusive: Boolean(itemForm.isTaxInclusive),
+      gstRate: Math.max(0, parseFloat(itemForm.taxRate) || 0),
+      isTaxInclusive: itemForm.isTaxInclusive !== undefined ? Boolean(itemForm.isTaxInclusive) : taxInclusive,
       stock: itemForm.stock,
     };
 
@@ -1239,7 +1281,7 @@ export default function Billing() {
     }
   };
 
-  const handleSaveBill = async (openPrintModal = false, { skipReset = false } = {}) => {
+  const handleSaveBill = async (openPrintModal = false, { skipReset = false, showPostActions = false } = {}) => {
     if (billCredits && !billCredits.isUnlimited && billCredits.totalRemaining <= 0) {
       notify(
         "error",
@@ -1320,6 +1362,14 @@ export default function Billing() {
       if (openPrintModal) {
         setCompletedInvoice(invoiceData);
         setShowInvoiceModal(true);
+        autoSendInvoiceToWhatsApp({
+          invoiceId: invoiceData.id,
+          invoiceNumber: finalInvoiceNumber,
+          customerPhone: mobileNumber,
+        });
+      } else if (showPostActions) {
+        setCompletedInvoice(invoiceData);
+        setShowPostBillModal(true);
         autoSendInvoiceToWhatsApp({
           invoiceId: invoiceData.id,
           invoiceNumber: finalInvoiceNumber,
@@ -1512,37 +1562,22 @@ export default function Billing() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           POS SCREEN — MONOCHROME + NEON MINT FINTECH UI
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="pos-screen min-h-screen bg-[#F7F8F7] text-[var(--text-heading)] p-3 sm:p-5 lg:p-7 space-y-5 fade-up font-sans antialiased">
-        {/* â”€â”€ 1. POS Page Header â”€â”€ */}
-        <header className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div
-              className="w-10 h-10 rounded-[var(--radius-panel)] border border-[var(--ink)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0 transition"
-            >
+      <div className="pos-screen bg-[var(--canvas)] text-[var(--text-heading)] p-1 sm:p-2 space-y-3 font-sans antialiased">
+        {/* ── 1. POS Page Header ── */}
+        <header className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] flex items-center justify-center shrink-0">
               {documentType === "quotation" ? (
-                <FileSpreadsheet size={20} strokeWidth={2} />
+                <FileSpreadsheet size={18} strokeWidth={2} />
               ) : (
-                <Receipt size={20} strokeWidth={2} />
+                <Receipt size={18} strokeWidth={2} />
               )}
             </div>
             <div>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-[20px] sm:text-[22px] font-bold text-[var(--text-heading)] tracking-tight leading-[1.3]">
-                  {documentType === "quotation" ? "Create Quotation" : "New Bill"}
-                </h1>
-                {documentType === "quotation" ? (
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--canvas)] text-[var(--text-heading)] text-[11px] font-semibold border border-[var(--border)]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#D1E7DC] animate-pulse" />
-                    <span>Quotation Mode</span>
-                  </div>
-                ) : (
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--slate-50)] text-[var(--brand-green-hover)] text-[11px] font-semibold border border-[var(--ink)]/30">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink)] animate-pulse" />
-                    <span>Active POS</span>
-                  </div>
-                )}
-              </div>
-              <div className="flex items-center gap-2.5 text-[12px] leading-[1.5] text-[var(--text-secondary)] mt-0.5 font-normal">
+              <h1 className="text-lg sm:text-xl font-bold text-[var(--text-heading)] tracking-tight leading-tight">
+                {documentType === "quotation" ? "Create Quotation" : "New Bill"}
+              </h1>
+              <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] mt-0.5">
                 <span className="font-medium text-[var(--text-heading)]">
                   {documentType === "quotation"
                     ? `Quotation #${quotationNumber}`
@@ -1560,69 +1595,63 @@ export default function Billing() {
             </div>
           </div>
 
-          {/* Action buttons & Document Type Selector */}
-          <div className="flex flex-wrap items-center gap-2.5 self-start md:self-center">
-            {/* Document Type Segmented Control */}
+          {/* Header Controls: Invoice/Quotation Toggle, Held Bills, Scan Barcode */}
+          <div className="flex flex-wrap items-center gap-2 self-start md:self-center">
             <div className="inline-flex p-1 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)]">
-              <LiquidButton variant="secondary"
+              <button
                 type="button"
                 id="doc-type-invoice-btn"
-                onClick={() => handleSwitchDocumentType("invoice")} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${documentType === "invoice" ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]" : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]" }`} > <Receipt size={13} className={documentType === "invoice" ? "text-[var(--text-heading)]" : ""} /> <span>Invoice</span> </LiquidButton>
-              <LiquidButton variant="secondary"
+                onClick={() => handleSwitchDocumentType("invoice")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer ${
+                  documentType === "invoice"
+                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-heading)]"
+                }`}
+              >
+                <Receipt size={13} />
+                <span>Invoice</span>
+              </button>
+              <button
                 type="button"
                 id="doc-type-quotation-btn"
-                onClick={() => handleSwitchDocumentType("quotation")} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${documentType === "quotation" ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]" : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]" }`} > <FileSpreadsheet size={13} className={documentType === "quotation" ? "text-[var(--text-heading)]" : ""} /> <span>Quotation</span> </LiquidButton>
+                onClick={() => handleSwitchDocumentType("quotation")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer ${
+                  documentType === "quotation"
+                    ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-heading)]"
+                }`}
+              >
+                <FileSpreadsheet size={13} />
+                <span>Quotation</span>
+              </button>
             </div>
 
-            {/* Held Bills button (Invoices only) */}
             {documentType === "invoice" && (
-              <LiquidButton variant="secondary"
+              <LiquidButton
+                variant="secondary"
                 type="button"
                 onClick={() => setShowHeldBillsModal(true)}
-                
-                title="View & Resume Parked Bills"
-              > <Clock size={14} className={heldBills.length > 0 ? "text-[var(--text-heading)]" : "text-[var(--text-secondary)]"} /> <span>Held Bills</span> {heldBills.length > 0 && ( <span className="px-1.5 py-0.2 rounded-full bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 text-[10px] font-bold"> {heldBills.length} </span> )} </LiquidButton>
+                title="View & Resume Held Bills"
+              >
+                <Clock size={14} className="text-[var(--text-secondary)]" />
+                <span>Held Bills</span>
+                {heldBills.length > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-[var(--light-green)] text-[var(--brand-green-text)] border border-[var(--light-green-border)] text-[10px] font-bold">
+                    {heldBills.length}
+                  </span>
+                )}
+              </LiquidButton>
             )}
 
-            {/* Scan Barcode button */}
-            <LiquidButton variant="secondary"
+            <LiquidButton
+              variant="secondary"
               type="button"
               onClick={() => setShowBarcodeScanner(true)}
-              
               title="Scan product barcode with device camera"
-            > <Scan size={14} className="text-[var(--text-heading)]" /> <span>Scan Barcode</span> </LiquidButton>
-
-            {/* Mobile Scanner Button */}
-            <button
-              type="button"
-              onClick={() => setShowMobileScannerModal(true)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer ${mobileScannerStatus === "connected"
-                ? "bg-[var(--slate-50)] text-[var(--brand-green-hover)] border border-[var(--ink)]/30 hover:bg-[#F7F8F7]"
-                : "bg-white text-[var(--text-heading)] border border-[var(--border)] hover:bg-[var(--canvas)]"
-                }`}
-              title="Connect mobile phone as wireless barcode scanner via QR"
             >
-              {mobileScannerStatus === "connected" ? (
-                <>
-                  <span className="w-2 h-2 rounded-full bg-[var(--ink)] animate-pulse" />
-                  <Smartphone size={14} className="text-[var(--brand-green-hover)]" />
-                  <span>Mobile: {activeMobileScanner?.deviceName || "Connected"}</span>
-                </>
-              ) : (
-                <>
-                  <Smartphone size={14} className="text-[var(--text-heading)]" />
-                  <span>Connect Mobile</span>
-                </>
-              )}
-            </button>
-
-            {/* New Bill / Fresh Document button */}
-            <LiquidButton variant="secondary"
-              type="button"
-              onClick={() => handleStartNewBill(true)}
-              
-              title={documentType === "quotation" ? "Start a fresh blank quotation" : "Start a fresh blank invoice"}
-            > <FilePlus size={14} className="text-[var(--text-secondary)]" /> <span>{documentType === "quotation" ? "New Quotation" : "New Bill"}</span> </LiquidButton>
+              <Scan size={14} className="text-[var(--text-heading)]" />
+              <span>Scan Barcode</span>
+            </LiquidButton>
           </div>
         </header>
 
@@ -1651,7 +1680,7 @@ export default function Billing() {
 
         {/* Free Plan Bill Credits Quota Banner */}
         {billCredits && !billCredits.isUnlimited && (
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--surface)] text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-1.5 rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--surface)] text-xs">
             <div className="flex items-center gap-2">
               <span className="font-bold text-[var(--text-heading)]">Free Bill Allowance:</span>
               <span className={`font-medium ${billCredits.totalRemaining <= 10 ? 'text-[var(--text-heading)] font-bold' : 'text-[var(--text-secondary)]'}`}>
@@ -1709,11 +1738,11 @@ export default function Billing() {
           </div>
         )}
 
-        {/* â”€â”€ 50:50 Responsive POS Layout â”€â”€ */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 items-start">
-          {/* LEFT 50%: Customer Info, Items & Products, Payment & Settlement */}
-          <div className="space-y-5 min-w-0">
-            {/* â”€â”€ 2. Customer Information Section â”€â”€ */}
+        {/* ── 2-Column Responsive POS Layout: Left = Customer & Products, Right = Summary & Payment ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+          {/* LEFT COLUMN: Customer Details + Add Products */}
+          <div className="lg:col-span-7 space-y-3 min-w-0">
+            {/* ── 2. Customer Details Section ── */}
             <section
               ref={customerSectionRef}
               onKeyDown={(e) =>
@@ -1721,66 +1750,96 @@ export default function Billing() {
                   onComplete: () => searchInputRef.current?.focus(),
                 })
               }
-              className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6"
+              className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-3.5"
             >
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-[var(--border)]">
-                <div>
-                  <h2 className="text-sm sm:text-base font-bold text-[var(--text-heading)] tracking-tight">
-                    Customer Information
-                  </h2>
-                  <p className="text-xs text-[var(--text-secondary)] font-normal mt-0.5">
-                    Select an existing client or enter walk-in customer details
-                  </p>
-                </div>
-                <div className="text-[11px] font-medium text-[var(--text-heading)] bg-[var(--canvas)] border border-[var(--border)] px-2.5 py-1 rounded-[var(--radius-control)]">
-                  Place of Supply: {placeOfSupply.split(" - ")[0]}
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-[var(--border)]">
+                <h2 className="text-sm font-bold text-[var(--text-heading)] tracking-tight">
+                  Customer Details
+                </h2>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNewCustomerForm({
+                        name: customerName || "",
+                        phone: mobileNumber || "",
+                        gstin: customerGstin || "",
+                        address: customerAddress || "",
+                      });
+                      setShowNewCustomerModal(true);
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--paper)] hover:bg-[var(--canvas)] text-xs font-semibold text-[var(--text-heading)] cursor-pointer transition"
+                  >
+                    <Plus size={12} />
+                    <span>New Customer</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowGstOptions(!showGstOptions)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--paper)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-heading)] cursor-pointer transition"
+                  >
+                    <span>Additional Details</span>
+                    <ChevronDown
+                      size={13}
+                      className={`transition-transform duration-150 ${showGstOptions ? "rotate-180" : ""}`}
+                    />
+                  </button>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
-                {/* Customer Name Autocomplete */}
-                <div className="sm:col-span-2 relative">
-                  <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                    Customer Name <span className="text-[var(--text-heading)]">*</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {/* Customer Name with Search / Autocomplete */}
+                <div className="relative">
+                  <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1">
+                    Customer Name
                   </label>
                   <div className="relative">
                     <input
                       type="text"
-                      placeholder="Walk-in Retail Customer or search..."
+                      placeholder="Walk-in Customer or search by name..."
                       value={customerName}
                       onChange={(e) => {
-                        const val = e.target.value;
-                        setCustomerName(val);
+                        setCustomerName(e.target.value);
                         setShowCustDropdown(true);
                       }}
                       onFocus={() => {
                         if (availableCustomers.length > 0) setShowCustDropdown(true);
                       }}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[var(--text-muted)]/60"
+                      className="w-full h-9 px-3 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--brand-green)] transition bg-[var(--paper)] text-[var(--text-heading)] placeholder:text-[var(--text-muted)]"
                     />
 
-                    {/* Autocomplete Dropdown */}
                     {showCustDropdown && customerName.trim() && (
                       <>
                         <div
                           className="fixed inset-0 z-20"
                           onClick={() => setShowCustDropdown(false)}
                         />
-                        <div className="absolute left-0 right-0 mt-1 bg-white rounded-[var(--radius-control)] border border-[var(--border)] z-30 max-h-52 overflow-y-auto divide-y divide-[var(--border)]">
+                        <div className="absolute left-0 right-0 mt-1 bg-[var(--paper)] rounded-[var(--radius-control)] border border-[var(--border)] shadow-[var(--shadow-overlay)] z-30 max-h-52 overflow-y-auto divide-y divide-[var(--border)]">
                           {availableCustomers
-                            .filter((c) =>
-                              c.name?.toLowerCase().includes(customerName.toLowerCase())
+                            .filter(
+                              (c) =>
+                                c.name?.toLowerCase().includes(customerName.toLowerCase()) ||
+                                c.phone?.includes(customerName.trim())
                             )
+                            .slice(0, 8)
                             .map((c) => (
-                              <LiquidButton variant="secondary"
+                              <button
                                 key={c.id || c._id}
                                 type="button"
                                 onClick={() => {
                                   handleCustomerSelect(c);
                                   setShowCustDropdown(false);
                                 }}
-                                className="w-full text-left justify-between"
-                              > <div> <p className="font-semibold text-[var(--text-heading)]">{c.name}</p> <p className="text-[11px] text-[var(--text-secondary)]"> {c.phone || "No phone"} {c.gstin ? `· GSTIN: ${c.gstin}` : ""} </p> </div> <span className="text-[11px] text-[var(--text-heading)] font-bold hover:underline">Select</span> </LiquidButton>
+                                className="w-full px-3 py-2 text-left flex items-center justify-between hover:bg-[var(--canvas)] transition cursor-pointer"
+                              >
+                                <div>
+                                  <p className="text-xs font-semibold text-[var(--text-heading)]">{c.name}</p>
+                                  <p className="text-[11px] text-[var(--text-secondary)]">
+                                    {c.phone || "No mobile"} {c.gstin ? `· GSTIN: ${c.gstin}` : ""}
+                                  </p>
+                                </div>
+                                <span className="text-[11px] text-[var(--brand-green-text)] font-semibold">Select</span>
+                              </button>
                             ))}
                         </div>
                       </>
@@ -1788,99 +1847,86 @@ export default function Billing() {
                   </div>
                 </div>
 
-                {/* Mobile Number */}
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                    Phone / Mobile
+                {/* Mobile Number with Search / Autocomplete */}
+                <div className="relative">
+                  <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1">
+                    Mobile Number
                   </label>
-                  <input
-                    type="tel"
-                    placeholder="e.g. 9876543210"
-                    value={mobileNumber}
-                    onChange={(e) => setMobileNumber(e.target.value)}
-                    className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[var(--text-muted)]/60"
-                  />
-                </div>
+                  <div className="relative">
+                    <input
+                      type="tel"
+                      placeholder="Search by mobile number or enter new..."
+                      value={mobileNumber}
+                      onChange={(e) => {
+                        setMobileNumber(e.target.value);
+                        setShowPhoneDropdown(true);
+                      }}
+                      onFocus={() => {
+                        if (availableCustomers.length > 0 && mobileNumber.trim()) {
+                          setShowPhoneDropdown(true);
+                        }
+                      }}
+                      className="w-full h-9 px-3 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--brand-green)] transition bg-[var(--paper)] text-[var(--text-heading)] placeholder:text-[var(--text-muted)]"
+                    />
 
-                {/* Sale Type */}
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                    Sale Type
-                  </label>
-                  <select
-                    value={saleType}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setSaleType(val);
-                      if (val.includes("B2B")) setShowGstOptions(true);
-                    }}
-                    className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)]"
-                  >
-                    <option value="B2C — Retail Customer">B2C Retail Customer</option>
-                    <option value="B2B — Registered Business">B2B Registered</option>
-                    <option value="SEZ — Zero Rated">SEZ Export (Zero Rated)</option>
-                  </select>
+                    {showPhoneDropdown && mobileNumber.trim() && (
+                      <>
+                        <div
+                          className="fixed inset-0 z-20"
+                          onClick={() => setShowPhoneDropdown(false)}
+                        />
+                        <div className="absolute left-0 right-0 mt-1 bg-[var(--paper)] rounded-[var(--radius-control)] border border-[var(--border)] shadow-[var(--shadow-overlay)] z-30 max-h-52 overflow-y-auto divide-y divide-[var(--border)]">
+                          {availableCustomers
+                            .filter((c) => {
+                              const q = mobileNumber.trim().toLowerCase();
+                              const phone = String(c.phone || "").toLowerCase();
+                              const name = String(c.name || "").toLowerCase();
+                              return phone.includes(q) || name.includes(q);
+                            })
+                            .slice(0, 8)
+                            .map((c) => (
+                              <button
+                                key={c.id || c._id}
+                                type="button"
+                                onClick={() => {
+                                  handleCustomerSelect(c);
+                                  setShowPhoneDropdown(false);
+                                }}
+                                className="w-full px-3 py-2 text-left flex items-center justify-between hover:bg-[var(--canvas)] transition cursor-pointer"
+                              >
+                                <div>
+                                  <p className="text-xs font-semibold text-[var(--text-heading)]">{c.phone || "No mobile"}</p>
+                                  <p className="text-[11px] text-[var(--text-secondary)]">
+                                    {c.name} {c.gstin ? `· GSTIN: ${c.gstin}` : ""}
+                                  </p>
+                                </div>
+                                <span className="text-[11px] text-[var(--brand-green-text)] font-semibold">Select</span>
+                              </button>
+                            ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
 
-              {/* Place of Supply selector & Collapsible GSTIN trigger */}
-              <div className="mt-4 pt-3.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2">
-                  <label className="font-semibold text-[var(--text-heading)] shrink-0">Place of Supply:</label>
-                  <select
-                    value={placeOfSupply}
-                    onChange={(e) => setPlaceOfSupply(e.target.value)}
-                    className="px-2.5 py-1 text-xs border border-[var(--border)] rounded-lg bg-white text-[var(--text-heading)] outline-none focus:border-[var(--ink)]"
-                  >
-                    {INDIAN_STATES.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                  {isInterState && (
-                    <span className="text-[10px] font-semibold text-[var(--text-heading)]">
-                      Inter-State (IGST)
-                    </span>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setShowGstOptions(!showGstOptions)}
-                  className="text-[var(--text-heading)] hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <span>{showGstOptions ? "Hide" : "+ Add"} GSTIN &amp; Billing Address</span>
-                  <ChevronDown
-                    size={14}
-                    className={`transition-transform duration-200 ${showGstOptions ? "rotate-180" : ""
-                      }`}
-                  />
-                </button>
-              </div>
-
-              {/* Expandable GSTIN & Billing Address Fields */}
+              {/* Expandable Additional Details (GSTIN, Billing Address, Sale Type, Place of Supply) */}
               {showGstOptions && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-3 pt-3.5 border-t border-[var(--border)] animate-in fade-in">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4 pt-4 border-t border-[var(--border)]">
                   <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <label className="text-xs font-semibold text-[var(--text-heading)]">Customer GSTIN</label>
-                      {saleType.includes("B2B") && !customerGstin && (
-                        <span className="text-[10px] text-[#111111] font-medium">
-                          Required for B2B ITC
-                        </span>
-                      )}
-                    </div>
+                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
+                      Customer GSTIN
+                    </label>
                     <input
                       type="text"
                       placeholder="e.g. 33AAAAA0000A1Z5"
                       value={customerGstin}
                       onChange={(e) => setCustomerGstin(e.target.value.toUpperCase())}
-                      className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] font-mono uppercase bg-white outline-none focus:border-[var(--ink)] text-[var(--text-heading)]"
+                      className="w-full h-9 px-3 text-xs border border-[var(--border)] rounded-[var(--radius-control)] font-mono uppercase bg-[var(--paper)] outline-none focus:border-[var(--brand-green)] text-[var(--text-heading)]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1">
+                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
                       Billing Address
                     </label>
                     <input
@@ -1888,38 +1934,66 @@ export default function Billing() {
                       placeholder="Street, City, State, Pincode"
                       value={customerAddress}
                       onChange={(e) => setCustomerAddress(e.target.value)}
-                      className="w-full px-3 py-2 text-xs border border-[var(--border)] rounded-[var(--radius-control)] bg-white outline-none focus:border-[var(--ink)] text-[var(--text-heading)]"
+                      className="w-full h-9 px-3 text-xs border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)] outline-none focus:border-[var(--brand-green)] text-[var(--text-heading)]"
                     />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
+                      Sale Type
+                    </label>
+                    <select
+                      value={saleType}
+                      onChange={(e) => setSaleType(e.target.value)}
+                      className="w-full h-9 px-3 text-xs border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)] outline-none focus:border-[var(--brand-green)] text-[var(--text-heading)]"
+                    >
+                      <option value="B2C — Retail Customer">B2C Retail Customer</option>
+                      <option value="B2B — Registered Business">B2B Registered</option>
+                      <option value="SEZ — Zero Rated">SEZ Export (Zero Rated)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
+                      Place of Supply
+                    </label>
+                    <select
+                      value={placeOfSupply}
+                      onChange={(e) => setPlaceOfSupply(e.target.value)}
+                      className="w-full h-9 px-3 text-xs border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)] outline-none focus:border-[var(--brand-green)] text-[var(--text-heading)]"
+                    >
+                      {INDIAN_STATES.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
               )}
             </section>
 
-            {/* â”€â”€ 3. Items & Products Section â”€â”€ */}
-            <section className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6">
-              {/* Header */}
-              <div className="mb-4 pb-3 border-b border-[var(--border)]">
-                <h2 className="text-sm sm:text-base font-bold text-[var(--text-heading)] tracking-tight">
-                  Items &amp; Products
+            {/* ── 3. Add Products Section (No images, clean 6-column table) ── */}
+            <section className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-[var(--border)]">
+                <h2 className="text-sm font-bold text-[var(--text-heading)] tracking-tight">
+                  Add Products
                 </h2>
-                <p className="text-xs text-[var(--text-secondary)] font-normal mt-0.5">
-                  Scan barcodes, search inventory or add custom line items
-                </p>
+                <span className="text-[11px] font-medium text-[var(--text-secondary)]">
+                  {taxInclusive ? "GST Inclusive (MRP)" : "GST Exclusive"}
+                </span>
               </div>
 
-              {/* 1. Single Row Product Search & Toolbar */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 mb-4">
-                {/* Search Input consuming flexible width */}
+              {/* Search + Add Item Toolbar */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-2.5">
                 <div className="relative flex-1 min-w-0">
                   <div className="relative flex items-center">
                     <Search
                       size={15}
-                      className="absolute left-3.5 text-[var(--text-secondary)] pointer-events-none"
+                      className="absolute left-3 text-[var(--text-secondary)] pointer-events-none"
                     />
                     <input
                       ref={searchInputRef}
                       type="text"
-                      placeholder="Search products by name, code or scan barcode..."
+                      placeholder="Search products by name or barcode..."
                       value={productSearchQuery}
                       onChange={(e) => {
                         setProductSearchQuery(e.target.value);
@@ -1928,7 +2002,7 @@ export default function Billing() {
                       onFocus={() => {
                         if (productSearchQuery.trim()) setShowProductSearchResults(true);
                       }}
-                      className="w-full h-10 pl-9 pr-16 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] placeholder-[var(--text-muted)]/60"
+                      className="w-full h-9 pl-9 pr-16 text-xs border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--brand-green)] transition bg-[var(--paper)] text-[var(--text-heading)] placeholder:text-[var(--text-muted)]"
                     />
                     <div className="absolute right-2 flex items-center gap-1">
                       {productSearchQuery && (
@@ -1938,7 +2012,7 @@ export default function Billing() {
                             setProductSearchQuery("");
                             setShowProductSearchResults(false);
                           }}
-                          className="p-1 text-[var(--text-secondary)] hover:bg-[var(--slate-600)] rounded transition cursor-pointer"
+                          className="p-1 text-[var(--text-secondary)] hover:text-[var(--text-heading)] rounded transition cursor-pointer"
                           title="Clear search"
                         >
                           <X size={14} />
@@ -1947,29 +2021,28 @@ export default function Billing() {
                       <button
                         type="button"
                         onClick={() => setShowBarcodeScanner(true)}
-                        className="p-1 text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded-lg transition cursor-pointer"
-                        title="Scan barcode with camera"
+                        className="p-1 text-[var(--text-heading)] hover:bg-[var(--canvas)] rounded transition cursor-pointer"
+                        title="Scan barcode"
                       >
                         <Scan size={15} />
                       </button>
                     </div>
                   </div>
 
-                  {/* Search Results Popover */}
                   {showProductSearchResults && productSearchQuery.trim() && (
                     <>
                       <div
                         className="fixed inset-0 z-20"
                         onClick={() => setShowProductSearchResults(false)}
                       />
-                      <div className="absolute left-0 right-0 mt-1.5 bg-white rounded-[var(--radius-control)] border border-[var(--border)] z-30 max-h-64 overflow-y-auto divide-y divide-[var(--border)]">
+                      <div className="absolute left-0 right-0 mt-1 bg-[var(--paper)] rounded-[var(--radius-control)] border border-[var(--border)] shadow-[var(--shadow-overlay)] z-30 max-h-64 overflow-y-auto divide-y divide-[var(--border)]">
                         {filteredProducts.length === 0 ? (
                           <div className="p-3 text-center text-xs text-[var(--text-secondary)]">
-                            No matching catalog products found.
+                            No matching products found.
                           </div>
                         ) : (
                           filteredProducts.map((p) => (
-                            <LiquidButton variant="primary"
+                            <button
                               key={p.id || p._id}
                               type="button"
                               onClick={() => {
@@ -1977,8 +2050,23 @@ export default function Billing() {
                                 setProductSearchQuery("");
                                 setShowProductSearchResults(false);
                               }}
-                              className="w-full text-left justify-between"
-                            > <div> <p className="font-semibold text-[var(--text-heading)]">{p.name}</p> <p className="text-[11px] text-[var(--text-secondary)]"> SKU: {p.sku || p.barcode || "N/A"} &bull; HSN: {p.hsn || "1904"}{" "} &bull; Stock: {p.stock ?? 0} </p> </div> <div className="text-right"> <span className="font-semibold text-[var(--text-heading)]"> ₹{p.sellingPrice || p.price || 0} </span> <span className="block text-[10px] text-[var(--brand-green-hover)] font-bold"> + Add to Bill </span> </div> </LiquidButton>
+                              className="w-full px-3.5 py-2.5 text-left flex items-center justify-between hover:bg-[var(--canvas)] transition cursor-pointer"
+                            >
+                              <div>
+                                <p className="text-xs font-semibold text-[var(--text-heading)]">{p.name}</p>
+                                <p className="text-[11px] text-[var(--text-secondary)]">
+                                  SKU: {p.sku || p.barcode || "N/A"} &bull; Stock: {p.stock ?? 0} &bull; GST: {p.gstRate ?? 18}%
+                                </p>
+                              </div>
+                              <div className="text-right">
+                                <span className="text-xs font-semibold text-[var(--text-heading)] font-mono">
+                                  ₹{p.sellingPrice || p.price || 0}
+                                </span>
+                                <span className="block text-[10px] text-[var(--brand-green-text)] font-semibold">
+                                  + Add
+                                </span>
+                              </div>
+                            </button>
                           ))
                         )}
                       </div>
@@ -1986,68 +2074,28 @@ export default function Billing() {
                   )}
                 </div>
 
-                {/* Pricing Mode Selector (Inclusive MRP vs Exclusive Std) */}
-                <div className="h-10 inline-flex items-center p-1 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] text-xs shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setTaxInclusive(true)}
-                    className={`h-8 px-3 rounded-lg font-medium transition cursor-pointer text-xs ${taxInclusive
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold"
-                      : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
-                      }`}
-                    title="Unit rate already includes GST (MRP)"
-                  >
-                    Inclusive (MRP)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTaxInclusive(false)}
-                    className={`h-8 px-3 rounded-lg font-medium transition cursor-pointer text-xs ${!taxInclusive
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold"
-                      : "text-[var(--text-secondary)] hover:bg-[var(--slate-600)]"
-                      }`}
-                    title="Tax calculated on top of unit rate"
-                  >
-                    Exclusive (Std)
-                  </button>
-                </div>
-
-                {/* Primary Dark "Add Item" Button */}
-                <LiquidButton variant="primary"
+                <LiquidButton
+                  variant="primary"
                   type="button"
                   id="primary-add-item-btn"
                   onClick={handleOpenAddItem}
-                  className="shrink-0"
+                  className="shrink-0 h-9"
                   title="Add custom line item or select from inventory"
-                > <Plus size={15} strokeWidth={2.5} className="" /> <span>Add Item</span> </LiquidButton>
+                >
+                  <Plus size={15} strokeWidth={2.5} />
+                  <span>Add Item</span>
+                </LiquidButton>
               </div>
 
-              {/* 2. Product Table or Empty State */}
+              {/* Product Table or Clean Text Empty State */}
               {items.length === 0 ? (
-                <div className="py-12 px-4 text-center border border-dashed border-[var(--border)] rounded-[var(--radius-panel)] bg-[var(--canvas)] space-y-3">
-                  <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--ink)] border border-[var(--ink)] text-white flex items-center justify-center mx-auto">
-                    <ShoppingBag size={20} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[var(--text-heading)] text-sm">
-                      No items added to bill yet
-                    </h3>
-                    <p className="text-xs text-[var(--text-secondary)] max-w-sm mx-auto mt-1">
-                      Search your catalog, scan a barcode, or add an item to get started.
-                    </p>
-                  </div>
-                  <div className="flex justify-center gap-2.5 pt-2">
-                    <LiquidButton variant="secondary"
-                      type="button"
-                      onClick={() => setShowBarcodeScanner(true)}
-                      
-                    > <Scan size={14} className="text-[var(--text-heading)]" /> <span>Scan Barcode</span> </LiquidButton>
-                    <LiquidButton variant="primary"
-                      type="button"
-                      onClick={handleOpenAddItem}
-                      
-                    > <Plus size={14} className="" /> <span>Add First Item</span> </LiquidButton>
-                  </div>
+                <div className="py-6 px-4 text-center border border-dashed border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--canvas)]">
+                  <p className="text-sm font-semibold text-[var(--text-heading)]">
+                    No products added to this bill
+                  </p>
+                  <p className="text-xs text-[var(--text-secondary)] mt-1">
+                    Search above by product name or barcode, or click Add Item to begin.
+                  </p>
                 </div>
               ) : (
                 <div
@@ -2058,29 +2106,24 @@ export default function Billing() {
                       onComplete: () => searchInputRef.current?.focus(),
                     })
                   }
-                  className="overflow-x-auto rounded-[var(--radius-control)] border border-[#F7F8F7] bg-white"
+                  className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--paper)]"
                 >
                   <table className="w-full text-xs text-left border-collapse">
-                    <thead className="bg-[#EAF7F0] border-b border-[#F7F8F7] text-[#737373] font-semibold text-[11px]">
+                    <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-secondary)] font-semibold text-[11px]">
                       <tr>
-                        <th className="py-2.5 px-2 text-center w-8">#</th>
-                        <th className="py-2.5 px-3 min-w-[170px]">Product / Description</th>
-                        <th className="py-2.5 px-2 text-center w-20">HSN/SAC</th>
-                        <th className="py-2.5 px-2 text-center w-24">Qty</th>
-                        <th className="py-2.5 px-2 text-center w-16">Unit</th>
-                        <th className="py-2.5 px-2 text-right w-22">Rate (₹)</th>
-                        <th className="py-2.5 px-2 text-center w-18">Disc. (%)</th>
-                        <th className="py-2.5 px-2 text-center w-20">GST (%)</th>
-                        <th className="py-2.5 px-3 text-right w-24">Amount (₹)</th>
-                        <th className="py-2.5 px-2 text-center w-10">Actions</th>
+                        <th className="py-2.5 px-3 min-w-[160px]">Product Name</th>
+                        <th className="py-2.5 px-2 text-right w-24">Price (₹)</th>
+                        <th className="py-2.5 px-2 text-center w-28">Quantity</th>
+                        <th className="py-2.5 px-2 text-center w-20">Discount (%)</th>
+                        <th className="py-2.5 px-3 text-right w-24">Total (₹)</th>
+                        <th className="py-2.5 px-2 text-center w-14">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F7F8F7] bg-white">
+                    <tbody className="divide-y divide-[var(--border)] bg-[var(--paper)]">
                       {items.map((item, idx) => {
                         const calculated = calculatedItems[idx];
                         const isLowStock =
                           item.stock !== undefined && item.stock > 0 && item.qty > item.stock;
-
                         const discountPctValue =
                           item.discountPercent !== undefined
                             ? item.discountPercent
@@ -2091,74 +2134,60 @@ export default function Billing() {
                         return (
                           <tr
                             key={item.id || idx}
-                            className="text-[#16A36A] hover:bg-[#EAF7F0]/60 transition"
+                            className="hover:bg-[var(--canvas)]/60 transition-colors"
                           >
-                            {/* 1. # */}
-                            <td className="py-2.5 px-2 text-center text-[var(--text-secondary)] font-mono text-[11px]">
-                              {idx + 1}
-                            </td>
-
-                            {/* 2. Product / Description */}
+                            {/* Product Name (Text only, no images) */}
                             <td className="py-2.5 px-3">
-                              <div className="flex items-center gap-2">
-                                {item.imageUrl ? (
-                                  <img
-                                    src={item.imageUrl}
-                                    alt={item.name}
-                                    className="w-7 h-7 rounded-md object-cover border border-[#F7F8F7] shrink-0"
-                                  />
-                                ) : null}
-                                <div className="min-w-0 flex-1">
-                                  <p
-                                    className="font-medium text-[#16A36A] truncate text-xs"
-                                    title={item.name}
-                                  >
-                                    {item.name}
-                                  </p>
-                                  <div className="flex items-center gap-1.5 text-[10px] text-[var(--text-secondary)] font-mono">
-                                    <span>{item.sku || item.code || `PRD-${idx + 1}`}</span>
-                                    {isLowStock && (
-                                      <span className="text-[#111111] font-medium bg-[#EAF7F0] px-1 rounded text-[9px]">
-                                        Stock: {item.stock}
-                                      </span>
-                                    )}
-                                  </div>
-                                </div>
+                              <p className="font-semibold text-[var(--text-heading)] text-xs truncate" title={item.name}>
+                                {item.name}
+                              </p>
+                              <div className="flex items-center gap-2 text-[10px] text-[var(--text-muted)]">
+                                <span>{item.sku || item.code || `Item ${idx + 1}`}</span>
+                                <span>&bull; GST {item.gst !== undefined ? item.gst : (item.gstRate ?? 18)}%</span>
+                                {isLowStock && (
+                                  <span className="text-[var(--danger)] font-semibold">
+                                    Stock: {item.stock}
+                                  </span>
+                                )}
                               </div>
                             </td>
 
-                            {/* 3. HSN/SAC */}
-                            <td className="py-2.5 px-2 text-center">
+                            {/* Price */}
+                            <td className="py-2.5 px-2 text-right">
                               <input
-                                type="text"
-                                value={item.hsn || ""}
-                                placeholder="1904"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                data-table-row={idx}
+                                data-table-col={1}
+                                value={item.rate}
                                 onChange={(e) => {
                                   const updated = [...items];
-                                  updated[idx].hsn = e.target.value;
+                                  updated[idx].rate = Math.max(0, Number(e.target.value));
                                   setItems(updated);
                                 }}
-                                className="w-16 h-7 text-center font-mono text-[11px] border border-[var(--border)] rounded-lg outline-none focus:border-[var(--ink)] bg-white text-[var(--text-heading)] placeholder-[var(--text-muted)]/60"
+                                className="w-20 h-8 px-2 border border-[var(--border)] rounded-[var(--radius-control)] text-right font-mono font-medium text-[var(--text-heading)] outline-none focus:border-[var(--brand-green)] bg-[var(--paper)] text-xs"
                               />
                             </td>
 
-                            {/* 4. Qty */}
+                            {/* Quantity */}
                             <td className="py-2.5 px-2 text-center">
-                              <div className="inline-flex items-center border border-[#F7F8F7] rounded-lg bg-white overflow-hidden h-7">
-                                <LiquidButton variant="secondary"
+                              <div className="inline-flex items-center border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)] overflow-hidden h-8">
+                                <button
                                   type="button"
                                   onClick={() => {
                                     const updated = [...items];
                                     const current = parseFloat(updated[idx].qty) || 1;
                                     const step = isDecimalUnit(item.unit) ? 0.5 : 1;
                                     const minVal = isDecimalUnit(item.unit) ? 0.001 : 1;
-                                    const newQty = Math.max(minVal, Number((current - step).toFixed(3)));
-                                    updated[idx].qty = newQty;
+                                    updated[idx].qty = Math.max(minVal, Number((current - step).toFixed(3)));
                                     setItems(updated);
                                   }}
-                                  className="w-6 text-[#737373] hover:text-[#16A36A] select-none"
+                                  className="w-7 h-8 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-heading)] hover:bg-[var(--canvas)] cursor-pointer select-none"
                                   title="Decrease quantity"
-                                > - </LiquidButton>
+                                >
+                                  -
+                                </button>
                                 <input
                                   type="number"
                                   step="any"
@@ -2183,16 +2212,12 @@ export default function Billing() {
                                   onBlur={() => {
                                     const updated = [...items];
                                     const num = parseFloat(item.qty);
-                                    if (isNaN(num) || num <= 0) {
-                                      updated[idx].qty = isDecimalUnit(item.unit) ? 0.5 : 1;
-                                    } else {
-                                      updated[idx].qty = num;
-                                    }
+                                    updated[idx].qty = isNaN(num) || num <= 0 ? (isDecimalUnit(item.unit) ? 0.5 : 1) : num;
                                     setItems(updated);
                                   }}
-                                  className="w-10 h-7 text-center font-bold text-[#16A36A] outline-none border-x border-[#F7F8F7] bg-transparent text-xs"
+                                  className="w-11 h-8 text-center font-semibold text-[var(--text-heading)] outline-none border-x border-[var(--border)] bg-transparent text-xs"
                                 />
-                                <LiquidButton variant="secondary"
+                                <button
                                   type="button"
                                   onClick={() => {
                                     const updated = [...items];
@@ -2205,54 +2230,15 @@ export default function Billing() {
                                     updated[idx].qty = newQty;
                                     setItems(updated);
                                   }}
-                                  className="w-6 text-[#737373] hover:text-[#16A36A] select-none"
+                                  className="w-7 h-8 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-heading)] hover:bg-[var(--canvas)] cursor-pointer select-none"
                                   title="Increase quantity"
-                                > + </LiquidButton>
+                                >
+                                  +
+                                </button>
                               </div>
                             </td>
 
-                            {/* 5. Unit */}
-                            <td className="py-2.5 px-2 text-center">
-                              <select
-                                value={item.unit || "piece"}
-                                onChange={(e) => {
-                                  const updated = [...items];
-                                  updated[idx].unit = e.target.value;
-                                  setItems(updated);
-                                }}
-                                className="h-7 px-1.5 text-[11px] font-medium border border-[var(--border)] rounded-lg bg-white outline-none focus:border-[var(--ink)] text-[var(--text-heading)] text-center capitalize cursor-pointer"
-                              >
-                                <option value="piece">Pcs</option>
-                                <option value="kg">kg</option>
-                                <option value="gram">g</option>
-                                <option value="litre">L</option>
-                                <option value="ml">ml</option>
-                                <option value="meter">m</option>
-                                <option value="box">Box</option>
-                                <option value="pack">Pack</option>
-                                <option value="set">Set</option>
-                              </select>
-                            </td>
-
-                            {/* 6. Rate (₹) */}
-                            <td className="py-2.5 px-2 text-right">
-                              <input
-                                type="number"
-                                min="0"
-                                step="0.01"
-                                data-table-row={idx}
-                                data-table-col={1}
-                                value={item.rate}
-                                onChange={(e) => {
-                                  const updated = [...items];
-                                  updated[idx].rate = Math.max(0, Number(e.target.value));
-                                  setItems(updated);
-                                }}
-                                className="w-20 h-7 px-2 border border-[var(--border)] rounded-lg text-right font-mono font-medium text-[var(--text-heading)] outline-none focus:border-[var(--ink)] bg-white text-xs"
-                              />
-                            </td>
-
-                            {/* 7. Disc. (%) */}
+                            {/* Discount (%) */}
                             <td className="py-2.5 px-2 text-center">
                               <input
                                 type="number"
@@ -2271,48 +2257,25 @@ export default function Billing() {
                                   updated[idx].discount = Number(((gross * pct) / 100).toFixed(2));
                                   setItems(updated);
                                 }}
-                                className="w-14 h-7 px-1 border border-[var(--border)] rounded-lg text-center font-mono text-[var(--text-heading)] outline-none focus:border-[var(--ink)] bg-white text-xs"
+                                className="w-16 h-8 px-1.5 border border-[var(--border)] rounded-[var(--radius-control)] text-center font-mono text-[var(--text-heading)] outline-none focus:border-[var(--brand-green)] bg-[var(--paper)] text-xs"
                               />
                             </td>
 
-                            {/* 8. GST (%) */}
-                            <td className="py-2.5 px-2 text-center">
-                              <select
-                                value={item.gst !== undefined ? item.gst : (item.gstRate !== undefined ? item.gstRate : 18)}
-                                data-table-row={idx}
-                                data-table-col={3}
-                                onChange={(e) => {
-                                  const updated = [...items];
-                                  const r = Number(e.target.value);
-                                  updated[idx].gst = r;
-                                  updated[idx].gstRate = r;
-                                  setItems(updated);
-                                }}
-                                className="h-7 px-1.5 border border-[var(--border)] rounded-lg text-center font-mono font-medium text-[var(--text-heading)] outline-none focus:border-[var(--ink)] bg-white text-xs cursor-pointer"
-                              >
-                                <option value="0">0%</option>
-                                <option value="3">3%</option>
-                                <option value="5">5%</option>
-                                <option value="12">12%</option>
-                                <option value="18">18%</option>
-                                <option value="28">28%</option>
-                              </select>
-                            </td>
-
-                            {/* 9. Amount (₹) */}
-                            <td className="py-2.5 px-3 text-right font-bold text-[#16A36A] font-mono text-xs tabular-nums">
+                            {/* Total */}
+                            <td className="py-2.5 px-3 text-right font-bold text-[var(--text-heading)] font-mono text-xs tabular-nums">
                               ₹{calculated ? calculated.total.toFixed(2) : "0.00"}
                             </td>
 
-                            {/* 10. Actions */}
+                            {/* Action */}
                             <td className="py-2.5 px-2 text-center">
                               <button
                                 type="button"
                                 onClick={() => handleRemoveItem(idx)}
-                                className="w-7 h-7 flex items-center justify-center text-[var(--text-secondary)] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-lg transition cursor-pointer mx-auto"
+                                className="w-7 h-7 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--danger)] hover:bg-[var(--danger-bg)] rounded-[var(--radius-control)] transition cursor-pointer mx-auto"
                                 title="Remove item"
+                                aria-label="Remove item"
                               >
-                                <Trash2 size={13} />
+                                <Trash2 size={14} />
                               </button>
                             </td>
                           </tr>
@@ -2322,318 +2285,14 @@ export default function Billing() {
                   </table>
                 </div>
               )}
-
-              {/* 3 & 4. Bottom Row: Left = Add another item, Right = Compact Billing Summary */}
-              {items.length > 0 && (
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pt-4 mt-3 border-t border-[#F7F8F7]/70">
-                  {/* Bottom Left: Add Another Item Button (Requirement 3) */}
-                  <div>
-                    <LiquidButton variant="secondary"
-                      type="button"
-                      id="add-another-item-btn"
-                      onClick={handleOpenAddItem}
-                      
-                      title="Add another line item to bill"
-                    > <Plus size={14} strokeWidth={2.5} className="text-[var(--text-heading)]" /> <span>Add another item</span> </LiquidButton>
-                  </div>
-
-                  {/* Bottom Right: Compact Billing Summary Card (Requirement 4) */}
-                  <div className="w-full sm:w-72 sm:ml-auto bg-white rounded-[var(--radius-control)] border border-[#F7F8F7] p-3.5 space-y-2 text-xs">
-                    {/* Subtotal */}
-                    <div className="flex items-center justify-between text-[#737373]">
-                      <span>Subtotal</span>
-                      <span className="font-mono text-[#16A36A] tabular-nums">
-                        ₹{subtotal.toFixed(2)}
-                      </span>
-                    </div>
-
-                    {/* Discount */}
-                    {totalDiscount > 0 && (
-                      <div className="flex items-center justify-between text-[#111111]">
-                        <span>Discount</span>
-                        <span className="font-mono tabular-nums">
-                          -₹{totalDiscount.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Taxable Amount */}
-                    <div className="flex items-center justify-between text-[#737373]">
-                      <span>Taxable Amount</span>
-                      <span className="font-mono text-[#16A36A] tabular-nums">
-                        ₹{subtotal.toFixed(2)}
-                      </span>
-                    </div>
-
-                    {/* GST Breakdown: CGST + SGST (Intra-state) or IGST (Inter-state) */}
-                    {isInterState ? (
-                      <div className="flex items-center justify-between text-[#737373]">
-                        <span>IGST</span>
-                        <span className="font-mono text-[#16A36A] tabular-nums">
-                          ₹{igst.toFixed(2)}
-                        </span>
-                      </div>
-                    ) : (
-                      <>
-                        <div className="flex items-center justify-between text-[#737373]">
-                          <span>CGST</span>
-                          <span className="font-mono text-[#16A36A] tabular-nums">
-                            ₹{cgst.toFixed(2)}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between text-[#737373]">
-                          <span>SGST</span>
-                          <span className="font-mono text-[#16A36A] tabular-nums">
-                            ₹{sgst.toFixed(2)}
-                          </span>
-                        </div>
-                      </>
-                    )}
-
-                    {/* Highlighted Grand Total Row with Keel dark surface and mint neon amount */}
-                    <div className="flex items-center justify-between p-2.5 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-bold mt-1">
-                      <span className="text-xs uppercase tracking-wide">
-                        Grand Total
-                      </span>
-                      <span className="text-sm sm:text-base font-mono tabular-nums text-[var(--text-heading)]">
-                        ₹{grandTotal.toFixed(2)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )}
             </section>
-
-            {/* â”€â”€ 4. Payment & Settlement Section (Invoice) OR Quotation Details & Validity (Quotation) â”€â”€ */}
-            {documentType === "quotation" ? (
-              <section className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[var(--ink)] animate-pulse" />
-                      <h2 className="text-sm sm:text-base font-bold text-[var(--text-heading)] tracking-tight">
-                        Quotation Validity, Notes &amp; Terms
-                      </h2>
-                    </div>
-                    <p className="text-xs text-[var(--text-secondary)] font-normal mt-0.5">
-                      Configure proposal validity period, customer notes, and commercial terms
-                    </p>
-                  </div>
-                  <span className="text-[11px] font-semibold text-[var(--text-heading)]">
-                    Status: {quotationStatus}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Validity Date */}
-                  <div>
-                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                      Valid Until Date
-                    </label>
-                    <input
-                      type="date"
-                      value={quotationValidityDate}
-                      onChange={(e) => setQuotationValidityDate(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)]"
-                    />
-                  </div>
-
-                  {/* Quotation Status */}
-                  <div>
-                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                      Quotation Status
-                    </label>
-                    <select
-                      value={quotationStatus}
-                      onChange={(e) => setQuotationStatus(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)]"
-                    >
-                      <option value="DRAFT">Draft</option>
-                      <option value="SENT">Sent to Customer</option>
-                      <option value="ACCEPTED">Accepted by Customer</option>
-                      <option value="REJECTED">Rejected</option>
-                      <option value="EXPIRED">Expired</option>
-                    </select>
-                  </div>
-
-                  {/* Customer Notes */}
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                      Customer Notes
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Quotation valid for 15 days from date of issue."
-                      value={quotationNotes}
-                      onChange={(e) => setQuotationNotes(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)]"
-                    />
-                  </div>
-
-                  {/* Terms & Conditions */}
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                      Terms &amp; Conditions
-                    </label>
-                    <textarea
-                      rows={3}
-                      placeholder="Commercial terms, payment requirements, delivery timeline..."
-                      value={quotationTerms}
-                      onChange={(e) => setQuotationTerms(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 transition bg-white text-[var(--text-heading)] resize-none"
-                    />
-                  </div>
-                </div>
-
-                {/* Educational Notice */}
-                <div className="p-3 bg-[var(--canvas)] border border-[var(--border)] rounded-[var(--radius-panel)] text-xs text-[var(--text-heading)] flex items-start gap-2.5">
-                  <div className="p-1 rounded-[var(--radius-control)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 shrink-0 mt-0.5">
-                    <FileSpreadsheet size={14} />
-                  </div>
-                  <div>
-                    <strong className="font-semibold block text-[var(--text-heading)]">Quotation Notice — Not a Tax Invoice</strong>
-                    <span className="text-[11px] text-[var(--text-secondary)]">
-                      Saving this quotation does not record payments, generate tax liabilities, or reduce inventory stock. Once accepted by the customer, you can convert it to an official Tax Invoice with a single click.
-                    </span>
-                  </div>
-                </div>
-              </section>
-            ) : (
-              <section className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 sm:p-6">
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-[var(--border)]">
-                  <div>
-                    <h2 className="text-sm sm:text-base font-bold text-[var(--text-heading)] tracking-tight">
-                      Payment &amp; Settlement
-                    </h2>
-                    <p className="text-xs text-[var(--text-secondary)] font-normal mt-0.5">
-                      Select tender method, record amount received, or generate UPI QR
-                    </p>
-                  </div>
-                </div>
-
-                {/* Quick tender mode shortcuts */}
-                <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <button
-                    type="button"
-                    onClick={() => handleQuickPayment("Cash", "Paid")}
-                    className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer border ${paymentMode === "Cash" && paymentStatus === "Paid"
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                      : "bg-white text-[var(--text-heading)] border-[var(--border)] hover:bg-[var(--canvas)]"
-                      }`}
-                  >
-                    <span className={paymentMode === "Cash" && paymentStatus === "Paid" ? "text-[var(--text-heading)]" : ""}>✓</span> Cash Paid
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleQuickPayment("UPI", "Paid")}
-                    className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold transition cursor-pointer border ${paymentMode === "UPI" && paymentStatus === "Paid"
-                      ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)]"
-                      : "bg-white text-[var(--text-heading)] border-[var(--border)] hover:bg-[var(--canvas)]"
-                      }`}
-                  >
-                    <span className={paymentMode === "UPI" && paymentStatus === "Paid" ? "text-[var(--text-heading)]" : ""}>✓</span> UPI Paid
-                  </button>
-
-                  <LiquidButton variant="secondary"
-                    type="button"
-                    onClick={() => setShowUpiModal(true)}
-                    
-                  > <QrCode size={14} className="text-[var(--text-heading)]" /> <span>Request UPI (QR)</span> </LiquidButton>
-
-                  <LiquidButton variant="secondary"
-                    type="button"
-                    onClick={() => setShowBarcodeScanner(true)}
-                    
-                  > <Scan size={14} className="text-[var(--text-secondary)]" /> <span>Barcode Scanner</span> </LiquidButton>
-                </div>
-
-                {/* Form Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                  {/* Payment Status */}
-                  <div>
-                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                      Payment Status
-                    </label>
-                    <select
-                      value={paymentStatus}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setPaymentStatus(val);
-                        if (val === "Paid") setAmountReceived(grandTotal);
-                        else if (val === "Unpaid") setAmountReceived(0);
-                      }}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] bg-white outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 text-[var(--text-heading)]"
-                    >
-                      <option value="Paid">Fully Paid</option>
-                      <option value="Partially Paid">Partially Paid</option>
-                      <option value="Unpaid">Unpaid / Credit</option>
-                    </select>
-                  </div>
-
-                  {/* Payment Mode */}
-                  <div>
-                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                      Payment Mode
-                    </label>
-                    <select
-                      value={paymentMode}
-                      onChange={(e) => setPaymentMode(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] bg-white outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 text-[var(--text-heading)]"
-                    >
-                      <option value="Cash">Cash</option>
-                      <option value="UPI">UPI / QR</option>
-                      <option value="Card">Debit / Credit Card</option>
-                      <option value="Bank Transfer">Bank Transfer / NEFT</option>
-                    </select>
-                  </div>
-
-                  {/* Amount Received */}
-                  <div>
-                    <label className="block text-xs font-semibold text-[var(--text-heading)] mb-1.5">
-                      Amount Received (₹)
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={amountReceived}
-                      onChange={(e) => setAmountReceived(Number(e.target.value))}
-                      className="w-full px-3 py-2 text-xs sm:text-[13px] border border-[var(--border)] rounded-[var(--radius-control)] font-mono font-medium outline-none focus:border-[var(--ink)] focus:ring-2 focus:border-[var(--slate-600)]/15 bg-white text-[var(--text-heading)]"
-                    />
-                  </div>
-                </div>
-
-                {/* Tender Balance Indicators */}
-                <div className="mt-4 pt-3.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-                  {changeDue > 0 ? (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--slate-50)] border border-[var(--ink)]/30 text-[var(--brand-green-hover)] font-semibold">
-                      <span>Change Due to Customer:</span>
-                      <strong className="font-mono font-bold">₹{changeDue.toFixed(2)}</strong>
-                    </div>
-                  ) : balanceDue > 0 ? (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[#EAF7F0] border border-[#F7F8F7] text-[#111111] font-medium">
-                      <span>Balance Remaining Due:</span>
-                      <strong className="font-mono font-bold">₹{balanceDue.toFixed(2)}</strong>
-                    </div>
-                  ) : (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--slate-50)] border border-[var(--ink)]/30 text-[var(--brand-green-hover)] font-semibold">
-                      <span className="text-[var(--brand-green-hover)]">✓ Bill fully settled</span>
-                    </div>
-                  )}
-                  <span className="text-[11px] text-[var(--text-secondary)]">
-                    Selected tender: <strong className="text-[var(--text-heading)]">{paymentMode}</strong> ({paymentStatus})
-                  </span>
-                </div>
-              </section>
-            )}
           </div>
 
-          {/* RIGHT 50%: Document Summary, Checkout Actions, Live Document Preview */}
-          <div className="sticky top-6 space-y-4 min-w-0">
-            {/* â”€â”€ 5. Document Summary Card â”€â”€ */}
-            <section className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-5 space-y-3.5">
-              <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border)]">
+          {/* RIGHT COLUMN: Bill Summary, Payment Method, Primary CTA & Advanced Options */}
+          <div className="lg:col-span-5 lg:sticky lg:top-3 space-y-3 min-w-0">
+            {/* ── 4. Bill Summary Card ── */}
+            <section className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-3.5 space-y-2">
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
                 <h2 className="text-sm font-bold text-[var(--text-heading)] tracking-tight">
                   {documentType === "quotation" ? "Quotation Summary" : "Bill Summary"}
                 </h2>
@@ -2642,39 +2301,38 @@ export default function Billing() {
                 </span>
               </div>
 
-              <div className="space-y-2 text-xs">
+              <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between text-[var(--text-secondary)]">
                   <span>Subtotal</span>
-                  <span className="font-mono text-[var(--text-heading)]">₹{subtotal.toFixed(2)}</span>
+                  <span className="font-mono text-[var(--text-heading)] tabular-nums">₹{subtotal.toFixed(2)}</span>
                 </div>
 
-                {totalDiscount > 0 && (
-                  <div className="flex justify-between text-[var(--brand-green-hover)] font-semibold">
-                    <span>Item Discounts</span>
-                    <span className="font-mono">-₹{totalDiscount.toFixed(2)}</span>
-                  </div>
-                )}
+                <div className="flex justify-between text-[var(--text-secondary)]">
+                  <span>Discount</span>
+                  <span className="font-mono text-[var(--text-heading)] tabular-nums">
+                    {totalDiscount > 0 ? `-₹${totalDiscount.toFixed(2)}` : "₹0.00"}
+                  </span>
+                </div>
 
                 <div className="flex justify-between text-[var(--text-secondary)]">
                   <span>Taxable Amount</span>
-                  <span className="font-mono text-[var(--text-heading)]">₹{subtotal.toFixed(2)}</span>
+                  <span className="font-mono text-[var(--text-heading)] tabular-nums">₹{subtotal.toFixed(2)}</span>
                 </div>
 
-                {/* GST breakdown */}
                 {isInterState ? (
                   <div className="flex justify-between text-[var(--text-secondary)]">
                     <span>IGST</span>
-                    <span className="font-mono text-[var(--text-heading)]">₹{igst.toFixed(2)}</span>
+                    <span className="font-mono text-[var(--text-heading)] tabular-nums">₹{igst.toFixed(2)}</span>
                   </div>
                 ) : (
                   <>
                     <div className="flex justify-between text-[var(--text-secondary)]">
                       <span>CGST</span>
-                      <span className="font-mono text-[var(--text-heading)]">₹{cgst.toFixed(2)}</span>
+                      <span className="font-mono text-[var(--text-heading)] tabular-nums">₹{cgst.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-[var(--text-secondary)]">
                       <span>SGST</span>
-                      <span className="font-mono text-[var(--text-heading)]">₹{sgst.toFixed(2)}</span>
+                      <span className="font-mono text-[var(--text-heading)] tabular-nums">₹{sgst.toFixed(2)}</span>
                     </div>
                   </>
                 )}
@@ -2682,242 +2340,368 @@ export default function Billing() {
                 {documentType === "invoice" && roundOff !== 0 && (
                   <div className="flex justify-between text-[var(--text-secondary)]">
                     <span>Round Off</span>
-                    <span className="font-mono text-[var(--text-heading)]">
+                    <span className="font-mono text-[var(--text-heading)] tabular-nums">
                       {roundOff > 0 ? `+₹${roundOff.toFixed(2)}` : `-₹${Math.abs(roundOff).toFixed(2)}`}
                     </span>
                   </div>
                 )}
               </div>
 
-              {/* Prominent Grand Total */}
-              <div className="pt-3 border-t border-[var(--border)] flex items-baseline justify-between">
+              <div className="pt-2 border-t border-[var(--border)] flex items-baseline justify-between">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] block">
                     {documentType === "quotation" ? "Quotation Total" : "Grand Total"}
                   </span>
-                  <span className="text-[11px] text-[var(--text-secondary)]">
-                    {taxInclusive ? "Tax Inclusive (MRP)" : "Tax Exclusive"}
+                  <span className="text-[11px] text-[var(--text-muted)]">
+                    {taxInclusive ? "GST Inclusive" : "GST Exclusive"}
                   </span>
                 </div>
-                <div className="text-right">
-                  <span className="text-2xl sm:text-3xl font-bold text-[var(--text-heading)] font-mono tracking-tight">
-                    ₹{grandTotal.toFixed(2)}
-                  </span>
-                </div>
+                <span className="text-xl font-bold text-[var(--text-heading)] font-mono tabular-nums">
+                  ₹{grandTotal.toFixed(2)}
+                </span>
               </div>
             </section>
 
-            {/* â”€â”€ 6. Primary Checkout / Quotation Actions Bar â”€â”€ */}
-            <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-4 space-y-2.5">
+            {/* ── 5. Payment Method & Generate Bill ── */}
+            <section className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] p-3.5 space-y-2.5">
               {documentType === "quotation" ? (
                 <>
-                  {/* Quotation Primary Action: Save & Print */}
-                  <LiquidButton variant="secondary"
-                    type="button"
-                    id="save-print-quotation-btn"
-                    onClick={() => handleSaveQuotation("print")} disabled={savingBill || items.length === 0} className="w-full py-2.5 px-4 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] hover:bg-[var(--light-green-hover)] disabled:opacity-40 text-[var(--brand-green-text)] text-xs sm:text-[13px] font-semibold transition cursor-pointer flex items-center justify-center gap-2" title="Save quotation and open printable document" > <Printer size={15} className="text-[var(--text-heading)]" /> <span>{savingBill ? "Saving Quotation..." : "Save & Print Quotation"}</span> </LiquidButton>
-
-                  {/* Quotation Secondary Action: Save Quotation */}
-                  <LiquidButton variant="secondary"
+                  <h2 className="text-sm font-bold text-[var(--text-heading)] tracking-tight">
+                    Save Quotation
+                  </h2>
+                  <LiquidButton
+                    variant="primary"
                     type="button"
                     id="save-quotation-btn"
-                    onClick={() => handleSaveQuotation("modal")} disabled={savingBill || items.length === 0} className="w-full py-2 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--canvas)] disabled:opacity-40 text-[var(--text-heading)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5" title="Save quotation draft/proposal without immediate print" > <Check size={14} className="text-[var(--text-heading)]" /> <span>Save Quotation (View Options)</span> </LiquidButton>
+                    onClick={() => handleSaveQuotation("modal")}
+                    disabled={savingBill || items.length === 0}
+                    className="w-full h-11 text-sm font-semibold"
+                  >
+                    <Check size={16} />
+                    <span>{savingBill ? "Saving Quotation..." : "Save Quotation"}</span>
+                  </LiquidButton>
 
-                  {/* Convert to Invoice Button if quotation was saved or editing */}
                   {(editingQuotationId || savedQuotationRecord) && (
-                    <LiquidButton variant="secondary"
+                    <LiquidButton
+                      variant="secondary"
                       type="button"
                       id="convert-quote-to-invoice-btn"
-                      onClick={() => handleConvertLoadedQuotationToInvoice(savedQuotationRecord)} className="w-full py-2.5 px-3 rounded-[var(--radius-control)] border border-[var(--border)] bg-white hover:bg-[var(--canvas)] text-[var(--text-heading)] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5" title="Convert this quotation into an active Tax Invoice" > <ArrowRight size={14} className="text-[var(--text-heading)]" /> <span>Convert to Tax Invoice &rarr;</span> </LiquidButton>
+                      onClick={() => handleConvertLoadedQuotationToInvoice(savedQuotationRecord)}
+                      className="w-full"
+                    >
+                      <ArrowRight size={14} />
+                      <span>Convert to Tax Invoice</span>
+                    </LiquidButton>
                   )}
-
-                  {/* Quotation Utility Row: Preview, Share, Clear */}
-                  <div className="grid grid-cols-3 gap-1.5 pt-1">
-                    <LiquidButton variant="secondary"
-                      type="button"
-                      onClick={() => {
-                        const snapshot = generateCurrentInvoiceSnapshot();
-                        setCompletedInvoice(snapshot);
-                        setShowInvoiceModal(true);
-                      }}
-                      disabled={items.length === 0}
-                      
-                      title="Preview quotation document"
-                    > <Eye size={13} className="text-[var(--text-secondary)]" /> <span>Preview</span> </LiquidButton>
-
-                    <LiquidButton variant="secondary"
-                      type="button"
-                      onClick={() => handleShareQuotation()}
-                      disabled={items.length === 0}
-                      
-                      title="Share quotation via WhatsApp or copy details"
-                    > <Share2 size={13} className="text-[var(--text-secondary)]" /> <span>Share</span> </LiquidButton>
-
-                    <LiquidButton variant="secondary"
-                      type="button"
-                      onClick={() => handleStartNewBill(true)}
-                      
-                      title="Clear current quotation form"
-                    > <RotateCcw size={13} /> <span>Clear</span> </LiquidButton>
-                  </div>
-
-                  {/* Direct Business WhatsApp Invoice Sharing */}
-                  <LiquidButton variant="secondary"
-                    type="button"
-                    onClick={() => setShowWhatsAppModal(true)}
-                    disabled={items.length === 0}
-                    className="w-full"
-                    title="Connect WhatsApp and send invoice PDF directly to customer"
-                  > <MessageCircle size={14} /> <span>Send via WhatsApp</span> </LiquidButton>
                 </>
               ) : (
                 <>
-                  {/* Primary action: Save & Print */}
-                  <LiquidButton variant="primary"
-                    type="button"
-                    onClick={() => handleSaveBill(true)}
-                    disabled={savingBill || items.length === 0}
-                    className="w-full sm:text-[13px]"
-                    title="Save sale permanently to database and open printable Tax Invoice"
-                  > <Printer size={15} className="text-[var(--text-heading)]" /> <span>{savingBill ? "Processing Invoice..." : "Save & Print Invoice"}</span> </LiquidButton>
-
-                  {/* Secondary action: Complete Sale (Save without print modal) */}
-                  <LiquidButton variant="primary"
-                    type="button"
-                    onClick={() => handleSaveBill(false)}
-                    disabled={savingBill || items.length === 0}
-                    className="w-full"
-                    title="Save sale and prepare fresh bill"
-                  > <Check size={14} className="text-[var(--text-heading)]" /> <span>{savingBill ? "Saving Sale..." : "Complete Sale (Quick Save)"}</span> </LiquidButton>
-
-                  {/* Utility Row: Hold Bill, PDF View, Clear */}
-                  <div className="grid grid-cols-3 gap-1.5 pt-1">
-                    <LiquidButton variant="secondary"
-                      type="button"
-                      onClick={handleHoldBill}
-                      disabled={items.length === 0}
-                      
-                      title="Hold bill to serve next customer without losing cart"
-                    > <Clock size={13} className="text-[var(--text-secondary)]" /> <span>Hold</span> </LiquidButton>
-
-                    <LiquidButton variant="secondary"
-                      type="button"
-                      onClick={() => {
-                        const snapshot = generateCurrentInvoiceSnapshot();
-                        setCompletedInvoice(snapshot);
-                        setShowInvoiceModal(true);
-                      }}
-                      disabled={items.length === 0}
-                      
-                      title="View PDF preview modal"
-                    > <Eye size={13} className="text-[var(--text-secondary)]" /> <span>PDF View</span> </LiquidButton>
-
-                    <LiquidButton variant="secondary"
-                      type="button"
-                      onClick={() => handleStartNewBill(true)}
-                      
-                      title="Clear current invoice"
-                    > <RotateCcw size={13} /> <span>Clear</span> </LiquidButton>
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-sm font-bold text-[var(--text-heading)] tracking-tight">
+                      Payment Method
+                    </h2>
+                    <span className="text-[11px] font-medium text-[var(--text-secondary)]">
+                      {paymentStatus === "Unpaid" ? "Credit / Unpaid" : `${paymentMode} · ${paymentStatus}`}
+                    </span>
                   </div>
 
-                  {/* Direct Business WhatsApp Invoice Sharing */}
-                  <LiquidButton variant="secondary"
+                  {/* 4 Simple Payment Options: Cash, UPI, Card, Credit */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {[
+                      { label: "Cash", mode: "Cash", status: "Paid" },
+                      { label: "UPI", mode: "UPI", status: "Paid" },
+                      { label: "Card", mode: "Card", status: "Paid" },
+                      { label: "Credit", mode: "Cash", status: "Unpaid" },
+                    ].map((opt) => {
+                      const isSelected =
+                        opt.label === "Credit"
+                          ? paymentStatus === "Unpaid"
+                          : paymentMode === opt.mode && paymentStatus !== "Unpaid";
+                      return (
+                        <button
+                          key={opt.label}
+                          type="button"
+                          onClick={() => handleQuickPayment(opt.mode, opt.status)}
+                          className={`h-8 px-3 rounded-[var(--radius-control)] text-xs font-semibold border transition cursor-pointer ${
+                            isSelected
+                              ? "bg-[var(--light-green)] border-[var(--light-green-border)] text-[var(--brand-green-text)]"
+                              : "bg-[var(--paper)] border-[var(--border)] text-[var(--text-heading)] hover:bg-[var(--canvas)]"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Amount Received & UPI QR shortcut */}
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex-1">
+                      <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
+                        Amount Received (₹)
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={amountReceived}
+                        onChange={(e) => {
+                          const val = Math.max(0, Number(e.target.value));
+                          setAmountReceived(val);
+                          if (val <= 0) setPaymentStatus("Unpaid");
+                          else if (val < grandTotal) setPaymentStatus("Partially Paid");
+                          else setPaymentStatus("Paid");
+                        }}
+                        className="w-full h-9 px-3 text-xs border border-[var(--border)] rounded-[var(--radius-control)] font-mono font-semibold bg-[var(--paper)] text-[var(--text-heading)] outline-none focus:border-[var(--brand-green)]"
+                      />
+                    </div>
+                    {paymentMode === "UPI" && paymentStatus !== "Unpaid" && (
+                      <div className="pt-4">
+                        <LiquidButton
+                          variant="secondary"
+                          type="button"
+                          onClick={() => setShowUpiModal(true)}
+                          className="h-9"
+                        >
+                          <QrCode size={14} />
+                          <span>UPI QR</span>
+                        </LiquidButton>
+                      </div>
+                    )}
+                  </div>
+
+                  {balanceDue > 0 && (
+                    <p className="text-[11px] text-[var(--text-secondary)]">
+                      Balance Due: <strong className="font-mono text-[var(--text-heading)]">₹{balanceDue.toFixed(2)}</strong>
+                    </p>
+                  )}
+
+                  {/* Single Clear Primary Button: Generate Bill */}
+                  <LiquidButton
+                    variant="primary"
                     type="button"
-                    onClick={() => setShowWhatsAppModal(true)}
-                    disabled={items.length === 0}
-                    className="w-full"
-                    title="Connect WhatsApp and send invoice PDF directly to customer"
-                  > <MessageCircle size={14} /> <span>Send via WhatsApp</span> </LiquidButton>
+                    id="generate-bill-btn"
+                    onClick={() => handleSaveBill(false, { showPostActions: true })}
+                    disabled={savingBill || items.length === 0}
+                    className="w-full h-10 text-sm font-semibold"
+                  >
+                    <Check size={16} />
+                    <span>{savingBill ? "Generating Bill..." : "Generate Bill"}</span>
+                  </LiquidButton>
                 </>
               )}
-            </div>
+            </section>
 
-            {/* â”€â”€ 7. Live Document Preview Card â”€â”€ */}
-            <div className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
-              <div className="px-4 py-3 bg-[var(--surface)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`w-2 h-2 rounded-full animate-pulse ${documentType === "quotation" ? "bg-[#D1E7DC]" : "bg-[var(--ink)]"
-                      }`}
-                  />
-                  <span className="text-xs font-bold text-[var(--text-heading)]">
-                    {documentType === "quotation" ? "Live Quotation Preview" : "Live Bill Preview"}
+            {/* ── 6. Expandable Advanced Options ── */}
+            <section className="bg-[var(--surface)] rounded-[var(--radius-panel)] border border-[var(--border)] overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setShowAdvancedOptions(!showAdvancedOptions)}
+                className="w-full px-4 py-2.5 flex items-center justify-between text-left hover:bg-[var(--canvas)] transition cursor-pointer"
+                aria-expanded={showAdvancedOptions}
+              >
+                <div>
+                  <span className="text-xs font-bold text-[var(--text-heading)]">Advanced Options</span>
+                  <span className="block text-[11px] text-[var(--text-muted)]">
+                    GST &amp; pricing mode, invoice settings, logo/signature, and live preview
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => handleStartEditBranding(activeBrandingEditor === "logo" ? null : "logo")}
-                    className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition cursor-pointer ${
-                      activeBrandingEditor === "logo"
-                        ? "bg-[#171717] text-white"
-                        : "bg-white text-[var(--text-heading)] border border-[var(--border)] hover:bg-[var(--canvas)]"
-                    }`}
-                  >
-                    Edit Logo
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleStartEditBranding(activeBrandingEditor === "signature" ? null : "signature")}
-                    className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition cursor-pointer ${
-                      activeBrandingEditor === "signature"
-                        ? "bg-[#171717] text-white"
-                        : "bg-white text-[var(--text-heading)] border border-[var(--border)] hover:bg-[var(--canvas)]"
-                    }`}
-                  >
-                    Edit Signature
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowLivePreview(!showLivePreview)}
-                    className="text-[11px] font-semibold text-[var(--text-heading)] hover:underline cursor-pointer flex items-center gap-1 ml-1"
-                  >
-                    {showLivePreview ? (
-                      <>
-                        <EyeOff size={13} />
-                        <span>Hide</span>
-                      </>
-                    ) : (
-                      <>
-                        <Eye size={13} />
-                        <span>Show</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
+                <ChevronDown
+                  size={16}
+                  className={`text-[var(--text-secondary)] transition-transform duration-150 ${
+                    showAdvancedOptions ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
 
-              {showLivePreview && (
-                <>
-                  <LiveBrandingEditor
-                    activeSection={activeBrandingEditor}
-                    onSelectSection={setActiveBrandingEditor}
-                    settings={effectiveShopSettings || {}}
-                    hasUnsavedChanges={Boolean(draftBranding)}
-                    saving={savingBranding}
-                    errorMessage={brandingError}
-                    onUpdateDraft={handleUpdateDraftBranding}
-                    onSelectFile={handleSelectBrandingFile}
-                    onRemoveAsset={handleRemoveDraftBranding}
-                    onResetDefaults={handleResetDraftBranding}
-                    onCancel={handleCancelDraftBranding}
-                    onSave={handleSaveDraftBranding}
-                  />
-                  <div className="p-3 overflow-y-auto max-h-[calc(100vh-320px)] bg-white">
-                    <TaxInvoice
-                      invoice={generateCurrentInvoiceSnapshot()}
-                      shopSettings={effectiveShopSettings}
-                      isModal={false}
-                      showActions={false}
-                      editableBranding={true}
-                      activeBrandingSection={activeBrandingEditor}
-                      onEditLogo={() => handleStartEditBranding("logo")}
-                      onEditSignature={() => handleStartEditBranding("signature")}
-                    />
+              {showAdvancedOptions && (
+                <div className="p-5 pt-3 border-t border-[var(--border)] space-y-4 text-xs">
+                  {/* GST & Pricing Settings */}
+                  <div className="space-y-2">
+                    <p className="font-semibold text-[var(--text-heading)]">Pricing &amp; GST Settings</p>
+                    <div className="inline-flex p-1 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTaxInclusive(true);
+                          setItems((prev) => prev.map((it) => ({ ...it, isTaxInclusive: true })));
+                        }}
+                        className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium cursor-pointer transition ${
+                          taxInclusive
+                            ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold"
+                            : "text-[var(--text-secondary)]"
+                        }`}
+                      >
+                        GST Inclusive (MRP)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTaxInclusive(false);
+                          setItems((prev) => prev.map((it) => ({ ...it, isTaxInclusive: false })));
+                        }}
+                        className={`px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium cursor-pointer transition ${
+                          !taxInclusive
+                            ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold"
+                            : "text-[var(--text-secondary)]"
+                        }`}
+                      >
+                        GST Exclusive (Std)
+                      </button>
+                    </div>
                   </div>
-                </>
+
+                  {/* Invoice / Utility Actions */}
+                  <div className="space-y-2">
+                    <p className="font-semibold text-[var(--text-heading)]">Invoice &amp; Scanner Settings</p>
+                    <div className="flex flex-wrap gap-2">
+                      {documentType === "invoice" && (
+                        <LiquidButton
+                          variant="secondary"
+                          type="button"
+                          onClick={handleHoldBill}
+                          disabled={items.length === 0}
+                        >
+                          <Clock size={13} />
+                          <span>Hold Current Bill</span>
+                        </LiquidButton>
+                      )}
+                      <LiquidButton
+                        variant="secondary"
+                        type="button"
+                        onClick={() => setShowMobileScannerModal(true)}
+                      >
+                        <Smartphone size={13} />
+                        <span>
+                          {mobileScannerStatus === "connected"
+                            ? `Mobile: ${activeMobileScanner?.deviceName || "Connected"}`
+                            : "Connect Mobile Scanner"}
+                        </span>
+                      </LiquidButton>
+                      <LiquidButton
+                        variant="secondary"
+                        type="button"
+                        onClick={() => handleStartNewBill(true)}
+                      >
+                        <RotateCcw size={13} />
+                        <span>Clear Bill</span>
+                      </LiquidButton>
+                    </div>
+                  </div>
+
+                  {/* Quotation Settings (when in Quotation mode) */}
+                  {documentType === "quotation" && (
+                    <div className="space-y-2.5 pt-2 border-t border-[var(--border)]">
+                      <p className="font-semibold text-[var(--text-heading)]">Quotation Settings</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
+                            Valid Until
+                          </label>
+                          <input
+                            type="date"
+                            value={quotationValidityDate}
+                            onChange={(e) => setQuotationValidityDate(e.target.value)}
+                            className="w-full h-9 px-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)]"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
+                            Status
+                          </label>
+                          <select
+                            value={quotationStatus}
+                            onChange={(e) => setQuotationStatus(e.target.value)}
+                            className="w-full h-9 px-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)]"
+                          >
+                            <option value="DRAFT">Draft</option>
+                            <option value="SENT">Sent</option>
+                            <option value="ACCEPTED">Accepted</option>
+                            <option value="REJECTED">Rejected</option>
+                            <option value="EXPIRED">Expired</option>
+                          </select>
+                        </div>
+                      </div>
+                      <input
+                        type="text"
+                        placeholder="Customer notes..."
+                        value={quotationNotes}
+                        onChange={(e) => setQuotationNotes(e.target.value)}
+                        className="w-full h-9 px-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)]"
+                      />
+                      <textarea
+                        rows={2}
+                        placeholder="Terms & conditions..."
+                        value={quotationTerms}
+                        onChange={(e) => setQuotationTerms(e.target.value)}
+                        className="w-full p-2.5 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)] resize-none"
+                      />
+                    </div>
+                  )}
+
+                  {/* Logo, Signature & Live Bill Preview */}
+                  <div className="space-y-2.5 pt-2 border-t border-[var(--border)]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-semibold text-[var(--text-heading)]">Logo, Signature &amp; Live Preview</p>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleStartEditBranding(activeBrandingEditor === "logo" ? null : "logo")}
+                          className="px-2 py-1 rounded-[var(--radius-control)] text-[11px] font-semibold border border-[var(--border)] bg-[var(--paper)] hover:bg-[var(--canvas)] cursor-pointer"
+                        >
+                          Edit Logo
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleStartEditBranding(activeBrandingEditor === "signature" ? null : "signature")}
+                          className="px-2 py-1 rounded-[var(--radius-control)] text-[11px] font-semibold border border-[var(--border)] bg-[var(--paper)] hover:bg-[var(--canvas)] cursor-pointer"
+                        >
+                          Edit Signature
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowLivePreview(!showLivePreview)}
+                          className="px-2 py-1 rounded-[var(--radius-control)] text-[11px] font-semibold text-[var(--brand-green-text)] hover:underline cursor-pointer"
+                        >
+                          {showLivePreview ? "Hide Preview" : "Show Preview"}
+                        </button>
+                      </div>
+                    </div>
+
+                    {showLivePreview && (
+                      <div className="border border-[var(--border)] rounded-[var(--radius-control)] overflow-hidden bg-[var(--paper)]">
+                        <LiveBrandingEditor
+                          activeSection={activeBrandingEditor}
+                          onSelectSection={setActiveBrandingEditor}
+                          settings={effectiveShopSettings || {}}
+                          hasUnsavedChanges={Boolean(draftBranding)}
+                          saving={savingBranding}
+                          errorMessage={brandingError}
+                          onUpdateDraft={handleUpdateDraftBranding}
+                          onSelectFile={handleSelectBrandingFile}
+                          onRemoveAsset={handleRemoveDraftBranding}
+                          onResetDefaults={handleResetDraftBranding}
+                          onCancel={handleCancelDraftBranding}
+                          onSave={handleSaveDraftBranding}
+                        />
+                        <div className="p-3 overflow-y-auto max-h-[420px] bg-[var(--paper)]">
+                          <TaxInvoice
+                            invoice={generateCurrentInvoiceSnapshot()}
+                            shopSettings={effectiveShopSettings}
+                            isModal={false}
+                            showActions={false}
+                            editableBranding={true}
+                            activeBrandingSection={activeBrandingEditor}
+                            onEditLogo={() => handleStartEditBranding("logo")}
+                            onEditSignature={() => handleStartEditBranding("signature")}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
               )}
-            </div>
+            </section>
           </div>
         </div>
 
@@ -3105,23 +2889,66 @@ export default function Billing() {
                   </div>
                 </div>
 
-                {/* Line total preview */}
-                <div className="p-3 bg-white rounded-[var(--radius-control)] border border-[var(--border)] flex items-center justify-between">
-                  <span className="font-semibold text-[var(--text-secondary)]">
-                    Calculated Line Total ({(itemForm.isTaxInclusive !== undefined ? Boolean(itemForm.isTaxInclusive) : taxInclusive) ? "GST Inclusive" : "GST Exclusive"}):
-                  </span>
-                  <span className="font-bold text-[var(--text-heading)] font-mono text-sm">
-                    ₹
-                    {calculateLineItemTax({
-                      rate: Math.max(0, parseFloat(itemForm.rate) || 0),
-                      qty: Math.max(0, parseFloat(itemForm.quantity) || 0),
-                      discount: Math.max(0, parseFloat(itemForm.discount) || 0),
-                      gstRate: Math.max(0, parseFloat(itemForm.taxRate) || 0),
-                      isTaxInclusive: itemForm.isTaxInclusive !== undefined ? Boolean(itemForm.isTaxInclusive) : taxInclusive,
-                      placeOfSupply,
-                    }).total.toFixed(2)}
-                  </span>
-                </div>
+                {/* GST Mode Toggle & Line Total Preview */}
+                {(() => {
+                  const modalInclusive =
+                    itemForm.isTaxInclusive !== undefined ? Boolean(itemForm.isTaxInclusive) : taxInclusive;
+                  const modalGstRate = Math.max(0, parseFloat(itemForm.taxRate) || 0);
+                  const previewCalc = calculateLineItemTax({
+                    rate: Math.max(0, parseFloat(itemForm.rate) || 0),
+                    qty: Math.max(0, parseFloat(itemForm.quantity) || 0),
+                    discount: Math.max(0, parseFloat(itemForm.discount) || 0),
+                    gstRate: modalGstRate,
+                    isTaxInclusive: modalInclusive,
+                    placeOfSupply,
+                  });
+                  return (
+                    <div className="p-3 bg-[var(--canvas)] rounded-[var(--radius-control)] border border-[var(--border)] space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
+                          GST Pricing Mode
+                        </span>
+                        <div className="inline-flex p-0.5 bg-[var(--paper)] rounded-[var(--radius-control)] border border-[var(--border)]">
+                          <button
+                            type="button"
+                            onClick={() => setItemForm({ ...itemForm, isTaxInclusive: true })}
+                            className={`px-2.5 py-1 rounded text-[11px] font-medium cursor-pointer transition ${
+                              modalInclusive
+                                ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold"
+                                : "text-[var(--text-secondary)]"
+                            }`}
+                          >
+                            Inclusive (MRP)
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setItemForm({ ...itemForm, isTaxInclusive: false })}
+                            className={`px-2.5 py-1 rounded text-[11px] font-medium cursor-pointer transition ${
+                              !modalInclusive
+                                ? "bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] font-semibold"
+                                : "text-[var(--text-secondary)]"
+                            }`}
+                          >
+                            Exclusive (+GST)
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+                        <div>
+                          <span className="font-semibold text-[var(--text-heading)] block">
+                            Calculated Line Total ({modalInclusive ? "GST Inclusive" : "GST Exclusive"}):
+                          </span>
+                          <span className="text-[11px] text-[var(--text-secondary)] font-mono">
+                            Taxable: ₹{previewCalc.taxable.toFixed(2)} + GST ({modalGstRate}%): ₹{previewCalc.tax.toFixed(2)}
+                          </span>
+                        </div>
+                        <span className="font-bold text-[var(--text-heading)] font-mono text-sm">
+                          ₹{previewCalc.total.toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 <div className="flex justify-end gap-2.5 pt-3.5 border-t border-[var(--border)]">
                   <LiquidButton variant="secondary"
@@ -3346,6 +3173,206 @@ export default function Billing() {
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           INVOICE MODAL & PRINT CONTAINER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      {/* ── New Customer Modal ── */}
+      {showNewCustomerModal && (
+        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-black/50 backdrop-blur-[1px]">
+          <div className="relative w-full max-w-md bg-[var(--surface)] rounded-[var(--radius-panel)] p-6 border border-[var(--border)] shadow-[var(--shadow-overlay)]">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+              <div>
+                <h3 className="font-bold text-[var(--text-heading)] text-base">New Customer</h3>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                  Save customer details for quick billing and tracking
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowNewCustomerModal(false)}
+                className="p-1.5 rounded-[var(--radius-control)] text-[var(--text-secondary)] hover:text-[var(--text-heading)] hover:bg-[var(--canvas)] cursor-pointer"
+                aria-label="Close"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateNewCustomer} className="space-y-3.5 pt-4 text-xs">
+              <div>
+                <label className="block font-semibold text-[var(--text-heading)] mb-1">
+                  Customer Name <span className="text-[var(--danger)]">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Karthikeyan"
+                  value={newCustomerForm.name}
+                  onChange={(e) => setNewCustomerForm({ ...newCustomerForm, name: e.target.value })}
+                  className="w-full h-9 px-3 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--text-heading)] outline-none focus:border-[var(--brand-green)]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[var(--text-heading)] mb-1">
+                  Mobile Number
+                </label>
+                <input
+                  type="tel"
+                  placeholder="e.g. 9876543210"
+                  value={newCustomerForm.phone}
+                  onChange={(e) => setNewCustomerForm({ ...newCustomerForm, phone: e.target.value })}
+                  className="w-full h-9 px-3 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--text-heading)] outline-none focus:border-[var(--brand-green)]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[var(--text-heading)] mb-1">
+                  GSTIN (Optional)
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. 33AAAAA0000A1Z5"
+                  value={newCustomerForm.gstin}
+                  onChange={(e) => setNewCustomerForm({ ...newCustomerForm, gstin: e.target.value.toUpperCase() })}
+                  className="w-full h-9 px-3 border border-[var(--border)] rounded-[var(--radius-control)] font-mono uppercase bg-[var(--paper)] text-[var(--text-heading)] outline-none focus:border-[var(--brand-green)]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[var(--text-heading)] mb-1">
+                  Billing Address (Optional)
+                </label>
+                <input
+                  type="text"
+                  placeholder="Street, City, State"
+                  value={newCustomerForm.address}
+                  onChange={(e) => setNewCustomerForm({ ...newCustomerForm, address: e.target.value })}
+                  className="w-full h-9 px-3 border border-[var(--border)] rounded-[var(--radius-control)] bg-[var(--paper)] text-[var(--text-heading)] outline-none focus:border-[var(--brand-green)]"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-3 border-t border-[var(--border)]">
+                <LiquidButton
+                  variant="secondary"
+                  type="button"
+                  onClick={() => setShowNewCustomerModal(false)}
+                >
+                  Cancel
+                </LiquidButton>
+                <LiquidButton
+                  variant="primary"
+                  type="submit"
+                  disabled={savingNewCustomer}
+                >
+                  <Plus size={14} />
+                  <span>{savingNewCustomer ? "Saving..." : "Save Customer"}</span>
+                </LiquidButton>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ── After Bill Generation Actions Modal ── */}
+      {showPostBillModal && completedInvoice && (
+        <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-black/50 backdrop-blur-[1px]">
+          <div className="relative w-full max-w-md bg-[var(--surface)] rounded-[var(--radius-panel)] p-6 border border-[var(--border)] shadow-[var(--shadow-overlay)] space-y-5">
+            <div className="flex items-start justify-between pb-3 border-b border-[var(--border)]">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-[var(--radius-control)] bg-[var(--light-green)] border border-[var(--light-green-border)] text-[var(--brand-green-text)] flex items-center justify-center shrink-0">
+                  <CheckCircle2 size={20} />
+                </div>
+                <div>
+                  <h3 className="font-bold text-[var(--text-heading)] text-base">
+                    Invoice Generated
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    #{completedInvoice.invoiceNumber} saved successfully
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPostBillModal(false);
+                  handleStartNewBill(false);
+                }}
+                className="p-1.5 rounded-[var(--radius-control)] text-[var(--text-secondary)] hover:text-[var(--text-heading)] hover:bg-[var(--canvas)] cursor-pointer"
+                aria-label="Close"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)] text-xs space-y-1.5">
+              <div className="flex justify-between">
+                <span className="text-[var(--text-secondary)]">Customer</span>
+                <span className="font-semibold text-[var(--text-heading)]">
+                  {completedInvoice.customerName || customerName || "Walk-in Customer"}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[var(--text-secondary)]">Grand Total</span>
+                <span className="font-bold font-mono text-[var(--text-heading)]">
+                  ₹{Number(completedInvoice.grandTotal ?? grandTotal).toFixed(2)}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <LiquidButton
+                variant="secondary"
+                type="button"
+                onClick={() => {
+                  setShowPostBillModal(false);
+                  setShowInvoiceModal(true);
+                }}
+                className="w-full"
+              >
+                <Printer size={14} />
+                <span>Print Invoice</span>
+              </LiquidButton>
+
+              <LiquidButton
+                variant="secondary"
+                type="button"
+                onClick={() => {
+                  setShowPostBillModal(false);
+                  setShowInvoiceModal(true);
+                }}
+                className="w-full"
+              >
+                <FileText size={14} />
+                <span>Download PDF</span>
+              </LiquidButton>
+
+              <LiquidButton
+                variant="secondary"
+                type="button"
+                onClick={() => {
+                  setShowPostBillModal(false);
+                  setShowWhatsAppModal(true);
+                }}
+                className="w-full"
+              >
+                <MessageCircle size={14} />
+                <span>Share via WhatsApp</span>
+              </LiquidButton>
+
+              <LiquidButton
+                variant="primary"
+                type="button"
+                onClick={() => {
+                  setShowPostBillModal(false);
+                  handleStartNewBill(false);
+                }}
+                className="w-full"
+              >
+                <Plus size={14} />
+                <span>Create New Bill</span>
+              </LiquidButton>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showInvoiceModal && completedInvoice && (
         <TaxInvoice
           invoice={completedInvoice}

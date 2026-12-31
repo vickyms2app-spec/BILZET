@@ -367,42 +367,31 @@ export default function Invoices() {
   };
 
   return (
-    <div className="space-y-5 pb-12 fade-up">
+    <div className="w-full space-y-4 pb-6 fade-up">
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER WITH DOCUMENT TYPE SWITCHER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
-        <div className="flex items-center gap-3.5">
-          <div
-            className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 border border-[#111111] grid place-items-center shrink-0 transition"
-          >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface)] px-5 py-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
+        <div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
+              {activeTab === "quotations" ? "Quotations & Proposals" : "Invoices & Sales History"}
+            </h1>
             {activeTab === "quotations" ? (
-              <FileSpreadsheet size={20} />
+              <span className="badge font-mono bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)]">
+                {filteredQuotations.length} {filteredQuotations.length === 1 ? "Quote" : "Quotes"}
+              </span>
             ) : (
-              <FileText size={20} />
+              <span className="badge badge-info font-mono">
+                {filteredInvoices.length} {filteredInvoices.length === 1 ? "Bill" : "Bills"}
+              </span>
             )}
           </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="page-title text-[var(--text-heading)] font-heading font-bold">
-                {activeTab === "quotations" ? "Quotations & Proposals" : "Invoices & Sales History"}
-              </h1>
-              {activeTab === "quotations" ? (
-                <span className="badge font-mono bg-[var(--canvas)] text-[var(--text-heading)] border border-[var(--border)]">
-                  {filteredQuotations.length} {filteredQuotations.length === 1 ? "Quote" : "Quotes"}
-                </span>
-              ) : (
-                <span className="badge badge-info font-mono">
-                  {filteredInvoices.length} {filteredInvoices.length === 1 ? "Bill" : "Bills"}
-                </span>
-              )}
-            </div>
-            <p className="page-desc text-[var(--text-secondary)]">
-              {activeTab === "quotations"
-                ? "Manage customer cost proposals, track approvals, and convert accepted quotes into tax invoices"
-                : "Complete invoice lifecycle tracking, GST adjustments, partial payments & returns"}
-            </p>
-          </div>
+          <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">
+            {activeTab === "quotations"
+              ? "Manage customer cost proposals, track approvals, and convert accepted quotes into tax invoices"
+              : "Complete invoice lifecycle tracking, GST adjustments, partial payments & returns"}
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">

@@ -680,25 +680,17 @@ export default function Purchases({ defaultTab = "invoices" }) {
   });
 
   return (
-    <div
-      className="space-y-6 max-w-7xl mx-auto pb-12 fade-up text-[var(--text-heading)]"
-      style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
-    >
+    <div className="w-full space-y-4 pb-6 fade-up text-[var(--text-heading)]">
       <ApiErrorBanner error={loadError} onRetry={loadData} />
       {/* â”€â”€ Page Header â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
-        <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 border border-[var(--ink)] flex items-center justify-center shrink-0">
-            <PageIcon size={20} strokeWidth={2} />
-          </div>
-          <div>
-            <h1 className="text-[26px] sm:text-[28px] font-bold text-[var(--text-heading)] tracking-tight leading-tight">
-              {pageMeta.title}
-            </h1>
-            <p className="text-[13.5px] text-[var(--text-secondary)] font-normal mt-0.5">
-              {pageMeta.subtitle}
-            </p>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface)] px-5 py-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
+            {pageMeta.title}
+          </h1>
+          <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">
+            {pageMeta.subtitle}
+          </p>
         </div>
 
         <LiquidButton variant="primary"

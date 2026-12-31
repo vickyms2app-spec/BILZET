@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   Download,
   CheckCircle,
@@ -168,25 +168,20 @@ export default function Gst() {
   }, [gstData.invoices, searchTerm, filterType]);
 
   return (
-    <div className="space-y-6 pb-12 fade-up">
+    <div className="w-full space-y-4 pb-6 fade-up text-[var(--text-heading)]">
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           TOP HEADER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       {/* â”€â”€ Page Header Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
-        <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 border border-[#111111] grid place-items-center shrink-0">
-            <Percent size={20} />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface)] px-5 py-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
+        <div>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">GST &amp; Tax Center</h1>
+            <span className="badge badge-info uppercase tracking-wider">Taxation</span>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="page-title text-[var(--text-heading)] font-heading font-bold">GST &amp; Tax Center</h1>
-              <span className="badge badge-info uppercase tracking-wider">Taxation</span>
-            </div>
-            <p className="page-desc text-[var(--text-secondary)]">
-              GSTR-1, GSTR-3B summaries, HSN breakdown, and automated GST portal exports
-            </p>
-          </div>
+          <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">
+            GSTR-1, GSTR-3B summaries, HSN breakdown, and automated GST portal exports
+          </p>
         </div>
         <div className="flex items-center gap-2.5 self-start sm:self-center">
           <button
@@ -246,9 +241,8 @@ export default function Gst() {
           <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">SGST (State Tax)</p>
           <p className="text-xl font-bold text-[var(--text-heading)] mt-1.5 font-heading">₹{Number(gstData.totalSgst || 0).toLocaleString("en-IN")}</p>
         </div>
-        {/* Card 4: Contrast Dark Bento Card */}
-        <div className="card card-dark p-5 bg-[var(--ink)] text-[var(--surface)] border border-[#111111] rounded-[var(--radius-panel)]">
-          <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Total GST Collected</p>
+        <div className="card p-5 border border-[var(--border)] bg-[var(--surface)] rounded-[var(--radius-panel)]">
+          <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Total GST Collected</p>
           <p className="text-xl font-bold text-[var(--text-heading)] mt-1.5 font-heading">₹{Number(gstData.totalGst || 0).toLocaleString("en-IN")}</p>
         </div>
       </div>

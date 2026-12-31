@@ -472,31 +472,26 @@ export default function Products() {
   }, [cats, categorySearch, categorySortBy]);
 
   return (
-    <div className="space-y-5 pb-12 fade-up">
+    <div className="w-full space-y-4 pb-6 fade-up">
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PAGE HEADER WITH TAB SWITCHER
       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
-        <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-[var(--radius-control)] border border-[var(--ink)]/20 grid place-items-center text-[var(--text-heading)] bg-[var(--slate-50)] shrink-0">
-            {activeTab === "products" ? <Package size={22} /> : <Layers size={22} />}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white px-5 py-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
+        <div>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">
+              {activeTab === "products" ? "Product Inventory" : "Category Index"}
+            </h1>
+            <span className="badge badge-info uppercase tracking-wider flex items-center gap-1">
+              <Building2 size={11} />
+              <span>{activeStoreName}</span>
+            </span>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="page-title">
-                {activeTab === "products" ? "Product Inventory" : "Category Index"}
-              </h1>
-              <span className="badge badge-info uppercase tracking-wider flex items-center gap-1">
-                <Building2 size={11} />
-                <span>{activeStoreName}</span>
-              </span>
-            </div>
-            <p className="page-desc">
-              {activeTab === "products"
-                ? "Unified inventory source of truth with real-time stock synchronization and category assignment"
-                : "Central category index, product classifications, and safe deletion management"}
-            </p>
-          </div>
+          <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">
+            {activeTab === "products"
+              ? "Unified inventory source of truth with real-time stock synchronization and category assignment"
+              : "Central category index, product classifications, and safe deletion management"}
+          </p>
         </div>
 
         <div className="flex items-center gap-2.5">

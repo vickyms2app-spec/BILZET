@@ -572,7 +572,7 @@ export default function Quotations() {
   }, [quotations]);
 
   return (
-    <div className="p-4 sm:p-6 max-w-[1600px] mx-auto space-y-6">
+    <div className="w-full space-y-4 pb-6">
       <ApiErrorBanner error={loadError} onRetry={() => loadData(false)} />
       {/* Toast Notification */}
       {successToast && (
@@ -583,24 +583,17 @@ export default function Quotations() {
       )}
 
       {/* Top Banner / Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-5 sm:p-6 rounded-[var(--radius-panel)] border border-[var(--border)]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface)] px-5 py-4 rounded-[var(--radius-panel)] border border-[var(--border)]">
         <div>
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-[var(--radius-panel)] bg-[var(--slate-50)] text-[var(--text-heading)] border border-[var(--ink)]/20 border border-[#111111] flex items-center justify-center font-bold">
-              <FileCheck className="w-5 h-5 text-[var(--text-heading)]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-[var(--text-heading)] font-heading">Quotations & Estimates</h1>
-                <span className="text-xs font-semibold text-[var(--text-heading)]">
-                  {quotations.length} Active
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
-                Generate professional proposals, manage client approvals, and seamlessly convert accepted quotes into tax invoices.
-              </p>
-            </div>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-tight font-heading">Quotations & Estimates</h1>
+            <span className="text-xs font-semibold text-[var(--text-heading)]">
+              {quotations.length} Active
+            </span>
           </div>
+          <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">
+            Generate professional proposals, manage client approvals, and seamlessly convert accepted quotes into tax invoices.
+          </p>
         </div>
 
         <div className="flex items-center gap-2.5">
