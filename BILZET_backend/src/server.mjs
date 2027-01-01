@@ -40,6 +40,17 @@ const startServer = async () => {
 
     // Handle unhandled promise rejections
     process.on('unhandledRejection', (reason, promise) => {
+      const stack = String(reason?.stack || '');
+      const isBaileysBackgroundError =
+        stack.includes('@whiskeysockets/baileys') ||
+        stack.includes('libsignal') ||
+        (reason?.isBoom && reason?.message === 'bad-request');
+
+      if (isBaileysBackgroundError) {
+        console.warn('[WhatsApp] Non-fatal background socket rejection:', reason?.message || reason);
+        return;
+      }
+
       console.error('[Process] Unhandled Rejection at:', promise, 'reason:', reason);
       if (server) {
         server.close(() => process.exit(1));

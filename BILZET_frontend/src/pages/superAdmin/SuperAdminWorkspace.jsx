@@ -390,26 +390,97 @@ export default function SuperAdminWorkspace() {
         </div>
       )}
 
-      {/* ─── PLATFORM DASHBOARD & ANALYTICS ─── */}
-      {!loading && (activeModule === "dashboard" || activeModule === "analytics") && (
-        <div className="space-y-5">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      {/* ─── PLATFORM DASHBOARD (Option 4 – Focused View) ─── */}
+      {!loading && activeModule === "dashboard" && (
+        <div className="space-y-4">
+          {/* Row 1: Four Equally Sized Statistic Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <StatCard label="Total Users" value={stats.totalUsers ?? 0} icon={Users} />
             <StatCard label="Total Businesses" value={stats.totalBusinesses ?? 0} icon={Building2} />
             <StatCard label="Active Businesses" value={stats.activeBusinesses ?? 0} icon={CheckCircle2} />
-            <StatCard label="Pending Business Apps" value={stats.pendingBusinessApplications ?? 0} icon={Building2} />
-            <StatCard label="Pending Dealer Apps" value={stats.pendingDealerApplications ?? 0} icon={Briefcase} />
-            <StatCard label="Pending CA Apps" value={stats.pendingCaApplications ?? 0} icon={ShieldCheck} />
             <StatCard label="Active Subscriptions" value={stats.activeSubscriptions ?? 0} icon={CreditCard} />
-            <StatCard label="Total Payments" value={stats.totalPayments ?? 0} sub={`₹${Number(stats.totalPaymentsAmount || 0).toLocaleString("en-IN")}`} icon={Receipt} />
-            <StatCard label="Pending Payouts" value={stats.pendingPayouts ?? 0} sub={`₹${Number(stats.pendingPayoutsAmount || 0).toLocaleString("en-IN")}`} icon={Wallet} />
-            <StatCard label="Suspended Accounts" value={stats.suspendedAccounts ?? 0} icon={PauseCircle} />
+          </div>
+
+          {/* Row 2: Full-Width Quick Overview Card */}
+          <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-5 space-y-4">
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+              <div>
+                <h2 className="text-sm font-bold text-[var(--text-heading)]">Quick Overview</h2>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Platform financial and subscription summary
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate("/admin/analytics")}
+                className="text-xs font-semibold text-[var(--brand-green-text)] hover:underline cursor-pointer shrink-0"
+              >
+                View Details →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+              <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
+                <span className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
+                  Subscription Revenue
+                </span>
+                <div className="text-xl font-bold text-[var(--text-heading)] mt-1 font-mono tabular-nums">
+                  ₹{Number(finOv.subscriptionRevenue || 0).toLocaleString("en-IN")}
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
+                <span className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
+                  Successful Payments
+                </span>
+                <div className="text-xl font-bold text-[var(--text-heading)] mt-1 font-mono tabular-nums">
+                  {finOv.successfulPayments ?? 0}
+                </div>
+                <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                  ₹{Number(finOv.totalPaymentsAmount || stats.totalPaymentsAmount || 0).toLocaleString("en-IN")}
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
+                <span className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
+                  Failed Payments
+                </span>
+                <div className="text-xl font-bold text-[var(--text-heading)] mt-1 font-mono tabular-nums">
+                  {finOv.failedPayments ?? 0}
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-[var(--radius-control)] bg-[var(--canvas)] border border-[var(--border)]">
+                <span className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
+                  Pending Payouts
+                </span>
+                <div className="text-xl font-bold text-[var(--text-heading)] mt-1 font-mono tabular-nums">
+                  {stats.pendingPayouts ?? 0}
+                </div>
+                <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                  ₹{Number(finOv.pendingPayoutsAmount || stats.pendingPayoutsAmount || 0).toLocaleString("en-IN")}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── PLATFORM ANALYTICS ─── */}
+      {!loading && activeModule === "analytics" && (
+        <div className="space-y-5">
+          {/* Revenue & Subscription KPIs */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <StatCard label="Subscription Revenue" value={`₹${Number(finOv.subscriptionRevenue || 0).toLocaleString("en-IN")}`} sub={`${stats.activeSubscriptions ?? 0} active plans`} icon={CreditCard} />
+            <StatCard label="Total Payments Volume" value={`₹${Number(finOv.totalPaymentsAmount || stats.totalPaymentsAmount || 0).toLocaleString("en-IN")}`} sub={`${finOv.successfulPayments ?? 0} successful · ${finOv.failedPayments ?? 0} failed`} icon={Receipt} />
+            <StatCard label="Approved Commissions" value={`₹${Number(finOv.approvedCommissionsAmount || 0).toLocaleString("en-IN")}`} sub="Partner & referral earnings" icon={Briefcase} />
+            <StatCard label="Pending Payouts" value={`₹${Number(finOv.pendingPayoutsAmount || stats.pendingPayoutsAmount || 0).toLocaleString("en-IN")}`} sub={`${stats.pendingPayouts ?? 0} payouts queued`} icon={Wallet} />
           </div>
 
           {/* Subscription & Financial Overview */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-3">
-              <h3 className="text-sm font-bold text-[var(--text-heading)]">Subscription Overview</h3>
+              <h3 className="text-sm font-bold text-[var(--text-heading)]">Subscription Tier Breakdown</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Free</span><div className="text-base font-bold">{subOv.free ?? 0}</div></div>
                 <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Pro</span><div className="text-base font-bold">{subOv.pro ?? 0}</div></div>
@@ -422,64 +493,13 @@ export default function SuperAdminWorkspace() {
             </div>
 
             <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-3">
-              <h3 className="text-sm font-bold text-[var(--text-heading)]">Financial Overview</h3>
+              <h3 className="text-sm font-bold text-[var(--text-heading)]">Financial &amp; Payout Analytics</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-                <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Successful Payments</span><div className="text-base font-bold">{finOv.successfulPayments ?? 0} (₹{Number(finOv.totalPaymentsAmount || 0).toLocaleString("en-IN")})</div></div>
+                <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Successful Payments</span><div className="text-base font-bold">{finOv.successfulPayments ?? 0}</div></div>
                 <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Failed Payments</span><div className="text-base font-bold">{finOv.failedPayments ?? 0}</div></div>
-                <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Subscription Revenue</span><div className="text-base font-bold">₹{Number(finOv.subscriptionRevenue || 0).toLocaleString("en-IN")}</div></div>
-                <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Approved Commissions</span><div className="text-base font-bold">₹{Number(finOv.approvedCommissionsAmount || 0).toLocaleString("en-IN")}</div></div>
-                <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Pending Payouts</span><div className="text-base font-bold">₹{Number(finOv.pendingPayoutsAmount || 0).toLocaleString("en-IN")}</div></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Pending Approvals & Recent Registrations */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[var(--text-heading)]">Pending Approvals</h3>
-                <button type="button" onClick={() => navigate("/admin/approvals")} className="text-xs font-semibold text-[var(--brand-green-text)] hover:underline cursor-pointer">
-                  Open Approval Center →
-                </button>
-              </div>
-              <div className="space-y-2 text-xs">
-                {[
-                  ...bizApps.filter((a) => a.status === "PENDING").map((a) => ({ kind: "business", id: a.id, title: a.businessName, sub: `${a.ownerName} · ${a.email}`, date: a.createdAt })),
-                  ...dealerApps.filter((a) => a.status === "PENDING").map((a) => ({ kind: "dealer", id: a.id, title: a.businessName, sub: `${a.ownerName} · Dealer (${a.partnerCategory})`, date: a.createdAt })),
-                  ...caApps.filter((a) => a.status === "PENDING").map((a) => ({ kind: "ca", id: a.id, title: a.firmName, sub: `${a.fullName} · CA (${a.icaiMembershipNo})`, date: a.createdAt })),
-                ].slice(0, 8).map((item) => (
-                  <div key={`${item.kind}-${item.id}`} className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <p className="font-bold text-[var(--text-heading)]">{item.title} <span className="uppercase text-[10px] text-[var(--text-muted)]">({item.kind})</span></p>
-                      <p className="text-[11px] text-[var(--text-secondary)]">{item.sub}</p>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <LiquidButton variant="primary" type="button" disabled={busyId === item.id} onClick={() => reviewApplication(item.kind, item.id, "APPROVED")} className="rounded">Approve</LiquidButton>
-                      <LiquidButton variant="danger" type="button" disabled={busyId === item.id} onClick={() => reviewApplication(item.kind, item.id, "REJECTED")} className="rounded text-[#DC2626]">Reject</LiquidButton>
-                    </div>
-                  </div>
-                ))}
-                {bizApps.filter((a) => a.status === "PENDING").length + dealerApps.filter((a) => a.status === "PENDING").length + caApps.filter((a) => a.status === "PENDING").length === 0 && (
-                  <p className="text-[var(--text-secondary)] py-4 text-center">No pending applications.</p>
-                )}
-              </div>
-            </div>
-
-            <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius-panel)] p-4 space-y-3">
-              <h3 className="text-sm font-bold text-[var(--text-heading)]">Platform Activity (Audit Logs)</h3>
-              <div className="space-y-2 text-xs max-h-72 overflow-y-auto">
-                {(dashboard?.platformActivity || []).map((log) => (
-                  <div key={log.id} className="p-2 rounded bg-[var(--canvas)] border border-[var(--border)] flex items-center justify-between gap-2">
-                    <div>
-                      <p className="font-semibold text-[var(--text-heading)]">{log.action}</p>
-                      <p className="text-[11px] text-[var(--text-secondary)]">{log.user?.email || "System"} · {log.entityType}</p>
-                    </div>
-                    <span className="text-[10px] font-mono text-[var(--text-muted)]">{new Date(log.createdAt).toLocaleString()}</span>
-                  </div>
-                ))}
-                {(dashboard?.platformActivity || []).length === 0 && (
-                  <p className="text-[var(--text-secondary)] py-4 text-center">No recent audit logs.</p>
-                )}
+                <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Active Businesses</span><div className="text-base font-bold">{stats.activeBusinesses ?? 0} / {stats.totalBusinesses ?? 0}</div></div>
+                <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Suspended Accounts</span><div className="text-base font-bold">{stats.suspendedAccounts ?? 0}</div></div>
+                <div className="p-2.5 rounded bg-[var(--canvas)] border border-[var(--border)]"><span className="text-[var(--text-secondary)]">Total Users</span><div className="text-base font-bold">{stats.totalUsers ?? 0}</div></div>
               </div>
             </div>
           </div>
