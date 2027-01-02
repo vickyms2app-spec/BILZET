@@ -723,6 +723,17 @@ export default function Billing() {
     const editQuotationId = params.get("editQuotation") || params.get("quotationId");
     const quoteToConvert = location.state?.quotationToConvert;
     const quoteToEdit = location.state?.editQuotation;
+    const prefillCustomer = location.state?.customer;
+    const prefillCustomerId = params.get("customerId");
+
+    if (prefillCustomer) {
+      handleCustomerSelect(prefillCustomer);
+    } else if (prefillCustomerId && availableCustomers.length > 0) {
+      const matched = availableCustomers.find(
+        (c) => String(c.id || c._id) === String(prefillCustomerId)
+      );
+      if (matched) handleCustomerSelect(matched);
+    }
 
     if (quoteToConvert) {
       applyQuotationForConversion(quoteToConvert);
@@ -1340,6 +1351,16 @@ export default function Billing() {
       const createdRes = await salesApi.create(billPayload);
       const createdSale = createdRes?.sale || createdRes?.data?.sale || createdRes;
       const finalInvoiceNumber = createdSale?.invoiceNumber || billNumber;
+
+      if (createdSale?.customer) {
+        setAvailableCustomers((prev) => {
+          const cid = createdSale.customer.id || createdSale.customer._id;
+          if (!cid || prev.some((c) => (c.id || c._id) === cid)) return prev;
+          return [createdSale.customer, ...prev];
+        });
+      }
+      window.dispatchEvent(new CustomEvent("bilzet:customer-changed"));
+      window.dispatchEvent(new CustomEvent("bilzet:sale-created", { detail: createdSale }));
 
       const invoiceData = {
         ...generateCurrentInvoiceSnapshot(),

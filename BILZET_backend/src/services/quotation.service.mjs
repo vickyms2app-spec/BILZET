@@ -1,4 +1,4 @@
-import prisma from '../config/prisma.mjs';
+import prisma, { rawPrisma } from '../config/prisma.mjs';
 import { ApiError } from '../utils/ApiError.mjs';
 import { getPaginationParams, buildPaginationMeta } from '../utils/pagination.mjs';
 import realtimeService from './realtime.service.mjs';
@@ -69,21 +69,110 @@ export const mapQuotation = (q) => {
   };
 };
 
+let quotationsTableReady = false;
+let ensureQuotationsTablePromise = null;
+
+/**
+ * Ensures the PostgreSQL `quotations` table exists even if a deployment
+ * ran `prisma generate` without running `prisma migrate deploy`.
+ */
+export const ensureQuotationsTable = async () => {
+  if (quotationsTableReady) return;
+  if (!rawPrisma || typeof rawPrisma.$executeRawUnsafe !== 'function') {
+    return;
+  }
+  if (ensureQuotationsTablePromise) {
+    return ensureQuotationsTablePromise;
+  }
+
+  ensureQuotationsTablePromise = (async () => {
+    try {
+      await rawPrisma.$executeRawUnsafe(`
+        CREATE TABLE IF NOT EXISTS "quotations" (
+          "id" TEXT NOT NULL,
+          "quotation_number" TEXT NOT NULL,
+          "business_id" TEXT NOT NULL,
+          "customer_id" TEXT,
+          "customer_name" TEXT,
+          "customer_phone" TEXT,
+          "customer_gstin" TEXT,
+          "customer_address" TEXT,
+          "status" TEXT NOT NULL DEFAULT 'DRAFT',
+          "quotation_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          "expiry_date" TIMESTAMP(3),
+          "subtotal" DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+          "discount_total" DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+          "tax_total" DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+          "grand_total" DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+          "notes" TEXT,
+          "terms" TEXT,
+          "created_by_id" TEXT,
+          "converted_to_invoice_id" TEXT,
+          "invoice_number" TEXT,
+          "items" JSONB,
+          "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          "updated_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          CONSTRAINT "quotations_pkey" PRIMARY KEY ("id")
+        );
+      `);
+      await rawPrisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "quotations_business_id_idx" ON "quotations"("business_id");`);
+      await rawPrisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "quotations_customer_id_idx" ON "quotations"("customer_id");`);
+      await rawPrisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "quotations_status_idx" ON "quotations"("status");`);
+      await rawPrisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "quotations_created_at_idx" ON "quotations"("created_at");`);
+      await rawPrisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "quotations_business_id_quotation_number_key" ON "quotations"("business_id", "quotation_number");`);
+      await rawPrisma.$executeRawUnsafe(`
+        DO $$ BEGIN
+          ALTER TABLE "quotations" ADD CONSTRAINT "quotations_business_id_fkey"
+            FOREIGN KEY ("business_id") REFERENCES "businesses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+        EXCEPTION WHEN duplicate_object THEN NULL;
+        END $$;
+      `);
+      await rawPrisma.$executeRawUnsafe(`
+        DO $$ BEGIN
+          ALTER TABLE "quotations" ADD CONSTRAINT "quotations_customer_id_fkey"
+            FOREIGN KEY ("customer_id") REFERENCES "customers"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+        EXCEPTION WHEN duplicate_object THEN NULL;
+        END $$;
+      `);
+      quotationsTableReady = true;
+    } catch (err) {
+      // Do not permanently block retries if DB is temporarily unreachable
+      console.warn('[QuotationService] ensureQuotationsTable skipped/failed:', err?.message || err);
+    } finally {
+      ensureQuotationsTablePromise = null;
+    }
+  })();
+
+  return ensureQuotationsTablePromise;
+};
+
 /**
  * Generate sequential, collision-free Quotation Number
  */
 export const generateQuotationNumber = async (businessId) => {
+  await ensureQuotationsTable();
   const year = new Date().getFullYear();
-  const totalCount = await prisma.quotation.count();
+  const totalCount = await prisma.quotation.count({
+    where: businessId ? { businessId } : undefined,
+  });
   let seq = totalCount + 1;
   let candidate = `QUO-${year}-${String(seq).padStart(4, '0')}`;
   
   // Loop until an unused quotation number candidate is found
   let attempts = 0;
   while (attempts < 50) {
-    const existing = await prisma.quotation.findUnique({
-      where: { quotationNumber: candidate },
-    });
+    const existing = businessId
+      ? await prisma.quotation.findUnique({
+          where: {
+            businessId_quotationNumber: {
+              businessId,
+              quotationNumber: candidate,
+            },
+          },
+        })
+      : await prisma.quotation.findFirst({
+          where: { quotationNumber: candidate },
+        });
     if (!existing) break;
     seq++;
     candidate = `QUO-${year}-${String(seq).padStart(4, '0')}`;
@@ -134,6 +223,7 @@ export class QuotationService {
    * Fetch paginated list of quotations
    */
   async getQuotations(query = {}, user) {
+    await ensureQuotationsTable();
     const { page, limit, skip } = getPaginationParams(query);
     const businessId = resolveAuthorizedBusinessId(user, query.businessId);
 
@@ -187,6 +277,7 @@ export class QuotationService {
    * Get single quotation by ID
    */
   async getQuotationById(id, user) {
+    await ensureQuotationsTable();
     const quotation = await prisma.quotation.findUnique({
       where: { id },
       include: {
@@ -203,6 +294,7 @@ export class QuotationService {
    * Create a new quotation (DOES NOT touch or deduct stock)
    */
   async createQuotation(data, user) {
+    await ensureQuotationsTable();
     const businessId = resolveAuthorizedBusinessId(user, data.businessId);
     const quotationNumber = data.quotationNumber || (await generateQuotationNumber(businessId));
 
@@ -337,6 +429,7 @@ export class QuotationService {
    * Update existing quotation (only if not already converted)
    */
   async updateQuotation(id, data, user) {
+    await ensureQuotationsTable();
     const existing = await prisma.quotation.findUnique({
       where: { id },
     });
@@ -431,6 +524,7 @@ export class QuotationService {
    * Update quotation status (DRAFT, SENT, ACCEPTED, REJECTED, EXPIRED)
    */
   async updateQuotationStatus(id, status, user) {
+    await ensureQuotationsTable();
     const existing = await prisma.quotation.findUnique({ where: { id } });
     assertQuotationOwnership(existing, user);
 
@@ -465,6 +559,7 @@ export class QuotationService {
    * - Links quotation to the generated sale (convertedToInvoiceId)
    */
   async convertToInvoice(id, payload = {}, user, { req } = {}) {
+    await ensureQuotationsTable();
     const quotation = await prisma.quotation.findUnique({
       where: { id },
       include: { customer: true },
@@ -530,8 +625,6 @@ export class QuotationService {
         status: 'ACCEPTED',
         convertedToInvoiceId: sale.id,
         invoiceNumber: sale.invoiceNumber,
-        convertedToInvoice: true,
-        convertedAt: new Date(),
       },
       include: { customer: true },
     });
@@ -557,6 +650,7 @@ export class QuotationService {
    * Delete quotation
    */
   async deleteQuotation(id, user) {
+    await ensureQuotationsTable();
     const quotation = await prisma.quotation.findUnique({ where: { id } });
     assertQuotationOwnership(quotation, user);
 

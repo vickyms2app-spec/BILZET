@@ -130,6 +130,16 @@ export default function Customers() {
     loadCustomers();
   }, [search]);
 
+  useEffect(() => {
+    const handleRefresh = () => loadCustomers();
+    window.addEventListener("bilzet:customer-changed", handleRefresh);
+    window.addEventListener("bilzet:sale-created", handleRefresh);
+    return () => {
+      window.removeEventListener("bilzet:customer-changed", handleRefresh);
+      window.removeEventListener("bilzet:sale-created", handleRefresh);
+    };
+  }, []);
+
   // Real-time synchronization for Customers & Ledger
   useRealtimeSync(
     ["CUSTOMER_CREATED", "CUSTOMER_UPDATED", "SALE_CREATED", "PAYMENT_RECORDED"],
@@ -645,6 +655,17 @@ export default function Customers() {
               )}
 
               <div className="flex items-center gap-2">
+                <LiquidButton
+                  variant="primary"
+                  type="button"
+                  onClick={() => {
+                    const cust = selectedCustomer;
+                    setSelectedCustomer(null);
+                    navigate("/billing", { state: { customer: cust } });
+                  }}
+                >
+                  <span>New Bill</span>
+                </LiquidButton>
                 <LiquidButton variant="secondary"
                   type="button"
                   onClick={() => handleOpenEdit(selectedCustomer)}
