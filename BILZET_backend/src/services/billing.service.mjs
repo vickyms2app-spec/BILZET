@@ -433,77 +433,79 @@ export const createSale = async (saleData, user, context = {}) => {
     throw ApiError.badRequest('Business store context is required');
   }
 
-  const result = await prisma.$transaction(async (tx) => {
-    // 1. Resolve or Automatically Create Customer Record
-    let customer = null;
-    const cleanPhone = customerPhone && String(customerPhone).trim() ? String(customerPhone).trim() : null;
-    const cleanName = customerName && String(customerName).trim() ? String(customerName).trim() : null;
-    const cleanAddress = customerAddress && String(customerAddress).trim() ? String(customerAddress).trim() : null;
-    const cleanEmail = customerEmail && String(customerEmail).trim() ? String(customerEmail).trim() : null;
-    const cleanGstin = customerGstin && String(customerGstin).trim() ? String(customerGstin).trim() : null;
+  // 1. Resolve or Automatically Create Customer Record OUTSIDE $transaction
+  // so any unique constraint / lookup fallback never aborts a PostgreSQL transaction (25P02).
+  let customer = null;
+  const cleanPhone = customerPhone && String(customerPhone).trim() ? String(customerPhone).trim() : null;
+  const cleanName = customerName && String(customerName).trim() ? String(customerName).trim() : null;
+  const cleanAddress = customerAddress && String(customerAddress).trim() ? String(customerAddress).trim() : null;
+  const cleanEmail = customerEmail && String(customerEmail).trim() ? String(customerEmail).trim() : null;
+  const cleanGstin = customerGstin && String(customerGstin).trim() ? String(customerGstin).trim() : null;
 
-    if (customerId) {
-      const foundCustomer = await tx.customer.findUnique({ where: { id: customerId } });
-      if (foundCustomer) {
-        if (foundCustomer.businessId && foundCustomer.businessId !== activeBusinessId) {
-          throw ApiError.forbidden('Access denied: Customer belongs to another organization');
-        }
-        customer = foundCustomer;
+  if (customerId) {
+    const foundCustomer = await prisma.customer.findUnique({ where: { id: customerId } });
+    if (foundCustomer) {
+      if (foundCustomer.businessId && foundCustomer.businessId !== activeBusinessId) {
+        throw ApiError.forbidden('Access denied: Customer belongs to another organization');
       }
+      customer = foundCustomer;
     }
+  }
 
-    const findCustomerByPhone = (phoneVal) =>
-      tx.customer.findFirst({
-        where: {
+  const findCustomerByPhone = (phoneVal) =>
+    prisma.customer.findFirst({
+      where: {
+        businessId: activeBusinessId,
+        phone: phoneVal,
+      },
+    });
+
+  if (!customer && cleanPhone && activeBusinessId) {
+    const foundByPhone = await findCustomerByPhone(cleanPhone);
+    if (foundByPhone) {
+      customer = foundByPhone;
+    }
+  }
+
+  const isGenericWalkin =
+    !cleanPhone &&
+    (!cleanName ||
+      cleanName.toLowerCase() === 'walk-in' ||
+      cleanName.toLowerCase() === 'walk-in customer' ||
+      cleanName.toLowerCase() === 'counter sale');
+
+  if (!customer && !isGenericWalkin && (cleanPhone || cleanName)) {
+    try {
+      customer = await prisma.customer.create({
+        data: {
           businessId: activeBusinessId,
-          phone: phoneVal,
+          name: cleanName || `Customer ${cleanPhone}`,
+          phone: cleanPhone || null,
+          email: cleanEmail || null,
+          address: cleanAddress || null,
+          gstin: cleanGstin || null,
+          state: saleData.customerState || 'Tamil Nadu',
+          balance: 0,
         },
       });
-
-    if (!customer && cleanPhone && activeBusinessId) {
-      const foundByPhone = await findCustomerByPhone(cleanPhone);
-      if (foundByPhone) {
-        customer = foundByPhone;
+    } catch (_) {
+      // Fallback gracefully if duplicate phone race occurred within the same business
+      if (cleanPhone && activeBusinessId) {
+        customer = await findCustomerByPhone(cleanPhone);
       }
     }
+  }
 
-    const isGenericWalkin =
-      !cleanPhone &&
-      (!cleanName ||
-        cleanName.toLowerCase() === 'walk-in' ||
-        cleanName.toLowerCase() === 'walk-in customer' ||
-        cleanName.toLowerCase() === 'counter sale');
+  if (customer && saleData.customerState && customer.state !== saleData.customerState) {
+    try {
+      customer = await prisma.customer.update({
+        where: { id: customer.id },
+        data: { state: saleData.customerState },
+      });
+    } catch (_) {}
+  }
 
-    if (!customer && !isGenericWalkin && (cleanPhone || cleanName)) {
-      try {
-        customer = await tx.customer.create({
-          data: {
-            businessId: activeBusinessId,
-            name: cleanName || `Customer ${cleanPhone}`,
-            phone: cleanPhone || '',
-            email: cleanEmail || '',
-            address: cleanAddress || '',
-            gstin: cleanGstin || '',
-            state: saleData.customerState || 'Tamil Nadu',
-            balance: 0,
-          },
-        });
-      } catch (_) {
-        // Fallback gracefully if duplicate phone exists within the same business
-        if (cleanPhone && activeBusinessId) {
-          customer = await findCustomerByPhone(cleanPhone);
-        }
-      }
-    }
-
-    if (customer && saleData.customerState && customer.state !== saleData.customerState) {
-      try {
-        customer = await tx.customer.update({
-          where: { id: customer.id },
-          data: { state: saleData.customerState },
-        });
-      } catch (_) { }
-    }
+  const result = await prisma.$transaction(async (tx) => {
 
     // Resolve business and determine intra-state vs inter-state
     let business = null;
@@ -766,7 +768,11 @@ export const createSale = async (saleData, user, context = {}) => {
 
     // 3B. If converted from a quotation, link the sale and mark quotation as ACCEPTED
     if (saleData.quotationId) {
-      try {
+      const existingQuotation = await tx.quotation.findUnique({
+        where: { id: saleData.quotationId },
+        select: { id: true },
+      });
+      if (existingQuotation) {
         await tx.quotation.update({
           where: { id: saleData.quotationId },
           data: {
@@ -777,7 +783,7 @@ export const createSale = async (saleData, user, context = {}) => {
             convertedAt: new Date(),
           },
         });
-      } catch (_) {}
+      }
     }
 
     // 4. Create Payment record if paid amount > 0
